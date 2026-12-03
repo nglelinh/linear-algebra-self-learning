@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Khử Gauss từng bước</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+<style>
+.la-grid{grid-template-columns:minmax(240px,300px) 1fr}
+#mat input{width:44px}
+#mat{max-width:100%;overflow-x:auto}
+.step-op{font-size:1.05rem;font-weight:650;margin:6px 4px 10px;min-height:1.6em;color:#2e6fd8}
+.nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.tblwrap{overflow-x:auto;padding:4px}
+table.la-tbl td{min-width:58px;padding:6px 8px;font-size:1rem}
+.history{font-size:.85rem;color:#5f6b7a;max-height:150px;overflow:auto;margin-top:8px;padding-left:18px}
+.history li.cur{color:#1f2430;font-weight:600}
+</style>
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Khử Gauss từng bước trên ma trận mở rộng</p>
+  <p class="la-sub">Nhập hệ (cho phép phân số như 1/3), rồi bấm ▶ để thực hiện từng phép biến đổi sơ cấp trên hàng.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-row"><label>Số p.trình</label><select id="m"><option>2</option><option selected>3</option><option>4</option></select>
+        <label>Số ẩn</label><select id="n"><option>2</option><option selected>3</option><option>4</option></select></div>
+      <div class="la-row"><select id="preset">
+        <option value="">— ví dụ —</option><option value="u">Nghiệm duy nhất</option><option value="none">Vô nghiệm</option><option value="inf">Vô số nghiệm</option><option value="hom">Hệ thuần nhất</option><option value="swap">Cần đổi hàng</option><option value="round">Phần tử chốt rất nhỏ</option></select></div>
+      <div id="mat"></div>
+      <h3>Cách làm</h3>
+      <div class="la-row"><label><input type="checkbox" id="rref" checked> Tiếp tục đến dạng bậc thang rút gọn (Gauss–Jordan)</label></div>
+      <div class="la-row"><label><input type="checkbox" id="pp"> Chọn phần tử chốt lớn nhất (partial pivoting)</label></div>
+      <div class="la-row"><label>Số học</label><select id="ar"><option value="0">Chính xác (phân số)</option><option value="3">Làm tròn 3 chữ số có nghĩa</option><option value="4">Làm tròn 4 chữ số có nghĩa</option><option value="6">Làm tròn 6 chữ số có nghĩa</option></select></div>
+      <div class="la-note"><p>Ba phép biến đổi sơ cấp: đổi chỗ hai hàng, nhân một hàng với số khác 0, cộng vào một hàng bội của hàng khác. Chúng không làm thay đổi tập nghiệm.</p><p>Ô vàng là phần tử chốt, hàng xanh là hàng vừa đổi.</p></div>
+    </div>
+    <div class="la-stage" style="padding:10px">
+      <div class="nav"><button class="la-btn" id="first">⏮</button><button class="la-btn" id="prev">◀</button><button class="la-btn primary" id="next">▶ Bước tiếp</button><button class="la-btn" id="last">⏭</button><span id="cnt" style="color:#5f6b7a;font-size:.9rem"></span></div>
+      <div class="step-op" id="op"></div>
+      <div class="tblwrap"><table class="la-tbl" id="tbl"></table></div>
+      <div class="la-readout" id="out"></div>
+      <ol class="history" id="hist" start="0"></ol>
+    </div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const F = LA.Frac, SUB = n => String(n).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[d]).join('');
+  const presets = {
+    u: [3, 3, [['2', '1', '-1', '8'], ['-3', '-1', '2', '-11'], ['-2', '1', '2', '-3']]],
+    none: [3, 3, [['1', '2', '-1', '3'], ['2', '4', '-2', '5'], ['1', '-1', '1', '2']]],
+    inf: [3, 4, [['1', '2', '-1', '1', '4'], ['2', '4', '0', '1', '9'], ['-1', '-2', '3', '0', '-1']]],
+    hom: [3, 3, [['1', '2', '3', '0'], ['4', '5', '6', '0'], ['7', '8', '9', '0']]],
+    swap: [3, 3, [['0', '2', '1', '7'], ['1', '1', '1', '6'], ['2', '1', '3', '13']]],
+    round: [2, 2, [['0.0001', '1', '1'], ['1', '1', '2']]]
+  };
+  let m = 3, n = 3, vals = presets.u[2], steps = [], k = 0, inp;
+  function build() {
+    const cur = inp ? inp.read() : vals; const v = [];
+    for (let i = 0; i < m; i++) { v.push([]); for (let j = 0; j <= n; j++) v[i].push(cur[i] && cur[i][j === n ? cur[i].length - 1 : j] !== undefined && (j < n ? j < cur[i].length - 1 : true) ? cur[i][j === n ? cur[i].length - 1 : j] : '0'); }
+    vals = v; inp = LA.matInput(document.getElementById('mat'), m, n + 1, vals, () => run(), { text: true, sep: n }); run();
+  }
+  function arith(digits) {
+    if (!digits) return { of: x => F.of(x), add: (a, b) => a.add(b), sub: (a, b) => a.sub(b), mul: (a, b) => a.mul(b), div: (a, b) => a.div(b), zero: a => a.isZero(), abs: a => Math.abs(a.val()), str: a => a.toString() };
+    const r = x => { if (x === 0) return 0; const y = Number(x.toPrecision(digits)); return Math.abs(y) < 1e-14 ? 0 : y; };
+    return { of: x => r(F.of(x).val()), add: (a, b) => r(a + b), sub: (a, b) => r(a - b), mul: (a, b) => r(a * b), div: (a, b) => r(a / b), zero: a => a === 0, abs: Math.abs, str: a => String(a).replace('-', '−').replace(/e([+-]\d+)/, '·10^$1') };
+  }
+  function eliminate(A, ar, opt, log) {
+    A = A.map(r => r.slice()); const piv = []; let r = 0;
+    const snap = (op, hl) => log && log.push({ A: A.map(x => x.slice()), op, hl, piv: piv.slice() });
+    for (let c = 0; c < n && r < m; c++) {
+      let p = -1;
+      if (opt.pp) { let best = 0; for (let i = r; i < m; i++) if (ar.abs(A[i][c]) > best) { best = ar.abs(A[i][c]); p = i; } }
+      else for (let i = r; i < m; i++) if (!ar.zero(A[i][c])) { p = i; break; }
+      if (p < 0) continue;
+      if (p !== r) { [A[p], A[r]] = [A[r], A[p]]; snap('R' + SUB(r + 1) + ' ↔ R' + SUB(p + 1) + (opt.pp ? ' (đưa phần tử lớn nhất lên làm chốt)' : ' (cần phần tử chốt khác 0)'), [r, p]); }
+      piv.push([r, c]);
+      for (let i = r + 1; i < m; i++) if (!ar.zero(A[i][c])) {
+        const f = ar.div(A[i][c], A[r][c]); for (let j = c; j <= n; j++) A[i][j] = ar.sub(A[i][j], ar.mul(f, A[r][j])); A[i][c] = ar.of(0);
+        snap('R' + SUB(i + 1) + ' ← R' + SUB(i + 1) + ' − (' + ar.str(f) + ')·R' + SUB(r + 1), [i]);
+      }
+      r++;
+    }
+    if (log) log.push({ A: A.map(x => x.slice()), op: 'Xong khử xuôi: ma trận đã ở dạng bậc thang.', hl: [], piv: piv.slice(), mark: 1 });
+    if (opt.rref) {
+      for (let q = piv.length - 1; q >= 0; q--) {
+        const [pr, pc] = piv[q], p = A[pr][pc];
+        if (ar.str(p) !== '1') { const inv = ar.div(ar.of(1), p); for (let j = pc; j <= n; j++) A[pr][j] = ar.mul(A[pr][j], inv); A[pr][pc] = ar.of(1); snap('R' + SUB(pr + 1) + ' ← (' + ar.str(inv) + ')·R' + SUB(pr + 1) + ' (đưa chốt về 1)', [pr]); }
+        for (let i = 0; i < pr; i++) if (!ar.zero(A[i][pc])) { const f = A[i][pc]; for (let j = pc; j <= n; j++) A[i][j] = ar.sub(A[i][j], ar.mul(f, A[pr][j])); A[i][pc] = ar.of(0); snap('R' + SUB(i + 1) + ' ← R' + SUB(i + 1) + ' − (' + ar.str(f) + ')·R' + SUB(pr + 1) + ' (khử phía trên chốt)', [i]); }
+      }
+      if (log) log.push({ A: A.map(x => x.slice()), op: 'Xong: ma trận đã ở dạng bậc thang rút gọn.', hl: [], piv: piv.slice(), mark: 2 });
+    }
+    return { A, piv };
+  }
+  function summary(raw, digits) {
+    const ex = arith(0), E = eliminate(raw.map(r => r.map(x => ex.of(x))), ex, { rref: true, pp: false });
+    const rank = E.piv.length, incons = E.A.some(r => r.slice(0, n).every(x => x.isZero()) && !r[n].isZero());
+    let h = 'hạng A = ' + rank + ', hạng [A | b] = ' + (rank + (incons ? 1 : 0)) + '<br>';
+    if (incons) return h + '<span class="la-bad">Vô nghiệm</span>: có hàng dạng [0 … 0 | c] với c ≠ 0.';
+    const pc = E.piv.map(p => p[1]), free = []; for (let j = 0; j < n; j++) if (pc.indexOf(j) < 0) free.push(j);
+    const part = new Array(n).fill(null).map(() => F.of(0)); E.piv.forEach(([r, c]) => part[c] = E.A[r][n]);
+    if (!free.length) {
+      h += '<span class="la-ok">Nghiệm duy nhất</span>: x = (' + part.map(String).join('; ') + ')';
+      if (digits) { const ar = arith(digits), G = eliminate(raw.map(r => r.map(x => ar.of(x))), ar, { rref: true, pp: document.getElementById('pp').checked }); const xs = new Array(n).fill(0); G.piv.forEach(([r, c]) => xs[c] = G.A[r][n]); h += '<br>Nghiệm khi làm tròn ' + digits + ' chữ số: (' + xs.map(ar.str).join('; ') + ')<br>Nghiệm chính xác (thập phân): (' + part.map(p => LA.f(p.val(), 6)).join('; ') + ')'; }
+      return h;
+    }
+    h += '<span class="la-ok">Vô số nghiệm</span>: ' + free.length + ' ẩn tự do (' + free.map(j => 'x' + SUB(j + 1)).join(', ') + ')<br>x = (' + part.map(String).join('; ') + ')';
+    free.forEach(f => { const v = new Array(n).fill(null).map(() => F.of(0)); v[f] = F.of(1); E.piv.forEach(([r, c]) => v[c] = E.A[r][f].neg()); h += ' + x' + SUB(f + 1) + '·(' + v.map(String).join('; ') + ')'; });
+    return h;
+  }
+  function run() {
+    const raw = inp.read(), digits = +document.getElementById('ar').value, ar = arith(digits);
+    let A0; try { A0 = raw.map(r => r.map(x => ar.of(x))); } catch (e) { return; }
+    steps = [{ A: A0, op: 'Ma trận mở rộng ban đầu', hl: [], piv: [] }];
+    eliminate(A0, ar, { rref: document.getElementById('rref').checked, pp: document.getElementById('pp').checked }, steps);
+    k = 0; document.getElementById('out').innerHTML = summary(raw, digits);
+    const H = document.getElementById('hist'); H.innerHTML = steps.map((s, i) => '<li data-i="' + i + '">' + s.op + '</li>').join(''); H.onclick = e => { if (e.target.dataset.i) { k = +e.target.dataset.i; show(ar); } };
+    show(ar);
+  }
+  function show(ar) {
+    ar = ar || arith(+document.getElementById('ar').value); const s = steps[k];
+    document.getElementById('op').textContent = (k ? 'Bước ' + k + ': ' : '') + s.op;
+    document.getElementById('cnt').textContent = k + ' / ' + (steps.length - 1);
+    let h = ''; s.A.forEach((r, i) => { h += '<tr>'; r.forEach((x, j) => { const piv = s.piv.some(p => p[0] === i && p[1] === j); h += '<td class="' + [piv ? 'piv' : '', s.hl.indexOf(i) >= 0 && !piv ? 'hl' : '', ar.zero(x) && !piv ? 'zero' : '', j === n ? 'sep' : ''].join(' ') + '">' + ar.str(x) + '</td>'; }); h += '</tr>'; });
+    document.getElementById('tbl').innerHTML = h;
+    [...document.querySelectorAll('#hist li')].forEach((li, i) => li.classList.toggle('cur', i === k));
+    document.getElementById('prev').disabled = document.getElementById('first').disabled = k === 0;
+    document.getElementById('next').disabled = document.getElementById('last').disabled = k === steps.length - 1;
+  }
+  document.getElementById('next').onclick = () => { if (k < steps.length - 1) { k++; show(); } };
+  document.getElementById('prev').onclick = () => { if (k > 0) { k--; show(); } };
+  document.getElementById('first').onclick = () => { k = 0; show(); };
+  document.getElementById('last').onclick = () => { k = steps.length - 1; show(); };
+  ['rref', 'pp', 'ar'].forEach(id => document.getElementById(id).onchange = run);
+  document.getElementById('m').onchange = e => { m = +e.target.value; build(); };
+  document.getElementById('n').onchange = e => { n = +e.target.value; build(); };
+  function loadPreset(key) { const p = presets[key]; if (!p) return; m = p[0]; n = p[1]; vals = p[2]; inp = null; document.getElementById('m').value = m; document.getElementById('n').value = n; if (key === 'round') { document.getElementById('ar').value = '3'; document.getElementById('pp').checked = false; } build(); }
+  document.getElementById('preset').onchange = e => loadPreset(e.target.value);
+  const q = LA.param('preset', 'u'); loadPreset(presets[q] ? q : 'u');
+  if (LA.param('last')) { k = steps.length - 1; show(); }
+})();
+</script>
+</body>
+</html>

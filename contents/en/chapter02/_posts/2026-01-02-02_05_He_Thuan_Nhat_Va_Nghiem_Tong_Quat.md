@@ -121,9 +121,7 @@ The reason is exactly Theorem 3: the map $y \mapsto y'' + y$ is "linear" like $x
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): new "step-by-step Gaussian elimination" interactive (PLAN.md, Chapter 02). Could add a mode that shows Nul A and the shifted solution set in R^3. Self-contained HTML in interactives/chapter02/, no polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=hom" title="Interactive: homogeneous systems and the general solution" description="A homogeneous system always has the zero solution; general solution = particular solution + combination of Nul A vectors (Vietnamese UI)." height="680px" %}
 
 ## Exercises
 

@@ -143,11 +143,11 @@ Trừ phương trình đầu khỏi hai phương trình sau: $3a + b = 1$ và $8
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới "cách nhìn theo hàng và theo cột đồng bộ" (PLAN.md, Chương 02, bài 1). Chưa có trang tương ứng trong interactive_math/linear-algebra. HTML tự chứa trong interactives/chapter02/, không dùng polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter02/hang_cot.html" title="Minh hoạ: cách nhìn theo hàng và theo cột" description="Sửa hệ 2 × 2, kéo b: giao điểm hai đường thẳng (trái) và cách pha hai cột thành b (phải)." height="640px" %}
 
 <!-- TODO(reel): row-column-picture, "Một hệ phương trình, hai cách nhìn" (PLAN.md, Chương 02). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

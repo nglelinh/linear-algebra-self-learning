@@ -151,9 +151,7 @@ This is a homogeneous system of 3 equations in 4 unknowns. Elimination gives the
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): new "step-by-step Gaussian elimination" interactive (PLAN.md, Chapter 02 lessons 2, 3, 4). Self-contained HTML in interactives/chapter02/, no polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=u" title="Interactive: Gauss and Gauss–Jordan elimination" description="Forward elimination to echelon form, then on to reduced echelon form (Vietnamese UI)." height="680px" %}
 
 ## Exercises
 

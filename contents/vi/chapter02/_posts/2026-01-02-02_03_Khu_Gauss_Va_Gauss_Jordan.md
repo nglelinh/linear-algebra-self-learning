@@ -151,9 +151,7 @@ $$
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): Minh hoạ mới "khử Gauss từng bước" (PLAN.md, Chương 02 bài 2, 3, 4). HTML tự chứa trong interactives/chapter02/, không dùng polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=u" title="Minh hoạ: khử Gauss và Gauss–Jordan" description="Khử xuôi tới dạng bậc thang, rồi tiếp tục tới dạng bậc thang rút gọn." height="680px" %}
 
 ## Bài tập
 

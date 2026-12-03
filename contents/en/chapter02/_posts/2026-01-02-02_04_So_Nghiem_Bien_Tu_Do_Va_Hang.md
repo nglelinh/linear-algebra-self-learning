@@ -130,9 +130,7 @@ The coefficient matrix has rank 2 (equation $C$ follows from the other two), so 
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): new "step-by-step Gaussian elimination" interactive with presets for none/unique/infinitely many solutions (PLAN.md, Chapter 02 lesson 4). Self-contained HTML in interactives/chapter02/, no polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=inf" title="Interactive: number of solutions, free variables and rank" description="Pick the no-solution, unique or infinitely-many examples; see the rank and the general solution (Vietnamese UI)." height="680px" %}
 
 ## Exercises
 

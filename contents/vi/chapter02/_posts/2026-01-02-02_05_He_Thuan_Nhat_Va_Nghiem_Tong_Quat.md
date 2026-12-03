@@ -121,9 +121,7 @@ Lý do giống hệt Định lý 3: phép $y \mapsto y'' + y$ "tuyến tính" gi
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): Minh hoạ mới "khử Gauss từng bước" (PLAN.md, Chương 02). Có thể thêm chế độ hiện Nul A và tập nghiệm tịnh tiến trong R^3. HTML tự chứa trong interactives/chapter02/, không dùng polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=hom" title="Minh hoạ: hệ thuần nhất và nghiệm tổng quát" description="Hệ thuần nhất luôn có nghiệm 0; nghiệm tổng quát = nghiệm riêng + tổ hợp các vectơ của Nul A." height="680px" %}
 
 ## Bài tập
 

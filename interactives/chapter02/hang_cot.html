@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Cách nhìn theo hàng và theo cột</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+<style>.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}.two>div{min-width:0}.cap{font-size:.85rem;font-weight:600;margin:2px 6px}@media (max-width:600px){.two{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Hệ 2 × 2: cách nhìn theo hàng và theo cột</p>
+  <p class="la-sub">Sửa hệ số, kéo vectơ b (bên phải) hoặc kéo thanh trượt x, y. Hai hình luôn nói cùng một điều.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <h3>Ma trận mở rộng [A | b]</h3>
+      <div id="m"></div>
+      <div class="la-row"><select id="preset"><option value="">— ví dụ —</option><option value="1">Nghiệm duy nhất</option><option value="2">Vô nghiệm (song song)</option><option value="3">Vô số nghiệm (trùng nhau)</option></select></div>
+      <h3>Thử một cặp (x, y)</h3>
+      <div class="la-row"><label>x</label><input type="range" id="x" min="-4" max="4" step="0.1" value="0"><output id="x-o"></output></div>
+      <div class="la-row"><label>y</label><input type="range" id="y" min="-4" max="4" step="0.1" value="0"><output id="y-o"></output></div>
+      <div class="la-row"><button class="la-btn primary" id="solve">Đặt (x, y) = nghiệm</button></div>
+      <div class="la-readout" id="out"></div>
+    </div>
+    <div class="la-stage">
+      <div class="two"><div><div class="cap">Theo hàng: hai đường thẳng</div><canvas id="cr"></canvas></div>
+        <div><div class="cap">Theo cột: x·a₁ + y·a₂ = b</div><canvas id="cc"></canvas></div></div>
+      <div class="la-note">
+        <p><b>Theo hàng</b>: nghiệm là giao điểm của hai đường thẳng. Điểm tím là (x, y) đang thử.</p>
+        <p><b>Theo cột</b>: tìm cách pha x phần cột a₁ (đỏ) với y phần cột a₂ (xanh) để được b (đen). Khi a₁, a₂ cùng phương, chỉ những b nằm trên đường thẳng của chúng mới đạt được: tương ứng với hai đường thẳng song song hoặc trùng nhau bên trái.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C; let M = [[1, 2, 4], [3, -1, 5]], x = 0, y = 0;
+  const mi = LA.matInput(document.getElementById('m'), 2, 3, M, v => { M = v; update(); }, { sep: 2 });
+  const R = new LA.Plane(document.getElementById('cr'), { range: 5, aspect: 1, onDraw: drawR });
+  const K = new LA.Plane(document.getElementById('cc'), { range: 6, aspect: 1, onDraw: drawK });
+  K.handle(() => [M[0][2], M[1][2]], p => { M[0][2] = p[0]; M[1][2] = p[1]; mi.set(M); update(); }, C.ink);
+  const det = () => M[0][0] * M[1][1] - M[0][1] * M[1][0];
+  function lineOf(r) { const [a, b, c] = r; if (Math.abs(a) + Math.abs(b) < 1e-12) return null; const n2 = a * a + b * b; return { p: [a * c / n2, b * c / n2], d: [-b, a] }; }
+  function drawR(P) {
+    P.grid(1); [[M[0], C.u], [M[1], C.v]].forEach(([r, col]) => { const L = lineOf(r); if (L) P.line(L.p, L.d, col, 2.4); });
+    const D = det(); if (Math.abs(D) > 1e-9) { const s = sol(); P.dot(s, C.w, 6); }
+    P.dot([x, y], C.k, 5);
+  }
+  function drawK(P) {
+    P.grid(1); const a1 = [M[0][0], M[1][0]], a2 = [M[0][1], M[1][1]], b = [M[0][2], M[1][2]];
+    if (Math.abs(det()) < 1e-9) { const d = LA.norm(a1) > 1e-9 ? a1 : a2; if (LA.norm(d) > 1e-9) P.line([0, 0], d, 'rgba(123,92,207,.35)', 6); }
+    P.line([0, 0], a1, 'rgba(228,87,46,.18)', 1); P.line([0, 0], a2, 'rgba(46,134,222,.18)', 1);
+    const xa = LA.scale(x, a1); P.arrow([0, 0], xa, 'rgba(228,87,46,.55)', 'x·a₁', 4); P.arrow(xa, LA.add(xa, LA.scale(y, a2)), 'rgba(46,134,222,.55)', 'y·a₂', 4);
+    P.arrow([0, 0], a1, C.u, 'a₁'); P.arrow([0, 0], a2, C.v, 'a₂'); P.arrow([0, 0], b, C.ink, 'b', 2.4);
+  }
+  function sol() { const D = det(); return [(M[0][2] * M[1][1] - M[0][1] * M[1][2]) / D, (M[0][0] * M[1][2] - M[0][2] * M[1][0]) / D]; }
+  const eq = r => LA.f(r[0]) + 'x ' + (r[1] < 0 ? '− ' : '+ ') + LA.f(Math.abs(r[1])) + 'y = ' + LA.f(r[2]);
+  function update() {
+    const D = det(); let h = '(1) ' + eq(M[0]) + '<br>(2) ' + eq(M[1]) + '<br>det A = ' + LA.f(D) + '<br>';
+    if (Math.abs(D) > 1e-9) { const s = sol(); h += '<span class="la-ok">Nghiệm duy nhất</span> (x, y) = ' + LA.vec(s); }
+    else { const rk = (M[0][0] * M[1][2] - M[1][0] * M[0][2]) ** 2 + (M[0][1] * M[1][2] - M[1][1] * M[0][2]) ** 2 < 1e-12; h += rk ? '<span class="la-ok">Vô số nghiệm</span>: hai đường thẳng trùng nhau, b nằm trên đường của a₁, a₂.' : '<span class="la-bad">Vô nghiệm</span>: hai đường song song, b nằm ngoài span{a₁, a₂}.'; }
+    const r1 = M[0][0] * x + M[0][1] * y - M[0][2], r2 = M[1][0] * x + M[1][1] * y - M[1][2];
+    h += '<br>Với (x, y) = (' + LA.f(x, 1) + '; ' + LA.f(y, 1) + '): x·a₁ + y·a₂ = ' + LA.vec([M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y]) + '<br>sai lệch so với b: ' + LA.vec([r1, r2]);
+    document.getElementById('out').innerHTML = h; R.draw(); K.draw();
+  }
+  const sx = LA.slider('x', v => { x = v; update(); }, v => LA.f(v, 1)), sy = LA.slider('y', v => { y = v; update(); }, v => LA.f(v, 1));
+  document.getElementById('solve').onclick = () => { if (Math.abs(det()) < 1e-9) return; [x, y] = sol(); sx.value = x; sy.value = y; document.getElementById('x-o').textContent = LA.f(x, 1); document.getElementById('y-o').textContent = LA.f(y, 1); update(); };
+  const pre = { 1: [[1, 2, 4], [3, -1, 5]], 2: [[1, 2, 4], [2, 4, 3]], 3: [[1, 2, 4], [2, 4, 8]] };
+  document.getElementById('preset').onchange = e => { if (pre[e.target.value]) { M = pre[e.target.value].map(r => r.slice()); mi.set(M); update(); } };
+  update();
+})();
+</script>
+</body>
+</html>

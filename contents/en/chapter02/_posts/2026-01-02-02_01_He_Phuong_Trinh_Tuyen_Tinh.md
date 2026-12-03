@@ -143,11 +143,11 @@ Subtracting the first equation from the other two: $3a + b = 1$ and $8a + 2b = 4
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): build new "synchronised row and column pictures" (PLAN.md, Chapter 02, lesson 1). No matching page in interactive_math/linear-algebra. Self-contained HTML in interactives/chapter02/, no polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter02/hang_cot.html" title="Interactive: the row picture and the column picture" description="Edit a 2 × 2 system and drag b: the intersection of two lines (left) and mixing the two columns into b (right). Vietnamese UI." height="640px" %}
 
 <!-- TODO(reel): row-column-picture, "One system, two pictures" (PLAN.md, Chapter 02). Render on the Mac, embed under "### Short video: ...". -->
 
-The interactive and the video for this lesson are in preparation.
+The video for this lesson is in preparation.
 
 ## Exercises
 

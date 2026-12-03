@@ -130,9 +130,7 @@ Hạng của ma trận hệ số là 2 (phương trình $C$ là hệ quả của
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): Minh hoạ mới "khử Gauss từng bước" với bộ mẫu vô nghiệm/duy nhất/vô số nghiệm (PLAN.md, Chương 02 bài 4). HTML tự chứa trong interactives/chapter02/, không dùng polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=inf" title="Minh hoạ: số nghiệm, biến tự do và hạng" description="Chọn ví dụ vô nghiệm, nghiệm duy nhất, vô số nghiệm; xem hạng và nghiệm tổng quát." height="680px" %}
 
 ## Bài tập
 

@@ -111,9 +111,7 @@ Trong một mạch điện, định luật Kirchhoff cho một phương trình t
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới "khử Gauss từng bước trên ma trận mở rộng" (hiện phép biến đổi đang áp dụng, giữ phân số chính xác, có bộ mẫu vô nghiệm/duy nhất/vô số nghiệm), PLAN.md Chương 02 bài 2, 3, 4. HTML tự chứa trong interactives/chapter02/, không dùng polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=swap" title="Minh hoạ: khử Gauss từng bước" description="Bấm ▶ để thực hiện từng phép biến đổi sơ cấp trên hàng, với phân số chính xác." height="680px" %}
 
 ## Bài tập
 

@@ -111,9 +111,7 @@ In an electric circuit, Kirchhoff's laws give one linear equation at each node a
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): build new "step-by-step Gaussian elimination on the augmented matrix" (shows the current operation, keeps exact fractions, presets for none/unique/infinitely many), PLAN.md Chapter 02 lessons 2, 3, 4. Self-contained HTML in interactives/chapter02/, no polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=swap" title="Interactive: Gaussian elimination step by step" description="Press ▶ to apply one elementary row operation at a time, with exact fractions (Vietnamese UI)." height="680px" %}
 
 ## Exercises
 

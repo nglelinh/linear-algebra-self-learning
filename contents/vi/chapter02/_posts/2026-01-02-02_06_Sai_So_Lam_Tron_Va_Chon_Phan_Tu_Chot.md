@@ -97,11 +97,11 @@ Phần mềm phần tử hữu hạn (tính độ bền cầu, khung nhà, cánh
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): không có trang tương ứng trong interactive_math; có thể thêm chế độ "số chữ số có nghĩa" vào Minh hoạ khử Gauss từng bước (PLAN.md, Chương 02). -->
+{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=round" title="Minh hoạ: sai số làm tròn và chọn phần tử chốt" description="Làm tròn 3 chữ số với chốt 0,0001 cho nghiệm sai; bật “chọn phần tử chốt lớn nhất” để sửa." height="680px" %}
 
 <!-- TODO(reel): pivot-rounding, "Phần tử chốt nhỏ làm mất độ chính xác" (PLAN.md, Chương 02; Đợt 6, làm khi có thời gian). -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

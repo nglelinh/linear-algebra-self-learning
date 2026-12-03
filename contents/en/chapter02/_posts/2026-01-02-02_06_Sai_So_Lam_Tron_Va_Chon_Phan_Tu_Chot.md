@@ -97,11 +97,11 @@ Finite-element software (for the strength of bridges, building frames, aircraft 
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): no matching page in interactive_math; could add a "significant digits" mode to the step-by-step Gaussian elimination interactive (PLAN.md, Chapter 02). -->
+{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=round" title="Interactive: rounding error and pivoting" description="Rounding to 3 digits with the pivot 0.0001 gives a wrong answer; turn on partial pivoting to fix it (Vietnamese UI)." height="680px" %}
 
 <!-- TODO(reel): pivot-rounding, "A small pivot destroys accuracy" (PLAN.md, Chapter 02; batch 6, when time allows). -->
 
-The interactive and the video for this lesson are in preparation.
+The video for this lesson is in preparation.
 
 ## Exercises
 
