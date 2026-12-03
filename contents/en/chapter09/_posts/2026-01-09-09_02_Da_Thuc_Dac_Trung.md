@@ -1,0 +1,145 @@
+---
+layout: post
+title: "The Characteristic Polynomial"
+chapter: '09'
+order: 2
+owner: Nguyen Le Linh
+lang: en
+categories:
+- chapter09
+lesson_type: required
+excerpt: "Eigenvalues are the roots of det(A − λI) = 0; their sum is the trace and their product the determinant."
+---
+
+<div class="textbook-objectives" markdown="1">
+
+**Learning objectives.** After this lesson, you should be able to:
+
+- form the characteristic polynomial $\det(A - \lambda I)$ and find the eigenvalues of $2 \times 2$ and $3 \times 3$ matrices;
+- find eigenvectors by solving $(A - \lambda I)v = 0$;
+- use $\operatorname{tr} A = \sum \lambda_i$ and $\det A = \prod \lambda_i$ to check results.
+
+</div>
+
+## A motivating example
+
+In Lesson 09-01 we were *given* eigenvectors and checked them. But for $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$, how do we *find* them? Theorem 1 of Lesson 09-01 turns the geometric question into an equation: $\lambda$ is an eigenvalue exactly when $\det(A - \lambda I) = 0$. Here
+
+$$
+\det\begin{bmatrix} 4 - \lambda & 1 \\ 2 & 3 - \lambda \end{bmatrix} = (4 - \lambda)(3 - \lambda) - 2 = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2).
+$$
+
+The eigenvalues are $5$ and $2$. One quadratic equation replaces searching through every direction in the plane.
+
+## The characteristic polynomial
+
+<div class="textbook-definition" markdown="1">
+**Definition 1 (Characteristic polynomial).** The *characteristic polynomial* of an $n \times n$ matrix $A$ is
+
+$$
+p_A(\lambda) = \det(A - \lambda I).
+$$
+
+It is a polynomial of degree $n$ in $\lambda$, and the eigenvalues of $A$ are the roots of the *characteristic equation* $p_A(\lambda) = 0$.
+</div>
+
+Expanding the determinant, each term is a product of $n$ entries, each of the form $a_{ij}$ or $a_{ii} - \lambda$, so $p_A$ has degree $n$ with leading coefficient $(-1)^n$. Hence an $n \times n$ matrix has at most $n$ eigenvalues; by the fundamental theorem of algebra (Lesson 00-02), it has exactly $n$ complex eigenvalues counted with multiplicity.
+
+**Procedure for eigenvalues and eigenvectors.**
+
+1. Compute $p_A(\lambda) = \det(A - \lambda I)$ and solve $p_A(\lambda) = 0$.
+2. For each eigenvalue $\lambda$, solve the homogeneous system $(A - \lambda I)v = 0$ by elimination.
+
+<div class="textbook-example" markdown="1">
+**Example 1 (continuing the motivating example).** For $\lambda = 5$: $A - 5I = \begin{bmatrix} -1 & 1 \\ 2 & -2 \end{bmatrix}$, the second row is $-2$ times the first, and the solutions satisfy $v_1 = v_2$: eigenvector $(1, 1)$. For $\lambda = 2$: $A - 2I = \begin{bmatrix} 2 & 1 \\ 2 & 1 \end{bmatrix}$, solutions $2v_1 + v_2 = 0$: eigenvector $(1, -2)$. Check: $A(1, -2) = (2, -4) = 2(1, -2)$.
+</div>
+
+Remark: in step 2, the matrix $A - \lambda I$ *must* be singular. If elimination gives only $v = 0$, the eigenvalue was computed wrongly.
+
+## Trace and determinant
+
+<div class="textbook-theorem" markdown="1">
+**Theorem 1.** If $\lambda_1, \dots, \lambda_n$ are the (complex, with multiplicity) eigenvalues of $A$, then
+
+$$
+\lambda_1 + \dots + \lambda_n = \operatorname{tr} A = a_{11} + \dots + a_{nn}, \qquad \lambda_1 \lambda_2 \cdots \lambda_n = \det A.
+$$
+
+For a $2 \times 2$ matrix: $p_A(\lambda) = \lambda^2 - (\operatorname{tr} A)\lambda + \det A$.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Proof (sketch).** Write $p_A(\lambda) = (\lambda_1 - \lambda)\cdots(\lambda_n - \lambda)$. Setting $\lambda = 0$: $\det A = p_A(0) = \lambda_1 \cdots \lambda_n$. The coefficient of $\lambda^{n-1}$ on the right is $(-1)^{n-1}\sum \lambda_i$. In the expansion of $\det(A - \lambda I)$, only the diagonal product $\prod(a_{ii} - \lambda)$ contributes to $\lambda^{n-1}$ (every other term misses at least two diagonal entries), with coefficient $(-1)^{n-1}\sum a_{ii}$.
+</div>
+
+Check on Example 1: $5 + 2 = 7 = 4 + 3$ and $5 \cdot 2 = 10 = 12 - 2$. Consequence: $A$ is invertible exactly when $0$ is not an eigenvalue.
+
+<div class="textbook-example" markdown="1">
+**Example 2 (a $3 \times 3$ matrix).** Let $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$. Instead of expanding, observe that $A = I + J$ where $J$ is the all-ones matrix. Then $J(1,1,1) = 3(1,1,1)$, and $J$ has rank 1, so $Jv = 0$ for every $v$ in the plane $v_1 + v_2 + v_3 = 0$. So the eigenvalues of $A$ are $1 + 3 = 4$ (vector $(1,1,1)$) and $1 + 0 = 1$ (the two-dimensional plane $v_1 + v_2 + v_3 = 0$). The characteristic polynomial is $p_A(\lambda) = -(\lambda - 4)(\lambda - 1)^2$. Check: $4 + 1 + 1 = 6 = \operatorname{tr} A$ and $4 \cdot 1 \cdot 1 = 4 = \det A$.
+</div>
+
+## Application: vibration frequencies
+
+Two masses connected to each other and to two walls by three identical springs vibrate according to $x'' = -Kx$ with $K = \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}$ (in suitable units). Looking for solutions $x = v\cos(\omega t)$ leads to $Kv = \omega^2 v$: squared frequencies are eigenvalues of $K$. The characteristic polynomial $\lambda^2 - 4\lambda + 3$ gives $\lambda = 1$ and $3$: two *normal modes*, one with the masses moving together ($v = (1, 1)$, $\omega = 1$) and one with them moving opposite ($v = (1, -1)$, $\omega = \sqrt{3}$). Engineers compute such eigenvalues so that bridges and buildings do not resonate with wind or earthquakes.
+
+## Interactive (Minh hoạ)
+
+<!-- TODO(Minh hoạ): reuse linear-algebra/eigenvalues_eigenvectors.html (matrix presets) for lesson 2 (PLAN.md, Chapter 09); check that it does not load polyfill.io. -->
+
+The interactive for this lesson is in preparation.
+
+## Exercises
+
+**Exercise 1.** Find the eigenvalues and eigenvectors of $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$.
+
+<details>
+<summary>Answer</summary>
+
+$p(\lambda) = \lambda^2 - 2\lambda - 3 = (\lambda - 3)(\lambda + 1)$. $\lambda = 3$: $(1, 1)$; $\lambda = -1$: $(1, -1)$.
+
+</details>
+
+**Exercise 2.** Find the eigenvalues and eigenvectors of $A = \begin{bmatrix} 1 & 2 & 0 \\ 0 & 3 & 0 \\ 2 & -4 & 2 \end{bmatrix}$.
+
+<details>
+<summary>Answer</summary>
+
+Expanding along column 3: $p(\lambda) = (2 - \lambda)\left[(1 - \lambda)(3 - \lambda)\right]$, so $\lambda = 1, 2, 3$. Eigenvectors: $\lambda = 1$: $(1, 0, -2)$; $\lambda = 2$: $(0, 0, 1)$; $\lambda = 3$: $(1, 1, -2)$. Trace check: $1 + 2 + 3 = 6 = 1 + 3 + 2$.
+
+</details>
+
+**Exercise 3.** A $2 \times 2$ matrix has trace $6$ and determinant $8$. Find its eigenvalues.
+
+<details>
+<summary>Answer</summary>
+
+$\lambda^2 - 6\lambda + 8 = 0$, so $\lambda = 2$ and $4$.
+
+</details>
+
+**Exercise 4.** Prove: if $A^2 = 0$, every eigenvalue of $A$ is $0$. Give an example of such an $A \ne 0$.
+
+<details>
+<summary>Answer</summary>
+
+If $Av = \lambda v$, $v \ne 0$, then $0 = A^2v = \lambda^2v$, so $\lambda = 0$. Example: $A = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$.
+
+</details>
+
+**Exercise 5 (advanced).** Prove that similar matrices $B = P^{-1}AP$ have the same characteristic polynomial.
+
+<details>
+<summary>Answer</summary>
+
+$B - \lambda I = P^{-1}(A - \lambda I)P$, so $\det(B - \lambda I) = \det(P^{-1})\det(A - \lambda I)\det P = \det(A - \lambda I)$. So eigenvalues, trace and determinant belong to the linear map, independent of the basis (Lesson 06-05).
+
+</details>
+
+## Summary
+
+<div class="content-box summary-box textbook-block" markdown="1">
+- The characteristic polynomial $p_A(\lambda) = \det(A - \lambda I)$ has degree $n$; its roots are the eigenvalues.
+- Eigenvectors: solve $(A - \lambda I)v = 0$; this matrix must be singular.
+- $\sum \lambda_i = \operatorname{tr} A$, $\prod \lambda_i = \det A$; for $2 \times 2$: $p_A(\lambda) = \lambda^2 - (\operatorname{tr} A)\lambda + \det A$.
+- Similar matrices have the same characteristic polynomial.
+</div>
