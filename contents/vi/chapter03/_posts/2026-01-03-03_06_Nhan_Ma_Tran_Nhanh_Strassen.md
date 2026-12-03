@@ -101,9 +101,9 @@ Câu hỏi "cần bao nhiêu phép nhân" vẫn là bài toán mở. Số mũ t�
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): nhúng interactive_math/linear-algebra/strassen_algorithm_illustration.html và cannon_algorithm_illustration.html (đã có tiếng Việt, PLAN.md Chương 03 bài 6) sau khi chép vào interactives/chapter03/; kiểm tra không gọi polyfill.io trước khi nhúng. -->
+{% include interactive-frame.html path="interactives/chapter03/strassen.html" title="Minh hoạ: thuật toán Strassen" description="Bảy phép nhân khối thay cho tám, và so sánh số phép tính theo n." height="760px" %}
 
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter03/cannon.html" title="Minh hoạ: thuật toán Cannon nhân ma trận song song" description="Các khối của A dịch trái, khối của B dịch lên trên lưới bộ xử lý." height="760px" %}
 
 ## Bài tập
 

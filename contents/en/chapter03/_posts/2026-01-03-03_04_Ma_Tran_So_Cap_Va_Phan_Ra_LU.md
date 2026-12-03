@@ -120,9 +120,7 @@ Back to the opening example with $n = 1000$ and 50 load cases. Separate eliminat
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): build new "step-by-step LU factorization" (PLAN.md, Chapter 03 lesson 4). Self-contained HTML in interactives/chapter03/, no polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter03/phan_ra_lu.html" title="Interactive: LU factorization step by step" description="Each elimination step writes its multiplier into L; at the end L·U = A is checked (Vietnamese UI)." height="560px" %}
 
 ## Exercises
 

@@ -126,11 +126,13 @@ Một mạng nơ-ron tuyến tính hai lớp tính $y = W_2 (W_1 x)$. Theo Đị
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): nhúng interactive_math/linear-algebra/matrix_transformations.html (hợp phép biến đổi) sau khi chép vào interactives/chapter03/ và Việt hoá; kiểm tra không gọi polyfill.io. Xây mới: "bốn cách nhìn của AB" (tô màu phần tử, cột, hàng, tích ngoài), PLAN.md Chương 03 bài 2. -->
+{% include interactive-frame.html path="interactives/chapter03/phep_toan_ma_tran.html?mode=mul" title="Minh hoạ: bốn cách nhìn phép nhân ma trận" description="Chọn cách nhìn: hàng · cột, theo cột, theo hàng, hay tổng các tích cột × hàng." height="560px" %}
+
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=compose" title="Minh hoạ: nhân ma trận là hợp hai phép biến đổi" description="Thực hiện B rồi A trên mặt phẳng; so sánh AB và BA." height="640px" %}
 
 <!-- TODO(reel): composition-grid, "Nhân ma trận là hợp các phép biến đổi" (PLAN.md, Chương 03). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

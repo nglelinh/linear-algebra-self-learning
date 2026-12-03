@@ -37,3 +37,4 @@ table.la-tbl td.piv{background:#ffe9a8;font-weight:700}
 table.la-tbl td.hl{background:#dbeafe}
 table.la-tbl td.zero{color:#9aa3b2}
 table.la-tbl td.sep{border-left:2px solid #555}
+.la-panel select{max-width:100%}

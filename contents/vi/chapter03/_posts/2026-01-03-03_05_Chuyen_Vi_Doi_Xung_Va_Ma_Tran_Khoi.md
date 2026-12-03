@@ -128,9 +128,7 @@ Ma trận khối cũng là cách các thư viện nhân ma trận lớn: chia th
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): nhúng interactive_math/linear-algebra/matrix_illustration.html (phần chuyển vị) sau khi chép vào interactives/chapter03/ và Việt hoá; kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter03/phep_toan_ma_tran.html?mode=T" title="Minh hoạ: chuyển vị và ma trận đối xứng" description="Bấm một ô của A để xem nó đi đâu trong Aᵀ; thẻ A + Aᵀ cho một ma trận đối xứng." height="560px" %}
 
 ## Bài tập
 

@@ -101,9 +101,9 @@ The question "how many multiplications are needed" is still open. The best known
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): embed interactive_math/linear-algebra/strassen_algorithm_illustration.html and cannon_algorithm_illustration.html (already in Vietnamese, PLAN.md Chapter 03 lesson 6) after copying them into interactives/chapter03/; check that they do not load polyfill.io before embedding. -->
+{% include interactive-frame.html path="interactives/chapter03/strassen.html" title="Interactive: Strassen's algorithm" description="Seven block products instead of eight, and operation counts as n grows (Vietnamese UI)." height="760px" %}
 
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter03/cannon.html" title="Interactive: Cannon's parallel matrix multiplication" description="Blocks of A shift left and blocks of B shift up on a processor grid (Vietnamese UI)." height="760px" %}
 
 ## Exercises
 

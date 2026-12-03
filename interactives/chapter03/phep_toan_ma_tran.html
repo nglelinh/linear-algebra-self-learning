@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Các phép toán trên ma trận</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+<style>
+.eq{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.eq .sym{font-size:1.3rem;font-weight:600;color:#5f6b7a}
+.mx{display:inline-block;border-left:2px solid #1f2430;border-right:2px solid #1f2430;border-radius:4px;padding:2px 4px}
+.mx table{border-collapse:collapse}.mx td{padding:5px 9px;text-align:center;min-width:40px;font-variant-numeric:tabular-nums;border-radius:4px;cursor:default}
+.mx td.r{background:#ffe1d6}.mx td.c{background:#dbeafe}.mx td.rc{background:#c9f0dd;font-weight:700}
+.mx .nm{font-size:.8rem;color:#5f6b7a;text-align:center}
+#res td{cursor:pointer}
+</style>
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Các phép toán trên ma trận</p>
+  <p class="la-sub">Sửa các số trong A, B. Với phép nhân, di chuột (hoặc chạm) vào một ô của kết quả để xem nó được tính ra sao.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-tabs" id="tabs"><button data-mode="add">A + B</button><button data-mode="scale">k·A</button><button data-mode="T">Aᵀ</button><button data-mode="mul">A·B</button><button data-mode="sym">A + Aᵀ</button></div>
+      <div class="la-row"><label>A: cỡ</label><select id="am"><option>1</option><option selected>2</option><option>3</option></select>×<select id="an"><option>1</option><option>2</option><option selected>3</option></select></div>
+      <div id="A"></div>
+      <div id="bwrap"><div class="la-row"><label>B: cỡ</label><select id="bm"><option>1</option><option>2</option><option selected>3</option></select>×<select id="bn"><option>1</option><option selected>2</option><option>3</option></select></div><div id="B"></div></div>
+      <div class="la-row" id="krow"><label>k</label><input type="range" id="k" min="-3" max="3" step="0.5" value="2"><output id="k-o"></output></div>
+      <div class="la-row" id="vrow"><label>Cách nhìn</label><select id="view"><option value="e">Từng phần tử: hàng · cột</option><option value="c">Theo cột: cột j của AB = A·(cột j của B)</option><option value="r">Theo hàng: hàng i của AB = (hàng i của A)·B</option><option value="o">Tổng các tích cột × hàng</option></select></div>
+    </div>
+    <div class="la-stage" style="padding:12px">
+      <div class="eq" id="eq"></div>
+      <div class="la-readout" id="out"></div>
+      <div class="la-note" id="note"></div>
+    </div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  let A = [[1, 2, 0], [-1, 3, 1]], B = [[2, 1], [0, -1], [1, 4]], k = 2, mode = 'mul', sel = [0, 0], view = 'e';
+  const g = id => document.getElementById(id), f = LA.f;
+  const resize = (M, m, n) => Array.from({ length: m }, (_, i) => Array.from({ length: n }, (_, j) => (M[i] && M[i][j] !== undefined ? M[i][j] : 0)));
+  let mA, mB;
+  function inputs() { mA = LA.matInput(g('A'), A.length, A[0].length, A, v => { A = v; render(); }); mB = LA.matInput(g('B'), B.length, B[0].length, B, v => { B = v; render(); }); }
+  function mx(M, name, cls, id) { let h = '<div class="mx"' + (id ? ' id="' + id + '"' : '') + '><table>'; M.forEach((r, i) => { h += '<tr>'; r.forEach((x, j) => { h += '<td data-i="' + i + '" data-j="' + j + '" class="' + (cls ? cls(i, j) : '') + '">' + f(x) + '</td>'; }); h += '</tr>'; }); return h + '</table></div>' + (name ? '<div class="nm">' + name + '</div>' : ''); }
+  const wrap = (s, n) => '<div>' + s + '</div>';
+  const T = M => M[0].map((_, j) => M.map(r => r[j]));
+  function render() {
+    const m = A.length, n = A[0].length; let eq = '', out = '', note = '';
+    if (mode === 'add') {
+      if (B.length !== m || B[0].length !== n) { eq = wrap(mx(A, 'A')) + '<span class="sym">+</span>' + wrap(mx(B, 'B')); out = '<span class="la-bad">Không cộng được</span>: A cỡ ' + m + '×' + n + ', B cỡ ' + B.length + '×' + B[0].length + '. Hai ma trận phải cùng cỡ.'; }
+      else { const S = A.map((r, i) => r.map((x, j) => x + B[i][j])); const c = (i, j) => (i === sel[0] && j === sel[1] ? 'rc' : ''); eq = wrap(mx(A, 'A', c)) + '<span class="sym">+</span>' + wrap(mx(B, 'B', c)) + '<span class="sym">=</span>' + wrap(mx(S, 'A + B', c, 'res')); const [i, j] = sel; out = 'Phần tử (' + (i + 1) + ', ' + (j + 1) + '): ' + f(A[i][j]) + ' + ' + f(B[i][j]) + ' = ' + f(S[i][j]); }
+      note = '<p>Cộng hai ma trận cùng cỡ: cộng từng cặp phần tử ở cùng vị trí. Phép cộng giao hoán và kết hợp, giống cộng vectơ.</p>';
+    }
+    if (mode === 'scale') { const S = A.map(r => r.map(x => k * x)); eq = '<span class="sym">' + f(k) + ' ·</span>' + wrap(mx(A, 'A')) + '<span class="sym">=</span>' + wrap(mx(S, 'k·A')); note = '<p>Nhân ma trận với số k: nhân mọi phần tử với k.</p>'; }
+    if (mode === 'T' || mode === 'sym') {
+      const At = T(A), c1 = (i, j) => (i === sel[0] && j === sel[1] ? 'rc' : ''), c2 = (i, j) => (i === sel[1] && j === sel[0] ? 'rc' : '');
+      if (mode === 'T') { eq = wrap(mx(A, 'A (' + m + '×' + n + ')', c1, 'res')) + '<span class="sym">→</span>' + wrap(mx(At, 'Aᵀ (' + n + '×' + m + ')', c2)); out = 'Phần tử (' + (sel[0] + 1) + ', ' + (sel[1] + 1) + ') của A trở thành phần tử (' + (sel[1] + 1) + ', ' + (sel[0] + 1) + ') của Aᵀ. Hàng i của A thành cột i của Aᵀ.'; note = '<p>Chuyển vị: lật ma trận qua đường chéo chính. (Aᵀ)ᵀ = A, (A + B)ᵀ = Aᵀ + Bᵀ, (AB)ᵀ = BᵀAᵀ (đổi thứ tự).</p><p>Bấm vào một ô của A để xem nó đi đâu.</p>'; }
+      else { if (m !== n) { eq = wrap(mx(A, 'A')); out = '<span class="bad la-bad">Cần A vuông</span> để A + Aᵀ có nghĩa. Đổi cỡ A thành 2×2 hoặc 3×3.'; } else { const S = A.map((r, i) => r.map((x, j) => x + A[j][i])); eq = wrap(mx(A, 'A', c1, 'res')) + '<span class="sym">+</span>' + wrap(mx(At, 'Aᵀ', c1)) + '<span class="sym">=</span>' + wrap(mx(S, 'A + Aᵀ', (i, j) => (i === sel[0] && j === sel[1]) || (i === sel[1] && j === sel[0]) ? 'rc' : '')); out = 'A + Aᵀ luôn đối xứng: phần tử (i, j) và (j, i) bằng nhau = ' + f(S[sel[0]][sel[1]]) + '.'; } note = '<p>Ma trận đối xứng thoả Sᵀ = S. Với mọi A vuông, A + Aᵀ đối xứng; với mọi A (cỡ bất kỳ), AᵀA cũng đối xứng.</p>'; }
+    }
+    if (mode === 'mul') {
+      const p = B[0].length;
+      if (B.length !== n) { eq = wrap(mx(A, 'A (' + m + '×' + n + ')')) + '<span class="sym">·</span>' + wrap(mx(B, 'B (' + B.length + '×' + p + ')')); out = '<span class="la-bad">Không nhân được</span>: số cột của A (' + n + ') phải bằng số hàng của B (' + B.length + ').'; }
+      else {
+        const Pm = LA.matMul(A, B); sel = [Math.min(sel[0], m - 1), Math.min(sel[1], p - 1)]; const [i, j] = sel;
+        let cA = () => '', cB = () => '', cP = (a, b) => (a === i && b === j ? 'rc' : '');
+        if (view === 'e') { cA = (a) => (a === i ? 'r' : ''); cB = (a, b) => (b === j ? 'c' : ''); out = '(AB)<sub>' + (i + 1) + (j + 1) + '</sub> = ' + A[i].map((x, t) => f(x) + '·' + f(B[t][j])).join(' + ') + ' = <b>' + f(Pm[i][j]) + '</b>'; }
+        if (view === 'c') { cB = (a, b) => (b === j ? 'c' : ''); cP = (a, b) => (b === j ? 'rc' : ''); out = 'Cột ' + (j + 1) + ' của AB = A·' + LA.vec(B.map(r => r[j])) + ' = ' + B.map((r, t) => f(r[j]) + '·(cột ' + (t + 1) + ' của A)').join(' + ') + ' = ' + LA.vec(Pm.map(r => r[j])); }
+        if (view === 'r') { cA = (a) => (a === i ? 'r' : ''); cP = (a) => (a === i ? 'rc' : ''); out = 'Hàng ' + (i + 1) + ' của AB = ' + LA.vec(A[i]) + '·B = ' + A[i].map((x, t) => f(x) + '·(hàng ' + (t + 1) + ' của B)').join(' + ') + ' = ' + LA.vec(Pm[i]); }
+        if (view === 'o') { const t = sel[1] % n; cA = (a, b) => (b === t ? 'c' : ''); cB = (a) => (a === t ? 'r' : ''); cP = () => ''; out = 'AB = ' + Array.from({ length: n }, (_, s) => '(cột ' + (s + 1) + ' của A)(hàng ' + (s + 1) + ' của B)').join(' + ') + '<br>Đang tô số hạng thứ ' + (t + 1) + ': ' + LA.vec(A.map(r => r[t])) + ' × ' + LA.vec(B[t]) + ' cho ma trận hạng 1 ' + JSON.stringify(A.map(r => B[t].map(y => +(r[t] * y).toFixed(2)))).replace(/,/g, ' ').replace(/\] \[/g, '; ') + '. Bấm ô khác của AB để đổi số hạng.'; }
+        eq = wrap(mx(A, 'A (' + m + '×' + n + ')', cA)) + '<span class="sym">·</span>' + wrap(mx(B, 'B (' + n + '×' + p + ')', cB)) + '<span class="sym">=</span>' + wrap(mx(Pm, 'AB (' + m + '×' + p + ')', cP, 'res'));
+        if (m === p && n === m) { const BA = LA.matMul(B, A); out += '<br>BA ' + (JSON.stringify(BA) === JSON.stringify(Pm) ? '= AB ở ví dụ này' : '≠ AB: phép nhân ma trận không giao hoán'); }
+      }
+      note = '<p>(m×n)·(n×p) cho ma trận m×p. Phần tử (i, j) là tích vô hướng của hàng i của A với cột j của B. Đổi "Cách nhìn" để thấy cùng một tích theo cột, theo hàng, hay là tổng của các ma trận hạng 1.</p>';
+    }
+    g('eq').innerHTML = eq; g('out').innerHTML = out; g('note').innerHTML = note;
+    const R = g('res'); if (R) R.querySelectorAll('td').forEach(td => { const pick = () => { sel = [+td.dataset.i, +td.dataset.j]; render(); }; td.onmouseenter = pick; td.onclick = pick; });
+  }
+  ['am', 'an'].forEach(id => g(id).onchange = () => { A = resize(A, +g('am').value, +g('an').value); sel = [0, 0]; inputs(); render(); });
+  ['bm', 'bn'].forEach(id => g(id).onchange = () => { B = resize(B, +g('bm').value, +g('bn').value); sel = [0, 0]; inputs(); render(); });
+  g('view').onchange = e => { view = e.target.value; render(); };
+  LA.slider('k', v => { k = v; render(); }, v => LA.f(v, 1));
+  inputs();
+  LA.tabs(g('tabs'), LA.param('mode', 'mul'), md => { mode = md; g('bwrap').style.display = md === 'add' || md === 'mul' ? '' : 'none'; g('krow').style.display = md === 'scale' ? '' : 'none'; g('vrow').style.display = md === 'mul' ? '' : 'none';
+    if (md === 'add' && (B.length !== A.length || B[0].length !== A[0].length)) { B = resize([[3, -1, 2], [0, 1, 1]], A.length, A[0].length); g('bm').value = A.length; g('bn').value = A[0].length; inputs(); }
+    if (md === 'sym' && A.length !== A[0].length) { A = [[1, 2, 0], [-1, 3, 1], [4, 0, 2]]; g('am').value = 3; g('an').value = 3; inputs(); }
+    render(); });
+  if (LA.param('view')) { view = LA.param('view'); g('view').value = view; render(); }
+})();
+</script>
+</body>
+</html>

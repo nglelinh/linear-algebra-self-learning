@@ -137,9 +137,7 @@ Các hệ thống gợi ý phim dùng cùng ý tưởng ở quy mô lớn: ma tr
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): nhúng interactive_math/linear-algebra/matrix_illustration.html (phép toán, chuyển vị) sau khi chép vào interactives/chapter03/ và Việt hoá; kiểm tra trang không gọi polyfill.io trước khi nhúng. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter03/phep_toan_ma_tran.html?mode=add" title="Minh hoạ: các phép toán trên ma trận" description="Sửa A, B; chọn A + B, k·A, Aᵀ hoặc A·B và di chuột vào ô kết quả." height="560px" %}
 
 ## Bài tập
 

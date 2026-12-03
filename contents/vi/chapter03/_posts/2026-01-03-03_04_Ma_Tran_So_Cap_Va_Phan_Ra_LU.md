@@ -120,9 +120,7 @@ Quay lại ví dụ mở đầu với $n = 1000$ và 50 trường hợp tải. K
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới "phân rã LU từng bước" (PLAN.md, Chương 03 bài 4). HTML tự chứa trong interactives/chapter03/, không dùng polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter03/phan_ra_lu.html" title="Minh hoạ: phân rã LU từng bước" description="Mỗi bước khử ghi hệ số vào L; cuối cùng kiểm tra L·U = A." height="560px" %}
 
 ## Bài tập
 

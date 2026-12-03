@@ -149,11 +149,11 @@ Khoá chỉ dùng được khi $ad - bc$ khả nghịch modulo 26, tức nguyên
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): chưa có trang riêng trong interactive_math cho nghịch đảo; có thể dùng matrix_transformations.html (chế độ Custom, đối chiếu A và A^-1) sau khi chép vào interactives/chapter03/ và Việt hoá; kiểm tra không gọi polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=inverse" title="Minh hoạ: ma trận nghịch đảo đưa lưới về chỗ cũ" description="Kéo t để thấy A⁻¹ đưa lưới của A về lưới ô vuông; thử ma trận suy biến." height="640px" %}
 
 <!-- TODO(reel): inverse-rewind, "Nghịch đảo là chạy phim ngược" (PLAN.md, Chương 03). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minh hoạ: Thuật toán Cannon nhân ma trận song song</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <script src="../assets/math-simple.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .control-group label {
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        .control-group input, .control-group select {
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        .matrix-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .matrix-panel {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+        }
+        .matrix-panel h3 {
+            margin-top: 0;
+            color: #ffd700;
+            text-align: center;
+        }
+        .matrix-grid {
+            display: grid;
+            gap: 5px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+        .matrix-cell {
+            width: 60px;
+            height: 60px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .matrix-cell.active {
+            background: rgba(76, 175, 80, 0.5);
+            border-color: #4CAF50;
+            transform: scale(1.1);
+        }
+        .matrix-cell.computing {
+            background: rgba(255, 152, 0, 0.5);
+            border-color: #FF9800;
+            animation: pulse 1s infinite;
+        }
+        .matrix-cell.moving {
+            background: rgba(33, 150, 243, 0.5);
+            border-color: #2196F3;
+            animation: slide 0.5s ease-in-out;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+            100% { transform: translateX(0); }
+        }
+        .info-panel {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .info-panel h3 {
+            margin-top: 0;
+            color: #ffd700;
+        }
+        .algorithm-steps {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .algorithm-steps h3 {
+            margin-top: 0;
+            color: #ffd700;
+        }
+        .step-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border-left: 4px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .step-item.active {
+            border-left-color: #4CAF50;
+            background: rgba(76, 175, 80, 0.2);
+        }
+        .performance-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .metric-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .metric-item strong {
+            color: #ffd700;
+        }
+        button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .communication-lines {
+            position: relative;
+            height: 100px;
+            margin: 20px 0;
+        }
+        .comm-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, #4CAF50, #2196F3);
+            animation: flow 2s infinite;
+        }
+        @keyframes flow {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        .result-matrix {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .result-matrix h3 {
+            margin-top: 0;
+            color: #ffd700;
+            text-align: center;
+        }
+    </style>
+
+
+
+
+
+</head>
+<body>
+    <div class="container">
+        <h1>🧮 Thuật toán Cannon nhân ma trận song song</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Hàng nghìn GPU chia nhau nhân ma trận khổng lồ như thế nào?</h3>
+    <p>Huấn luyện LLM đòi hỏi nhân các ma trận kích thước hàng chục nghìn chiều. Thuật toán Cannon tổ chức các bộ xử lý thành lưới 2D và dịch vòng các khối ma trận theo nhịp đồng hồ để giảm tối đa chi phí truyền dữ liệu giữa các chip.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: Phép toán Ma trận → <strong>Trọng tâm: Nhân ma trận song song (Thuật toán Cannon)</strong> → Mở rộng: <a href="strassen.html">Thuật toán Strassen</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Lưới $2\times 2$ bộ xử lý cho ma trận $4\times 4$</h3>
+    <p>1. Bước căn chỉnh ban đầu (Initial Skew): hàng $i$ của $A$ dịch trái $i$ ô, cột $j$ của $B$ dịch lên $j$ ô.<br>2. Sau mỗi bước nhân tích lũy $C_{ij} \mathrel{+}= A_{ij} B_{ij}$, dịch trái $A$ đi 1 và dịch lên $B$ đi 1 — chỉ cần đúng $p = 2$ nhịp đồng hồ là hoàn tất!</p>
+  </div>
+</section>
+
+        
+        <div class="info-panel">
+            <h3>📚 Giới thiệu về Cannon's Algorithm</h3>
+            <p>
+                <strong>Thuật toán Cannon</strong> là một thuật toán song song để nhân hai ma trận n×n sử dụng p processors 
+                được sắp xếp trong lưới √p × √p. Thuật toán này tối ưu hóa việc di chuyển dữ liệu và tính toán.
+            </p>
+            <p>
+                <strong>Ý tưởng chính:</strong> Sử dụng phép dịch chuyển dữ liệu thông minh để giảm communication overhead 
+                và tối ưu hóa locality của dữ liệu.
+            </p>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="matrix-size">Kích thước ma trận:</label>
+                <select id="matrix-size">
+                    <option value="4">4×4 (2×2 bộ xử lý)</option>
+                    <option value="6">6×6 (2×3 bộ xử lý)</option>
+                    <option value="8">8×8 (2×4 bộ xử lý)</option>
+                    <option value="9">9×9 (3×3 bộ xử lý)</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="animation-speed">Tốc độ animation:</label>
+                <input type="range" id="animation-speed" min="0.5" max="3" step="0.1" value="1">
+                <span id="speed-value">1.0x</span>
+            </div>
+            <div class="control-group">
+                <label for="show-details">Hiển thị chi tiết:</label>
+                <select id="show-details">
+                    <option value="basic">Cơ bản</option>
+                    <option value="detailed">Chi tiết</option>
+                    <option value="expert">Chuyên sâu</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <button onclick="startAlgorithm()">🚀 Bắt đầu thuật toán</button>
+                <button onclick="resetAlgorithm()">🔄 Đặt lại</button>
+                <button onclick="stepByStep()">⏭️ Từng bước</button>
+            </div>
+        </div>
+
+        <div class="matrix-container">
+            <div class="matrix-panel">
+                <h3>Ma trận A</h3>
+                <div class="matrix-grid" id="matrix-a">
+                    <!-- Matrix A will be generated here -->
+                </div>
+            </div>
+            
+            <div class="matrix-panel">
+                <h3>Ma trận B</h3>
+                <div class="matrix-grid" id="matrix-b">
+                    <!-- Matrix B will be generated here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="result-matrix">
+            <h3>Ma trận kết quả C = A × B</h3>
+            <div class="matrix-grid" id="result-matrix">
+                <!-- Result matrix will be generated here -->
+            </div>
+<div class="wk-drag-hint">✋ Tua từng nhịp dịch chuyển tâm thu (Systolic Shift) của thuật toán Cannon 3×3</div>
+        <canvas id="wk-cannon-canvas" width="600" height="250" style="width:100%;max-width:600px;background:#141824;border-radius:10px;display:block;margin:10px 0;"></canvas>
+        <div id="wk-cannon-presets"></div>
+        <div id="wk-cannon-scrubber"></div>
+        <div id="wk-cannon-challenge"></div>
+        </div>
+
+        <div class="algorithm-steps">
+            <h3>🔧 Các bước của Cannon's Algorithm</h3>
+            <div class="step-item" id="step-1">
+                <strong>Bước 1: Initial Alignment</strong><br>
+                Dịch chuyển các block của ma trận A và B để đạt được alignment ban đầu
+            </div>
+            <div class="step-item" id="step-2">
+                <strong>Bước 2: Computation Phase</strong><br>
+                Mỗi processor tính toán local matrix multiplication
+            </div>
+            <div class="step-item" id="step-3">
+                <strong>Bước 3: Data Movement</strong><br>
+                Dịch chuyển dữ liệu theo pattern: A sang trái, B lên trên
+            </div>
+            <div class="step-item" id="step-4">
+                <strong>Bước 4: Repeat</strong><br>
+                Lặp lại bước 2-3 cho đến khi hoàn thành tất cả phép nhân
+            </div>
+        </div>
+
+        <div class="performance-metrics">
+            <div class="metric-item">
+                <strong>Độ phức tạp thời gian:</strong><br>
+                <span id="time-complexity">O(n³/p + n²/√p)</span>
+            </div>
+            <div class="metric-item">
+                <strong>Độ phức tạp truyền thông:</strong><br>
+                <span id="comm-complexity">O(n²/√p)</span>
+            </div>
+            <div class="metric-item">
+                <strong>Bước hiện tại:</strong><br>
+                <span id="current-step">Ban đầu</span>
+            </div>
+            <div class="metric-item">
+                <strong>Số bộ xử lý:</strong><br>
+                <span id="processors-used">4</span>
+            </div>
+            <div class="metric-item">
+                <strong>Chi phí truyền dữ liệu:</strong><br>
+                <span id="comm-cost">0</span>
+            </div>
+            <div class="metric-item">
+                <strong>Chi phí tính toán:</strong><br>
+                <span id="comp-cost">0</span>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <h3>🔧 Khung toán học</h3>
+            <div style="font-family: 'Courier New', monospace; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 5px; margin: 10px 0;">
+                <strong>Căn chỉnh ban đầu:</strong><br>
+                A[i,j] ← A[i,(j+i) mod √p]<br>
+                B[i,j] ← B[(i+j) mod √p,j]<br><br>
+                <strong>Dịch chuyển dữ liệu:</strong><br>
+                A[i,j] ← A[i,(j+1) mod √p]<br>
+                B[i,j] ← B[(i+1) mod √p,j]<br><br>
+                <strong>Tính cục bộ:</strong><br>
+                C[i,j] += A[i,j] × B[i,j]
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let matrixSize = 4;
+        let animationSpeed = 1.0;
+        let showDetails = 'basic';
+        let currentStep = 0;
+        let isRunning = false;
+        let matrices = {
+            A: [],
+            B: [],
+            C: []
+        };
+        let processors = [];
+        let stepInterval;
+
+        // Initialize matrices
+        function initializeMatrices() {
+            matrices.A = [];
+            matrices.B = [];
+            matrices.C = [];
+            
+            for (let i = 0; i < matrixSize; i++) {
+                matrices.A[i] = [];
+                matrices.B[i] = [];
+                matrices.C[i] = [];
+                for (let j = 0; j < matrixSize; j++) {
+                    matrices.A[i][j] = Math.floor(Math.random() * 10);
+                    matrices.B[i][j] = Math.floor(Math.random() * 10);
+                    matrices.C[i][j] = 0;
+                }
+            }
+            
+            displayMatrices();
+        }
+
+        // Display matrices
+        function displayMatrices() {
+            displayMatrix('matrix-a', matrices.A, 'A');
+            displayMatrix('matrix-b', matrices.B, 'B');
+            displayMatrix('result-matrix', matrices.C, 'C');
+        }
+
+        function displayMatrix(containerId, matrix, name) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            container.style.gridTemplateColumns = `repeat(${matrixSize}, 1fr)`;
+            
+            for (let i = 0; i < matrixSize; i++) {
+                for (let j = 0; j < matrixSize; j++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'matrix-cell';
+                    cell.textContent = matrix[i][j];
+                    cell.id = `${name}-${i}-${j}`;
+                    container.appendChild(cell);
+                }
+            }
+        }
+
+        // Cannon's Algorithm implementation
+        async function startAlgorithm() {
+            if (isRunning) return;
+            isRunning = true;
+            currentStep = 0;
+            
+            // Step 1: Initial Alignment
+            await performStep(1, 'Initial Alignment');
+            
+            // Step 2-4: Main computation loop
+            for (let iteration = 0; iteration < matrixSize; iteration++) {
+                await performStep(2, `Computation Phase ${iteration + 1}`);
+                if (iteration < matrixSize - 1) {
+                    await performStep(3, `Data Movement ${iteration + 1}`);
+                }
+            }
+            
+            await performStep(4, 'Final Result');
+            isRunning = false;
+        }
+
+        async function performStep(stepNum, description) {
+            currentStep = stepNum;
+            updateStepDisplay(stepNum);
+            updateMetrics(description);
+            
+            switch (stepNum) {
+                case 1:
+                    await performInitialAlignment();
+                    break;
+                case 2:
+                    await performComputation();
+                    break;
+                case 3:
+                    await performDataMovement();
+                    break;
+                case 4:
+                    await finalizeResult();
+                    break;
+            }
+        }
+
+        async function performInitialAlignment() {
+            // Simulate initial alignment
+            const cells = document.querySelectorAll('.matrix-cell');
+            cells.forEach((cell, index) => {
+                setTimeout(() => {
+                    cell.classList.add('moving');
+                    setTimeout(() => {
+                        cell.classList.remove('moving');
+                    }, 500);
+                }, index * 100 * animationSpeed);
+            });
+            
+            await new Promise(resolve => setTimeout(resolve, 2000 * animationSpeed));
+        }
+
+        async function performComputation() {
+            // Simulate computation
+            const resultCells = document.querySelectorAll('#result-matrix .matrix-cell');
+            resultCells.forEach((cell, index) => {
+                setTimeout(() => {
+                    cell.classList.add('computing');
+                    // Simulate computation result
+                    const i = Math.floor(index / matrixSize);
+                    const j = index % matrixSize;
+                    let sum = 0;
+                    for (let k = 0; k < matrixSize; k++) {
+                        sum += matrices.A[i][k] * matrices.B[k][j];
+                    }
+                    matrices.C[i][j] = sum;
+                    cell.textContent = sum;
+                    setTimeout(() => {
+                        cell.classList.remove('computing');
+                    }, 1000);
+                }, index * 200 * animationSpeed);
+            });
+            
+            await new Promise(resolve => setTimeout(resolve, 3000 * animationSpeed));
+        }
+
+        async function performDataMovement() {
+            // Simulate data movement
+            const aCells = document.querySelectorAll('#matrix-a .matrix-cell');
+            const bCells = document.querySelectorAll('#matrix-b .matrix-cell');
+            
+            // Move A left, B up
+            [...aCells, ...bCells].forEach((cell, index) => {
+                setTimeout(() => {
+                    cell.classList.add('moving');
+                    setTimeout(() => {
+                        cell.classList.remove('moving');
+                    }, 800);
+                }, index * 50 * animationSpeed);
+            });
+            
+            await new Promise(resolve => setTimeout(resolve, 2000 * animationSpeed));
+        }
+
+        async function finalizeResult() {
+            // Highlight final result
+            const resultCells = document.querySelectorAll('#result-matrix .matrix-cell');
+            resultCells.forEach((cell, index) => {
+                setTimeout(() => {
+                    cell.classList.add('active');
+                }, index * 100 * animationSpeed);
+            });
+            
+            await new Promise(resolve => setTimeout(resolve, 2000 * animationSpeed));
+        }
+
+        function updateStepDisplay(stepNum) {
+            // Reset all steps
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`step-${i}`).classList.remove('active');
+            }
+            // Activate current step
+            document.getElementById(`step-${stepNum}`).classList.add('active');
+        }
+
+        function updateMetrics(description) {
+            document.getElementById('current-step').textContent = description;
+            
+            // Update complexity metrics
+            const n = matrixSize;
+            const p = Math.floor(Math.sqrt(matrixSize * matrixSize));
+            
+            document.getElementById('time-complexity').textContent = `O(${n}³/${p} + ${n}²/√${p})`;
+            document.getElementById('comm-complexity').textContent = `O(${n}²/√${p})`;
+            document.getElementById('processors-used').textContent = p;
+            
+            // Simulate costs
+            const compCost = Math.floor((n * n * n) / p);
+            const commCost = Math.floor((n * n) / Math.sqrt(p));
+            
+            document.getElementById('comp-cost').textContent = compCost;
+            document.getElementById('comm-cost').textContent = commCost;
+        }
+
+        function stepByStep() {
+            if (isRunning) return;
+            
+            if (currentStep === 0) {
+                startAlgorithm();
+            } else {
+                // Continue from current step
+                performStep(currentStep + 1, `Step ${currentStep + 1}`);
+            }
+        }
+
+        function resetAlgorithm() {
+            isRunning = false;
+            currentStep = 0;
+            
+            // Reset all cells
+            document.querySelectorAll('.matrix-cell').forEach(cell => {
+                cell.classList.remove('active', 'computing', 'moving');
+            });
+            
+            // Reset steps
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`step-${i}`).classList.remove('active');
+            }
+            
+            // Reset result matrix
+            for (let i = 0; i < matrixSize; i++) {
+                for (let j = 0; j < matrixSize; j++) {
+                    matrices.C[i][j] = 0;
+                }
+            }
+            
+            displayMatrices();
+            updateMetrics('Initial');
+        }
+
+        // Event listeners
+        document.getElementById('matrix-size').addEventListener('change', function() {
+            matrixSize = parseInt(this.value);
+            initializeMatrices();
+            resetAlgorithm();
+        });
+
+        document.getElementById('animation-speed').addEventListener('input', function() {
+            animationSpeed = parseFloat(this.value);
+            document.getElementById('speed-value').textContent = this.value + 'x';
+        });
+
+        document.getElementById('show-details').addEventListener('change', function() {
+            showDetails = this.value;
+            // Update display based on detail level
+        });
+
+        // Initialize
+        initializeMatrices();
+    </script>
+
+<section class="video-tham-khao" aria-label="Video tham khảo">
+  <style>
+    .video-tham-khao {
+      margin: 40px auto 24px;
+      max-width: 1100px;
+      padding: 22px 26px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.38);
+      color: #fff;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    .video-tham-khao h2 { margin: 0 0 12px; font-size: 1.5rem; }
+    .video-tham-khao ul { margin: 0; padding-left: 1.2rem; }
+    .video-tham-khao li { margin: 0.55rem 0; }
+    .video-tham-khao a { color: #9cdcfe; }
+  </style>
+  <h2>Video tham khảo</h2>
+  <ul>
+    <li><a href="https://www.youtube.com/watch?v=6r6uPImUUBQ" target="_blank" rel="noopener noreferrer">Cannon algorithm for matrix multiplication</a> — Bhavik Goplani, tiếng Anh. <strong>xem trước</strong>. Nên xem khi chạy lưới bộ xử lý: video dựng đúng vòng xoay khối của Cannon mà trang đang minh họa.</li>
+    <li><a href="https://www.youtube.com/watch?v=Vk-mJcj7y_I" target="_blank" rel="noopener noreferrer">Cannon's Algorithm for Matrix Multiplication | Matrix Matrix Multiplication Parallel Algorithm</a> — Comrevo, tiếng Anh. Dùng thêm khi muốn đối chiếu từng bước dịch chuyển khối A và B trên lưới hai chiều.</li>
+  </ul>
+</section>
+<script data-wk-upgrade="wave1c">
+(function () {
+  if (!window.WiredKit) return;
+  var canvas = document.getElementById("wk-cannon-canvas");
+  if (!canvas) return;
+  var n = 3;
+  var A = [[1,2,3],[4,5,6],[7,8,9]];
+  var B = [[9,8,7],[6,5,4],[3,2,1]];
+  var curStep = 0;
+
+  function buildSteps() {
+    var out = [];
+    // Step 0: Initial Skewing
+    var sA = A.map(function (row, i) { return row.map(function (_, j) { return A[i][(j + i) % n]; }); });
+    var sB = B.map(function (row, i) { return row.map(function (_, j) { return B[(i + j) % n][j]; }); });
+    var C = [[0,0,0],[0,0,0],[0,0,0]];
+    out.push({ A: sA.map(function (r) { return r.slice(); }), B: sB.map(function (r) { return r.slice(); }), C: C.map(function (r) { return r.slice(); }), label: "Bước 0 · Căn chỉnh lệch (Initial Skew): hàng i của A dịch trái i, cột j của B dịch lên j." });
+    for (var k = 1; k <= n; k++) {
+      for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) C[i][j] += sA[i][j] * sB[i][j];
+      out.push({
+        A: sA.map(function (r) { return r.slice(); }),
+        B: sB.map(function (r) { return r.slice(); }),
+        C: C.map(function (r) { return r.slice(); }),
+        label: "Nhịp " + k + " · Nhân cộng song song C[i,j] += A[i,j]·B[i,j], rồi dịch vòng A sang trái 1 và B lên trên 1."
+      });
+      sA = sA.map(function (row) { return [row[1], row[2], row[0]]; });
+      sB = [sB[1], sB[2], sB[0]];
+    }
+    return out;
+  }
+
+  var steps = buildSteps();
+  var challenge = WiredKit.createChallenge(document.getElementById("wk-cannon-challenge"), {
+    id: "cannon_algorithm",
+    challenges: [{
+      title: "Hoàn tất đủ 3 nhịp nhân song song trên lưới 3×3",
+      prompt: "Tua từ Bước 0 (Initial Skew) tới Nhịp 3 để xác nhận toàn bộ 9 bộ xử lý tính xong C = A × B mà không cần phát tán toàn cục.",
+      hint: "Nhấn ▶ Chạy hoặc phím → 3 lần để quan sát C[0,0] tích luỹ dần thành 30.",
+      insight: "Nhờ căn chỉnh lệch ban đầu, mỗi nút xử lý chỉ cần giao tiếp cục bộ với hàng xóm trái/trên đúng √p lần.",
+      check: function () { return { passed: curStep === 3, progress: "Nhịp " + curStep + "/3 · C[0,0]=" + steps[curStep].C[0][0] }; }
+    }]
+  });
+
+  function drawGrid(ctx, M, ox, oy, title, accent) {
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "600 12.5px 'JetBrains Mono', monospace";
+    ctx.fillText(title, ox, oy - 10);
+    for (var i = 0; i < n; i++) {
+      for (var j = 0; j < n; j++) {
+        var x = ox + j * 48, y = oy + i * 48;
+        ctx.fillStyle = "#1e293b";
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 1.4;
+        ctx.fillRect(x, y, 42, 42);
+        ctx.strokeRect(x, y, 42, 42);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "600 13px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(String(M[i][j]), x + 21, y + 26);
+      }
+    }
+    ctx.textAlign = "left";
+  }
+
+  function render(idx) {
+    curStep = idx;
+    var st = steps[idx];
+    var ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#141824";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    drawGrid(ctx, st.A, 28, 48, "A (dịch trái ←)", "#c0652d");
+    drawGrid(ctx, st.B, 224, 48, "B (dịch lên ↑)", "#1aa3a1");
+    drawGrid(ctx, st.C, 420, 48, "C tích luỹ", "#f59e0b");
+    if (challenge) challenge.evaluate();
+  }
+
+  var scrubber = WiredKit.createScrubber(document.getElementById("wk-cannon-scrubber"), {
+    totalSteps: steps.length,
+    labels: steps.map(function (s) { return s.label; }),
+    speedMs: 950,
+    onStep: render
+  });
+
+  WiredKit.createPresets(document.getElementById("wk-cannon-presets"), [
+    { label: "Ma trận chuẩn 1..9", apply: function () { A=[[1,2,3],[4,5,6],[7,8,9]]; B=[[9,8,7],[6,5,4],[3,2,1]]; steps=buildSteps(); scrubber.setStep(0); render(0); } },
+    { label: "Ma trận đơn vị I", apply: function () { A=[[2,1,0],[0,3,1],[1,0,4]]; B=[[1,0,0],[0,1,0],[0,0,1]]; steps=buildSteps(); scrubber.setStep(0); render(0); } }
+  ]);
+  render(0);
+})();
+</script>
+</body>
+</html> 

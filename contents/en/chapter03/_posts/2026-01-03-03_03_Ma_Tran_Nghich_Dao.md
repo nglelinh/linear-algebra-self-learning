@@ -149,11 +149,11 @@ A key works only if $ad - bc$ is invertible modulo 26, i.e. coprime to 26. The H
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): no dedicated interactive_math page for inverses; matrix_transformations.html (Custom mode, compare A and A^-1) could be used after copying it into interactives/chapter03/ and localising it; check it does not load polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=inverse" title="Interactive: the inverse matrix undoes the warp" description="Drag t to watch A⁻¹ bring the warped grid back; try a singular matrix (Vietnamese UI)." height="640px" %}
 
 <!-- TODO(reel): inverse-rewind, "The inverse plays the film backwards" (PLAN.md, Chapter 03). Render on the Mac, embed under "### Short video: ...". -->
 
-The interactive and the video for this lesson are in preparation.
+The video for this lesson is in preparation.
 
 ## Exercises
 
