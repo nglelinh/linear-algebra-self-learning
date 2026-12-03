@@ -124,9 +124,9 @@ Dấu của định thức $2 \times 2$ là phép kiểm tra cơ bản trong hì
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=det" title="Minh hoạ: định thức là hệ số phóng diện tích" description="Kéo hai cột của A: ô vuông đơn vị thành hình bình hành có diện tích ∣det A∣; chữ F bị lật khi det A < 0." height="640px" %}
 
-<!-- TODO(reel): determinant-area, "Định thức là hệ số co giãn diện tích" (PLAN.md, Chương 04). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Định thức là hệ số co giãn diện tích
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="determinant-area.mp4" caption="Ô vuông đơn vị biến thành hình bình hành dựng từ hai cột; diện tích có dấu chính là det. Hai cột thẳng hàng thì det = 0, đổi chỗ hai cột thì hình lật và det đổi dấu. Bản im lặng." %}
 
 ## Bài tập
 

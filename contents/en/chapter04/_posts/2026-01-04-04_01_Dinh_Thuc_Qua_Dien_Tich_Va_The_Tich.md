@@ -124,9 +124,9 @@ The sign of a $2 \times 2$ determinant is the basic test in computational geomet
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=det&lang=en" title="Interactive: the determinant scales area" description="Drag the columns of A: the unit square becomes a parallelogram of area ∣det A∣; the letter F flips when det A < 0." height="640px" %}
 
-<!-- TODO(reel): determinant-area, "The determinant is the area scaling factor" (PLAN.md, Chapter 04). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: The determinant is the area scaling factor
 
-The video for this lesson is in preparation.
+{% include reel.html src="determinant-area.mp4" caption="The unit square becomes the parallelogram spanned by the two columns, and its signed area is det. Collinear columns give det = 0; swapping the columns flips the shape and the sign. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 

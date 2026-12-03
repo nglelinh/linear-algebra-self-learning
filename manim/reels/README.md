@@ -20,6 +20,7 @@ lời dẫn lưu trong `vo_scripts_<tên>.py`.
 | `pivot_rounding.py` | `PivotRounding` | `pivot-rounding` | 02-06 |
 | `composition_grid.py` | `CompositionGrid` | `composition-grid` | 03-02 |
 | `inverse_rewind.py` | `InverseRewind` | `inverse-rewind` | 03-03 |
+| `determinant_area.py` | `DeterminantArea` | `determinant-area` | 04-01, 04-05 |
 
 ## Lồng tiếng (`vo/`, từ template)
 Pipeline giống khoá Toán rời rạc: `vo/narration.py` chứa lời dẫn (`REELS`), `python vo/reel_vo.py probe|plan|mux <tên>`,

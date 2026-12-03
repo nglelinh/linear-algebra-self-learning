@@ -108,9 +108,9 @@ In probability, the multivariate normal density has a factor $1/\sqrt{\det \Sigm
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=compose&lang=en" title="Interactive: the determinant of a product" description="Apply B then A: areas scale by det B, then by det A, so det(AB) = det A · det B." height="640px" %}
 
-<!-- TODO(reel): determinant-area, the two-maps part, det(AB) = det A det B (PLAN.md, Chapter 04). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: The determinant is the area scaling factor
 
-The video for this lesson is in preparation.
+{% include reel.html src="determinant-area.mp4" caption="The two-maps part starts at 1:13: B doubles the area, then A multiplies it by 1.5, so det(AB) = det A · det B. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 

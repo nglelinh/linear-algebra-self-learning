@@ -108,9 +108,9 @@ Trong xác suất, mật độ chuẩn nhiều chiều có thừa số $1/\sqrt{
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=compose" title="Minh hoạ: định thức của tích" description="Ghép B rồi A: diện tích nhân det B rồi nhân det A, nên det(AB) = det A · det B." height="640px" %}
 
-<!-- TODO(reel): determinant-area, phần hai phép biến đổi liên tiếp, det(AB) = det A det B (PLAN.md, Chương 04). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Định thức là hệ số co giãn diện tích
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="determinant-area.mp4" caption="Phần hai phép biến đổi liên tiếp, xem từ 1:13: làm B thì diện tích thành 2, làm tiếp A thì nhân thêm 1,5, nên det(AB) = det A · det B. Bản im lặng." %}
 
 ## Bài tập
 
