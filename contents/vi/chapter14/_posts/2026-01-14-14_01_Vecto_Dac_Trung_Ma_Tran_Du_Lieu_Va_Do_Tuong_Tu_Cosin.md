@@ -83,11 +83,11 @@ Các mô hình ngôn ngữ hiện đại biến mỗi câu, đoạn văn hay ả
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới trang độ tương tự cosin (và hệ gợi ý với ma trận đánh giá nhỏ) cho bài 1, 4 (PLAN.md, Chương 14); kiểm tra không gọi polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter14/cosin.html" title="Minh hoạ: độ tương tự cosin" description="Kéo các vectơ bài báo và truy vấn q, so sánh cosin với khoảng cách." height="640px" %}
 
 <!-- TODO(reel): cosine-embedding, "Độ tương tự cosin giữa các vectơ biểu diễn" (PLAN.md, Chương 14). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

@@ -91,11 +91,11 @@ In a Transformer (Deep Learning course, Chapter 07), each token is a vector $x \
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): reuse machine-learning/neural_network_illustration.html for lesson 3 (PLAN.md, Chương 14); check it does not load polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter14/lop_no_ron.html" title="Interactive: one neural-network layer warps the plane" description="Drag W and b and pick an activation to see how the grid is transformed (Vietnamese UI)." height="660px" %}
 
 <!-- TODO(reel): layer-warps-grid, "A neural network layer warps the coordinate grid" (PLAN.md, Chương 14). Render on the Mac, embed under "### Short video: ...". -->
 
-The interactive and video for this lesson are in preparation.
+The video for this lesson is in preparation.
 
 ## Exercises
 

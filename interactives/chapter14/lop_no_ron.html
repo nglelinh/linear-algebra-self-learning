@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Một lớp mạng nơ-ron</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Một lớp mạng nơ-ron: y = σ(Wx + b)</p>
+  <p class="la-sub">Kéo hai cột của W (mũi tên đỏ, xanh) và vectơ b (mũi tên tím). Chọn hàm kích hoạt σ.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-row"><label>W</label><div id="W"></div></div>
+      <div class="la-row"><label>b</label><div id="B"></div></div>
+      <div class="la-row"><label>σ</label><select id="act"><option value="id">không có (tuyến tính)</option><option value="relu">ReLU: max(0, t)</option><option value="tanh">tanh</option></select></div>
+      <div class="la-row"><label>hiện</label><select id="show"><option value="both">lưới gốc và lưới sau lớp</option><option value="out">chỉ lưới sau lớp</option></select></div>
+      <div class="la-readout" id="out"></div>
+      <div class="la-note" id="note"></div>
+    </div>
+    <div class="la-stage"><canvas id="cv"></canvas></div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C, g = id => document.getElementById(id); let W = [[1.2, -0.5], [0.4, 1]], b = [0.5, -0.3], x = [1, 1];
+  const act = t => { const a = g('act').value; return a === 'relu' ? Math.max(0, t) : a === 'tanh' ? 2 * Math.tanh(t / 2) : t; };
+  const F = p => { const z = LA.add(LA.matVec(W, p), b); return [act(z[0]), act(z[1])]; };
+  const P = new LA.Plane(g('cv'), { range: 4, snap: 0.1, onDraw: draw });
+  P.handle(() => [W[0][0], W[1][0]], p => { W[0][0] = p[0]; W[1][0] = p[1]; mW.set(W); update(); }, C.u);
+  P.handle(() => [W[0][1], W[1][1]], p => { W[0][1] = p[0]; W[1][1] = p[1]; mW.set(W); update(); }, C.v);
+  P.handle(() => b, p => { b = p; mB.set([[b[0]], [b[1]]]); update(); }, C.k);
+  P.handle(() => x, p => { x = p; update(); }, C.ink);
+  function curve(pts, col, w) { const c = P.ctx; c.save(); c.strokeStyle = col; c.lineWidth = w; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(P.X(p[0]), P.Y(p[1])) : c.moveTo(P.X(p[0]), P.Y(p[1]))); c.stroke(); c.restore(); }
+  function draw(P) {
+    P.grid(1); const L = 3, n = 60, both = g('show').value === 'both';
+    for (let i = -L; i <= L; i += 0.5) { const h = [], v = []; for (let j = 0; j <= n; j++) { const t = -L + 2 * L * j / n; h.push(F([t, i])); v.push(F([i, t])); } const main = i === 0; curve(h, main ? 'rgba(228,87,46,.8)' : 'rgba(46,111,216,.45)', main ? 2 : 1); curve(v, main ? 'rgba(46,134,222,.9)' : 'rgba(46,111,216,.45)', main ? 2 : 1); }
+    const sq = [[0, 0], [1, 0], [1, 1], [0, 1]], img = []; for (let k = 0; k < 4; k++) for (let j = 0; j < 20; j++) { const a = sq[k], c = sq[(k + 1) % 4]; img.push(F([a[0] + (c[0] - a[0]) * j / 20, a[1] + (c[1] - a[1]) * j / 20])); }
+    if (both) P.poly(sq, 'rgba(0,0,0,.05)', 'rgba(0,0,0,.35)', 1); P.poly(img, 'rgba(23,166,115,.2)', C.w, 2);
+    P.arrow([0, 0], [W[0][0], W[1][0]], C.u, 'W·e₁', 2.4); P.arrow([0, 0], [W[0][1], W[1][1]], C.v, 'W·e₂', 2.4); P.arrow([0, 0], b, C.k, 'b', 2.4);
+    const y = F(x); P.seg(x, y, 'rgba(0,0,0,.4)', 1.2, [4, 4]); P.dot(y, C.ink, 5); P.text(LA.add(y, [0.12, 0.12]), 'y', C.ink); P.text(LA.add(x, [0.15, 0.15]), 'x', C.ink);
+  }
+  const notes = {
+    id: '<p>Không có σ, lớp chỉ là phép biến đổi affine x ↦ Wx + b: lưới vuông biến thành lưới hình bình hành (W) rồi bị dời đi (b). Các đường thẳng vẫn thẳng và song song. Ghép nhiều lớp như vậy vẫn chỉ là một phép affine, vì W₂(W₁x + b₁) + b₂ = (W₂W₁)x + (W₂b₁ + b₂).</p>',
+    relu: '<p>ReLU áp dụng max(0, t) cho từng toạ độ: mọi điểm có toạ độ âm bị ép về trục. Lưới bị gập lại dọc hai trục: không gian bị “bẻ cong” từng khúc. Chính bước phi tuyến này giúp xếp chồng nhiều lớp tạo ra được những hình dạng phức tạp.</p>',
+    tanh: '<p>tanh (ở đây vẽ 2·tanh(t/2)) nén mỗi toạ độ vào khoảng (−2, 2): phần gần gốc gần như tuyến tính, phần xa bị ép dồn về biên hình vuông. Đường thẳng thành đường cong.</p>'
+  };
+  function update() {
+    const z = LA.add(LA.matVec(W, x), b), y = F(x); g('note').innerHTML = notes[g('act').value];
+    g('out').innerHTML = 'W = [' + LA.f(W[0][0]) + ' ' + LA.f(W[0][1]) + '; ' + LA.f(W[1][0]) + ' ' + LA.f(W[1][1]) + '], det W = ' + LA.f(LA.det2(W), 2) + '<br>x = ' + LA.vec(x) + '<br>z = Wx + b = ' + LA.vec(z, 2) + '<br>y = σ(z) = ' + LA.vec(y, 2) + '<br>số tham số: 2·2 + 2 = 6';
+    P.draw();
+  }
+  const mW = LA.matInput(g('W'), 2, 2, W, v => { W = v; update(); }, { step: 0.1 }), mB = LA.matInput(g('B'), 2, 1, [[b[0]], [b[1]]], v => { b = [v[0][0], v[1][0]]; update(); }, { step: 0.1 });
+  g('act').onchange = update; g('show').onchange = update; const qa = LA.param('act'); if (qa) g('act').value = qa; update();
+})();
+</script>
+</body>
+</html>

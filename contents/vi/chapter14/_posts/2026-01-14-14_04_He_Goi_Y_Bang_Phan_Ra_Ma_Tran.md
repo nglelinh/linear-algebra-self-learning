@@ -103,9 +103,7 @@ Năm 2006 Netflix công bố khoảng 100 triệu đánh giá của 480 nghìn n
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới trang hệ gợi ý với ma trận đánh giá nhỏ (dùng chung với trang cosin của bài 1) cho bài 4 (PLAN.md, Chương 14); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter14/goi_y.html" title="Minh hoạ: hệ gợi ý bằng phân rã ma trận" description="Bấm vào ô để sửa điểm, kéo hạng k và λ, xem các ô trống được dự đoán." height="820px" %}
 
 ## Bài tập
 

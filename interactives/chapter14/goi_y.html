@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Hệ gợi ý bằng phân rã ma trận</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+<style>.rt{border-collapse:collapse;margin:6px auto;font-size:.95rem}.rt td,.rt th{width:58px;height:40px;text-align:center;border:1px solid #e3e7ee}.rt th{font-weight:600;color:#5f6b7a;font-size:.82rem}.rt td{cursor:pointer;user-select:none}.rt td.k{font-weight:700}.rt td.p{font-style:italic;color:#5f6b7a}.cap{text-align:center;font-size:.85rem;color:#5f6b7a}</style>
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Hệ gợi ý: điền ô trống bằng ma trận hạng thấp R ≈ U·Vᵀ</p>
+  <p class="la-sub">Bấm vào một ô để đổi điểm đánh giá (–, 1 … 5). Ô in đậm là điểm đã biết, ô nghiêng là điểm dự đoán.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-row"><label>hạng k</label><input type="range" id="k" min="1" max="4" step="1" value="2"><output id="k-o"></output></div>
+      <div class="la-row"><label>phạt λ</label><input type="range" id="lam" min="0" max="3" step="0.05" value="1"><output id="lam-o"></output></div>
+      <div class="la-readout" id="out"></div>
+      <div class="la-note"><p>Mỗi người dùng i có vectơ sở thích uᵢ, mỗi phim j có vectơ đặc trưng vⱼ (k số). Dự đoán điểm là μ + uᵢ·vⱼ, với μ là điểm trung bình của mọi ô đã biết. Ta tìm U, V để khớp các ô đã biết, cộng thêm phạt λ(‖U‖² + ‖V‖²) cho khỏi khớp quá. Thuật toán bình phương tối thiểu luân phiên (ALS): cố định V, giải bình phương tối thiểu cho từng hàng của U; rồi đổi vai. k nhỏ buộc mô hình tìm ra vài “gu” chung (hành động, tình cảm); k lớn và λ nhỏ thì khớp hết dữ liệu nhưng dự đoán kém tin cậy.</p></div>
+    </div>
+    <div class="la-stage"><table class="rt" id="tb"></table><div class="cap">Hàng: người dùng. Cột: phim. Màu: điểm cao (xanh) hay thấp (đỏ).</div><canvas id="cv"></canvas></div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const g = id => document.getElementById(id), users = ['An', 'Bình', 'Chi', 'Dũng', 'Hoa', 'Khang'], films = ['Hành động 1', 'Hành động 2', 'Hài', 'Tình cảm 1', 'Tình cảm 2'];
+  let R = [[5, 4, 0, 1, 0], [4, 0, 3, 1, 1], [0, 5, 4, 0, 2], [1, 0, 2, 5, 4], [0, 1, 0, 4, 5], [2, 2, 3, 0, 4]], k = 2, lam = 1, U, V, mu = 3;
+  const m = R.length, n = R[0].length;
+  function solve(A, y) { const d = A.length, M = A.map((r, i) => r.concat([y[i]])); for (let c = 0; c < d; c++) { let p = c; for (let r = c + 1; r < d; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r; [M[c], M[p]] = [M[p], M[c]]; const v = M[c][c] || 1e-9; for (let r = 0; r < d; r++) if (r !== c) { const f = M[r][c] / v; for (let j = c; j <= d; j++) M[r][j] -= f * M[c][j]; } } return M.map((r, i) => r[d] / (r[i] || 1e-9)); }
+  function als() {
+    let s = 3, sm = 0, cn = 0; R.forEach(r => r.forEach(v => { if (v) { sm += v; cn++; } })); mu = cn ? sm / cn : 3; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    U = R.map(() => Array.from({ length: k }, () => rnd() - 0.5)); V = R[0].map(() => Array.from({ length: k }, () => rnd() - 0.5)); const reg = Math.max(lam, 1e-4);
+    for (let it = 0; it < 60; it++) {
+      for (let i = 0; i < m; i++) { const A = Array.from({ length: k }, (_, a) => Array.from({ length: k }, (_, b) => a === b ? reg : 0)), y = new Array(k).fill(0); for (let j = 0; j < n; j++) if (R[i][j]) for (let a = 0; a < k; a++) { y[a] += (R[i][j] - mu) * V[j][a]; for (let b = 0; b < k; b++) A[a][b] += V[j][a] * V[j][b]; } U[i] = solve(A, y); }
+      for (let j = 0; j < n; j++) { const A = Array.from({ length: k }, (_, a) => Array.from({ length: k }, (_, b) => a === b ? reg : 0)), y = new Array(k).fill(0); for (let i = 0; i < m; i++) if (R[i][j]) for (let a = 0; a < k; a++) { y[a] += (R[i][j] - mu) * U[i][a]; for (let b = 0; b < k; b++) A[a][b] += U[i][a] * U[i][b]; } V[j] = solve(A, y); }
+    }
+  }
+  const pred = (i, j) => mu + U[i].reduce((s, x, a) => s + x * V[j][a], 0), col = v => { const t = LA.clamp((v - 1) / 4, 0, 1); return 'rgba(' + Math.round(228 - 205 * t) + ',' + Math.round(87 + 79 * t) + ',' + Math.round(46 + 69 * t) + ',.28)'; };
+  function table() {
+    let h = '<tr><th></th>' + films.map(f => '<th>' + f + '</th>').join('') + '</tr>';
+    for (let i = 0; i < m; i++) { h += '<tr><th>' + users[i] + '</th>'; for (let j = 0; j < n; j++) { const v = R[i][j] ? R[i][j] : pred(i, j); h += '<td data-i="' + i + '" data-j="' + j + '" class="' + (R[i][j] ? 'k' : 'p') + '" style="background:' + col(v) + '">' + (R[i][j] ? R[i][j] : LA.f(v, 1)) + '</td>'; } h += '</tr>'; }
+    g('tb').innerHTML = h;
+  }
+  g('tb').addEventListener('click', e => { const t = e.target.closest('td'); if (!t) return; const i = +t.dataset.i, j = +t.dataset.j; R[i][j] = (R[i][j] + 1) % 6; update(); });
+  const P = new LA.Plane(g('cv'), { range: 3, snap: 0, onDraw: draw, aspect: 0.6 });
+  function draw(P) {
+    const c = P.ctx; if (k !== 2) { c.fillStyle = '#fff'; c.fillRect(0, 0, P.w, P.h); c.fillStyle = '#5f6b7a'; c.font = '13px system-ui'; c.textAlign = 'center'; c.fillText('Chọn k = 2 để vẽ các vectơ uᵢ (người) và vⱼ (phim) trên mặt phẳng.', P.w / 2, P.h / 2); return; }
+    P.grid(1); const sc = Math.max(...U.concat(V).map(v => LA.norm(v))) / 2.6 || 1;
+    V.forEach((v, j) => P.arrow([0, 0], LA.scale(1 / sc, v), LA.C.u, films[j], 2)); U.forEach((u, i) => { P.dot(LA.scale(1 / sc, u), LA.C.v, 5); P.text(LA.add(LA.scale(1 / sc, u), [0.08, 0.08]), users[i], LA.C.v); });
+  }
+  function update() {
+    als(); table(); let e = 0, c = 0; for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) if (R[i][j]) { e += (R[i][j] - pred(i, j)) ** 2; c++; }
+    const miss = m * n - c; let best = null; for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) if (!R[i][j] && (!best || pred(i, j) > best[2])) best = [i, j, pred(i, j)];
+    g('out').innerHTML = 'đã biết ' + c + ' ô, cần đoán ' + miss + ' ô<br>sai số trên ô đã biết (RMSE): ' + LA.f(Math.sqrt(e / (c || 1)), 3) + '<br>số tham số: k(m + n) = ' + k * (m + n) + ' so với m·n = ' + m * n + (best ? '<br>gợi ý mạnh nhất: <b>' + films[best[1]] + '</b> cho <b>' + users[best[0]] + '</b> (' + LA.f(best[2], 1) + ')' : '');
+    P.draw();
+  }
+  LA.slider('k', v => { k = v; update(); }); LA.slider('lam', v => { lam = v; update(); }); update();
+})();
+</script>
+</body>
+</html>

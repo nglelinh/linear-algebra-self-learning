@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Độ tương tự cosin</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+<style>.la-tb{border-collapse:collapse;width:100%;font-size:.86rem}.la-tb td,.la-tb th{padding:2px 5px;text-align:right;border-bottom:1px solid #eef1f5}.la-tb td:first-child,.la-tb th:first-child{text-align:left}</style>
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Độ tương tự cosin: so sánh hướng, không so sánh độ dài</p>
+  <p class="la-sub">Mỗi bài báo là một vectơ đặc trưng (số lần xuất hiện của hai từ). Kéo các vectơ, kéo truy vấn q (màu đen).</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-row"><label><input type="checkbox" id="unit"> Chuẩn hoá về độ dài 1</label></div>
+      <div class="la-readout" id="out"></div>
+      <div class="la-note"><p>cos(q, x) = q·x / (‖q‖‖x‖) là cosin của góc giữa hai vectơ: bằng 1 khi cùng hướng, 0 khi vuông góc. Một bài dài gấp đôi (vectơ dài gấp đôi) vẫn cùng chủ đề nên cosin không đổi, trong khi khoảng cách Euclid ‖q − x‖ lại thay đổi nhiều. Bật chuẩn hoá: khi mọi vectơ dài 1 thì cosin chính là tích vô hướng, và xếp hạng theo cosin trùng với xếp hạng theo khoảng cách. Với ma trận dữ liệu X (mỗi hàng một bài, đã chuẩn hoá), X·q cho cùng lúc mọi độ tương tự.</p></div>
+    </div>
+    <div class="la-stage"><canvas id="cv"></canvas></div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C, g = id => document.getElementById(id), cols = [C.u, C.v, C.w, C.k, '#b8860b'];
+  const docs = [{ n: 'Bài 1', p: [4, 1] }, { n: 'Bài 2', p: [8, 2.4] }, { n: 'Bài 3', p: [1.5, 4] }, { n: 'Bài 4', p: [3, 3.2] }, { n: 'Bài 5', p: [0.6, 6.5] }]; let q = [3, 1.2];
+  const Pl = new LA.Plane(g('cv'), { range: 5, snap: 0.1, onDraw: draw, cx: 4, cy: 3.3 });
+  docs.forEach((d, i) => Pl.handle(() => d.p, p => { d.p = [Math.max(0, p[0]), Math.max(0, p[1])]; update(); }, cols[i], () => !g('unit').checked));
+  Pl.handle(() => q, p => { q = [Math.max(0, p[0]), Math.max(0, p[1])]; update(); }, C.ink, () => !g('unit').checked);
+  const cos = (a, b) => LA.dot(a, b) / (LA.norm(a) * LA.norm(b) || 1), U = v => LA.scale(1 / (LA.norm(v) || 1), v);
+  function draw(P) {
+    P.grid(1); const un = g('unit').checked, sc = un ? 4 : 1; P.text([P.xmax() - 2.3, -0.35], 'từ “bóng đá”', C.muted); P.text([0.1, P.ymax() - 0.3], 'từ “bầu cử”', C.muted);
+    if (un) { const c = P.ctx; c.save(); c.strokeStyle = 'rgba(0,0,0,.25)'; c.setLineDash([4, 4]); c.beginPath(); c.arc(P.X(0), P.Y(0), sc * P.s, -Math.PI / 2, 0); c.stroke(); c.restore(); }
+    const qq = un ? LA.scale(sc, U(q)) : q; docs.forEach((d, i) => { const v = un ? LA.scale(sc, U(d.p)) : d.p; P.arrow([0, 0], v, cols[i], d.n, 2.4); });
+    P.arrow([0, 0], qq, C.ink, 'q', 3);
+    const best = docs.map(d => cos(q, d.p)).reduce((b, x, i, a) => x > a[b] ? i : b, 0), bv = un ? LA.scale(sc, U(docs[best].p)) : docs[best].p;
+    const a1 = Math.atan2(qq[1], qq[0]), a2 = Math.atan2(bv[1], bv[0]), c = P.ctx; c.save(); c.strokeStyle = C.ink; c.lineWidth = 1.5; c.beginPath(); c.arc(P.X(0), P.Y(0), 1.2 * P.s, -Math.max(a1, a2), -Math.min(a1, a2)); c.stroke(); c.restore();
+  }
+  function update() {
+    const rows = docs.map((d, i) => ({ i, c: cos(q, d.p), e: LA.norm(LA.sub(q, d.p)), eu: LA.norm(LA.sub(U(q), U(d.p))) })), byC = rows.slice().sort((a, b) => b.c - a.c), byE = rows.slice().sort((a, b) => a.e - b.e);
+    let h = '<table class="la-tb"><tr><th></th><th>cos</th><th>góc</th><th>‖q − x‖</th></tr>' + byC.map(r => '<tr><td style="color:' + cols[r.i] + '">' + docs[r.i].n + '</td><td>' + LA.f(r.c, 3) + '</td><td>' + LA.f(Math.acos(LA.clamp(r.c, -1, 1)) * 180 / Math.PI, 1) + '°</td><td>' + LA.f(g('unit').checked ? r.eu : r.e, 2) + '</td></tr>').join('') + '</table>';
+    h += 'gần nhất theo cosin: <b>' + docs[byC[0].i].n + '</b><br>gần nhất theo khoảng cách: <b>' + docs[(g('unit').checked ? rows.slice().sort((a, b) => a.eu - b.eu) : byE)[0].i].n + '</b>';
+    g('out').innerHTML = h; Pl.draw();
+  }
+  g('unit').onchange = update; update();
+})();
+</script>
+</body>
+</html>

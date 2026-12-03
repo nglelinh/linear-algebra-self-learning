@@ -92,9 +92,7 @@ Với $B = 8$, $T = 1024$, tensor điểm số có $8 \cdot 1024^2 = 8\,388\,608
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): dùng lại linear-algebra/tensors_comprehensive.html cho bài 5 (PLAN.md, Chương 14); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter14/tensor.html" title="Minh hoạ: tensor và hình dạng dữ liệu" description="Đổi kích thước, chọn phần tử, thớ hoặc lát cắt, xem vị trí trong bộ nhớ." height="760px" %}
 
 ## Bài tập
 

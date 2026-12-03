@@ -91,9 +91,7 @@ Nếu mỗi mẫu có $m$ nhãn (ví dụ dự báo nhiệt độ ở $m$ trạm
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): dùng lại machine-learning/linear_regression_demo.html cho bài 2 (PLAN.md, Chương 14); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=fit" title="Minh hoạ: hồi quy tuyến tính bằng ma trận" description="Kéo các điểm dữ liệu, đổi bậc đa thức, xem nghiệm của XᵀXβ = Xᵀy." height="680px" %}
 
 ## Bài tập
 

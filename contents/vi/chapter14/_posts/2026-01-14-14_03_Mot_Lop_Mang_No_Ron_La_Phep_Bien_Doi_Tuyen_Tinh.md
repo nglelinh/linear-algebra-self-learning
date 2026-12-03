@@ -91,11 +91,11 @@ Trong một Transformer (khoá Học sâu, Chương 07), mỗi token là vectơ 
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): dùng lại machine-learning/neural_network_illustration.html cho bài 3 (PLAN.md, Chương 14); kiểm tra không gọi polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter14/lop_no_ron.html" title="Minh hoạ: một lớp mạng nơ-ron bẻ cong mặt phẳng" description="Kéo W, b và chọn hàm kích hoạt để xem lưới biến đổi ra sao." height="660px" %}
 
 <!-- TODO(reel): layer-warps-grid, "Một lớp mạng nơ-ron bẻ cong lưới toạ độ" (PLAN.md, Chương 14). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 
