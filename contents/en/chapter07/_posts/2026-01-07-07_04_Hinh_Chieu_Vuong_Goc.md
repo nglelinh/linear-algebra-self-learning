@@ -129,9 +129,9 @@ The solution is $a = -1/6$, $b = 1$: the line $x - \tfrac{1}{6}$ is the best mea
 
 {% include interactive-frame.html path="interactives/chapter07/hinh_chieu_3d.html?mode=plane&lang=en" title="Interactive: orthogonal projection in ℝ³" description="Drag y: ŷ is the closest point of W to y, and the residual z is perpendicular to W." height="720px" %}
 
-<!-- TODO(reel): projection-3d, "The projection is the closest point" (PLAN.md, Chapter 07). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: The projection is the closest point
 
-The video for this lesson is in preparation.
+{% include reel.html src="projection-3d.mp4" caption="The plane C(A) with a₁ = (1; 0; 1), a₂ = (0; 1; 0), and the point b = (0; 1; 2) off it. Let p run over the plane: |b − p| is smallest, √2 ≈ 1.41, at p = (1; 1; 1), exactly where b − p is perpendicular to both columns, so AᵀA x̂ = Aᵀb. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 

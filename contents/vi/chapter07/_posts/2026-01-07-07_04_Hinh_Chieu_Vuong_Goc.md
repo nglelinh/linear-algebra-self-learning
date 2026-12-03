@@ -129,9 +129,9 @@ Nghiệm $a = -1/6$, $b = 1$: đường thẳng $x - \tfrac{1}{6}$ là xấp x�
 
 {% include interactive-frame.html path="interactives/chapter07/hinh_chieu_3d.html?mode=plane" title="Minh hoạ: hình chiếu vuông góc trong ℝ³" description="Kéo y: ŷ là điểm gần y nhất trong W, phần dư z vuông góc với W." height="720px" %}
 
-<!-- TODO(reel): projection-3d, "Hình chiếu là điểm gần nhất" (PLAN.md, Chương 07). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Hình chiếu là điểm gần nhất
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="projection-3d.mp4" caption="Mặt phẳng C(A) với a₁ = (1; 0; 1), a₂ = (0; 1; 0) và điểm b = (0; 1; 2) ở ngoài. Cho p chạy trên mặt phẳng: |b − p| nhỏ nhất bằng √2 ≈ 1,41 tại p = (1; 1; 1), đúng lúc b − p vuông góc với cả hai cột, nên AᵀA x̂ = Aᵀb. Bản im lặng." %}
 
 ## Bài tập
 

@@ -25,6 +25,7 @@ lời dẫn lưu trong `vo_scripts_<tên>.py`.
 | `basis_images_columns.py` | `BasisImagesColumns` | `basis-images-columns` | 06-02, 06-06 |
 | `column_space_3d.py` | `ColumnSpace3D` | `column-space-3d` | 05-04 |
 | `rank_nullity_3d.py` | `RankNullity3D` | `rank-nullity-3d` | 06-03 |
+| `projection_3d.py` | `Projection3D` | `projection-3d` | 07-04 |
 
 ## Lồng tiếng (`vo/`, từ template)
 Pipeline giống khoá Toán rời rạc: `vo/narration.py` chứa lời dẫn (`REELS`), `python vo/reel_vo.py probe|plan|mux <tên>`,
