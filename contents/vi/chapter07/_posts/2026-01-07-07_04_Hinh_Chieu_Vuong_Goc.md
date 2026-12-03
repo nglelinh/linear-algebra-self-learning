@@ -1,0 +1,190 @@
+---
+layout: post
+title: "Hình chiếu vuông góc"
+chapter: '07'
+order: 4
+owner: Nguyen Le Linh
+lang: vi
+categories:
+- chapter07
+lesson_type: required
+excerpt: "Hình chiếu lên đường thẳng và không gian con, ma trận chiếu P = A(AᵀA)⁻¹Aᵀ, và hình chiếu là điểm gần nhất."
+---
+
+<div class="textbook-objectives" markdown="1">
+
+**Mục tiêu học tập.** Sau bài này, người học có thể:
+
+- tính hình chiếu của một vectơ lên một đường thẳng và lên một không gian con;
+- phân rã $x = \hat{x} + (x - \hat{x})$ với $\hat{x} \in W$ và $x - \hat{x} \in W^\perp$;
+- lập ma trận chiếu, kiểm tra $P^2 = P$, $P^T = P$, và dùng định lý xấp xỉ tốt nhất.
+
+</div>
+
+## Ví dụ mở đầu
+
+Một chiếc drone bay tới điểm $b = (6, 0, 0)$, nhưng nó chỉ được phép bay trong một mặt phẳng $W$ qua gốc, căng bởi $a_1 = (1, 1, 1)$ và $a_2 = (0, 1, 2)$. Điểm nào của $W$ gần $b$ nhất? Trực giác hình học: hạ đường vuông góc từ $b$ xuống mặt phẳng. Bài này biến trực giác đó thành công thức, và cho thấy nó đúng trong mọi không gian tích vô hướng. Ta sẽ tìm được điểm gần nhất là $(5, 2, -1)$.
+
+## Hình chiếu lên một đường thẳng
+
+<div class="textbook-definition" markdown="1">
+**Định nghĩa 1 (Hình chiếu lên đường thẳng).** Cho $a \ne 0$. *Hình chiếu* của $x$ lên đường thẳng $\operatorname{span}\{a\}$ là
+
+$$
+\operatorname{proj}_a x = \frac{\langle x, a \rangle}{\langle a, a \rangle}\, a.
+$$
+</div>
+
+Đây là vectơ duy nhất $ta$ trên đường thẳng sao cho $x - ta \perp a$: điều kiện $\langle x - ta, a \rangle = 0$ cho đúng $t = \langle x, a \rangle / \langle a, a \rangle$. Với tích vô hướng thông thường, ma trận của phép chiếu là
+
+$$
+P = \frac{a a^T}{a^T a},
+$$
+
+vì $P x = a\, (a^T x) / (a^T a)$.
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 1.** Chiếu $x = (1, 2, 3)$ lên $a = (1, 1, 1)$: $\operatorname{proj}_a x = \tfrac{6}{3}(1, 1, 1) = (2, 2, 2)$. Phần dư $x - (2, 2, 2) = (-1, 0, 1)$ vuông góc với $a$. Phần dư này chính là hình chiếu của $x$ lên mặt phẳng $x_1 + x_2 + x_3 = 0$, phần bù trực giao của đường thẳng.
+</div>
+
+## Hình chiếu lên một không gian con
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 1 (Phân rã trực giao).** Cho $W$ là không gian con hữu hạn chiều của không gian tích vô hướng $V$. Mọi $x \in V$ viết được duy nhất dưới dạng
+
+$$
+x = \hat{x} + z, \qquad \hat{x} \in W,\ z \in W^\perp.
+$$
+
+Nếu $u_1, \dots, u_k$ là cơ sở trực giao của $W$ thì
+
+$$
+\hat{x} = \operatorname{proj}_W x = \sum_{i=1}^k \frac{\langle x, u_i \rangle}{\langle u_i, u_i \rangle}\, u_i.
+$$
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Đặt $\hat{x}$ như công thức và $z = x - \hat{x}$. Với mỗi $j$, do các $u_i$ trực giao, $\langle z, u_j \rangle = \langle x, u_j \rangle - \frac{\langle x, u_j \rangle}{\langle u_j, u_j \rangle} \langle u_j, u_j \rangle = 0$, nên $z \in W^\perp$. Duy nhất: nếu $\hat{x} + z = \hat{x}' + z'$ thì $\hat{x} - \hat{x}' = z' - z$ nằm trong $W \cap W^\perp = \{0\}$.
+</div>
+
+Chú ý: công thức tổng chỉ đúng khi cơ sở *trực giao*. Với cơ sở bất kỳ, dùng công thức ma trận dưới đây.
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 2 (Ma trận chiếu).** Cho $A$ là ma trận $m \times k$ có các cột độc lập tuyến tính và $W = \operatorname{Col} A \subseteq \mathbb{R}^m$. Khi đó $A^T A$ khả nghịch, và
+
+$$
+\operatorname{proj}_W b = A \hat{c}, \quad \text{với } A^T A\, \hat{c} = A^T b, \qquad P = A (A^T A)^{-1} A^T.
+$$
+
+Ma trận $P$ thoả $P^2 = P$ và $P^T = P$.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** $A^T A$ khả nghịch vì $\operatorname{Null}(A^T A) = \operatorname{Null} A = \{0\}$ (Bài tập 5, Bài 07-03). Hình chiếu có dạng $A\hat{c}$ và phần dư $b - A\hat{c}$ vuông góc với mọi cột của $A$, tức $A^T(b - A\hat{c}) = 0$. Giải ra $\hat{c} = (A^T A)^{-1} A^T b$. Cuối cùng $P^2 = A (A^TA)^{-1} A^T A (A^TA)^{-1} A^T = P$, và $P^T = P$ vì $(A^T A)^{-1}$ đối xứng.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 2 (ví dụ mở đầu).** Với $A = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{bmatrix}$ và $b = (6, 0, 0)$:
+
+$$
+A^T A = \begin{bmatrix} 3 & 3 \\ 3 & 5 \end{bmatrix}, \qquad A^T b = \begin{bmatrix} 6 \\ 0 \end{bmatrix}.
+$$
+
+Giải $3c_1 + 3c_2 = 6$, $3c_1 + 5c_2 = 0$ được $c_2 = -3$, $c_1 = 5$. Hình chiếu $\hat{b} = 5(1,1,1) - 3(0,1,2) = (5, 2, -1)$, phần dư $b - \hat{b} = (1, -2, 1)$. Kiểm tra: $(1,-2,1) \cdot (1,1,1) = 0$ và $(1,-2,1) \cdot (0,1,2) = 0$. Ma trận chiếu là
+
+$$
+P = \frac{1}{6} \begin{bmatrix} 5 & 2 & -1 \\ 2 & 2 & 2 \\ -1 & 2 & 5 \end{bmatrix}.
+$$
+</div>
+
+Ta cũng có $I - P$ là ma trận chiếu lên $W^\perp$: ở đây $W^\perp = \operatorname{span}\{(1, -2, 1)\}$ và $I - P = \tfrac{1}{6}(1,-2,1)(1,-2,1)^T$.
+
+## Hình chiếu là điểm gần nhất
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 3 (Xấp xỉ tốt nhất).** Với $W$ và $\hat{x} = \operatorname{proj}_W x$ như Định lý 1, với mọi $w \in W$ khác $\hat{x}$:
+
+$$
+\lVert x - \hat{x} \rVert < \lVert x - w \rVert.
+$$
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Viết $x - w = (x - \hat{x}) + (\hat{x} - w)$. Số hạng đầu thuộc $W^\perp$, số hạng sau thuộc $W$, nên chúng trực giao. Theo Pythagore, $\lVert x - w \rVert^2 = \lVert x - \hat{x} \rVert^2 + \lVert \hat{x} - w \rVert^2 > \lVert x - \hat{x} \rVert^2$ khi $w \ne \hat{x}$.
+</div>
+
+Định lý 3 là nền của Chương 08: khi $Ax = b$ vô nghiệm, ta thay $b$ bằng điểm gần nhất $\hat{b} \in \operatorname{Col} A$, và phương trình $A^T A \hat{c} = A^T b$ ở Định lý 2 chính là *phương trình chuẩn*.
+
+## Ứng dụng: xấp xỉ hàm
+
+Trong $C[0, 1]$, tìm hàm bậc nhất $a + bx$ gần $f(x) = x^2$ nhất theo chuẩn tích phân, tức hình chiếu của $x^2$ lên $W = \operatorname{span}\{1, x\}$. Điều kiện phần dư vuông góc với $1$ và $x$ cho hệ
+
+$$
+\begin{bmatrix} \langle 1, 1 \rangle & \langle x, 1 \rangle \\ \langle 1, x \rangle & \langle x, x \rangle \end{bmatrix} \begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} \langle x^2, 1 \rangle \\ \langle x^2, x \rangle \end{bmatrix}, \quad\text{tức}\quad \begin{bmatrix} 1 & 1/2 \\ 1/2 & 1/3 \end{bmatrix} \begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} 1/3 \\ 1/4 \end{bmatrix}.
+$$
+
+Nghiệm $a = -1/6$, $b = 1$: đường thẳng $x - \tfrac{1}{6}$ là xấp xỉ bình phương trung bình tốt nhất của $x^2$ trên $[0, 1]$. Cùng ý tưởng cho chuỗi Fourier trong giải tích.
+
+## Minh hoạ
+
+<!-- TODO(Minh hoạ): xây mới trang hình chiếu lên đường thẳng, mặt phẳng trong ℝ³ có kéo vectơ (bài 3, 4; PLAN.md, Chương 07); kiểm tra không gọi polyfill.io. -->
+
+<!-- TODO(reel): projection-3d, "Hình chiếu là điểm gần nhất" (PLAN.md, Chương 07). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+
+Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+
+## Bài tập
+
+**Bài tập 1.** Tính hình chiếu của $(1, 2, 3)$ lên mặt phẳng $x + y + z = 0$.
+
+<details>
+<summary>Đáp án</summary>
+
+Mặt phẳng là phần bù trực giao của $n = (1, 1, 1)$. Trừ đi thành phần theo $n$: $(1,2,3) - \tfrac{6}{3}(1,1,1) = (-1, 0, 1)$.
+
+</details>
+
+**Bài tập 2.** Tìm ma trận chiếu lên đường thẳng qua $a = (1, 2)$ trong $\mathbb{R}^2$ và chiếu $x = (3, 1)$ lên đường thẳng đó.
+
+<details>
+<summary>Đáp án</summary>
+
+$P = \tfrac{1}{5}\begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$ (khớp với Bài 06-05). $Px = \tfrac{1}{5}(5, 10) = (1, 2)$.
+
+</details>
+
+**Bài tập 3.** Chiếu $x = (1, 1, 1, 1)$ lên $W = \operatorname{span}\{(1, 1, 0, 0), (0, 0, 1, -1)\}$ trong $\mathbb{R}^4$.
+
+<details>
+<summary>Đáp án</summary>
+
+Hai vectơ đã trực giao. $\hat{x} = \tfrac{2}{2}(1,1,0,0) + \tfrac{0}{2}(0,0,1,-1) = (1, 1, 0, 0)$. Phần dư $(0, 0, 1, 1)$ vuông góc với cả hai vectơ.
+
+</details>
+
+**Bài tập 4.** Chứng minh: nếu $P$ là ma trận đối xứng thoả $P^2 = P$ thì $Px \perp x - Px$ với mọi $x$.
+
+<details>
+<summary>Đáp án</summary>
+
+$(Px)^T (x - Px) = x^T P^T x - x^T P^T P x = x^T P x - x^T P^2 x = x^T P x - x^T P x = 0$.
+
+</details>
+
+**Bài tập 5 (nâng cao).** Cho $P$ là ma trận chiếu lên không gian con $W$ có $\dim W = k$ trong $\mathbb{R}^n$. Chứng minh $\operatorname{tr} P = k$.
+
+<details>
+<summary>Đáp án</summary>
+
+Chọn cơ sở trực chuẩn $u_1, \dots, u_k$ của $W$ và đặt $Q = [u_1 \cdots u_k]$. Khi đó $Q^T Q = I_k$ và $P = Q(Q^TQ)^{-1}Q^T = QQ^T$. Vậy $\operatorname{tr} P = \operatorname{tr}(QQ^T) = \operatorname{tr}(Q^TQ) = \operatorname{tr} I_k = k$.
+
+</details>
+
+## Tóm tắt
+
+<div class="content-box summary-box textbook-block" markdown="1">
+- Hình chiếu lên đường thẳng: $\operatorname{proj}_a x = \dfrac{\langle x, a \rangle}{\langle a, a \rangle} a$, ma trận $aa^T / a^Ta$.
+- Mọi $x$ phân rã duy nhất $x = \hat{x} + z$ với $\hat{x} \in W$, $z \in W^\perp$; với cơ sở trực giao, $\hat{x}$ là tổng các hình chiếu lên từng vectơ.
+- Lên $\operatorname{Col} A$: giải $A^T A \hat{c} = A^T b$; $P = A(A^TA)^{-1}A^T$, $P^2 = P = P^T$.
+- $\hat{x}$ là điểm của $W$ gần $x$ nhất.
+</div>
