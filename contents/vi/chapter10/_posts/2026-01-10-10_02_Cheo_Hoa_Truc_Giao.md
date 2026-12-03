@@ -89,9 +89,7 @@ Trong học máy, dữ liệu có ma trận hiệp phương sai $C$ (đối xứ
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): dùng lại linear-algebra/eigenvalues_eigenvectors.html với ma trận đối xứng (Q xoay về trục chính, Λ kéo dãn) cho bài 2 (PLAN.md, Chương 10); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=diag&preset=sym" title="Minh hoạ: chéo hoá trực giao A = QΛQᵀ" description="Với A đối xứng, P là phép quay (trực giao): quay về trục chính, kéo dãn theo Λ, quay lại." height="660px" %}
 
 ## Bài tập
 

@@ -81,9 +81,7 @@ Trong cơ học lượng tử, các mức năng lượng của một hệ là tr
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): dùng lại linear-algebra/eigenvalues_eigenvectors.html (so sánh ma trận vô hướng và phép trượt) cho bài 3 (PLAN.md, Chương 09); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=shear" title="Minh hoạ: không gian riêng và bội của trị riêng" description="So sánh 2I (mọi vectơ đều riêng) với phép trượt (λ kép nhưng chỉ một hướng riêng)." height="660px" %}
 
 ## Bài tập
 

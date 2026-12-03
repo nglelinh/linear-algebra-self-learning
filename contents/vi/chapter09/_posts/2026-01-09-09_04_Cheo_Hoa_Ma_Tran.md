@@ -94,9 +94,7 @@ Hai loài cùng sống trong một hệ sinh thái có số lượng $x_k$, $y_k
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới trang chéo hoá từng bước (nhập A, hiện P, D, P⁻¹ và kiểm tra tích) cho bài 4 (PLAN.md, Chương 09); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=diag&preset=gen" title="Minh hoạ: chéo hoá A = PDP⁻¹ từng bước" description="Kéo thanh bước: P⁻¹ đổi sang toạ độ riêng, D kéo dãn, P đưa về." height="660px" %}
 
 ## Bài tập
 

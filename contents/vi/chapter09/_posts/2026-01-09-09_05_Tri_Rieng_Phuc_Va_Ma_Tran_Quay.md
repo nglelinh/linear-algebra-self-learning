@@ -93,9 +93,7 @@ Mô hình tuyến tính hoá quanh điểm cân bằng của số lượng thỏ
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): dùng lại linear-algebra/eigenvalues_eigenvectors.html (bộ mẫu ma trận quay, không có hướng riêng thực) cho bài 5 (PLAN.md, Chương 09); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=rot" title="Minh hoạ: ma trận quay không có hướng riêng thực" description="Cho x quay một vòng: Ax không bao giờ cùng phương với x; trị riêng là số phức." height="660px" %}
 
 ## Bài tập
 

@@ -106,11 +106,11 @@ Mỗi năm, $10\%$ dân thành phố chuyển về nông thôn và $20\%$ dân n
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới trang lũy thừa ma trận A^k và hội tụ về vectơ riêng trội (bài 6; PLAN.md, Chương 09); kiểm tra không gọi polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=power" title="Minh hoạ: luỹ thừa ma trận hội tụ về vectơ riêng trội" description="Bấm +1 nhiều lần: hướng của Aᵏx tiến về vectơ riêng có ∣λ∣ lớn nhất." height="660px" %}
 
 <!-- TODO(reel): fibonacci-power, "Lũy thừa ma trận và tỷ lệ vàng" (PLAN.md, Chương 09). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

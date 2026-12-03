@@ -89,9 +89,7 @@ In machine learning, data with covariance matrix $C$ (symmetric, positive eigenv
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): reuse linear-algebra/eigenvalues_eigenvectors.html with a symmetric matrix (Q rotates to principal axes, Λ stretches) for lesson 2 (PLAN.md, Chapter 10); check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=diag&preset=sym" title="Interactive: orthogonal diagonalization A = QΛQᵀ" description="For symmetric A, P is a rotation (orthogonal): rotate to the principal axes, stretch by Λ, rotate back (Vietnamese UI)." height="660px" %}
 
 ## Exercises
 

@@ -89,11 +89,11 @@ Google xếp hạng trang web bằng cách coi mạng là một ma trận $M$: p
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): dùng lại linear-algebra/eigenvalues_eigenvectors.html (lưới, vòng tròn đơn vị, vectơ riêng, nút hoạt hình) cho bài 1 (PLAN.md, Chương 09); kiểm tra không gọi polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig" title="Minh hoạ: trị riêng và vectơ riêng" description="Kéo x quanh đường tròn đơn vị: khi Ax cùng phương với x, đó là vectơ riêng." height="660px" %}
 
 <!-- TODO(reel): eigen-directions, "Hướng nào không bị xoay?" (PLAN.md, Chương 09). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

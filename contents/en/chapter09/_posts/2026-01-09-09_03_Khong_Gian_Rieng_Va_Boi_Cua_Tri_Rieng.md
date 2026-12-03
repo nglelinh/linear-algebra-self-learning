@@ -81,9 +81,7 @@ In quantum mechanics, the energy levels of a system are the eigenvalues of a sym
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): reuse linear-algebra/eigenvalues_eigenvectors.html (comparing a scalar matrix with a shear) for lesson 3 (PLAN.md, Chapter 09); check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=shear" title="Interactive: eigenspaces and multiplicity" description="Compare 2I (every vector is an eigenvector) with a shear (double λ but only one eigen-direction) (Vietnamese UI)." height="660px" %}
 
 ## Exercises
 

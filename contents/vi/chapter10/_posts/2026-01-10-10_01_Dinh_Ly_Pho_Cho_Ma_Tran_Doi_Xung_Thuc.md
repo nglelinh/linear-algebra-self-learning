@@ -76,9 +76,7 @@ Ma trận hiệp phương sai $C$ của một tập dữ liệu là đối xứn
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): dùng lại linear-algebra/eigenvalues_eigenvectors.html với ma trận đối xứng (vectơ riêng vuông góc) cho bài 1 (PLAN.md, Chương 10); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=sym" title="Minh hoạ: vectơ riêng của ma trận đối xứng vuông góc" description="Sửa A sao cho a₁₂ = a₂₁: hai hướng riêng luôn vuông góc, trị riêng luôn thực." height="660px" %}
 
 ## Bài tập
 

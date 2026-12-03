@@ -84,9 +84,7 @@ Two masses connected to each other and to two walls by three identical springs v
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): reuse linear-algebra/eigenvalues_eigenvectors.html (matrix presets) for lesson 2 (PLAN.md, Chapter 09); check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=gen" title="Interactive: the characteristic polynomial" description="Pick sample matrices; the trace and determinant give the characteristic polynomial and the eigenvalues (Vietnamese UI)." height="660px" %}
 
 ## Exercises
 

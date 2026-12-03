@@ -98,9 +98,7 @@ Một vật nặng gắn lò xo có giảm chấn thoả $y'' + 2\zeta y' + y = 
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới bức tranh pha của x′ = Ax (nút, yên ngựa, xoáy, tâm) cho bài 7, hoặc dùng lại bản trong khoá Phương trình vi phân (PLAN.md, Chương 09); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter09/pha.html?preset=saddle" title="Minh hoạ: bức tranh pha của x′ = Ax" description="Chọn nút, yên ngựa, xoáy, tâm; bấm vào hình để thả điểm ban đầu." height="640px" %}
 
 ## Bài tập
 

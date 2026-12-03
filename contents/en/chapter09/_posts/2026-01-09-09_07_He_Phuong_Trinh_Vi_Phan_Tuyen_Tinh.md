@@ -98,9 +98,7 @@ A mass on a damped spring satisfies $y'' + 2\zeta y' + y = 0$. Setting $x = (y, 
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): build a new phase portrait page for x′ = Ax (node, saddle, spiral, center) for lesson 7, or reuse the one from the Differential Equations course (PLAN.md, Chapter 09); check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter09/pha.html?preset=saddle" title="Interactive: phase portraits of x′ = Ax" description="Pick node, saddle, spiral or center; click the plot to drop an initial point (Vietnamese UI)." height="640px" %}
 
 ## Exercises
 

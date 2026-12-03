@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Trị riêng và vectơ riêng</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Trị riêng và vectơ riêng của ma trận 2 × 2</p>
+  <p class="la-sub">Kéo x (đen) quanh đường tròn. Khi Ax (xanh lá) nằm cùng đường thẳng với x, x là một vectơ riêng.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-tabs" id="tabs"><button data-mode="eig">Tìm hướng riêng</button><button data-mode="diag">Chéo hoá A = PDP⁻¹</button><button data-mode="power">Luỹ thừa Aᵏx</button></div>
+      <div class="la-row"><label>A =</label><div id="A"></div></div>
+      <div class="la-row"><select id="preset"><option value="">— ma trận mẫu —</option><option value="sym">Đối xứng [2 1; 1 2]</option><option value="gen">Hai trị riêng thực [3 1; 0 2]</option><option value="neg">Có trị riêng âm [1 2; 2 −2]</option><option value="shear">Trượt [1 1; 0 1] (thiếu vectơ riêng)</option><option value="scal">Vô hướng 2I</option><option value="rot">Quay 60° (trị riêng phức)</option><option value="spiral">Quay và co [0,8 −0,6; 0,6 0,8]</option><option value="markov">Ma trận Markov [0,9 0,2; 0,1 0,8]</option></select></div>
+      <div class="la-row" id="arow"><button class="la-btn" id="anim">Cho x quay một vòng</button></div>
+      <div class="la-row" id="srow"><label>bước</label><input type="range" id="st" min="0" max="3" step="0.01" value="0"><output id="st-o"></output></div>
+      <div class="la-row" id="krow"><label>k</label><input type="range" id="k" min="0" max="20" step="1" value="0"><output id="k-o"></output><button class="la-btn" id="kp">+1</button></div>
+      <div class="la-readout" id="out"></div>
+      <div class="la-note" id="note"></div>
+    </div>
+    <div class="la-stage"><canvas id="cv"></canvas></div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C; let A = [[2, 1], [1, 2]], ang = 0.35, mode = 'eig', st = 0, k = 0, x0 = [1, 0.2], timer = null;
+  const mA = LA.matInput(document.getElementById('A'), 2, 2, A, v => { A = v; update(); }, { step: 0.1 });
+  const P = new LA.Plane(document.getElementById('cv'), { range: 4, snap: 0, onDraw: draw });
+  const xv = () => [Math.cos(ang), Math.sin(ang)];
+  P.handle(() => (mode === 'power' ? x0 : xv()), p => { if (mode === 'power') { x0 = p; k = 0; setK(); } else ang = Math.atan2(p[1], p[0]); update(); }, C.ink, () => mode !== 'diag');
+  function eig() { const tr = A[0][0] + A[1][1], d = LA.det2(A), disc = tr * tr / 4 - d; if (disc < -1e-12) return { complex: true, re: tr / 2, im: Math.sqrt(-disc), tr, d }; const s = Math.sqrt(Math.max(disc, 0)), l1 = tr / 2 + s, l2 = tr / 2 - s; const vec = l => { const a = A[0][0] - l, b = A[0][1], c = A[1][0], e = A[1][1] - l; let v = Math.abs(a) + Math.abs(b) > Math.abs(c) + Math.abs(e) ? [-b, a] : [-e, c]; if (LA.norm(v) < 1e-12) v = [1, 0]; return LA.scale(1 / LA.norm(v), v); }; const v1 = vec(l1), v2 = vec(l2); const defective = Math.abs(l1 - l2) < 1e-9 && (Math.abs(A[0][1]) > 1e-9 || Math.abs(A[1][0]) > 1e-9); return { l1, l2, v1, v2: Math.abs(l1 - l2) < 1e-9 && !defective ? [-v1[1], v1[0]] : v2, tr, d, defective, rep: Math.abs(l1 - l2) < 1e-9 }; }
+  const lerpM = (M, s) => [[1 + s * (M[0][0] - 1), s * M[0][1]], [s * M[1][0], 1 + s * (M[1][1] - 1)]];
+  function draw(P) {
+    P.grid(1); const E = eig(), c = P.ctx;
+    if (mode === 'eig') {
+      c.save(); c.strokeStyle = '#c7cdd8'; c.beginPath(); c.arc(P.X(0), P.Y(0), P.s, 0, 7); c.stroke(); c.restore();
+      const pts = []; for (let i = 0; i <= 120; i++) { const t = i / 120 * 2 * Math.PI; pts.push(LA.matVec(A, [Math.cos(t), Math.sin(t)])); } P.poly(pts, 'rgba(23,166,115,.07)', 'rgba(23,166,115,.6)', 1.4);
+      if (!E.complex) { P.line([0, 0], E.v1, 'rgba(228,87,46,.45)', 2.5, [8, 5]); if (!E.defective) P.line([0, 0], E.v2, 'rgba(46,134,222,.45)', 2.5, [8, 5]); }
+      const x = xv(), Ax = LA.matVec(A, x); P.arrow([0, 0], Ax, C.w, 'Ax', 3.2); P.arrow([0, 0], x, C.ink, 'x', 2.6);
+    }
+    if (mode === 'diag' && !E.complex && !E.defective) {
+      // three stages: P^-1 (to eigen coordinates), D (stretch), P (back)
+      const Pm = [[E.v1[0], E.v2[0]], [E.v1[1], E.v2[1]]], dP = LA.det2(Pm), Pi = [[Pm[1][1] / dP, -Pm[0][1] / dP], [-Pm[1][0] / dP, Pm[0][0] / dP]], D = [[E.l1, 0], [0, E.l2]];
+      const s1 = Math.min(st, 1), s2 = LA.clamp(st - 1, 0, 1), s3 = LA.clamp(st - 2, 0, 1);
+      let M = lerpM(Pi, s1); M = LA.matMul(lerpM(D, s2), M); M = LA.matMul(lerpM(Pm, s3), M);
+      P.warpGrid(M, C.warp);
+      const q = [[0, 0], [1, 0], [1, 1], [0, 1]]; P.poly(q.map(p => LA.matVec(M, p)), 'rgba(255,193,7,.3)');
+      P.line([0, 0], E.v1, 'rgba(228,87,46,.3)', 1.5, [8, 5]); P.line([0, 0], E.v2, 'rgba(46,134,222,.3)', 1.5, [8, 5]); P.arrow([0, 0], LA.matVec(M, E.v1), C.u, 'ảnh của v₁', 2.6); P.arrow([0, 0], LA.matVec(M, E.v2), C.v, 'ảnh của v₂', 2.6);
+    }
+    if (mode === 'diag' && (E.complex || E.defective)) P.text([-3.6, 3.4], 'Ma trận này không chéo hoá được trên ℝ', C.u);
+    if (mode === 'power') {
+      if (!E.complex) { P.line([0, 0], E.v1, 'rgba(228,87,46,.45)', 2.5, [8, 5]); if (!E.defective) P.line([0, 0], E.v2, 'rgba(46,134,222,.35)', 1.5, [8, 5]); }
+      let v = x0.slice(); const pts = [v]; for (let i = 0; i < k; i++) { v = LA.matVec(A, v); pts.push(v); }
+      pts.forEach((p, i) => { const n = LA.norm(p) || 1, u = LA.scale(Math.min(3.5, LA.norm(x0)) / n, p); P.arrow([0, 0], u, i === pts.length - 1 ? C.w : 'rgba(23,166,115,' + (0.15 + 0.5 * i / pts.length) + ')', i === pts.length - 1 ? 'Aᵏx (đã chuẩn hoá)' : '', i === pts.length - 1 ? 3 : 1.4); });
+      P.arrow([0, 0], x0, C.ink, 'x', 2);
+    }
+  }
+  const notes = {
+    eig: '<p>Av = λv nghĩa là A chỉ kéo dãn (hoặc lật) v mà không đổi hướng. Đường nét đứt là các hướng riêng. Đường tròn đơn vị biến thành elip (xanh lá).</p><p>Trị riêng là nghiệm của đa thức đặc trưng λ² − (vết A)λ + det A = 0. Với ma trận quay, đa thức này không có nghiệm thực: không hướng nào được giữ nguyên. Phép trượt chỉ có một hướng riêng.</p>',
+    diag: '<p>Kéo thanh "bước" từ 0 tới 3: P⁻¹ đổi sang toạ độ theo các vectơ riêng (lưới nghiêng thành lưới vuông), D kéo dãn dọc hai trục theo λ₁, λ₂, rồi P đưa về toạ độ cũ. Kết quả chính là A: A = PDP⁻¹.</p>',
+    power: '<p>Nhân x lặp lại với A. Thành phần theo hướng riêng có |λ| lớn nhất tăng nhanh nhất, nên hướng của Aᵏx (vẽ đã chuẩn hoá) tiến về vectơ riêng trội (nét đứt đỏ). Tốc độ phụ thuộc tỉ số |λ₂/λ₁|.</p>'
+  };
+  function update() {
+    const E = eig(); let h = 'vết A = ' + LA.f(E.tr) + ', det A = ' + LA.f(E.d) + '<br>đa thức đặc trưng: λ² − ' + LA.f(E.tr) + 'λ + ' + LA.f(E.d);
+    if (E.complex) h += '<br><span class="la-bad">Trị riêng phức</span>: λ = ' + LA.f(E.re, 3) + ' ± ' + LA.f(E.im, 3) + 'i, |λ| = ' + LA.f(Math.hypot(E.re, E.im), 3) + '<br>không có hướng riêng thực';
+    else { h += '<br><b>λ₁</b> = ' + LA.f(E.l1, 3) + ', v₁ = ' + LA.vec(E.v1, 3); if (E.defective) h += '<br>λ kép nhưng chỉ có <b>một</b> hướng riêng: không chéo hoá được'; else h += '<br><b>λ₂</b> = ' + LA.f(E.l2, 3) + ', v₂ = ' + LA.vec(E.v2, 3) + (E.rep ? '<br>λ kép, mọi vectơ đều là vectơ riêng' : ''); if (Math.abs(A[0][1] - A[1][0]) < 1e-9 && !E.rep) h += '<br>A đối xứng: v₁ · v₂ = ' + LA.f(LA.dot(E.v1, E.v2), 4) + ' (vuông góc)'; }
+    if (mode === 'eig') { const x = xv(), Ax = LA.matVec(A, x), cr = x[0] * Ax[1] - x[1] * Ax[0]; h += '<br><b>x</b> = ' + LA.vec(x) + ', <b>Ax</b> = ' + LA.vec(Ax) + (Math.abs(cr) < 0.03 ? '<br><span class="la-ok">Ax ∥ x: Ax ≈ ' + LA.f(LA.dot(Ax, x), 2) + '·x</span>' : ''); }
+    if (mode === 'diag' && !E.complex && !E.defective) h += '<br>P = [v₁ v₂], D = diag(' + LA.f(E.l1, 3) + '; ' + LA.f(E.l2, 3) + ')<br>giai đoạn: ' + (st < 1 ? 'P⁻¹' : st < 2 ? 'D' : st < 3 ? 'P' : 'xong, ảnh = A');
+    if (mode === 'power') { let v = x0.slice(); for (let i = 0; i < k; i++) v = LA.matVec(A, v); const u = LA.scale(1 / (LA.norm(v) || 1), v); h += '<br>k = ' + k + ': Aᵏx = ' + LA.vec(v, 3) + '<br>hướng: ' + LA.vec(u, 3) + (!E.complex ? '<br>|λ₂/λ₁| = ' + LA.f(Math.abs(E.l2 / E.l1), 3) : ''); }
+    document.getElementById('out').innerHTML = h; P.draw();
+  }
+  function setK() { document.getElementById('k').value = k; document.getElementById('k-o').textContent = k; }
+  const pre = { sym: [[2, 1], [1, 2]], gen: [[3, 1], [0, 2]], neg: [[1, 2], [2, -2]], shear: [[1, 1], [0, 1]], scal: [[2, 0], [0, 2]], rot: [[0.5, -0.87], [0.87, 0.5]], spiral: [[0.8, -0.6], [0.6, 0.8]], markov: [[0.9, 0.2], [0.1, 0.8]] };
+  document.getElementById('preset').onchange = e => { const p = pre[e.target.value]; if (p) { A = p.map(r => r.slice()); mA.set(A); k = 0; setK(); update(); } };
+  document.getElementById('anim').onclick = () => { if (timer) { clearInterval(timer); timer = null; return; } let n = 0; timer = setInterval(() => { ang += 0.02; n++; update(); if (n > 314) { clearInterval(timer); timer = null; } }, 20); };
+  LA.slider('st', v => { st = v; update(); }); LA.slider('k', v => { k = v; update(); }, v => v);
+  document.getElementById('kp').onclick = () => { k = Math.min(20, k + 1); setK(); update(); };
+  const q = LA.param('preset'); if (q && pre[q]) { A = pre[q].map(r => r.slice()); mA.set(A); document.getElementById('preset').value = q; }
+  LA.tabs(document.getElementById('tabs'), LA.param('mode', 'eig'), m => { mode = m; const g = id => document.getElementById(id); g('arow').style.display = m === 'eig' ? '' : 'none'; g('srow').style.display = m === 'diag' ? '' : 'none'; g('krow').style.display = m === 'power' ? '' : 'none'; if (m === 'power' && !q) { A = [[3, 1], [0, 2]]; mA.set(A); } g('note').innerHTML = notes[m]; update(); });
+})();
+</script>
+</body>
+</html>

@@ -94,9 +94,7 @@ Two species in an ecosystem have populations $x_k$, $y_k$ that change yearly by 
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): build a new step-by-step diagonalization page (enter A, show P, D, P⁻¹ and check the product) for lesson 4 (PLAN.md, Chapter 09); check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=diag&preset=gen" title="Interactive: diagonalization A = PDP⁻¹ step by step" description="Drag the step slider: P⁻¹ switches to eigen-coordinates, D stretches, P switches back (Vietnamese UI)." height="660px" %}
 
 ## Exercises
 

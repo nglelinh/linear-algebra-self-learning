@@ -106,11 +106,11 @@ Each year, $10\%$ of city residents move to the countryside and $20\%$ of countr
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): build a new page for matrix powers A^k and convergence to the dominant eigenvector (lesson 6; PLAN.md, Chapter 09); check that it does not load polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=power" title="Interactive: matrix powers converge to the dominant eigenvector" description="Press +1 repeatedly: the direction of Aᵏx approaches the eigenvector with the largest ∣λ∣ (Vietnamese UI)." height="660px" %}
 
 <!-- TODO(reel): fibonacci-power, "Matrix powers and the golden ratio" (PLAN.md, Chapter 09). Render on the Mac, embed under "### Short video: ...". -->
 
-The interactive and video for this lesson are in preparation.
+The video for this lesson is in preparation.
 
 ## Exercises
 

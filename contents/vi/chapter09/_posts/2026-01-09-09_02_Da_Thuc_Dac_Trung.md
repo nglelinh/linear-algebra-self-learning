@@ -84,9 +84,7 @@ Hai vật nặng nối với nhau và với hai bức tường bằng ba lò xo 
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): dùng lại linear-algebra/eigenvalues_eigenvectors.html (các bộ mẫu ma trận) cho bài 2 (PLAN.md, Chương 09); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=gen" title="Minh hoạ: đa thức đặc trưng" description="Chọn các ma trận mẫu; vết và định thức cho đa thức đặc trưng và hai trị riêng." height="660px" %}
 
 ## Bài tập
 

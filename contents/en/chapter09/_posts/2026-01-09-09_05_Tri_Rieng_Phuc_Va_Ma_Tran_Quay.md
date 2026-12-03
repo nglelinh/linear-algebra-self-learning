@@ -93,9 +93,7 @@ The linearized model of rabbit and fox populations near equilibrium often has a 
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): reuse linear-algebra/eigenvalues_eigenvectors.html (rotation presets with no real eigendirection) for lesson 5 (PLAN.md, Chapter 09); check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=rot" title="Interactive: a rotation has no real eigen-direction" description="Spin x around: Ax never lines up with x; the eigenvalues are complex (Vietnamese UI)." height="660px" %}
 
 ## Exercises
 

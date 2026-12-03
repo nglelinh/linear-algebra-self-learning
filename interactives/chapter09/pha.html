@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Bức tranh pha của x′ = Ax</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Bức tranh pha của hệ x′ = Ax</p>
+  <p class="la-sub">Bấm vào hình để thả một điểm ban đầu; quỹ đạo chạy theo trường vectơ. Trị riêng của A quyết định hình dạng.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-row"><label>A =</label><div id="A"></div></div>
+      <div class="la-row"><select id="preset"><option value="">— loại điểm cân bằng —</option><option value="sink">Nút hút (λ₁, λ₂ &lt; 0)</option><option value="source">Nút đẩy (λ₁, λ₂ &gt; 0)</option><option value="saddle">Yên ngựa (λ₁ &lt; 0 &lt; λ₂)</option><option value="spiralin">Xoáy hút (λ = a ± bi, a &lt; 0)</option><option value="spiralout">Xoáy đẩy (a &gt; 0)</option><option value="center">Tâm (λ = ± bi)</option></select></div>
+      <div class="la-row"><button class="la-btn" id="seed">Thả 6 điểm</button><button class="la-btn" id="clr">Xoá quỹ đạo</button></div>
+      <div class="la-readout" id="out"></div>
+      <div class="la-note"><p>Nghiệm có dạng x(t) = c₁e<sup>λ₁t</sup>v₁ + c₂e<sup>λ₂t</sup>v₂. Dọc hướng riêng (nét đứt), quỹ đạo là đường thẳng: đi vào gốc nếu λ &lt; 0, đi ra nếu λ &gt; 0.</p><p>Trị riêng phức a ± bi cho quỹ đạo xoáy: phần ảo b làm quay, phần thực a quyết định xoáy vào (a &lt; 0) hay xoáy ra (a &gt; 0).</p></div>
+    </div>
+    <div class="la-stage"><canvas id="cv"></canvas></div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C, pre = { sink: [[-1, 0.5], [0.3, -2]], source: [[1.2, 0.3], [0.2, 0.6]], saddle: [[1, 1], [1.5, -1]], spiralin: [[-0.3, -1.5], [1.5, -0.3]], spiralout: [[0.2, -1.2], [1.2, 0.2]], center: [[0, -1], [1.5, 0]] };
+  let A = pre.saddle.map(r => r.slice()), trajs = [];
+  const mA = LA.matInput(document.getElementById('A'), 2, 2, A, v => { A = v; recompute(); }, { step: 0.1 });
+  const P = new LA.Plane(document.getElementById('cv'), { range: 4, snap: 0, onDraw: draw });
+  const f = x => LA.matVec(A, x);
+  function integ(x0, dir) { const out = [x0]; let x = x0.slice(), h = 0.02 * dir; for (let i = 0; i < 450; i++) { const k1 = f(x), k2 = f(LA.add(x, LA.scale(h / 2, k1))), k3 = f(LA.add(x, LA.scale(h / 2, k2))), k4 = f(LA.add(x, LA.scale(h, k3))); x = LA.add(x, LA.scale(h / 6, LA.add(LA.add(k1, LA.scale(2, k2)), LA.add(LA.scale(2, k3), k4)))); if (Math.abs(x[0]) > 9 || Math.abs(x[1]) > 9) break; out.push(x); } return out; }
+  function add(x0) { trajs.push({ x0, f: integ(x0, 1), b: integ(x0, -1) }); }
+  function recompute() { trajs = trajs.map(t => ({ x0: t.x0, f: integ(t.x0, 1), b: integ(t.x0, -1) })); update(); }
+  function eig() { const tr = A[0][0] + A[1][1], d = LA.det2(A), disc = tr * tr / 4 - d; if (disc < 0) return { c: true, re: tr / 2, im: Math.sqrt(-disc), tr, d }; const s = Math.sqrt(disc), l = [tr / 2 + s, tr / 2 - s]; const v = l.map(L => { let w = Math.abs(A[0][1]) > 1e-9 ? [A[0][1], L - A[0][0]] : Math.abs(A[1][0]) > 1e-9 ? [L - A[1][1], A[1][0]] : (Math.abs(A[0][0] - L) < 1e-9 ? [1, 0] : [0, 1]); return LA.scale(1 / LA.norm(w), w); }); return { l, v, tr, d }; }
+  function draw(P) {
+    P.grid(1); const c = P.ctx;
+    for (let x = -4; x <= 4; x += 0.5) for (let y = -4; y <= 4; y += 0.5) { const v = f([x, y]), n = LA.norm(v); if (n < 1e-9) continue; const s = 0.22 / n * Math.min(1, 0.5 + n / 4); P.seg([x, y], [x + v[0] * s, y + v[1] * s], 'rgba(95,107,122,.45)', 1); P.dot([x + v[0] * s, y + v[1] * s], 'rgba(95,107,122,.55)', 1.4); }
+    const E = eig(); if (!E.c) E.v.forEach((v, i) => P.line([0, 0], v, i ? 'rgba(46,134,222,.6)' : 'rgba(228,87,46,.6)', 2, [8, 5]));
+    trajs.forEach(t => { [t.b, t.f].forEach((arr, j) => { c.save(); c.strokeStyle = j ? C.w : 'rgba(23,166,115,.45)'; c.lineWidth = 2; c.beginPath(); arr.forEach((p, i) => i ? c.lineTo(P.X(p[0]), P.Y(p[1])) : c.moveTo(P.X(p[0]), P.Y(p[1]))); c.stroke(); c.restore(); }); const q = t.f[Math.min(60, t.f.length - 1)]; P.dot(t.x0, C.ink, 3.5); if (t.f.length > 61) { const r = t.f[61], d = LA.sub(r, q); if (LA.norm(d) > 1e-6) P.arrow(q, LA.add(q, LA.scale(0.25 / LA.norm(d), d)), C.w, '', 2); } });
+    P.dot([0, 0], C.ink, 4);
+  }
+  function update() {
+    const E = eig(); let h = 'vết = ' + LA.f(E.tr) + ', det = ' + LA.f(E.d) + '<br>';
+    if (E.c) h += 'λ = ' + LA.f(E.re, 3) + ' ± ' + LA.f(E.im, 3) + 'i<br><b>' + (Math.abs(E.re) < 1e-9 ? 'Tâm: quỹ đạo khép kín' : E.re < 0 ? 'Xoáy hút: xoáy vào gốc' : 'Xoáy đẩy: xoáy ra xa') + '</b>';
+    else { h += 'λ₁ = ' + LA.f(E.l[0], 3) + ', λ₂ = ' + LA.f(E.l[1], 3) + '<br><b>' + (E.l[0] > 0 && E.l[1] < 0 ? 'Yên ngựa: không ổn định' : E.l[0] < 0 ? 'Nút hút: mọi quỹ đạo về gốc' : E.l[1] > 0 ? 'Nút đẩy: quỹ đạo đi ra xa' : 'Suy biến: có trị riêng 0') + '</b>'; }
+    document.getElementById('out').innerHTML = h; P.draw();
+  }
+  P.cv.addEventListener('pointerdown', e => { const r = P.cv.getBoundingClientRect(); add(P.inv(e.clientX - r.left, e.clientY - r.top)); update(); });
+  document.getElementById('seed').onclick = () => { for (let i = 0; i < 6; i++) { const t = (i + 0.5) / 6 * 2 * Math.PI; add([3 * Math.cos(t), 3 * Math.sin(t)]); } update(); };
+  document.getElementById('clr').onclick = () => { trajs = []; update(); };
+  document.getElementById('preset').onchange = e => { const p = pre[e.target.value]; if (p) { A = p.map(r => r.slice()); mA.set(A); recompute(); } };
+  const q = LA.param('preset'); if (q && pre[q]) { A = pre[q].map(r => r.slice()); mA.set(A); document.getElementById('preset').value = q; }
+  document.getElementById('seed').onclick(); 
+})();
+</script>
+</body>
+</html>
