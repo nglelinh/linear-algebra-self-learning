@@ -1,0 +1,147 @@
+---
+layout: post
+title: "The Singular Value Decomposition: A Geometric View"
+chapter: '11'
+order: 1
+owner: Nguyen Le Linh
+lang: en
+categories:
+- chapter11
+lesson_type: required
+excerpt: "Every matrix is a rotation, a stretch along the axes, and another rotation: A = UΣVᵀ maps the unit circle to an ellipse with semi-axes σᵢuᵢ."
+---
+
+<div class="textbook-objectives" markdown="1">
+
+**Learning objectives.** After this lesson, you should be able to:
+
+- state the singular value decomposition (SVD) $A = U\Sigma V^T$ for any real matrix;
+- explain the SVD as three steps: rotate ($V^T$), stretch along the axes ($\Sigma$), rotate ($U$);
+- read off from the SVD the image of the unit circle, the rank, and the norm $\max_{\lVert x \rVert = 1}\lVert Ax \rVert$.
+
+</div>
+
+## A motivating example
+
+The matrix $A = \begin{bmatrix} 3 & 0 \\ 4 & 5 \end{bmatrix}$ is not symmetric, so it has no orthonormal eigenbasis. But look at the image of the unit circle: it is an ellipse. An ellipse has two perpendicular axes. Question: which unit vectors on the circle are sent to the ends of the ellipse's axes?
+
+Answer: $v_1 = \tfrac{1}{\sqrt2}(1, 1)$ and $v_2 = \tfrac{1}{\sqrt2}(1, -1)$, two **perpendicular** vectors, are sent to
+
+$$
+Av_1 = \tfrac{1}{\sqrt2}(3, 9) = 3\sqrt5\cdot\tfrac{1}{\sqrt{10}}(1, 3), \qquad Av_2 = \tfrac{1}{\sqrt2}(3, -1) = \sqrt5\cdot\tfrac{1}{\sqrt{10}}(3, -1),
+$$
+
+which are also **perpendicular**. So $A$ maps one pair of perpendicular directions to another pair of perpendicular directions, stretching by $\sigma_1 = 3\sqrt5 \approx 6.71$ and $\sigma_2 = \sqrt5 \approx 2.24$.
+
+## Statement of the SVD
+
+<div class="textbook-theorem" markdown="1">
+**Theorem 1 (SVD).** Every real $m \times n$ matrix $A$ of rank $r$ can be written as
+
+$$
+A = U\Sigma V^T,
+$$
+
+where $U$ ($m \times m$) and $V$ ($n \times n$) are orthogonal and $\Sigma$ ($m \times n$) has entries $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_r > 0$ in positions $(i, i)$ and zeros elsewhere. The $\sigma_i$ are the **singular values**; the columns $v_i$ of $V$ and $u_i$ of $U$ are the **right** and **left singular vectors**, and
+
+$$
+Av_i = \sigma_iu_i \quad (i \le r), \qquad Av_i = 0 \quad (i > r).
+$$
+</div>
+
+The proof (and how to compute it) is in Lesson 11-02: the $v_i$ are eigenvectors of the symmetric matrix $A^TA$, and the $\sigma_i^2$ are its eigenvalues.
+
+Written column by row, the SVD is a sum of rank-1 matrices:
+
+$$
+A = \sigma_1u_1v_1^T + \sigma_2u_2v_2^T + \dots + \sigma_ru_rv_r^T.
+$$
+
+## Three steps: rotate, stretch, rotate
+
+Read $Ax = U(\Sigma(V^Tx))$ from right to left:
+
+1. $V^Tx$: **rotate** (or reflect) so that the directions $v_1, \dots, v_n$ line up with the coordinate axes $e_1, \dots, e_n$.
+2. $\Sigma$: **stretch** along the $i$-th axis by $\sigma_i$ (and delete the axes $i > r$, changing dimension from $n$ to $m$).
+3. $U$: **rotate** the coordinate axes $e_i$ to the directions $u_i$.
+
+So the image of the unit sphere under $A$ is an **ellipse** (ellipsoid) with semi-axes $\sigma_1u_1, \dots, \sigma_ru_r$. For a rank-1 matrix, the ellipse collapses to a line segment.
+
+Compare with diagonalization: $A = PDP^{-1}$ uses **one** basis (usually not orthogonal) for both input and output, and does not always exist. The SVD uses **two** different orthonormal bases, and always exists, even for rectangular matrices.
+
+<div class="textbook-example" markdown="1">
+**Example 1 (the motivating example).** For $A = \begin{bmatrix} 3 & 0 \\ 4 & 5 \end{bmatrix}$:
+
+$$
+A = \underbrace{\frac{1}{\sqrt{10}}\begin{bmatrix} 1 & 3 \\ 3 & -1 \end{bmatrix}}_{U}\underbrace{\begin{bmatrix} 3\sqrt5 & 0 \\ 0 & \sqrt5 \end{bmatrix}}_{\Sigma}\underbrace{\frac{1}{\sqrt2}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}}_{V^T}.
+$$
+
+Check: $\det A = 15 = \sigma_1\sigma_2 \cdot \det U \cdot \det V = 15 \cdot (-1)(-1)$. The image ellipse has long semi-axis $3\sqrt5$ along $(1, 3)$ and short semi-axis $\sqrt5$ along $(3, -1)$.
+</div>
+
+## What the SVD tells you at once
+
+- **Rank**: $r$ = the number of nonzero singular values.
+- **Norm**: $\max_{\lVert x \rVert = 1}\lVert Ax \rVert = \sigma_1$, attained at $x = v_1$ (Exercise 4, Lesson 10-06). The smallest stretch (for a square matrix) is $\sigma_n$.
+- **The four subspaces**: $u_1, \dots, u_r$ is an orthonormal basis of $\operatorname{Col}(A)$; $v_{r+1}, \dots, v_n$ of $\operatorname{Null}(A)$; likewise $v_1, \dots, v_r$ for $\operatorname{Row}(A)$ and $u_{r+1}, \dots, u_m$ for $\operatorname{Null}(A^T)$.
+- **Determinant** (square matrices): $\lvert\det A\rvert = \sigma_1\sigma_2\cdots\sigma_n$, the area (volume) of the image ellipse divided by that of the unit circle.
+- **Condition number**: $\kappa(A) = \sigma_1/\sigma_n$ (Lesson 08-05).
+
+## Application: deformation in mechanics and graphics
+
+In continuum mechanics, the deformation gradient $F$ at a point tells what a tiny ball of material is turned into. The SVD $F = U\Sigma V^T$ separates the deformation into rotations (which do not change the material) and a stretch along the **principal directions** by the factors $\sigma_i$; only the stretch creates stress. Soft-body simulators in graphics (cloth, character bodies) compute an SVD per element every frame to do this.
+
+## Interactive (Minh hoạ)
+
+<!-- TODO(Minh hoạ): reuse linear-algebra/svd_visualization.html (unit circle, singular vectors, deformed grid, Singular preset) for lessons 1, 2, 3 (PLAN.md, Chapter 11); the page currently loads polyfill.io, which must be removed before embedding. -->
+
+<!-- TODO(reel): svd-three-steps, "SVD: from circle to ellipse in three steps" (PLAN.md, Chapter 11). Render on the Mac, embed under "### Short video: ...". -->
+
+The interactive and video for this lesson are in preparation.
+
+## Exercises
+
+**Exercise 1.** Write the SVD of $\begin{bmatrix} 3 & 0 \\ 0 & -2 \end{bmatrix}$.
+
+<details>
+<summary>Answer</summary>
+
+$\sigma_1 = 3$, $\sigma_2 = 2$. Take $V = I$, $\Sigma = \operatorname{diag}(3, 2)$, $U = \begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}$: the minus sign goes into $U$ because singular values are always nonnegative.
+
+</details>
+
+**Exercise 2.** Write the SVD of the rank-1 matrix $\begin{bmatrix} 2 & 2 \\ 1 & 1 \end{bmatrix}$ as $\sigma_1u_1v_1^T$. What is the image of the unit circle?
+
+<details>
+<summary>Answer</summary>
+
+$A = (2, 1)(1, 1)^T$, so $\sigma_1 = \lVert(2, 1)\rVert\,\lVert(1, 1)\rVert = \sqrt{10}$, $u_1 = \tfrac{1}{\sqrt5}(2, 1)$, $v_1 = \tfrac{1}{\sqrt2}(1, 1)$, $\sigma_2 = 0$. The image of the circle is the segment from $-\sqrt{10}\,u_1$ to $\sqrt{10}\,u_1$.
+
+</details>
+
+**Exercise 3.** For a symmetric positive definite $A$, show that the SVD coincides with the orthogonal diagonalization $A = Q\Lambda Q^T$. What if $A$ is symmetric with a negative eigenvalue?
+
+<details>
+<summary>Answer</summary>
+
+With $\lambda_i > 0$, take $U = V = Q$, $\Sigma = \Lambda$. If some $\lambda_i < 0$: $\sigma_i = \lvert\lambda_i\rvert$, with $u_i = -q_i$, $v_i = q_i$ (then reorder in decreasing order).
+
+</details>
+
+**Exercise 4.** Prove: for square $A$, $\lvert\det A\rvert = \sigma_1\cdots\sigma_n$.
+
+<details>
+<summary>Answer</summary>
+
+$\det A = \det U\det\Sigma\det V^T$ with $\det U, \det V = \pm1$ (orthogonal matrices), so $\lvert\det A\rvert = \det\Sigma = \prod\sigma_i$.
+
+</details>
+
+## Summary
+
+<div class="content-box summary-box textbook-block" markdown="1">
+- Every matrix: $A = U\Sigma V^T = \sum_{i \le r}\sigma_iu_iv_i^T$, with $U, V$ orthogonal and $\sigma_1 \ge \dots \ge \sigma_r > 0$.
+- $Av_i = \sigma_iu_i$: perpendicular directions $v_i$ go to perpendicular directions $u_i$.
+- Geometry: rotate, stretch along axes, rotate; the unit circle becomes an ellipse with semi-axes $\sigma_iu_i$.
+- The SVD gives the rank, the norm $\sigma_1$, $\lvert\det A\rvert$, the condition number, and orthonormal bases of the four subspaces.
+</div>

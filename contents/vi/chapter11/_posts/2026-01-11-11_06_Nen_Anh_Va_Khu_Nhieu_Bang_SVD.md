@@ -1,0 +1,125 @@
+---
+layout: post
+title: "Nén ảnh và khử nhiễu bằng SVD"
+chapter: '11'
+order: 6
+owner: Nguyen Le Linh
+lang: vi
+categories:
+- chapter11
+lesson_type: optional
+excerpt: "Nén một ảnh xám bằng k giá trị kỳ dị lớn nhất, đánh giá dung lượng và sai số theo k; cắt bỏ các giá trị kỳ dị nhỏ để khử nhiễu."
+---
+
+<div class="textbook-objectives" markdown="1">
+
+**Mục tiêu học tập.** Sau bài này, người học có thể:
+
+- nén một ảnh xám bằng xấp xỉ hạng $k$ và tính tỷ lệ nén;
+- đánh giá sai số tái tạo theo $k$ từ các giá trị kỳ dị;
+- giải thích vì sao cắt bỏ các giá trị kỳ dị nhỏ giúp khử nhiễu, và chọn ngưỡng cắt.
+
+</div>
+
+Đây là bài **tùy chọn**, chủ yếu là thực hành lập trình trên kết quả của Bài 11-03.
+
+## Ví dụ mở đầu
+
+Một ảnh xám $512 \times 512$ là một ma trận $A$ gồm $262\,144$ số (độ sáng từ $0$ đến $255$). Ảnh tự nhiên có cấu trúc: các vùng trơn, các cạnh, các mẫu lặp lại. Vì vậy giá trị kỳ dị của $A$ giảm rất nhanh, và xấp xỉ hạng thấp $A_k$ (Bài 11-03) với $k$ vài chục đã nhìn khá giống ảnh gốc.
+
+## Nén bằng SVD
+
+Lưu $A_k = \sum_{i \le k}\sigma_iu_iv_i^T$ cần $k$ giá trị kỳ dị, $k$ vectơ $u_i \in \mathbb{R}^m$ và $k$ vectơ $v_i \in \mathbb{R}^n$:
+
+$$
+\text{tỷ lệ lưu trữ} = \frac{k(m + n + 1)}{mn}.
+$$
+
+Với $m = n = 512$, $k = 50$: $50 \cdot 1025 = 51\,250$ số, khoảng $19{,}6\%$ ảnh gốc. Nén chỉ có lợi khi $k(m + n + 1) < mn$, tức $k < 255{,}75$ ở đây.
+
+Sai số tương đối (Eckart–Young):
+
+$$
+\frac{\lVert A - A_k \rVert_F}{\lVert A \rVert_F} = \sqrt{\frac{\sum_{i > k}\sigma_i^2}{\sum_i\sigma_i^2}}.
+$$
+
+Trong thực tế, JPEG nén tốt hơn SVD nhiều (dùng biến đổi cosin rời rạc trên từng khối $8 \times 8$ và mã hoá entropy). SVD vẫn là ví dụ đẹp nhất để *thấy* xấp xỉ hạng thấp, và là nền tảng của nén trong các bối cảnh khác (ma trận trọng số mạng nơ-ron, dữ liệu khoa học).
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 1 (đọc phổ giá trị kỳ dị).** Giả sử một ảnh có $\sigma_i \approx 10^4 \cdot i^{-1}$ với $i = 1, \dots, 512$. Tổng $\sum\sigma_i^2 \approx 10^8 \cdot \sum i^{-2} \approx 10^8 \cdot 1{,}64$, còn phần bị bỏ khi $k = 50$ là $\sum_{i > 50}\sigma_i^2 \approx 10^8 \cdot 0{,}018$ (gần $\tfrac{1}{50}$). Sai số tương đối $\approx\sqrt{0{,}018/1{,}64} \approx 10\%$. Phổ giảm càng nhanh (ảnh càng trơn), sai số càng nhỏ với cùng $k$.
+</div>
+
+## Khử nhiễu bằng cắt cụt
+
+Giả sử ta quan sát $\tilde A = A + E$, với $A$ là ảnh sạch (hạng thấp hoặc gần hạng thấp) và $E$ là nhiễu ngẫu nhiên độc lập, độ lệch chuẩn $s$ ở mỗi điểm ảnh. Hai sự thật:
+
+- Nhiễu **không có cấu trúc**: năng lượng của $E$ trải đều trên mọi hướng, nên mọi giá trị kỳ dị của $E$ cùng cỡ nhau. Lý thuyết ma trận ngẫu nhiên cho biết giá trị kỳ dị lớn nhất của $E$ (cỡ $m \times n$) xấp xỉ $s(\sqrt m + \sqrt n)$.
+- Tín hiệu **có cấu trúc**: năng lượng của $A$ tập trung ở vài giá trị kỳ dị lớn.
+
+Vậy các giá trị kỳ dị của $\tilde A$ lớn hơn hẳn $s(\sqrt m + \sqrt n)$ chủ yếu là tín hiệu; các giá trị dưới ngưỡng đó chủ yếu là nhiễu. **Cắt cụt**, tức chỉ giữ $\tilde A_k$ với $\sigma_k$ trên ngưỡng, bỏ đi phần lớn nhiễu mà giữ lại phần lớn tín hiệu.
+
+<div class="textbook-theorem" markdown="1">
+**Nhận xét (sai số sau cắt cụt).** Nếu $A$ có hạng $k$, thì $\lVert \tilde A_k - A \rVert_F \le 2\sqrt{2k}\,\lVert E \rVert_2$ (dùng Eckart–Young và bất đẳng thức tam giác). Trong khi đó $\lVert \tilde A - A \rVert_F = \lVert E \rVert_F$, cỡ $s\sqrt{mn}$. Với $k$ nhỏ, $\sqrt{k}\,\lVert E \rVert_2 \approx s\sqrt k(\sqrt m + \sqrt n)$ nhỏ hơn rất nhiều.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Phác thảo.** $\tilde A_k - A$ có hạng $\le 2k$, nên $\lVert \tilde A_k - A \rVert_F \le \sqrt{2k}\,\lVert \tilde A_k - A \rVert_2$. Mà $\lVert \tilde A_k - A \rVert_2 \le \lVert \tilde A_k - \tilde A \rVert_2 + \lVert \tilde A - A \rVert_2 = \sigma_{k+1}(\tilde A) + \lVert E \rVert_2 \le 2\lVert E \rVert_2$, vì theo Eckart–Young $\sigma_{k+1}(\tilde A) \le \lVert \tilde A - A \rVert_2$ ($A$ có hạng $k$).
+</div>
+
+## Ứng dụng: video giám sát và dữ liệu khoa học
+
+- **Tách nền trong video.** Xếp mỗi khung hình của một camera cố định thành một cột của ma trận. Nền tĩnh gần như giống nhau ở mọi khung, nên phần nền là xấp xỉ hạng rất thấp (thường hạng $1$ đến $3$); phần dư $\tilde A - \tilde A_k$ chứa người và xe di chuyển.
+- **Khử nhiễu ảnh hiển vi điện tử, MRI, dữ liệu phổ.** Các phương pháp như ngưỡng cứng tối ưu của Gavish và Donoho (2014) chọn ngưỡng cắt tự động từ kích thước ma trận và mức nhiễu ước lượng.
+
+## Minh hoạ
+
+<!-- TODO(Minh hoạ): xây mới (tùy chọn) trang nén ảnh xám bằng k giá trị kỳ dị với thanh trượt k cho bài 6 (PLAN.md, Chương 11); kiểm tra không gọi polyfill.io. -->
+
+Phần Minh hoạ cho bài này đang được chuẩn bị.
+
+## Bài tập
+
+**Bài tập 1.** Với ảnh $1200 \times 800$, $k$ lớn nhất là bao nhiêu để nén còn có lợi? Với $k = 100$, tỷ lệ lưu trữ là bao nhiêu?
+
+<details>
+<summary>Đáp án</summary>
+
+$k(2001) < 960\,000$, tức $k \le 479$. Với $k = 100$: $200\,100/960\,000 \approx 20{,}8\%$.
+
+</details>
+
+**Bài tập 2.** Ảnh có các giá trị kỳ dị (đã làm tròn) $\sigma_1 = 100$, $\sigma_2 = 40$, $\sigma_3 = 20$, các giá trị còn lại có tổng bình phương $100$. Tính sai số tương đối của $A_1$, $A_2$, $A_3$.
+
+<details>
+<summary>Đáp án</summary>
+
+$\sum\sigma_i^2 = 10\,000 + 1600 + 400 + 100 = 12\,100$, $\lVert A \rVert_F = 110$. $A_1$: $\sqrt{2100}/110 \approx 0{,}42$; $A_2$: $\sqrt{500}/110 \approx 0{,}20$; $A_3$: $\sqrt{100}/110 \approx 0{,}09$.
+
+</details>
+
+**Bài tập 3.** Một ma trận nhiễu $E$ cỡ $400 \times 400$ có các phần tử độc lập, độ lệch chuẩn $s = 2$. Ước lượng $\lVert E \rVert_F$ và $\lVert E \rVert_2$.
+
+<details>
+<summary>Đáp án</summary>
+
+$\lVert E \rVert_F^2 \approx 160\,000 \cdot 4$, nên $\lVert E \rVert_F \approx 800$. $\lVert E \rVert_2 \approx 2(\sqrt{400} + \sqrt{400}) = 80$. Năng lượng nhiễu trải trên $400$ hướng, mỗi hướng chỉ khoảng $\sigma_i \le 80$.
+
+</details>
+
+**Bài tập 4 (lập trình).** Lấy một ảnh xám bất kỳ (hoặc dựng ảnh tổng hợp gồm vài hình chữ nhật và một gradient), cộng nhiễu Gauss, rồi so sánh sai số $\lVert \tilde A_k - A \rVert_F$ theo $k$. Giá trị $k$ tốt nhất có gần số giá trị kỳ dị của $\tilde A$ vượt ngưỡng $s(\sqrt m + \sqrt n)$ không?
+
+<details>
+<summary>Đáp án</summary>
+
+Dùng `U, s_, Vt = np.linalg.svd(At, full_matrices=False)` và `Ak = (U[:, :k] * s_[:k]) @ Vt[:k]`. Sai số giảm khi $k$ tăng tới khoảng số giá trị kỳ dị vượt ngưỡng, rồi tăng trở lại vì bắt đầu đưa nhiễu vào. Với ảnh tổng hợp hạng thấp, $k$ tốt nhất thường trùng hoặc rất gần số giá trị vượt ngưỡng.
+
+</details>
+
+## Tóm tắt
+
+<div class="content-box summary-box textbook-block" markdown="1">
+- Nén: lưu $A_k$ cần $k(m + n + 1)$ số; sai số tương đối $\sqrt{\sum_{i > k}\sigma_i^2/\sum\sigma_i^2}$.
+- Ảnh tự nhiên có phổ giá trị kỳ dị giảm nhanh, nên $k$ nhỏ đã đủ.
+- Nhiễu trải đều trên mọi hướng, giá trị kỳ dị lớn nhất cỡ $s(\sqrt m + \sqrt n)$; tín hiệu tập trung ở vài hướng.
+- Khử nhiễu: giữ các giá trị kỳ dị vượt ngưỡng nhiễu, bỏ phần còn lại.
+</div>
