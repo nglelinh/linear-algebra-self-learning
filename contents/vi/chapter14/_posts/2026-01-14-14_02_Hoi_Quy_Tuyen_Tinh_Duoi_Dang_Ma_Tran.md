@@ -1,0 +1,143 @@
+---
+layout: post
+title: "Hồi quy tuyến tính dưới dạng ma trận"
+chapter: '14'
+order: 2
+owner: Nguyen Le Linh
+lang: vi
+categories:
+- chapter14
+lesson_type: required
+excerpt: "Mô hình ŷ = Xw, hàm mất mát MSE, gradient (2/n)Xᵀ(Xw − y), và hai cách tìm w: phương trình chuẩn hoặc hạ gradient, với tốc độ do trị riêng của XᵀX quyết định."
+---
+
+<div class="textbook-objectives" markdown="1">
+
+**Mục tiêu học tập.** Sau bài này, người học có thể:
+
+- viết mô hình hồi quy tuyến tính và hàm mất mát MSE dưới dạng ma trận;
+- tính gradient $\nabla L(w) = \tfrac2n X^T(Xw - y)$ và nhận ra nghiệm của $\nabla L = 0$ là phương trình chuẩn;
+- chạy hạ gradient, chọn bước học theo trị riêng của $X^TX$ và giải thích vì sao điều kiện số ảnh hưởng tới tốc độ hội tụ.
+
+</div>
+
+## Ví dụ mở đầu
+
+Chương 08 đã giải bình phương tối thiểu bằng phương trình chuẩn và QR. Trong học máy, cùng bài toán đó được nhìn như **huấn luyện một mô hình**: chọn tham số $w$ để cực tiểu một hàm mất mát, thường bằng hạ gradient. Lý do là với hàng triệu mẫu và hàng nghìn đặc trưng, hoặc với mô hình phi tuyến (Bài 14-03), không còn công thức đóng; nhưng gradient thì luôn tính được. Hồi quy tuyến tính là nơi ta thấy rõ nhất hai cách tiếp cận gặp nhau, và đại số tuyến tính cho biết hạ gradient chạy nhanh hay chậm.
+
+Dữ liệu dùng trong bài: bốn điểm $(x, y) = (0, 1), (1, 3), (2, 4), (3, 6)$.
+
+## Mô hình và hàm mất mát
+
+Với ma trận dữ liệu $X \in \mathbb{R}^{n \times d}$ (Bài 14-01; nếu có hệ số tự do, thêm một cột toàn số $1$) và nhãn $y \in \mathbb{R}^n$, mô hình tuyến tính dự đoán $\hat y = Xw$. **Sai số bình phương trung bình** (MSE) là
+
+$$
+L(w) = \frac1n \lVert Xw - y \rVert^2 = \frac1n\left(w^TX^TXw - 2y^TXw + y^Ty\right).
+$$
+
+Đây là một dạng toàn phương của $w$ (Bài 10-03) với ma trận $\tfrac1n X^TX$, nửa xác định dương; nên $L$ lồi, và mọi điểm dừng đều là cực tiểu.
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 1 (gradient của MSE).** $\nabla L(w) = \dfrac2n X^T(Xw - y)$ và ma trận Hessian là $H = \dfrac2n X^TX$.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Với hướng $h$ bất kỳ, $L(w + h) = \tfrac1n\lVert (Xw - y) + Xh \rVert^2 = L(w) + \tfrac2n (Xw - y)^TXh + \tfrac1n \lVert Xh \rVert^2$. Phần tuyến tính theo $h$ là $\big(\tfrac2n X^T(Xw - y)\big)^T h$, nên đó là gradient; phần bậc hai là $\tfrac12 h^T\big(\tfrac2n X^TX\big)h$, cho Hessian. $\blacksquare$
+</div>
+
+Đặt $\nabla L = 0$ được $X^TXw = X^Ty$: đúng **phương trình chuẩn** của Bài 08-02. Hai góc nhìn (hình học: chiếu $y$ lên $\operatorname{Col}(X)$; giải tích: gradient bằng $0$) cho cùng một nghiệm.
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 1 (nghiệm đóng).** Với cột $1$ và cột $x$,
+
+$$
+X = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{bmatrix}, \quad X^TX = \begin{bmatrix} 4 & 6 \\ 6 & 14 \end{bmatrix}, \quad X^Ty = \begin{bmatrix} 14 \\ 29 \end{bmatrix}.
+$$
+
+Giải được $w = (1{,}1;\ 1{,}6)$, tức $\hat y = 1{,}1 + 1{,}6x$. Phần dư $Xw - y = (0{,}1;\ -0{,}3;\ 0{,}3;\ -0{,}1)$, nên $L(w) = 0{,}2/4 = 0{,}05$.
+</div>
+
+## Hạ gradient
+
+Bắt đầu từ $w_0$, lặp
+
+$$
+w_{k+1} = w_k - \eta\,\nabla L(w_k) = w_k - \frac{2\eta}{n} X^T(Xw_k - y),
+$$
+
+với **bước học** $\eta > 0$.
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 2 (hội tụ).** Gọi $w^{\star}$ là nghiệm, $0 < \lambda_{\min} \le \lambda_{\max}$ là trị riêng của Hessian $H$ (giả sử $X$ có hạng cột đầy đủ). Khi đó $w_{k+1} - w^{\star} = (I - \eta H)(w_k - w^{\star})$, và hạ gradient hội tụ khi và chỉ khi $0 < \eta < 2/\lambda_{\max}$. Sai số giảm ít nhất theo hệ số $\rho = \max(\lvert 1 - \eta\lambda_{\min}\rvert, \lvert 1 - \eta\lambda_{\max}\rvert)$ mỗi bước.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Vì $\nabla L(w^{\star}) = 0$ và $\nabla L$ tuyến tính afin, $\nabla L(w_k) = H(w_k - w^{\star})$; thay vào công thức lặp được hệ thức đầu. $H$ đối xứng nên chéo hoá trực giao được (Bài 10-02); theo cơ sở trị riêng, mỗi thành phần của sai số nhân với $1 - \eta\lambda_i$ mỗi bước. Dãy tiến về $0$ với mọi điểm đầu khi và chỉ khi $\lvert 1 - \eta\lambda_i \rvert < 1$ với mọi $i$, tức $0 < \eta < 2/\lambda_{\max}$. $\blacksquare$
+</div>
+
+Đây là cùng một lập luận như luỹ thừa ma trận (Bài 09-06) và chuỗi Markov (Bài 13-03): tốc độ do trị riêng quyết định. Chọn tốt nhất $\eta = 2/(\lambda_{\min} + \lambda_{\max})$ cho $\rho = \dfrac{\kappa - 1}{\kappa + 1}$ với $\kappa = \lambda_{\max}/\lambda_{\min}$ là số điều kiện của $X^TX$ (Bài 08-05). Đặc trưng có thang đo rất khác nhau làm $\kappa$ lớn và hạ gradient chậm: đó là lý do người ta **chuẩn hoá đặc trưng** trước khi huấn luyện.
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 2 (hạ gradient trên dữ liệu mẫu).** Ở đây $n = 4$, $H = \tfrac12 X^TX$ có trị riêng $\lambda = \tfrac12(9 \pm \sqrt{61}) \approx 0{,}595$ và $8{,}405$. Vậy cần $\eta < 2/8{,}405 \approx 0{,}238$.
+
+Với $\eta = 0{,}2$ và $w_0 = 0$: $\nabla L(w_0) = -\tfrac12 X^Ty = (-7;\ -14{,}5)$, nên $w_1 = (1{,}4;\ 2{,}9)$ với $L(w_1) = 7{,}225$ (so với $L(w_0) = 15{,}5$). Sau 10 bước $w_{10} \approx (1{,}002;\ 1{,}601)$ với $L \approx 0{,}0595$; sau khoảng 100 bước $w$ trùng $(1{,}1;\ 1{,}6)$ tới bốn chữ số. Hệ số co $\rho = \max(1 - 0{,}2 \cdot 0{,}595;\ 0{,}2 \cdot 8{,}405 - 1) \approx 0{,}881$.
+</div>
+
+**Hạ gradient ngẫu nhiên.** Khi $n$ rất lớn, mỗi bước chỉ dùng một lô nhỏ $B$ gồm vài chục đến vài trăm hàng của $X$: $\nabla L \approx \tfrac{2}{\lvert B\rvert} X_B^T(X_Bw - y_B)$. Phép tính vẫn là hai phép nhân ma trận–vectơ, rất hợp với GPU.
+
+## Ứng dụng: dự đoán nhiều đầu ra cùng lúc
+
+Nếu mỗi mẫu có $m$ nhãn (ví dụ dự báo nhiệt độ ở $m$ trạm), xếp chúng thành $Y \in \mathbb{R}^{n \times m}$ và tìm $W \in \mathbb{R}^{d \times m}$ cực tiểu $\tfrac1n\lVert XW - Y \rVert_F^2$. Gradient là $\tfrac2n X^T(XW - Y)$, và nghiệm $W = (X^TX)^{-1}X^TY$: $m$ bài hồi quy độc lập dùng chung một ma trận $X^TX$, chỉ cần phân rã nó một lần (chẳng hạn Cholesky, Bài 10-05). Lớp cuối của nhiều mạng nơ-ron chính là một mô hình như vậy đặt trên các đặc trưng do mạng học được.
+
+## Minh hoạ
+
+<!-- TODO(Minh hoạ): dùng lại machine-learning/linear_regression_demo.html cho bài 2 (PLAN.md, Chương 14); kiểm tra không gọi polyfill.io. -->
+
+Phần Minh hoạ cho bài này đang được chuẩn bị.
+
+## Bài tập
+
+**Bài tập 1.** Với dữ liệu Ví dụ 1, kiểm tra rằng $X^T(Xw - y) = 0$ tại $w = (1{,}1;\ 1{,}6)$, và giải thích ý nghĩa hình học.
+
+<details>
+<summary>Đáp án</summary>
+
+$r = Xw - y = (0{,}1;\ -0{,}3;\ 0{,}3;\ -0{,}1)$. Tổng các thành phần $= 0$; $0 \cdot 0{,}1 + 1 \cdot (-0{,}3) + 2 \cdot 0{,}3 + 3 \cdot (-0{,}1) = 0$. Phần dư vuông góc với cả hai cột của $X$, tức $Xw$ là hình chiếu của $y$ lên $\operatorname{Col}(X)$.
+
+</details>
+
+**Bài tập 2.** Với $H$ của Ví dụ 2, điều gì xảy ra khi chạy hạ gradient với $\eta = 0{,}25$? Bước học nào cho tốc độ tốt nhất, và hệ số co khi đó là bao nhiêu?
+
+<details>
+<summary>Đáp án</summary>
+
+$\eta = 0{,}25 > 0{,}238$: $\lvert 1 - 0{,}25 \cdot 8{,}405 \rvert \approx 1{,}10 > 1$, thành phần theo vectơ riêng của $\lambda_{\max}$ dao động và lớn dần, thuật toán phân kỳ. Tốt nhất $\eta = 2/(0{,}595 + 8{,}405) = 2/9 \approx 0{,}222$, với $\rho = (8{,}405 - 0{,}595)/9 \approx 0{,}868$.
+
+</details>
+
+**Bài tập 3.** Thêm hiệu chỉnh ridge: $L_\lambda(w) = \tfrac1n\lVert Xw - y \rVert^2 + \lambda \lVert w \rVert^2$. Tính gradient và nghiệm, rồi so với Bài 08-05.
+
+<details>
+<summary>Đáp án</summary>
+
+$\nabla L_\lambda = \tfrac2n X^T(Xw - y) + 2\lambda w$. Cho bằng $0$: $(X^TX + n\lambda I)w = X^Ty$. Đây là hồi quy ridge với tham số $n\lambda$; Hessian $\tfrac2n X^TX + 2\lambda I$ có mọi trị riêng tăng thêm $2\lambda$, nên số điều kiện giảm và hạ gradient nhanh hơn.
+
+</details>
+
+**Bài tập 4 (lập trình).** Viết hạ gradient bằng NumPy cho dữ liệu Ví dụ 1, chạy với $\eta = 0{,}05$; $0{,}2$; $0{,}25$ và vẽ $L(w_k)$ theo $k$ (trục tung thang log).
+
+<details>
+<summary>Đáp án</summary>
+
+`for k in range(K): w -= eta * 2/n * X.T @ (X @ w - y)`. Với $0{,}05$ hội tụ chậm ($\rho \approx 0{,}97$); với $0{,}2$ khoảng 100 bước; với $0{,}25$ đồ thị tăng vọt (phân kỳ). Trên thang log, phần đuôi gần như một đường thẳng với độ dốc $2\log\rho$ (vì $L - L^{\star}$ tỉ lệ với bình phương sai số).
+
+</details>
+
+## Tóm tắt
+
+<div class="content-box summary-box textbook-block" markdown="1">
+- Hồi quy tuyến tính: $\hat y = Xw$, $L(w) = \tfrac1n\lVert Xw - y \rVert^2$, một dạng toàn phương lồi.
+- $\nabla L = \tfrac2n X^T(Xw - y)$; $\nabla L = 0$ chính là phương trình chuẩn.
+- Hạ gradient: sai số nhân với $I - \eta H$ mỗi bước; hội tụ khi $\eta < 2/\lambda_{\max}$, tốc độ do số điều kiện $\kappa$ quyết định.
+- Nhiều đầu ra: $W = (X^TX)^{-1}X^TY$, dùng chung một phân rã.
+</div>

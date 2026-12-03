@@ -1,0 +1,145 @@
+---
+layout: post
+title: "A Neural Network Layer Is a Linear Transformation"
+chapter: '14'
+order: 3
+owner: Nguyen Le Linh
+lang: en
+categories:
+- chapter14
+lesson_type: required
+excerpt: "A network layer is y = σ(Wx + b): an affine map followed by an activation. Without σ, any stack of layers is still one matrix; ReLU lets a network solve XOR."
+---
+
+<div class="textbook-objectives" markdown="1">
+
+**Learning objectives.** After this lesson you should be able to:
+
+- write a neural network layer $y = \sigma(Wx + b)$ and its batched form $\sigma(XW^T + \mathbf{1}b^T)$, and count its parameters;
+- prove that stacking linear layers (without activations) still gives an affine map;
+- explain geometrically what the activation function does, through the XOR example;
+- compute the gradient of the loss with respect to $W$ as an outer product.
+
+</div>
+
+## A motivating example
+
+The XOR problem: the four points $(0, 0)$ and $(1, 1)$ have label $0$, while $(1, 0)$ and $(0, 1)$ have label $1$. No straight line separates the two groups, so every linear model $w^Tx + c$ (with a threshold) fails. We will see that a network with just two hidden neurons solves it, and that the tiny "nonlinear" ingredient is essential: without it, stacking any number of layers is useless.
+
+## One layer
+
+<div class="textbook-definition" markdown="1">
+**Definition.** A **fully connected layer** from $\mathbb{R}^n$ to $\mathbb{R}^m$ is the map
+
+$$
+x \mapsto \sigma(Wx + b), \qquad W \in \mathbb{R}^{m \times n},\ b \in \mathbb{R}^m,
+$$
+
+where the **activation function** $\sigma$ acts entrywise, for example $\operatorname{ReLU}(t) = \max(t, 0)$ or $\tanh t$. Row $i$ of $W$ together with $b_i$ holds the weights of **neuron** $i$.
+</div>
+
+The part $x \mapsto Wx + b$ is an **affine** map: the linear map $W$ (Chapter 06) followed by the translation $b$. As in Lesson 12-01 it can be packed into one matrix using homogeneous coordinates: $\begin{bmatrix} W & b \end{bmatrix}\begin{bmatrix} x \\ 1 \end{bmatrix}$. The layer has $mn + m$ parameters; for example a layer from a $28 \times 28 = 784$-pixel image to $128$ neurons has $784 \cdot 128 + 128 = 100{,}480$ parameters.
+
+**Batched form.** With a data matrix $X \in \mathbb{R}^{N \times n}$ (rows are samples, Lesson 14-01), the whole batch is computed at once: $H = \sigma(XW^T + \mathbf{1}b^T) \in \mathbb{R}^{N \times m}$. Libraries such as PyTorch store $W^T$ directly and add $b$ by broadcasting (Lesson 14-05). Almost all of a neural network's running time is matrix products like this.
+
+## Without activations, stacking is useless
+
+<div class="textbook-theorem" markdown="1">
+**Theorem 1.** A composition of affine maps is affine. Specifically, $W_2(W_1x + b_1) + b_2 = (W_2W_1)x + (W_2b_1 + b_2)$. Moreover, if $W_1 \in \mathbb{R}^{k \times n}$ then $\operatorname{rank}(W_2W_1) \le k$.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Proof.** The identity follows by expanding. The image of $W_2W_1$ is the image under $W_2$ of $\operatorname{Col}(W_1) \subseteq \mathbb{R}^k$, a space of dimension $\le k$, so the rank is $\le k$ (Lesson 05-05). $\blacksquare$
+</div>
+
+So a ten-layer deep network without $\sigma$ still represents only an affine function, drawing only straight decision boundaries; and a narrow hidden layer of $k$ neurons forces that function to have rank $\le k$ (the idea behind the linear autoencoder, which is equivalent to PCA, Lesson 11-05).
+
+## Activations bend space
+
+Geometrically, $Wx + b$ turns the square grid into a grid of parallelograms (Lesson 06-06); ReLU then "folds" every negative coordinate to $0$, squashing regions of the plane onto the edges of the positive quadrant. Alternating the two operations over many layers distorts space enough that the classes become separable by a straight line at the last layer.
+
+<div class="textbook-example" markdown="1">
+**Example 1 (XOR with two ReLU neurons).** Take
+
+$$
+W = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}, \quad b = \begin{bmatrix} 0 \\ -1 \end{bmatrix}, \quad h = \operatorname{ReLU}(Wx + b), \quad \hat y = h_1 - 2h_2.
+$$
+
+| $x$ | $Wx + b$ | $h$ | $\hat y$ |
+|---|---|---|---|
+| $(0, 0)$ | $(0, -1)$ | $(0, 0)$ | $0$ |
+| $(1, 0)$ | $(1, 0)$ | $(1, 0)$ | $1$ |
+| $(0, 1)$ | $(1, 0)$ | $(1, 0)$ | $1$ |
+| $(1, 1)$ | $(2, 1)$ | $(2, 1)$ | $0$ |
+
+The hidden layer sends the four points to three points $(0, 0)$, $(1, 0)$, $(2, 1)$ in $h$-space, where the line $h_1 - 2h_2 = \tfrac12$ separates the labels. Drop the ReLU and $\hat y = (x_1 + x_2) - 2(x_1 + x_2 - 1) = 2 - x_1 - x_2$, giving $2, 1, 1, 0$: wrong at $(0, 0)$.
+</div>
+
+## Gradient with respect to the weight matrix
+
+Training needs $\partial L/\partial W$. With $z = Wx + b$ and $\delta = \partial L/\partial z \in \mathbb{R}^m$ (supplied by backpropagation from later layers), since $z_i = \sum_j W_{ij}x_j + b_i$ we get $\partial L/\partial W_{ij} = \delta_i x_j$, that is
+
+$$
+\frac{\partial L}{\partial W} = \delta\, x^T, \qquad \frac{\partial L}{\partial b} = \delta, \qquad \frac{\partial L}{\partial x} = W^T\delta.
+$$
+
+The gradient with respect to $W$ is an **outer product**, a rank-$1$ matrix; for a batch, $\partial L/\partial W = \Delta^TX$ is a sum of outer products. Backpropagating through the layer is multiplication by the **transpose** $W^T$. These two matrix products account for most of the cost of training.
+
+## Application: projection layers in Transformers
+
+In a Transformer (Deep Learning course, Chapter 07), each token is a vector $x \in \mathbb{R}^d$, multiplied by three learned matrices $W_Q, W_K, W_V$ to get query, key and value vectors. The attention score between two tokens is the dot product $q_i^Tk_j$ (Lesson 14-01), and the output is a linear combination of value vectors. Large language models have billions of parameters, but most of them sit in such matrices $W$; the LoRA fine-tuning technique learns only an extra low-rank matrix $\Delta W = BA$ (Lesson 11-03) per layer.
+
+## Interactive (Minh hoạ)
+
+<!-- TODO(Minh hoạ): reuse machine-learning/neural_network_illustration.html for lesson 3 (PLAN.md, Chương 14); check it does not load polyfill.io. -->
+
+<!-- TODO(reel): layer-warps-grid, "A neural network layer warps the coordinate grid" (PLAN.md, Chương 14). Render on the Mac, embed under "### Short video: ...". -->
+
+The interactive and video for this lesson are in preparation.
+
+## Exercises
+
+**Exercise 1.** Two linear layers $W_1 = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}$, $b_1 = (1, 0)$ and $W_2 = \begin{bmatrix} 1 & -1 \end{bmatrix}$, $b_2 = 3$. Write their composition as a single layer.
+
+<details>
+<summary>Answer</summary>
+
+$W_2W_1 = \begin{bmatrix} 1 & 1 \end{bmatrix}$, $W_2b_1 + b_2 = 1 + 3 = 4$. The composition is $x \mapsto x_1 + x_2 + 4$.
+
+</details>
+
+**Exercise 2.** How many parameters does a $784 \to 256 \to 64 \to 10$ network (three fully connected layers with biases) have? If all activations are removed, what is the largest possible rank of the equivalent map?
+
+<details>
+<summary>Answer</summary>
+
+$784 \cdot 256 + 256 = 200{,}960$; $256 \cdot 64 + 64 = 16{,}448$; $64 \cdot 10 + 10 = 650$; total $218{,}058$. Without activations the network is $x \mapsto W_3W_2W_1x + c$ with a $10 \times 784$ matrix of rank $\le \min(784, 256, 64, 10) = 10$ (here limited by the number of outputs).
+
+</details>
+
+**Exercise 3.** Recheck Example 1 with $\hat y = h_1 - 2h_2$, and explain why $\sigma(t) = t$ (the identity) cannot solve XOR, whatever $W, b$ and output layer are chosen.
+
+<details>
+<summary>Answer</summary>
+
+The table in Example 1 gives $0, 1, 1, 0$. With the identity $\sigma$, by Theorem 1 the network is an affine function $f(x) = a^Tx + c$. Then $f(0,0) + f(1,1) = 2c + a_1 + a_2 = f(1,0) + f(0,1)$, so the left side cannot be $0 + 0$ while the right side is $1 + 1$.
+
+</details>
+
+**Exercise 4.** For $L = \tfrac12\lVert Wx - t \rVert^2$, show that $\partial L/\partial W = (Wx - t)x^T$, and explain why one gradient step on a single sample changes $W$ by a rank-$1$ matrix.
+
+<details>
+<summary>Answer</summary>
+
+Here $z = Wx$ and $\delta = \partial L/\partial z = Wx - t$, so $\partial L/\partial W = \delta x^T$. The update $W \leftarrow W - \eta\,\delta x^T$ adds an outer product $uv^T$ to $W$, which has rank $\le 1$.
+
+</details>
+
+## Summary
+
+<div class="content-box summary-box textbook-block" markdown="1">
+- One layer: $y = \sigma(Wx + b)$, an affine map followed by an entrywise activation; batched, $\sigma(XW^T + \mathbf{1}b^T)$.
+- Compositions of affine layers are affine: $(W_2W_1)x + (W_2b_1 + b_2)$; without $\sigma$ a deep network is no stronger than one layer.
+- ReLU folds space; two ReLU neurons suffice for XOR.
+- $\partial L/\partial W = \delta x^T$ (an outer product); backpropagation multiplies by $W^T$.
+</div>
