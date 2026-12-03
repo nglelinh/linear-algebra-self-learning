@@ -4,6 +4,7 @@ description:         'Linear Algebra Self-Learning Course (EN/VI) by Nguyen Le L
 url:                 https://nglelinh.github.io
 baseurl:             '/linear-algebra-self-learning'
 imgurl:              https://nglelinh.github.io/linear-algebra-self-learning/img
+repository:          nglelinh/linear-algebra-self-learning
 paginate:            5
 permalink:           pretty
 
@@ -25,6 +26,14 @@ t:
     required: "Required"
     optional: "Optional"
     show_lessons: "Show lessons"
+    chapter_label: "Chapter"
+    chapter_contents: "In this chapter"
+    chapter_empty: "Lessons for this chapter are being written."
+    previous_lesson: "Previous lesson"
+    next_lesson: "Next lesson"
+    back_to_chapter: "Back to Chapter Home"
+    content_updating: "Content is being updated..."
+    open_interactive: "Open the interactive in a new window"
   vi:
     title: "Tự học Đại số tuyến tính"
     description: "Khoá học Đại số tuyến tính cho sinh viên đại học"
@@ -35,6 +44,14 @@ t:
     required: "Bắt buộc"
     optional: "Tùy chọn"
     show_lessons: "Hiện bài học"
+    chapter_label: "Chương"
+    chapter_contents: "Nội dung chương"
+    chapter_empty: "Bài học của chương này đang được biên soạn."
+    previous_lesson: "Bài trước"
+    next_lesson: "Bài tiếp theo"
+    back_to_chapter: "Quay lại đầu chương"
+    content_updating: "Nội dung đang được cập nhật..."
+    open_interactive: "Mở minh hoạ ở cửa sổ riêng"
 # About/contact
 author:
   name:              Nguyen Le Linh
@@ -61,6 +78,7 @@ markdown: kramdown
 google_analytics_id: ""
 
 # Not part of the site
+# Excluded from the site. "2026"/private hold student data and are also gitignored.
 exclude:
   - PLAN.md
   - README.md
@@ -71,15 +89,8 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
-
-# Not part of the site
-exclude:
-  - PLAN.md
-  - README.md
-  - AGENTS.md
-  - manim
-  - explainers
-  - scripts
-  - Gemfile
-  - Gemfile.lock
-  - vendor
+  - node_modules
+  - docs
+  - src
+  - "2026"
+  - private

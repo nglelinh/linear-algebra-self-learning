@@ -4,6 +4,7 @@ Frame is 9 x 16 units (1 unit = 120 px). Safe area: |x| <= 4, -6.5 <= y <= 6.8.
 Text only (Unicode) -> no LaTeX needed. Do NOT use MathTex/Tex/DecimalNumber/Integer.
 """
 import os
+import sys
 from manim import *
 import numpy as np
 
@@ -20,8 +21,8 @@ BLUE = "#6cb6ff"
 GREEN = "#6bd68a"
 CELL = "#1a1b20"
 # DejaVu Sans has good Vietnamese + math symbol coverage. If it is not installed
-# (default macOS), Manim warns and falls back to a system font: set REEL_FONT or install DejaVu.
-FONT = os.environ.get("REEL_FONT", "DejaVu Sans")
+# (default macOS) we use Arial there. Override with REEL_FONT.
+FONT = os.environ.get("REEL_FONT", "Arial" if sys.platform == "darwin" else "DejaVu Sans")
 CAP_Y = 6.3      # caption line at the top
 
 
