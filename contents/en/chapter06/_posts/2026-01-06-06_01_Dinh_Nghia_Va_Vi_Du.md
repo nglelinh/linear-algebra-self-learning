@@ -106,9 +106,7 @@ A linear physical system (an RLC circuit, an elastic beam under small deflection
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): embed interactive_math/linear-algebra/nonlinear_transformations.html (nonlinear maps and the local Jacobian) for lesson 1, to contrast linear and nonlinear maps, after copying it into interactives/chapter06/ and localising it; check that it does not load polyfill.io (PLAN.md, Chapter 06). -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter06/tuyen_tinh_hay_khong.html" title="Interactive: linear and nonlinear maps" description="Pick T, drag u and v to test T(u + v) = T(u) + T(v); see the Jacobian of a nonlinear map (Vietnamese UI)." height="660px" %}
 
 ## Exercises
 

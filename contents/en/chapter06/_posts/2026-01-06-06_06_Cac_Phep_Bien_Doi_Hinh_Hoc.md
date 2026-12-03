@@ -120,11 +120,11 @@ Translating $(2, 5)$ by $(3, -1)$ gives $(5, 4)$. Now rotations, scalings and tr
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): embed interactive_math/linear-algebra/matrix_transformations.html (Identity, Scale, Rotation, Shear, Reflection, Custom) as the main interactive for lesson 6 (PLAN.md, Chapter 06); copy it into interactives/chapter06/, localise it, check that it does not load polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=map" title="Interactive: geometric transformations" description="Pick a sample matrix and drag t from 0 to 1 to see rotation, reflection, shear, projection and scaling (Vietnamese UI)." height="660px" %}
 
 <!-- TODO(reel): basis-images-columns, the part running rotation, reflection, shear and projection in turn (PLAN.md, Chapter 06). Render on the Mac, embed under "### Short video: ...". -->
 
-The interactive and the video for this lesson are in preparation.
+The video for this lesson is in preparation.
 
 ## Exercises
 

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Hạt nhân và ảnh của ánh xạ ℝ³ → ℝ²</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+<style>.two{display:grid;grid-template-columns:1.15fr 1fr;gap:6px}.two>div{min-width:0}.cap{font-size:.85rem;font-weight:600;margin:2px 6px}@media (max-width:600px){.two{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Hạt nhân và ảnh của T(x) = Ax, với A cỡ 2 × 3</p>
+  <p class="la-sub">Bên trái là miền ℝ³ (kéo để xoay), bên phải là ℝ². Kéo x₁, x₂, x₃ và xem T(x) di chuyển.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-row"><label>A =</label><div id="A"></div></div>
+      <div class="la-row"><select id="preset"><option value="">— ví dụ —</option><option value="a">Hạng 2 (toàn ánh)</option><option value="b">Hạng 1</option><option value="c">Chiếu xuống mặt phẳng xy</option></select></div>
+      <div class="la-row"><label>x₁</label><input type="range" id="x1" min="-2" max="2" step="0.1" value="1"><output id="x1-o"></output></div>
+      <div class="la-row"><label>x₂</label><input type="range" id="x2" min="-2" max="2" step="0.1" value="0.5"><output id="x2-o"></output></div>
+      <div class="la-row"><label>x₃</label><input type="range" id="x3" min="-2" max="2" step="0.1" value="0.5"><output id="x3-o"></output></div>
+      <div class="la-row"><label>dời theo ker</label><input type="range" id="s" min="-2" max="2" step="0.1" value="0"><output id="s-o"></output></div>
+      <div class="la-readout" id="out"></div>
+    </div>
+    <div class="la-stage">
+      <div class="two"><div><div class="cap">Miền ℝ³: ker T (đỏ), x (xám)</div><canvas id="c3"></canvas></div><div><div class="cap">Đích ℝ²: Im T (xanh), T(x) (xanh lá)</div><canvas id="c2"></canvas></div></div>
+      <div class="la-note"><p><b>ker T</b> = {x : Ax = 0} nằm trong miền; <b>Im T</b> = {Ax} = Col A nằm trong đích. dim ker T + dim Im T = 3 = số chiều của miền.</p><p>Thanh "dời theo ker" cộng thêm một vectơ của ker T vào x: điểm x chạy dọc một đường song song với ker T (nét đứt), nhưng T(x) đứng yên. Mọi điểm trên đường đó có cùng ảnh.</p></div>
+    </div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C, pre = { a: [[1, 0, 1], [0, 1, 1]], b: [[1, 2, -1], [-0.5, -1, 0.5]], c: [[1, 0, 0], [0, 1, 0]] };
+  let A = pre.a.map(r => r.slice()), x0 = [1, 0.5, 0.5], s = 0;
+  const mA = LA.matInput(document.getElementById('A'), 2, 3, A, v => { A = v; update(); }, { step: 0.5 });
+  function rref(M) { M = M.map(r => r.slice()); const piv = []; let r = 0; for (let c = 0; c < 3 && r < M.length; c++) { let p = r; for (let i = r; i < M.length; i++) if (Math.abs(M[i][c]) > Math.abs(M[p][c])) p = i; if (Math.abs(M[p][c]) < 1e-9) continue; [M[p], M[r]] = [M[r], M[p]]; const v = M[r][c]; M[r] = M[r].map(t => t / v); for (let i = 0; i < M.length; i++) if (i !== r) { const f = M[i][c]; M[i] = M[i].map((t, j) => t - f * M[r][j]); } piv.push(c); r++; } return { R: M, piv }; }
+  function ker() { const { R, piv } = rref(A), out = []; for (let f = 0; f < 3; f++) if (piv.indexOf(f) < 0) { const v = [0, 0, 0]; v[f] = 1; piv.forEach((c, i) => v[c] = -R[i][f]); out.push(v); } return out; }
+  const unit = v => LA.scale(1 / (LA.norm(v) || 1), v);
+  const x = () => { const K = ker(); return K.length ? LA.add(x0, LA.scale(s, unit(K[0]))) : x0; };
+  const V = new LA.View3D(document.getElementById('c3'), { range: 3, aspect: 1, onDraw: d3 });
+  const P = new LA.Plane(document.getElementById('c2'), { range: 4, aspect: 1, onDraw: d2 });
+  function d3(V) {
+    V.axes(2.5); const K = ker(), L = 3;
+    if (K.length === 1) { const d = unit(K[0]); V.seg(LA.scale(-L, d), LA.scale(L, d), C.u, 4); V.seg(LA.add(x0, LA.scale(-L, d)), LA.add(x0, LA.scale(L, d)), 'rgba(228,87,46,.6)', 1.5, [5, 4]); }
+    if (K.length === 2) { const a = unit(K[0]); let b = unit(LA.sub(K[1], LA.scale(LA.dot(K[1], a), a))); const Q = (p, q) => LA.add(LA.scale(p, a), LA.scale(q, b)); V.poly([Q(-L, -L), Q(L, -L), Q(L, L), Q(-L, L)], 'rgba(228,87,46,.15)', C.u); }
+    V.arrow([0, 0, 0], x(), '#777', 'vectơ x', 2.6);
+  }
+  function d2(P) {
+    P.grid(1); const c = [[A[0][0], A[1][0]], [A[0][1], A[1][1]], [A[0][2], A[1][2]]], r = rref(A).piv.length;
+    if (r === 1) { const d = c.find(v => LA.norm(v) > 1e-9); P.line([0, 0], d, 'rgba(46,134,222,.4)', 6); }
+    if (r === 2) P.ctx.fillStyle = 'rgba(46,134,222,.07)', P.ctx.fillRect(0, 0, P.w, P.h);
+    c.forEach((v, i) => P.arrow([0, 0], v, 'rgba(46,134,222,.7)', 'T(e' + '₁₂₃'[i] + ')', 1.6));
+    P.arrow([0, 0], LA.matVec(A, x()), C.w, 'T(x)', 3.2);
+  }
+  function update() {
+    const K = ker(), r = 3 - K.length, xv = x(), Tx = LA.matVec(A, xv);
+    const nm = d => ['{0}', 'một đường thẳng', 'một mặt phẳng', 'toàn ℝ³'][d];
+    let h = 'hạng A = ' + r + '<br><b>ker T</b>: ' + nm(K.length) + ', dim = ' + K.length + (K.length && K.length < 3 ? '<br>cơ sở: ' + K.map(v => LA.vec(v)).join(', ') : '') + '<br><b>Im T</b>: ' + ['{0}', 'một đường thẳng trong ℝ²', 'toàn ℝ²'][r] + ', dim = ' + r + '<br>' + K.length + ' + ' + r + ' = 3 ✓';
+    h += '<br><b>x</b> = ' + LA.vec(xv) + ' → <b>T(x)</b> = ' + LA.vec(Tx);
+    h += '<br>T ' + (r === 2 ? 'là toàn ánh' : 'không toàn ánh') + '; ' + (K.length ? 'không đơn ánh vì ker T ≠ {0}.' : 'đơn ánh.');
+    document.getElementById('out').innerHTML = h; V.draw(); P.draw();
+  }
+  [1, 2, 3].forEach(i => LA.slider('x' + i, v => { x0[i - 1] = v; update(); }, v => LA.f(v, 1)));
+  LA.slider('s', v => { s = v; update(); }, v => LA.f(v, 1));
+  document.getElementById('preset').onchange = e => { const p = pre[e.target.value]; if (p) { A = p.map(r => r.slice()); mA.set(A); update(); } };
+  update();
+})();
+</script>
+</body>
+</html>

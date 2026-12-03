@@ -106,9 +106,7 @@ Một hệ vật lý tuyến tính (mạch RLC, dầm đàn hồi biến dạng 
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): nhúng interactive_math/linear-algebra/nonlinear_transformations.html (phép phi tuyến và ma trận Jacobi cục bộ) cho bài 1 để đối chiếu tuyến tính với phi tuyến, sau khi chép vào interactives/chapter06/ và Việt hoá; kiểm tra không gọi polyfill.io (PLAN.md, Chương 06). -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter06/tuyen_tinh_hay_khong.html" title="Minh hoạ: ánh xạ tuyến tính và phi tuyến" description="Chọn T, kéo u, v để kiểm tra T(u + v) = T(u) + T(v); xem ma trận Jacobi của ánh xạ phi tuyến." height="660px" %}
 
 ## Bài tập
 

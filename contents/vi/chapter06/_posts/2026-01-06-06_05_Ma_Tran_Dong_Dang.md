@@ -110,9 +110,7 @@ Kỹ sư phân tích ứng suất trong một tấm thép không dùng trục $x
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): nhúng interactive_math/linear-algebra/matrix_transformations.html cho bài 5 (PLAN.md, Chương 06), dùng chế độ Custom để so sánh A và P⁻¹AP; chép vào interactives/chapter06/, Việt hoá, kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=similar" title="Minh hoạ: ma trận đồng dạng P⁻¹AP" description="Cùng một phép biến đổi viết trong cơ sở {p₁, p₂}; vết và định thức không đổi." height="660px" %}
 
 ## Bài tập
 

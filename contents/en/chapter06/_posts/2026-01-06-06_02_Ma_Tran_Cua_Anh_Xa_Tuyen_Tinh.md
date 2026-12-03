@@ -104,11 +104,11 @@ A 2D game draws thousands of vertices of a character every frame. To rotate, sca
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): embed interactive_math/linear-algebra/matrix_transformations.html (Identity, Scale, Rotation, Shear, Reflection, Custom buttons) as the main interactive for lesson 2 (PLAN.md, Chapter 06); copy it into interactives/chapter06/, localise it, check that it does not load polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=map" title="Interactive: the matrix of a linear map" description="The two columns are the images of e₁, e₂; try the samples: scaling, rotation, shear, reflection, projection (Vietnamese UI)." height="660px" %}
 
 <!-- TODO(reel): basis-images-columns, "The images of the basis give the columns" (PLAN.md, Chapter 06). Render on the Mac, embed under "### Short video: ...". -->
 
-The interactive and the video for this lesson are in preparation.
+The video for this lesson is in preparation.
 
 ## Exercises
 

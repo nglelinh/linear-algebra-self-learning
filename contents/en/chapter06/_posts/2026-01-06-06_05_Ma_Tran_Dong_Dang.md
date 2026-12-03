@@ -110,9 +110,7 @@ An engineer analysing stress in a steel plate does not use fixed $x, y$ axes, bu
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): embed interactive_math/linear-algebra/matrix_transformations.html for lesson 5 (PLAN.md, Chapter 06), using Custom mode to compare A with P⁻¹AP; copy it into interactives/chapter06/, localise it, check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=similar" title="Interactive: similar matrices P⁻¹AP" description="The same map written in the basis {p₁, p₂}; trace and determinant stay the same (Vietnamese UI)." height="660px" %}
 
 ## Exercises
 

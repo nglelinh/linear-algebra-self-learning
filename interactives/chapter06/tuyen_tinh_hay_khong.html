@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Ánh xạ tuyến tính và phi tuyến</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Ánh xạ nào tuyến tính?</p>
+  <p class="la-sub">Chọn một ánh xạ T: ℝ² → ℝ². Kéo u (đỏ) và v (xanh) để kiểm tra T(u + v) = T(u) + T(v). Lưới xanh là ảnh của lưới ô vuông.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-row"><label>T</label><select id="map">
+        <option value="lin">T(x, y) = (x + 0,5y; 0,5x + y)</option>
+        <option value="rot">T = phép quay 40°</option>
+        <option value="shift">T(x, y) = (x + 1; y)  (tịnh tiến)</option>
+        <option value="sq">T(x, y) = (x; y + 0,2x²)</option>
+        <option value="wave">T(x, y) = (x + 0,3 sin y; y + 0,3 sin x)</option>
+        <option value="norm">T(x, y) = (‖(x, y)‖; y)</option>
+      </select></div>
+      <div class="la-row"><label>k</label><input type="range" id="k" min="-2" max="2.5" step="0.1" value="2"><output id="k-o"></output></div>
+      <div class="la-row"><label><input type="checkbox" id="jac"> Hiện ma trận Jacobi tại u (xấp xỉ tuyến tính cục bộ)</label></div>
+      <div class="la-readout" id="out"></div>
+      <div class="la-note"><p>T tuyến tính khi và chỉ khi T(u + v) = T(u) + T(v) và T(k·u) = k·T(u) với mọi u, v, k. Hệ quả: T(0) = 0, và đường thẳng của lưới vẫn thẳng, song song, cách đều.</p><p>Phép tịnh tiến làm lưới vẫn thẳng nhưng đưa gốc đi chỗ khác, nên không tuyến tính. Ánh xạ trơn phi tuyến thì "gần như tuyến tính" trong một vùng nhỏ: hình bình hành nhỏ là ma trận Jacobi tại u.</p></div>
+    </div>
+    <div class="la-stage"><canvas id="cv"></canvas>
+      <div class="la-legend"><span style="--c:#e4572e">T(u)</span><span style="--c:#2e86de">T(v)</span><span style="--c:#17a673">T(u + v)</span><span style="--c:#1f2430">T(u) + T(v)</span></div></div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C; let u = [1.5, 0.5], v = [0.5, 1.5], k = 2, key = 'lin';
+  const c40 = Math.cos(0.7), s40 = Math.sin(0.7);
+  const maps = { lin: p => [p[0] + 0.5 * p[1], 0.5 * p[0] + p[1]], rot: p => [c40 * p[0] - s40 * p[1], s40 * p[0] + c40 * p[1]], shift: p => [p[0] + 1, p[1]], sq: p => [p[0], p[1] + 0.2 * p[0] * p[0]], wave: p => [p[0] + 0.3 * Math.sin(p[1]), p[1] + 0.3 * Math.sin(p[0])], norm: p => [Math.hypot(p[0], p[1]), p[1]] };
+  const linear = { lin: 1, rot: 1 };
+  const T = p => maps[key](p);
+  const P = new LA.Plane(document.getElementById('cv'), { range: 4.5, snap: 0.25, onDraw: draw });
+  P.handle(() => u, p => { u = p; update(); }, C.u); P.handle(() => v, p => { v = p; update(); }, C.v);
+  function grid(P) {
+    const c = P.ctx, N = 6; c.save(); c.strokeStyle = C.warp; c.lineWidth = 1;
+    for (let i = -N; i <= N; i++) for (const dir of [0, 1]) { c.beginPath(); for (let s = 0; s <= 120; s++) { const t = -N + 2 * N * s / 120, q = T(dir ? [i, t] : [t, i]); s ? c.lineTo(P.X(q[0]), P.Y(q[1])) : c.moveTo(P.X(q[0]), P.Y(q[1])); } c.lineWidth = i === 0 ? 2 : 1; c.stroke(); }
+    c.restore();
+  }
+  function jac(p) { const h = 1e-4, a = T([p[0] + h, p[1]]), b = T([p[0] - h, p[1]]), c = T([p[0], p[1] + h]), d = T([p[0], p[1] - h]); return [[(a[0] - b[0]) / (2 * h), (c[0] - d[0]) / (2 * h)], [(a[1] - b[1]) / (2 * h), (c[1] - d[1]) / (2 * h)]]; }
+  function draw(P) {
+    P.grid(1); grid(P);
+    const Tu = T(u), Tv = T(v), Tuv = T(LA.add(u, v)), sum = LA.add(Tu, Tv), T0 = T([0, 0]);
+    P.dot(T0, C.ink, 4); P.text([T0[0] + 0.15, T0[1] - 0.3], 'T(0)', C.ink);
+    P.arrow([0, 0], u, 'rgba(228,87,46,.35)', 'u', 1.6); P.arrow([0, 0], v, 'rgba(46,134,222,.35)', 'v', 1.6);
+    P.arrow([0, 0], Tu, C.u, 'T(u)'); P.arrow([0, 0], Tv, C.v, 'T(v)');
+    P.seg(Tu, sum, C.v, 1, [4, 4]); P.seg(Tv, sum, C.u, 1, [4, 4]);
+    P.arrow([0, 0], Tuv, C.w, 'T(u + v)', 3.2); P.dot(sum, C.ink, 5); P.text([sum[0] + 0.15, sum[1] - 0.3], 'T(u) + T(v)', C.ink);
+    const Tku = T(LA.scale(k, u)); P.arrow([0, 0], Tku, 'rgba(123,92,207,.8)', 'T(k·u)', 2); P.dot(LA.scale(k, Tu), C.k, 4);
+    if (document.getElementById('jac').checked) { const J = jac(u), e = 0.6; const q = [Tu, LA.add(Tu, [J[0][0] * e, J[1][0] * e]), LA.add(Tu, [J[0][0] * e + J[0][1] * e, J[1][0] * e + J[1][1] * e]), LA.add(Tu, [J[0][1] * e, J[1][1] * e])]; P.poly(q, 'rgba(255,193,7,.35)', '#d49b00', 1.5); }
+  }
+  function update() {
+    const Tuv = T(LA.add(u, v)), sum = LA.add(T(u), T(v)), gap = LA.norm(LA.sub(Tuv, sum)), Tku = T(LA.scale(k, u)), kTu = LA.scale(k, T(u)), gap2 = LA.norm(LA.sub(Tku, kTu));
+    let h = 'T(u + v) = ' + LA.vec(Tuv) + '<br>T(u) + T(v) = ' + LA.vec(sum) + '<br>' + (gap < 1e-6 ? '<span class="la-ok">bằng nhau</span>' : '<span class="la-bad">lệch ' + LA.f(gap) + '</span>');
+    h += '<br>T(k·u) = ' + LA.vec(Tku) + ', k·T(u) = ' + LA.vec(kTu) + ' ' + (gap2 < 1e-6 ? '<span class="la-ok">✓</span>' : '<span class="la-bad">✗</span>');
+    h += '<br>T(0) = ' + LA.vec(T([0, 0]));
+    h += '<br><b>' + (linear[key] ? 'T tuyến tính' : 'T không tuyến tính') + '</b>' + (linear[key] ? ': ma trận chuẩn là [T(e₁) T(e₂)] = ' + JSON.stringify([[T([1, 0])[0], T([0, 1])[0]], [T([1, 0])[1], T([0, 1])[1]]].map(r => r.map(x => +x.toFixed(2)))).replace(/,/g, ' ').replace(/\] \[/, '; ') : '');
+    if (document.getElementById('jac').checked) { const J = jac(u); h += '<br>Ma trận Jacobi tại u: [' + LA.f(J[0][0]) + ' ' + LA.f(J[0][1]) + '; ' + LA.f(J[1][0]) + ' ' + LA.f(J[1][1]) + ']'; }
+    document.getElementById('out').innerHTML = h; P.draw();
+  }
+  document.getElementById('map').onchange = e => { key = e.target.value; update(); };
+  document.getElementById('jac').onchange = update;
+  LA.slider('k', x => { k = x; update(); }, x => LA.f(x, 1));
+  const q = LA.param('map'); if (q && maps[q]) { key = q; document.getElementById('map').value = q; }
+  update();
+})();
+</script>
+</body>
+</html>

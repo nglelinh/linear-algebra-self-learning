@@ -95,9 +95,7 @@ In image editing software, rotations, flips and scalings are isomorphisms, so th
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): PLAN.md assigns no interactive to lesson 4; matrix_transformations.html (lesson 2) could apply a matrix and then its inverse; check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=inverse" title="Interactive: the inverse map" description="Drag t to let A⁻¹ undo the warp; when det A = 0 there is no inverse (Vietnamese UI)." height="660px" %}
 
 ## Exercises
 

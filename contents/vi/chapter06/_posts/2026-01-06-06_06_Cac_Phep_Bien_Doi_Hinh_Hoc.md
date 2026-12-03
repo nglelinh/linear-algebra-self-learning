@@ -120,11 +120,11 @@ Tịnh tiến $(2, 5)$ theo $(3, -1)$ cho $(5, 4)$. Giờ quay, co giãn và t�
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): nhúng interactive_math/linear-algebra/matrix_transformations.html (Identity, Scale, Rotation, Shear, Reflection, Custom) làm Minh hoạ chính cho bài 6 (PLAN.md, Chương 06); chép vào interactives/chapter06/, Việt hoá, kiểm tra không gọi polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=map" title="Minh hoạ: các phép biến đổi hình học" description="Chọn ma trận mẫu và kéo t từ 0 tới 1 để xem quay, đối xứng, trượt, chiếu, co giãn." height="660px" %}
 
 <!-- TODO(reel): basis-images-columns, phần chạy lần lượt quay, phản xạ, trượt, chiếu (PLAN.md, Chương 06). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

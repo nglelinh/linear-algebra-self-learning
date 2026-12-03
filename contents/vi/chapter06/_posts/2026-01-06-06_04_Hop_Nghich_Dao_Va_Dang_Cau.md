@@ -95,9 +95,7 @@ Trong phần mềm chỉnh ảnh, các phép quay, lật, co giãn đều là đ
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): PLAN.md không giao Minh hoạ riêng cho bài 4; có thể dùng matrix_transformations.html (bài 2) để áp dụng một ma trận rồi ma trận nghịch đảo của nó; kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=inverse" title="Minh hoạ: ánh xạ ngược" description="Kéo t để A⁻¹ đưa lưới về chỗ cũ; với det A = 0 thì không có ánh xạ ngược." height="660px" %}
 
 ## Bài tập
 

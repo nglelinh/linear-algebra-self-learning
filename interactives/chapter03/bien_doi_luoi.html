@@ -13,10 +13,11 @@
   <div class="la-grid">
     <div class="la-panel">
       <div class="la-tabs" id="tabs">
-        <button data-mode="map">Biến đổi</button><button data-mode="det">Định thức</button><button data-mode="compose">Hợp hai phép</button><button data-mode="inverse">Nghịch đảo</button><button data-mode="shear">Cộng bội cột</button><button data-mode="cramer">Quy tắc Cramer</button>
+        <button data-mode="map">Biến đổi</button><button data-mode="det">Định thức</button><button data-mode="compose">Hợp hai phép</button><button data-mode="inverse">Nghịch đảo</button><button data-mode="shear">Cộng bội cột</button><button data-mode="cramer">Quy tắc Cramer</button><button data-mode="similar">Đổi cơ sở P⁻¹AP</button>
       </div>
       <div class="la-row"><label>A =</label><div id="A"></div></div>
       <div class="la-row" id="Brow"><label>B =</label><div id="B"></div></div>
+      <div class="la-row" id="Prow"><label>P =</label><div id="Pm"></div></div>
       <div class="la-row" id="prow"><select id="preset"><option value="">— ma trận mẫu —</option><option value="I">Đơn vị I</option><option value="S">Co giãn diag(2; 0,5)</option><option value="R">Quay 30°</option><option value="R90">Quay 90°</option><option value="H">Trượt ngang</option><option value="Fx">Đối xứng qua Ox</option><option value="Fd">Đối xứng qua y = x</option><option value="P">Chiếu lên Ox</option><option value="Z">Suy biến (hai cột cùng phương)</option></select></div>
       <div class="la-row" id="krow"><label>k</label><input type="range" id="k" min="-2" max="2" step="0.1" value="1"><output id="k-o"></output></div>
       <div class="la-row"><label>t</label><input type="range" id="t" min="0" max="1" step="0.01" value="1"><output id="t-o"></output><button class="la-btn" id="play">▶</button></div>
@@ -30,14 +31,15 @@
 <script src="../assets/la-kit.js"></script>
 <script>
 (function () {
-  const C = LA.C; let A = [[1, 1], [0, 1.5]], B = [[0, -1], [1, 0]], b = [2, 2], t = 1, k = 1, mode = 'map', timer = null;
+  const C = LA.C; let A = [[1, 1], [0, 1.5]], B = [[0, -1], [1, 0]], Pm = [[1, 1], [1, -1]], simInit = false, b = [2, 2], t = 1, k = 1, mode = 'map', timer = null;
   const I = [[1, 0], [0, 1]], lerp = (M, s) => M.map((r, i) => r.map((x, j) => (1 - s) * I[i][j] + s * x));
   const r2 = x => Math.round(x * 100) / 100;
   const inv = M => { const d = LA.det2(M); return [[M[1][1] / d, -M[0][1] / d], [-M[1][0] / d, M[0][0] / d]]; };
   const mA = LA.matInput(document.getElementById('A'), 2, 2, A, v => { A = v; update(); }, { step: 0.1 });
   const mB = LA.matInput(document.getElementById('B'), 2, 2, B, v => { B = v; update(); }, { step: 0.1 });
+  const mP = LA.matInput(document.getElementById('Pm'), 2, 2, Pm, v => { Pm = v; update(); }, { step: 0.5 });
   const P = new LA.Plane(document.getElementById('cv'), { range: 5, onDraw: draw });
-  const activeA = () => t > 0.999 && mode !== 'compose' && mode !== 'inverse';
+  const activeA = () => t > 0.999 && mode !== 'compose' && mode !== 'inverse' && mode !== 'similar';
   P.handle(() => [A[0][0], A[1][0]], p => { A[0][0] = p[0]; A[1][0] = p[1]; mA.set(A.map(r => r.map(r2))); update(); }, C.u, activeA);
   P.handle(() => [A[0][1], A[1][1]], p => { A[0][1] = p[0]; A[1][1] = p[1]; mA.set(A.map(r => r.map(r2))); update(); }, C.v, activeA);
   P.handle(() => b, p => { b = p; update(); }, C.ink, () => mode === 'cramer');
@@ -48,6 +50,7 @@
     if (label) P.text(LA.matVec(M, [1.25, 1.95]), label, col);
   }
   function draw(P) {
+    if (mode === 'similar') return drawSim(P);
     P.grid(1); const M = mode === 'compose' ? lerp(LA.matMul(A, B), t) : mode === 'shear' ? lerp([[A[0][0] + k * A[0][1], A[0][1]], [A[1][0] + k * A[1][1], A[1][1]]], t) : mode === 'inverse' ? lerp(inv(A), t) : lerp(A, t);
     const M0 = mode === 'inverse' ? A : I;
     if (mode === 'inverse' && Math.abs(LA.det2(A)) < 1e-9) { P.warpGrid(lerp(A, 1), C.warp); scene(P, A, 'rgb(46,111,216)', 'rgba(255,193,7,.25)'); return; }
@@ -70,6 +73,13 @@
     const c1 = [M[0][0], M[1][0]], c2 = [M[0][1], M[1][1]];
     P.arrow([0, 0], c1, C.u, mode === 'compose' ? 'AB·e₁' : 'a₁'); P.arrow([0, 0], c2, C.v, mode === 'compose' ? 'AB·e₂' : 'a₂');
   }
+  function drawSim(P) {
+    P.grid(1); P.warpGrid(Pm, 'rgba(123,92,207,.3)', 12);
+    const p1 = [Pm[0][0], Pm[1][0]], p2 = [Pm[0][1], Pm[1][1]], Ap1 = LA.matVec(A, p1), Ap2 = LA.matVec(A, p2);
+    P.poly([[0, 0], p1, LA.add(p1, p2), p2], 'rgba(123,92,207,.12)');
+    P.arrow([0, 0], Ap1, 'rgba(228,87,46,.9)', 'A·p₁', 3); P.arrow([0, 0], Ap2, 'rgba(46,134,222,.9)', 'A·p₂', 3);
+    P.arrow([0, 0], p1, C.k, 'p₁', 2.2); P.arrow([0, 0], p2, '#4b2fa6', 'p₂', 2.2);
+  }
   const M2 = M => '[' + LA.f(M[0][0]) + ' ' + LA.f(M[0][1]) + '; ' + LA.f(M[1][0]) + ' ' + LA.f(M[1][1]) + ']';
   const notes = {
     map: '<p>Phép biến đổi tuyến tính được xác định hoàn toàn bởi ảnh của e₁ và e₂: đó chính là hai cột của A. Đường thẳng song song và cách đều vẫn song song, cách đều; gốc toạ độ đứng yên.</p>',
@@ -77,6 +87,7 @@
     compose: '<p>Sửa A và B bằng các ô số. Hợp hai phép: x ↦ A(Bx) = (AB)x. Thực hiện B trước (hình xám), rồi A. Đổi thứ tự thường cho kết quả khác: AB ≠ BA. Và det(AB) = det A · det B.</p>',
     inverse: '<p>Sửa A bằng các ô số. A⁻¹ đưa mọi thứ về chỗ cũ: kéo t từ 0 tới 1 để thấy lưới của A trở về lưới ô vuông. Nếu det A = 0, mặt phẳng đã bị ép dẹt, thông tin bị mất nên không có nghịch đảo.</p>',
     shear: '<p>Cộng k lần cột 2 vào cột 1 là một phép trượt: hình bình hành nghiêng đi nhưng giữ nguyên đáy và chiều cao, nên diện tích (định thức) không đổi. Viền đen là hình ban đầu.</p>',
+    similar: '<p>Cùng một phép biến đổi, viết trong cơ sở mới {p₁, p₂} (lưới tím), có ma trận P⁻¹AP. Hai ma trận như vậy gọi là đồng dạng: chúng có cùng định thức, vết, trị riêng.</p><p>Thử A = [2 1; 1 2] với P = [1 1; 1 −1]: A chỉ kéo dãn dọc p₁ và p₂, nên P⁻¹AP là ma trận chéo. Sửa P bằng các ô số.</p>',
     cramer: '<p>Kéo b và hai cột của A. Ô vàng có diện tích det A. Hình bình hành xanh lá dựng trên b và a₂ có diện tích det[b a₂] = det A₁(b). Vì b = x₁a₁ + x₂a₂, trượt dọc a₂ không đổi diện tích, nên nó bằng hình tím dựng trên x₁a₁ và a₂: det A₁(b) = x₁·det A. Do đó x₁ = det A₁(b) / det A.</p>'
   };
   function update() {
@@ -86,6 +97,7 @@
     if (mode === 'inverse') h += Math.abs(d) < 1e-9 ? '<br><span class="la-bad">Không khả nghịch</span>' : '<br><b>A⁻¹</b> = (1/' + LA.f(d) + ')·' + M2([[A[1][1], -A[0][1]], [-A[1][0], A[0][0]]]) + '<br>= ' + M2(inv(A));
     if (mode === 'shear') { const S = [[A[0][0] + k * A[0][1], A[0][1]], [A[1][0] + k * A[1][1], A[1][1]]]; h += '<br>[a₁ + k·a₂, a₂] = ' + M2(S) + '<br>det = ' + LA.f(LA.det2(S)) + ' = det A'; }
     if (mode === 'cramer') { h += '<br><b>b</b> = ' + LA.vec(b); const d1 = b[0] * A[1][1] - A[0][1] * b[1], d2 = A[0][0] * b[1] - b[0] * A[1][0]; h += '<br>det A₁(b) = ' + LA.f(d1) + ', det A₂(b) = ' + LA.f(d2); if (Math.abs(d) > 1e-9) h += '<br>x₁ = ' + LA.f(d1) + '/' + LA.f(d) + ' = ' + LA.f(d1 / d) + ', x₂ = ' + LA.f(d2 / d); else h += '<br><span class="la-bad">det A = 0: không dùng được quy tắc Cramer</span>'; }
+    if (mode === 'similar') { const dP = LA.det2(Pm); h = '<b>A</b> = ' + M2(A) + '<br><b>P</b> = [p₁ p₂] = ' + M2(Pm) + '<br>det P = ' + LA.f(dP); if (Math.abs(dP) < 1e-9) h += '<br><span class="la-bad">P suy biến: p₁, p₂ không phải cơ sở</span>'; else { const Bs = LA.matMul(inv(Pm), LA.matMul(A, Pm)); h += '<br><b>P⁻¹AP</b> = ' + M2(Bs) + '<br>Cột 1 là toạ độ của A·p₁ theo {p₁, p₂}: A·p₁ = ' + LA.f(Bs[0][0]) + '·p₁ + ' + LA.f(Bs[1][0]) + '·p₂<br>Cột 2: A·p₂ = ' + LA.f(Bs[0][1]) + '·p₁ + ' + LA.f(Bs[1][1]) + '·p₂<br>vết: ' + LA.f(A[0][0] + A[1][1]) + ' = ' + LA.f(Bs[0][0] + Bs[1][1]) + ', det: ' + LA.f(LA.det2(A)) + ' = ' + LA.f(LA.det2(Bs)); if (Math.abs(Bs[0][1]) < 1e-9 && Math.abs(Bs[1][0]) < 1e-9) h += '<br><span class="la-ok">P⁻¹AP chéo: p₁, p₂ là vectơ riêng của A</span>'; } }
     document.getElementById('out').innerHTML = h; P.draw();
   }
   const presets = { I: [[1, 0], [0, 1]], S: [[2, 0], [0, 0.5]], R: [[0.87, -0.5], [0.5, 0.87]], R90: [[0, -1], [1, 0]], H: [[1, 1], [0, 1]], Fx: [[1, 0], [0, -1]], Fd: [[0, 1], [1, 0]], P: [[1, 0], [0, 0]], Z: [[1, 2], [0.5, 1]] };
@@ -93,7 +105,8 @@
   const ts = LA.slider('t', v => { t = v; update(); }); LA.slider('k', v => { k = v; update(); }, v => LA.f(v, 1));
   document.getElementById('play').onclick = () => { if (timer) return; let s = 0; timer = setInterval(() => { s += 0.02; t = Math.min(1, s); ts.value = t; document.getElementById('t-o').textContent = LA.f(t); update(); if (s >= 1) { clearInterval(timer); timer = null; } }, 25); };
   LA.tabs(document.getElementById('tabs'), LA.param('mode', 'map'), m => {
-    mode = m; document.getElementById('Brow').style.display = m === 'compose' ? '' : 'none'; document.getElementById('krow').style.display = m === 'shear' ? '' : 'none';
+    mode = m; document.getElementById('Brow').style.display = m === 'compose' ? '' : 'none'; document.getElementById('krow').style.display = m === 'shear' ? '' : 'none'; document.getElementById('Prow').style.display = m === 'similar' ? '' : 'none'; document.getElementById('t').parentElement.style.display = m === 'similar' ? 'none' : '';
+    if (m === 'similar' && !simInit) { simInit = true; A = [[2, 1], [1, 2]]; mA.set(A); }
     if (m === 'cramer' && Math.abs(LA.det2(A)) < 0.3) { A = [[2, 1], [0.5, 1.5]]; mA.set(A); }
     document.getElementById('note').innerHTML = notes[m]; update();
   });
