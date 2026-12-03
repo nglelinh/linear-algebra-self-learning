@@ -18,6 +18,7 @@ lời dẫn lưu trong `vo_scripts_<tên>.py`.
 | `dot_product_shadow.py` | `DotProductShadow` | `dot-product-shadow` | 01-02 |
 | `row_column_picture.py` | `RowColumnPicture` | `row-column-picture` | 02-01 |
 | `pivot_rounding.py` | `PivotRounding` | `pivot-rounding` | 02-06 |
+| `composition_grid.py` | `CompositionGrid` | `composition-grid` | 03-02 |
 
 ## Lồng tiếng (`vo/`, từ template)
 Pipeline giống khoá Toán rời rạc: `vo/narration.py` chứa lời dẫn (`REELS`), `python vo/reel_vo.py probe|plan|mux <tên>`,

@@ -130,9 +130,9 @@ A two-layer linear neural network computes $y = W_2 (W_1 x)$. By Theorem 1 this 
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=compose&lang=en" title="Interactive: multiplying matrices composes two maps" description="Apply B, then A to the plane; compare AB and BA." height="640px" %}
 
-<!-- TODO(reel): composition-grid, "Matrix multiplication is composition" (PLAN.md, Chapter 03). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: Matrix multiplication is composition
 
-The video for this lesson is in preparation.
+{% include reel.html src="composition-grid.mp4" caption="A shear A followed by a rotation B is exactly the single matrix BA; swap the order and the flag lands elsewhere, so AB ≠ BA. Each column of BA is B times a column of A. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 

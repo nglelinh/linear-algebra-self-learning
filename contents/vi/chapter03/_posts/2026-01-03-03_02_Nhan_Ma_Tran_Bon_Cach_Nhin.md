@@ -130,9 +130,9 @@ Một mạng nơ-ron tuyến tính hai lớp tính $y = W_2 (W_1 x)$. Theo Đị
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=compose" title="Minh hoạ: nhân ma trận là hợp hai phép biến đổi" description="Thực hiện B rồi A trên mặt phẳng; so sánh AB và BA." height="640px" %}
 
-<!-- TODO(reel): composition-grid, "Nhân ma trận là hợp các phép biến đổi" (PLAN.md, Chương 03). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Nhân ma trận là hợp hai phép biến đổi
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="composition-grid.mp4" caption="Trượt bằng A rồi quay bằng B cho đúng kết quả của một ma trận BA; đổi thứ tự thì lá cờ nằm chỗ khác, nên AB ≠ BA. Cột của BA là B nhân cột của A. Bản im lặng." %}
 
 ## Bài tập
 
