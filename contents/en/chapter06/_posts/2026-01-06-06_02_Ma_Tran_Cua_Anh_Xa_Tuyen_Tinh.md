@@ -106,9 +106,9 @@ A 2D game draws thousands of vertices of a character every frame. To rotate, sca
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=map&lang=en" title="Interactive: the matrix of a linear map" description="The two columns are the images of e₁, e₂; try the samples: scaling, rotation, shear, reflection, projection." height="660px" %}
 
-<!-- TODO(reel): basis-images-columns, "The images of the basis give the columns" (PLAN.md, Chapter 06). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: The images of the basis give the columns
 
-The video for this lesson is in preparation.
+{% include reel.html src="basis-images-columns.mp4" caption="Drag e₁ and column 1 of the matrix follows, drag e₂ and column 2 follows, with the whole grid along: M = [T(e₁) T(e₂)]. Then a 30° rotation, the reflection across y = x, a shear and the projection onto the x-axis in turn. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 

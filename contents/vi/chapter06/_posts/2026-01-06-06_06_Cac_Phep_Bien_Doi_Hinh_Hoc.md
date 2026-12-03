@@ -122,9 +122,9 @@ Tịnh tiến $(2, 5)$ theo $(3, -1)$ cho $(5, 4)$. Giờ quay, co giãn và t�
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=map" title="Minh hoạ: các phép biến đổi hình học" description="Chọn ma trận mẫu và kéo t từ 0 tới 1 để xem quay, đối xứng, trượt, chiếu, co giãn." height="660px" %}
 
-<!-- TODO(reel): basis-images-columns, phần chạy lần lượt quay, phản xạ, trượt, chiếu (PLAN.md, Chương 06). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Quay, phản xạ, trượt, chiếu qua ảnh của cơ sở
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="basis-images-columns.mp4" caption="Phần các phép biến đổi hình học, xem từ 0:30: quay 30° cho cột (cos 30°; sin 30°) và (−sin 30°; cos 30°), phản xạ qua y = x đổi chỗ e₁ và e₂, trượt ngang đưa e₂ tới (1; 1), chiếu lên trục x ép e₂ về 0. Bản im lặng." %}
 
 ## Bài tập
 

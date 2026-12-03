@@ -22,6 +22,7 @@ lời dẫn lưu trong `vo_scripts_<tên>.py`.
 | `inverse_rewind.py` | `InverseRewind` | `inverse-rewind` | 03-03 |
 | `determinant_area.py` | `DeterminantArea` | `determinant-area` | 04-01, 04-05 |
 | `change_of_basis.py` | `ChangeOfBasis` | `change-of-basis` | 05-06 |
+| `basis_images_columns.py` | `BasisImagesColumns` | `basis-images-columns` | 06-02, 06-06 |
 
 ## Lồng tiếng (`vo/`, từ template)
 Pipeline giống khoá Toán rời rạc: `vo/narration.py` chứa lời dẫn (`REELS`), `python vo/reel_vo.py probe|plan|mux <tên>`,

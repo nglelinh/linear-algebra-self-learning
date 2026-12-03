@@ -106,9 +106,9 @@ Một trò chơi 2D vẽ hàng nghìn đỉnh của nhân vật mỗi khung hìn
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=map" title="Minh hoạ: ma trận của ánh xạ tuyến tính" description="Hai cột của ma trận là ảnh của e₁, e₂; chọn ma trận mẫu: co giãn, quay, trượt, đối xứng, chiếu." height="660px" %}
 
-<!-- TODO(reel): basis-images-columns, "Ảnh của cơ sở cho ta các cột" (PLAN.md, Chương 06). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Ảnh của cơ sở cho ta các cột
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="basis-images-columns.mp4" caption="Kéo e₁ thì cột 1 của ma trận đổi theo, kéo e₂ thì cột 2 đổi theo, cả lưới đi cùng: M = [T(e₁) T(e₂)]. Sau đó lần lượt quay 30°, phản xạ qua y = x, trượt ngang và chiếu lên trục x. Bản im lặng." %}
 
 ## Bài tập
 

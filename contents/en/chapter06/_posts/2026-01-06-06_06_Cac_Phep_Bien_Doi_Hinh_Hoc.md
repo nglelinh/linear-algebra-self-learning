@@ -122,9 +122,9 @@ Translating $(2, 5)$ by $(3, -1)$ gives $(5, 4)$. Now rotations, scalings and tr
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=map&lang=en" title="Interactive: geometric transformations" description="Pick a sample matrix and drag t from 0 to 1 to see rotation, reflection, shear, projection and scaling." height="660px" %}
 
-<!-- TODO(reel): basis-images-columns, the part running rotation, reflection, shear and projection in turn (PLAN.md, Chapter 06). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: Rotation, reflection, shear, projection through the basis images
 
-The video for this lesson is in preparation.
+{% include reel.html src="basis-images-columns.mp4" caption="The geometric maps start at 0:30: a 30° rotation gives columns (cos 30°; sin 30°) and (−sin 30°; cos 30°), the reflection across y = x swaps e₁ and e₂, the shear sends e₂ to (1; 1), and the projection onto the x-axis squashes e₂ to 0. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 
