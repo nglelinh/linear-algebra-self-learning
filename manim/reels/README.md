@@ -17,6 +17,7 @@ lời dẫn lưu trong `vo_scripts_<tên>.py`.
 | `linear_combination_span.py` | `LinearCombinationSpan` | `linear-combination-span` | 01-04, 01-05 |
 | `dot_product_shadow.py` | `DotProductShadow` | `dot-product-shadow` | 01-02 |
 | `row_column_picture.py` | `RowColumnPicture` | `row-column-picture` | 02-01 |
+| `pivot_rounding.py` | `PivotRounding` | `pivot-rounding` | 02-06 |
 
 ## Lồng tiếng (`vo/`, từ template)
 Pipeline giống khoá Toán rời rạc: `vo/narration.py` chứa lời dẫn (`REELS`), `python vo/reel_vo.py probe|plan|mux <tên>`,

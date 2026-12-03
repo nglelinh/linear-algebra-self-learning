@@ -99,9 +99,9 @@ Finite-element software (for the strength of bridges, building frames, aircraft 
 
 {% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=round" title="Interactive: rounding error and pivoting" description="Rounding to 3 digits with the pivot 0.0001 gives a wrong answer; turn on partial pivoting to fix it (Vietnamese UI)." height="680px" %}
 
-<!-- TODO(reel): pivot-rounding, "A small pivot destroys accuracy" (PLAN.md, Chapter 02; batch 6, when time allows). -->
+### Short video: A small pivot ruins elimination
 
-The video for this lesson is in preparation.
+{% include reel.html src="pivot-rounding.mp4" caption="With 3 significant digits, eliminating with the pivot 0.0001 makes the multiplier 10,000 and x comes out wrong by a whole unit. Swapping rows to pick the largest pivot fixes it. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 

@@ -99,9 +99,9 @@ Phần mềm phần tử hữu hạn (tính độ bền cầu, khung nhà, cánh
 
 {% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=round" title="Minh hoạ: sai số làm tròn và chọn phần tử chốt" description="Làm tròn 3 chữ số với chốt 0,0001 cho nghiệm sai; bật “chọn phần tử chốt lớn nhất” để sửa." height="680px" %}
 
-<!-- TODO(reel): pivot-rounding, "Phần tử chốt nhỏ làm mất độ chính xác" (PLAN.md, Chương 02; Đợt 6, làm khi có thời gian). -->
+### Video ngắn: Phần tử chốt nhỏ làm hỏng phép khử
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="pivot-rounding.mp4" caption="Với 3 chữ số có nghĩa, khử bằng chốt 0,0001 làm hệ số nhân thành 10 000 và nghiệm x sai hẳn 1 đơn vị. Đổi hàng để chọn chốt lớn nhất thì nghiệm đúng trở lại. Bản im lặng." %}
 
 ## Bài tập
 
