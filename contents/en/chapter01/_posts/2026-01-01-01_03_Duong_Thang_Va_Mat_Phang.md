@@ -1,0 +1,223 @@
+---
+layout: post
+title: "Lines and planes"
+chapter: '01'
+order: 3
+owner: Nguyen Le Linh
+lang: en
+categories:
+- chapter01
+lesson_type: required
+excerpt: "Parametric and general equations of lines and planes; normal vectors and the distance from a point to a plane."
+---
+
+<div class="textbook-objectives" markdown="1">
+
+**Learning objectives.** After this lesson you can:
+
+- write parametric equations of a line or a plane from a point and direction vectors;
+- write the general equation of a plane from a point and a normal vector;
+- convert between the two forms;
+- find where a line meets a plane and the distance from a point to a plane.
+
+</div>
+
+## A motivating example
+
+In a 3D game the camera sits at the origin and looks in direction $d = (1, 1, 1)$. Ahead is a flat wall through the three points $(1, 0, 0)$, $(0, 2, 0)$, $(0, 0, 3)$. Where does the line of sight hit the wall?
+
+We need two things: a description of the line of sight with one parameter $t$ (walk $t$ steps along $d$), and a description of the wall by an equation. This lesson builds both with vectors and solves the problem in Example 3.
+
+## Lines
+
+<div class="textbook-definition" markdown="1">
+**Definition 1 (Line).** Let $p \in \mathbb{R}^n$ be a point and $d \ne 0$ a vector. The *line* through $p$ with direction vector $d$ is the set
+
+$$
+L = \{\, p + t\,d : t \in \mathbb{R} \,\}.
+$$
+
+The equation $x = p + t\,d$ is a *parametric equation* of $L$.
+</div>
+
+Picture: stand at $p$ and walk $t$ steps in direction $d$. For $t > 0$ you go forward, for $t < 0$ backward, for $t = 0$ you stay at $p$. A line has many parametric equations: replacing $p$ by another point of $L$, or $d$ by a nonzero multiple of $d$, gives the same line.
+
+The line through two points $p, q$ has direction $q - p$: $x = p + t(q - p)$. As $t$ runs from 0 to 1, $x$ traverses the segment $pq$.
+
+<div class="textbook-example" markdown="1">
+**Example 1.** The line $2x + 3y = 6$ in $\mathbb{R}^2$. Setting $x = 0$ gives the point $(0, 2)$; setting $y = 0$ gives $(3, 0)$. A direction vector is $(3, 0) - (0, 2) = (3, -2)$, so
+
+$$
+(x, y) = (0, 2) + t\,(3, -2).
+$$
+
+Note $(2, 3) \cdot (3, -2) = 0$: the coefficient vector $(2, 3)$ is perpendicular to the line. This is the idea of a normal vector in the next section.
+</div>
+
+## Planes
+
+### General equation
+
+<div class="textbook-definition" markdown="1">
+**Definition 2 (Plane through a point with a given normal).** Let $p \in \mathbb{R}^3$ and $n = (a, b, c) \ne 0$. The plane through $p$ with *normal vector* $n$ is the set of points $x$ such that $x - p$ is perpendicular to $n$:
+
+$$
+n \cdot (x - p) = 0 \quad\Longleftrightarrow\quad a x_1 + b x_2 + c x_3 = d, \ \text{ where } d = n \cdot p.
+$$
+</div>
+
+Picture: stick a needle $n$ upright at $p$. The plane consists of all directions from $p$ that are perpendicular to the needle.
+
+### Parametric equation
+
+<div class="textbook-definition" markdown="1">
+**Definition 3 (Parametric plane).** Let $p$ be a point and $u, v$ two non-parallel vectors. The set
+
+$$
+\{\, p + s\,u + t\,v : s, t \in \mathbb{R} \,\}
+$$
+
+is the plane through $p$ containing the directions $u, v$.
+</div>
+
+### The cross product
+
+To pass from the parametric form to the general form we need a vector perpendicular to both $u$ and $v$.
+
+<div class="textbook-definition" markdown="1">
+**Definition 4 (Cross product).** For $u = (u_1, u_2, u_3)$ and $v = (v_1, v_2, v_3)$,
+
+$$
+u \times v = (u_2 v_3 - u_3 v_2,\ \ u_3 v_1 - u_1 v_3,\ \ u_1 v_2 - u_2 v_1).
+$$
+</div>
+
+<div class="textbook-theorem" markdown="1">
+**Theorem 1.** $u \times v$ is perpendicular to both $u$ and $v$.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Proof.** Direct computation:
+
+$$
+u \cdot (u \times v) = u_1(u_2 v_3 - u_3 v_2) + u_2(u_3 v_1 - u_1 v_3) + u_3(u_1 v_2 - u_2 v_1) = 0,
+$$
+
+since the six terms cancel in pairs. The same works for $v \cdot (u \times v)$.
+</div>
+
+In Chapter 04 we will see that the length of $u \times v$ is the area of the parallelogram built on $u, v$, and that $u \times v = 0$ exactly when $u, v$ are parallel.
+
+<div class="textbook-example" markdown="1">
+**Example 2 (plane through three points).** Take $A = (1, 0, 0)$, $B = (0, 2, 0)$, $C = (0, 0, 3)$. Two vectors in the plane are $B - A = (-1, 2, 0)$ and $C - A = (-1, 0, 3)$. A normal is
+
+$$
+n = (B - A) \times (C - A) = (2 \cdot 3 - 0,\ 0 - (-1)\cdot 3,\ 0 - 2 \cdot (-1)) = (6, 3, 2).
+$$
+
+With $d = n \cdot A = 6$ the plane is $6x + 3y + 2z = 6$. Check: $B$ gives $6$ and $C$ gives $6$. This plane meets the three axes at $x = 1$, $y = 2$, $z = 3$, exactly the given points.
+</div>
+
+### From the general form to the parametric form
+
+For $2x - y + z = 4$: choose two unknowns as parameters, say $x = s$, $y = t$. Then $z = 4 - 2s + t$, so
+
+$$
+(x, y, z) = (0, 0, 4) + s\,(1, 0, -2) + t\,(0, 1, 1).
+$$
+
+Check: both direction vectors are perpendicular to the normal $(2, -1, 1)$. This trick of "taking free unknowns as parameters" is exactly how we write the general solution of a linear system in Chapter 02.
+
+## Intersections and distances
+
+<div class="textbook-example" markdown="1">
+**Example 3 (line of sight hits the wall).** Back to the opening example. The line of sight is $x = t\,(1, 1, 1)$ with $t \ge 0$. Substitute into $6x + 3y + 2z = 6$: $11 t = 6$, so $t = 6/11$ and the hit point is $\left(\tfrac{6}{11}, \tfrac{6}{11}, \tfrac{6}{11}\right)$. Since $t > 0$, the wall is in front of the camera.
+</div>
+
+<div class="textbook-theorem" markdown="1">
+**Theorem 2 (Distance from a point to a plane).** The distance from a point $q$ to the plane $n \cdot x = d$ is
+
+$$
+\operatorname{dist} = \frac{\lvert n \cdot q - d \rvert}{\lVert n \rVert}.
+$$
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Proof.** The line through $q$ in direction $n$ is $x = q + t\,n$. It meets the plane when $n \cdot q + t \lVert n \rVert^2 = d$, i.e. $t_0 = (d - n\cdot q)/\lVert n \rVert^2$. The meeting point $h = q + t_0 n$ is the foot of the perpendicular. For any other point $x$ of the plane, $x - h$ is perpendicular to $n$, so by Pythagoras $\lVert x - q \rVert^2 = \lVert x - h \rVert^2 + \lVert h - q \rVert^2 \ge \lVert h - q \rVert^2$. Hence the distance is $\lVert h - q \rVert = \lvert t_0 \rvert\, \lVert n \rVert = \lvert n\cdot q - d \rvert / \lVert n \rVert$.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Example 4.** The distance from $q = (1, 1, 1)$ to $6x + 3y + 2z = 6$ is $\dfrac{\lvert 6 + 3 + 2 - 6 \rvert}{\sqrt{36 + 9 + 4}} = \dfrac57$.
+</div>
+
+## Application: ray tracing in computer graphics
+
+Rendering software based on *ray tracing* shoots a ray $x = c + t\,d$ from the camera through each pixel. For each plane $n \cdot x = k$ in the scene it solves
+
+$$
+t = \frac{k - n \cdot c}{n \cdot d}.
+$$
+
+If $n \cdot d = 0$ the ray is parallel to the plane and misses it. If $t < 0$ the plane is behind the camera. Among the remaining $t > 0$, the smallest belongs to the nearest object, the one we see. A Full HD image needs about two million such computations per plane, each only a few dot products. Chapter 12 returns to graphics.
+
+## Interactive (Minh hoạ)
+
+<!-- TODO(Minh hoạ): build new "lines and planes in R^3" (drag parameters, orbit the camera), PLAN.md Chapter 01. Put it in interactives/chapter01/, self-contained HTML, no polyfill.io. -->
+
+The interactive for this lesson is in preparation.
+
+## Exercises
+
+**Exercise 1 (basic).** Find the plane through $(1, 1, 1)$, $(2, 0, 1)$, $(0, 1, 3)$.
+
+<details>
+<summary>Answer</summary>
+
+Two vectors $(1, -1, 0)$ and $(-1, 0, 2)$, cross product $(-2, -2, -1)$. Changing sign gives the normal $(2, 2, 1)$, and the plane is $2x + 2y + z = 5$.
+
+</details>
+
+**Exercise 2 (basic).** Write a parametric equation of the line through $(1, 0, 2)$ and $(3, 1, 0)$. Find where it meets the plane $x + y + z = 7$.
+
+<details>
+<summary>Answer</summary>
+
+$x = (1, 0, 2) + t(2, 1, -2)$. Substituting: $3 + t = 7$, $t = 4$, point $(9, 4, -6)$.
+
+</details>
+
+**Exercise 3 (applied).** Find a parametric equation for the intersection line of the planes $x + y + z = 1$ and $x - y + 2z = 3$.
+
+<details>
+<summary>Answer</summary>
+
+The direction is perpendicular to both normals: $(1, 1, 1) \times (1, -1, 2) = (3, -1, -2)$. Setting $z = 0$: $x + y = 1$, $x - y = 3$, so $(2, -1, 0)$ is on the line. Hence $x = (2, -1, 0) + t(3, -1, -2)$.
+
+</details>
+
+**Exercise 4 (applied).** Find the distance between the parallel planes $x + 2y + 2z = 3$ and $x + 2y + 2z = 12$.
+
+<details>
+<summary>Answer</summary>
+
+Take the point $(3, 0, 0)$ on the first plane. Its distance to the second is $\lvert 3 - 12 \rvert / 3 = 3$.
+
+</details>
+
+**Exercise 5 (advanced).** Prove that if $p$ and $q$ lie on the plane $n \cdot x = d$, then the whole line through $p, q$ lies in that plane.
+
+<details>
+<summary>Answer</summary>
+
+For $x = p + t(q - p)$: $n \cdot x = n\cdot p + t(n \cdot q - n \cdot p) = d + t(d - d) = d$ for every $t$.
+
+</details>
+
+## Summary
+
+<div class="content-box summary-box textbook-block" markdown="1">
+- Line: $x = p + t\,d$. Parametric plane: $x = p + s\,u + t\,v$.
+- General plane: $n \cdot x = d$ with normal $n$; $u \times v$ gives a normal from two directions $u, v$.
+- From general to parametric form: take the free unknowns as parameters.
+- Distance from $q$ to a plane: $\lvert n \cdot q - d \rvert / \lVert n \rVert$.
+</div>

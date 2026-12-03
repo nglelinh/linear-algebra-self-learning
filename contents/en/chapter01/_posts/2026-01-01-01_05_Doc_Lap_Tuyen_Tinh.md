@@ -1,0 +1,189 @@
+---
+layout: post
+title: "Linear independence"
+chapter: '01'
+order: 5
+owner: Nguyen Le Linh
+lang: en
+categories:
+- chapter01
+lesson_type: required
+excerpt: "Linearly independent and dependent sets, how to test them, their geometric meaning and uniqueness of coefficients."
+---
+
+<div class="textbook-objectives" markdown="1">
+
+**Learning objectives.** After this lesson you can:
+
+- test whether a set of vectors is linearly independent or dependent by solving a homogeneous system;
+- for a dependent set, find an explicit dependence relation and express one vector through the others;
+- explain linear independence geometrically in $\mathbb{R}^2$, $\mathbb{R}^3$;
+- use the uniqueness of coefficients in a linear combination.
+
+</div>
+
+## A motivating example
+
+The three vectors $v_1 = (1, 2, 3)$, $v_2 = (4, 5, 6)$, $v_3 = (7, 8, 9)$ look "different". But
+
+$$
+v_1 - 2v_2 + v_3 = (1 - 8 + 7,\ 2 - 10 + 8,\ 3 - 12 + 9) = (0, 0, 0).
+$$
+
+So $v_3 = 2v_2 - v_1$: the third vector adds no new direction. The three vectors lie in one plane through the origin, and their span is that plane rather than all of $\mathbb{R}^3$. We say the set is *linearly dependent*. This lesson gives a systematic way to detect this.
+
+## Definition
+
+<div class="textbook-definition" markdown="1">
+**Definition 1 (Linear independence and dependence).** Vectors $v_1, \dots, v_k \in \mathbb{R}^n$ are *linearly independent* if the equation
+
+$$
+c_1 v_1 + c_2 v_2 + \cdots + c_k v_k = 0
+$$
+
+holds only when $c_1 = c_2 = \cdots = c_k = 0$. Otherwise, if some coefficients, not all zero, make the combination equal to $0$, the set is *linearly dependent* and that equation is a *dependence relation*.
+</div>
+
+The combination with all coefficients 0 always gives $0$; we call it the *trivial* combination. Linear independence means: the trivial combination is the only way back to the origin.
+
+### Simple cases
+
+- One vector $v$ is independent if and only if $v \ne 0$.
+- Any set containing $0$ is dependent: $1 \cdot 0 = 0$ is a dependence relation.
+- Two vectors are dependent if and only if one is a multiple of the other, i.e. they are parallel.
+- Three vectors in $\mathbb{R}^3$ are dependent if and only if they lie in one plane through the origin.
+
+## Theorems
+
+<div class="textbook-theorem" markdown="1">
+**Theorem 1 (Dependent means some vector is redundant).** For $k \ge 2$, the vectors $v_1, \dots, v_k$ are linearly dependent if and only if at least one $v_j$ is a linear combination of the others.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Proof.** Suppose $c_1 v_1 + \cdots + c_k v_k = 0$ with some $c_j \ne 0$. Move the other terms across and divide by $c_j$:
+
+$$
+v_j = -\frac{1}{c_j} \sum_{i \ne j} c_i v_i .
+$$
+
+Conversely, if $v_j = \sum_{i \ne j} a_i v_i$ then $\sum_{i \ne j} a_i v_i - v_j = 0$ is a dependence relation, since the coefficient of $v_j$ is $-1 \ne 0$.
+</div>
+
+Combined with Theorem 2 of Lesson 1.4: in a dependent set, removing the redundant vector $v_j$ does not change the span. An independent set is one with no redundant vector.
+
+<div class="textbook-theorem" markdown="1">
+**Theorem 2 (Unique coefficients).** The vectors $v_1, \dots, v_k$ are linearly independent if and only if every $b \in \operatorname{span}\{v_1, \dots, v_k\}$ can be written in exactly *one* way as $b = c_1 v_1 + \cdots + c_k v_k$.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Proof.** Suppose the set is independent and $b = \sum c_i v_i = \sum d_i v_i$. Subtracting: $\sum (c_i - d_i) v_i = 0$. By independence, $c_i - d_i = 0$ for every $i$.
+
+Conversely, suppose every $b$ in the span has a unique representation. Take $b = 0$: the trivial combination is one representation, so it is the only one. That is exactly linear independence.
+</div>
+
+Theorem 2 is why we want independent sets: the coefficients $c_i$ then act as "coordinates" of $b$, like $(x, y)$ in the plane. Chapter 05 calls an independent set that spans the whole space a *basis*.
+
+<div class="textbook-theorem" markdown="1">
+**Theorem 3 (Too many vectors are dependent).** Any set of more than $n$ vectors in $\mathbb{R}^n$ is linearly dependent.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Proof (for $n = 2$).** Let $u, v, w \in \mathbb{R}^2$. If $u, v$ are parallel the set is already dependent. Otherwise, as in Example 2 of Lesson 1.4, $u, v$ span $\mathbb{R}^2$, so $w$ is a combination of $u, v$ and by Theorem 1 the set is dependent. For general $n$, the equation $\sum c_i v_i = 0$ is a homogeneous system of $n$ equations in $k > n$ unknowns; Lesson 2.5 proves such a system always has a nonzero solution.
+</div>
+
+## How to test
+
+To test $v_1, \dots, v_k$: write the system $c_1 v_1 + \cdots + c_k v_k = 0$ component by component and solve it. If the only solution is $c = 0$ the set is independent; a nonzero solution is a dependence relation.
+
+<div class="textbook-example" markdown="1">
+**Example 1.** Test $v_1 = (1, 0, 2)$, $v_2 = (0, 1, 1)$, $v_3 = (1, 1, 4)$.
+
+The system $c_1 v_1 + c_2 v_2 + c_3 v_3 = 0$ is
+
+$$
+c_1 + c_3 = 0, \qquad c_2 + c_3 = 0, \qquad 2c_1 + c_2 + 4c_3 = 0.
+$$
+
+The first two give $c_1 = c_2 = -c_3$. Substituting in the third: $-2c_3 - c_3 + 4c_3 = c_3 = 0$. So $c_1 = c_2 = c_3 = 0$ and the set is independent. The three arrows do not lie in one plane, so they span $\mathbb{R}^3$.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Example 2.** Change $v_3$ to $(1, 1, 3)$. Now the third equation gives $-2c_3 - c_3 + 3c_3 = 0$, true for every $c_3$. Take $c_3 = 1$: $c_1 = c_2 = -1$, so $-v_1 - v_2 + v_3 = 0$, i.e. $v_3 = v_1 + v_2$. The three vectors lie in the plane spanned by $v_1, v_2$, which has normal $v_1 \times v_2 = (-2, -1, 1)$.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Example 3 (with a parameter).** Find $t$ such that $(1, 1, 0)$, $(1, 0, 1)$, $(0, 1, t)$ are dependent.
+
+System: $c_1 + c_2 = 0$, $c_1 + c_3 = 0$, $c_2 + t c_3 = 0$. The first two give $c_2 = c_3 = -c_1$. The third: $-c_1 - t c_1 = -(1 + t) c_1 = 0$. A solution with $c_1 \ne 0$ exists if and only if $t = -1$. Then $(1, 1, 0) - (1, 0, 1) - (0, 1, -1) = 0$.
+</div>
+
+## Application: redundant features in data
+
+A housing data table has columns: area in m², area in square feet, number of rooms, price. The second column is $10.764$ times the first. These two columns are vectors in $\mathbb{R}^m$ ($m$ houses) and are linearly dependent.
+
+If a linear regression model uses both columns, by Theorem 2 their coefficients are no longer unique: raising the m² coefficient by $10.764$ and lowering the square-feet coefficient by $1$ gives exactly the same predictions. Software reports a "singular" matrix, or returns huge coefficients of opposite signs that mean nothing. This is called *multicollinearity*. The simplest fix is to drop the redundant column, just as Theorem 1 suggests.
+
+## Interactive (Minh hoạ)
+
+<!-- TODO(Minh hoạ): embed interactive_math/linear-algebra/vector_illustration.html ("Linear Independence and Basis" part) after copying it into interactives/chapter01/ and localising it; check it does not load polyfill.io. The new "drag c1, c2" interactive (PLAN.md, Chapter 01) also serves this lesson. -->
+
+<!-- TODO(reel): last part of linear-combination-span (b slides towards a, the grid collapses to a line), PLAN.md Chapter 01. -->
+
+The interactive for this lesson is in preparation.
+
+## Exercises
+
+**Exercise 1 (basic).** Are $(2, -1)$, $(-6, 3)$ independent? What about $(1, 2, 0)$, $(0, 0, 0)$, $(3, 1, 1)$?
+
+<details>
+<summary>Answer</summary>
+
+The first set is dependent: $(-6, 3) = -3(2, -1)$. The second is dependent because it contains $0$.
+
+</details>
+
+**Exercise 2 (basic).** Check that $(1, 2, 1)$, $(2, 1, 0)$, $(1, -1, 2)$ are linearly independent.
+
+<details>
+<summary>Answer</summary>
+
+The system $c_1 + 2c_2 + c_3 = 0$, $2c_1 + c_2 - c_3 = 0$, $c_1 + 2c_3 = 0$ has only the zero solution: the third equation gives $c_1 = -2c_3$; the first gives $c_2 = c_3/2$; the second gives $-4c_3 + c_3/2 - c_3 = -\tfrac92 c_3 = 0$. Independent.
+
+</details>
+
+**Exercise 3 (applied).** Find $a$ such that $(1, a, 1)$, $(a, 1, 1)$, $(1, 1, a)$ are dependent.
+
+<details>
+<summary>Answer</summary>
+
+$a = 1$ (the three vectors coincide) or $a = -2$ (then the three vectors add up to $0$). Chapter 04 gives a quick method with determinants: $\det = -(a - 1)^2(a + 2)$.
+
+</details>
+
+**Exercise 4 (applied).** Let $u, v, w$ be independent. Prove that $u + v$, $v + w$, $w + u$ are independent.
+
+<details>
+<summary>Answer</summary>
+
+If $a(u+v) + b(v+w) + c(w+u) = 0$ then $(a + c)u + (a + b)v + (b + c)w = 0$. By independence of $u, v, w$: $a + c = a + b = b + c = 0$, hence $a = b = c = 0$.
+
+</details>
+
+**Exercise 5 (advanced / programming).** In NumPy build the matrix with columns $(1,2,3)$, $(4,5,6)$, $(7,8,9)$ and compute `np.linalg.matrix_rank`. Change the entry $9$ to $9.000001$ and compute again. Why must independence tests in floating point be treated with care?
+
+<details>
+<summary>Answer</summary>
+
+The rank is 2 the first time (dependent) and 3 the second time (independent). A tiny change turns a dependent set into an independent one, so in numerical work one measures "near dependence" with singular values (Chapter 11) rather than answering yes/no.
+
+</details>
+
+## Summary
+
+<div class="content-box summary-box textbook-block" markdown="1">
+- Linear independence: $\sum c_i v_i = 0$ forces every $c_i = 0$.
+- Dependent if and only if some vector is a combination of the others; removing it leaves the span unchanged.
+- Independent if and only if the coefficients of each vector in the span are unique.
+- In $\mathbb{R}^n$, a set of more than $n$ vectors is always dependent.
+- Test by solving the homogeneous system $\sum c_i v_i = 0$.
+</div>
