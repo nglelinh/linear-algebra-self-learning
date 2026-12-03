@@ -113,9 +113,7 @@ If $x$ carries an error $\delta x$, then $Q(x + \delta x) = Qx + Q\,\delta x$ an
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): PLAN.md (Chapter 07) lists no interactive page for lesson 7; if one is built (drag u, watch the Householder reflection), check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter07/quay_phan_xa.html" title="Interactive: rotations and Householder reflections" description="Drag x and u: lengths and dot products are preserved; the Householder button sends x to (‖x‖, 0) (Vietnamese UI)." height="640px" %}
 
 ## Exercises
 

@@ -115,9 +115,7 @@ In statistics, when features have different standard deviations and are correlat
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): reuse the dot-product part of linear-algebra/vector_illustration.html for lesson 1 (PLAN.md, Chapter 07); check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=dot" title="Interactive: inner product, norm and angle" description="Drag u and v: u·v, ‖u‖, cos θ and the projection update live (Vietnamese UI)." height="620px" %}
 
 ## Exercises
 

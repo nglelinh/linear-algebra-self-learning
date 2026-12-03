@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Ma trận trực giao: phép quay và phản xạ Householder</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Ma trận trực giao: phép quay và phản xạ Householder</p>
+  <p class="la-sub">Ma trận trực giao giữ nguyên độ dài và góc. Kéo x (đen) và u (tím).</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-tabs" id="tabs"><button data-mode="ref">Phản xạ H = I − 2uuᵀ/uᵀu</button><button data-mode="rot">Phép quay</button></div>
+      <div class="la-row" id="arow"><label>θ</label><input type="range" id="th" min="-180" max="180" step="1" value="50"><output id="th-o"></output></div>
+      <div class="la-row" id="hrow"><button class="la-btn" id="hh">Chọn u = x − ‖x‖e₁</button></div>
+      <div class="la-readout" id="out"></div>
+      <div class="la-note" id="note"></div>
+    </div>
+    <div class="la-stage"><canvas id="cv"></canvas></div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C; let x = [2, 2.5], u = [1, -2], th = 50, mode = 'ref', y = [-1.5, 1];
+  const P = new LA.Plane(document.getElementById('cv'), { range: 4.5, snap: 0.25, onDraw: draw });
+  P.handle(() => x, p => { x = p; update(); }, C.ink); P.handle(() => y, p => { y = p; update(); }, '#999');
+  P.handle(() => u, p => { if (LA.norm(p) > 0.1) u = p; update(); }, C.k, () => mode === 'ref');
+  const Q = () => { if (mode === 'rot') { const c = Math.cos(th * Math.PI / 180), s = Math.sin(th * Math.PI / 180); return [[c, -s], [s, c]]; } const uu = LA.dot(u, u); return [[1 - 2 * u[0] * u[0] / uu, -2 * u[0] * u[1] / uu], [-2 * u[1] * u[0] / uu, 1 - 2 * u[1] * u[1] / uu]]; };
+  function draw(P) {
+    P.grid(1); const M = Q(), Qx = LA.matVec(M, x), Qy = LA.matVec(M, y);
+    const c = P.ctx; c.save(); c.strokeStyle = '#d5dae3'; c.setLineDash([4, 4]); c.beginPath(); c.arc(P.X(0), P.Y(0), LA.norm(x) * P.s, 0, 7); c.stroke(); c.restore();
+    if (mode === 'ref') { P.line([0, 0], [-u[1], u[0]], 'rgba(123,92,207,.6)', 2.5, [8, 5]); P.arrow([0, 0], u, C.k, 'u', 2.4); P.seg(x, Qx, 'rgba(0,0,0,.3)', 1, [3, 3]); P.seg(y, Qy, 'rgba(0,0,0,.2)', 1, [3, 3]); }
+    P.poly([[0, 0], x, LA.add(x, y), y], 'rgba(0,0,0,.05)'); P.poly([[0, 0], Qx, LA.add(Qx, Qy), Qy], 'rgba(23,166,115,.12)');
+    P.arrow([0, 0], y, '#999', 'y', 2); P.arrow([0, 0], Qy, 'rgba(23,166,115,.6)', mode === 'ref' ? 'Hy' : 'Qy', 2);
+    P.arrow([0, 0], x, C.ink, 'x'); P.arrow([0, 0], Qx, C.w, mode === 'ref' ? 'Hx' : 'Qx', 3.2);
+  }
+  const notes = {
+    ref: '<p>H phản xạ mặt phẳng qua đường thẳng vuông góc với u (nét đứt tím): Hx = x − 2(u·x / u·u)u. H đối xứng, Hᵀ = H, H² = I, det H = −1.</p><p>Bấm nút để chọn u = x − ‖x‖e₁: khi đó Hx = (‖x‖, 0), mọi phần tử dưới vị trí đầu bị xoá thành 0. Đây là bước cơ bản của phân rã QR bằng Householder.</p>',
+    rot: '<p>Ma trận quay [cos θ −sin θ; sin θ cos θ] có QᵀQ = I và det Q = 1. Độ dài của x, y và góc giữa chúng (tích vô hướng) không đổi, hình bình hành chỉ xoay đi.</p>'
+  };
+  function update() {
+    const M = Q(), Qx = LA.matVec(M, x), Qy = LA.matVec(M, y), f = v => LA.f(v, 3);
+    let h = '<b>' + (mode === 'ref' ? 'H' : 'Q') + '</b> = [' + f(M[0][0]) + ' ' + f(M[0][1]) + '; ' + f(M[1][0]) + ' ' + f(M[1][1]) + ']<br>det = ' + f(LA.det2(M)) + '<br>‖x‖ = ' + f(LA.norm(x)) + ', ‖' + (mode === 'ref' ? 'H' : 'Q') + 'x‖ = ' + f(LA.norm(Qx)) + '<br>x·y = ' + f(LA.dot(x, y)) + ', (Mx)·(My) = ' + f(LA.dot(Qx, Qy)) + '<br>' + (mode === 'ref' ? 'Hx' : 'Qx') + ' = ' + LA.vec(Qx);
+    document.getElementById('out').innerHTML = h; P.draw();
+  }
+  document.getElementById('hh').onclick = () => { const v = [x[0] - LA.norm(x), x[1]]; u = LA.norm(v) > 1e-9 ? v : [0, 1]; update(); };
+  LA.slider('th', v => { th = v; update(); }, v => v + '°');
+  LA.tabs(document.getElementById('tabs'), LA.param('mode', 'ref'), m => { mode = m; document.getElementById('arow').style.display = m === 'rot' ? '' : 'none'; document.getElementById('hrow').style.display = m === 'ref' ? '' : 'none'; document.getElementById('note').innerHTML = notes[m]; update(); });
+})();
+</script>
+</body>
+</html>

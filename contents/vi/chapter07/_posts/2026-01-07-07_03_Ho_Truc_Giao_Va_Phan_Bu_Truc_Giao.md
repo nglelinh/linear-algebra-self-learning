@@ -109,9 +109,7 @@ Cho $A = \begin{bmatrix} 1 & 2 & 0 & 1 \\ 2 & 4 & 1 & 3 \\ 3 & 6 & 1 & 4 \end{bm
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới trang hình chiếu lên đường thẳng, mặt phẳng trong ℝ³ có kéo vectơ, hiện thêm W⊥ (bài 3, 4; PLAN.md, Chương 07); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter07/hinh_chieu_3d.html?mode=line" title="Minh hoạ: phần bù trực giao W⊥" description="Xoay hình: W là đường thẳng thì W⊥ là mặt phẳng vuông góc, và ngược lại." height="720px" %}
 
 ## Bài tập
 

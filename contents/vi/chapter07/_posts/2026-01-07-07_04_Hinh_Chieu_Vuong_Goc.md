@@ -127,11 +127,11 @@ Nghiệm $a = -1/6$, $b = 1$: đường thẳng $x - \tfrac{1}{6}$ là xấp x�
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới trang hình chiếu lên đường thẳng, mặt phẳng trong ℝ³ có kéo vectơ (bài 3, 4; PLAN.md, Chương 07); kiểm tra không gọi polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter07/hinh_chieu_3d.html?mode=plane" title="Minh hoạ: hình chiếu vuông góc trong ℝ³" description="Kéo y: ŷ là điểm gần y nhất trong W, phần dư z vuông góc với W." height="720px" %}
 
 <!-- TODO(reel): projection-3d, "Hình chiếu là điểm gần nhất" (PLAN.md, Chương 07). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

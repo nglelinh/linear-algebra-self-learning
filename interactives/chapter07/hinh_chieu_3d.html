@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Hình chiếu vuông góc trong ℝ³</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Hình chiếu vuông góc lên đường thẳng và mặt phẳng trong ℝ³</p>
+  <p class="la-sub">Kéo chuột để xoay. Kéo y₁, y₂, y₃ để di chuyển vectơ y; sửa các vectơ sinh của W.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-tabs" id="tabs"><button data-mode="line">W = đường thẳng</button><button data-mode="plane">W = mặt phẳng</button></div>
+      <div class="la-row"><label>a</label><div id="a"></div></div>
+      <div class="la-row" id="brow"><label>b</label><div id="b"></div></div>
+      <div class="la-row"><label>y₁</label><input type="range" id="y1" min="-3" max="3" step="0.1" value="1"><output id="y1-o"></output></div>
+      <div class="la-row"><label>y₂</label><input type="range" id="y2" min="-3" max="3" step="0.1" value="2"><output id="y2-o"></output></div>
+      <div class="la-row"><label>y₃</label><input type="range" id="y3" min="-3" max="3" step="0.1" value="2"><output id="y3-o"></output></div>
+      <div class="la-row"><label><input type="checkbox" id="perp" checked> Hiện W⊥</label></div>
+      <div class="la-readout" id="out"></div>
+    </div>
+    <div class="la-stage"><canvas id="cv"></canvas>
+      <div class="la-legend"><span style="--c:#2e86de">W</span><span style="--c:#7b5ccf">W⊥</span><span style="--c:#1f2430">y</span><span style="--c:#17a673">ŷ = proj_W y</span><span style="--c:#e4572e">z = y − ŷ</span></div>
+      <div class="la-note"><p>Mọi y viết duy nhất được thành y = ŷ + z với ŷ ∈ W và z ∈ W⊥. ŷ là điểm của W gần y nhất: ‖y − ŷ‖ nhỏ hơn ‖y − w‖ với mọi w khác trong W.</p><p>Lên đường thẳng: ŷ = (y·a / a·a)·a. Lên mặt phẳng: ŷ = A(AᵀA)⁻¹Aᵀy với A = [a b]; nếu a ⊥ b thì chỉ cần cộng hai hình chiếu lên a và lên b.</p></div></div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C; let a = [2, 0, 0.5], b = [0, 2, 0], y = [1, 2, 2], mode = 'line';
+  LA.matInput(document.getElementById('a'), 1, 3, [a], v => { a = v[0]; update(); }, { step: 0.5 });
+  LA.matInput(document.getElementById('b'), 1, 3, [b], v => { b = v[0]; update(); }, { step: 0.5 });
+  const unit = v => LA.scale(1 / (LA.norm(v) || 1), v);
+  function proj() {
+    if (mode === 'line') { const t = LA.dot(y, a) / LA.dot(a, a); return { p: LA.scale(t, a), coef: [t] }; }
+    const G = [[LA.dot(a, a), LA.dot(a, b)], [LA.dot(b, a), LA.dot(b, b)]], d = LA.det2(G); if (Math.abs(d) < 1e-9) return null;
+    const r = [LA.dot(a, y), LA.dot(b, y)], c1 = (G[1][1] * r[0] - G[0][1] * r[1]) / d, c2 = (G[0][0] * r[1] - G[1][0] * r[0]) / d;
+    return { p: LA.add(LA.scale(c1, a), LA.scale(c2, b)), coef: [c1, c2] };
+  }
+  const V = new LA.View3D(document.getElementById('cv'), { range: 3.4, onDraw: draw });
+  function plane(V, u, w, fill, stroke) { const e1 = unit(u), e2 = unit(LA.sub(w, LA.scale(LA.dot(w, e1), e1))), L = 3, P = (s, t) => LA.add(LA.scale(s, e1), LA.scale(t, e2)); V.poly([P(-L, -L), P(L, -L), P(L, L), P(-L, L)], fill, stroke); for (let i = -3; i <= 3; i++) { V.seg(P(i, -L), P(i, L), fill.replace(/[\d.]+\)$/, '.3)'), 0.6); V.seg(P(-L, i), P(L, i), fill.replace(/[\d.]+\)$/, '.3)'), 0.6); } }
+  function draw(V) {
+    V.axes(3); const perp = document.getElementById('perp').checked;
+    if (mode === 'line') { const d = unit(a); V.seg(LA.scale(-4, d), LA.scale(4, d), C.v, 3.5); if (perp) { const h = Math.abs(d[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0], p1 = LA.cross(d, h), p2 = LA.cross(d, p1); plane(V, p1, p2, 'rgba(123,92,207,.10)', 'rgba(123,92,207,.5)'); } }
+    else { plane(V, a, b, 'rgba(46,134,222,.16)', 'rgba(46,134,222,.6)'); if (perp) { const n = unit(LA.cross(a, b)); V.seg(LA.scale(-4, n), LA.scale(4, n), C.k, 3); } }
+    V.arrow([0, 0, 0], a, C.v, 'a', 2); if (mode === 'plane') V.arrow([0, 0, 0], b, '#1c5fa8', 'b', 2);
+    const P = proj(); V.arrow([0, 0, 0], y, C.ink, 'y', 2.6);
+    if (P) { V.arrow([0, 0, 0], P.p, C.w, 'ŷ', 3.2); V.arrow(P.p, y, C.u, 'z', 2.4); V.seg([0, 0, 0], LA.sub(y, P.p), 'rgba(228,87,46,.35)', 1.2, [4, 4]); }
+  }
+  function update() {
+    const P = proj(); let h = '<b>y</b> = ' + LA.vec(y);
+    if (!P) h += '<br><span class="la-bad">a, b cùng phương: không tạo thành mặt phẳng</span>';
+    else { const z = LA.sub(y, P.p); h += '<br><b>ŷ</b> = ' + LA.vec(P.p) + '<br><b>z = y − ŷ</b> = ' + LA.vec(z) + '<br>z·a = ' + LA.f(LA.dot(z, a), 3) + (mode === 'plane' ? ', z·b = ' + LA.f(LA.dot(z, b), 3) : '') + ' → z ⊥ W<br>khoảng cách từ y tới W = ‖z‖ = ' + LA.f(LA.norm(z), 3) + '<br>‖y‖² = ' + LA.f(LA.dot(y, y)) + ' = ‖ŷ‖² + ‖z‖² = ' + LA.f(LA.dot(P.p, P.p)) + ' + ' + LA.f(LA.dot(z, z)); if (mode === 'line') h += '<br>hệ số y·a / a·a = ' + LA.f(P.coef[0], 3); }
+    document.getElementById('out').innerHTML = h; V.draw();
+  }
+  [1, 2, 3].forEach(i => LA.slider('y' + i, v => { y[i - 1] = v; update(); }, v => LA.f(v, 1)));
+  document.getElementById('perp').onchange = update;
+  LA.tabs(document.getElementById('tabs'), LA.param('mode', 'line'), m => { mode = m; document.getElementById('brow').style.display = m === 'plane' ? '' : 'none'; update(); });
+})();
+</script>
+</body>
+</html>

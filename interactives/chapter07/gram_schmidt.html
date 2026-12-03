@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Quá trình Gram–Schmidt và phân rã QR</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+<style>table.la-tbl td{min-width:54px;padding:4px 6px}.mats{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}.mats .nm{font-weight:650;text-align:center;font-size:.9rem}</style>
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Gram–Schmidt từng bước (và phân rã QR)</p>
+  <p class="la-sub">Các cột v₁, v₂, v₃ của A được biến thành các vectơ trực chuẩn e₁, e₂, e₃. Kéo chuột trên hình để xoay.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-row"><label>A = [v₁ v₂ v₃]</label><div id="A"></div></div>
+      <div class="la-row"><select id="preset"><option value="">— ví dụ —</option><option value="a">Ví dụ chuẩn</option><option value="b">Gần cùng phương</option><option value="c">Phụ thuộc tuyến tính</option></select></div>
+      <div class="la-row"><button class="la-btn" id="prev">◀</button><button class="la-btn primary" id="next">▶ Bước tiếp</button><button class="la-btn" id="last">⏭</button><span id="cnt"></span></div>
+      <div class="la-readout" id="op"></div>
+      <div class="la-note"><p>Ở bước k: lấy v<sub>k</sub>, trừ đi hình chiếu của nó lên span{e₁, …, e<sub>k−1</sub>}, phần còn lại u<sub>k</sub> vuông góc với các e trước. Chuẩn hoá: e<sub>k</sub> = u<sub>k</sub>/‖u<sub>k</sub>‖.</p><p>Ghi lại các hệ số: r<sub>ik</sub> = e<sub>i</sub>·v<sub>k</sub> (i &lt; k) và r<sub>kk</sub> = ‖u<sub>k</sub>‖. Đó là ma trận tam giác trên R, và A = QR với Q = [e₁ e₂ e₃].</p></div>
+    </div>
+    <div class="la-stage"><canvas id="cv"></canvas>
+      <div style="padding:6px 8px"><div class="mats"><div><div class="nm">Q</div><table class="la-tbl" id="Q"></table></div><div><div class="nm">R</div><table class="la-tbl" id="R"></table></div><div><div class="nm">eᵢ·eⱼ (kiểm tra)</div><table class="la-tbl" id="G"></table></div></div></div></div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C, cols = ['#e4572e', '#2e86de', '#7b5ccf'];
+  const pre = { a: [[1, 1, 0], [1, 0, 1], [0, 1, 1]], b: [[2, 2, 0], [0, 0.4, 1], [0, 0, 1.5]], c: [[1, 2, 0], [1, 2, 1], [0, 0, 1]] };
+  let A = pre.a.map(r => r.slice()), k = 0, S = [];
+  const mA = LA.matInput(document.getElementById('A'), 3, 3, A, v => { A = v; run(); }, { step: 0.5 });
+  const col = j => A.map(r => r[j]);
+  function run() {
+    const E = [], R = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; S = [{ op: 'Ba vectơ ban đầu v₁, v₂, v₃.', E: [], show: {} }];
+    for (let j = 0; j < 3; j++) {
+      const v = col(j); let p = [0, 0, 0]; E.forEach((e, i) => { R[i][j] = LA.dot(e, v); p = LA.add(p, LA.scale(R[i][j], e)); });
+      const u = LA.sub(v, p), nu = LA.norm(u);
+      if (j) S.push({ op: 'Chiếu v' + '₁₂₃'[j] + ' lên span{' + E.map((_, i) => 'e' + '₁₂₃'[i]).join(', ') + '}: p = ' + E.map((_, i) => LA.f(R[i][j], 3) + '·e' + '₁₂₃'[i]).join(' + ') + ' = ' + LA.vec(p), E: E.slice(), show: { j, p } });
+      S.push({ op: 'u' + '₁₂₃'[j] + ' = v' + '₁₂₃'[j] + (j ? ' − p' : '') + ' = ' + LA.vec(u) + ', ‖u' + '₁₂₃'[j] + '‖ = ' + LA.f(nu, 3) + (j ? '<br>kiểm tra: ' + E.map((e, i) => 'u·e' + '₁₂₃'[i] + ' = ' + LA.f(LA.dot(u, e), 4)).join(', ') : ''), E: E.slice(), show: { j, p, u } });
+      if (nu < 1e-9) { S.push({ op: '<span class="la-bad">u' + '₁₂₃'[j] + ' = 0: v' + '₁₂₃'[j] + ' nằm trong span của các vectơ trước (các cột phụ thuộc tuyến tính). Dừng lại.</span>', E: E.slice(), show: {}, R: R.map(r => r.slice()), stop: 1 }); return show0(); }
+      R[j][j] = nu; E.push(LA.scale(1 / nu, u));
+      S.push({ op: 'Chuẩn hoá: e' + '₁₂₃'[j] + ' = u' + '₁₂₃'[j] + '/' + LA.f(nu, 3) + ' = ' + LA.vec(E[j], 3), E: E.slice(), show: {} });
+    }
+    S.push({ op: '<span class="la-ok">Xong.</span> {e₁, e₂, e₃} là cơ sở trực chuẩn, QᵀQ = I và A = QR.', E: E.slice(), show: {}, R, done: 1 });
+    show0();
+  }
+  function show0() { k = Math.min(k, S.length - 1); show(); }
+  const V = new LA.View3D(document.getElementById('cv'), { range: 1.7, aspect: 0.75, onDraw: draw });
+  function draw(V) {
+    V.axes(1.5); const s = S[k]; if (!s) return;
+    [0, 1, 2].forEach(j => V.arrow([0, 0, 0], col(j), s.E.length > j ? 'rgba(120,120,120,.35)' : cols[j], 'v' + '₁₂₃'[j], 1.8));
+    if (s.E.length >= 2) { const e1 = s.E[0], e2 = s.E[1], L = 2, P = (a, b) => LA.add(LA.scale(a, e1), LA.scale(b, e2)); V.poly([P(-L, -L), P(L, -L), P(L, L), P(-L, L)], 'rgba(46,134,222,.08)', 'rgba(46,134,222,.35)'); }
+    s.E.forEach((e, i) => V.arrow([0, 0, 0], e, cols[i], 'e' + '₁₂₃'[i], 3.4));
+    const sh = s.show; if (sh.p) { V.arrow([0, 0, 0], sh.p, C.w, 'p', 2.4); V.seg(sh.p, col(sh.j), 'rgba(0,0,0,.4)', 1.2, [4, 4]); }
+    if (sh.u) V.arrow([0, 0, 0], sh.u, cols[sh.j], 'u' + '₁₂₃'[sh.j], 3);
+  }
+  const tb = (id, M) => document.getElementById(id).innerHTML = M ? M.map(r => '<tr>' + r.map(x => '<td class="' + (Math.abs(x) < 1e-9 ? 'zero' : '') + '">' + LA.f(x, 3) + '</td>').join('') + '</tr>').join('') : '';
+  function show() {
+    const s = S[k]; document.getElementById('op').innerHTML = '<b>Bước ' + k + '.</b> ' + s.op; document.getElementById('cnt').textContent = ' ' + k + ' / ' + (S.length - 1);
+    const E = s.E; tb('Q', E.length ? [0, 1, 2].map(i => E.map(e => e[i])) : null);
+    const R = S[S.length - 1].R; tb('R', s.done || s.stop ? R : null);
+    tb('G', E.length ? E.map(a => E.map(b => LA.dot(a, b))) : null);
+    document.getElementById('prev').disabled = k === 0; document.getElementById('next').disabled = document.getElementById('last').disabled = k === S.length - 1;
+    V.draw();
+  }
+  document.getElementById('next').onclick = () => { if (k < S.length - 1) { k++; show(); } };
+  document.getElementById('prev').onclick = () => { if (k) { k--; show(); } };
+  document.getElementById('last').onclick = () => { k = S.length - 1; show(); };
+  document.getElementById('preset').onchange = e => { const p = pre[e.target.value]; if (p) { A = p.map(r => r.slice()); mA.set(A); k = 0; run(); } };
+  run(); if (LA.param('last')) { k = S.length - 1; show(); }
+})();
+</script>
+</body>
+</html>

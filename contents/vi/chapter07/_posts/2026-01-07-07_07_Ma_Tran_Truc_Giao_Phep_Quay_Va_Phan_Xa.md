@@ -113,9 +113,7 @@ Nếu $x$ có sai số $\delta x$ thì $Q(x + \delta x) = Qx + Q\,\delta x$ và 
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): chưa có trang Minh hoạ riêng cho bài 7 trong PLAN.md (Chương 07); nếu xây mới (kéo vectơ u, xem phản xạ Householder), kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter07/quay_phan_xa.html" title="Minh hoạ: phép quay và phản xạ Householder" description="Kéo x, u: độ dài và tích vô hướng giữ nguyên; nút Householder đưa x về (‖x‖, 0)." height="640px" %}
 
 ## Bài tập
 

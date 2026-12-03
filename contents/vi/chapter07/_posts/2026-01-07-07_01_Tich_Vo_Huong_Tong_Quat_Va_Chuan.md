@@ -115,9 +115,7 @@ Trong thống kê, khi các đặc trưng có độ lệch chuẩn khác nhau v�
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): dùng lại phần tích vô hướng của linear-algebra/vector_illustration.html cho bài 1 (PLAN.md, Chương 07); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=dot" title="Minh hoạ: tích vô hướng, chuẩn và góc" description="Kéo u, v: u·v, ‖u‖, cos θ và hình chiếu thay đổi theo." height="620px" %}
 
 ## Bài tập
 

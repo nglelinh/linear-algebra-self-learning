@@ -119,9 +119,7 @@ Trong tìm kiếm văn bản, mỗi tài liệu được biểu diễn bằng m�
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): dùng lại phần tích vô hướng và góc của linear-algebra/vector_illustration.html cho bài 2 (PLAN.md, Chương 07); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=cs" title="Minh hoạ: bất đẳng thức Cauchy–Schwarz" description="Tỉ số ∣u·v∣ / (‖u‖‖v‖) không bao giờ vượt quá 1, và bằng 1 khi u, v cùng phương." height="620px" %}
 
 ## Bài tập
 

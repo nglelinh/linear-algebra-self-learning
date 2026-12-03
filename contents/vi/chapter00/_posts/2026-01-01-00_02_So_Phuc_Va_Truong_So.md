@@ -157,9 +157,9 @@ Dữ liệu số là dãy bit, tức là vectơ trên $\mathbb{F}_2$. Mã Hammin
 
 {% include interactive-frame.html path="interactives/chapter00/so_phuc.html" title="Minh hoạ: số phức trên mặt phẳng phức" description="Kéo z₁, z₂ để thấy phép cộng, nhân (nhân mô-đun, cộng góc), chia, liên hợp và luỹ thừa." height="640px" %}
 
-<!-- TODO(reel): complex-rotation, "Nhân số phức là quay và co giãn mặt phẳng" (PLAN.md, Chương 00). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Nhân số phức là quay và co giãn mặt phẳng
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="complex-rotation.mp4" caption="Nhân với i quay 90°, nhân với 1 + i quay 45° và giãn √2 lần; độ dài nhân nhau, góc cộng nhau. Bản im lặng." %}
 
 ## Bài tập
 

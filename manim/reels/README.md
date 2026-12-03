@@ -13,7 +13,7 @@ lời dẫn lưu trong `vo_scripts_<tên>.py`.
 
 | scene file | class | slug | bài |
 |---|---|---|---|
-| (chưa có) | | | |
+| `complex_rotation.py` | `ComplexRotation` | `complex-rotation` | 00-02 |
 
 ## Lồng tiếng (`vo/`, từ template)
 Pipeline giống khoá Toán rời rạc: `vo/narration.py` chứa lời dẫn (`REELS`), `python vo/reel_vo.py probe|plan|mux <tên>`,

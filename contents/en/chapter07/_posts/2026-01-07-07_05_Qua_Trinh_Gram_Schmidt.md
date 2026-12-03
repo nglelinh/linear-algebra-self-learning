@@ -103,11 +103,11 @@ In $C[-\pi, \pi]$, the functions $1, \cos x, \sin x, \cos 2x, \sin 2x, \dots$ ar
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): build a new step-by-step Gram–Schmidt page that checks inner products after each step (lessons 5, 6; PLAN.md, Chapter 07); check that it does not load polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter07/gram_schmidt.html" title="Interactive: Gram–Schmidt step by step" description="Press ▶ to subtract projections and normalize one vector at a time; the eᵢ·eⱼ table checks orthonormality (Vietnamese UI)." height="760px" %}
 
 <!-- TODO(reel): gram-schmidt-steps, "Gram–Schmidt step by step" (PLAN.md, Chapter 07). Render on the Mac, embed under "### Short video: ...". -->
 
-The interactive and video for this lesson are in preparation.
+The video for this lesson is in preparation.
 
 ## Exercises
 

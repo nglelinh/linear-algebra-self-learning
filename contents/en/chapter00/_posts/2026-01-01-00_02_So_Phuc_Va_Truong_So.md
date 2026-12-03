@@ -157,9 +157,9 @@ Digital data is a string of bits, that is, a vector over $\mathbb{F}_2$. The Ham
 
 {% include interactive-frame.html path="interactives/chapter00/so_phuc.html" title="Interactive: complex numbers in the plane" description="Drag z₁, z₂ to see addition, multiplication (moduli multiply, angles add), division, conjugate and powers (Vietnamese UI)." height="640px" %}
 
-<!-- TODO(reel): complex-rotation, "Multiplying by a complex number rotates and scales the plane" (PLAN.md, Chapter 00). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: Multiplying by a complex number rotates and scales the plane
 
-The video for this lesson is in preparation.
+{% include reel.html src="complex-rotation.mp4" caption="Multiplying by i turns the plane 90°, by 1 + i turns it 45° and stretches it by √2; lengths multiply, angles add. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 

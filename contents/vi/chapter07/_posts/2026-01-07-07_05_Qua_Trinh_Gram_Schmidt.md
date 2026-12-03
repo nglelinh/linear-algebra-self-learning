@@ -103,11 +103,11 @@ Trong $C[-\pi, \pi]$, các hàm $1, \cos x, \sin x, \cos 2x, \sin 2x, \dots$ đ�
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới trang Gram–Schmidt từng bước, kiểm tra tích vô hướng sau mỗi bước (bài 5, 6; PLAN.md, Chương 07); kiểm tra không gọi polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter07/gram_schmidt.html" title="Minh hoạ: Gram–Schmidt từng bước" description="Bấm ▶ để trừ hình chiếu và chuẩn hoá từng vectơ; bảng eᵢ·eⱼ kiểm tra tính trực chuẩn." height="760px" %}
 
 <!-- TODO(reel): gram-schmidt-steps, "Gram–Schmidt từng bước" (PLAN.md, Chương 07). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 
