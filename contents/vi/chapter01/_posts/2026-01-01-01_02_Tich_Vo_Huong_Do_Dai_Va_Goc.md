@@ -172,9 +172,9 @@ Văn bản 1 và 2 gần nhau nhất (cùng nói về đại số), văn bản 1
 
 {% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=dot" title="Minh hoạ: tích vô hướng, góc và hình chiếu" description="Kéo u, v để xem u·v, cos θ và hình chiếu của u lên v." height="620px" %}
 
-<!-- TODO(reel): dot-product-shadow, "Tích vô hướng là cái bóng" (PLAN.md, Chương 01). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Tích vô hướng là cái bóng
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="dot-product-shadow.mp4" caption="Đèn chiếu vuông góc với a, b in bóng lên a: a · b = |a| × bóng. Quay b qua 90° thì bóng đổi chiều và a · b đổi dấu. Bản im lặng." %}
 
 ## Bài tập
 

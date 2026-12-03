@@ -172,9 +172,9 @@ Documents 1 and 2 are closest (both about algebra), while documents 1 and 3 are 
 
 {% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=dot" title="Interactive: dot product, angle and projection" description="Drag u and v to see u·v, cos θ and the projection of u onto v (Vietnamese UI)." height="620px" %}
 
-<!-- TODO(reel): dot-product-shadow, "The dot product is a shadow" (PLAN.md, Chapter 01). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: The dot product is a shadow
 
-The video for this lesson is in preparation.
+{% include reel.html src="dot-product-shadow.mp4" caption="A light perpendicular to a makes b cast a shadow on a: a · b = |a| × shadow. Past 90° the shadow flips and a · b turns negative. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 
