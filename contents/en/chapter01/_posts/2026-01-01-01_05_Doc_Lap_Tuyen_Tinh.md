@@ -127,7 +127,9 @@ If a linear regression model uses both columns, by Theorem 2 their coefficients 
 
 {% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=span" title="Interactive: linear independence and dependence" description="Drag b onto the line of a: the grid collapses to a line and det[a b] = 0 (Vietnamese UI)." height="640px" %}
 
-<!-- TODO(reel): last part of linear-combination-span (b slides towards a, the grid collapses to a line), PLAN.md Chapter 01. -->
+### Short video: When b lines up with a (last part of the linear-combination reel)
+
+{% include reel.html src="linear-combination-span.mp4" caption="From 1:18: as b is pulled onto the direction of a, the cell area drops to 0 and the span shrinks to a line. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 

@@ -129,9 +129,9 @@ Cùng ý đó xuất hiện trong pha màu (màn hình trộn đỏ, lục, lam 
 
 {% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=span" title="Minh hoạ: tổ hợp tuyến tính và không gian sinh" description="Kéo a, b và các hệ số c₁, c₂; bấm “Quét mọi tổ hợp” để thấy span{a, b}." height="640px" %}
 
-<!-- TODO(reel): linear-combination-span, "Tổ hợp tuyến tính phủ kín mặt phẳng" (PLAN.md, Chương 01). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Tổ hợp tuyến tính phủ kín mặt phẳng
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="linear-combination-span.mp4" caption="Co giãn a, nối thêm d · b, lưới do a và b dựng nên phủ kín mặt phẳng; kéo b về cùng phương với a thì lưới sụp thành một đường thẳng. Bản im lặng." %}
 
 ## Bài tập
 

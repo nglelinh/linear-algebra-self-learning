@@ -129,9 +129,9 @@ The same idea appears in colour mixing (a screen mixes red, green, blue with non
 
 {% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=span" title="Interactive: linear combinations and span" description="Drag a, b and the coefficients c₁, c₂; press the sweep button to see span{a, b} (Vietnamese UI)." height="640px" %}
 
-<!-- TODO(reel): linear-combination-span, "Linear combinations fill the plane" (PLAN.md, Chapter 01). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: Linear combinations fill the plane
 
-The video for this lesson is in preparation.
+{% include reel.html src="linear-combination-span.mp4" caption="Scale a, add d · b: the lattice built from a and b fills the plane; when b is pulled onto the direction of a the lattice collapses to a line. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 

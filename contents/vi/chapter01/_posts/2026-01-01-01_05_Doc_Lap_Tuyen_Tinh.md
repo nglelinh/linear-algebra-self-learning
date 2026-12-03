@@ -127,7 +127,9 @@ Khi một mô hình hồi quy tuyến tính dùng cả hai cột, theo Định l
 
 {% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=span" title="Minh hoạ: độc lập và phụ thuộc tuyến tính" description="Kéo b về cùng phương với a: lưới sụp thành một đường thẳng và det[a b] = 0." height="640px" %}
 
-<!-- TODO(reel): phần cuối của linear-combination-span (kéo b về phía a, lưới dẹt thành đường thẳng), PLAN.md Chương 01. -->
+### Video ngắn: Khi b cùng phương với a (phần cuối của reel tổ hợp tuyến tính)
+
+{% include reel.html src="linear-combination-span.mp4" caption="Xem từ 1:18: kéo b về cùng phương với a, diện tích ô lưới giảm về 0 và span chỉ còn một đường thẳng. Bản im lặng." %}
 
 ## Bài tập
 
