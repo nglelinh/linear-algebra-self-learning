@@ -143,7 +143,7 @@ Subtracting the first equation from the other two: $3a + b = 1$ and $8a + 2b = 4
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter02/hang_cot.html" title="Interactive: the row picture and the column picture" description="Edit a 2 × 2 system and drag b: the intersection of two lines (left) and mixing the two columns into b (right). Vietnamese UI." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter02/hang_cot.html?lang=en" title="Interactive: the row picture and the column picture" description="Edit a 2 × 2 system and drag b: the intersection of two lines (left) and mixing the two columns into b (right)." height="640px" %}
 
 ### Short video: One system, two pictures
 

@@ -83,7 +83,7 @@ Modern language models turn each sentence, passage or image into an **embedding*
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter14/cosin.html" title="Interactive: cosine similarity" description="Drag the document vectors and the query q; compare cosine with distance (Vietnamese UI)." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter14/cosin.html?lang=en" title="Interactive: cosine similarity" description="Drag the document vectors and the query q; compare cosine with distance." height="640px" %}
 
 <!-- TODO(reel): cosine-embedding, "Cosine similarity between embedding vectors" (PLAN.md, Chương 14). Render on the Mac, embed under "### Short video: ...". -->
 

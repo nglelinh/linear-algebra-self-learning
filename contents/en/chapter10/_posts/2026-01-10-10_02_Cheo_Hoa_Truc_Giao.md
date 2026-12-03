@@ -89,7 +89,7 @@ In machine learning, data with covariance matrix $C$ (symmetric, positive eigenv
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=diag&preset=sym" title="Interactive: orthogonal diagonalization A = QΛQᵀ" description="For symmetric A, P is a rotation (orthogonal): rotate to the principal axes, stretch by Λ, rotate back (Vietnamese UI)." height="660px" %}
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=diag&preset=sym&lang=en" title="Interactive: orthogonal diagonalization A = QΛQᵀ" description="For symmetric A, P is a rotation (orthogonal): rotate to the principal axes, stretch by Λ, rotate back." height="660px" %}
 
 ## Exercises
 

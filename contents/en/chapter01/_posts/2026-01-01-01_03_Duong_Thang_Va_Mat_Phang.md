@@ -162,7 +162,7 @@ If $n \cdot d = 0$ the ray is parallel to the plane and misses it. If $t < 0$ th
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter01/duong_mat_3d.html" title="Interactive: lines and planes in ℝ³" description="Change p, d, n, c; drag to orbit; see the intersection point (Vietnamese UI)." height="700px" %}
+{% include interactive-frame.html path="interactives/chapter01/duong_mat_3d.html?lang=en" title="Interactive: lines and planes in ℝ³" description="Change p, d, n, c; drag to orbit; see the intersection point." height="700px" %}
 
 ## Exercises
 

@@ -80,7 +80,7 @@ In optimization, a function whose Hessian is positive definite everywhere is **s
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=def&preset=saddle" title="Interactive: Classifying quadratic forms" description="Bowl, saddle or trough: eigenvalue signs and the 3D surface (Vietnamese UI)." height="900px" %}
+{% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=def&preset=saddle&lang=en" title="Interactive: Classifying quadratic forms" description="Bowl, saddle or trough: eigenvalue signs and the 3D surface." height="900px" %}
 
 ## Exercises
 

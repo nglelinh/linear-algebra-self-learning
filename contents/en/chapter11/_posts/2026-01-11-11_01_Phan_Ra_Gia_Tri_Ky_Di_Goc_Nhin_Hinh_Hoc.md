@@ -93,7 +93,7 @@ In continuum mechanics, the deformation gradient $F$ at a point tells what a tin
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter11/svd.html?mode=geo&t=0" title="Interactive: SVD as rotate, stretch, rotate" description="Drag the step slider to watch Vᵀ, Σ and U turn the circle into an ellipse (Vietnamese UI)." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter11/svd.html?mode=geo&t=0&lang=en" title="Interactive: SVD as rotate, stretch, rotate" description="Drag the step slider to watch Vᵀ, Σ and U turn the circle into an ellipse." height="640px" %}
 
 <!-- TODO(reel): svd-three-steps, "SVD: from circle to ellipse in three steps" (PLAN.md, Chapter 11). Render on the Mac, embed under "### Short video: ...". -->
 

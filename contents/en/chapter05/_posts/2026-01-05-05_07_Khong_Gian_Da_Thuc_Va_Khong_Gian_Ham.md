@@ -76,7 +76,7 @@ The space of trigonometric polynomials $\operatorname{span}\{1, \cos x, \sin x, 
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter05/lagrange.html" title="Interactive: the Lagrange basis of P₂" description="Drag p(0), p(1), p(2); see the interpolating polynomial and its coordinates in two bases (Vietnamese UI)." height="620px" %}
+{% include interactive-frame.html path="interactives/chapter05/lagrange.html?lang=en" title="Interactive: the Lagrange basis of P₂" description="Drag p(0), p(1), p(2); see the interpolating polynomial and its coordinates in two bases." height="620px" %}
 
 ## Exercises
 

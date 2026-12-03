@@ -120,7 +120,7 @@ Translating $(2, 5)$ by $(3, -1)$ gives $(5, 4)$. Now rotations, scalings and tr
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=map" title="Interactive: geometric transformations" description="Pick a sample matrix and drag t from 0 to 1 to see rotation, reflection, shear, projection and scaling (Vietnamese UI)." height="660px" %}
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=map&lang=en" title="Interactive: geometric transformations" description="Pick a sample matrix and drag t from 0 to 1 to see rotation, reflection, shear, projection and scaling." height="660px" %}
 
 <!-- TODO(reel): basis-images-columns, the part running rotation, reflection, shear and projection in turn (PLAN.md, Chapter 06). Render on the Mac, embed under "### Short video: ...". -->
 

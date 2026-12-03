@@ -151,7 +151,7 @@ This is a homogeneous system of 3 equations in 4 unknowns. Elimination gives the
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=u" title="Interactive: Gauss and Gauss–Jordan elimination" description="Forward elimination to echelon form, then on to reduced echelon form (Vietnamese UI)." height="680px" %}
+{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=u&lang=en" title="Interactive: Gauss and Gauss–Jordan elimination" description="Forward elimination to echelon form, then on to reduced echelon form." height="680px" %}
 
 ## Exercises
 

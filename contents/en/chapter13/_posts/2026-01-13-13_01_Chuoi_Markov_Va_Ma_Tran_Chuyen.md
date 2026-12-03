@@ -87,7 +87,7 @@ Before large language models, the simplest way to generate text was a Markov cha
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter13/markov.html?mode=chain" title="Interactive: the transition matrix" description="Edit P and drag step k to watch the probability of each state change (Vietnamese UI)." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter13/markov.html?mode=chain&lang=en" title="Interactive: the transition matrix" description="Edit P and drag step k to watch the probability of each state change." height="640px" %}
 
 ## Exercises
 

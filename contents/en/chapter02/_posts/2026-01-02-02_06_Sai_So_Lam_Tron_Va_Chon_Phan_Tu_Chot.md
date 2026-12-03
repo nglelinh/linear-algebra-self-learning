@@ -97,7 +97,7 @@ Finite-element software (for the strength of bridges, building frames, aircraft 
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=round" title="Interactive: rounding error and pivoting" description="Rounding to 3 digits with the pivot 0.0001 gives a wrong answer; turn on partial pivoting to fix it (Vietnamese UI)." height="680px" %}
+{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=round&lang=en" title="Interactive: rounding error and pivoting" description="Rounding to 3 digits with the pivot 0.0001 gives a wrong answer; turn on partial pivoting to fix it." height="680px" %}
 
 ### Short video: A small pivot ruins elimination
 

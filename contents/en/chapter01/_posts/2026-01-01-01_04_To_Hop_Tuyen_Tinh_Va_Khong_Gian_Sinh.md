@@ -127,7 +127,7 @@ The same idea appears in colour mixing (a screen mixes red, green, blue with non
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=span" title="Interactive: linear combinations and span" description="Drag a, b and the coefficients c₁, c₂; press the sweep button to see span{a, b} (Vietnamese UI)." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=span&lang=en" title="Interactive: linear combinations and span" description="Drag a, b and the coefficients c₁, c₂; press the sweep button to see span{a, b}." height="640px" %}
 
 ### Short video: Linear combinations fill the plane
 

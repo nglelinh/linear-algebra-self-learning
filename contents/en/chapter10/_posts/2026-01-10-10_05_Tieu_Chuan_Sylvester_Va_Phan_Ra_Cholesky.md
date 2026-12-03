@@ -102,7 +102,7 @@ print(np.cov(x).round(1))              # approximately Sigma
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=sylv" title="Interactive: Sylvester criterion and Cholesky" description="Check leading minors and compute L with A = LLᵀ (Vietnamese UI)." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=sylv&lang=en" title="Interactive: Sylvester criterion and Cholesky" description="Check leading minors and compute L with A = LLᵀ." height="640px" %}
 
 ## Exercises
 

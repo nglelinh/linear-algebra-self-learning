@@ -106,7 +106,7 @@ Each year, $10\%$ of city residents move to the countryside and $20\%$ of countr
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=power" title="Interactive: matrix powers converge to the dominant eigenvector" description="Press +1 repeatedly: the direction of Aᵏx approaches the eigenvector with the largest ∣λ∣ (Vietnamese UI)." height="660px" %}
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=power&lang=en" title="Interactive: matrix powers converge to the dominant eigenvector" description="Press +1 repeatedly: the direction of Aᵏx approaches the eigenvector with the largest ∣λ∣." height="660px" %}
 
 <!-- TODO(reel): fibonacci-power, "Matrix powers and the golden ratio" (PLAN.md, Chapter 09). Render on the Mac, embed under "### Short video: ...". -->
 

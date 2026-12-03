@@ -92,7 +92,7 @@ A robot arm has several joints, each with its own coordinate frame. The camera s
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=coords" title="Interactive: coordinates and change of basis in ℝ²" description="Drag b₁ = a, b₂ = b and the point w; read the standard and the new coordinates (Vietnamese UI)." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=coords&lang=en" title="Interactive: coordinates and change of basis in ℝ²" description="Drag b₁ = a, b₂ = b and the point w; read the standard and the new coordinates." height="640px" %}
 
 <!-- TODO(reel): change-of-basis, "One point, two sets of coordinates" (PLAN.md, Chapter 05). Render on the Mac, embed under "### Short video: ...". -->
 

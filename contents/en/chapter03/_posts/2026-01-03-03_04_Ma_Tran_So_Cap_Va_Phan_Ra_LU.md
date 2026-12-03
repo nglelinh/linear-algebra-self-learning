@@ -120,7 +120,7 @@ Back to the opening example with $n = 1000$ and 50 load cases. Separate eliminat
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter03/phan_ra_lu.html" title="Interactive: LU factorization step by step" description="Each elimination step writes its multiplier into L; at the end L·U = A is checked (Vietnamese UI)." height="560px" %}
+{% include interactive-frame.html path="interactives/chapter03/phan_ra_lu.html?lang=en" title="Interactive: LU factorization step by step" description="Each elimination step writes its multiplier into L; at the end L·U = A is checked." height="560px" %}
 
 ## Exercises
 

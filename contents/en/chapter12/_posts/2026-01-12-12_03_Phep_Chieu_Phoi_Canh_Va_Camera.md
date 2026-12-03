@@ -84,7 +84,7 @@ In Example 2, $d = (0, 0, 1)$ gives the vanishing point $(0, 0)$, as observed.
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter12/khoi_lap_phuong_3d.html?mode=cam" title="Interactive: camera and perspective projection" description="Change focal length f and distance d, switch perspective on or off and watch the image (Vietnamese UI)." height="660px" %}
+{% include interactive-frame.html path="interactives/chapter12/khoi_lap_phuong_3d.html?mode=cam&lang=en" title="Interactive: camera and perspective projection" description="Change focal length f and distance d, switch perspective on or off and watch the image." height="660px" %}
 
 <!-- TODO(reel): perspective-cube, "A pinhole camera looks at a cube" (PLAN.md, Chapter 12). Render on the Mac, embed under "### Short video: ...". -->
 

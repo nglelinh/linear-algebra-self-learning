@@ -103,7 +103,7 @@ In 2006 Netflix released about 100 million ratings by 480 thousand users of 17 t
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter14/goi_y.html" title="Interactive: a recommender via matrix factorization" description="Click cells to edit ratings, drag rank k and λ, and see the predicted blanks (Vietnamese UI)." height="820px" %}
+{% include interactive-frame.html path="interactives/chapter14/goi_y.html?lang=en" title="Interactive: a recommender via matrix factorization" description="Click cells to edit ratings, drag rank k and λ, and see the predicted blanks." height="820px" %}
 
 ## Exercises
 

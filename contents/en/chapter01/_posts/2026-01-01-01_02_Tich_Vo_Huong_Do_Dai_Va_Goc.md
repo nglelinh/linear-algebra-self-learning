@@ -170,7 +170,7 @@ Documents 1 and 2 are closest (both about algebra), while documents 1 and 3 are 
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=dot" title="Interactive: dot product, angle and projection" description="Drag u and v to see u·v, cos θ and the projection of u onto v (Vietnamese UI)." height="620px" %}
+{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=dot&lang=en" title="Interactive: dot product, angle and projection" description="Drag u and v to see u·v, cos θ and the projection of u onto v." height="620px" %}
 
 ### Short video: The dot product is a shadow
 

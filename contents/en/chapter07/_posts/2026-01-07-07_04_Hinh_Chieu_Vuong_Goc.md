@@ -127,7 +127,7 @@ The solution is $a = -1/6$, $b = 1$: the line $x - \tfrac{1}{6}$ is the best mea
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter07/hinh_chieu_3d.html?mode=plane" title="Interactive: orthogonal projection in ℝ³" description="Drag y: ŷ is the closest point of W to y, and the residual z is perpendicular to W (Vietnamese UI)." height="720px" %}
+{% include interactive-frame.html path="interactives/chapter07/hinh_chieu_3d.html?mode=plane&lang=en" title="Interactive: orthogonal projection in ℝ³" description="Drag y: ŷ is the closest point of W to y, and the residual z is perpendicular to W." height="720px" %}
 
 <!-- TODO(reel): projection-3d, "The projection is the closest point" (PLAN.md, Chapter 07). Render on the Mac, embed under "### Short video: ...". -->
 

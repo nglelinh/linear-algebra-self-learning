@@ -121,7 +121,7 @@ Dimension is the number of independent parameters needed to describe an element.
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=coords" title="Interactive: a basis gives unique coordinates" description="Drag a, b, w: when {a, b} is a basis, w has exactly one pair of coordinates; when a, b are parallel it does not (Vietnamese UI)." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=coords&lang=en" title="Interactive: a basis gives unique coordinates" description="Drag a, b, w: when {a, b} is a basis, w has exactly one pair of coordinates; when a, b are parallel it does not." height="640px" %}
 
 ## Exercises
 

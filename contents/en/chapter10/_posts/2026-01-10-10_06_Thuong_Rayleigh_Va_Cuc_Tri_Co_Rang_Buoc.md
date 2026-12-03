@@ -75,7 +75,7 @@ The Rayleigh quotient is also a tool for estimating eigenvalues: if $x$ is withi
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=ray" title="Interactive: Rayleigh quotient on the unit circle" description="Drag x on the circle and watch R(x) stay between the eigenvalues (Vietnamese UI)." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=ray&lang=en" title="Interactive: Rayleigh quotient on the unit circle" description="Drag x on the circle and watch R(x) stay between the eigenvalues." height="640px" %}
 
 ## Exercises
 

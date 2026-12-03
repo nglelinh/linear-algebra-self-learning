@@ -89,7 +89,7 @@ Google ranks web pages by viewing the web as a matrix $M$: the entry $m_{ij}$ is
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig" title="Interactive: eigenvalues and eigenvectors" description="Drag x around the unit circle: when Ax lines up with x, x is an eigenvector (Vietnamese UI)." height="660px" %}
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&lang=en" title="Interactive: eigenvalues and eigenvectors" description="Drag x around the unit circle: when Ax lines up with x, x is an eigenvector." height="660px" %}
 
 <!-- TODO(reel): eigen-directions, "Which directions don't turn?" (PLAN.md, Chapter 09). Render on the Mac, embed under "### Short video: ...". -->
 

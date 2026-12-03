@@ -91,7 +91,7 @@ If each sample has $m$ labels (say temperature forecasts at $m$ stations), stack
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=fit" title="Interactive: linear regression with matrices" description="Drag the data points, change the degree and see the solution of XᵀXβ = Xᵀy (Vietnamese UI)." height="680px" %}
+{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=fit&lang=en" title="Interactive: linear regression with matrices" description="Drag the data points, change the degree and see the solution of XᵀXβ = Xᵀy." height="680px" %}
 
 ## Exercises
 

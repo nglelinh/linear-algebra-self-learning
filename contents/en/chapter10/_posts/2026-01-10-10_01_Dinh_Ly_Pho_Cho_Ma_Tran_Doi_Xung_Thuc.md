@@ -76,7 +76,7 @@ The covariance matrix $C$ of a data set is symmetric. By the spectral theorem, $
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=sym" title="Interactive: eigenvectors of a symmetric matrix are orthogonal" description="Edit A keeping a₁₂ = a₂₁: the two eigen-directions stay perpendicular and the eigenvalues real (Vietnamese UI)." height="660px" %}
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=sym&lang=en" title="Interactive: eigenvectors of a symmetric matrix are orthogonal" description="Edit A keeping a₁₂ = a₂₁: the two eigen-directions stay perpendicular and the eigenvalues real." height="660px" %}
 
 ## Exercises
 

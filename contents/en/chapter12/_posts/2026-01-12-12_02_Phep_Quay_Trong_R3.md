@@ -87,7 +87,7 @@ Aircraft and cameras often describe orientation with three **yaw–pitch–roll*
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter12/khoi_lap_phuong_3d.html?mode=rot" title="Interactive: rotating a cube in R³" description="Drag α, β, γ, see the rotation matrix R and compare two multiplication orders (Vietnamese UI)." height="660px" %}
+{% include interactive-frame.html path="interactives/chapter12/khoi_lap_phuong_3d.html?mode=rot&lang=en" title="Interactive: rotating a cube in R³" description="Drag α, β, γ, see the rotation matrix R and compare two multiplication orders." height="660px" %}
 
 ## Exercises
 

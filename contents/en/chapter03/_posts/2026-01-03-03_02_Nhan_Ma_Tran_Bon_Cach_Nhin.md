@@ -126,9 +126,9 @@ A two-layer linear neural network computes $y = W_2 (W_1 x)$. By Theorem 1 this 
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter03/phep_toan_ma_tran.html?mode=mul" title="Interactive: four views of matrix multiplication" description="Pick a view: row · column, by columns, by rows, or a sum of column × row products (Vietnamese UI)." height="560px" %}
+{% include interactive-frame.html path="interactives/chapter03/phep_toan_ma_tran.html?mode=mul&lang=en" title="Interactive: four views of matrix multiplication" description="Pick a view: row · column, by columns, by rows, or a sum of column × row products." height="560px" %}
 
-{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=compose" title="Interactive: multiplying matrices composes two maps" description="Apply B, then A to the plane; compare AB and BA (Vietnamese UI)." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=compose&lang=en" title="Interactive: multiplying matrices composes two maps" description="Apply B, then A to the plane; compare AB and BA." height="640px" %}
 
 <!-- TODO(reel): composition-grid, "Matrix multiplication is composition" (PLAN.md, Chapter 03). Render on the Mac, embed under "### Short video: ...". -->
 

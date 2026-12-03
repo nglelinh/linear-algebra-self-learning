@@ -95,7 +95,7 @@ In image editing software, rotations, flips and scalings are isomorphisms, so th
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=inverse" title="Interactive: the inverse map" description="Drag t to let A⁻¹ undo the warp; when det A = 0 there is no inverse (Vietnamese UI)." height="660px" %}
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=inverse&lang=en" title="Interactive: the inverse map" description="Drag t to let A⁻¹ undo the warp; when det A = 0 there is no inverse." height="660px" %}
 
 ## Exercises
 

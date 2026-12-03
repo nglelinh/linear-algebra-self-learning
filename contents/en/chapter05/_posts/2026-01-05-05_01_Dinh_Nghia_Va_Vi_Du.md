@@ -105,7 +105,7 @@ One second of audio sampled 44,100 times is a vector in $\mathbb{R}^{44100}$. Mi
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=add" title="Interactive: the two operations of the vector space ℝ²" description="Addition and scalar multiplication always stay inside ℝ²; try the u + v and k·u tabs (Vietnamese UI)." height="620px" %}
+{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=add&lang=en" title="Interactive: the two operations of the vector space ℝ²" description="Addition and scalar multiplication always stay inside ℝ²; try the u + v and k·u tabs." height="620px" %}
 
 ## Exercises
 

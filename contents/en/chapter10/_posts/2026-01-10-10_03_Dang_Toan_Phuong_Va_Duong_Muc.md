@@ -78,7 +78,7 @@ Near a minimum $x^\ast$ of a smooth function $f$, the second-order Taylor expans
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=level" title="Interactive: Quadratic forms and level curves" description="Drag a, b, c to see level curves and principal axes (Vietnamese UI)." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=level&lang=en" title="Interactive: Quadratic forms and level curves" description="Drag a, b, c to see level curves and principal axes." height="640px" %}
 
 <!-- TODO(reel): quadratic-form-ellipse, "Ellipses, hyperbolas and the principal directions of a quadratic form" (PLAN.md, Chapter 10). Render on the Mac, embed under "### Short video: ...". -->
 

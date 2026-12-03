@@ -146,7 +146,7 @@ An equivalence relation is the mathematical way of saying "treat these as the sa
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter00/anh_xa.html" title="Interactive: arrow diagram of a map" description="Connect elements of A to B and see whether the map is injective, surjective or bijective (Vietnamese UI)." height="620px" %}
+{% include interactive-frame.html path="interactives/chapter00/anh_xa.html?lang=en" title="Interactive: arrow diagram of a map" description="Connect elements of A to B and see whether the map is injective, surjective or bijective." height="620px" %}
 
 ## Exercises
 

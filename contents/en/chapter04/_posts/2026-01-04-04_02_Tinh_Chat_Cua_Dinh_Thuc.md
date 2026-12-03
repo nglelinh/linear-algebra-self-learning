@@ -146,7 +146,7 @@ A practical warning: the determinant is a poor measure of being "nearly singular
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=shear" title="Interactive: adding a multiple of a column keeps the determinant" description="Drag k: the parallelogram shears but its area stays the same (Vietnamese UI)." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=shear&lang=en" title="Interactive: adding a multiple of a column keeps the determinant" description="Drag k: the parallelogram shears but its area stays the same." height="640px" %}
 
 ## Exercises
 

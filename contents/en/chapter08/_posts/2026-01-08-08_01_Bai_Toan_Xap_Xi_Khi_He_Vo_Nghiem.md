@@ -85,7 +85,7 @@ A GPS receiver measures distances to four or more satellites to find four unknow
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=col" title="Interactive: projection in the column space and the fitted line" description="Drag three points: the fitted line (left) and the projection of b onto Col A in ℝ³ (right) move together (Vietnamese UI)." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=col&lang=en" title="Interactive: projection in the column space and the fitted line" description="Drag three points: the fitted line (left) and the projection of b onto Col A in ℝ³ (right) move together." height="640px" %}
 
 <!-- TODO(reel): least-squares-two-views, "Least squares: the line and the projection" (PLAN.md, Chapter 08). Render on the Mac, embed under "### Short video: ...". -->
 

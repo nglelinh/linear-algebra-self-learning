@@ -73,7 +73,7 @@ A graphics scene is usually a tree: the world contains a car, the car contains w
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter12/dong_nhat_2d.html?mode=one" title="Interactive: translation as a 3 × 3 matrix" description="Drag translation, angle and scale and see the homogeneous matrix M (Vietnamese UI)." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter12/dong_nhat_2d.html?mode=one&lang=en" title="Interactive: translation as a 3 × 3 matrix" description="Drag translation, angle and scale and see the homogeneous matrix M." height="640px" %}
 
 <!-- TODO(reel): homogeneous-lift, "Translation becomes linear when you add a dimension" (PLAN.md, Chapter 12). Render on the Mac, embed under "### Short video: ...". -->
 

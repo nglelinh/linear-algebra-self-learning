@@ -137,7 +137,7 @@ Movie recommender systems use the same idea at scale: a "user × feature" matrix
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter03/phep_toan_ma_tran.html?mode=add" title="Interactive: matrix operations" description="Edit A and B; pick A + B, k·A, Aᵀ or A·B and hover over a result entry (Vietnamese UI)." height="560px" %}
+{% include interactive-frame.html path="interactives/chapter03/phep_toan_ma_tran.html?mode=add&lang=en" title="Interactive: matrix operations" description="Edit A and B; pick A + B, k·A, Aᵀ or A·B and hover over a result entry." height="560px" %}
 
 ## Exercises
 

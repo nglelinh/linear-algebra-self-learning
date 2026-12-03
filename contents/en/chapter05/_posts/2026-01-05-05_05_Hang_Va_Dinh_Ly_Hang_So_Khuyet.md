@@ -92,7 +92,7 @@ For example, a square with 4 nodes and 4 edges plus one diagonal has $5 - 4 + 1 
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter05/cot_nhan_3d.html" title="Interactive: rank and the rank–nullity theorem" description="Pick matrices of rank 3, 2, 1, 0 and check dim Col A + dim Nul A = 3 (Vietnamese UI)." height="760px" %}
+{% include interactive-frame.html path="interactives/chapter05/cot_nhan_3d.html?lang=en" title="Interactive: rank and the rank–nullity theorem" description="Pick matrices of rank 3, 2, 1, 0 and check dim Col A + dim Nul A = 3." height="760px" %}
 
 ## Exercises
 

@@ -92,7 +92,7 @@ With $B = 8$ and $T = 1024$, the score tensor has $8 \cdot 1024^2 = 8{,}388{,}60
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter14/tensor.html" title="Interactive: tensors and data shapes" description="Change the shape, pick an element, fiber or slice, and see its memory position (Vietnamese UI)." height="760px" %}
+{% include interactive-frame.html path="interactives/chapter14/tensor.html?lang=en" title="Interactive: tensors and data shapes" description="Change the shape, pick an element, fiber or slice, and see its memory position." height="760px" %}
 
 ## Exercises
 

@@ -101,9 +101,9 @@ The question "how many multiplications are needed" is still open. The best known
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter03/strassen.html" title="Interactive: Strassen's algorithm" description="Seven block products instead of eight, and operation counts as n grows (Vietnamese UI)." height="760px" %}
+{% include interactive-frame.html path="interactives/chapter03/strassen.html?lang=en" title="Interactive: Strassen's algorithm" description="Seven block products instead of eight, and operation counts as n grows." height="760px" %}
 
-{% include interactive-frame.html path="interactives/chapter03/cannon.html" title="Interactive: Cannon's parallel matrix multiplication" description="Blocks of A shift left and blocks of B shift up on a processor grid (Vietnamese UI)." height="760px" %}
+{% include interactive-frame.html path="interactives/chapter03/cannon.html?lang=en" title="Interactive: Cannon's parallel matrix multiplication" description="Blocks of A shift left and blocks of B shift up on a processor grid." height="760px" %}
 
 ## Exercises
 

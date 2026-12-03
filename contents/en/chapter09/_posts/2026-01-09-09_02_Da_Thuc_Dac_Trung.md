@@ -84,7 +84,7 @@ Two masses connected to each other and to two walls by three identical springs v
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=gen" title="Interactive: the characteristic polynomial" description="Pick sample matrices; the trace and determinant give the characteristic polynomial and the eigenvalues (Vietnamese UI)." height="660px" %}
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=gen&lang=en" title="Interactive: the characteristic polynomial" description="Pick sample matrices; the trace and determinant give the characteristic polynomial and the eigenvalues." height="660px" %}
 
 ## Exercises
 

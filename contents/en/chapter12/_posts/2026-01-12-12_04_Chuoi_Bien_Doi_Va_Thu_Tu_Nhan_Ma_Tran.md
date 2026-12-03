@@ -106,7 +106,7 @@ In every 3D engine (Unity, Unreal, three.js), the program that runs on the GPU f
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter12/dong_nhat_2d.html?mode=order" title="Interactive: T·R differs from R·T" description="The same rotation and translation in two orders give two different results (Vietnamese UI)." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter12/dong_nhat_2d.html?mode=order&lang=en" title="Interactive: T·R differs from R·T" description="The same rotation and translation in two orders give two different results." height="640px" %}
 
 ## Exercises
 

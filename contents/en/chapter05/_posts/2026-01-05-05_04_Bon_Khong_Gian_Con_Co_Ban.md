@@ -105,7 +105,7 @@ In an electrical circuit, the incidence matrix $A$ (rows are wires, columns are 
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter05/cot_nhan_3d.html?show=row" title="Interactive: the fundamental subspaces (the ℝ³ part)" description="Orbit the view: Row A is perpendicular to Nul A; Col A is the set of all Ax (Vietnamese UI)." height="760px" %}
+{% include interactive-frame.html path="interactives/chapter05/cot_nhan_3d.html?show=row&lang=en" title="Interactive: the fundamental subspaces (the ℝ³ part)" description="Orbit the view: Row A is perpendicular to Nul A; Col A is the set of all Ax." height="760px" %}
 
 <!-- TODO(reel): column-space-3d, "The column space of a rank-2 3×3 matrix" (PLAN.md, Chapter 05). Render on the Mac, embed under "### Short video: ...". -->
 

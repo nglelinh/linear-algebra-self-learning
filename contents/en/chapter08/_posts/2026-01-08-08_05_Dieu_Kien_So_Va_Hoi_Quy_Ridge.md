@@ -94,7 +94,7 @@ In machine learning, ridge (also called *weight decay* or $L^2$ regularization) 
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=ridge" title="Interactive: condition number and ridge regression" description="Increase λ: the curve smooths out, coefficients shrink and AᵀA + λI is easier to solve (Vietnamese UI)." height="680px" %}
+{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=ridge&lang=en" title="Interactive: condition number and ridge regression" description="Increase λ: the curve smooths out, coefficients shrink and AᵀA + λI is easier to solve." height="680px" %}
 
 ## Exercises
 

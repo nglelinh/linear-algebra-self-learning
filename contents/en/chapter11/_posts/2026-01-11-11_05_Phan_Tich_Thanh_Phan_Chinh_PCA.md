@@ -76,7 +76,7 @@ print(Vt[0], s**2 / (s**2).sum())      # ±[0.707, 0.707], [0.9, 0.1]
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter11/pca.html" title="Interactive: PCA on a point cloud" description="Drag the points and see the principal axes PC1, PC2 and the variance kept (Vietnamese UI)." height="660px" %}
+{% include interactive-frame.html path="interactives/chapter11/pca.html?lang=en" title="Interactive: PCA on a point cloud" description="Drag the points and see the principal axes PC1, PC2 and the variance kept." height="660px" %}
 
 <!-- TODO(reel): pca-rotating-axis, "PCA: the direction of largest variance" (PLAN.md, Chapter 11). Render on the Mac, embed under "### Short video: ...". -->
 

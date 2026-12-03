@@ -139,7 +139,7 @@ Outside such cases, Laplace expansion costs about $n!$ operations, so use it onl
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter04/laplace.html" title="Interactive: Laplace expansion term by term" description="Pick a row or column; see the sign pattern, the minors and the sum (Vietnamese UI)." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter04/laplace.html?lang=en" title="Interactive: Laplace expansion term by term" description="Pick a row or column; see the sign pattern, the minors and the sum." height="640px" %}
 
 ## Exercises
 

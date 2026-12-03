@@ -88,7 +88,7 @@ In practice, plot the $\sigma_i$ (often on a log scale) and pick $k$ at the "elb
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter11/svd.html?mode=low" title="Interactive: rank-1 approximation" description="Keep σ₁u₁v₁ᵀ: the ellipse flattens to a segment and the error is σ₂ (Vietnamese UI)." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter11/svd.html?mode=low&lang=en" title="Interactive: rank-1 approximation" description="Keep σ₁u₁v₁ᵀ: the ellipse flattens to a segment and the error is σ₂." height="640px" %}
 
 ## Exercises
 

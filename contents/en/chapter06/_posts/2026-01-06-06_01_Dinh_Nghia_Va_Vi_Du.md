@@ -106,7 +106,7 @@ A linear physical system (an RLC circuit, an elastic beam under small deflection
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter06/tuyen_tinh_hay_khong.html" title="Interactive: linear and nonlinear maps" description="Pick T, drag u and v to test T(u + v) = T(u) + T(v); see the Jacobian of a nonlinear map (Vietnamese UI)." height="660px" %}
+{% include interactive-frame.html path="interactives/chapter06/tuyen_tinh_hay_khong.html?lang=en" title="Interactive: linear and nonlinear maps" description="Pick T, drag u and v to test T(u + v) = T(u) + T(v); see the Jacobian of a nonlinear map." height="660px" %}
 
 ## Exercises
 

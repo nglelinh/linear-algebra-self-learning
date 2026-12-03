@@ -83,7 +83,7 @@ Shuffling a $52$-card deck is a Markov chain on the $52!$ permutations, whose st
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter13/markov.html?mode=rate&preset=slow" title="Interactive: |λ₂| sets the convergence speed" description="Compare the error ‖xₖ − π‖ with |λ₂|ᵏ for different matrices (Vietnamese UI)." height="820px" %}
+{% include interactive-frame.html path="interactives/chapter13/markov.html?mode=rate&preset=slow&lang=en" title="Interactive: |λ₂| sets the convergence speed" description="Compare the error ‖xₖ − π‖ with |λ₂|ᵏ for different matrices." height="820px" %}
 
 ## Exercises
 

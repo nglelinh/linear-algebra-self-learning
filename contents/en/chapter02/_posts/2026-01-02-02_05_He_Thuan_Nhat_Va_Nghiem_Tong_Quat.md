@@ -121,7 +121,7 @@ The reason is exactly Theorem 3: the map $y \mapsto y'' + y$ is "linear" like $x
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=hom" title="Interactive: homogeneous systems and the general solution" description="A homogeneous system always has the zero solution; general solution = particular solution + combination of Nul A vectors (Vietnamese UI)." height="680px" %}
+{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=hom&lang=en" title="Interactive: homogeneous systems and the general solution" description="A homogeneous system always has the zero solution; general solution = particular solution + combination of Nul A vectors." height="680px" %}
 
 ## Exercises
 

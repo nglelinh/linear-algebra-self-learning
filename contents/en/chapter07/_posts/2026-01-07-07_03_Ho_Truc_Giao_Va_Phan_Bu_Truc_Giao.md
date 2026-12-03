@@ -109,7 +109,7 @@ Theorem 4 gives a test for solvability of $Ax = b$: $b \in \operatorname{Col} A$
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter07/hinh_chieu_3d.html?mode=line" title="Interactive: the orthogonal complement W⊥" description="Orbit the view: if W is a line then W⊥ is the perpendicular plane, and vice versa (Vietnamese UI)." height="720px" %}
+{% include interactive-frame.html path="interactives/chapter07/hinh_chieu_3d.html?mode=line&lang=en" title="Interactive: the orthogonal complement W⊥" description="Orbit the view: if W is a line then W⊥ is the perpendicular plane, and vice versa." height="720px" %}
 
 ## Exercises
 

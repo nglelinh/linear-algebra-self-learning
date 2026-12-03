@@ -128,7 +128,7 @@ Block matrices are also how libraries multiply large matrices: they split them i
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter03/phep_toan_ma_tran.html?mode=T" title="Interactive: transpose and symmetric matrices" description="Click an entry of A to see where it goes in Aᵀ; the A + Aᵀ tab builds a symmetric matrix (Vietnamese UI)." height="560px" %}
+{% include interactive-frame.html path="interactives/chapter03/phep_toan_ma_tran.html?mode=T&lang=en" title="Interactive: transpose and symmetric matrices" description="Click an entry of A to see where it goes in Aᵀ; the A + Aᵀ tab builds a symmetric matrix." height="560px" %}
 
 ## Exercises
 

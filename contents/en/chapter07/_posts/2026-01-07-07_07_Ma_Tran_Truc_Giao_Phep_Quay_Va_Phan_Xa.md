@@ -113,7 +113,7 @@ If $x$ carries an error $\delta x$, then $Q(x + \delta x) = Qx + Q\,\delta x$ an
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter07/quay_phan_xa.html" title="Interactive: rotations and Householder reflections" description="Drag x and u: lengths and dot products are preserved; the Householder button sends x to (‖x‖, 0) (Vietnamese UI)." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter07/quay_phan_xa.html?lang=en" title="Interactive: rotations and Householder reflections" description="Drag x and u: lengths and dot products are preserved; the Householder button sends x to (‖x‖, 0)." height="640px" %}
 
 ## Exercises
 

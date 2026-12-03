@@ -75,7 +75,7 @@ In navigation for self-driving cars or aircraft, data arrives continuously and t
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=qr" title="Interactive: normal equations versus QR" description="Round to few digits and raise the degree: the normal equations lose accuracy faster than QR because cond(AᵀA) = cond(A)² (Vietnamese UI)." height="680px" %}
+{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=qr&lang=en" title="Interactive: normal equations versus QR" description="Round to few digits and raise the degree: the normal equations lose accuracy faster than QR because cond(AᵀA) = cond(A)²." height="680px" %}
 
 ## Exercises
 

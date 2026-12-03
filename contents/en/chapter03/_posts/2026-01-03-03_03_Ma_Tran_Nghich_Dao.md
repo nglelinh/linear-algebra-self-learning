@@ -149,7 +149,7 @@ A key works only if $ad - bc$ is invertible modulo 26, i.e. coprime to 26. The H
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=inverse" title="Interactive: the inverse matrix undoes the warp" description="Drag t to watch A⁻¹ bring the warped grid back; try a singular matrix (Vietnamese UI)." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=inverse&lang=en" title="Interactive: the inverse matrix undoes the warp" description="Drag t to watch A⁻¹ bring the warped grid back; try a singular matrix." height="640px" %}
 
 <!-- TODO(reel): inverse-rewind, "The inverse plays the film backwards" (PLAN.md, Chapter 03). Render on the Mac, embed under "### Short video: ...". -->
 

@@ -130,7 +130,7 @@ The coefficient matrix has rank 2 (equation $C$ follows from the other two), so 
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=inf" title="Interactive: number of solutions, free variables and rank" description="Pick the no-solution, unique or infinitely-many examples; see the rank and the general solution (Vietnamese UI)." height="680px" %}
+{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=inf&lang=en" title="Interactive: number of solutions, free variables and rank" description="Pick the no-solution, unique or infinitely-many examples; see the rank and the general solution." height="680px" %}
 
 ## Exercises
 

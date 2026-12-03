@@ -104,7 +104,7 @@ A 2D game draws thousands of vertices of a character every frame. To rotate, sca
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=map" title="Interactive: the matrix of a linear map" description="The two columns are the images of e₁, e₂; try the samples: scaling, rotation, shear, reflection, projection (Vietnamese UI)." height="660px" %}
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=map&lang=en" title="Interactive: the matrix of a linear map" description="The two columns are the images of e₁, e₂; try the samples: scaling, rotation, shear, reflection, projection." height="660px" %}
 
 <!-- TODO(reel): basis-images-columns, "The images of the basis give the columns" (PLAN.md, Chapter 06). Render on the Mac, embed under "### Short video: ...". -->
 

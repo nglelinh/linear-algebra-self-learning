@@ -119,7 +119,7 @@ In text search, each document is represented by a word-count vector $d \in \math
 
 ## Interactive (Minh hoạ)
 
-{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=cs" title="Interactive: the Cauchy–Schwarz inequality" description="The ratio ∣u·v∣ / (‖u‖‖v‖) never exceeds 1, and equals 1 exactly when u, v are parallel (Vietnamese UI)." height="620px" %}
+{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=cs&lang=en" title="Interactive: the Cauchy–Schwarz inequality" description="The ratio ∣u·v∣ / (‖u‖‖v‖) never exceeds 1, and equals 1 exactly when u, v are parallel." height="620px" %}
 
 ## Exercises
 
