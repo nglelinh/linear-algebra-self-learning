@@ -88,9 +88,7 @@ Trong thực hành, vẽ các $\sigma_i$ (thường theo thang log) và chọn $
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): dùng lại linear-algebra/svd_visualization.html (phần xấp xỉ hạng thấp) cho bài 1, 2, 3 (PLAN.md, Chương 11); trang này đang nạp polyfill.io, phải bỏ dòng đó trước khi nhúng. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter11/svd.html?mode=low" title="Minh hoạ: xấp xỉ hạng 1" description="Giữ σ₁u₁v₁ᵀ: elip dẹt thành đoạn thẳng, sai số bằng σ₂." height="640px" %}
 
 ## Bài tập
 

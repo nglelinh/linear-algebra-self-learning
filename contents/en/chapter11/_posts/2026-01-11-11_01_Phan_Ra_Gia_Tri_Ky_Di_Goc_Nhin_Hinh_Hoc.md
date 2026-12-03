@@ -93,11 +93,11 @@ In continuum mechanics, the deformation gradient $F$ at a point tells what a tin
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): reuse linear-algebra/svd_visualization.html (unit circle, singular vectors, deformed grid, Singular preset) for lessons 1, 2, 3 (PLAN.md, Chapter 11); the page currently loads polyfill.io, which must be removed before embedding. -->
+{% include interactive-frame.html path="interactives/chapter11/svd.html?mode=geo&t=0" title="Interactive: SVD as rotate, stretch, rotate" description="Drag the step slider to watch Vᵀ, Σ and U turn the circle into an ellipse (Vietnamese UI)." height="640px" %}
 
 <!-- TODO(reel): svd-three-steps, "SVD: from circle to ellipse in three steps" (PLAN.md, Chapter 11). Render on the Mac, embed under "### Short video: ...". -->
 
-The interactive and video for this lesson are in preparation.
+The video for this lesson is in preparation.
 
 ## Exercises
 

@@ -73,9 +73,7 @@ So singular values of $\tilde A$ well above $s(\sqrt m + \sqrt n)$ are mostly si
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): build (optional) a grayscale image compression page with a k slider for lesson 6 (PLAN.md, Chapter 11); check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter11/nen_anh.html" title="Interactive: image compression and denoising with SVD" description="Drag k to keep the k largest singular values; add noise to see SVD denoising (Vietnamese UI)." height="600px" %}
 
 ## Exercises
 

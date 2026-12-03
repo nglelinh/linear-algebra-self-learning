@@ -76,11 +76,11 @@ print(Vt[0], s**2 / (s**2).sum())      # ±[0.707, 0.707], [0.9, 0.1]
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới trang PCA với đám điểm kéo thả và hướng thành phần chính cho bài 5 (PLAN.md, Chương 11); kiểm tra không gọi polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter11/pca.html" title="Minh hoạ: PCA với đám mây điểm" description="Kéo các điểm, xem trục chính PC1, PC2 và phần trăm phương sai giữ lại." height="660px" %}
 
 <!-- TODO(reel): pca-rotating-axis, "PCA: hướng có phương sai lớn nhất" (PLAN.md, Chương 11). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

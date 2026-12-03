@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Phân tích thành phần chính (PCA)</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">PCA: tìm hướng dữ liệu trải rộng nhất</p>
+  <p class="la-sub">Kéo từng điểm, hoặc dùng thanh trượt để tạo đám mây điểm mới.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-row"><label>góc</label><input type="range" id="ang" min="-90" max="90" step="1" value="30"><output id="ang-o"></output></div>
+      <div class="la-row"><label>độ dẹt</label><input type="range" id="rat" min="0" max="1" step="0.02" value="0.3"><output id="rat-o"></output></div>
+      <div class="la-row"><label>số điểm</label><input type="range" id="n" min="4" max="30" step="1" value="16"><output id="n-o"></output></div>
+      <div class="la-row"><button id="regen" class="la-btn">Tạo lại</button></div>
+      <div class="la-row"><label><input type="checkbox" id="proj" checked> Chiếu lên PC1</label></div>
+      <div class="la-row"><label><input type="checkbox" id="try"> Thử hướng khác</label><input type="range" id="th" min="-90" max="90" step="1" value="0"><output id="th-o"></output></div>
+      <div class="la-readout" id="out"></div>
+      <div class="la-note"><p>Trừ trung bình rồi lập ma trận hiệp phương sai S = XᵀX / (n − 1). Vectơ riêng của S là các <b>thành phần chính</b>: PC1 ứng với trị riêng lớn nhất là hướng mà hình chiếu của dữ liệu có phương sai lớn nhất. Elip có bán trục 2√λ. Bật “Thử hướng khác” để so: không hướng nào cho phương sai lớn hơn λ₁. Cũng chính là v₁ trong SVD của X.</p></div>
+    </div>
+    <div class="la-stage"><canvas id="cv"></canvas></div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C, g = id => document.getElementById(id); let pts = [], ang = 30, rat = 0.3, n = 16, th = 0, seed = 7;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }, gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(2 * Math.PI * rnd());
+  function regen() { const a = ang * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); pts = []; for (let i = 0; i < n; i++) { const x = 1.3 * gauss(), y = 1.3 * rat * gauss(); pts.push([0.5 + c * x - s * y, 0.3 + s * x + c * y]); } }
+  function stats() {
+    const m = [0, 0]; pts.forEach(p => { m[0] += p[0] / pts.length; m[1] += p[1] / pts.length; });
+    let a = 0, b = 0, c = 0; pts.forEach(p => { const x = p[0] - m[0], y = p[1] - m[1]; a += x * x; b += x * y; c += y * y; }); const k = Math.max(1, pts.length - 1); a /= k; b /= k; c /= k;
+    const tr = a + c, s = Math.sqrt(Math.max(0, tr * tr / 4 - (a * c - b * b))), l1 = tr / 2 + s, l2 = tr / 2 - s; let v1 = Math.abs(b) > 1e-12 ? [b, l1 - a] : (a >= c ? [1, 0] : [0, 1]); v1 = LA.scale(1 / LA.norm(v1), v1);
+    return { m, S: [[a, b], [b, c]], l1, l2: Math.max(0, l2), v1, v2: [-v1[1], v1[0]] };
+  }
+  const P = new LA.Plane(g('cv'), { range: 4, snap: 0, onDraw: draw });
+  for (let i = 0; i < 30; i++) P.handle(() => pts[i] || [0, 0], p => { pts[i] = p; update(); }, C.v, () => i < pts.length);
+  function draw(P) {
+    P.grid(1); const st = stats(), m = st.m, r1 = 2 * Math.sqrt(st.l1), r2 = 2 * Math.sqrt(st.l2), el = [];
+    for (let i = 0; i <= 80; i++) { const t = i / 80 * 2 * Math.PI; el.push(LA.add(m, LA.add(LA.scale(r1 * Math.cos(t), st.v1), LA.scale(r2 * Math.sin(t), st.v2)))); }
+    P.poly(el, 'rgba(123,92,207,.08)', 'rgba(123,92,207,.6)', 1.5);
+    P.line(m, st.v1, 'rgba(228,87,46,.5)', 1.5, [6, 4]);
+    let d = st.v1; if (g('try').checked) { const a = th * Math.PI / 180; d = [Math.cos(a), Math.sin(a)]; P.line(m, d, C.ink, 1.5, [2, 3]); }
+    if (g('proj').checked) pts.forEach(p => { const t = LA.dot(LA.sub(p, m), d), q = LA.add(m, LA.scale(t, d)); P.seg(p, q, 'rgba(0,0,0,.3)', 1, [3, 3]); P.dot(q, g('try').checked ? C.ink : C.u, 3); });
+    P.arrow(m, LA.add(m, LA.scale(r1, st.v1)), C.u, 'PC1', 2.8); P.arrow(m, LA.add(m, LA.scale(Math.max(r2, 0.05), st.v2)), C.w, 'PC2', 2.4); P.dot(m, C.ink, 4);
+  }
+  function update() {
+    const st = stats(), f = x => LA.f(x, 3), tot = st.l1 + st.l2 || 1; let h = 'trung bình = ' + LA.vec(st.m, 2) + '<br>S = [' + f(st.S[0][0]) + ' ' + f(st.S[0][1]) + '; ' + f(st.S[1][0]) + ' ' + f(st.S[1][1]) + ']<br>λ₁ = ' + f(st.l1) + ', λ₂ = ' + f(st.l2) + '<br>PC1 = ' + LA.vec(st.v1, 3) + '<br><b>PC1 giữ ' + LA.f(100 * st.l1 / tot, 1) + '% phương sai</b>';
+    if (g('try').checked) { const a = th * Math.PI / 180, d = [Math.cos(a), Math.sin(a)], v = d[0] * d[0] * st.S[0][0] + 2 * d[0] * d[1] * st.S[0][1] + d[1] * d[1] * st.S[1][1]; h += '<br>hướng thử: phương sai = ' + f(v) + ' ≤ λ₁'; }
+    g('out').innerHTML = h; P.draw();
+  }
+  LA.slider('ang', v => { ang = v; regen(); update(); }); LA.slider('rat', v => { rat = v; regen(); update(); }); LA.slider('n', v => { n = v; regen(); update(); }); LA.slider('th', v => { th = v; update(); });
+  g('regen').onclick = () => { seed = Math.floor(Math.random() * 1e6) + 1; regen(); update(); };
+  g('proj').onchange = update; g('try').onchange = update;
+  regen(); update();
+})();
+</script>
+</body>
+</html>

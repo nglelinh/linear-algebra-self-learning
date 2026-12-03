@@ -93,11 +93,11 @@ Trong cơ học môi trường liên tục, gradient biến dạng $F$ tại m�
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): dùng lại linear-algebra/svd_visualization.html (vòng tròn đơn vị, vectơ kỳ dị, lưới biến dạng, bộ mẫu Singular) cho bài 1, 2, 3 (PLAN.md, Chương 11); trang này đang nạp polyfill.io, phải bỏ dòng đó trước khi nhúng. -->
+{% include interactive-frame.html path="interactives/chapter11/svd.html?mode=geo&t=0" title="Minh hoạ: SVD là quay, giãn, quay" description="Kéo thanh bước để xem Vᵀ, Σ, U lần lượt biến đường tròn thành elip." height="640px" %}
 
 <!-- TODO(reel): svd-three-steps, "SVD: từ hình tròn đến elip trong ba bước" (PLAN.md, Chương 11). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

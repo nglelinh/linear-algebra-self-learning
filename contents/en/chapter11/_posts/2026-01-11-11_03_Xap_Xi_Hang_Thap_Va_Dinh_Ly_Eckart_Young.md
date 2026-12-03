@@ -88,9 +88,7 @@ In practice, plot the $\sigma_i$ (often on a log scale) and pick $k$ at the "elb
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): reuse linear-algebra/svd_visualization.html (low-rank approximation part) for lessons 1, 2, 3 (PLAN.md, Chapter 11); the page currently loads polyfill.io, which must be removed before embedding. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter11/svd.html?mode=low" title="Interactive: rank-1 approximation" description="Keep σ₁u₁v₁ᵀ: the ellipse flattens to a segment and the error is σ₂ (Vietnamese UI)." height="640px" %}
 
 ## Exercises
 

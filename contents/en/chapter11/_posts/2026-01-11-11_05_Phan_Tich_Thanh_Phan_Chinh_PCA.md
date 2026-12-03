@@ -76,11 +76,11 @@ print(Vt[0], s**2 / (s**2).sum())      # ±[0.707, 0.707], [0.9, 0.1]
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): build a new PCA page with draggable points and the principal component direction for lesson 5 (PLAN.md, Chapter 11); check that it does not load polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter11/pca.html" title="Interactive: PCA on a point cloud" description="Drag the points and see the principal axes PC1, PC2 and the variance kept (Vietnamese UI)." height="660px" %}
 
 <!-- TODO(reel): pca-rotating-axis, "PCA: the direction of largest variance" (PLAN.md, Chapter 11). Render on the Mac, embed under "### Short video: ...". -->
 
-The interactive and video for this lesson are in preparation.
+The video for this lesson is in preparation.
 
 ## Exercises
 

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Phân rã giá trị kỳ dị (SVD) 2 × 2</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">SVD: A = U Σ Vᵀ biến đường tròn đơn vị thành elip</p>
+  <p class="la-sub">Sửa A trong ô hoặc kéo hai cột Ae₁, Ae₂ trên hình.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-tabs" id="tabs"><button data-mode="geo">Hình học</button><button data-mode="comp">Cách tính</button><button data-mode="low">Hạng thấp</button><button data-mode="pinv">Giả nghịch đảo</button></div>
+      <div class="la-row"><label>A</label><div id="A"></div></div>
+      <div class="la-row"><select id="preset"><option value="">— ví dụ —</option><option value="gen">Ma trận bất kỳ</option><option value="sym">Đối xứng</option><option value="shear">Phép trượt</option><option value="rank1">Hạng 1</option><option value="refl">Có phản xạ (det &lt; 0)</option></select></div>
+      <div class="la-row" id="trow"><label>bước</label><input type="range" id="t" min="0" max="3" step="0.01" value="3"><output id="t-o"></output></div>
+      <div class="la-row" id="erow"><label>ngưỡng ε</label><input type="range" id="eps" min="0" max="1.5" step="0.01" value="0.01"><output id="eps-o"></output></div>
+      <div class="la-readout" id="out"></div>
+      <div class="la-note" id="note"></div>
+    </div>
+    <div class="la-stage"><canvas id="cv"></canvas></div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C; let A = [[1.6, 0.9], [0.3, 1.1]], mode = 'geo', t = 3, eps = 0.01, bv = [1.5, 1.2];
+  const rot = a => [[Math.cos(a), -Math.sin(a)], [Math.sin(a), Math.cos(a)]], T = M => [[M[0][0], M[1][0]], [M[0][1], M[1][1]]];
+  const lerp = (M, N, s) => M.map((r, i) => r.map((x, j) => x + s * (N[i][j] - x))), I = [[1, 0], [0, 1]];
+  function svd() {
+    const G = LA.matMul(T(A), A), a = G[0][0], b = G[0][1], c = G[1][1], tr = a + c, s = Math.sqrt(Math.max(0, tr * tr / 4 - (a * c - b * b))), l1 = tr / 2 + s, l2 = Math.max(0, tr / 2 - s);
+    let v1 = Math.abs(b) > 1e-12 ? [b, l1 - a] : (a >= c ? [1, 0] : [0, 1]); v1 = LA.scale(1 / LA.norm(v1), v1); const v2 = [-v1[1], v1[0]];
+    const s1 = Math.sqrt(l1), s2 = Math.sqrt(l2); let u1 = s1 > 1e-9 ? LA.scale(1 / s1, LA.matVec(A, v1)) : [1, 0];
+    let u2 = s2 > 1e-9 ? LA.scale(1 / s2, LA.matVec(A, v2)) : [-u1[1], u1[0]];
+    return { G, l1, l2, s1, s2, v1, v2, u1, u2, V: [[v1[0], v2[0]], [v1[1], v2[1]]], U: [[u1[0], u2[0]], [u1[1], u2[1]]], thV: Math.atan2(v1[1], v1[0]) };
+  }
+  function Mt(S) {
+    const Vt = T(S.V); if (t <= 1) return rot(-S.thV * t);
+    const Sg = s => [[1 + s * (S.s1 - 1), 0], [0, 1 + s * (S.s2 - 1)]];
+    if (t <= 2) return LA.matMul(Sg(t - 1), Vt);
+    const s = t - 2, dU = S.U[0][0] * S.U[1][1] - S.U[0][1] * S.U[1][0];
+    const Us = dU > 0 ? rot(Math.atan2(S.U[1][0], S.U[0][0]) * s) : lerp(I, S.U, s);
+    return LA.matMul(Us, LA.matMul(Sg(1), Vt));
+  }
+  const outer = (s, u, v) => [[s * u[0] * v[0], s * u[0] * v[1]], [s * u[1] * v[0], s * u[1] * v[1]]];
+  function pinv(S) { let P = [[0, 0], [0, 0]]; if (S.s1 > eps) P = lerp(P, outer(1 / S.s1, S.v1, S.u1), 1); if (S.s2 > eps) { const Q = outer(1 / S.s2, S.v2, S.u2); P = P.map((r, i) => r.map((x, j) => x + Q[i][j])); } return P; }
+  const circ = M => { const p = []; for (let i = 0; i <= 96; i++) { const a = i / 96 * 2 * Math.PI; p.push(LA.matVec(M, [Math.cos(a), Math.sin(a)])); } return p; };
+  const P = new LA.Plane(document.getElementById('cv'), { range: 3.2, snap: 0.1, onDraw: draw });
+  P.handle(() => [A[0][0], A[1][0]], p => { A[0][0] = p[0]; A[1][0] = p[1]; mA.set(A); update(); }, C.u, () => mode !== 'geo');
+  P.handle(() => [A[0][1], A[1][1]], p => { A[0][1] = p[0]; A[1][1] = p[1]; mA.set(A); update(); }, C.v, () => mode !== 'geo');
+  P.handle(() => bv, p => { bv = p; update(); }, C.ink, () => mode === 'pinv');
+  function draw(P) {
+    P.grid(1); const S = svd();
+    if (mode === 'geo') {
+      const M = Mt(S); P.warpGrid(M, 'rgba(46,111,216,.25)', 4);
+      P.poly(circ(I), null, 'rgba(0,0,0,.25)', 1); P.poly(circ(M), 'rgba(123,92,207,.12)', C.k, 2);
+      P.arrow([0, 0], LA.matVec(M, S.v1), C.u, t < 0.05 ? 'v₁' : t > 2.95 ? 'σ₁u₁' : '', 2.6); P.arrow([0, 0], LA.matVec(M, S.v2), C.v, t < 0.05 ? 'v₂' : t > 2.95 ? 'σ₂u₂' : '', 2.6);
+      P.dot(LA.matVec(M, [1, 0]), C.ink, 4); P.text(LA.matVec(M, [1.12, 0]), t < 0.05 ? 'e₁' : '', C.ink);
+      return;
+    }
+    P.poly(circ(I), null, 'rgba(0,0,0,.25)', 1);
+    P.poly(circ(A), mode === 'low' ? 'rgba(123,92,207,.06)' : 'rgba(123,92,207,.12)', mode === 'low' ? 'rgba(123,92,207,.5)' : C.k, mode === 'low' ? 1 : 2);
+    if (mode === 'low') { const A1 = outer(S.s1, S.u1, S.v1); P.poly(circ(A1), null, C.w, 3.5); P.text(LA.scale(-(S.s1 + 0.35), S.u1), 'ảnh qua A₁', C.w); }
+    if (mode !== 'pinv') { P.arrow([0, 0], LA.scale(S.s1, S.u1), C.k, 'σ₁u₁', 2); if (S.s2 > 0.05) P.arrow([0, 0], LA.scale(S.s2, S.u2), C.k, 'σ₂u₂', 2); } else P.line([0, 0], S.u1, 'rgba(23,166,115,.45)', 1.5, [6, 4]);
+    P.arrow([0, 0], S.v1, 'rgba(0,0,0,.5)', 'v₁', 1.6); P.arrow([0, 0], S.v2, 'rgba(0,0,0,.5)', 'v₂', 1.6);
+    P.arrow([0, 0], [A[0][0], A[1][0]], C.u, 'Ae₁', 2.2); P.arrow([0, 0], [A[0][1], A[1][1]], C.v, 'Ae₂', 2.2);
+    if (mode === 'pinv') { const Pp = pinv(S), x = LA.matVec(Pp, bv), Ax = LA.matVec(A, x); P.seg(bv, Ax, C.muted, 1.5, [4, 4]); P.arrow([0, 0], x, '#b8860b', 'x⁺ = A⁺b', 3); P.arrow([0, 0], Ax, C.w, 'Ax⁺', 3); P.text([bv[0] + 0.15, bv[1] + 0.15], 'b', C.ink); }
+  }
+  const M2 = (M, d) => '[' + LA.f(M[0][0], d) + ' ' + LA.f(M[0][1], d) + '; ' + LA.f(M[1][0], d) + ' ' + LA.f(M[1][1], d) + ']';
+  const notes = {
+    geo: '<p>Kéo thanh “bước” từ 0 đến 3 để xem A làm ba việc liên tiếp: <b>0→1</b> quay bởi Vᵀ (đưa v₁, v₂ về trục toạ độ), <b>1→2</b> co giãn theo hai trục với hệ số σ₁, σ₂ (Σ), <b>2→3</b> quay (hoặc phản xạ) bởi U. Mọi ma trận đều chỉ là quay, giãn, quay.</p>',
+    comp: '<p>Cách tính tay: lập AᵀA (đối xứng), tìm trị riêng λ₁ ≥ λ₂ ≥ 0 và vectơ riêng trực chuẩn v₁, v₂. Khi đó σᵢ = √λᵢ và uᵢ = Avᵢ / σᵢ. Trên hình: v₁, v₂ vuông góc và ảnh của chúng σ₁u₁, σ₂u₂ là hai bán trục của elip, cũng vuông góc.</p>',
+    low: '<p>A = σ₁u₁v₁ᵀ + σ₂u₂v₂ᵀ. Giữ lại số hạng đầu ta được A₁ có hạng 1: elip bị dẹt thành đoạn thẳng màu xanh. Định lý Eckart–Young: A₁ là ma trận hạng 1 gần A nhất, sai số ‖A − A₁‖₂ = σ₂.</p>',
+    pinv: '<p>Kéo b. Giả nghịch đảo A⁺ = Σ vᵢuᵢᵀ / σᵢ (bỏ các σᵢ ≤ ε). x⁺ = A⁺b là nghiệm bình phương tối thiểu có độ dài nhỏ nhất; Ax⁺ là hình chiếu của b lên không gian cột. Thử ví dụ “Hạng 1”, hoặc tăng ε để thấy A⁺ bỏ bớt hướng có σ nhỏ.</p>'
+  };
+  function update() {
+    const S = svd(), f = x => LA.f(x, 3); let h = 'σ₁ = ' + f(S.s1) + ', σ₂ = ' + f(S.s2) + '<br>v₁ = ' + LA.vec(S.v1, 3) + ', v₂ = ' + LA.vec(S.v2, 3) + '<br>u₁ = ' + LA.vec(S.u1, 3) + ', u₂ = ' + LA.vec(S.u2, 3);
+    if (mode === 'geo') { const st = t < 1 ? 'Vᵀ (đang quay)' : t < 2 ? 'Σ Vᵀ (đang giãn)' : t < 3 ? 'U Σ Vᵀ (đang quay)' : 'U Σ Vᵀ = A'; h = 'Đang áp dụng: <b>' + st + '</b><br>' + h + '<br>|det A| = σ₁σ₂ = ' + f(S.s1 * S.s2); }
+    if (mode === 'comp') { const R = LA.matMul(S.U, LA.matMul([[S.s1, 0], [0, S.s2]], T(S.V))); h = 'AᵀA = ' + M2(S.G, 3) + '<br>λ₁ = ' + f(S.l1) + ', λ₂ = ' + f(S.l2) + '<br>σ = √λ: ' + f(S.s1) + ', ' + f(S.s2) + '<br>V = ' + M2(S.V, 3) + '<br>U = ' + M2(S.U, 3) + '<br>UΣVᵀ = ' + M2(R, 3) + ' <span class="la-ok">= A</span>'; }
+    if (mode === 'low') { const A1 = outer(S.s1, S.u1, S.v1); h += '<br>A₁ = σ₁u₁v₁ᵀ = ' + M2(A1, 3) + '<br>‖A − A₁‖₂ = σ₂ = ' + f(S.s2) + '<br>‖A − A₁‖_F = ' + f(Math.hypot(...A.flat().map((x, i) => x - A1.flat()[i]))); }
+    if (mode === 'pinv') { const Pp = pinv(S), x = LA.matVec(Pp, bv), Ax = LA.matVec(A, x); h += '<br>A⁺ = ' + M2(Pp, 3) + '<br>b = ' + LA.vec(bv) + ', x⁺ = ' + LA.vec(x, 3) + '<br>‖b − Ax⁺‖ = ' + f(LA.norm(LA.sub(bv, Ax))) + (S.s2 <= eps ? '<br><span class="la-bad">σ₂ ≤ ε: bỏ hướng v₂</span>' : ''); }
+    document.getElementById('out').innerHTML = h; P.draw();
+  }
+  const mA = LA.matInput(document.getElementById('A'), 2, 2, A, v => { A = v; update(); }, { step: 0.1 });
+  LA.slider('t', v => { t = v; update(); }); LA.slider('eps', v => { eps = v; update(); });
+  const pre = { gen: [[1.6, 0.9], [0.3, 1.1]], sym: [[2, 1], [1, 1.5]], shear: [[1, 1.2], [0, 1]], rank1: [[1, 2], [0.5, 1]], refl: [[0.5, 1.5], [1.2, -0.4]] };
+  function setA(p) { A = p.map(r => r.slice()); mA.set(A); }
+  document.getElementById('preset').onchange = e => { const p = pre[e.target.value]; if (p) { setA(p); update(); } };
+  const qp = LA.param('preset'); if (qp && pre[qp]) { setA(pre[qp]); document.getElementById('preset').value = qp; }
+  const qt = LA.param('t'); if (qt !== null && qt !== undefined && qt !== '') { t = +qt; document.getElementById('t').value = t; document.getElementById('t-o').textContent = LA.f(t); }
+  LA.tabs(document.getElementById('tabs'), LA.param('mode', 'geo'), m => { mode = m; document.getElementById('trow').style.display = m === 'geo' ? '' : 'none'; document.getElementById('erow').style.display = m === 'pinv' ? '' : 'none'; document.getElementById('note').innerHTML = notes[m]; update(); });
+})();
+</script>
+</body>
+</html>

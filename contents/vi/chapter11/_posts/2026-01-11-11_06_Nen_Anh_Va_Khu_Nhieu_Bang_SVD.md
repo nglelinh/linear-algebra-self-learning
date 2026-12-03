@@ -73,9 +73,7 @@ Vậy các giá trị kỳ dị của $\tilde A$ lớn hơn hẳn $s(\sqrt m + \
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới (tùy chọn) trang nén ảnh xám bằng k giá trị kỳ dị với thanh trượt k cho bài 6 (PLAN.md, Chương 11); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter11/nen_anh.html" title="Minh hoạ: nén ảnh và khử nhiễu bằng SVD" description="Kéo k để giữ k giá trị kỳ dị lớn nhất, thêm nhiễu để thấy SVD khử nhiễu." height="600px" %}
 
 ## Bài tập
 
