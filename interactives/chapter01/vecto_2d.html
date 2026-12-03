@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Phép toán trên vectơ</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Phép toán trên vectơ trong ℝ²</p>
+  <p class="la-sub">Kéo đầu mũi tên u (đỏ) và v (xanh). Toạ độ bắt theo lưới 0,5.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-tabs" id="tabs">
+        <button data-mode="add">u + v</button><button data-mode="sub">u − v</button><button data-mode="scale">k·u</button><button data-mode="dot">Tích vô hướng</button><button data-mode="cs">Cauchy–Schwarz</button>
+      </div>
+      <div class="la-row" id="krow"><label>k</label><input type="range" id="k" min="-3" max="3" step="0.1" value="1.5"><output id="k-o"></output></div>
+      <div class="la-readout" id="out"></div>
+      <div class="la-note" id="note"></div>
+    </div>
+    <div class="la-stage"><canvas id="cv"></canvas></div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C; let u = [3, 1], v = [1, 2.5], k = 1.5, mode = 'add';
+  const P = new LA.Plane(document.getElementById('cv'), { range: 5, onDraw: draw });
+  P.handle(() => u, p => { u = p; update(); }, C.u);
+  P.handle(() => v, p => { v = p; update(); }, C.v, () => mode !== 'scale');
+  function angleArc(P, a, b, r, col) {
+    const t0 = Math.atan2(a[1], a[0]), t1 = Math.atan2(b[1], b[0]); let d = t1 - t0; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+    const c = P.ctx; c.save(); c.strokeStyle = col; c.lineWidth = 2; c.beginPath(); c.arc(P.X(0), P.Y(0), r, -t0, -(t0 + d), d > 0); c.stroke(); c.restore();
+  }
+  function draw(P) {
+    P.grid(1); const nu = LA.norm(u), nv = LA.norm(v);
+    if (mode !== 'scale') P.arrow([0, 0], v, C.v, 'v', mode === 'dot' || mode === 'cs' ? 2 : 2.6);
+    if (mode === 'add') { const w = LA.add(u, v); P.poly([[0, 0], u, w, v], 'rgba(23,166,115,.08)'); P.seg(u, w, C.v, 1.3, [5, 4]); P.seg(v, w, C.u, 1.3, [5, 4]); P.arrow([0, 0], w, C.w, 'u + v', 3); }
+    if (mode === 'sub') { const w = LA.sub(u, v); P.arrow(v, u, C.w, '', 3); P.arrow([0, 0], w, 'rgba(23,166,115,.6)', 'u − v', 2.4); P.seg(w, u, C.muted, 1, [4, 4]); P.text([(u[0] + v[0]) / 2 + 0.2, (u[1] + v[1]) / 2 + 0.2], 'u − v', C.w); }
+    if (mode === 'scale') { P.line([0, 0], u, '#d7dbe3', 1, [6, 5]); P.arrow([0, 0], LA.scale(k, u), C.w, LA.f(k, 1) + '·u', 3.4); }
+    if (mode === 'dot' || mode === 'cs') {
+      if (nv > 1e-9) { const t = LA.dot(u, v) / LA.dot(v, v), pr = LA.scale(t, v); P.line([0, 0], v, '#dfe3ea', 1); P.seg(u, pr, C.muted, 1.2, [4, 4]); P.arrow([0, 0], pr, 'rgba(23,166,115,.85)', '', 5); P.text(LA.scale(0.5, pr).map((x, i) => x + (i ? -0.35 : 0.25)), 'hình chiếu', C.w); }
+      angleArc(P, u, v, 30, C.k);
+    }
+    P.arrow([0, 0], u, C.u, 'u');
+  }
+  const notes = {
+    add: '<p>Quy tắc hình bình hành: đặt gốc của v vào đầu của u, đầu mút mới là u + v. Cộng theo từng toạ độ: (u₁ + v₁, u₂ + v₂).</p>',
+    sub: '<p>u − v là vectơ đi từ đầu mút của v tới đầu mút của u. Độ dài của nó là khoảng cách giữa hai điểm u và v.</p>',
+    scale: '<p>Nhân với số k kéo dài (|k| > 1), co lại (|k| < 1) hoặc đổi chiều (k < 0) vectơ, nhưng luôn giữ nó trên cùng một đường thẳng qua gốc.</p>',
+    dot: '<p>u·v = u₁v₁ + u₂v₂ = ‖u‖‖v‖cos θ. Dấu của tích vô hướng cho biết góc nhọn (dương), vuông (bằng 0) hay tù (âm).</p><p>Đoạn xanh lá là hình chiếu của u lên v, có toạ độ (u·v / v·v)·v.</p>',
+    cs: '<p>Bất đẳng thức Cauchy–Schwarz: |u·v| ≤ ‖u‖‖v‖. Dấu bằng xảy ra khi và chỉ khi u và v cùng phương. Hãy kéo u nằm trên đường thẳng chứa v để thấy tỉ số bằng 1.</p>'
+  };
+  function update() {
+    const nu = LA.norm(u), nv = LA.norm(v), d = LA.dot(u, v), V = LA.vec;
+    let h = '<b>u</b> = ' + V(u) + ', ‖u‖ = ' + LA.f(nu) + (mode !== 'scale' ? '<br><b>v</b> = ' + V(v) + ', ‖v‖ = ' + LA.f(nv) : '');
+    if (mode === 'add') h += '<br><b>u + v</b> = ' + V(LA.add(u, v));
+    if (mode === 'sub') h += '<br><b>u − v</b> = ' + V(LA.sub(u, v)) + '<br>‖u − v‖ = ' + LA.f(LA.norm(LA.sub(u, v)));
+    if (mode === 'scale') h += '<br><b>' + LA.f(k, 1) + '·u</b> = ' + V(LA.scale(k, u)) + '<br>‖k·u‖ = |k|·‖u‖ = ' + LA.f(Math.abs(k) * nu);
+    if (mode === 'dot' || mode === 'cs') {
+      const cos = nu * nv > 0 ? d / (nu * nv) : NaN, th = Math.acos(LA.clamp(cos, -1, 1)) * 180 / Math.PI;
+      h += '<br><b>u·v</b> = ' + LA.f(u[0]) + '·' + LA.f(v[0]) + ' + ' + LA.f(u[1]) + '·' + LA.f(v[1]) + ' = <b>' + LA.f(d) + '</b>';
+      h += '<br>cos θ = ' + LA.f(cos, 3) + ', θ ≈ ' + LA.f(th, 1) + '°';
+      h += '<br>' + (Math.abs(d) < 1e-9 ? '<span class="la-ok">u ⊥ v (vuông góc)</span>' : d > 0 ? 'góc nhọn' : 'góc tù');
+      if (mode === 'cs') h += '<br>|u·v| = ' + LA.f(Math.abs(d)) + ' ≤ ‖u‖‖v‖ = ' + LA.f(nu * nv) + '<br>tỉ số |u·v| / (‖u‖‖v‖) = ' + LA.f(Math.abs(cos), 3);
+    }
+    document.getElementById('out').innerHTML = h; P.draw();
+  }
+  LA.slider('k', x => { k = x; update(); }, x => LA.f(x, 1));
+  LA.tabs(document.getElementById('tabs'), LA.param('mode', 'add'), m => { mode = m; document.getElementById('krow').style.display = m === 'scale' ? '' : 'none'; document.getElementById('note').innerHTML = notes[m]; update(); });
+})();
+</script>
+</body>
+</html>

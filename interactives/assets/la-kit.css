@@ -1,0 +1,39 @@
+/* Shared style for the "Minh hoạ" pages of the Linear Algebra course. No third-party loaders. */
+:root{--bg:#fbfbfd;--card:#fff;--ink:#1f2430;--muted:#5f6b7a;--line:#e3e7ee;--accent:#2e6fd8;--u:#e4572e;--v:#2e86de;--w:#17a673;--k:#7b5ccf}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.la-wrap{max-width:1100px;margin:0 auto;padding:12px}
+.la-title{font-size:1.15rem;font-weight:650;margin:0 0 4px}
+.la-sub{color:var(--muted);margin:0 0 10px;font-size:.92rem}
+.la-grid{display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:12px;align-items:start}
+@media (max-width:600px){.la-grid{grid-template-columns:1fr}}
+.la-panel,.la-stage{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.la-stage{position:relative;padding:6px}
+.la-stage canvas{display:block;width:100%;touch-action:none;border-radius:8px}
+.la-panel h3{font-size:.95rem;margin:10px 0 6px}
+.la-panel h3:first-child{margin-top:0}
+.la-row{display:flex;align-items:center;gap:8px;margin:5px 0;flex-wrap:wrap}
+.la-row label{min-width:64px;color:var(--muted);font-size:.88rem}
+.la-row input[type=range]{flex:1;min-width:110px}
+.la-row output{min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.la-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.la-tabs button,.la-btn{border:1px solid var(--line);background:#f3f5f9;border-radius:7px;padding:5px 10px;font:inherit;font-size:.88rem;cursor:pointer;color:var(--ink)}
+.la-tabs button.on,.la-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.la-btn:disabled{opacity:.45;cursor:default}
+select,.la-in{font:inherit;font-size:.9rem;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.la-mat{display:inline-grid;gap:3px;padding:3px 6px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:4px}
+.la-mat input{width:48px;text-align:center;font:inherit;font-size:.9rem;padding:3px 2px;border:1px solid var(--line);border-radius:5px}
+.la-readout{font-variant-numeric:tabular-nums;background:#f6f8fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:.92rem}
+.la-readout b{font-weight:650}
+.la-note{margin-top:10px;background:#f4f8ff;border-left:3px solid var(--accent);padding:8px 12px;border-radius:6px;font-size:.92rem}
+.la-note p{margin:.3em 0}
+.la-ok{color:#13895f;font-weight:600}.la-bad{color:#c2410c;font-weight:600}
+.la-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.85rem;color:var(--muted);margin:4px 6px}
+.la-legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;background:var(--c);vertical-align:-1px}
+.la-hint{font-size:.82rem;color:var(--muted);margin:4px 6px}
+table.la-tbl{border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.la-tbl td{padding:3px 8px;text-align:center;border:1px solid var(--line);min-width:42px}
+table.la-tbl td.piv{background:#ffe9a8;font-weight:700}
+table.la-tbl td.hl{background:#dbeafe}
+table.la-tbl td.zero{color:#9aa3b2}
+table.la-tbl td.sep{border-left:2px solid #555}

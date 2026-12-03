@@ -170,11 +170,11 @@ Văn bản 1 và 2 gần nhau nhất (cùng nói về đại số), văn bản 1
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): nhúng interactive_math/linear-algebra/vector_illustration.html (phần tích vô hướng và cosin) sau khi chép vào interactives/chapter01/ và Việt hoá. Kiểm tra trang không gọi polyfill.io trước khi nhúng. -->
+{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=dot" title="Minh hoạ: tích vô hướng, góc và hình chiếu" description="Kéo u, v để xem u·v, cos θ và hình chiếu của u lên v." height="620px" %}
 
 <!-- TODO(reel): dot-product-shadow, "Tích vô hướng là cái bóng" (PLAN.md, Chương 01). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

@@ -155,11 +155,11 @@ Dữ liệu số là dãy bit, tức là vectơ trên $\mathbb{F}_2$. Mã Hammin
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): dùng lại complex-analysis/complex_numbers_fundamentals.html (mặt phẳng Argand, nhân và chia) cho bài 2 (PLAN.md, Chương 00); kiểm tra không gọi polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter00/so_phuc.html" title="Minh hoạ: số phức trên mặt phẳng phức" description="Kéo z₁, z₂ để thấy phép cộng, nhân (nhân mô-đun, cộng góc), chia, liên hợp và luỹ thừa." height="640px" %}
 
 <!-- TODO(reel): complex-rotation, "Nhân số phức là quay và co giãn mặt phẳng" (PLAN.md, Chương 00). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

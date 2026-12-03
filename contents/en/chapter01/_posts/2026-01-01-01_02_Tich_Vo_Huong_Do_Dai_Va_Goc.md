@@ -170,11 +170,11 @@ Documents 1 and 2 are closest (both about algebra), while documents 1 and 3 are 
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): embed interactive_math/linear-algebra/vector_illustration.html (dot product and cosine part) after copying it into interactives/chapter01/ and localising it. Check that the page does not load polyfill.io before embedding. -->
+{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=dot" title="Interactive: dot product, angle and projection" description="Drag u and v to see u·v, cos θ and the projection of u onto v (Vietnamese UI)." height="620px" %}
 
 <!-- TODO(reel): dot-product-shadow, "The dot product is a shadow" (PLAN.md, Chapter 01). Render on the Mac, embed under "### Short video: ...". -->
 
-The interactive and the video for this lesson are in preparation.
+The video for this lesson is in preparation.
 
 ## Exercises
 

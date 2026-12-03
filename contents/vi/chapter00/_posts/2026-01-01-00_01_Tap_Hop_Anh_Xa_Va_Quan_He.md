@@ -146,9 +146,7 @@ Quan hệ tương đương là cách toán học nói "coi như giống nhau". K
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): chưa có trang Minh hoạ cho bài này trong PLAN.md (Chương 00); nếu xây mới (sơ đồ mũi tên kiểm tra đơn ánh/toàn ánh), kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter00/anh_xa.html" title="Minh hoạ: sơ đồ mũi tên của ánh xạ" description="Nối các phần tử của A với B, xem ánh xạ có là đơn ánh, toàn ánh, song ánh không." height="620px" %}
 
 ## Bài tập
 

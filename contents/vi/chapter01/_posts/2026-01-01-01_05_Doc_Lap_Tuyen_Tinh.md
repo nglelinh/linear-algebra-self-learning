@@ -125,11 +125,9 @@ Khi một mô hình hồi quy tuyến tính dùng cả hai cột, theo Định l
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): nhúng interactive_math/linear-algebra/vector_illustration.html (phần "Linear Independence and Basis") sau khi chép vào interactives/chapter01/ và Việt hoá; kiểm tra không gọi polyfill.io. Minh hoạ mới "kéo c1, c2" (PLAN.md, Chương 01) cũng dùng cho bài này. -->
+{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=span" title="Minh hoạ: độc lập và phụ thuộc tuyến tính" description="Kéo b về cùng phương với a: lưới sụp thành một đường thẳng và det[a b] = 0." height="640px" %}
 
 <!-- TODO(reel): phần cuối của linear-combination-span (kéo b về phía a, lưới dẹt thành đường thẳng), PLAN.md Chương 01. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

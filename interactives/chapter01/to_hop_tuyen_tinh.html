@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Tổ hợp tuyến tính, không gian sinh, cơ sở</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Tổ hợp tuyến tính và không gian sinh</p>
+  <p class="la-sub">Kéo hai vectơ a (đỏ) và b (xanh). Lưới xanh nhạt gồm các điểm c₁a + c₂b với c₁, c₂ nguyên.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-tabs" id="tabs">
+        <button data-mode="span">Tổ hợp c₁a + c₂b</button><button data-mode="coords">Toạ độ theo cơ sở {a, b}</button>
+      </div>
+      <div id="sl">
+        <div class="la-row"><label>c₁</label><input type="range" id="c1" min="-3" max="3" step="0.1" value="1.5"><output id="c1-o"></output></div>
+        <div class="la-row"><label>c₂</label><input type="range" id="c2" min="-3" max="3" step="0.1" value="1"><output id="c2-o"></output></div>
+        <div class="la-row"><button class="la-btn" id="anim">Quét mọi tổ hợp</button></div>
+      </div>
+      <div class="la-row"><button class="la-btn" id="dep">Đặt b cùng phương với a</button><button class="la-btn" id="std">Cơ sở chính tắc</button></div>
+      <div class="la-readout" id="out"></div>
+      <div class="la-note" id="note"></div>
+    </div>
+    <div class="la-stage"><canvas id="cv"></canvas>
+      <div class="la-legend"><span style="--c:#e4572e">a</span><span style="--c:#2e86de">b</span><span style="--c:#17a673">w = c₁a + c₂b</span></div></div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C; let a = [2, 0.5], b = [0.5, 1.5], c1 = 1.5, c2 = 1, mode = 'span', w = [2.5, 3], trail = [], timer = null;
+  const P = new LA.Plane(document.getElementById('cv'), { range: 5, onDraw: draw });
+  P.handle(() => a, p => { a = p; trail = []; update(); }, C.u);
+  P.handle(() => b, p => { b = p; trail = []; update(); }, C.v);
+  P.handle(() => w, p => { w = p; update(); }, C.w, () => mode === 'coords');
+  const det = () => a[0] * b[1] - a[1] * b[0];
+  function draw(P) {
+    P.grid(1); const D = det();
+    if (Math.abs(D) > 1e-9) P.warpGrid([[a[0], b[0]], [a[1], b[1]]], 'rgba(46,111,216,.28)', 12);
+    else { const d = LA.norm(a) > 1e-9 ? a : b; if (LA.norm(d) > 1e-9) P.line([0, 0], d, 'rgba(123,92,207,.55)', 6); }
+    trail.forEach(p => P.dot(p, 'rgba(23,166,115,.35)', 2.2));
+    let x1 = c1, x2 = c2, target = LA.add(LA.scale(c1, a), LA.scale(c2, b));
+    if (mode === 'coords') { target = w; if (Math.abs(D) > 1e-9) { x1 = (w[0] * b[1] - w[1] * b[0]) / D; x2 = (a[0] * w[1] - a[1] * w[0]) / D; } else { x1 = NaN; } }
+    if (isFinite(x1)) { const pa = LA.scale(x1, a); P.arrow([0, 0], pa, 'rgba(228,87,46,.45)', '', 4); P.arrow(pa, LA.add(pa, LA.scale(x2, b)), 'rgba(46,134,222,.45)', '', 4); }
+    P.arrow([0, 0], a, C.u, 'a'); P.arrow([0, 0], b, C.v, 'b');
+    if (mode === 'span') P.arrow([0, 0], target, C.w, 'w', 3); else P.dot(w, C.w, 3);
+  }
+  const notes = {
+    span: '<p>Mỗi cặp số (c₁, c₂) cho một điểm w = c₁a + c₂b. Khi a, b không cùng phương, quét hết mọi cặp số sẽ phủ kín mặt phẳng: span{a, b} = ℝ².</p><p>Khi b cùng phương với a, lưới sụp thành một đường thẳng (vạch tím): span{a, b} chỉ là đường thẳng đó, và {a, b} <b>phụ thuộc tuyến tính</b>.</p>',
+    coords: '<p>Kéo điểm w (xanh lá). Nếu {a, b} độc lập tuyến tính thì nó là một cơ sở của ℝ², và mỗi w có <b>duy nhất</b> một cặp toạ độ (x₁, x₂) với w = x₁a + x₂b.</p><p>Tìm (x₁, x₂) là giải hệ [a b]·x = w. Toạ độ chính tắc của w và toạ độ theo cơ sở mới thường khác nhau; ma trận [a b] chuyển toạ độ mới sang toạ độ cũ.</p>'
+  };
+  function update() {
+    const D = det(), V = LA.vec; let h = '<b>a</b> = ' + V(a) + ', <b>b</b> = ' + V(b) + '<br>det[a b] = ' + LA.f(D);
+    if (Math.abs(D) < 1e-9) {
+      h += '<br><span class="la-bad">a, b phụ thuộc tuyến tính</span>';
+      if (LA.norm(a) > 1e-9 && LA.norm(b) > 1e-9) { const t = Math.abs(a[0]) > 1e-9 ? b[0] / a[0] : b[1] / a[1]; h += ': b = ' + LA.f(t) + '·a, tức ' + LA.f(t) + '·a − b = 0'; }
+      h += '<br>span{a, b} là một đường thẳng qua gốc' + (LA.norm(a) + LA.norm(b) < 1e-9 ? ' (ở đây chỉ còn {0})' : '') + '.';
+    } else h += '<br><span class="la-ok">a, b độc lập tuyến tính</span>, span{a, b} = ℝ²';
+    if (mode === 'span') h += '<br><b>w</b> = ' + LA.f(c1, 1) + '·a + ' + LA.f(c2, 1) + '·b = ' + V(LA.add(LA.scale(c1, a), LA.scale(c2, b)));
+    else {
+      h += '<br><b>w</b> = ' + V(w) + ' (toạ độ chính tắc)';
+      if (Math.abs(D) > 1e-9) { const x1 = (w[0] * b[1] - w[1] * b[0]) / D, x2 = (a[0] * w[1] - a[1] * w[0]) / D; h += '<br>[w]<sub>{a,b}</sub> = ' + V([x1, x2]) + '<br>kiểm tra: ' + LA.f(x1) + '·a + ' + LA.f(x2) + '·b = ' + V(LA.add(LA.scale(x1, a), LA.scale(x2, b))); }
+      else h += '<br>{a, b} không phải cơ sở nên không có toạ độ duy nhất' + (Math.abs(w[0] * a[1] - w[1] * a[0]) < 1e-9 ? ' (w nằm trên đường thẳng: vô số cách viết).' : ' (w nằm ngoài span: không viết được).');
+    }
+    document.getElementById('out').innerHTML = h; P.draw();
+  }
+  LA.slider('c1', x => { c1 = x; update(); }, x => LA.f(x, 1));
+  LA.slider('c2', x => { c2 = x; update(); }, x => LA.f(x, 1));
+  document.getElementById('dep').onclick = () => { b = LA.scale(-1.5, a).map(x => Math.round(x * 2) / 2); if (Math.abs(det()) > 1e-9) b = LA.scale(-1, a); trail = []; update(); };
+  document.getElementById('std').onclick = () => { a = [1, 0]; b = [0, 1]; trail = []; update(); };
+  document.getElementById('anim').onclick = () => {
+    if (timer) { clearInterval(timer); timer = null; return; } trail = []; let i = 0; const N = 31;
+    timer = setInterval(() => { const s = -3 + 6 * (i % N) / (N - 1), t = -3 + 6 * Math.floor(i / N) / (N - 1); c1 = s; c2 = t; trail.push(LA.add(LA.scale(s, a), LA.scale(t, b))); i++; if (i >= N * N) { clearInterval(timer); timer = null; } update(); }, 8);
+  };
+  LA.tabs(document.getElementById('tabs'), LA.param('mode', 'span'), m => { mode = m; document.getElementById('sl').style.display = m === 'span' ? '' : 'none'; document.getElementById('note').innerHTML = notes[m]; update(); });
+})();
+</script>
+</body>
+</html>

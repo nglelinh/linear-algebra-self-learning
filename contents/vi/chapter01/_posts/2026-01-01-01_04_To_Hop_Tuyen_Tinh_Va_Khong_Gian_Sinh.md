@@ -127,11 +127,11 @@ Cùng ý đó xuất hiện trong pha màu (màn hình trộn đỏ, lục, lam 
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): nhúng interactive_math/linear-algebra/vector_illustration.html (phần "Linear Independence and Basis") sau khi chép vào interactives/chapter01/ và Việt hoá; kiểm tra không gọi polyfill.io. Xây mới: kéo hai hệ số c1, c2 để thấy điểm c1 a + c2 b và vùng tới được (PLAN.md, Chương 01). -->
+{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=span" title="Minh hoạ: tổ hợp tuyến tính và không gian sinh" description="Kéo a, b và các hệ số c₁, c₂; bấm “Quét mọi tổ hợp” để thấy span{a, b}." height="640px" %}
 
 <!-- TODO(reel): linear-combination-span, "Tổ hợp tuyến tính phủ kín mặt phẳng" (PLAN.md, Chương 01). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

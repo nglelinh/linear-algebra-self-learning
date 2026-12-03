@@ -127,11 +127,11 @@ The same idea appears in colour mixing (a screen mixes red, green, blue with non
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): embed interactive_math/linear-algebra/vector_illustration.html ("Linear Independence and Basis" part) after copying it into interactives/chapter01/ and localising it; check it does not load polyfill.io. New: drag the coefficients c1, c2 to see the point c1 a + c2 b and the reachable region (PLAN.md, Chapter 01). -->
+{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=span" title="Interactive: linear combinations and span" description="Drag a, b and the coefficients c₁, c₂; press the sweep button to see span{a, b} (Vietnamese UI)." height="640px" %}
 
 <!-- TODO(reel): linear-combination-span, "Linear combinations fill the plane" (PLAN.md, Chapter 01). Render on the Mac, embed under "### Short video: ...". -->
 
-The interactive and the video for this lesson are in preparation.
+The video for this lesson is in preparation.
 
 ## Exercises
 

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Đơn ánh, toàn ánh, song ánh</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Sơ đồ mũi tên: đơn ánh, toàn ánh, song ánh</p>
+  <p class="la-sub">Bấm một phần tử của A rồi bấm một phần tử của B để vẽ mũi tên a ↦ f(a). Bấm lại vào a để xoá mũi tên của nó.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <h3>Kích thước tập</h3>
+      <div class="la-row"><label>|A|</label><input type="range" id="na" min="1" max="6" value="4"><output id="na-o"></output></div>
+      <div class="la-row"><label>|B|</label><input type="range" id="nb" min="1" max="6" value="4"><output id="nb-o"></output></div>
+      <h3>Ví dụ có sẵn</h3>
+      <div class="la-row">
+        <select id="preset">
+          <option value="">— chọn —</option>
+          <option value="bij">Song ánh (4 → 4)</option>
+          <option value="inj">Đơn ánh, không toàn ánh (3 → 5)</option>
+          <option value="sur">Toàn ánh, không đơn ánh (5 → 3)</option>
+          <option value="none">Không đơn, không toàn (4 → 4)</option>
+          <option value="rand">Ngẫu nhiên</option>
+        </select>
+        <button class="la-btn" id="clear">Xoá hết</button>
+      </div>
+      <div class="la-row"><label><input type="checkbox" id="inv"> Hiện f⁻¹</label>
+      </div>
+      <div class="la-readout" id="out"></div>
+      <div class="la-note">
+        <p><b>Ánh xạ</b>: mỗi phần tử của A có đúng một mũi tên đi ra.</p>
+        <p><b>Đơn ánh</b>: không có hai mũi tên cùng chỉ vào một phần tử của B.</p>
+        <p><b>Toàn ánh</b>: mọi phần tử của B đều có ít nhất một mũi tên chỉ vào.</p>
+        <p><b>Song ánh</b>: vừa đơn ánh vừa toàn ánh; khi đó |A| = |B| và có ánh xạ ngược f⁻¹ (đảo chiều mọi mũi tên).</p>
+      </div>
+    </div>
+    <div class="la-stage"><canvas id="cv"></canvas>
+      <div class="la-hint">Phần tử B màu cam: không có mũi tên chỉ vào. Viền đỏ: có từ hai mũi tên chỉ vào.</div></div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  let nA = 4, nB = 4, f = {}, sel = null, W = 0, H = 0, showInv = false;
+  const presets = { bij: [4, 4, [2, 0, 3, 1]], inj: [3, 5, [0, 2, 4]], sur: [5, 3, [0, 1, 1, 2, 0]], none: [4, 4, [0, 0, 2, 3]] };
+  function pos(side, i, n) { const x = side ? W * 0.72 : W * 0.28; const top = 56, bot = H - 50; return [x, n === 1 ? (top + bot) / 2 : top + (bot - top) * i / (n - 1)]; }
+  function resize() { const w = cv.parentElement.clientWidth - 12, h = Math.max(300, Math.min(w * 0.75, 460)), d = devicePixelRatio || 1; cv.width = w * d; cv.height = h * d; cv.style.height = h + 'px'; ctx.setTransform(d, 0, 0, d, 0, 0); W = w; H = h; draw(); }
+  new ResizeObserver(resize).observe(cv.parentElement);
+  function hits() { const c = new Array(nB).fill(0); Object.values(f).forEach(b => c[b]++); return c; }
+  function draw() {
+    if (!W) return; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+    const c = hits();
+    [[0, nA, 'A'], [1, nB, 'B']].forEach(([s, n, name]) => {
+      const p0 = pos(s, 0, n), p1 = pos(s, n - 1, n);
+      ctx.fillStyle = '#f3f6fb'; ctx.strokeStyle = '#c9d2e0'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(p0[0], (p0[1] + p1[1]) / 2, 52, (p1[1] - p0[1]) / 2 + 34, 0, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1f2430'; ctx.font = '700 16px system-ui'; ctx.textAlign = 'center'; ctx.fillText(name, p0[0], 22);
+    });
+    for (const a in f) {
+      const p = pos(0, +a, nA), q = pos(1, f[a], nB), dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+      const s = [p[0] + ux * 16, p[1] + uy * 16], e = [q[0] - ux * 18, q[1] - uy * 18];
+      ctx.strokeStyle = ctx.fillStyle = showInv ? '#7b5ccf' : '#2e86de'; ctx.lineWidth = 2.2;
+      const [from, to] = showInv ? [e, s] : [s, e]; const vx = showInv ? -ux : ux, vy = showInv ? -uy : uy;
+      ctx.beginPath(); ctx.moveTo(from[0], from[1]); ctx.lineTo(to[0] - vx * 8, to[1] - vy * 8); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(to[0], to[1]); ctx.lineTo(to[0] - vx * 11 - vy * 5, to[1] - vy * 11 + vx * 5); ctx.lineTo(to[0] - vx * 11 + vy * 5, to[1] - vy * 11 - vx * 5); ctx.closePath(); ctx.fill();
+    }
+    for (let i = 0; i < nA; i++) { const p = pos(0, i, nA); circ(p, sel === i ? '#ffe08a' : (f[i] === undefined ? '#fde2e2' : '#fff'), sel === i ? '#d49b00' : '#1f2430', 'a' + (i + 1)); }
+    for (let j = 0; j < nB; j++) { const p = pos(1, j, nB); circ(p, c[j] === 0 ? '#ffd9c2' : '#fff', c[j] > 1 ? '#d62828' : '#1f2430', 'b' + (j + 1), c[j] > 1 ? 3 : 1.5); }
+  }
+  function circ(p, fill, stroke, label, lw) { ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1.5; ctx.beginPath(); ctx.arc(p[0], p[1], 15, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#1f2430'; ctx.font = '600 12px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, p[0], p[1]); ctx.textBaseline = 'alphabetic'; }
+  cv.addEventListener('pointerdown', e => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    for (let i = 0; i < nA; i++) { const p = pos(0, i, nA); if (Math.hypot(p[0] - x, p[1] - y) < 20) { if (sel === i) { delete f[i]; sel = null; } else sel = i; return update(); } }
+    for (let j = 0; j < nB; j++) { const p = pos(1, j, nB); if (Math.hypot(p[0] - x, p[1] - y) < 20 && sel !== null) { f[sel] = j; sel = null; for (let i = 0; i < nA; i++) if (f[i] === undefined) { sel = i; break; } return update(); } }
+    sel = null; update();
+  });
+  function yes(b) { return b ? '<span class="la-ok">có</span>' : '<span class="la-bad">không</span>'; }
+  function update() {
+    const c = hits(), defined = Object.keys(f).length, isMap = defined === nA;
+    const inj = c.every(x => x <= 1), sur = c.every(x => x >= 1);
+    showInv = isMap && inj && sur && document.getElementById('inv').checked;
+    let h = '<b>Là ánh xạ?</b> ' + yes(isMap) + (isMap ? '' : ' (còn ' + (nA - defined) + ' phần tử của A chưa có ảnh)');
+    if (isMap) {
+      h += '<br><b>Đơn ánh?</b> ' + yes(inj) + (inj ? '' : ' (có phần tử B nhận ≥ 2 mũi tên)');
+      h += '<br><b>Toàn ánh?</b> ' + yes(sur) + (sur ? '' : ' (có phần tử B không được chỉ tới)');
+      h += '<br><b>Song ánh?</b> ' + yes(inj && sur) + (inj && sur ? (showInv ? ' — mũi tên tím là f⁻¹' : ' — bật ô "Hiện f⁻¹" để đảo chiều mũi tên') : '');
+      h += '<br>Ảnh f(A) có ' + c.filter(x => x > 0).length + ' phần tử.';
+      if (nA > nB) h += '<br>|A| > |B| nên không thể là đơn ánh (nguyên lý chuồng bồ câu).';
+      if (nA < nB) h += '<br>|A| < |B| nên không thể là toàn ánh.';
+    }
+    document.getElementById('out').innerHTML = h; draw();
+  }
+  function setSizes(a, b) { nA = a; nB = b; document.getElementById('na').value = a; document.getElementById('nb').value = b; document.getElementById('na-o').textContent = a; document.getElementById('nb-o').textContent = b; for (const k in f) if (+k >= nA || f[k] >= nB) delete f[k]; sel = null; }
+  LA.slider('na', v => { setSizes(v, nB); update(); }, v => v);
+  LA.slider('nb', v => { setSizes(nA, v); update(); }, v => v);
+  document.getElementById('inv').onchange = update;
+  document.getElementById('clear').onclick = () => { f = {}; sel = 0; update(); };
+  document.getElementById('preset').onchange = e => {
+    const k = e.target.value; if (!k) return;
+    if (k === 'rand') { const a = 2 + Math.floor(Math.random() * 4), b = 2 + Math.floor(Math.random() * 4); setSizes(a, b); f = {}; for (let i = 0; i < a; i++) f[i] = Math.floor(Math.random() * b); }
+    else { const [a, b, m] = presets[k]; setSizes(a, b); f = {}; m.forEach((x, i) => f[i] = x); }
+    update();
+  };
+  f = { 0: 2, 1: 0, 2: 3, 3: 1 }; update(); resize();
+})();
+</script>
+</body>
+</html>

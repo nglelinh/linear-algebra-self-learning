@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Số phức trên mặt phẳng phức</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Số phức trên mặt phẳng phức</p>
+  <p class="la-sub">Kéo hai điểm z₁ (đỏ) và z₂ (xanh). Trục ngang là phần thực, trục dọc là phần ảo.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-tabs" id="tabs">
+        <button data-mode="add">Cộng</button><button data-mode="mul">Nhân</button><button data-mode="div">Chia</button><button data-mode="conj">Liên hợp</button><button data-mode="pow">Luỹ thừa</button>
+      </div>
+      <div class="la-row" id="nrow"><label>n</label><input type="range" id="n" min="1" max="12" value="5"><output id="n-o"></output></div>
+      <div class="la-readout" id="out"></div>
+      <div class="la-note" id="note"></div>
+    </div>
+    <div class="la-stage"><canvas id="cv"></canvas>
+      <div class="la-legend"><span style="--c:#e4572e">z₁</span><span style="--c:#2e86de">z₂</span><span style="--c:#17a673">kết quả</span></div></div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C; let z1 = [2, 1], z2 = [1, 1.5], mode = 'mul', n = 5;
+  const mul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+  const div = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };
+  const abs = z => Math.hypot(z[0], z[1]), arg = z => Math.atan2(z[1], z[0]);
+  const deg = t => LA.f(t * 180 / Math.PI, 1) + '°';
+  const s = z => { const re = LA.f(z[0]), im = LA.f(Math.abs(z[1])); return (Math.abs(z[0]) < 1e-9 && Math.abs(z[1]) > 1e-9 ? '' : re) + (Math.abs(z[1]) < 1e-9 ? '' : (z[1] < 0 ? ' − ' : (Math.abs(z[0]) < 1e-9 ? '' : ' + ')) + im + 'i'); };
+  const polar = z => '|z| = ' + LA.f(abs(z)) + ', arg z = ' + deg(arg(z));
+  function arc(P, r, t0, t1, col) { const c = P.ctx; c.save(); c.strokeStyle = col; c.lineWidth = 2; c.beginPath(); c.arc(P.X(0), P.Y(0), r, -t0, -t1, t1 > t0); c.stroke(); c.restore(); }
+  const P = new LA.Plane(document.getElementById('cv'), { range: 5, snap: 0.25, onDraw: draw });
+  P.handle(() => z1, p => { z1 = p; update(); }, C.u);
+  P.handle(() => z2, p => { if (mode === 'div' && Math.hypot(p[0], p[1]) < 0.2) return; z2 = p; update(); }, C.v, () => mode !== 'pow' && mode !== 'conj');
+  function draw(P) {
+    P.grid(1); const c = P.ctx;
+    c.save(); c.strokeStyle = '#d0d6e0'; c.setLineDash([4, 4]); c.beginPath(); c.arc(P.X(0), P.Y(0), P.s, 0, 7); c.stroke(); c.restore();
+    P.text([P.xmax() - 0.15, 0.3], 'Re', C.muted, 'right'); P.text([0.15, P.ymax() - 0.3], 'Im', C.muted);
+    if (mode !== 'pow') P.arrow([0, 0], z1, C.u, 'z₁');
+    if (mode === 'add') { const w = LA.add(z1, z2); P.arrow([0, 0], z2, C.v, 'z₂'); P.seg(z1, w, C.v, 1.2, [5, 4]); P.seg(z2, w, C.u, 1.2, [5, 4]); P.arrow([0, 0], w, C.w, 'z₁ + z₂', 3); }
+    if (mode === 'mul' || mode === 'div') {
+      P.arrow([0, 0], z2, C.v, 'z₂'); const w = mode === 'mul' ? mul(z1, z2) : div(z1, z2);
+      arc(P, 26, 0, arg(z1), C.u); arc(P, 36, 0, arg(z2), C.v); arc(P, 46, 0, arg(w), C.w);
+      P.arrow([0, 0], w, C.w, mode === 'mul' ? 'z₁·z₂' : 'z₁ / z₂', 3);
+    }
+    if (mode === 'conj') { const w = [z1[0], -z1[1]]; P.seg(z1, w, C.muted, 1, [4, 4]); P.arrow([0, 0], w, C.w, 'z̄₁', 3); P.seg([0, 0], [z1[0], 0], C.muted, 1, [3, 3]); }
+    if (mode === 'pow') { let w = [1, 0]; P.arrow([0, 0], z1, C.u, 'z'); for (let k = 1; k <= n; k++) { w = mul(w, z1); if (abs(w) > 60) break; const last = k === n; P.arrow([0, 0], w, last ? C.w : 'rgba(23,166,115,.35)', last ? 'zⁿ' : 'z' + sup(k), last ? 3 : 1.6); } }
+  }
+  const sup = k => String(k).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
+  const notes = {
+    add: '<p>Cộng số phức giống cộng vectơ trong ℝ²: cộng phần thực với phần thực, phần ảo với phần ảo. Hình bình hành cho thấy quy tắc này.</p>',
+    mul: '<p>Nhân hai số phức: <b>mô-đun nhân với nhau, góc (argument) cộng lại</b>. Ba cung tròn cho thấy arg z₁ + arg z₂ = arg(z₁z₂) (tính theo modulo 360°).</p><p>Nhân với i là quay 90°: thử đặt z₂ = i.</p>',
+    div: '<p>Chia cho z₂: mô-đun chia cho |z₂|, góc trừ đi arg z₂. Không thể chia cho 0 nên z₂ không được kéo về gốc.</p>',
+    conj: '<p>Liên hợp z̄ = a − bi là phép đối xứng qua trục thực. Ta có z·z̄ = a² + b² = |z|², số thực không âm.</p>',
+    pow: '<p>Luỹ thừa zⁿ = rⁿ(cos nθ + i sin nθ) (công thức de Moivre). Nếu |z| = 1, các điểm chạy trên đường tròn đơn vị; nếu |z| > 1 chúng xoáy ra ngoài, nếu |z| < 1 chúng xoáy vào gốc.</p>'
+  };
+  function update() {
+    let h = '<b>z₁</b> = ' + s(z1) + '<br><span style="color:#5f6b7a">' + polar(z1) + '</span>';
+    if (mode !== 'pow' && mode !== 'conj') h += '<br><b>z₂</b> = ' + s(z2) + '<br><span style="color:#5f6b7a">' + polar(z2) + '</span>';
+    if (mode === 'add') h += '<br><b>z₁ + z₂</b> = ' + s(LA.add(z1, z2));
+    if (mode === 'mul') { const w = mul(z1, z2); h += '<br><b>z₁·z₂</b> = ' + s(w) + '<br>|z₁|·|z₂| = ' + LA.f(abs(z1) * abs(z2)) + ' = |z₁z₂|<br>' + polar(w); }
+    if (mode === 'div') { const w = div(z1, z2); h += '<br><b>z₁ / z₂</b> = ' + s(w) + '<br>|z₁| / |z₂| = ' + LA.f(abs(z1) / abs(z2)) + '<br>' + polar(w); }
+    if (mode === 'conj') h += '<br><b>z̄₁</b> = ' + s([z1[0], -z1[1]]) + '<br>z₁·z̄₁ = ' + LA.f(z1[0] * z1[0] + z1[1] * z1[1]) + ' = |z₁|²';
+    if (mode === 'pow') { let w = [1, 0]; for (let k = 0; k < n; k++) w = mul(w, z1); h = '<b>z</b> = ' + s(z1) + '<br>' + polar(z1) + '<br><b>z' + sup(n) + '</b> = ' + s(w) + '<br>|z|' + sup(n) + ' = ' + LA.f(Math.pow(abs(z1), n)) + ', ' + n + '·arg z = ' + deg(n * arg(z1)); }
+    document.getElementById('out').innerHTML = h; P.draw();
+  }
+  LA.slider('n', v => { n = v; update(); }, v => v);
+  LA.tabs(document.getElementById('tabs'), LA.param('mode', 'mul'), m => {
+    mode = m; document.getElementById('nrow').style.display = m === 'pow' ? '' : 'none';
+    if (m === 'pow' && abs(z1) > 1.3) z1 = [0.9, 0.5];
+    document.getElementById('note').innerHTML = notes[m]; update();
+  });
+})();
+</script>
+</body>
+</html>

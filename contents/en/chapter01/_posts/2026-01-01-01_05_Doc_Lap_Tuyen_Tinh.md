@@ -125,11 +125,9 @@ If a linear regression model uses both columns, by Theorem 2 their coefficients 
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): embed interactive_math/linear-algebra/vector_illustration.html ("Linear Independence and Basis" part) after copying it into interactives/chapter01/ and localising it; check it does not load polyfill.io. The new "drag c1, c2" interactive (PLAN.md, Chapter 01) also serves this lesson. -->
+{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=span" title="Interactive: linear independence and dependence" description="Drag b onto the line of a: the grid collapses to a line and det[a b] = 0 (Vietnamese UI)." height="640px" %}
 
 <!-- TODO(reel): last part of linear-combination-span (b slides towards a, the grid collapses to a line), PLAN.md Chapter 01. -->
-
-The interactive for this lesson is in preparation.
 
 ## Exercises
 

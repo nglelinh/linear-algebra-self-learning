@@ -155,11 +155,11 @@ Digital data is a string of bits, that is, a vector over $\mathbb{F}_2$. The Ham
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): reuse complex-analysis/complex_numbers_fundamentals.html (Argand plane, multiplication and division) for lesson 2 (PLAN.md, Chapter 00); check that it does not load polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter00/so_phuc.html" title="Interactive: complex numbers in the plane" description="Drag z₁, z₂ to see addition, multiplication (moduli multiply, angles add), division, conjugate and powers (Vietnamese UI)." height="640px" %}
 
 <!-- TODO(reel): complex-rotation, "Multiplying by a complex number rotates and scales the plane" (PLAN.md, Chapter 00). Render on the Mac, embed under "### Short video: ...". -->
 
-The interactive and video for this lesson are in preparation.
+The video for this lesson is in preparation.
 
 ## Exercises
 

@@ -162,9 +162,7 @@ Nếu $n \cdot d = 0$, tia song song với mặt phẳng và không chạm. Nế
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới "đường thẳng và mặt phẳng trong R^3" (kéo tham số, xoay camera), PLAN.md Chương 01. Đặt trong interactives/chapter01/, HTML tự chứa, không dùng polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter01/duong_mat_3d.html" title="Minh hoạ: đường thẳng và mặt phẳng trong ℝ³" description="Đổi p, d, n, c; kéo chuột để xoay; xem giao điểm." height="700px" %}
 
 ## Bài tập
 
