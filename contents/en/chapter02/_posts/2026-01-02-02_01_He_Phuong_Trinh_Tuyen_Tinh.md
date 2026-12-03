@@ -145,9 +145,9 @@ Subtracting the first equation from the other two: $3a + b = 1$ and $8a + 2b = 4
 
 {% include interactive-frame.html path="interactives/chapter02/hang_cot.html" title="Interactive: the row picture and the column picture" description="Edit a 2 × 2 system and drag b: the intersection of two lines (left) and mixing the two columns into b (right). Vietnamese UI." height="640px" %}
 
-<!-- TODO(reel): row-column-picture, "One system, two pictures" (PLAN.md, Chapter 02). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: One system, two pictures
 
-The video for this lesson is in preparation.
+{% include reel.html src="row-column-picture.mp4" caption="Row picture: two lines meet at the solution. Column picture: combine the two columns to reach the right-hand side. When the columns are parallel, both pictures break down together. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 

@@ -145,9 +145,9 @@ Trừ phương trình đầu khỏi hai phương trình sau: $3a + b = 1$ và $8
 
 {% include interactive-frame.html path="interactives/chapter02/hang_cot.html" title="Minh hoạ: cách nhìn theo hàng và theo cột" description="Sửa hệ 2 × 2, kéo b: giao điểm hai đường thẳng (trái) và cách pha hai cột thành b (phải)." height="640px" %}
 
-<!-- TODO(reel): row-column-picture, "Một hệ phương trình, hai cách nhìn" (PLAN.md, Chương 02). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Một hệ phương trình, hai cách nhìn
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="row-column-picture.mp4" caption="Cách nhìn hàng: hai đường thẳng cắt nhau tại nghiệm. Cách nhìn cột: ghép hai cột để được vế phải. Khi hai cột cùng phương, cả hai cách nhìn cùng suy biến. Bản im lặng." %}
 
 ## Bài tập
 

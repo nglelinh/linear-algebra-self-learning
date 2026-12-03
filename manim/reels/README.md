@@ -16,6 +16,7 @@ lời dẫn lưu trong `vo_scripts_<tên>.py`.
 | `complex_rotation.py` | `ComplexRotation` | `complex-rotation` | 00-02 |
 | `linear_combination_span.py` | `LinearCombinationSpan` | `linear-combination-span` | 01-04, 01-05 |
 | `dot_product_shadow.py` | `DotProductShadow` | `dot-product-shadow` | 01-02 |
+| `row_column_picture.py` | `RowColumnPicture` | `row-column-picture` | 02-01 |
 
 ## Lồng tiếng (`vo/`, từ template)
 Pipeline giống khoá Toán rời rạc: `vo/narration.py` chứa lời dẫn (`REELS`), `python vo/reel_vo.py probe|plan|mux <tên>`,
