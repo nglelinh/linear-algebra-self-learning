@@ -87,9 +87,7 @@ Máy bay và camera thường mô tả tư thế bằng ba góc **yaw–pitch–
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới trang khối lập phương 3D xoay bằng ma trận quay, chuyển giữa chiếu trực giao và phối cảnh cho bài 2, 3, 4 (PLAN.md, Chương 12); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter12/khoi_lap_phuong_3d.html?mode=rot" title="Minh hoạ: quay khối lập phương trong R³" description="Kéo α, β, γ, xem ma trận quay R và so sánh hai thứ tự nhân." height="660px" %}
 
 ## Bài tập
 

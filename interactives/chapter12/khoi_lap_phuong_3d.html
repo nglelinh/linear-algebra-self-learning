@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Quay trong R³ và phép chiếu camera</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+<style>.la-mt{border-left:2px solid #5f6b7a;border-right:2px solid #5f6b7a;border-radius:4px;margin:4px 0 6px;border-spacing:0}.la-mt td{padding:1px 7px;text-align:right}#c2{display:none;width:100%;background:#fff;border-radius:10px}</style>
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Khối lập phương: quay trong không gian và chụp bằng camera</p>
+  <p class="la-sub">Kéo các góc quay. Ở thẻ “Quay”, kéo chuột trên hình để xoay góc nhìn.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-tabs" id="tabs"><button data-mode="rot">Quay</button><button data-mode="cam">Camera</button></div>
+      <div class="la-row"><label>α (trục x)</label><input type="range" id="al" min="-180" max="180" step="1" value="20"><output id="al-o"></output></div>
+      <div class="la-row"><label>β (trục y)</label><input type="range" id="be" min="-180" max="180" step="1" value="30"><output id="be-o"></output></div>
+      <div class="la-row"><label>γ (trục z)</label><input type="range" id="ga" min="-180" max="180" step="1" value="0"><output id="ga-o"></output></div>
+      <div class="la-row" id="cmp"><label><input type="checkbox" id="rev"> So với thứ tự ngược Rₓ·R_y·R_z</label></div>
+      <div id="camrows">
+        <div class="la-row"><label><input type="checkbox" id="persp" checked> Phối cảnh (bỏ chọn: chiếu song song)</label></div>
+        <div class="la-row"><label>tiêu cự f</label><input type="range" id="f" min="0.5" max="4" step="0.05" value="1.5"><output id="f-o"></output></div>
+        <div class="la-row"><label>khoảng cách d</label><input type="range" id="d" min="2" max="12" step="0.1" value="4"><output id="d-o"></output></div>
+      </div>
+      <div class="la-readout" id="out"></div>
+      <div class="la-note" id="note"></div>
+    </div>
+    <div class="la-stage"><canvas id="c3"></canvas><canvas id="c2"></canvas></div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C, g = id => document.getElementById(id); let al = 20, be = 30, ga = 0, f = 1.5, d = 4, mode = 'rot';
+  const rad = x => x * Math.PI / 180, mul = (A, B) => A.map((r, i) => B[0].map((_, j) => r.reduce((s, x, k) => s + x * B[k][j], 0)));
+  const Rx = a => [[1, 0, 0], [0, Math.cos(a), -Math.sin(a)], [0, Math.sin(a), Math.cos(a)]], Ry = a => [[Math.cos(a), 0, Math.sin(a)], [0, 1, 0], [-Math.sin(a), 0, Math.cos(a)]], Rz = a => [[Math.cos(a), -Math.sin(a), 0], [Math.sin(a), Math.cos(a), 0], [0, 0, 1]];
+  const R = () => mul(Rz(rad(ga)), mul(Ry(rad(be)), Rx(rad(al)))), Rrev = () => mul(Rx(rad(al)), mul(Ry(rad(be)), Rz(rad(ga))));
+  const mv = (M, p) => M.map(r => r[0] * p[0] + r[1] * p[1] + r[2] * p[2]);
+  const V = []; for (let i = 0; i < 8; i++) V.push([(i & 1) ? 1 : -1, (i & 2) ? 1 : -1, (i & 4) ? 1 : -1]);
+  const E = []; for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) { const x = i ^ j; if (x === 1 || x === 2 || x === 4) E.push([i, j]); }
+  const faceCol = ['#e4572e', '#2e86de', '#17a673'];
+  const V3 = new LA.View3D(g('c3'), { range: 2.4, aspect: 0.8, onDraw: d3 });
+  function d3(Vw) {
+    Vw.axes(2.2); const M = R();
+    if (g('rev').checked) { const N = Rrev(); E.forEach(([i, j]) => Vw.seg(mv(N, V[i]), mv(N, V[j]), 'rgba(123,92,207,.7)', 1.5, [5, 4])); }
+    E.forEach(([i, j]) => { const x = i ^ j; Vw.seg(mv(M, V[i]), mv(M, V[j]), x === 1 ? faceCol[0] : x === 2 ? faceCol[1] : faceCol[2], 2.2); });
+    ['x′', 'y′', 'z′'].forEach((l, k) => { const e = [0, 0, 0]; e[k] = 1.6; Vw.arrow([0, 0, 0], mv(M, e), faceCol[k], l, 2.6); });
+  }
+  const c2 = g('c2'), x2 = c2.getContext('2d'); let W = 600, H = 480;
+  function size2() { const w = c2.parentElement.clientWidth - 12, h = Math.max(300, Math.min(w * 0.8, innerHeight * 0.85)), dp = devicePixelRatio || 1; c2.width = w * dp; c2.height = h * dp; c2.style.height = h + 'px'; x2.setTransform(dp, 0, 0, dp, 0, 0); W = w; H = h; }
+  function proj(p) { const M = R(), q = mv(M, p), z = q[2] + d; return g('persp').checked ? (z > 0.05 ? [f * q[0] / z, f * q[1] / z, z] : null) : [q[0] * f / d, q[1] * f / d, z]; }
+  function draw2() {
+    if (mode !== 'cam') return; size2(); const c = x2; c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+    const ph = { x: 10, y: 10, w: W * 0.62 - 15, h: H - 20 }, sc = Math.min(ph.w, ph.h) / 1.6;
+    c.fillStyle = '#f6f8fb'; c.fillRect(ph.x, ph.y, ph.w, ph.h); c.strokeStyle = '#c9d1de'; c.strokeRect(ph.x, ph.y, ph.w, ph.h);
+    c.fillStyle = '#5f6b7a'; c.font = '12px sans-serif'; c.fillText('ảnh trên màn chiếu', ph.x + 8, ph.y + 16);
+    const cx = ph.x + ph.w / 2, cy = ph.y + ph.h / 2, P2 = V.map(proj);
+    E.forEach(([i, j]) => { const a = P2[i], b = P2[j]; if (!a || !b) return; const x = i ^ j; c.strokeStyle = x === 1 ? faceCol[0] : x === 2 ? faceCol[1] : faceCol[2]; c.lineWidth = 2.2; c.beginPath(); c.moveTo(cx + a[0] * sc, cy - a[1] * sc); c.lineTo(cx + b[0] * sc, cy - b[1] * sc); c.stroke(); });
+    // side view: z to the right, y up
+    const sv = { x: W * 0.62 + 5, y: 10, w: W * 0.38 - 15, h: H - 20 }, zmax = d + 2.5, k = Math.min((sv.w - 20) / zmax, sv.h / 6), ox = sv.x + 10, oy = sv.y + sv.h / 2;
+    c.strokeStyle = '#c9d1de'; c.strokeRect(sv.x, sv.y, sv.w, sv.h); c.fillStyle = '#5f6b7a'; c.fillText('nhìn ngang (trục z →)', sv.x + 6, sv.y + 16);
+    c.strokeStyle = '#8a94a6'; c.beginPath(); c.moveTo(ox, oy); c.lineTo(sv.x + sv.w - 4, oy); c.stroke();
+    c.strokeStyle = C.k; c.lineWidth = 2; c.beginPath(); c.moveTo(ox + f * k, oy - 2.5 * k); c.lineTo(ox + f * k, oy + 2.5 * k); c.stroke(); c.fillStyle = C.k; c.fillText('màn, z = f', ox + f * k + 3, oy + 2.5 * k + 12);
+    const M = R(); V.forEach((p, i) => { const q = mv(M, p), z = q[2] + d, px = ox + z * k, py = oy - q[1] * k; c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = 1; c.beginPath(); if (g('persp').checked) { c.moveTo(ox, oy); c.lineTo(px, py); } else { c.moveTo(ox + f * k, py); c.lineTo(px, py); } c.stroke(); c.fillStyle = C.ink; c.beginPath(); c.arc(px, py, 2.5, 0, 7); c.fill(); });
+    c.fillStyle = C.ink; c.beginPath(); c.arc(ox, oy, 4, 0, 7); c.fill(); c.fillText('camera', ox + 2, oy - 8);
+  }
+  const m3 = M => '<table class="la-mt">' + M.map(r => '<tr>' + r.map(x => '<td>' + LA.f(x, 2) + '</td>').join('') + '</tr>').join('') + '</table>';
+  const notes = {
+    rot: '<p>Ma trận quay quanh mỗi trục giữ nguyên toạ độ của trục đó và quay hai toạ độ còn lại như trong mặt phẳng. Ghép lại R = R_z·R_y·Rₓ (Rₓ làm trước). Ma trận quay luôn trực giao: RᵀR = I, det R = 1, nên giữ nguyên độ dài và góc. Đổi thứ tự nhân sẽ ra một phép quay khác: bật ô so sánh để thấy khối nét đứt.</p>',
+    cam: '<p>Camera đặt ở gốc, nhìn theo trục z, khối lập phương ở khoảng cách d. Phép chiếu phối cảnh: (x, y, z) ↦ (f·x / z, f·y / z), vật càng xa càng nhỏ (tam giác đồng dạng ở hình nhìn ngang). Trong toạ độ thuần nhất đây là phép nhân với ma trận 3 × 4 rồi chia cho thành phần cuối w = z. Chiếu song song bỏ qua phép chia: các cạnh song song vẫn song song.</p>'
+  };
+  function update() {
+    const M = R(); let h = 'R = R_z(γ)·R_y(β)·Rₓ(α) =' + m3(M) + 'det R = ' + LA.f(M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0]) + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]), 3);
+    if (mode === 'rot' && g('rev').checked) h += '<br>Rₓ·R_y·R_z =' + m3(Rrev());
+    if (mode === 'cam') { const p = mv(M, V[7]), z = p[2] + d; h = (g('persp').checked ? 'P = ' + m3([[f, 0, 0, 0], [0, f, 0, 0], [0, 0, 1, 0]]) + 'đỉnh (1, 1, 1) sau quay, dời: (' + LA.f(p[0], 2) + ', ' + LA.f(p[1], 2) + ', ' + LA.f(z, 2) + ')<br>P·(x, y, z, 1) = (' + LA.f(f * p[0], 2) + ', ' + LA.f(f * p[1], 2) + ', ' + LA.f(z, 2) + ')<br>chia cho w = ' + LA.f(z, 2) + ' → (' + LA.f(f * p[0] / z, 3) + ', ' + LA.f(f * p[1] / z, 3) + ')' : 'Chiếu song song: (x, y, z) ↦ (x, y)·f/d, không chia theo z'); }
+    g('out').innerHTML = h; if (mode === 'rot') V3.draw(); else draw2();
+  }
+  [['al', v => al = v], ['be', v => be = v], ['ga', v => ga = v], ['f', v => f = v], ['d', v => d = v]].forEach(([id, fn]) => LA.slider(id, v => { fn(v); update(); }));
+  g('rev').onchange = update; g('persp').onchange = update; addEventListener('resize', () => draw2());
+  LA.tabs(g('tabs'), LA.param('mode', 'rot'), m => { mode = m; g('c3').style.display = m === 'rot' ? '' : 'none'; c2.style.display = m === 'cam' ? 'block' : 'none'; g('cmp').style.display = m === 'rot' ? '' : 'none'; g('camrows').style.display = m === 'cam' ? '' : 'none'; g('note').innerHTML = notes[m]; if (m === 'rot') V3.resize(); update(); });
+})();
+</script>
+</body>
+</html>

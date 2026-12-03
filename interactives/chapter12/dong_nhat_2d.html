@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Toạ độ thuần nhất và thứ tự phép biến đổi</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+<style>.la-mt{border-left:2px solid #5f6b7a;border-right:2px solid #5f6b7a;border-radius:4px;margin:4px 0 6px;border-spacing:0}.la-mt td{padding:1px 7px;text-align:right}</style>
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Toạ độ thuần nhất: tịnh tiến cũng là phép nhân ma trận 3 × 3</p>
+  <p class="la-sub">Điểm (x, y) được viết thành (x, y, 1). Kéo các thanh hoặc kéo chấm đen để tịnh tiến.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-tabs" id="tabs"><button data-mode="one">Một phép biến đổi</button><button data-mode="order">Thứ tự nhân</button></div>
+      <div class="la-row"><label>t<sub>x</sub></label><input type="range" id="tx" min="-4" max="4" step="0.1" value="2"><output id="tx-o"></output></div>
+      <div class="la-row"><label>t<sub>y</sub></label><input type="range" id="ty" min="-4" max="4" step="0.1" value="1"><output id="ty-o"></output></div>
+      <div class="la-row"><label>góc θ</label><input type="range" id="th" min="-180" max="180" step="1" value="45"><output id="th-o"></output></div>
+      <div class="la-row"><label>tỉ lệ s</label><input type="range" id="sc" min="0.3" max="2" step="0.05" value="1"><output id="sc-o"></output></div>
+      <div class="la-row" id="orow"><label>M =</label><select id="ord"><option value="TRS">T · R · S</option><option value="RT">R · T</option><option value="TR">T · R</option><option value="ST">S · T</option></select></div>
+      <div class="la-readout" id="out"></div>
+      <div class="la-note" id="note"></div>
+    </div>
+    <div class="la-stage"><canvas id="cv"></canvas></div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C, g = id => document.getElementById(id); let tx = 2, ty = 1, th = 45, sc = 1, mode = 'one';
+  const house = [[0, 0], [1.2, 0], [1.2, 1], [0.6, 1.6], [0, 1]], door = [[0.45, 0], [0.75, 0], [0.75, 0.55], [0.45, 0.55]];
+  const mul = (A, B) => A.map((r, i) => B[0].map((_, j) => r.reduce((s, x, k) => s + x * B[k][j], 0)));
+  const Tm = () => [[1, 0, tx], [0, 1, ty], [0, 0, 1]], Rm = () => { const a = th * Math.PI / 180; return [[Math.cos(a), -Math.sin(a), 0], [Math.sin(a), Math.cos(a), 0], [0, 0, 1]]; }, Sm = () => [[sc, 0, 0], [0, sc, 0], [0, 0, 1]];
+  const build = o => o.split('').map(ch => ch === 'T' ? Tm() : ch === 'R' ? Rm() : Sm()).reduce(mul);
+  const ap = (M, p) => [M[0][0] * p[0] + M[0][1] * p[1] + M[0][2], M[1][0] * p[0] + M[1][1] * p[1] + M[1][2]];
+  const P = new LA.Plane(g('cv'), { range: 5, snap: 0.1, onDraw: draw });
+  P.handle(() => [tx, ty], p => { tx = LA.clamp(p[0], -4, 4); ty = LA.clamp(p[1], -4, 4); setS('tx', tx); setS('ty', ty); update(); }, C.ink, () => true);
+  function setS(id, v) { g(id).value = v; g(id + '-o').textContent = LA.f(v); }
+  function shape(M, fill, stroke, w) { P.poly(house.map(p => ap(M, p)), fill, stroke, w); P.poly(door.map(p => ap(M, p)), 'rgba(255,255,255,.7)', stroke, 1); }
+  function draw(P) {
+    P.grid(1); const I = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]; shape(I, 'rgba(0,0,0,.06)', 'rgba(0,0,0,.4)', 1.5);
+    if (mode === 'one') { const o = g('ord').value, M = build(o); // intermediate steps right-to-left
+      let acc = I; const steps = o.split('').reverse(); steps.slice(0, -1).forEach(ch => { acc = mul(ch === 'T' ? Tm() : ch === 'R' ? Rm() : Sm(), acc); shape(acc, null, 'rgba(46,134,222,.5)', 1); });
+      shape(M, 'rgba(228,87,46,.25)', C.u, 2.5); P.arrow([0, 0], ap(M, [0, 0]), C.muted, '', 1.5);
+    } else { const A = build('TR'), B = build('RT'); shape(A, 'rgba(228,87,46,.22)', C.u, 2.5); shape(B, 'rgba(46,134,222,.22)', C.v, 2.5); P.text(ap(A, [0.6, 1.8]), 'T·R', C.u); P.text(ap(B, [0.6, 1.8]), 'R·T', C.v); P.arrow([0, 0], [tx, ty], C.muted, 't', 1.5); }
+  }
+  const m3 = M => '<table class="la-mt">' + M.map(r => '<tr>' + r.map(x => '<td>' + LA.f(x, 2) + '</td>').join('') + '</tr>').join('') + '</table>';
+  const notes = {
+    one: '<p>Tịnh tiến x ↦ x + t không phải là phép biến đổi tuyến tính (gốc toạ độ bị dời đi), nên không viết được bằng ma trận 2 × 2. Thêm toạ độ thứ ba bằng 1 thì tịnh tiến trở thành ma trận 3 × 3 với t ở cột cuối. Khi đó mọi phép quay, co giãn, tịnh tiến đều ghép được bằng phép nhân. Ma trận bên phải được áp dụng trước: T·R·S nghĩa là co giãn, rồi quay, rồi tịnh tiến (các hình mờ là các bước giữa).</p>',
+    order: '<p>Phép nhân ma trận không giao hoán. T·R: quay quanh gốc rồi mới tịnh tiến (ngôi nhà quay tại chỗ rồi dời đi). R·T: tịnh tiến trước, rồi quay cả mặt phẳng quanh gốc, nên vectơ tịnh tiến cũng bị quay. Hai kết quả chỉ trùng nhau khi θ = 0 hoặc t = 0.</p>'
+  };
+  function update() {
+    let h; if (mode === 'one') { const o = g('ord').value, M = build(o), p = ap(M, [1.2, 1]); h = 'M = ' + o.split('').join(' · ') + ' =' + m3(M) + 'đỉnh (1.2, 1, 1) ↦ (' + LA.f(p[0], 2) + ', ' + LA.f(p[1], 2) + ', 1)'; }
+    else { const A = build('TR'), B = build('RT'); h = 'T·R =' + m3(A) + 'R·T =' + m3(B) + 'cột cuối khác nhau: (' + LA.f(A[0][2], 2) + ', ' + LA.f(A[1][2], 2) + ') và (' + LA.f(B[0][2], 2) + ', ' + LA.f(B[1][2], 2) + ')'; }
+    g('out').innerHTML = h; P.draw();
+  }
+  ['tx', 'ty', 'th', 'sc'].forEach(id => LA.slider(id, v => { if (id === 'tx') tx = v; if (id === 'ty') ty = v; if (id === 'th') th = v; if (id === 'sc') sc = v; update(); }));
+  g('ord').onchange = update;
+  LA.tabs(g('tabs'), LA.param('mode', 'one'), m => { mode = m; g('orow').style.display = m === 'one' ? '' : 'none'; g('sc').parentElement.style.display = m === 'one' ? '' : 'none'; g('note').innerHTML = notes[m]; update(); });
+})();
+</script>
+</body>
+</html>

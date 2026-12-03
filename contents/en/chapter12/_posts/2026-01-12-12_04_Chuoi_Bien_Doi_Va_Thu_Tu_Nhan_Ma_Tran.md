@@ -106,9 +106,7 @@ In every 3D engine (Unity, Unreal, three.js), the program that runs on the GPU f
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): build a new 3D cube page rotated by rotation matrices, switching between orthographic and perspective projection, with a control to reorder T, R, S, for lessons 2, 3, 4 (PLAN.md, Chapter 12); check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter12/dong_nhat_2d.html?mode=order" title="Interactive: T·R differs from R·T" description="The same rotation and translation in two orders give two different results (Vietnamese UI)." height="640px" %}
 
 ## Exercises
 

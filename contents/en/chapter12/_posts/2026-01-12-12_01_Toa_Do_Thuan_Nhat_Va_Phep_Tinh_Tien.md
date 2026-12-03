@@ -73,11 +73,11 @@ A graphics scene is usually a tree: the world contains a car, the car contains w
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): reuse linear-algebra/matrix_transformations.html for the 2D part (grid and shapes under a matrix) for lesson 1 (PLAN.md, Chapter 12); check that it does not load polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter12/dong_nhat_2d.html?mode=one" title="Interactive: translation as a 3 × 3 matrix" description="Drag translation, angle and scale and see the homogeneous matrix M (Vietnamese UI)." height="640px" %}
 
 <!-- TODO(reel): homogeneous-lift, "Translation becomes linear when you add a dimension" (PLAN.md, Chapter 12). Render on the Mac, embed under "### Short video: ...". -->
 
-The interactive and video for this lesson are in preparation.
+The video for this lesson is in preparation.
 
 ## Exercises
 

@@ -106,9 +106,7 @@ Trong mọi engine 3D (Unity, Unreal, three.js), chương trình chạy trên GP
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới trang khối lập phương 3D xoay bằng ma trận quay, chuyển giữa chiếu trực giao và phối cảnh, cho phép đổi thứ tự T, R, S cho bài 2, 3, 4 (PLAN.md, Chương 12); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter12/dong_nhat_2d.html?mode=order" title="Minh hoạ: T·R khác R·T" description="Cùng một phép quay và tịnh tiến, đổi thứ tự nhân cho ra hai kết quả khác nhau." height="640px" %}
 
 ## Bài tập
 

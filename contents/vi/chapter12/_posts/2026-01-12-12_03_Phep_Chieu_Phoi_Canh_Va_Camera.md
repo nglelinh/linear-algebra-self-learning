@@ -84,11 +84,11 @@ Trong Ví dụ 2, $d = (0, 0, 1)$ cho điểm tụ $(0, 0)$, đúng như đã th
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới trang khối lập phương 3D xoay bằng ma trận quay, chuyển giữa chiếu trực giao và phối cảnh, thanh trượt tiêu cự cho bài 2, 3, 4 (PLAN.md, Chương 12); kiểm tra không gọi polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter12/khoi_lap_phuong_3d.html?mode=cam" title="Minh hoạ: camera và phép chiếu phối cảnh" description="Đổi tiêu cự f, khoảng cách d, bật tắt phối cảnh và xem ảnh trên màn chiếu." height="660px" %}
 
 <!-- TODO(reel): perspective-cube, "Camera lỗ kim nhìn khối lập phương" (PLAN.md, Chương 12). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

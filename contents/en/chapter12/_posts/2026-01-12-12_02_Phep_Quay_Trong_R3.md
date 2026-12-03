@@ -87,9 +87,7 @@ Aircraft and cameras often describe orientation with three **yaw–pitch–roll*
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): build a new 3D cube page rotated by rotation matrices, switching between orthographic and perspective projection, for lessons 2, 3, 4 (PLAN.md, Chapter 12); check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter12/khoi_lap_phuong_3d.html?mode=rot" title="Interactive: rotating a cube in R³" description="Drag α, β, γ, see the rotation matrix R and compare two multiplication orders (Vietnamese UI)." height="660px" %}
 
 ## Exercises
 

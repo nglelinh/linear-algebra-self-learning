@@ -84,11 +84,11 @@ In Example 2, $d = (0, 0, 1)$ gives the vanishing point $(0, 0)$, as observed.
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): build a new 3D cube page rotated by rotation matrices, switching between orthographic and perspective projection, with a focal length slider, for lessons 2, 3, 4 (PLAN.md, Chapter 12); check that it does not load polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter12/khoi_lap_phuong_3d.html?mode=cam" title="Interactive: camera and perspective projection" description="Change focal length f and distance d, switch perspective on or off and watch the image (Vietnamese UI)." height="660px" %}
 
 <!-- TODO(reel): perspective-cube, "A pinhole camera looks at a cube" (PLAN.md, Chapter 12). Render on the Mac, embed under "### Short video: ...". -->
 
-The interactive and video for this lesson are in preparation.
+The video for this lesson is in preparation.
 
 ## Exercises
 

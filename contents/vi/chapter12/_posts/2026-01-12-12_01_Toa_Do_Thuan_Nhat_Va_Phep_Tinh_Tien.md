@@ -73,11 +73,11 @@ Một cảnh đồ họa thường là một cây: thế giới chứa chiếc x
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): dùng lại linear-algebra/matrix_transformations.html cho phần 2D (lưới và hình qua ma trận) cho bài 1 (PLAN.md, Chương 12); kiểm tra không gọi polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter12/dong_nhat_2d.html?mode=one" title="Minh hoạ: tịnh tiến bằng ma trận 3 × 3" description="Kéo tịnh tiến, góc quay, tỉ lệ và xem ma trận thuần nhất M." height="640px" %}
 
 <!-- TODO(reel): homogeneous-lift, "Tịnh tiến trở thành tuyến tính khi thêm một chiều" (PLAN.md, Chương 12). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 
