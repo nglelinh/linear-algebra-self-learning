@@ -11,6 +11,39 @@ from manim import *
 from common import FONT  # noqa: F401  (cũng đặt config 1080x1920, 9x16)
 from fx_glow import glow_dot, comet_trail, spectral, spectral_n, smooth, TimedPulse, flash  # noqa: F401
 
+# Sửa lỗi "lưới nhảy cóc": khi animate một ValueTracker có updater, Manim tạm dừng updater của nó, còn bản sao
+# đích (target) vẫn chạy updater với giá trị cuối, nên mọi thứ phụ thuộc nhảy ngay về trạng thái cuối.
+# Không tạm dừng updater của ValueTracker: updater của cảnh chạy sau cùng, đọc đúng giá trị đang nội suy.
+_anim_init = Animation.__init__
+
+
+def _anim_init_vt(self, mobject=None, *args, suspend_mobject_updating=True, **kwargs):
+    if isinstance(mobject, ValueTracker):
+        suspend_mobject_updating = False
+    _anim_init(self, mobject, *args, suspend_mobject_updating=suspend_mobject_updating, **kwargs)
+
+
+Animation.__init__ = _anim_init_vt
+_anim_update_mobjects = Animation.update_mobjects
+_anim_interpolate = Animation.interpolate
+
+
+def _anim_update_mobjects_vt(self, dt):
+    # bản sao đầu/đích của tracker không được chạy updater (chúng ghi giá trị sai vào trạng thái chung)
+    if isinstance(self.mobject, ValueTracker):
+        return
+    _anim_update_mobjects(self, dt)
+
+
+def _anim_interpolate_vt(self, alpha):
+    _anim_interpolate(self, alpha)
+    if isinstance(self.mobject, ValueTracker):
+        self.mobject.update(0)  # đẩy giá trị vừa nội suy trước khi các updater khác của cảnh đọc nó
+
+
+Animation.update_mobjects = _anim_update_mobjects_vt
+Animation.interpolate = _anim_interpolate_vt
+
 SERIF = os.environ.get("REEL_SERIF", "Liberation Serif")
 ACC = "#f5c542"      # vàng: màu chính
 SOFT = "#8fc4ff"     # xanh nhạt: màu phụ
