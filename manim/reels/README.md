@@ -23,6 +23,7 @@ lời dẫn lưu trong `vo_scripts_<tên>.py`.
 | `determinant_area.py` | `DeterminantArea` | `determinant-area` | 04-01, 04-05 |
 | `change_of_basis.py` | `ChangeOfBasis` | `change-of-basis` | 05-06 |
 | `basis_images_columns.py` | `BasisImagesColumns` | `basis-images-columns` | 06-02, 06-06 |
+| `column_space_3d.py` | `ColumnSpace3D` | `column-space-3d` | 05-04 |
 
 ## Lồng tiếng (`vo/`, từ template)
 Pipeline giống khoá Toán rời rạc: `vo/narration.py` chứa lời dẫn (`REELS`), `python vo/reel_vo.py probe|plan|mux <tên>`,

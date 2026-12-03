@@ -107,9 +107,9 @@ In an electrical circuit, the incidence matrix $A$ (rows are wires, columns are 
 
 {% include interactive-frame.html path="interactives/chapter05/cot_nhan_3d.html?show=row&lang=en" title="Interactive: the fundamental subspaces (the ℝ³ part)" description="Orbit the view: Row A is perpendicular to Nul A; Col A is the set of all Ax." height="760px" %}
 
-<!-- TODO(reel): column-space-3d, "The column space of a rank-2 3×3 matrix" (PLAN.md, Chapter 05). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: The column space is a plane
 
-The video for this lesson is in preparation.
+{% include reel.html src="column-space-3d.mp4" caption="A has three columns (1; 0; 1), (0; 1; 1), (1; 1; 2), but column 3 = column 1 + column 2, so every Ax lies on the plane z = x + y. b = (2; 1; 3) is on it, so Ax = b has a solution; b' = (1; 1; 0) is not. Rank 2, and the null space is the line t(1; 1; −1). Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 

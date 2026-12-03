@@ -107,9 +107,9 @@ Trong một mạch điện, ma trận liên thuộc $A$ (hàng là dây, cột l
 
 {% include interactive-frame.html path="interactives/chapter05/cot_nhan_3d.html?show=row" title="Minh hoạ: bốn không gian con cơ bản (phần ℝ³)" description="Xoay hình: Row A vuông góc với Nul A; Col A là tập mọi Ax." height="760px" %}
 
-<!-- TODO(reel): column-space-3d, "Không gian cột của ma trận 3×3 hạng 2" (PLAN.md, Chương 05). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Không gian cột: một mặt phẳng
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="column-space-3d.mp4" caption="A có ba cột (1; 0; 1), (0; 1; 1), (1; 1; 2) nhưng cột ba = cột một + cột hai, nên mọi Ax nằm trên mặt phẳng z = x + y. b = (2; 1; 3) nằm trên đó nên Ax = b có nghiệm, b' = (1; 1; 0) thì không. Hạng 2, không gian null là đường t(1; 1; −1). Bản im lặng." %}
 
 ## Bài tập
 
