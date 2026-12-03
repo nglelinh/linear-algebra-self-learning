@@ -105,9 +105,9 @@ In $C[-\pi, \pi]$, the functions $1, \cos x, \sin x, \cos 2x, \sin 2x, \dots$ ar
 
 {% include interactive-frame.html path="interactives/chapter07/gram_schmidt.html?lang=en" title="Interactive: Gram–Schmidt step by step" description="Press ▶ to subtract projections and normalize one vector at a time; the eᵢ·eⱼ table checks orthonormality." height="760px" %}
 
-<!-- TODO(reel): gram-schmidt-steps, "Gram–Schmidt step by step" (PLAN.md, Chapter 07). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: Gram–Schmidt step by step
 
-The video for this lesson is in preparation.
+{% include reel.html src="gram-schmidt-steps.mp4" caption="a₁ = (1; 1; 0), a₂ = (1; 0; 1), a₃ = (0; 1; 1). Scale a₁ to get q₁; remove from a₂ its shadow on q₁ and scale, giving q₂; remove from a₃ its shadows on q₁ and q₂ and scale, giving q₃. The subtracted coefficients and the residual lengths fill the upper-triangular R: A = QR. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 

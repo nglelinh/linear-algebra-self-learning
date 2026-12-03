@@ -105,9 +105,9 @@ Trong $C[-\pi, \pi]$, các hàm $1, \cos x, \sin x, \cos 2x, \sin 2x, \dots$ đ�
 
 {% include interactive-frame.html path="interactives/chapter07/gram_schmidt.html" title="Minh hoạ: Gram–Schmidt từng bước" description="Bấm ▶ để trừ hình chiếu và chuẩn hoá từng vectơ; bảng eᵢ·eⱼ kiểm tra tính trực chuẩn." height="760px" %}
 
-<!-- TODO(reel): gram-schmidt-steps, "Gram–Schmidt từng bước" (PLAN.md, Chương 07). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Gram–Schmidt từng bước
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="gram-schmidt-steps.mp4" caption="a₁ = (1; 1; 0), a₂ = (1; 0; 1), a₃ = (0; 1; 1). Co a₁ được q₁; bỏ khỏi a₂ bóng của nó trên q₁ rồi co, được q₂; bỏ khỏi a₃ bóng trên q₁ và q₂ rồi co, được q₃. Các hệ số vừa trừ và độ dài phần dư xếp thành R tam giác trên: A = QR. Bản im lặng." %}
 
 ## Bài tập
 
