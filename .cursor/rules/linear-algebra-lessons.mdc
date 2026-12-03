@@ -2,7 +2,7 @@
 alwaysApply: true
 ---
 
-Viết bài giảng Đại số tuyến tính cho sinh viên đại học Việt Nam (mức IUH), song ngữ Việt – Anh.
+Viết bài giảng Đại số tuyến tính cho sinh viên đại học Việt Nam, song ngữ Việt – Anh.
 
 Văn phong: tiếng Việt tự nhiên, trực tiếp, đúng thuật ngữ toán học; không văn hoa, không quảng cáo.
 Mỗi bài: mục tiêu, động lực ngắn, định nghĩa, định lý, chứng minh, ví dụ tính tay có số liệu đã kiểm tra bằng SymPy/NumPy, Minh hoạ, bài tập.

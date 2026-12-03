@@ -1,6 +1,6 @@
 # Kế hoạch khoá Đại số tuyến tính
 
-Kho: `nglelinh/linear-algebra-self-learning`. Khoá học song ngữ Việt – Anh cho sinh viên đại học (mức IUH). Tệp này là kế hoạch, chưa có nội dung bài giảng.
+Kho: `nglelinh/linear-algebra-self-learning`. Khoá học song ngữ Việt – Anh cho sinh viên đại học. Tệp này là kế hoạch, chưa có nội dung bài giảng.
 
 ## 1. Mục tiêu và đối tượng
 
@@ -679,7 +679,7 @@ Làm theo quy trình của các khoá khác: phát hành bản im lặng trướ
 
 | Khoá | Chỗ liên quan trong Đại số tuyến tính | Gợi ý liên kết |
 |---|---|---|
-| Tối ưu (`Optimization`, baseurl `/optimization-for-data-science-iuh-2025`) | Chương 07–08 (hình chiếu, bình phương tối thiểu), Chương 10 (xác định dương, Rayleigh), Chương 09 (tốc độ hội tụ Gradient Descent) | Chương 00 (ôn đại số tuyến tính), Chương 02–03 (tập lồi, hàm lồi), Chương 05 (Bình phương tối thiểu, Quy hoạch tuyến tính), Chương 06 (Gradient Descent) |
+| Tối ưu (`Optimization`) | Chương 07–08 (hình chiếu, bình phương tối thiểu), Chương 10 (xác định dương, Rayleigh), Chương 09 (tốc độ hội tụ Gradient Descent) | Chương 00 (ôn đại số tuyến tính), Chương 02–03 (tập lồi, hàm lồi), Chương 05 (Bình phương tối thiểu, Quy hoạch tuyến tính), Chương 06 (Gradient Descent) |
 | Học sâu (`deep-learning-self-learning`) | Chương 03, 09, 11, 14 | Chương 00 (toán cơ bản), 02 (cơ sở mạng nơ-ron), 03, 05, 07, 12, 13, 17, 22 |
 | Xác suất và Thống kê (`probability-and-statistics-self-learning`) | Chương 08, 10, 11, 13 | Chương 03 (Xác suất), 04 (Phân phối), 07 (Hồi quy) |
 | Giải tích (`calculus-self-learning`, kế hoạch đang được dựng riêng) | Chương 01, 03, 04, 06, 10, 12 | Gradient, Jacobi, Hessian, Taylor nhiều biến, đổi biến tích phân bội; chốt mã bài sau khi kế hoạch Giải tích xong |
@@ -702,7 +702,7 @@ Mỗi bài đi theo một vòng: (1) bài tiếng Việt, (2) Minh hoạ, (3) b�
 
 ## 10. Câu hỏi cần giảng viên xác nhận
 
-- Thứ tự các chương có khớp với đề cương môn Đại số tuyến tính đang dạy tại IUH không (ví dụ ma trận và định thức trước hay sau hệ phương trình)?
+- Thứ tự các chương đã ổn chưa (ví dụ ma trận và định thức trước hay sau hệ phương trình)?
 - Có giữ Chương 00 (ôn tập, công cụ) và các bài tùy chọn (8 bài) không, hay cắt bớt để khoá gọn hơn?
 - Phần Minh hoạ xây mới dùng bộ Svelte 5 + D3 của khoá Toán rời rạc (`explainers/`) hay viết HTML đơn như các trang `interactive_math`?
 - Liên kết sang khoá Giải tích: đợi kế hoạch của `calculus-self-learning` rồi chốt mã bài.
