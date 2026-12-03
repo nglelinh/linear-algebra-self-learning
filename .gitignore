@@ -64,3 +64,10 @@ yarn-error.log*
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Manim reels (render output)
+manim/reels/media/
+manim/reels/_parts/
+
+# Explainers (Svelte) build tooling
+explainers/node_modules/

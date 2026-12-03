@@ -3,51 +3,17 @@ layout: post
 title: introduction
 order: 3
 chapter: home
-owner: Your Name
+owner: Nguyen Le Linh
 ---
 
-# Welcome to [Your Course Name]
+# Tự học Đại số tuyến tính
 
-This course provides comprehensive coverage of [your subject area]. Whether you're a beginner or looking to deepen your knowledge, this course will guide you through the essential concepts and practical applications.
+Khoá học dành cho sinh viên đại học năm thứ nhất và thứ hai các ngành kỹ thuật, công nghệ thông tin và khoa học dữ liệu. Nội dung đi từ vectơ và hệ phương trình tuyến tính đến trị riêng, phân rã giá trị kỳ dị (SVD) và ứng dụng trong đồ hoạ máy tính, chuỗi Markov và học máy.
 
-## What You'll Learn
+## Cách học
 
-Throughout this course, you will:
+Mỗi bài có định nghĩa, định lý, chứng minh và ví dụ tính tay. Những chỗ khó hình dung đều có một **Minh hoạ** tương tác để thay đổi số liệu và quan sát kết quả, và nhiều bài có video ngắn dạng reel giải thích bằng hình động. Cuối mỗi chương có bài tập theo ba mức: cơ bản, vận dụng, nâng cao.
 
-- Gain a solid understanding of fundamental concepts in [your subject]
-- Learn practical techniques and methodologies
-- Apply theoretical knowledge to real-world problems
-- Develop critical thinking and problem-solving skills
+## Cần biết trước
 
-## Course Structure
-
-The course is organized into chapters, each focusing on a specific topic. You can navigate through the content using the sidebar menu. Each chapter includes:
-
-- **Theoretical explanations** with clear examples
-- **Mathematical formulations** (where applicable)
-- **Practical exercises** to reinforce learning
-- **Real-world applications** and case studies
-
-## Prerequisites
-
-To get the most out of this course, you should have:
-
-- Basic knowledge of [prerequisite 1]
-- Familiarity with [prerequisite 2]
-- [Any other prerequisites]
-
-## How to Use This Course
-
-1. Start with Chapter 0 for an overview
-2. Progress through chapters sequentially or jump to topics of interest
-3. Complete exercises to test your understanding
-4. Refer to the reference materials for deeper exploration
-
-## Support and Feedback
-
-If you have questions or feedback, please:
-- Open an issue on our [GitHub repository](https://github.com/your-username/your-repo-name)
-- Contact the instructor (see Authors page)
-- Join our community discussions
-
-Let's begin your learning journey!
+Đại số trung học phổ thông (hệ phương trình bậc nhất, lượng giác cơ bản) và ký hiệu tập hợp, hàm số. Một số bài ở Chương 09 đến 11 dùng đạo hàm và tích phân cơ bản.

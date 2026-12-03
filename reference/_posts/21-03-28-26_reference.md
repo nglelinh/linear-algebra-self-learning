@@ -3,38 +3,21 @@ layout: post
 title: "reference"
 chapter: "26"
 order: 1
-owner: "Your Name"
+owner: "Nguyen Le Linh"
+lang: vi
 ---
 
-# References and Resources
+# Tài liệu tham khảo
 
-This page contains references and resources for the course. Add your own references as needed.
+## Giáo trình
 
-## Textbooks
+1. Gilbert Strang, *Introduction to Linear Algebra*, 5th ed., Wellesley–Cambridge Press.
+2. David C. Lay, Steven R. Lay, Judi J. McDonald, *Linear Algebra and Its Applications*, Pearson.
+3. Sheldon Axler, *Linear Algebra Done Right*, Springer.
+4. Stephen Boyd, Lieven Vandenberghe, *Introduction to Applied Linear Algebra*, Cambridge University Press.
+5. Lloyd N. Trefethen, David Bau III, *Numerical Linear Algebra*, SIAM.
 
-1. Author, A. (Year). *[Book Title](https://example.com)*. Publisher.
-2. Author, B. (Year). *[Another Book Title](https://example.com)*. Publisher.
+## Video
 
-## Online Courses and Lectures
-
-3. Instructor, C. (Year). *[Course Title](https://example.com)*.
-4. University. *[Lecture Series](https://example.com)*.
-
-## Papers and Articles
-
-5. Author, D. et al. (Year). *[Paper Title](https://example.com)*. Journal Name, Vol. X, pp. XXX-XXX.
-6. Author, E. (Year). *[Article Title](https://example.com)*.
-
-## Online Resources
-
-7. Wikipedia. *[Topic Name](https://en.wikipedia.org/wiki/Topic)*.
-8. Documentation. *[Tool/Library Name](https://example.com)*.
-
-## Additional Materials
-
-9. Author, F. (Year). *[Tutorial/Guide Title](https://example.com)*.
-10. Organization. *[Resource Name](https://example.com)*.
-
----
-
-**Note**: Replace these placeholder references with actual references relevant to your course content.
+6. Grant Sanderson (3Blue1Brown), *Essence of linear algebra* (tiếng Anh).
+7. Gilbert Strang, *18.06 Linear Algebra*, MIT OpenCourseWare (tiếng Anh).

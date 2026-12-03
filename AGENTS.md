@@ -2,7 +2,7 @@
 
 ## Project
 
-Jekyll 4.3 multilingual course template (English/Vietnamese). Built on the Lanyon theme, deployed to GitHub Pages via GitHub Actions. Uses custom Jekyll plugins for language switching and URL redirects.
+Jekyll 4.3 multilingual course: **Đại số tuyến tính / Linear Algebra Self-Learning** (Vietnamese/English). Planned in `PLAN.md`; lessons are written chapter by chapter. Built on the Lanyon theme, deployed to GitHub Pages via GitHub Actions. Uses custom Jekyll plugins for language switching and URL redirects.
 
 ## Commands
 
@@ -45,17 +45,13 @@ After changing `_config.yml`, restart Jekyll.
 
 ## Configuration
 
-Edit `_config.yml` before first use:
+`_config.yml` is already set (title, description, baseurl `/linear-algebra-self-learning`). If you change it:
 
 - `title`, `description`, `url`, `baseurl`, `imgurl` — site identity and asset paths
 - `languages` / `default_lang` — `["en", "vi"]`, default `"en"`
 - `t.en.*` / `t.vi.*` — UI translation strings (`home`, `chapters`, `required`, `optional`, `switch_language`, etc.)
 - `author.name` / `author.email` — instructor contact
 
-Also update:
-
-- `_layouts/default.html` line 24 — GitHub repo link (`your-username/your-repo-name`)
-- `AUTHORS.md` — instructor bio
 
 ## Content Structure
 
@@ -181,3 +177,13 @@ See `.cursor/rules/` when authoring course content:
 - `SETUP.md` — First-time setup checklist
 - `CONTRIBUTING.md` — Contribution workflow and content format
 - `README.md` — Feature overview (some sections reference plugins not present in repo, e.g. `search_generator.rb`)
+## Course conventions
+
+See `PLAN.md` section 3 and `.cursor/rules/linear-algebra-lessons.mdc`. In short:
+
+- Blocks: `textbook-definition`, `textbook-theorem`, `textbook-lemma`, `textbook-proof` (proofs end with ∎), `markdown="1"`.
+- Subsections numbered `1.`, `2.` without the lesson prefix.
+- Math: `$...$` in HTML blocks, `$$...$$` in markdown; MathJax inline `$` is enabled in `_includes/head.html`.
+- Interactive tools are labelled "Minh hoạ" and embedded with `{% include interactive-frame.html %}` (files in `interactives/chapterCC/`).
+- Reels: `manim/reels/` (render only on the course author's Mac), output in `public/videos/reels/`.
+- Never commit student data. Never use ports 4000/4001 for a throwaway server.

@@ -1,0 +1,16 @@
+# Reel Manim cho khoá Đại số tuyến tính (1080x1920, 30 fps, nền tối)
+
+Nguồn của các mục `### Video ngắn` trong bài học. Video nằm ở `public/videos/reels/<slug>_vi.mp4`.
+Chỉ render trên máy dựng của Linh (môi trường `~/teaching/.venv-manim`, Manim CE 0.22). Máy không có `dvisvgm`/LaTeX và không có
+font DejaVu: mọi chữ dùng `Text` với Arial / Times New Roman, không dùng `MathTex`.
+
+- `common.py`: cấu hình 9x16 đơn vị, màu và hàm tiện ích (từ skill `course-manim-reel`).
+- `fx_glow.py`: bút phát sáng, vệt sao chổi, chớp đồng bộ (bản của khoá Tô-pô, đã sửa `format=gbrp` cho bloom).
+- Cảnh 3D (không gian cột, hình chiếu, khối lập phương): sao chép `fx3d.py` từ `topology-self-learning/manim/reels/` khi bắt đầu làm.
+
+Danh sách reel đề xuất nằm trong `PLAN.md` mục 7. Mọi số trong cảnh tính bằng NumPy và `assert`; bản đầu im lặng,
+lời dẫn lưu trong `vo_scripts_<tên>.py`.
+
+| scene file | class | slug | bài |
+|---|---|---|---|
+| (chưa có) | | | |
