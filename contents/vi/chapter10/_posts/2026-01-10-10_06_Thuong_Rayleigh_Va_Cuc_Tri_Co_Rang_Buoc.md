@@ -75,9 +75,7 @@ Thương Rayleigh còn là công cụ ước lượng trị riêng: nếu $x$ g�
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): chưa có trang riêng cho bài 6 trong PLAN.md (Chương 10); có thể dùng lại trang dạng toàn phương 2×2 của bài 3, 4 (vẽ x trên đường tròn đơn vị và giá trị xᵀAx); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=ray" title="Minh hoạ: Thương Rayleigh trên đường tròn đơn vị" description="Kéo x trên đường tròn, xem R(x) nằm giữa hai trị riêng" height="640px" %}
 
 ## Bài tập
 

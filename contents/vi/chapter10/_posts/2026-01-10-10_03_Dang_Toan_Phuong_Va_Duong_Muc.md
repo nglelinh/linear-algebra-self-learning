@@ -78,11 +78,11 @@ Gần điểm cực tiểu $x^\ast$ của hàm trơn $f$, khai triển Taylor b�
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới trang dạng toàn phương 2×2 (đường mức, trục chính, nút bật mặt 3D) cho bài 3, 4; dùng lại calculus/level_curves.html (đường mức và cảnh quan hàm mất mát) như liên hệ với Hessian (PLAN.md, Chương 10); kiểm tra không gọi polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=level" title="Minh hoạ: Dạng toàn phương và đường mức" description="Kéo a, b, c để xem đường mức và trục chính" height="640px" %}
 
 <!-- TODO(reel): quadratic-form-ellipse, "Elip, hyperbol và hướng chính của dạng toàn phương" (PLAN.md, Chương 10). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

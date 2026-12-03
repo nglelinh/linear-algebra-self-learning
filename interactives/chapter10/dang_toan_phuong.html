@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Dạng toàn phương 2 × 2</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+<style>#c3wrap{display:none}</style>
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Dạng toàn phương q(x) = xᵀAx = a·x₁² + 2b·x₁x₂ + c·x₂²</p>
+  <p class="la-sub">Kéo các thanh a, b, c. Màu cho giá trị q (đỏ dương, xanh âm), đường cong là các đường mức q = hằng số.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-tabs" id="tabs"><button data-mode="level">Đường mức</button><button data-mode="def">Phân loại</button><button data-mode="sylv">Sylvester, Cholesky</button><button data-mode="ray">Thương Rayleigh</button></div>
+      <div class="la-row"><label>a</label><input type="range" id="a" min="-3" max="3" step="0.1" value="2"><output id="a-o"></output></div>
+      <div class="la-row"><label>b</label><input type="range" id="b" min="-3" max="3" step="0.1" value="0.8"><output id="b-o"></output></div>
+      <div class="la-row"><label>c</label><input type="range" id="c" min="-3" max="3" step="0.1" value="1"><output id="c-o"></output></div>
+      <div class="la-row"><select id="preset"><option value="">— ví dụ —</option><option value="bowl">Cái bát (xác định dương)</option><option value="cap">Úp ngược (xác định âm)</option><option value="saddle">Yên ngựa (không xác định)</option><option value="trough">Máng (nửa xác định)</option></select></div>
+      <div class="la-row"><label><input type="checkbox" id="s3"> Hiện mặt z = q(x) (3D)</label></div>
+      <div class="la-readout" id="out"></div>
+      <div class="la-note" id="note"></div>
+    </div>
+    <div class="la-stage"><canvas id="cv"></canvas><div id="c3wrap"><canvas id="c3"></canvas></div></div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C; let a = 2, b = 0.8, c = 1, mode = 'level', th = 0.6;
+  const q = (x, y) => a * x * x + 2 * b * x * y + c * y * y;
+  function eig() { const tr = a + c, d = a * c - b * b, s = Math.sqrt(tr * tr / 4 - d), l1 = tr / 2 + s, l2 = tr / 2 - s; let v1 = Math.abs(b) > 1e-12 ? [b, l1 - a] : (a >= c ? [1, 0] : [0, 1]); v1 = LA.scale(1 / LA.norm(v1), v1); return { l1, l2, v1, v2: [-v1[1], v1[0]], d, tr }; }
+  const P = new LA.Plane(document.getElementById('cv'), { range: 3, snap: 0, onDraw: draw });
+  P.handle(() => [Math.cos(th), Math.sin(th)], p => { th = Math.atan2(p[1], p[0]); update(); }, C.ink, () => mode === 'ray');
+  let img = null;
+  function heat(P) {
+    const W = Math.ceil(P.w / 3), H = Math.ceil(P.h / 3), off = document.createElement('canvas'); off.width = W; off.height = H; const g = off.getContext('2d'), id = g.createImageData(W, H);
+    let mx = 0; for (let i = 0; i < W; i++) for (let j = 0; j < H; j++) { const [x, y] = P.inv(i * 3, j * 3); mx = Math.max(mx, Math.abs(q(x, y))); }
+    for (let i = 0; i < W; i++) for (let j = 0; j < H; j++) { const [x, y] = P.inv(i * 3, j * 3), v = q(x, y) / (mx || 1), k = 4 * (j * W + i), t = Math.min(1, Math.abs(v)) ** 0.6; if (v >= 0) { id.data[k] = 255; id.data[k + 1] = 255 - 120 * t; id.data[k + 2] = 255 - 150 * t; } else { id.data[k] = 255 - 150 * t; id.data[k + 1] = 255 - 90 * t; id.data[k + 2] = 255; } id.data[k + 3] = 255; }
+    g.putImageData(id, 0, 0); P.ctx.save(); P.ctx.imageSmoothingEnabled = true; P.ctx.drawImage(off, 0, 0, W * 3, H * 3); P.ctx.restore();
+  }
+  function contour(P, level, col, w) {
+    const N = 90, x0 = P.xmin(), x1 = P.xmax(), y0 = P.ymin(), y1 = P.ymax(), dx = (x1 - x0) / N, dy = (y1 - y0) / N, g = P.ctx; g.save(); g.strokeStyle = col; g.lineWidth = w; g.beginPath();
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      const X = x0 + i * dx, Y = y0 + j * dy, v = [q(X, Y) - level, q(X + dx, Y) - level, q(X + dx, Y + dy) - level, q(X, Y + dy) - level], P4 = [[X, Y], [X + dx, Y], [X + dx, Y + dy], [X, Y + dy]], pts = [];
+      for (let e = 0; e < 4; e++) { const s = v[e], t = v[(e + 1) % 4]; if ((s > 0) !== (t > 0)) { const r = s / (s - t), A = P4[e], B = P4[(e + 1) % 4]; pts.push([A[0] + r * (B[0] - A[0]), A[1] + r * (B[1] - A[1])]); } }
+      if (pts.length >= 2) { g.moveTo(P.X(pts[0][0]), P.Y(pts[0][1])); g.lineTo(P.X(pts[1][0]), P.Y(pts[1][1])); } if (pts.length === 4) { g.moveTo(P.X(pts[2][0]), P.Y(pts[2][1])); g.lineTo(P.X(pts[3][0]), P.Y(pts[3][1])); }
+    } g.stroke(); g.restore();
+  }
+  function draw(P) {
+    heat(P); P.ctx.globalAlpha = 0.6; P.grid(1); P.ctx.globalAlpha = 1; const E = eig();
+    [-4, -2, -1, -0.5, 0.5, 1, 2, 4].forEach(k => contour(P, k, k > 0 ? 'rgba(160,40,20,.75)' : 'rgba(30,70,170,.75)', k === 1 || k === -1 ? 2.4 : 1.1));
+    P.line([0, 0], E.v1, 'rgba(0,0,0,.55)', 1.5, [7, 5]); P.line([0, 0], E.v2, 'rgba(0,0,0,.55)', 1.5, [7, 5]);
+    P.arrow([0, 0], E.v1, C.u, 'v₁ (λ₁)', 2.6); P.arrow([0, 0], E.v2, C.v, 'v₂ (λ₂)', 2.6);
+    if (mode === 'ray') { P.arrow([0, 0], [Math.cos(th), Math.sin(th)], C.ink, 'x', 2.4); const g = P.ctx; g.save(); g.strokeStyle = C.ink; g.setLineDash([3, 3]); g.beginPath(); g.arc(P.X(0), P.Y(0), P.s, 0, 7); g.stroke(); g.restore(); }
+  }
+  const V3 = new LA.View3D(document.getElementById('c3'), { range: 2.6, aspect: 0.7, onDraw: d3 });
+  function d3(V) {
+    V.axes(2); const n = 16, L = 2, z = (x, y) => LA.clamp(q(x, y) / 3, -3, 3);
+    for (let i = 0; i <= n; i++) { const t = -L + 2 * L * i / n; let prev = null, prev2 = null; for (let j = 0; j <= n; j++) { const s = -L + 2 * L * j / n, p = [t, s, z(t, s)], p2 = [s, t, z(s, t)]; if (prev) { V.seg(prev, p, p[2] >= 0 ? 'rgba(200,60,30,.6)' : 'rgba(40,90,200,.6)', 1); V.seg(prev2, p2, p2[2] >= 0 ? 'rgba(200,60,30,.6)' : 'rgba(40,90,200,.6)', 1); } prev = p; prev2 = p2; } }
+  }
+  const notes = {
+    level: '<p>Đổi sang toạ độ theo các vectơ riêng (nét đứt) thì q = λ₁y₁² + λ₂y₂²: không còn số hạng chéo. Các vectơ riêng là <b>trục chính</b> của đường mức. Với λ₁, λ₂ cùng dấu, đường mức q = 1 là elip có bán trục 1/√λ₁ và 1/√λ₂; khác dấu thì là hyperbol.</p>',
+    def: '<p>Dấu của các trị riêng quyết định loại: cả hai dương → xác định dương (cái bát, q &gt; 0 mọi x ≠ 0); cả hai âm → xác định âm; trái dấu → không xác định (yên ngựa); có một trị riêng bằng 0 → nửa xác định (máng). Bật hình 3D để xem mặt z = q(x).</p>',
+    sylv: '<p>Tiêu chuẩn Sylvester: A xác định dương ⇔ các định thức con chính đầu đều dương: a &gt; 0 và ac − b² &gt; 0. Khi đó A = LLᵀ (phân rã Cholesky) với L tam giác dưới, đường chéo dương.</p>',
+    ray: '<p>Kéo điểm x trên đường tròn đơn vị. Thương Rayleigh R(x) = xᵀAx / xᵀx đạt lớn nhất λ₁ khi x là v₁ và nhỏ nhất λ₂ khi x là v₂. Đây là bài toán cực trị của q với ràng buộc ‖x‖ = 1.</p>'
+  };
+  function update() {
+    const E = eig(), f = x => LA.f(x, 3); let h = 'A = [' + LA.f(a) + ' ' + LA.f(b) + '; ' + LA.f(b) + ' ' + LA.f(c) + ']<br>λ₁ = ' + f(E.l1) + ', λ₂ = ' + f(E.l2) + '<br>q = ' + f(E.l1) + '·y₁² ' + (E.l2 < 0 ? '− ' + f(-E.l2) : '+ ' + f(E.l2)) + '·y₂² (toạ độ theo v₁, v₂)';
+    const cls = E.l2 > 1e-9 ? 'xác định dương' : E.l1 < -1e-9 ? 'xác định âm' : (E.l1 > 1e-9 && E.l2 < -1e-9) ? 'không xác định (yên ngựa)' : (Math.abs(E.l1) < 1e-9 && Math.abs(E.l2) < 1e-9) ? 'bằng 0' : E.l1 > 1e-9 ? 'nửa xác định dương' : 'nửa xác định âm';
+    h += '<br><b>A ' + cls + '</b>';
+    if (mode === 'level' && E.l2 > 1e-9) h += '<br>đường mức q = 1: elip, bán trục ' + f(1 / Math.sqrt(E.l1)) + ' và ' + f(1 / Math.sqrt(E.l2));
+    if (mode === 'sylv') { const d1 = a, d2 = a * c - b * b; h += '<br>Δ₁ = a = ' + LA.f(d1) + (d1 > 0 ? ' &gt; 0 ✓' : ' ✗') + '<br>Δ₂ = ac − b² = ' + LA.f(d2) + (d2 > 0 ? ' &gt; 0 ✓' : ' ✗'); if (d1 > 0 && d2 > 0) { const l11 = Math.sqrt(a), l21 = b / l11, l22 = Math.sqrt(c - l21 * l21); h += '<br><span class="la-ok">Cholesky</span>: L = [' + f(l11) + ' 0; ' + f(l21) + ' ' + f(l22) + ']<br>kiểm tra LLᵀ = [' + f(l11 * l11) + ' ' + f(l11 * l21) + '; ' + f(l21 * l11) + ' ' + f(l21 * l21 + l22 * l22) + ']'; } else h += '<br><span class="la-bad">Không xác định dương: không có phân rã Cholesky</span>'; }
+    if (mode === 'ray') { const x = [Math.cos(th), Math.sin(th)], R = q(x[0], x[1]); h += '<br>x = ' + LA.vec(x, 3) + '<br><b>R(x)</b> = ' + f(R) + '<br>λ₂ = ' + f(E.l2) + ' ≤ R(x) ≤ λ₁ = ' + f(E.l1); }
+    document.getElementById('out').innerHTML = h; P.draw(); if (document.getElementById('s3').checked) V3.draw();
+  }
+  const sa = LA.slider('a', v => { a = v; update(); }), sb = LA.slider('b', v => { b = v; update(); }), sc = LA.slider('c', v => { c = v; update(); });
+  const pre = { bowl: [2, 0.8, 1], cap: [-1.5, 0.5, -1], saddle: [1, 1.5, -0.5], trough: [1, 1, 1] };
+  function setABC(p) { [a, b, c] = p; [[sa, 'a'], [sb, 'b'], [sc, 'c']].forEach(([s, id], i) => { s.value = p[i]; document.getElementById(id + '-o').textContent = LA.f(p[i]); }); update(); }
+  document.getElementById('preset').onchange = e => { const p = pre[e.target.value]; if (p) setABC(p); };
+  document.getElementById('s3').onchange = e => { document.getElementById('c3wrap').style.display = e.target.checked ? 'block' : 'none'; V3.resize(); update(); };
+  const qp = LA.param('preset'); if (qp && pre[qp]) setABC(pre[qp]);
+  LA.tabs(document.getElementById('tabs'), LA.param('mode', 'level'), m => { mode = m; if (m === 'def' && !document.getElementById('s3').checked) { document.getElementById('s3').checked = true; document.getElementById('c3wrap').style.display = 'block'; V3.resize(); } document.getElementById('note').innerHTML = notes[m]; update(); });
+})();
+</script>
+</body>
+</html>

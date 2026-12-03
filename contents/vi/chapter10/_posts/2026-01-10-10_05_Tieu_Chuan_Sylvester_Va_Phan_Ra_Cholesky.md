@@ -102,9 +102,7 @@ print(np.cov(x).round(1))              # xấp xỉ Sigma
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): chưa có trang riêng cho bài 5 trong PLAN.md (Chương 10); có thể dùng lại trang dạng toàn phương 2×2 của bài 3, 4; kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=sylv" title="Minh hoạ: Tiêu chuẩn Sylvester và Cholesky" description="Kiểm tra định thức con chính và tính L với A = LLᵀ" height="640px" %}
 
 ## Bài tập
 

@@ -80,9 +80,7 @@ Trong tối ưu, một hàm có Hessian xác định dương ở mọi nơi là 
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới trang dạng toàn phương 2×2 (đường mức, trục chính, nút bật mặt 3D: bát, yên ngựa, máng) cho bài 3, 4; dùng lại calculus/level_curves.html như liên hệ với Hessian (PLAN.md, Chương 10); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=def&preset=saddle" title="Minh hoạ: Phân loại dạng toàn phương" description="Bát, yên ngựa hay máng: xem dấu của trị riêng và mặt 3D" height="900px" %}
 
 ## Bài tập
 

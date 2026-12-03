@@ -102,9 +102,7 @@ print(np.cov(x).round(1))              # approximately Sigma
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): PLAN.md (Chapter 10) lists no dedicated page for lesson 5; the 2×2 quadratic form page of lessons 3, 4 could be reused; check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=sylv" title="Interactive: Sylvester criterion and Cholesky" description="Check leading minors and compute L with A = LLᵀ (Vietnamese UI)." height="640px" %}
 
 ## Exercises
 
