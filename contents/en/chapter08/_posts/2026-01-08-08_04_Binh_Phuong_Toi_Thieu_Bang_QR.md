@@ -75,9 +75,7 @@ In navigation for self-driving cars or aircraft, data arrives continuously and t
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): PLAN.md (Chapter 08) lists no interactive page for lesson 4; if one is built (normal equations vs QR as the polynomial degree grows), check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=qr" title="Interactive: normal equations versus QR" description="Round to few digits and raise the degree: the normal equations lose accuracy faster than QR because cond(AᵀA) = cond(A)² (Vietnamese UI)." height="680px" %}
 
 ## Exercises
 

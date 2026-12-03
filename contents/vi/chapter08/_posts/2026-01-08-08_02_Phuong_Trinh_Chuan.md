@@ -85,9 +85,7 @@ Một cảm biến nhiệt cho điện áp $v$ phụ thuộc gần tuyến tính
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): dùng lại optimization/least_squares_problems.html và machine-learning/linear_regression_demo.html cho bài 2 (PLAN.md, Chương 08); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=fit&deg=1" title="Minh hoạ: phương trình chuẩn" description="Kéo, thêm, bớt điểm: đường thẳng giải từ AᵀAx̂ = Aᵀb và tổng bình phương sai số." height="640px" %}
 
 ## Bài tập
 

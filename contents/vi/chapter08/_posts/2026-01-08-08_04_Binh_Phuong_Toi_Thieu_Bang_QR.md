@@ -75,9 +75,7 @@ Trong định vị ô tô tự lái hay máy bay, dữ liệu đến liên tục
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): chưa có trang Minh hoạ riêng cho bài 4 trong PLAN.md (Chương 08); nếu xây mới (so sánh phương trình chuẩn và QR theo bậc đa thức), kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=qr" title="Minh hoạ: phương trình chuẩn hay QR" description="Làm tròn ít chữ số và tăng bậc: phương trình chuẩn mất chính xác nhanh hơn QR vì cond(AᵀA) = cond(A)²." height="680px" %}
 
 ## Bài tập
 

@@ -85,11 +85,11 @@ Máy thu GPS đo khoảng cách đến bốn vệ tinh trở lên để tìm b�
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới góc nhìn hình chiếu trong không gian cột, đồng bộ với góc nhìn đường thẳng (bài 1; PLAN.md, Chương 08); kiểm tra không gọi polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=col" title="Minh hoạ: hình chiếu trong không gian cột và đường thẳng khớp" description="Kéo ba điểm: đường thẳng khớp (trái) và hình chiếu của b lên Col A trong ℝ³ (phải) thay đổi cùng nhau." height="640px" %}
 
 <!-- TODO(reel): least-squares-two-views, "Bình phương tối thiểu: đường thẳng và hình chiếu" (PLAN.md, Chương 08). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

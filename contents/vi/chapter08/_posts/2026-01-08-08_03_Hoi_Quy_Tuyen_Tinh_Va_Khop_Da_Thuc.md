@@ -80,9 +80,7 @@ Một kỹ sư đo độ giãn của lò xo dưới các khối lượng khác n
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): dùng lại machine-learning/linear_regression_demo.html (khớp đường thẳng, đa thức) cho bài 3 (PLAN.md, Chương 08); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=fit&deg=2" title="Minh hoạ: hồi quy tuyến tính và khớp đa thức" description="Đổi bậc đa thức để thấy sai số giảm và hiện tượng quá khớp." height="640px" %}
 
 ## Bài tập
 

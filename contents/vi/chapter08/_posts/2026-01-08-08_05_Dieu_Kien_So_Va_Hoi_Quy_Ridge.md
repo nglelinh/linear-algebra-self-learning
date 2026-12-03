@@ -94,9 +94,7 @@ Trong học máy, ridge (còn gọi là *suy giảm trọng số*, weight decay,
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): dùng lại machine-learning/linear_regression_demo.html (phần hồi quy ridge) và optimization/least_squares_problems.html cho bài 5 (PLAN.md, Chương 08); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=ridge" title="Minh hoạ: số điều kiện và hồi quy ridge" description="Tăng λ: đường cong mượt hơn, hệ số nhỏ lại và AᵀA + λI dễ giải hơn." height="680px" %}
 
 ## Bài tập
 

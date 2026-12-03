@@ -80,9 +80,7 @@ An engineer measures a spring's extension under different masses, fits a line, a
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): reuse machine-learning/linear_regression_demo.html (line and polynomial fits) for lesson 3 (PLAN.md, Chapter 08); check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=fit&deg=2" title="Interactive: linear regression and polynomial fitting" description="Change the polynomial degree to see the error drop and overfitting appear (Vietnamese UI)." height="640px" %}
 
 ## Exercises
 

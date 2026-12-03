@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Bình phương tối thiểu</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+<style>.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}.two>div{min-width:0}.cap{font-size:.85rem;font-weight:600;margin:2px 6px}@media (max-width:600px){.two{grid-template-columns:1fr}}#c3wrap{display:none}</style>
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Bình phương tối thiểu: khớp đường thẳng và đa thức</p>
+  <p class="la-sub">Kéo các điểm dữ liệu. Đường xanh lá làm tổng bình phương các sai số (đoạn đỏ) nhỏ nhất.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-tabs" id="tabs"><button data-mode="col">Góc nhìn không gian cột</button><button data-mode="fit">Khớp đa thức</button><button data-mode="qr">Phương trình chuẩn hay QR</button><button data-mode="ridge">Hồi quy ridge</button></div>
+      <div class="la-row" id="drow"><label>bậc</label><input type="range" id="deg" min="0" max="9" step="1" value="1"><output id="deg-o"></output></div>
+      <div class="la-row" id="lrow"><label>λ</label><input type="range" id="lam" min="-4" max="2" step="0.1" value="-1"><output id="lam-o"></output></div>
+      <div class="la-row" id="prow"><label>chữ số</label><input type="range" id="dig" min="3" max="12" step="1" value="4"><output id="dig-o"></output></div>
+      <div class="la-row" id="brow"><button class="la-btn" id="addp">Thêm điểm</button><button class="la-btn" id="delp">Bớt điểm</button><button class="la-btn" id="rnd">Dữ liệu ngẫu nhiên</button></div>
+      <div class="la-row" id="srow"><label><input type="checkbox" id="sq"> Vẽ các ô vuông sai số</label></div>
+      <div class="la-readout" id="out"></div>
+      <div class="la-note" id="note"></div>
+    </div>
+    <div class="la-stage">
+      <div class="two" id="twin"><div id="c2wrap"><div class="cap" id="cap2">Dữ liệu và đường khớp</div><canvas id="c2"></canvas></div><div id="c3wrap"><div class="cap">Trong ℝ³: b, Col A và hình chiếu</div><canvas id="c3"></canvas></div></div>
+    </div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C; let pts = [[-3, -1.5], [-2, -0.2], [-1, -0.8], [0, 0.6], [1, 0.9], [2, 2.2], [3, 1.6]], deg = 1, lam = 0.1, mode = 'fit', dig = 4;
+  const RD = x => (x === 0 || !isFinite(x) ? x : Number(x.toPrecision(dig)));
+  let pts3 = [[0, 1], [1, 2.5], [2, 2]];
+  const data = () => (mode === 'col' ? pts3 : pts);
+  function solve(M, v, fr) { const n = M.length, A = M.map((r, i) => r.concat([v[i]])), R = fr || (x => x); for (let c = 0; c < n; c++) { let p = c; for (let i = c; i < n; i++) if (Math.abs(A[i][c]) > Math.abs(A[p][c])) p = i; [A[c], A[p]] = [A[p], A[c]]; if (Math.abs(A[c][c]) < 1e-300) return null; for (let i = c + 1; i < n; i++) { const f = R(A[i][c] / A[c][c]); for (let j = c; j <= n; j++) A[i][j] = R(A[i][j] - R(f * A[c][j])); } } const x = new Array(n).fill(0); for (let i = n - 1; i >= 0; i--) { let s = A[i][n]; for (let j = i + 1; j < n; j++) s = R(s - R(A[i][j] * x[j])); x[i] = R(s / A[i][i]); } return x; }
+  const design = (P, d) => P.map(p => Array.from({ length: d + 1 }, (_, k) => Math.pow(p[0], k)));
+  function normalEq(P, d, l, fr) { const R = fr || (x => x), A = design(P, d).map(r => r.map(R)), n = d + 1, G = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => { let s = 0; A.forEach(r => s = R(s + R(r[i] * r[j]))); return s + (i === j ? (l || 0) : 0); })), h = Array.from({ length: n }, (_, i) => { let s = 0; A.forEach((r, k) => s = R(s + R(r[i] * P[k][1]))); return s; }); return solve(G, h, fr); }
+  function qrSolve(P, d, fr) { const R = fr || (x => x), A = design(P, d).map(r => r.map(R)), m = A.length, n = d + 1; if (m < n) return null; const Q = A.map(r => r.slice()), Rm = Array.from({ length: n }, () => new Array(n).fill(0));
+    for (let j = 0; j < n; j++) { for (let i = 0; i < j; i++) { let s = 0; for (let k = 0; k < m; k++) s = R(s + R(Q[k][i] * Q[k][j])); Rm[i][j] = s; for (let k = 0; k < m; k++) Q[k][j] = R(Q[k][j] - R(s * Q[k][i])); } let nn = 0; for (let k = 0; k < m; k++) nn = R(nn + R(Q[k][j] * Q[k][j])); nn = R(Math.sqrt(nn)); if (nn < 1e-300) return null; Rm[j][j] = nn; for (let k = 0; k < m; k++) Q[k][j] = R(Q[k][j] / nn); }
+    const y = Array.from({ length: n }, (_, i) => { let s = 0; for (let k = 0; k < m; k++) s = R(s + R(Q[k][i] * P[k][1])); return s; }), x = new Array(n).fill(0); for (let i = n - 1; i >= 0; i--) { let s = y[i]; for (let j = i + 1; j < n; j++) s = R(s - R(Rm[i][j] * x[j])); x[i] = R(s / Rm[i][i]); } return x; }
+  function eigSym(S) { const n = S.length, A = S.map(r => r.slice()); for (let it = 0; it < 100; it++) { let p = 0, q = 1, mx = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (Math.abs(A[i][j]) > mx) { mx = Math.abs(A[i][j]); p = i; q = j; } if (mx < 1e-14) break; const th = 0.5 * Math.atan2(2 * A[p][q], A[q][q] - A[p][p]), c = Math.cos(th), s = Math.sin(th); for (let k = 0; k < n; k++) { const a = A[k][p], b = A[k][q]; A[k][p] = c * a - s * b; A[k][q] = s * a + c * b; } for (let k = 0; k < n; k++) { const a = A[p][k], b = A[q][k]; A[p][k] = c * a - s * b; A[q][k] = s * a + c * b; } } return A.map((r, i) => r[i]); }
+  function cond(P, d) { const A = design(P, d), n = d + 1, G = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => A.reduce((s, r) => s + r[i] * r[j], 0))), e = eigSym(G).map(Math.abs); const mx = Math.max(...e), mn = Math.min(...e); return Math.sqrt(mx / Math.max(mn, 1e-300)); }
+  const evalp = (c, t) => c.reduce((s, x, k) => s + x * Math.pow(t, k), 0);
+  const P2 = new LA.Plane(document.getElementById('c2'), { range: 4, snap: 0.1, aspect: 0.8, onDraw: d2 });
+  const V3 = new LA.View3D(document.getElementById('c3'), { range: 3.8, aspect: 0.8, onDraw: d3 });
+  function setHandles() { P2.handles = []; data().forEach((p, i) => P2.handle(() => data()[i], q => { if (mode === 'col') data()[i][1] = q[1]; else data()[i] = q; update(); }, C.ink)); }
+  function fitCoef() { const P = data(), d = mode === 'col' ? 1 : Math.min(deg, P.length - 1); if (mode === 'qr') return qrSolve(P, d); return normalEq(P, d, mode === 'ridge' ? lam : 0); }
+  function curve(P, c, col, w, dash) { if (!c) return; const g = P.ctx; g.save(); g.strokeStyle = col; g.lineWidth = w; if (dash) g.setLineDash(dash); g.beginPath(); let first = true; for (let i = 0; i <= 300; i++) { const t = P.xmin() + (P.xmax() - P.xmin()) * i / 300, y = evalp(c, t); if (Math.abs(y) > 50) { first = true; continue; } first ? g.moveTo(P.X(t), P.Y(y)) : g.lineTo(P.X(t), P.Y(y)); first = false; } g.stroke(); g.restore(); }
+  function d2(P) {
+    P.grid(1); const c = fitCoef(), D = data();
+    const dd = Math.min(deg, D.length - 1);
+    if (mode === 'ridge') curve(P, normalEq(D, dd, 0), 'rgba(0,0,0,.35)', 1.5, [5, 4]);
+    if (mode === 'qr') { const fr = RD, ne = normalEq(D, dd, 0, fr); curve(P, ne, 'rgba(228,87,46,.8)', 2, [6, 4]); curve(P, qrSolve(D, dd, fr), 'rgba(23,166,115,.9)', 2.4); }
+    if (c) D.forEach(p => { const y = evalp(c, p[0]); P.seg(p, [p[0], y], C.u, 2); if (document.getElementById('sq').checked) { const e = p[1] - y; P.poly([p, [p[0] + Math.abs(e), p[1]], [p[0] + Math.abs(e), y], [p[0], y]], 'rgba(228,87,46,.12)'); } });
+    curve(P, c, C.w, 3);
+  }
+  function d3(V) {
+    V.axes(3); const D = pts3, a1 = [1, 1, 1], a2 = D.map(p => p[0]), b = D.map(p => p[1]), c = normalEq(D, 1, 0);
+    const e1 = LA.scale(1 / LA.norm(a1), a1); let e2 = LA.sub(a2, LA.scale(LA.dot(a2, e1), e1)); e2 = LA.scale(1 / LA.norm(e2), e2); const L = 3.4, Q = (s, t) => LA.add(LA.scale(s, e1), LA.scale(t, e2));
+    V.poly([Q(-L, -L), Q(L, -L), Q(L, L), Q(-L, L)], 'rgba(46,134,222,.13)', 'rgba(46,134,222,.5)');
+    V.arrow([0, 0, 0], a1, C.v, 'a₁ = (1;1;1)', 1.8); V.arrow([0, 0, 0], a2, '#1c5fa8', 'a₂ = t', 1.8);
+    const p = LA.add(LA.scale(c[0], a1), LA.scale(c[1], a2)); V.arrow([0, 0, 0], b, C.ink, 'b', 2.6); V.arrow([0, 0, 0], p, C.w, 'Ax̂', 3); V.seg(p, b, C.u, 2.5);
+  }
+  const notes = {
+    col: '<p>Ba điểm (tᵢ, yᵢ) với t = 0, 1, 2 thường không thẳng hàng, nên hệ Ax = b (A = [1 t], x = (c₀, c₁)) vô nghiệm: b nằm ngoài mặt phẳng Col A.</p><p>Nghiệm bình phương tối thiểu x̂ cho Ax̂ = hình chiếu của b lên Col A. Đoạn đỏ bên phải là vectơ sai số e = b − Ax̂ ⊥ Col A; độ dài của nó bằng căn của tổng bình phương ba đoạn đỏ bên trái. Kéo các điểm lên xuống để thấy hai hình thay đổi cùng nhau.</p>',
+    fit: '<p>Khớp đa thức bậc d: A có các cột 1, t, t², …, tᵈ và ta giải phương trình chuẩn AᵀA x̂ = Aᵀb. Bậc càng cao sai số trên dữ liệu càng nhỏ, nhưng đường cong có thể dao động mạnh giữa các điểm (quá khớp). Khi bậc ≥ số điểm − 1, đường cong đi qua mọi điểm.</p>',
+    qr: '<p>Đường xanh lá: giải bằng QR (Gram–Schmidt cải tiến). Đường đỏ nét đứt: giải phương trình chuẩn AᵀAx = Aᵀb, cả hai đều tính khi làm tròn mọi phép toán tới số chữ số chọn ở thanh trượt.</p><p>cond(AᵀA) = cond(A)², nên với bậc cao phương trình chuẩn mất gấp đôi số chữ số. Tăng bậc lên 6–9 để thấy đường đỏ lệch hẳn.</p>',
+    ridge: '<p>Ridge cộng λI vào AᵀA: (AᵀA + λI)x = Aᵀb. Ma trận này luôn khả nghịch và có số điều kiện nhỏ hơn. λ lớn kéo các hệ số về 0, làm đường cong mượt hơn; nét đứt xám là nghiệm khi λ = 0. Đặt bậc cao (ví dụ 8) rồi tăng λ.</p>'
+  };
+  function update() {
+    let h = ''; const D = data(), d = mode === 'col' ? 1 : Math.min(deg, D.length - 1), c = fitCoef(); if (d < deg && mode !== 'col') h += 'Chỉ có ' + D.length + ' điểm nên dùng bậc ' + d + '.<br>'; 
+    if (!c) h += '<span class="la-bad">Không giải được (AᵀA suy biến hoặc thiếu điểm).</span>';
+    else {
+      const sse = D.reduce((s, p) => s + (p[1] - evalp(c, p[0])) ** 2, 0);
+      h += '<b>Hệ số</b> (c₀, c₁, …) = (' + c.map(x => LA.f(x, 3)).join('; ') + ')<br>tổng bình phương sai số ‖e‖² = ' + LA.f(sse, 4) + '<br>‖e‖ = ' + LA.f(Math.sqrt(sse), 4);
+      if (mode === 'col') { const e = D.map(p => p[1] - evalp(c, p[0])); h += '<br>e = ' + LA.vec(e, 3) + '<br>e·a₁ = ' + LA.f(e[0] + e[1] + e[2], 4) + ', e·a₂ = ' + LA.f(e[1] + 2 * e[2], 4) + ' → e ⊥ Col A'; }
+      if (mode === 'fit' || mode === 'qr' || mode === 'ridge') h += '<br>cond(A) ≈ ' + LA.f(cond(D, d), 1) + ', cond(AᵀA) ≈ ' + LA.f(cond(D, d) ** 2, 0);
+      if (mode === 'qr') { const fr = RD, ne = normalEq(D, d, 0, fr), q = qrSolve(D, d, fr), ex = qrSolve(D, d), err = v => v ? Math.sqrt(v.reduce((s, x, i) => s + (x - ex[i]) ** 2, 0)) / Math.sqrt(ex.reduce((s, x) => s + x * x, 0)) : NaN; h += '<br>Làm tròn ' + dig + ' chữ số, sai số tương đối của hệ số:<br>• phương trình chuẩn: ' + err(ne).toExponential(1) + '<br>• QR: ' + err(q).toExponential(1); }
+      if (mode === 'ridge') h += '<br>λ = ' + LA.f(lam, 4) + ', ‖x‖ = ' + LA.f(LA.norm(c), 3) + ' (khi λ = 0: ' + LA.f(LA.norm(normalEq(D, d, 0) || [NaN]), 3) + ')';
+    }
+    document.getElementById('out').innerHTML = h; P2.draw(); if (mode === 'col') V3.draw();
+  }
+  LA.slider('dig', v => { dig = v; update(); }, v => v);
+  LA.slider('deg', v => { deg = v; update(); }, v => v);
+  LA.slider('lam', v => { lam = Math.pow(10, v); update(); }, v => LA.f(Math.pow(10, v), 4));
+  document.getElementById('sq').onchange = update;
+  document.getElementById('addp').onclick = () => { pts.push([Math.round((Math.random() * 7 - 3.5) * 10) / 10, Math.round((Math.random() * 4 - 2) * 10) / 10]); setHandles(); update(); };
+  document.getElementById('delp').onclick = () => { if (pts.length > 2) pts.pop(); setHandles(); update(); };
+  document.getElementById('rnd').onclick = () => { const a = Math.random() * 1.2 - 0.6, b = Math.random() - 0.5; pts = Array.from({ length: 9 }, (_, i) => { const t = -3.5 + i * 7 / 8; return [Math.round(t * 10) / 10, Math.round((b + a * t + 0.15 * t * t * (Math.random() - 0.3) + (Math.random() - 0.5)) * 10) / 10]; }); setHandles(); update(); };
+  const qd = +LA.param('deg', 0); if (qd) { deg = qd; document.getElementById('deg').value = qd; document.getElementById('deg-o').textContent = qd; }
+  LA.tabs(document.getElementById('tabs'), LA.param('mode', 'fit'), m => {
+    mode = m; const g = id => document.getElementById(id);
+    g('c3wrap').style.display = m === 'col' ? 'block' : 'none'; g('twin').style.gridTemplateColumns = m === 'col' ? '' : '1fr';
+    g('drow').style.display = m === 'col' ? 'none' : ''; g('lrow').style.display = m === 'ridge' ? '' : 'none'; g('prow').style.display = m === 'qr' ? '' : 'none'; g('brow').style.display = m === 'col' ? 'none' : '';
+    g('cap2').textContent = m === 'col' ? 'Ba điểm và đường thẳng khớp' : 'Dữ liệu và đường khớp';
+    if ((m === 'qr' || m === 'ridge') && pts.length < 12) { pts = Array.from({ length: 13 }, (_, i) => { const t = -3.6 + i * 0.6; return [Math.round(t * 10) / 10, Math.round((0.4 * t + Math.sin(t) + 0.5 * (Math.random() - 0.5)) * 10) / 10]; }); }
+    if (m === 'qr' && deg < 5 && !qd) { deg = 7; g('deg').value = 7; g('deg-o').textContent = 7; }
+    if (m === 'ridge' && deg < 5 && !qd) { deg = 8; g('deg').value = 8; g('deg-o').textContent = 8; }
+    g('note').innerHTML = notes[m]; setHandles(); P2.resize(); V3.resize(); update();
+  });
+})();
+</script>
+</body>
+</html>

@@ -85,9 +85,7 @@ A temperature sensor outputs a voltage $v$ that depends almost linearly on the t
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): reuse optimization/least_squares_problems.html and machine-learning/linear_regression_demo.html for lesson 2 (PLAN.md, Chapter 08); check that they do not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=fit&deg=1" title="Interactive: the normal equations" description="Drag, add or remove points: the line solved from AᵀAx̂ = Aᵀb and the sum of squared errors (Vietnamese UI)." height="640px" %}
 
 ## Exercises
 
