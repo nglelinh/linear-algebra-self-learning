@@ -94,9 +94,9 @@ Một cánh tay robot có nhiều khớp, mỗi khớp mang một hệ toạ đ�
 
 {% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=coords" title="Minh hoạ: toạ độ và đổi cơ sở trong ℝ²" description="Kéo b₁ = a, b₂ = b và điểm w; đọc toạ độ chính tắc và toạ độ theo cơ sở mới." height="640px" %}
 
-<!-- TODO(reel): change-of-basis, "Một điểm, hai bộ toạ độ" (PLAN.md, Chương 05). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Một điểm, hai bộ toạ độ
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="change-of-basis.mp4" caption="Điểm x đứng yên; theo e₁, e₂ nó là (3; 3), theo b₁, b₂ nó là (2; 1). Kéo vectơ cơ sở thì toạ độ đổi theo, còn x = B [x]_B và [x]_B = B⁻¹ x. Bản im lặng." %}
 
 ## Bài tập
 
