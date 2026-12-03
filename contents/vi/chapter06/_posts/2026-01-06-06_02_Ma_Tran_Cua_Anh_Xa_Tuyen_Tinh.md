@@ -1,0 +1,166 @@
+---
+layout: post
+title: "Ma trận của ánh xạ tuyến tính"
+chapter: '06'
+order: 2
+owner: Nguyen Le Linh
+lang: vi
+categories:
+- chapter06
+lesson_type: required
+excerpt: "Cột thứ j của ma trận là ảnh của vectơ cơ sở thứ j: ma trận chính tắc trên ℝⁿ và ma trận theo cặp cơ sở bất kỳ."
+---
+
+<div class="textbook-objectives" markdown="1">
+
+**Mục tiêu học tập.** Sau bài này, người học có thể:
+
+- viết ma trận chính tắc của một ánh xạ tuyến tính $\mathbb{R}^n \to \mathbb{R}^m$ từ ảnh của $e_1, \dots, e_n$;
+- viết ma trận của ánh xạ tuyến tính theo một cặp cơ sở bất kỳ;
+- dùng ma trận để tính ảnh của một vectơ;
+- đọc hình học của phép biến đổi từ các cột của ma trận.
+
+</div>
+
+## Ví dụ mở đầu
+
+Phép quay $60^\circ$ biến $e_1 = (1, 0)$ thành $(\cos 60^\circ, \sin 60^\circ) = (\tfrac12, \tfrac{\sqrt3}{2})$ và $e_2 = (0, 1)$ thành $(-\sin 60^\circ, \cos 60^\circ) = (-\tfrac{\sqrt3}{2}, \tfrac12)$. Một vectơ bất kỳ $(x, y) = x e_1 + y e_2$ đi tới $x T(e_1) + y T(e_2)$ (Bài 6.1). Viết dưới dạng ma trận:
+
+$$
+T(x, y) = \begin{bmatrix} 1/2 & -\sqrt3/2 \\ \sqrt3/2 & 1/2 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} .
+$$
+
+Hai cột của ma trận chính là hai vectơ ảnh $T(e_1)$, $T(e_2)$. Biết hai mũi tên đó đi đâu là biết cả lưới đi đâu.
+
+## Ma trận chính tắc
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 1 (Ma trận chính tắc).** Mọi ánh xạ tuyến tính $T : \mathbb{R}^n \to \mathbb{R}^m$ có dạng $T(x) = Ax$ với đúng một ma trận $A$ cỡ $m \times n$, là
+
+$$
+A = \big[\, T(e_1) \ \ T(e_2) \ \ \cdots \ \ T(e_n) \,\big] .
+$$
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Với $x = \sum x_j e_j$, $T(x) = \sum x_j T(e_j)$, và đây là $Ax$ theo cách nhìn "tổ hợp các cột" của Bài 3.2. Nếu $Bx = T(x)$ với mọi $x$ thì $Be_j = T(e_j)$, tức cột $j$ của $B$ trùng cột $j$ của $A$.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 1.** Phản xạ qua đường $y = x$ đổi chỗ hai toạ độ: $e_1 \mapsto e_2$, $e_2 \mapsto e_1$, nên ma trận là $F = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$. Phép "quay $60^\circ$ rồi phản xạ" có ma trận $FR$ (làm $R$ trước, nên $R$ đứng bên phải):
+
+$$
+FR = \begin{bmatrix} \sqrt3/2 & 1/2 \\ 1/2 & -\sqrt3/2 \end{bmatrix} .
+$$
+
+Định thức bằng $-1$: diện tích giữ nguyên, định hướng bị lật (Bài 4.5). Thực ra đây là phản xạ qua một đường thẳng khác (Bài 6.6).
+</div>
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 2.** Với $T$ ở Ví dụ 3 Bài 6.1 ($T(1, 1) = (2, 0, 1)$, $T(1, -1) = (0, 2, 1)$): $e_1 = \tfrac12[(1, 1) + (1, -1)]$ nên $T(e_1) = (1, 1, 1)$; $e_2 = \tfrac12[(1, 1) - (1, -1)]$ nên $T(e_2) = (1, -1, 0)$. Vậy
+
+$$
+A = \begin{bmatrix} 1 & 1 \\ 1 & -1 \\ 1 & 0 \end{bmatrix}, \qquad A \begin{bmatrix} 5 \\ 1 \end{bmatrix} = \begin{bmatrix} 6 \\ 4 \\ 5 \end{bmatrix},
+$$
+
+khớp với kết quả của Bài 6.1.
+</div>
+
+## Ma trận theo cặp cơ sở
+
+Với không gian bất kỳ, ta không có "toạ độ chuẩn", nên cần chọn cơ sở.
+
+<div class="textbook-definition" markdown="1">
+**Định nghĩa 1.** Cho $T : V \to W$ tuyến tính, $B = \{b_1, \dots, b_n\}$ là cơ sở của $V$ và $C$ là cơ sở của $W$. *Ma trận của $T$ theo $B$ và $C$* là
+
+$$
+[T]_{C \leftarrow B} = \big[\, [T(b_1)]_C \ \ \cdots \ \ [T(b_n)]_C \,\big] .
+$$
+</div>
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 2.** $[T(v)]_C = [T]_{C \leftarrow B}\, [v]_B$ với mọi $v \in V$.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Nếu $[v]_B = (c_1, \dots, c_n)$ thì $T(v) = \sum c_j T(b_j)$, nên theo Định lý 1 Bài 5.6, $[T(v)]_C = \sum c_j [T(b_j)]_C$, chính là tích ma trận - vectơ ở vế phải.
+</div>
+
+Sơ đồ: đi từ $v$ sang $T(v)$ trong không gian gốc tương ứng với đi từ $[v]_B$ sang $[T(v)]_C$ bằng phép nhân ma trận. Ma trận chuyển cơ sở của Bài 5.6 là trường hợp riêng: $P_{C \leftarrow B} = [\operatorname{id}]_{C \leftarrow B}$.
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 3.** $D : P_2 \to P_1$, $D(p) = p'$, với $B = \{1, x, x^2\}$, $C = \{1, x\}$. $D(1) = 0$, $D(x) = 1$, $D(x^2) = 2x$:
+
+$$
+[D]_{C \leftarrow B} = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \end{bmatrix} .
+$$
+
+Với $p = 5 - 3x + 4x^2$: $[D]\,(5, -3, 4) = (-3, 8)$, tức $p' = -3 + 8x$. Ma trận cỡ $2 \times 3$ vì $\dim P_1 = 2$, $\dim P_2 = 3$.
+</div>
+
+## Ứng dụng: đồ hoạ máy tính
+
+Một trò chơi 2D vẽ hàng nghìn đỉnh của nhân vật mỗi khung hình. Muốn xoay, phóng to hay lật nhân vật, chương trình không tính lại từng đỉnh bằng công thức hình học, mà nhân mọi đỉnh với một ma trận $2 \times 2$. Ghép nhiều phép (quay rồi phóng to rồi lật) chỉ là nhân các ma trận trước một lần, rồi áp dụng ma trận tích cho mọi đỉnh. Card đồ hoạ được thiết kế để làm đúng việc này cực nhanh. Định lý 1 đảm bảo mọi phép biến đổi tuyến tính đều đưa được về dạng này, chỉ cần biết ảnh của $e_1, e_2$.
+
+## Minh hoạ
+
+<!-- TODO(Minh hoạ): nhúng interactive_math/linear-algebra/matrix_transformations.html (các nút Identity, Scale, Rotation, Shear, Reflection, Custom) làm Minh hoạ chính cho bài 2 (PLAN.md, Chương 06); chép vào interactives/chapter06/, Việt hoá, kiểm tra không gọi polyfill.io. -->
+
+<!-- TODO(reel): basis-images-columns, "Ảnh của cơ sở cho ta các cột" (PLAN.md, Chương 06). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+
+Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+
+## Bài tập
+
+**Bài tập 1 (cơ bản).** Viết ma trận chính tắc của $T(x, y, z) = (x - 2z,\ 3y + z)$.
+
+<details>
+<summary>Đáp án</summary>
+
+$\begin{bmatrix} 1 & 0 & -2 \\ 0 & 3 & 1 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 2 (cơ bản).** Viết ma trận của phép quay $60^\circ$ rồi phản xạ qua đường $y = x$, và của phép phản xạ trước rồi quay. Hai ma trận có bằng nhau không?
+
+<details>
+<summary>Đáp án</summary>
+
+$FR = \begin{bmatrix} \sqrt3/2 & 1/2 \\ 1/2 & -\sqrt3/2 \end{bmatrix}$, $RF = \begin{bmatrix} -\sqrt3/2 & 1/2 \\ 1/2 & \sqrt3/2 \end{bmatrix}$. Khác nhau.
+
+</details>
+
+**Bài tập 3 (vận dụng).** Tìm ma trận của $T : M_{2 \times 2} \to M_{2 \times 2}$, $T(A) = A^T$, theo cơ sở $\{E_{11}, E_{12}, E_{21}, E_{22}\}$.
+
+<details>
+<summary>Đáp án</summary>
+
+$E_{12} \leftrightarrow E_{21}$, $E_{11}, E_{22}$ giữ nguyên: $\begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 4 (vận dụng).** Tìm ma trận của $I : P_2 \to \mathbb{R}$, $I(p) = \int_0^1 p(x)\,dx$, theo cơ sở $\{1, x, x^2\}$ và $\{1\}$. Tính $I(3 - 6x + x^2)$ bằng ma trận.
+
+<details>
+<summary>Đáp án</summary>
+
+$[1\ \ \tfrac12\ \ \tfrac13]$. $3 - 3 + \tfrac13 = \tfrac13$.
+
+</details>
+
+**Bài tập 5 (lập trình).** Với Matplotlib, vẽ hình vuông đơn vị và ảnh của nó qua năm ma trận: quay $60^\circ$, phản xạ qua $y = x$, co giãn $\operatorname{diag}(2, \tfrac12)$, trượt $\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$, chiếu lên trục $x$.
+
+<details>
+<summary>Đáp án</summary>
+
+Lưu bốn đỉnh thành ma trận $2 \times 4$ `S`, vẽ `A @ S` cho từng `A`. Ảnh qua phép chiếu là đoạn $[0, 1]$ trên trục $x$ (diện tích 0, đúng với $\det = 0$).
+
+</details>
+
+## Tóm tắt
+
+<div class="content-box summary-box textbook-block" markdown="1">
+- Ma trận chính tắc: cột $j$ là $T(e_j)$; $T(x) = Ax$.
+- Theo cặp cơ sở $B, C$: cột $j$ của $[T]_{C \leftarrow B}$ là $[T(b_j)]_C$, và $[T(v)]_C = [T]_{C \leftarrow B} [v]_B$.
+- Ghép phép biến đổi là nhân ma trận, phép làm trước đứng bên phải.
+</div>

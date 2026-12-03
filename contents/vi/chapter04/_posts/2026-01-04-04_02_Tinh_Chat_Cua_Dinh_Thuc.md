@@ -142,7 +142,7 @@ $$
 
 Khử Gauss cần khoảng $\tfrac23 n^3$ phép tính, trong khi công thức khai triển đầy đủ có $n!$ số hạng. Với $n = 20$: $\tfrac23 \cdot 8000 \approx 5300$ phép tính so với $20! \approx 2{,}4 \cdot 10^{18}$ số hạng. Hàm `numpy.linalg.det` thực chất làm đúng việc này: phân rã $PA = LU$ (Bài 3.4) rồi nhân các phần tử đường chéo của $U$, kèm dấu của $P$.
 
-Một lưu ý thực tế: định thức không phải thước đo tốt cho "gần suy biến". Ma trận $0{,}1 I$ cấp 20 có định thức $10^{-20}$ nhưng rất dễ nghịch đảo. Muốn đo mức độ gần suy biến, người ta dùng số điều kiện (Chương 12).
+Một lưu ý thực tế: định thức không phải thước đo tốt cho "gần suy biến". Ma trận $0{,}1 I$ cấp 20 có định thức $10^{-20}$ nhưng rất dễ nghịch đảo. Muốn đo mức độ gần suy biến, người ta dùng số điều kiện (Chương 11).
 
 ## Minh hoạ
 

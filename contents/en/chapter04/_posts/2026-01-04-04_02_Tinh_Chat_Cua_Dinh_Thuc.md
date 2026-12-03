@@ -142,7 +142,7 @@ $$
 
 Elimination takes about $\tfrac23 n^3$ operations, while the full expansion has $n!$ terms. For $n = 20$: $\tfrac23 \cdot 8000 \approx 5300$ operations versus $20! \approx 2.4 \cdot 10^{18}$ terms. `numpy.linalg.det` does exactly this: it factors $PA = LU$ (Lesson 3.4) and multiplies the diagonal of $U$, with the sign of $P$.
 
-A practical warning: the determinant is a poor measure of being "nearly singular". The $20 \times 20$ matrix $0.1 I$ has determinant $10^{-20}$ yet is trivial to invert. To measure closeness to singularity we use the condition number (Chapter 12).
+A practical warning: the determinant is a poor measure of being "nearly singular". The $20 \times 20$ matrix $0.1 I$ has determinant $10^{-20}$ yet is trivial to invert. To measure closeness to singularity we use the condition number (Chapter 11).
 
 ## Interactive (Minh hoạ)
 
