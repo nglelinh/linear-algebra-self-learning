@@ -129,9 +129,7 @@ Mỗi bài tập trong khoá đều có thể kiểm tra bằng vài dòng SymPy
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới (tùy chọn) ô nhập ma trận NumPy/SymPy chạy bằng Pyodide cho bài 3 (PLAN.md, Chương 00); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter00/may_tinh_ma_tran.html" title="Minh hoạ: chạy NumPy và SymPy ngay trên trình duyệt" description="Sửa và chạy mã Python để so sánh kết quả xấp xỉ của NumPy với kết quả chính xác của SymPy." height="760px" %}
 
 ## Bài tập
 

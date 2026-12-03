@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Chạy NumPy và SymPy ngay trên trình duyệt</title>
+<script src="../assets/la-i18n.js"></script>
+<link rel="stylesheet" href="../assets/la-kit.css">
+<style>
+#code{width:100%;min-height:230px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;border:1px solid #d5dae3;border-radius:8px;padding:10px;box-sizing:border-box;resize:vertical;tab-size:4}
+#res{white-space:pre-wrap;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#1f2430;color:#e8ecf3;border-radius:8px;padding:10px;min-height:120px;margin-top:10px;overflow:auto}
+#res .err{color:#ff9b85}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}#st{font-size:.86rem;color:#5f6b7a}
+</style>
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Máy tính ma trận: NumPy (xấp xỉ) và SymPy (chính xác)</p>
+  <p class="la-sub">Python chạy ngay trong trình duyệt nhờ Pyodide, không cần cài đặt. Lần đầu cần tải khoảng 20 MB.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-row"><select id="ex"><option value="np">NumPy: nghịch đảo, định thức, giải hệ</option><option value="sp">SymPy: dạng bậc thang rút gọn chính xác</option><option value="cmp">So sánh: 0.1 trong NumPy và SymPy</option><option value="eig">Trị riêng: NumPy và SymPy</option><option value="ill">Ma trận Hilbert: sai số làm tròn</option></select></div>
+      <div class="la-readout" id="st">Đang chờ tải Python…</div>
+      <div class="la-note"><p>Sửa mã rồi bấm <b>Chạy</b> (hoặc Ctrl + Enter). NumPy dùng số thực dấu phẩy động: nhanh nhưng có sai số làm tròn, ví dụ ra 0.9999999999999998 thay vì 1. SymPy làm việc với phân số và ký hiệu: kết quả chính xác, như khi tính tay, nhưng chậm hơn nhiều với ma trận lớn. Dùng SymPy để kiểm tra bài làm, NumPy cho dữ liệu lớn.</p></div>
+    </div>
+    <div class="la-stage" style="padding:10px">
+      <textarea id="code" spellcheck="false"></textarea>
+      <div class="bar"><button class="la-btn primary" id="run" disabled>▶ Chạy</button><button class="la-btn" id="reset">Khôi phục ví dụ</button></div>
+      <div id="res"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  const EX = {
+    np: `import numpy as np
+
+A = np.array([[2, 1, 1],
+              [1, 3, 2],
+              [1, 0, 0]], dtype=float)
+b = np.array([4, 5, 6], dtype=float)
+
+print("det(A) =", np.linalg.det(A))
+print("A^-1 =\\n", np.linalg.inv(A))
+x = np.linalg.solve(A, b)
+print("x =", x)
+print("A @ x - b =", A @ x - b)   # gần 0 nhưng có thể không đúng bằng 0`,
+    sp: `from sympy import Matrix, Rational
+
+A = Matrix([[1, 2, 1, 1],
+            [2, 4, 3, 3],
+            [3, 6, 4, 4]])
+R, pivots = A.rref()
+print("rref(A) =")
+print(R)
+print("pivot columns:", pivots)
+print("rank =", A.rank())
+print("null space basis:", A.nullspace())`,
+    cmp: `import numpy as np
+from sympy import Matrix, Rational
+np.set_printoptions(precision=17)
+
+An = np.array([[0.1, 0.2], [0.3, 0.4]])
+print("NumPy  A @ A^-1 =\\n", An @ np.linalg.inv(An))
+print("NumPy  0.1 + 0.2 =", 0.1 + 0.2)
+
+As = Matrix([[Rational(1, 10), Rational(2, 10)], [Rational(3, 10), Rational(4, 10)]])
+print("SymPy  A^-1 =", As.inv())
+print("SymPy  A * A^-1 =", As * As.inv())
+print("SymPy  1/10 + 2/10 =", Rational(1, 10) + Rational(2, 10))`,
+    eig: `import numpy as np
+from sympy import Matrix
+
+A = [[2, 1], [1, 2]]
+vals, vecs = np.linalg.eig(np.array(A, dtype=float))
+print("NumPy eigenvalues:", vals)
+print("NumPy eigenvectors (columns):\\n", vecs)
+
+M = Matrix(A)
+print("SymPy char. poly:", M.charpoly().as_expr())
+print("SymPy eigenvects:", M.eigenvects())`,
+    ill: `import numpy as np
+from sympy import Matrix, Rational
+
+for n in [4, 8, 12]:
+    H = np.array([[1/(i+j+1) for j in range(n)] for i in range(n)])
+    x_true = np.ones(n)
+    x = np.linalg.solve(H, H @ x_true)
+    print(f"n = {n:2d}  cond = {np.linalg.cond(H):.1e}  error = {np.abs(x - x_true).max():.1e}")
+
+H = Matrix(4, 4, lambda i, j: Rational(1, i + j + 1))
+print("SymPy exact solve:", H.LUsolve(H * Matrix([1, 1, 1, 1])).T)`
+  };
+  const T = s => (window.LA_T ? window.LA_T(s) : s);
+  const code = document.getElementById('code'), res = document.getElementById('res'), st = document.getElementById('st'), run = document.getElementById('run'), ex = document.getElementById('ex');
+  const q = new URLSearchParams(location.search).get('ex'); if (q && EX[q]) ex.value = q;
+  const load = () => { code.value = EX[ex.value]; };
+  ex.onchange = load; document.getElementById('reset').onclick = load; load();
+  let py = null;
+  function out(t, err) { const s = document.createElement('span'); if (err) s.className = 'err'; s.textContent = t; res.appendChild(s); }
+  async function boot() {
+    try {
+      st.textContent = T('Đang tải Pyodide…');
+      await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js'; s.onload = ok; s.onerror = () => no(new Error('pyodide.js')); document.head.appendChild(s); });
+      py = await loadPyodide({ stdout: t => out(t + '\n'), stderr: t => out(t + '\n', true) });
+      st.textContent = T('Đang tải NumPy và SymPy…');
+      await py.loadPackage(['numpy', 'sympy'], { messageCallback: () => {} });
+      st.textContent = T('Sẵn sàng. Bấm Chạy.'); run.disabled = false; go();
+    } catch (e) { st.textContent = T('Không tải được Pyodide (cần mạng Internet).'); out(String(e), true); }
+  }
+  async function go() {
+    if (!py) return; res.textContent = ''; run.disabled = true; st.textContent = T('Đang chạy…'); const t0 = performance.now();
+    try { await py.loadPackagesFromImports(code.value, { messageCallback: () => {} }); await py.runPythonAsync(code.value); st.textContent = T('Đã xong') + ' (' + Math.round(performance.now() - t0) + ' ms)'; }
+    catch (e) { out(String(e.message || e).split('\n').slice(-6).join('\n'), true); st.textContent = T('Có lỗi'); }
+    run.disabled = false;
+  }
+  run.onclick = go; code.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); go(); } if (e.key === 'Tab') { e.preventDefault(); const p = code.selectionStart; code.setRangeText('    ', p, code.selectionEnd, 'end'); } });
+  boot();
+})();
+</script>
+</body>
+</html>

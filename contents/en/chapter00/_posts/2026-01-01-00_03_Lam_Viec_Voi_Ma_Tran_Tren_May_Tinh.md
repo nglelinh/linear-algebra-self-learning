@@ -129,9 +129,7 @@ Every exercise in the course can be checked with a few lines of SymPy. A good ha
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): optionally build a Pyodide NumPy/SymPy matrix cell for lesson 3 (PLAN.md, Chapter 00); check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter00/may_tinh_ma_tran.html?lang=en" title="Interactive: run NumPy and SymPy in the browser" description="Edit and run Python code to compare NumPy's approximate results with SymPy's exact ones." height="760px" %}
 
 ## Exercises
 
