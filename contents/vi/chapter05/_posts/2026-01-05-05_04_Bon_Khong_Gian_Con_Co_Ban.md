@@ -105,11 +105,11 @@ Trong một mạch điện, ma trận liên thuộc $A$ (hàng là dây, cột l
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới trang không gian cột và hạt nhân của ma trận 3×3 có xoay camera cho bài 4 và 5 (PLAN.md, Chương 05); kiểm tra không gọi polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter05/cot_nhan_3d.html?show=row" title="Minh hoạ: bốn không gian con cơ bản (phần ℝ³)" description="Xoay hình: Row A vuông góc với Nul A; Col A là tập mọi Ax." height="760px" %}
 
 <!-- TODO(reel): column-space-3d, "Không gian cột của ma trận 3×3 hạng 2" (PLAN.md, Chương 05). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

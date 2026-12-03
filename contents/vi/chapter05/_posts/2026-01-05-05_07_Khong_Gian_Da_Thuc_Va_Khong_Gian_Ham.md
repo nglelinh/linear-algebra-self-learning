@@ -76,9 +76,7 @@ Không gian các đa thức lượng giác $\operatorname{span}\{1, \cos x, \sin
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): PLAN.md không giao Minh hoạ cho bài 7 (tùy chọn); có thể vẽ ba đa thức Lagrange và đa thức nội suy khi kéo ba giá trị p(0), p(1), p(2); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter05/lagrange.html" title="Minh hoạ: cơ sở Lagrange của P₂" description="Kéo p(0), p(1), p(2); xem đa thức nội suy và toạ độ của nó theo hai cơ sở." height="620px" %}
 
 ## Bài tập
 

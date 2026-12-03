@@ -121,9 +121,7 @@ Dimension is the number of independent parameters needed to describe an element.
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): use the "Linear Independence and Basis" part of interactive_math/linear-algebra/vector_illustration.html as a reference for lesson 3 (PLAN.md, Chapter 05); if embedded, copy it into interactives/chapter05/, localise it and check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=coords" title="Interactive: a basis gives unique coordinates" description="Drag a, b, w: when {a, b} is a basis, w has exactly one pair of coordinates; when a, b are parallel it does not (Vietnamese UI)." height="640px" %}
 
 ## Exercises
 

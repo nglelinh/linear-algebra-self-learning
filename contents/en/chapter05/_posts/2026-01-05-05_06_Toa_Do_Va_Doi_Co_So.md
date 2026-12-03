@@ -92,11 +92,11 @@ A robot arm has several joints, each with its own coordinate frame. The camera s
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): build a new change-of-basis page in ℝ² (drag b_1, b_2, read old and new coordinates) for lesson 6 (PLAN.md, Chapter 05); check that it does not load polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=coords" title="Interactive: coordinates and change of basis in ℝ²" description="Drag b₁ = a, b₂ = b and the point w; read the standard and the new coordinates (Vietnamese UI)." height="640px" %}
 
 <!-- TODO(reel): change-of-basis, "One point, two sets of coordinates" (PLAN.md, Chapter 05). Render on the Mac, embed under "### Short video: ...". -->
 
-The interactive and the video for this lesson are in preparation.
+The video for this lesson is in preparation.
 
 ## Exercises
 

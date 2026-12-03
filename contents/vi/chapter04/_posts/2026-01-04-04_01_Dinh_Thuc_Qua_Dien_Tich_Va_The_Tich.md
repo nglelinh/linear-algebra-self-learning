@@ -122,11 +122,11 @@ Dấu của định thức $2 \times 2$ là phép kiểm tra cơ bản trong hì
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): nhúng interactive_math/linear-algebra/matrix_transformations.html (lưới trước/sau, có hiện định thức) sau khi chép vào interactives/chapter04/ và Việt hoá; kiểm tra không gọi polyfill.io. Xây mới: kéo hai cột của ma trận 2×2 và đọc diện tích có dấu; khối hộp cho 3×3 (PLAN.md, Chương 04 bài 1). -->
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=det" title="Minh hoạ: định thức là hệ số phóng diện tích" description="Kéo hai cột của A: ô vuông đơn vị thành hình bình hành có diện tích ∣det A∣; chữ F bị lật khi det A < 0." height="640px" %}
 
 <!-- TODO(reel): determinant-area, "Định thức là hệ số co giãn diện tích" (PLAN.md, Chương 04). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

@@ -122,11 +122,11 @@ The sign of a $2 \times 2$ determinant is the basic test in computational geomet
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): embed interactive_math/linear-algebra/matrix_transformations.html (grid before/after, shows the determinant) after copying it into interactives/chapter04/ and localising it; check that the page does not load polyfill.io. New: drag the two columns of a 2×2 matrix and read the signed area; parallelepiped for 3×3 (PLAN.md, Chapter 04 lesson 1). -->
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=det" title="Interactive: the determinant scales area" description="Drag the columns of A: the unit square becomes a parallelogram of area ∣det A∣; the letter F flips when det A < 0 (Vietnamese UI)." height="640px" %}
 
 <!-- TODO(reel): determinant-area, "The determinant is the area scaling factor" (PLAN.md, Chapter 04). Render on the Mac, embed under "### Short video: ...". -->
 
-The interactive and the video for this lesson are in preparation.
+The video for this lesson is in preparation.
 
 ## Exercises
 

@@ -146,9 +146,7 @@ A practical warning: the determinant is a poor measure of being "nearly singular
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): PLAN.md assigns no interactive to lesson 2; the 2×2 column-dragging page from lesson 4.1 can show that a shear (adding a multiple of a row/column) keeps area; check that the page does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=shear" title="Interactive: adding a multiple of a column keeps the determinant" description="Drag k: the parallelogram shears but its area stays the same (Vietnamese UI)." height="640px" %}
 
 ## Exercises
 

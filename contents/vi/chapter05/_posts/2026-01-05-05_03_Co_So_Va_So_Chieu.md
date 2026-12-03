@@ -121,9 +121,7 @@ Số chiều là số tham số độc lập cần để mô tả một phần t
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): tham khảo phần "Linear Independence and Basis" của interactive_math/linear-algebra/vector_illustration.html cho bài 3 (PLAN.md, Chương 05); nếu nhúng thì chép vào interactives/chapter05/, Việt hoá và kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=coords" title="Minh hoạ: cơ sở và toạ độ duy nhất" description="Kéo a, b, w: khi {a, b} là cơ sở, w có đúng một cặp toạ độ; khi a, b cùng phương thì không." height="640px" %}
 
 ## Bài tập
 

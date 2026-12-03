@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Khai triển Laplace</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+<style>
+.big td{min-width:46px;padding:7px 9px;font-size:1rem}
+td.line{background:#dbeafe}td.cur{background:#ffe08a;font-weight:700}td.cross{color:#c3c8d2;text-decoration:line-through}
+.signs td{min-width:28px;padding:3px 6px;font-weight:700}.signs td.p{color:#13895f}.signs td.m{color:#c2410c}.signs td.line{background:#dbeafe}
+.terms{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.term{border:1px solid #e3e7ee;border-radius:8px;padding:8px;cursor:pointer;background:#fff}.term.on{border-color:#2e6fd8;box-shadow:0 0 0 2px #cfe0fb}
+.term .h{font-size:.88rem;margin-bottom:4px}.term table td{min-width:30px;padding:2px 5px;font-size:.88rem}
+.flex{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+#M input{width:48px}
+</style>
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Khai triển Laplace (khai triển theo hàng hoặc cột)</p>
+  <p class="la-sub">Chọn một hàng hoặc cột để khai triển. Mỗi phần tử a<sub>ij</sub> nhân với dấu (−1)<sup>i+j</sup> và định thức con M<sub>ij</sub> (xoá hàng i, cột j).</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-row"><label>Cỡ</label><select id="sz"><option>2</option><option selected>3</option><option>4</option></select><select id="preset"><option value="">— ví dụ —</option><option value="a">3×3 có số 0</option><option value="b">4×4 thưa</option><option value="c">Tam giác trên</option></select></div>
+      <div id="M"></div>
+      <div class="la-row"><label>Khai triển</label><select id="line"></select></div>
+      <h3>Bảng dấu bàn cờ</h3>
+      <table class="la-tbl signs" id="signs"></table>
+      <div class="la-note"><p>Mẹo: chọn hàng/cột có nhiều số 0 nhất, vì các số hạng có a<sub>ij</sub> = 0 bị bỏ qua. Khai triển theo hàng nào hay cột nào cũng cho cùng một kết quả.</p><p>Chi phí: cỡ n cần khoảng n! phép nhân, nên với ma trận lớn ta dùng khử Gauss.</p></div>
+    </div>
+    <div class="la-stage" style="padding:12px">
+      <div class="flex"><table class="la-tbl big" id="view"></table><div class="la-readout" id="out" style="flex:1;min-width:220px;margin-top:0"></div></div>
+      <div class="terms" id="terms"></div>
+    </div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const pre = { a: [[2, 0, 1], [3, 0, -1], [1, 4, 2]], b: [[1, 0, 2, 0], [0, 3, 0, 1], [4, 0, 0, 2], [0, 1, 5, 0]], c: [[2, 5, -1], [0, 3, 4], [0, 0, -2]] };
+  let n = 3, A = pre.a, line = 'c1', cur = 0, inp;
+  const pn = x => (x < 0 ? '(' + LA.f(x) + ')' : LA.f(x));
+  const minor = (M, i, j) => M.filter((_, r) => r !== i).map(r => r.filter((_, c) => c !== j));
+  function det(M) { if (M.length === 1) return M[0][0]; if (M.length === 2) return M[0][0] * M[1][1] - M[0][1] * M[1][0]; return M[0].reduce((s, x, j) => s + (j % 2 ? -1 : 1) * x * det(minor(M, 0, j)), 0); }
+  function lines() { const s = document.getElementById('line'), zeros = []; s.innerHTML = '';
+    for (let i = 0; i < n; i++) { const z = A[i].filter(x => x === 0).length; zeros.push(['r' + (i + 1), z]); s.innerHTML += '<option value="r' + (i + 1) + '">Hàng ' + (i + 1) + (z ? ' (' + z + ' số 0)' : '') + '</option>'; }
+    for (let j = 0; j < n; j++) { const z = A.filter(r => r[j] === 0).length; zeros.push(['c' + (j + 1), z]); s.innerHTML += '<option value="c' + (j + 1) + '">Cột ' + (j + 1) + (z ? ' (' + z + ' số 0)' : '') + '</option>'; }
+    if (!zeros.some(z => z[0] === line)) line = 'r1'; s.value = line; return zeros.sort((a, b) => b[1] - a[1])[0]; }
+  function build() { inp = LA.matInput(document.getElementById('M'), n, n, A, v => { A = v; render(); }, { step: 1 }); render(); }
+  function positions() { const k = +line.slice(1) - 1; return Array.from({ length: n }, (_, t) => (line[0] === 'r' ? [k, t] : [t, k])); }
+  function render() {
+    const best = lines(), pos = positions(); cur = Math.min(cur, n - 1); const [ci, cj] = pos[cur];
+    document.getElementById('signs').innerHTML = A.map((r, i) => '<tr>' + r.map((_, j) => '<td class="' + ((i + j) % 2 ? 'm' : 'p') + (pos.some(p => p[0] === i && p[1] === j) ? ' line' : '') + '">' + ((i + j) % 2 ? '−' : '+') + '</td>').join('') + '</tr>').join('');
+    document.getElementById('view').innerHTML = A.map((r, i) => '<tr>' + r.map((x, j) => { let c = ''; if (i === ci && j === cj) c = 'cur'; else if (i === ci || j === cj) c = 'cross'; else if (pos.some(p => p[0] === i && p[1] === j)) c = 'line'; return '<td class="' + c + '">' + LA.f(x) + '</td>'; }).join('') + '</tr>').join('');
+    let sum = 0, parts = [], html = '';
+    pos.forEach(([i, j], t) => {
+      const s = (i + j) % 2 ? -1 : 1, m = minor(A, i, j), dm = det(m), term = s * A[i][j] * dm; sum += term;
+      parts.push((s < 0 ? '−' : '+') + ' ' + pn(A[i][j]) + '·' + pn(dm));
+      html += '<div class="term' + (t === cur ? ' on' : '') + '" data-t="' + t + '"><div class="h">' + (s < 0 ? '−' : '+') + ' a<sub>' + (i + 1) + (j + 1) + '</sub>·M<sub>' + (i + 1) + (j + 1) + '</sub> = ' + (s < 0 ? '−' : '') + pn(A[i][j]) + '·' + pn(dm) + ' = <b>' + LA.f(term) + '</b>' + (A[i][j] === 0 ? ' <span style="color:#13895f">(bỏ qua)</span>' : '') + '</div>' +
+        '<table class="la-tbl">' + m.map(r => '<tr>' + r.map(x => '<td>' + LA.f(x) + '</td>').join('') + '</tr>').join('') + '</table></div>';
+    });
+    document.getElementById('terms').innerHTML = html;
+    document.querySelectorAll('.term').forEach(el => el.onclick = () => { cur = +el.dataset.t; render(); });
+    document.getElementById('out').innerHTML = 'det A = ' + parts.join(' ').replace(/^\+ /, '') + '<br>= <b>' + LA.f(sum) + '</b><br><span style="color:#5f6b7a">Kiểm tra bằng khai triển hàng 1: ' + LA.f(det(A)) + '</span>' + (best[1] ? '<br>Gợi ý: ' + (best[0][0] === 'r' ? 'hàng ' : 'cột ') + best[0].slice(1) + ' có ' + best[1] + ' số 0.' : '') + '<br>Ô vàng: phần tử đang xét; chữ gạch: hàng và cột bị xoá để lấy định thức con.';
+  }
+  document.getElementById('line').onchange = e => { line = e.target.value; cur = 0; render(); };
+  document.getElementById('sz').onchange = e => { n = +e.target.value; A = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (A[i] && A[i][j] !== undefined ? A[i][j] : (i === j ? 1 : 0)))); build(); };
+  document.getElementById('preset').onchange = e => { const p = pre[e.target.value]; if (p) { A = p.map(r => r.slice()); n = A.length; document.getElementById('sz').value = n; build(); } };
+  build();
+})();
+</script>
+</body>
+</html>

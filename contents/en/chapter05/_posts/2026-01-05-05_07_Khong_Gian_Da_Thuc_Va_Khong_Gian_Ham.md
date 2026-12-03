@@ -76,9 +76,7 @@ The space of trigonometric polynomials $\operatorname{span}\{1, \cos x, \sin x, 
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): PLAN.md assigns no interactive to lesson 7 (optional); one option is to plot the three Lagrange polynomials and the interpolant while dragging p(0), p(1), p(2); check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter05/lagrange.html" title="Interactive: the Lagrange basis of P₂" description="Drag p(0), p(1), p(2); see the interpolating polynomial and its coordinates in two bases (Vietnamese UI)." height="620px" %}
 
 ## Exercises
 

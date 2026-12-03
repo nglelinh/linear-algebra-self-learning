@@ -92,9 +92,7 @@ Ví dụ: hình vuông 4 nút, 4 cạnh, thêm một đường chéo: $5 - 4 + 1
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): dùng chung trang không gian cột và hạt nhân 3×3 có xoay camera với bài 4 (PLAN.md, Chương 05); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter05/cot_nhan_3d.html" title="Minh hoạ: hạng và định lý hạng – số khuyết" description="Chọn ma trận hạng 3, 2, 1, 0 và xem dim Col A + dim Nul A = 3." height="760px" %}
 
 ## Bài tập
 

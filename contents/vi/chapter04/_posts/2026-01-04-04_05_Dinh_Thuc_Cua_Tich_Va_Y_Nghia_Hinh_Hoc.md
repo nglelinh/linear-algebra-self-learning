@@ -106,11 +106,11 @@ Trong xác suất, mật độ chuẩn nhiều chiều có thừa số $1/\sqrt{
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): nhúng interactive_math/linear-algebra/matrix_transformations.html (lưới trước/sau, có hiện định thức) cho bài 5, thêm chế độ ghép hai phép biến đổi để thấy diện tích nhân nhau; kiểm tra không gọi polyfill.io (PLAN.md, Chương 04). -->
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=compose" title="Minh hoạ: định thức của tích" description="Ghép B rồi A: diện tích nhân det B rồi nhân det A, nên det(AB) = det A · det B." height="640px" %}
 
 <!-- TODO(reel): determinant-area, phần hai phép biến đổi liên tiếp, det(AB) = det A det B (PLAN.md, Chương 04). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

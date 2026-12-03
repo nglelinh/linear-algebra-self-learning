@@ -139,9 +139,7 @@ Outside such cases, Laplace expansion costs about $n!$ operations, so use it onl
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): build a new step-by-step Laplace expansion page (highlight the row/column being expanded, checkerboard signs, minors appearing) for lesson 3 (PLAN.md, Chapter 04); check that the page does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter04/laplace.html" title="Interactive: Laplace expansion term by term" description="Pick a row or column; see the sign pattern, the minors and the sum (Vietnamese UI)." height="640px" %}
 
 ## Exercises
 

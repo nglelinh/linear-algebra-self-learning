@@ -105,9 +105,7 @@ One second of audio sampled 44,100 times is a vector in $\mathbb{R}^{44100}$. Mi
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): use the "Vector Space Axioms" part of interactive_math/linear-algebra/vector_illustration.html as a reference for lesson 1 (PLAN.md, Chapter 05); if embedded, copy it into interactives/chapter05/, localise it and check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=add" title="Interactive: the two operations of the vector space ℝ²" description="Addition and scalar multiplication always stay inside ℝ²; try the u + v and k·u tabs (Vietnamese UI)." height="620px" %}
 
 ## Exercises
 

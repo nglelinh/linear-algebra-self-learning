@@ -146,9 +146,7 @@ Một lưu ý thực tế: định thức không phải thước đo tốt cho "
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): PLAN.md không giao Minh hoạ riêng cho bài 2; có thể dùng lại trang kéo cột 2×2 của bài 4.1 để thấy phép trượt (cộng bội hàng/cột) giữ nguyên diện tích; kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=shear" title="Minh hoạ: cộng bội cột không đổi định thức" description="Kéo k: hình bình hành bị trượt nhưng diện tích giữ nguyên." height="640px" %}
 
 ## Bài tập
 

@@ -139,9 +139,7 @@ Ngoài trường hợp đó, khai triển Laplace tốn khoảng $n!$ phép tín
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới trang khai triển Laplace từng bước (tô hàng/cột đang khai triển, bảng dấu bàn cờ, định thức con hiện ra) cho bài 3 (PLAN.md, Chương 04); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter04/laplace.html" title="Minh hoạ: khai triển Laplace từng số hạng" description="Chọn hàng hoặc cột, xem bảng dấu, các định thức con và tổng." height="640px" %}
 
 ## Bài tập
 

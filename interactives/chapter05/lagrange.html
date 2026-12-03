@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: Cơ sở Lagrange của không gian đa thức</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">Đa thức bậc ≤ 2 như một vectơ: cơ sở Lagrange</p>
+  <p class="la-sub">Kéo ba điểm (0, p(0)), (1, p(1)), (2, p(2)) lên xuống. Đường xanh lá là đa thức nội suy duy nhất đi qua cả ba điểm.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-row"><label><input type="checkbox" id="sb" checked> Hiện ba đa thức cơ sở</label></div>
+      <div class="la-row"><label><input type="checkbox" id="sp"> Hiện các thành phần p(k)·L<sub>k</sub></label></div>
+      <div class="la-readout" id="out"></div>
+      <div class="la-note">
+        <p>P₂ = các đa thức bậc ≤ 2 là một không gian vectơ 3 chiều. Cơ sở quen thuộc là {1, t, t²}.</p>
+        <p>Cơ sở Lagrange {L₀, L₁, L₂} được chọn sao cho L<sub>k</sub>(j) = 1 nếu j = k và bằng 0 nếu j ≠ k. Khi đó toạ độ của p trong cơ sở này chính là ba giá trị (p(0), p(1), p(2)).</p>
+        <p>Đổi từ toạ độ Lagrange sang toạ độ {1, t, t²} là nhân với một ma trận khả nghịch 3×3.</p>
+      </div>
+    </div>
+    <div class="la-stage"><canvas id="cv"></canvas>
+      <div class="la-legend"><span style="--c:#e4572e">L₀</span><span style="--c:#2e86de">L₁</span><span style="--c:#7b5ccf">L₂</span><span style="--c:#17a673">p = p(0)L₀ + p(1)L₁ + p(2)L₂</span></div></div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C, cols = [C.u, C.v, C.k]; let y = [1, 2.5, 0.5];
+  const L = [t => (t - 1) * (t - 2) / 2, t => -t * (t - 2), t => t * (t - 1) / 2];
+  const P = new LA.Plane(document.getElementById('cv'), { range: 3.2, cx: 1, cy: 1, snap: 0.25, aspect: 0.72, onDraw: draw });
+  [0, 1, 2].forEach(k => P.handle(() => [k, y[k]], p => { y[k] = p[1]; update(); }, cols[k]));
+  function curve(P, f, col, w, dash) { const c = P.ctx; c.save(); c.strokeStyle = col; c.lineWidth = w; if (dash) c.setLineDash(dash); c.beginPath(); for (let i = 0; i <= 200; i++) { const t = P.xmin() + (P.xmax() - P.xmin()) * i / 200, Y = f(t); i ? c.lineTo(P.X(t), P.Y(Y)) : c.moveTo(P.X(t), P.Y(Y)); } c.stroke(); c.restore(); }
+  function draw(P) {
+    P.grid(1);
+    if (document.getElementById('sb').checked) L.forEach((f, k) => curve(P, f, cols[k], 1.4, [6, 4]));
+    if (document.getElementById('sp').checked) L.forEach((f, k) => curve(P, t => y[k] * f(t), cols[k].length === 7 ? cols[k] + '99' : cols[k], 2.2));
+    curve(P, t => y[0] * L[0](t) + y[1] * L[1](t) + y[2] * L[2](t), C.w, 3.4);
+  }
+  function update() {
+    const [a, b, c] = y, c0 = a, c1 = (-3 * a + 4 * b - c) / 2, c2 = (a - 2 * b + c) / 2;
+    const term = (v, s) => (Math.abs(v) < 1e-9 ? '' : (v < 0 ? ' − ' : ' + ') + LA.f(Math.abs(v)) + s);
+    let poly = (LA.f(c0) + term(c1, 't') + term(c2, 't²')).replace(/^0 \+ /, '').replace(/^0 − /, '−');
+    document.getElementById('out').innerHTML = 'Toạ độ theo cơ sở Lagrange: (' + y.map(v => LA.f(v)).join('; ') + ')<br>Toạ độ theo {1, t, t²}: (' + [c0, c1, c2].map(v => LA.f(v)).join('; ') + ')<br><b>p(t)</b> = ' + poly + '<br><span style="color:#5f6b7a">L₀ = (t − 1)(t − 2)/2, L₁ = −t(t − 2), L₂ = t(t − 1)/2</span>';
+    P.draw();
+  }
+  ['sb', 'sp'].forEach(id => document.getElementById(id).onchange = update);
+  update();
+})();
+</script>
+</body>
+</html>

@@ -92,11 +92,11 @@ Một cánh tay robot có nhiều khớp, mỗi khớp mang một hệ toạ đ�
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới trang đổi cơ sở trong ℝ² (kéo b_1, b_2, đọc toạ độ cũ và mới) cho bài 6 (PLAN.md, Chương 05); kiểm tra không gọi polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=coords" title="Minh hoạ: toạ độ và đổi cơ sở trong ℝ²" description="Kéo b₁ = a, b₂ = b và điểm w; đọc toạ độ chính tắc và toạ độ theo cơ sở mới." height="640px" %}
 
 <!-- TODO(reel): change-of-basis, "Một điểm, hai bộ toạ độ" (PLAN.md, Chương 05). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 

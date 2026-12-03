@@ -105,9 +105,7 @@ Một đoạn âm thanh 1 giây lấy mẫu 44 100 lần là một vectơ trong 
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): tham khảo phần "Vector Space Axioms" của interactive_math/linear-algebra/vector_illustration.html cho bài 1 (PLAN.md, Chương 05); nếu nhúng thì chép vào interactives/chapter05/, Việt hoá và kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=add" title="Minh hoạ: hai phép toán của không gian vectơ ℝ²" description="Phép cộng và phép nhân với số luôn cho kết quả nằm lại trong ℝ²; thử các thẻ u + v và k·u." height="620px" %}
 
 ## Bài tập
 
