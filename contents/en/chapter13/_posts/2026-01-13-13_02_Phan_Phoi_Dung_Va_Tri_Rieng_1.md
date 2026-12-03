@@ -90,11 +90,11 @@ In Bayesian statistics and statistical physics we need samples from a complicate
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): build a new page simulating a Markov chain with the distribution's path in the probability triangle (fixed point π) for lessons 1, 2, 3 (PLAN.md, Chapter 13); check that it does not load polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter13/markov.html?mode=stat" title="Interactive: every start converges to the stationary distribution" description="Drag x₀ in the probability triangle and watch xₖ run to π (Vietnamese UI)." height="640px" %}
 
 <!-- TODO(reel): markov-stationary, "A Markov chain converges to its stationary distribution" (PLAN.md, Chapter 13). Render on the Mac, embed under "### Short video: ...". -->
 
-The interactive and video for this lesson are in preparation.
+The video for this lesson is in preparation.
 
 ## Exercises
 

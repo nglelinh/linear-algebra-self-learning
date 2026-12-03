@@ -83,9 +83,7 @@ Shuffling a $52$-card deck is a Markov chain on the $52!$ permutations, whose st
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): build a new page simulating a Markov chain with the distribution's path in the probability triangle (step sizes shrinking like |λ₂|ᵏ) for lessons 1, 2, 3 (PLAN.md, Chapter 13); check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter13/markov.html?mode=rate&preset=slow" title="Interactive: |λ₂| sets the convergence speed" description="Compare the error ‖xₖ − π‖ with |λ₂|ᵏ for different matrices (Vietnamese UI)." height="820px" %}
 
 ## Exercises
 

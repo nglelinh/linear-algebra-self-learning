@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ: PageRank</title>
+<link rel="stylesheet" href="../assets/la-kit.css">
+</head>
+<body>
+<div class="la-wrap">
+  <p class="la-title">PageRank: xếp hạng trang web bằng vectơ riêng</p>
+  <p class="la-sub">Bấm vào một trang rồi bấm vào trang khác để thêm hoặc bỏ liên kết. Kéo hệ số d.</p>
+  <div class="la-grid">
+    <div class="la-panel">
+      <div class="la-row"><label>hệ số d</label><input type="range" id="d" min="0" max="1" step="0.01" value="0.85"><output id="d-o"></output></div>
+      <div class="la-row"><label>lặp k</label><input type="range" id="k" min="0" max="60" step="1" value="60"><output id="k-o"></output></div>
+      <div class="la-row"><select id="preset"><option value="">— đồ thị mẫu —</option><option value="base">Năm trang</option><option value="sink">Có trang cụt (không link ra)</option><option value="trap">Có “bẫy” (hai trang chỉ link nhau)</option><option value="star">Hình sao</option></select></div>
+      <div class="la-readout" id="out"></div>
+      <div class="la-note"><p>Người lướt web ngẫu nhiên: với xác suất d bấm một link bất kỳ trên trang hiện tại, với xác suất 1 − d nhảy tới một trang bất kỳ. Ma trận Google G = d·M + (1 − d)/n · 𝟙𝟙ᵀ là ma trận Markov dương, nên có duy nhất phân phối dừng r với G·r = r: đó là PageRank (kích thước mỗi nút). Trang cụt được coi như link tới mọi trang. d càng gần 1 thì càng hội tụ chậm (|λ₂| ≤ d) và “bẫy” càng hút nhiều hạng. Kéo k để xem phép lặp luỹ thừa rₖ = Gᵏ·r₀.</p></div>
+    </div>
+    <div class="la-stage"><canvas id="cv"></canvas></div>
+  </div>
+</div>
+<script src="../assets/la-kit.js"></script>
+<script>
+(function () {
+  const C = LA.C, g = id => document.getElementById(id), N = 6, lab = 'ABCDEF';
+  const pos = [[0, 2.4], [2.3, 0.9], [1.5, -1.9], [-1.5, -1.9], [-2.3, 0.9], [0, 0]];
+  const pre = { base: [[0, 1], [0, 2], [1, 2], [2, 0], [3, 0], [3, 2], [4, 3], [4, 0], [1, 5], [5, 0]], sink: [[0, 1], [1, 2], [2, 0], [3, 2], [4, 3], [4, 5], [0, 5]], trap: [[0, 1], [1, 2], [2, 0], [0, 3], [3, 4], [4, 3], [5, 0], [5, 4]], star: [[1, 5], [2, 5], [3, 5], [4, 5], [0, 5], [5, 0]] };
+  let links = new Set(pre.base.map(([a, b]) => a + '-' + b)), d = 0.85, K = 60, sel = -1;
+  function G() { const M = []; for (let i = 0; i < N; i++) M.push(new Array(N).fill(0)); for (let j = 0; j < N; j++) { const out = []; for (let i = 0; i < N; i++) if (links.has(j + '-' + i)) out.push(i); if (!out.length) for (let i = 0; i < N; i++) M[i][j] = 1 / N; else out.forEach(i => M[i][j] = 1 / out.length); } return M.map(r => r.map(x => d * x + (1 - d) / N)); }
+  const step = (M, r) => M.map(row => row.reduce((s, x, j) => s + x * r[j], 0));
+  function run(n) { const M = G(); let r = new Array(N).fill(1 / N); const hist = [r]; for (let i = 0; i < n; i++) { r = step(M, r); hist.push(r); } return hist; }
+  const Pl = new LA.Plane(g('cv'), { range: 3.4, snap: 0, onDraw: draw });
+  g('cv').addEventListener('click', e => { const b = g('cv').getBoundingClientRect(), p = Pl.inv(e.clientX - b.left, e.clientY - b.top), i = pos.findIndex(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 0.5); if (i < 0) { sel = -1; } else if (sel < 0) sel = i; else { if (i !== sel) { const key = sel + '-' + i; links.has(key) ? links.delete(key) : links.add(key); } sel = -1; } update(); });
+  function draw(P) {
+    const c = P.ctx; c.fillStyle = '#fff'; c.fillRect(0, 0, P.w, P.h); const r = run(K)[K], ex = run(400)[400], rad = i => 0.22 + 1.6 * Math.sqrt(r[i]) * 0.55;
+    links.forEach(key => { const [a, b] = key.split('-').map(Number), u = LA.sub(pos[b], pos[a]), L = LA.norm(u), e = LA.scale(1 / L, u), both = links.has(b + '-' + a), nn = both ? [-e[1] * 0.12, e[0] * 0.12] : [0, 0]; P.arrow(LA.add(LA.add(pos[a], LA.scale(rad(a), e)), nn), LA.add(LA.sub(pos[b], LA.scale(rad(b) + 0.05, e)), nn), 'rgba(95,107,122,.75)', '', 1.8); });
+    const mx = Math.max(...ex); for (let i = 0; i < N; i++) { const p = pos[i]; c.save(); c.fillStyle = ex[i] === mx ? C.u : C.v; c.globalAlpha = 0.85; c.beginPath(); c.arc(P.X(p[0]), P.Y(p[1]), rad(i) * P.s, 0, 7); c.fill(); if (i === sel) { c.globalAlpha = 1; c.strokeStyle = C.ink; c.lineWidth = 3; c.stroke(); } c.restore(); c.save(); c.fillStyle = '#fff'; c.font = '700 14px system-ui'; c.textAlign = 'center'; c.fillText(lab[i], P.X(p[0]), P.Y(p[1]) - 2); c.font = '600 11px system-ui'; c.fillText(LA.f(r[i], 3), P.X(p[0]), P.Y(p[1]) + 12); c.restore(); }
+  }
+  function update() {
+    const H = run(K), r = H[K], ex = run(400)[400], err = r.reduce((s, x, i) => s + Math.abs(x - ex[i]), 0), ord = r.map((x, i) => i).sort((a, b) => r[b] - r[a]);
+    g('out').innerHTML = 'xếp hạng: ' + ord.map(i => lab[i]).join(' > ') + '<br>r' + (K < 10 ? '₀₁₂₃₄₅₆₇₈₉'[K] : '') + (K >= 10 ? '(k=' + K + ')' : '') + ' = (' + r.map(x => LA.f(x, 3)).join('; ') + ')<br>sai số so với r dừng: ' + LA.f(err, 5) + '<br>số liên kết: ' + links.size + (sel >= 0 ? '<br><b>đã chọn ' + lab[sel] + ': bấm trang đích</b>' : '');
+    Pl.draw();
+  }
+  LA.slider('d', v => { d = v; update(); }); LA.slider('k', v => { K = v; update(); });
+  g('preset').onchange = e => { const p = pre[e.target.value]; if (p) { links = new Set(p.map(([a, b]) => a + '-' + b)); sel = -1; update(); } };
+  const qp = LA.param('preset'); if (qp && pre[qp]) { links = new Set(pre[qp].map(([a, b]) => a + '-' + b)); g('preset').value = qp; }
+  update();
+})();
+</script>
+</body>
+</html>

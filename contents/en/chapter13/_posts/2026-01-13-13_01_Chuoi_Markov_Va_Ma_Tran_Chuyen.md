@@ -87,9 +87,7 @@ Before large language models, the simplest way to generate text was a Markov cha
 
 ## Interactive (Minh hoạ)
 
-<!-- TODO(Minh hoạ): build a new page simulating a Markov chain with the distribution's path in the probability triangle for lessons 1, 2, 3 (PLAN.md, Chapter 13); check that it does not load polyfill.io. -->
-
-The interactive for this lesson is in preparation.
+{% include interactive-frame.html path="interactives/chapter13/markov.html?mode=chain" title="Interactive: the transition matrix" description="Edit P and drag step k to watch the probability of each state change (Vietnamese UI)." height="640px" %}
 
 ## Exercises
 

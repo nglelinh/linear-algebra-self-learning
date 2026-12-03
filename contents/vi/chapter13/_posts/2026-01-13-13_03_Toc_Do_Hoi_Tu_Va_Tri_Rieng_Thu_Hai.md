@@ -83,9 +83,7 @@ Xào một bộ bài $52$ lá là một chuỗi Markov trên $52!$ hoán vị, v
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới trang mô phỏng chuỗi Markov và quỹ đạo phân phối trong tam giác xác suất (kích thước bước giảm như |λ₂|ᵏ) cho bài 1, 2, 3 (PLAN.md, Chương 13); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter13/markov.html?mode=rate&preset=slow" title="Minh hoạ: |λ₂| quyết định tốc độ hội tụ" description="So sánh sai số ‖xₖ − π‖ với |λ₂|ᵏ cho các ma trận khác nhau." height="820px" %}
 
 ## Bài tập
 

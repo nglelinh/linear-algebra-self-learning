@@ -87,9 +87,7 @@ Trước các mô hình ngôn ngữ lớn, cách đơn giản nhất để sinh 
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới trang mô phỏng chuỗi Markov và quỹ đạo phân phối trong tam giác xác suất cho bài 1, 2, 3 (PLAN.md, Chương 13); kiểm tra không gọi polyfill.io. -->
-
-Phần Minh hoạ cho bài này đang được chuẩn bị.
+{% include interactive-frame.html path="interactives/chapter13/markov.html?mode=chain" title="Minh hoạ: ma trận chuyển trạng thái" description="Sửa P, kéo bước k để xem xác suất ở mỗi trạng thái thay đổi." height="640px" %}
 
 ## Bài tập
 

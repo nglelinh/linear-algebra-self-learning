@@ -90,11 +90,11 @@ Trong thống kê Bayes và vật lý thống kê, ta cần lấy mẫu từ m�
 
 ## Minh hoạ
 
-<!-- TODO(Minh hoạ): xây mới trang mô phỏng chuỗi Markov và quỹ đạo phân phối trong tam giác xác suất (điểm cố định π) cho bài 1, 2, 3 (PLAN.md, Chương 13); kiểm tra không gọi polyfill.io. -->
+{% include interactive-frame.html path="interactives/chapter13/markov.html?mode=stat" title="Minh hoạ: mọi điểm xuất phát đều về phân phối dừng" description="Kéo x₀ trong tam giác xác suất, xem dãy xₖ chạy về π." height="640px" %}
 
 <!-- TODO(reel): markov-stationary, "Chuỗi Markov hội tụ về phân phối dừng" (PLAN.md, Chương 13). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
 
-Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+Phần video cho bài này đang được chuẩn bị.
 
 ## Bài tập
 
