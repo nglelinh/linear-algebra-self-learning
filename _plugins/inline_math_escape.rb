@@ -4,14 +4,14 @@
 # its usual backslash escapes, so `\\` (matrix row break), `\{`, `\}`, `\|`,
 # `\_`, `\!` and similar lose their backslash before MathJax sees them
 # (e.g. $\{0\}$ renders as "0" and inline matrices collapse to one row).
-# Bare _ * ' " [ ] can also turn into emphasis, smart quotes (b' -> b’) or
+# Bare _ * ' " [ ] | can also turn into emphasis, smart quotes (b' -> b’), tables or
 # links. This hook doubles those backslashes and escapes those characters inside inline math before kramdown runs,
 # so the source can keep the plain `$...$` convention from AGENTS.md.
 # Raw <details> blocks are skipped: kramdown does not parse them, so their
 # math already reaches MathJax unchanged.
 module InlineMathEscape
   ESCAPABLE = "\\.*_+-`()[]{}#!:|\"'$=<>".freeze
-  PROTECT = "_*'\"[]".freeze
+  PROTECT = "_*'\"[]|".freeze
 
   module_function
 
@@ -25,7 +25,7 @@ module InlineMathEscape
         out << (n == "\\" ? "\\\\\\\\" : "\\\\#{n}")
         i += 2
       elsif PROTECT.include?(c)
-        # bare _ * ' " [ ] would become emphasis, smart quotes or links
+        # bare _ * ' " [ ] | would become emphasis, smart quotes, links or tables
         out << "\\" << c
         i += 1
       else
