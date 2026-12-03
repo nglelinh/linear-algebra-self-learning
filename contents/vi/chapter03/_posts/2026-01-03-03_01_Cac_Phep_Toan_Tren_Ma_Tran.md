@@ -1,0 +1,198 @@
+---
+layout: post
+title: "Các phép toán trên ma trận"
+chapter: '03'
+order: 1
+owner: Nguyen Le Linh
+lang: vi
+categories:
+- chapter03
+lesson_type: required
+excerpt: "Cộng ma trận, nhân với số, nhân hai ma trận và chuyển vị; khi nào các phép toán xác định và các tính chất cơ bản."
+---
+
+<div class="textbook-objectives" markdown="1">
+
+**Mục tiêu học tập.** Sau bài này, người học có thể:
+
+- cộng hai ma trận, nhân ma trận với một số, nhân hai ma trận và lấy chuyển vị;
+- kiểm tra cỡ của hai ma trận để biết phép nhân có xác định không và kết quả có cỡ nào;
+- dùng các tính chất kết hợp, phân phối của phép nhân ma trận, và biết rằng phép nhân không giao hoán.
+
+</div>
+
+## Ví dụ mở đầu
+
+Một lớp có ba sinh viên. Điểm chuyên cần, giữa kỳ, cuối kỳ của họ ghi thành bảng
+
+$$
+G = \begin{bmatrix} 8 & 7 & 9 \\ 6 & 9 & 7 \\ 10 & 8 & 6 \end{bmatrix}
+$$
+
+(mỗi hàng là một sinh viên). Trọng số của ba cột điểm là $20\%$, $30\%$, $50\%$, ghi thành vectơ $w = (0.2, 0.3, 0.5)$. Điểm tổng kết của sinh viên thứ nhất là $8 \cdot 0.2 + 7 \cdot 0.3 + 9 \cdot 0.5 = 8.2$, tức tích vô hướng của hàng 1 với $w$. Làm vậy cho cả ba hàng chính là tính $Gw = (8.2,\ 7.4,\ 7.4)$.
+
+Nếu khoa muốn thử thêm một cách tính điểm thứ hai, ta ghép hai vectơ trọng số thành hai cột của một ma trận $W$ và tính $GW$ một lần. Đó là phép nhân hai ma trận.
+
+## Ma trận và các phép toán đơn giản
+
+<div class="textbook-definition" markdown="1">
+**Định nghĩa 1 (Ma trận).** Một *ma trận cỡ $m \times n$* là bảng số có $m$ hàng và $n$ cột. Phần tử ở hàng $i$, cột $j$ của $A$ ký hiệu $a_{ij}$ hoặc $(A)_{ij}$. Hai ma trận bằng nhau khi cùng cỡ và mọi phần tử tương ứng bằng nhau. Ma trận cỡ $n \times n$ gọi là *ma trận vuông cấp $n$*.
+</div>
+
+<div class="textbook-definition" markdown="1">
+**Định nghĩa 2 (Cộng và nhân với số).** Với $A, B$ cùng cỡ $m \times n$ và số $c$:
+
+$$
+(A + B)_{ij} = a_{ij} + b_{ij}, \qquad (cA)_{ij} = c\, a_{ij}.
+$$
+
+Ma trận không $0$ có mọi phần tử bằng 0. *Ma trận đơn vị* $I_n$ là ma trận vuông cấp $n$ có các phần tử trên đường chéo chính bằng 1, các phần tử khác bằng 0.
+</div>
+
+Hai phép này làm theo từng phần tử, giống phép toán trên vectơ. Vì vậy chúng thoả đúng tám tính chất của Định lý 1, Bài 1.1. Ma trận cỡ $m \times n$ có thể xem như một vectơ có $mn$ thành phần.
+
+## Nhân hai ma trận
+
+<div class="textbook-definition" markdown="1">
+**Định nghĩa 3 (Tích hai ma trận).** Cho $A$ cỡ $m \times n$ và $B$ cỡ $n \times p$. Tích $AB$ là ma trận cỡ $m \times p$ với
+
+$$
+(AB)_{ij} = a_{i1} b_{1j} + a_{i2} b_{2j} + \cdots + a_{in} b_{nj} = \sum_{k=1}^{n} a_{ik} b_{kj} .
+$$
+
+Nói cách khác, phần tử $(i, j)$ của $AB$ là tích vô hướng của hàng $i$ của $A$ với cột $j$ của $B$.
+</div>
+
+Phép nhân chỉ xác định khi **số cột của $A$ bằng số hàng của $B$**. Quy tắc nhớ: $(m \times n)(n \times p) = (m \times p)$; hai số ở giữa phải bằng nhau và "triệt tiêu".
+
+Với $p = 1$, $B$ là một vectơ cột và $AB$ là tích ma trận với vectơ của Bài 2.1. Hơn nữa, cột $j$ của $AB$ bằng $A$ nhân với cột $j$ của $B$: $AB = [A b_1 \ \cdots \ A b_p]$. Bài 3.2 khai thác điều này.
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 1.** Cho $C = \begin{bmatrix} 1 & 0 & 2 \\ -1 & 3 & 1 \end{bmatrix}$ (cỡ $2 \times 3$) và $D = \begin{bmatrix} 3 & 1 \\ 2 & 1 \\ 1 & 0 \end{bmatrix}$ (cỡ $3 \times 2$). Khi đó $CD$ có cỡ $2 \times 2$:
+
+$$
+CD = \begin{bmatrix} 1\cdot3 + 0\cdot2 + 2\cdot1 & 1\cdot1 + 0 + 0 \\ -3 + 6 + 1 & -1 + 3 + 0 \end{bmatrix} = \begin{bmatrix} 5 & 1 \\ 4 & 2 \end{bmatrix},
+$$
+
+còn $DC$ có cỡ $3 \times 3$:
+
+$$
+DC = \begin{bmatrix} 2 & 3 & 7 \\ 1 & 3 & 5 \\ 1 & 0 & 2 \end{bmatrix}.
+$$
+
+$CD$ và $DC$ thậm chí không cùng cỡ.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 2 (không giao hoán).** Với $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ và $B = \begin{bmatrix} 5 & 6 \\ 7 & 8 \end{bmatrix}$:
+
+$$
+AB = \begin{bmatrix} 19 & 22 \\ 43 & 50 \end{bmatrix}, \qquad BA = \begin{bmatrix} 23 & 34 \\ 31 & 46 \end{bmatrix}.
+$$
+
+Hai ma trận vuông cùng cấp nhưng $AB \ne BA$. Bài 3.2 giải thích bằng hình học: nhân ma trận là làm hai phép biến đổi nối tiếp nhau, và thứ tự làm quan trọng.
+</div>
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 1 (Tính chất của phép nhân).** Với các ma trận có cỡ phù hợp và số $c$:
+
+1. $(AB)C = A(BC)$ (kết hợp);
+2. $A(B + C) = AB + AC$ và $(A + B)C = AC + BC$ (phân phối);
+3. $c(AB) = (cA)B = A(cB)$;
+4. $I_m A = A = A I_n$ với $A$ cỡ $m \times n$.
+
+Nói chung $AB \ne BA$.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Ta chứng minh tính kết hợp; các tính chất còn lại kiểm tra trực tiếp từ định nghĩa. Phần tử $(i, l)$ của $(AB)C$ là
+
+$$
+\sum_{j} (AB)_{ij} c_{jl} = \sum_j \sum_k a_{ik} b_{kj} c_{jl},
+$$
+
+còn phần tử $(i, l)$ của $A(BC)$ là $\sum_k a_{ik} (BC)_{kl} = \sum_k \sum_j a_{ik} b_{kj} c_{jl}$. Hai tổng kép gồm cùng các số hạng, chỉ khác thứ tự cộng, nên bằng nhau.
+</div>
+
+<div class="content-box warning-box textbook-block" markdown="1">
+**Lưu ý.** Hai điều quen thuộc với số thực bị sai với ma trận:
+
+- $AB = 0$ không kéo theo $A = 0$ hoặc $B = 0$. Ví dụ $\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}\begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} = 0$.
+- $(A + B)^2 = A^2 + AB + BA + B^2$, khác $A^2 + 2AB + B^2$ khi $AB \ne BA$.
+</div>
+
+## Chuyển vị
+
+<div class="textbook-definition" markdown="1">
+**Định nghĩa 4 (Chuyển vị).** *Chuyển vị* của $A$ cỡ $m \times n$ là ma trận $A^T$ cỡ $n \times m$ với $(A^T)_{ij} = a_{ji}$: hàng của $A$ thành cột của $A^T$.
+</div>
+
+Ví dụ, với $C$ ở Ví dụ 1, $C^T = \begin{bmatrix} 1 & -1 \\ 0 & 3 \\ 2 & 1 \end{bmatrix}$. Tích vô hướng viết được bằng chuyển vị: $x \cdot y = x^T y$ khi $x, y$ là vectơ cột. Các tính chất của chuyển vị, trong đó có $(AB)^T = B^T A^T$, ở Bài 3.5.
+
+## Ứng dụng: bảng điểm và hệ thống gợi ý
+
+Quay lại ví dụ mở đầu. Giả sử khoa thử hai cách tính điểm: cách cũ $w_1 = (0.2, 0.3, 0.5)$ và cách mới $w_2 = (0.1, 0.4, 0.5)$. Ghép thành $W = [w_1 \ w_2]$ cỡ $3 \times 2$. Tích $GW$ cỡ $3 \times 2$ cho điểm của 3 sinh viên theo cả 2 cách trong một phép tính.
+
+Các hệ thống gợi ý phim dùng cùng ý tưởng ở quy mô lớn: ma trận "người dùng × đặc điểm" (thích hành động bao nhiêu, thích hài bao nhiêu, ...) nhân với ma trận "đặc điểm × phim" cho ma trận "người dùng × phim" dự đoán mức yêu thích. Một lớp kết nối đầy đủ trong mạng nơ-ron cũng là một phép nhân ma trận (xem khoá Học sâu, Chương 02).
+
+## Minh hoạ
+
+<!-- TODO(Minh hoạ): nhúng interactive_math/linear-algebra/matrix_illustration.html (phép toán, chuyển vị) sau khi chép vào interactives/chapter03/ và Việt hoá; kiểm tra trang không gọi polyfill.io trước khi nhúng. -->
+
+Phần Minh hoạ cho bài này đang được chuẩn bị.
+
+## Bài tập
+
+**Bài tập 1 (cơ bản).** Với $C, D$ ở Ví dụ 1, tính $2C - D^T$.
+
+<details>
+<summary>Đáp án</summary>
+
+$D^T = \begin{bmatrix} 3 & 2 & 1 \\ 1 & 1 & 0 \end{bmatrix}$, nên $2C - D^T = \begin{bmatrix} -1 & -2 & 3 \\ -3 & 5 & 2 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 2 (cơ bản).** $A$ cỡ $2 \times 3$, $B$ cỡ $3 \times 4$, $C$ cỡ $4 \times 2$. Tích nào xác định và có cỡ bao nhiêu: $AB$, $BA$, $ABC$, $CA$, $BC$?
+
+<details>
+<summary>Đáp án</summary>
+
+$AB$: $2 \times 4$. $BA$: không xác định. $ABC$: $2 \times 2$. $CA$: $4 \times 3$. $BC$: $3 \times 2$.
+
+</details>
+
+**Bài tập 3 (vận dụng).** Tìm mọi ma trận $X = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$ giao hoán với $J = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$, tức $XJ = JX$.
+
+<details>
+<summary>Đáp án</summary>
+
+$XJ = \begin{bmatrix} a & a + b \\ c & c + d \end{bmatrix}$, $JX = \begin{bmatrix} a + c & b + d \\ c & d \end{bmatrix}$. So sánh: $c = 0$, $a = d$. Vậy $X = \begin{bmatrix} a & b \\ 0 & a \end{bmatrix} = aI + bN$ với $N = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 4 (vận dụng).** Tính $GW$ ở mục Ứng dụng. Sinh viên nào có lợi khi đổi sang cách tính mới?
+
+<details>
+<summary>Đáp án</summary>
+
+Cột 1: $(8.2, 7.4, 7.4)$. Cột 2: $(0.8 + 2.8 + 4.5, \ 0.6 + 3.6 + 3.5, \ 1.0 + 3.2 + 3.0) = (8.1, 7.7, 7.2)$. Sinh viên thứ hai có lợi (điểm giữa kỳ cao).
+
+</details>
+
+**Bài tập 5 (nâng cao).** Cho $N = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix}$. Tính $N^2$, $N^3$. Suy ra $(I + N)^{k}$ với mọi $k \ge 2$.
+
+<details>
+<summary>Đáp án</summary>
+
+$N^2$ chỉ có phần tử $(1, 3)$ bằng 1; $N^3 = 0$. Vì $I$ giao hoán với $N$, khai triển nhị thức dùng được: $(I + N)^k = I + kN + \binom{k}{2} N^2$.
+
+</details>
+
+## Tóm tắt
+
+<div class="content-box summary-box textbook-block" markdown="1">
+- Cộng và nhân với số làm theo từng phần tử.
+- $(AB)_{ij}$ = hàng $i$ của $A$ nhân vô hướng với cột $j$ của $B$; cần $(m \times n)(n \times p)$.
+- Phép nhân kết hợp, phân phối, có phần tử đơn vị $I$, nhưng không giao hoán, và $AB = 0$ không kéo theo $A = 0$ hay $B = 0$.
+- Chuyển vị đổi hàng thành cột; $x \cdot y = x^T y$.
+</div>

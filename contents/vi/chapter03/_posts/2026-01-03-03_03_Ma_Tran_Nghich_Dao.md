@@ -1,0 +1,213 @@
+---
+layout: post
+title: "Ma trận nghịch đảo"
+chapter: '03'
+order: 3
+owner: Nguyen Le Linh
+lang: vi
+categories:
+- chapter03
+lesson_type: required
+excerpt: "Ma trận khả nghịch, công thức nghịch đảo 2×2, tính nghịch đảo bằng Gauss–Jordan, và các điều kiện tương đương với khả nghịch."
+---
+
+<div class="textbook-objectives" markdown="1">
+
+**Mục tiêu học tập.** Sau bài này, người học có thể:
+
+- kiểm tra một ma trận vuông có khả nghịch hay không;
+- tính nghịch đảo của ma trận $2 \times 2$ bằng công thức và của ma trận $n \times n$ bằng Gauss–Jordan trên $[A \mid I]$;
+- dùng các tính chất $(AB)^{-1} = B^{-1}A^{-1}$ và $(A^T)^{-1} = (A^{-1})^T$;
+- nêu các điều kiện tương đương với "$A$ khả nghịch".
+
+</div>
+
+## Ví dụ mở đầu
+
+Phương trình số $3x = 6$ giải bằng cách nhân hai vế với $3^{-1}$. Với hệ $Ax = b$, ta muốn làm tương tự: tìm một ma trận $A^{-1}$ sao cho $A^{-1}A = I$, rồi $x = A^{-1} b$.
+
+Về hình học: $A$ biến đổi mặt phẳng, $A^{-1}$ là phép "chạy phim ngược" đưa mọi điểm về chỗ cũ. Nếu $A$ ép cả mặt phẳng xuống một đường thẳng, thì nhiều điểm bị dồn vào cùng một chỗ và không có cách nào chạy ngược. Khi đó $A$ không khả nghịch.
+
+## Định nghĩa và tính duy nhất
+
+<div class="textbook-definition" markdown="1">
+**Định nghĩa 1 (Ma trận khả nghịch).** Ma trận vuông $A$ cấp $n$ gọi là *khả nghịch* nếu có ma trận $B$ cấp $n$ sao cho
+
+$$
+AB = BA = I_n .
+$$
+
+Khi đó $B$ gọi là *ma trận nghịch đảo* của $A$, ký hiệu $A^{-1}$. Ma trận không khả nghịch gọi là *suy biến*.
+</div>
+
+<div class="textbook-lemma" markdown="1">
+**Bổ đề 1.** Nghịch đảo, nếu có, là duy nhất.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Nếu $AB = BA = I$ và $AC = CA = I$ thì $B = BI = B(AC) = (BA)C = IC = C$.
+</div>
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 1 (Nghịch đảo $2 \times 2$).** Ma trận $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$ khả nghịch khi và chỉ khi $ad - bc \ne 0$, và khi đó
+
+$$
+A^{-1} = \frac{1}{ad - bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}.
+$$
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Nhân trực tiếp: $\begin{bmatrix} a & b \\ c & d \end{bmatrix}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix} = (ad - bc) I$, và tương tự khi nhân theo thứ tự ngược lại. Nếu $ad - bc \ne 0$, chia cho nó được nghịch đảo. Nếu $ad - bc = 0$ thì hai cột $(a, c)$ và $(b, d)$ cùng phương (hoặc có một cột bằng 0), nên mọi $Ax$ nằm trên một đường thẳng qua gốc. Không có $B$ nào làm $AB = I$, vì cột $e_1, e_2$ của $I$ không cùng nằm trên một đường thẳng.
+</div>
+
+Số $ad - bc$ là *định thức* của $A$. Chương 04 mở rộng nó cho ma trận cấp $n$ và giải thích nó là tỉ lệ diện tích.
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 1.** $A = \begin{bmatrix} 2 & 1 \\ 5 & 3 \end{bmatrix}$ có $ad - bc = 6 - 5 = 1$, nên $A^{-1} = \begin{bmatrix} 3 & -1 \\ -5 & 2 \end{bmatrix}$. Giải $Ax = (1, 2)$: $x = A^{-1}(1, 2) = (3 - 2, -5 + 4) = (1, -1)$. Kiểm tra: $2 - 1 = 1$, $5 - 3 = 2$.
+</div>
+
+## Tính chất
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 2.** Cho $A, B$ khả nghịch cùng cấp. Khi đó
+
+1. $A^{-1}$ khả nghịch và $(A^{-1})^{-1} = A$;
+2. $AB$ khả nghịch và $(AB)^{-1} = B^{-1} A^{-1}$;
+3. $A^T$ khả nghịch và $(A^T)^{-1} = (A^{-1})^T$.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** (1) Đẳng thức $AA^{-1} = A^{-1}A = I$ cũng nói rằng $A$ là nghịch đảo của $A^{-1}$. (2) $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AA^{-1} = I$, và tương tự $(B^{-1}A^{-1})(AB) = I$. (3) Dùng $(XY)^T = Y^T X^T$ (Bài 3.5): $A^T (A^{-1})^T = (A^{-1}A)^T = I^T = I$, và tương tự theo thứ tự kia.
+</div>
+
+Thứ tự đảo ngược ở (2) có lý do hình học: mang tất rồi mang giày, thì muốn tháo phải tháo giày trước rồi mới tháo tất.
+
+## Tính nghịch đảo bằng Gauss–Jordan
+
+Tìm $A^{-1}$ là giải $n$ hệ $A x_j = e_j$ cùng lúc (cột $j$ của $A^{-1}$ là $x_j$). Ta đặt cả $n$ vế phải cạnh nhau và khử một lần:
+
+$$
+[A \mid I] \ \xrightarrow{\text{Gauss–Jordan}}\ [I \mid A^{-1}].
+$$
+
+Nếu trong quá trình khử, phần bên trái xuất hiện một hàng toàn số 0 (tức $\operatorname{rank} A < n$), thì $A$ không khả nghịch.
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 2.** Tìm nghịch đảo của $A = \begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 5 & 6 & 0 \end{bmatrix}$.
+
+$$
+\left[\begin{array}{rrr|rrr} 1 & 2 & 3 & 1 & 0 & 0 \\ 0 & 1 & 4 & 0 & 1 & 0 \\ 5 & 6 & 0 & 0 & 0 & 1 \end{array}\right]
+\xrightarrow{R_3 \to R_3 - 5R_1}
+\left[\begin{array}{rrr|rrr} 1 & 2 & 3 & 1 & 0 & 0 \\ 0 & 1 & 4 & 0 & 1 & 0 \\ 0 & -4 & -15 & -5 & 0 & 1 \end{array}\right]
+\xrightarrow{R_3 \to R_3 + 4R_2}
+\left[\begin{array}{rrr|rrr} 1 & 2 & 3 & 1 & 0 & 0 \\ 0 & 1 & 4 & 0 & 1 & 0 \\ 0 & 0 & 1 & -5 & 4 & 1 \end{array}\right].
+$$
+
+Khử phía trên: $R_2 \to R_2 - 4R_3$ cho $(0, 1, 0 \mid 20, -15, -4)$; $R_1 \to R_1 - 3R_3$ cho $(1, 2, 0 \mid 16, -12, -3)$; rồi $R_1 \to R_1 - 2R_2$ cho $(1, 0, 0 \mid -24, 18, 5)$. Vậy
+
+$$
+A^{-1} = \begin{bmatrix} -24 & 18 & 5 \\ 20 & -15 & -4 \\ -5 & 4 & 1 \end{bmatrix}.
+$$
+
+Kiểm tra một phần tử: hàng 1 của $A$ nhân cột 1 của $A^{-1}$ là $-24 + 40 - 15 = 1$.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 3 (suy biến).** $A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$ có $ad - bc = 0$. Khử $[A \mid I]$: $R_2 \to R_2 - 2R_1$ cho hàng $(0, 0 \mid -2, 1)$. Phần bên trái có hàng 0, nên không khả nghịch. Hình học: $A$ ép cả mặt phẳng lên đường thẳng $y = 2x$; hai điểm $(2, 0)$ và $(0, 1)$ cùng bị đưa tới $(2, 4)$.
+</div>
+
+## Định lý về ma trận khả nghịch
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 3.** Với $A$ vuông cấp $n$, các mệnh đề sau tương đương:
+
+1. $A$ khả nghịch;
+2. $Ax = b$ có nghiệm duy nhất với mọi $b$;
+3. $Ax = 0$ chỉ có nghiệm tầm thường;
+4. $\operatorname{rank} A = n$;
+5. dạng bậc thang rút gọn của $A$ là $I_n$;
+6. các cột của $A$ độc lập tuyến tính;
+7. các cột của $A$ sinh ra $\mathbb{R}^n$;
+8. có ma trận $B$ với $BA = I$ (chỉ cần một phía).
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** (1) ⇒ (2): $x = A^{-1}b$ là nghiệm, và nếu $Ax = b$ thì nhân trái với $A^{-1}$ được $x = A^{-1}b$. (2) ⇒ (3): lấy $b = 0$. (3) ⇒ (4): theo Bài 2.4, không có biến tự do nên có $n$ chốt. (4) ⇔ (5): ma trận vuông có $n$ chốt thì dạng rút gọn là $I$. (5) ⇒ (1): Gauss–Jordan trên $[A \mid I]$ chạy tới $[I \mid X]$, nên $AX = I$; các phép biến đổi sơ cấp đảo ngược được (Bài 3.4 viết chúng thành ma trận $E_k$ với $E_k \cdots E_1 A = I$), suy ra $XA = I$ với $X = E_k \cdots E_1$. (3) ⇔ (6): $Ax = 0$ là $\sum x_j a_j = 0$, đúng định nghĩa độc lập tuyến tính. (4) ⇔ (7): $n$ chốt nghĩa là cột cuối của $[A \mid b]$ không bao giờ có chốt, tức mọi $b$ thuộc span các cột. (1) ⇒ (8) hiển nhiên; (8) ⇒ (3): nếu $Ax = 0$ thì $x = BAx = 0$.
+</div>
+
+Điều (8) nói rằng với ma trận vuông, nghịch đảo một phía tự động là nghịch đảo hai phía. Với ma trận không vuông thì không đúng.
+
+## Ứng dụng: mật mã Hill
+
+Mật mã Hill (1929) mã hoá từng cặp chữ cái bằng một ma trận. Đánh số $A = 0, B = 1, \dots, Z = 25$ và làm mọi phép tính theo modulo 26. Chọn khoá $K = \begin{bmatrix} 3 & 3 \\ 2 & 5 \end{bmatrix}$.
+
+- Mã hoá "HI" $= (7, 8)$: $K(7, 8) = (45, 54) \equiv (19, 2)$, tức "TC".
+- Giải mã cần $K^{-1}$ modulo 26. Ở đây $ad - bc = 9$, và $9 \cdot 3 = 27 \equiv 1$, nên $9^{-1} \equiv 3$. Công thức của Định lý 1 cho $K^{-1} \equiv 3\begin{bmatrix} 5 & -3 \\ -2 & 3 \end{bmatrix} \equiv \begin{bmatrix} 15 & 17 \\ 20 & 9 \end{bmatrix}$.
+- Kiểm tra: $K^{-1}(19, 2) = (319, 398) \equiv (7, 8)$, đúng "HI".
+
+Khoá chỉ dùng được khi $ad - bc$ khả nghịch modulo 26, tức nguyên tố cùng nhau với 26. Mật mã Hill ngày nay không còn an toàn (biết vài cặp bản rõ–bản mã là giải được $K$ bằng một hệ tuyến tính), nhưng các thuật toán mã khối hiện đại như AES vẫn có một bước trộn bằng nhân ma trận khả nghịch.
+
+## Minh hoạ
+
+<!-- TODO(Minh hoạ): chưa có trang riêng trong interactive_math cho nghịch đảo; có thể dùng matrix_transformations.html (chế độ Custom, đối chiếu A và A^-1) sau khi chép vào interactives/chapter03/ và Việt hoá; kiểm tra không gọi polyfill.io. -->
+
+<!-- TODO(reel): inverse-rewind, "Nghịch đảo là chạy phim ngược" (PLAN.md, Chương 03). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+
+Phần Minh hoạ và video cho bài này đang được chuẩn bị.
+
+## Bài tập
+
+**Bài tập 1 (cơ bản).** Tìm nghịch đảo của $\begin{bmatrix} 4 & 7 \\ 2 & 6 \end{bmatrix}$.
+
+<details>
+<summary>Đáp án</summary>
+
+$ad - bc = 10$, nghịch đảo $\dfrac{1}{10}\begin{bmatrix} 6 & -7 \\ -2 & 4 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 2 (cơ bản).** Tìm nghịch đảo của $\begin{bmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{bmatrix}$ bằng Gauss–Jordan.
+
+<details>
+<summary>Đáp án</summary>
+
+$\dfrac12 \begin{bmatrix} 1 & 1 & -1 \\ -1 & 1 & 1 \\ 1 & -1 & 1 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 3 (vận dụng).** Chứng minh $(AB)^{-1} = B^{-1}A^{-1}$ và cho ví dụ $2 \times 2$ với $(AB)^{-1} \ne A^{-1}B^{-1}$.
+
+<details>
+<summary>Đáp án</summary>
+
+Chứng minh như Định lý 2. Ví dụ $A = R$ (quay $90^\circ$), $B = S$ (trượt) ở Bài 3.2: $B^{-1}A^{-1} = S^{-1}R^{-1}$ và $A^{-1}B^{-1} = R^{-1}S^{-1}$ là nghịch đảo của $SR \ne RS$.
+
+</details>
+
+**Bài tập 4 (vận dụng).** Với giá trị nào của $k$ thì $\begin{bmatrix} 1 & k \\ k & 4 \end{bmatrix}$ suy biến? Giải thích hình học khi đó.
+
+<details>
+<summary>Đáp án</summary>
+
+$4 - k^2 = 0$, tức $k = \pm 2$. Khi đó hai cột cùng phương và ma trận ép mặt phẳng lên một đường thẳng.
+
+</details>
+
+**Bài tập 5 (nâng cao).** Giả sử $A^2 - 3A + 2I = 0$. Chứng minh $A$ khả nghịch và viết $A^{-1}$ theo $A$ và $I$.
+
+<details>
+<summary>Đáp án</summary>
+
+$A(3I - A) = 2I$, nên $A \cdot \tfrac12(3I - A) = I$. Theo Định lý 3 (điều 8, áp dụng cho một phía), $A^{-1} = \tfrac12 (3I - A)$.
+
+</details>
+
+## Tóm tắt
+
+<div class="content-box summary-box textbook-block" markdown="1">
+- $A^{-1}$ thoả $AA^{-1} = A^{-1}A = I$; nó duy nhất nếu có.
+- Với $2 \times 2$: khả nghịch khi và chỉ khi $ad - bc \ne 0$, và có công thức tường minh.
+- Tính $A^{-1}$ bằng Gauss–Jordan trên $[A \mid I]$.
+- $(AB)^{-1} = B^{-1}A^{-1}$, $(A^T)^{-1} = (A^{-1})^T$.
+- Khả nghịch ⇔ hạng $n$ ⇔ $Ax = 0$ chỉ có nghiệm $0$ ⇔ cột độc lập ⇔ cột sinh $\mathbb{R}^n$.
+</div>

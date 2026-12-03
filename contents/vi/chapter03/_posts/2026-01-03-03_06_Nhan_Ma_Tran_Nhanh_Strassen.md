@@ -1,0 +1,162 @@
+---
+layout: post
+title: "Nhân ma trận nhanh: thuật toán Strassen"
+chapter: '03'
+order: 6
+owner: Nguyen Le Linh
+lang: vi
+categories:
+- chapter03
+lesson_type: optional
+excerpt: "Nhân hai ma trận 2×2 chỉ với 7 phép nhân, áp dụng đệ quy theo khối để nhân hai ma trận n×n với khoảng n^2.81 phép nhân."
+---
+
+<div class="textbook-objectives" markdown="1">
+
+**Mục tiêu học tập.** Sau bài này, người học có thể:
+
+- đếm số phép nhân của cách nhân ma trận theo định nghĩa;
+- kiểm tra bảy công thức Strassen cho tích hai ma trận $2 \times 2$;
+- giải thích vì sao áp dụng đệ quy theo khối cho độ phức tạp $O(n^{\log_2 7}) \approx O(n^{2.81})$;
+- biết khi nào thuật toán nhanh có lợi trong thực tế.
+
+</div>
+
+## Ví dụ mở đầu
+
+Nhân hai ma trận $n \times n$ theo định nghĩa cần $n$ phép nhân cho mỗi phần tử, tức $n^3$ phép nhân tất cả. Với $n = 2$ là 8 phép nhân. Năm 1969, Volker Strassen tìm ra cách chỉ dùng 7 phép nhân (đổi lại bằng thêm phép cộng). Bớt một phép nhân trong tám nghe có vẻ nhỏ, nhưng vì các "số" trong công thức có thể là cả một khối ma trận, khoản tiết kiệm nhân lên ở mỗi tầng đệ quy. Với $n = 4096$, cách thường cần khoảng $6.9 \times 10^{10}$ phép nhân, Strassen đệ quy hết cỡ chỉ cần khoảng $1.4 \times 10^{10}$.
+
+## Bảy phép nhân
+
+Cho $A = \begin{bmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{bmatrix}$, $B = \begin{bmatrix} b_{11} & b_{12} \\ b_{21} & b_{22} \end{bmatrix}$. Đặt
+
+$$
+\begin{aligned}
+M_1 &= (a_{11} + a_{22})(b_{11} + b_{22}), & M_2 &= (a_{21} + a_{22})\, b_{11},\\
+M_3 &= a_{11}(b_{12} - b_{22}), & M_4 &= a_{22}(b_{21} - b_{11}),\\
+M_5 &= (a_{11} + a_{12})\, b_{22}, & M_6 &= (a_{21} - a_{11})(b_{11} + b_{12}),\\
+M_7 &= (a_{12} - a_{22})(b_{21} + b_{22}).
+\end{aligned}
+$$
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 1 (Strassen).** Với các $M_i$ như trên, $C = AB$ có
+
+$$
+c_{11} = M_1 + M_4 - M_5 + M_7, \quad c_{12} = M_3 + M_5, \quad c_{21} = M_2 + M_4, \quad c_{22} = M_1 - M_2 + M_3 + M_6 .
+$$
+
+Công thức chỉ dùng phép cộng, trừ và phép nhân, không dùng tính giao hoán của phép nhân, nên đúng cả khi các $a_{ij}, b_{ij}$ là các khối ma trận.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Khai triển, giữ thứ tự "phần tử của $A$ đứng trước phần tử của $B$" trong mọi tích. Ví dụ với $c_{12}$: $M_3 + M_5 = a_{11}b_{12} - a_{11}b_{22} + a_{11}b_{22} + a_{12}b_{22} = a_{11}b_{12} + a_{12}b_{22}$, đúng bằng phần tử $(1, 2)$ của $AB$. Với $c_{11}$:
+
+$$
+M_1 + M_4 - M_5 + M_7 = (a_{11}b_{11} + a_{11}b_{22} + a_{22}b_{11} + a_{22}b_{22}) + (a_{22}b_{21} - a_{22}b_{11}) - (a_{11}b_{22} + a_{12}b_{22}) + (a_{12}b_{21} + a_{12}b_{22} - a_{22}b_{21} - a_{22}b_{22}),
+$$
+
+rút gọn còn $a_{11}b_{11} + a_{12}b_{21}$. Hai phần tử còn lại làm tương tự. Trong mọi bước ta không đổi chỗ hai thừa số của một tích, nên lập luận vẫn đúng khi các phần tử là ma trận.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 1.** $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$, $B = \begin{bmatrix} 5 & 6 \\ 7 & 8 \end{bmatrix}$:
+
+$$
+M_1 = 5 \cdot 13 = 65,\ M_2 = 7 \cdot 5 = 35,\ M_3 = 1 \cdot (-2) = -2,\ M_4 = 4 \cdot 2 = 8,\ M_5 = 3 \cdot 8 = 24,\ M_6 = 2 \cdot 11 = 22,\ M_7 = (-2) \cdot 15 = -30.
+$$
+
+Khi đó $c_{11} = 65 + 8 - 24 - 30 = 19$, $c_{12} = -2 + 24 = 22$, $c_{21} = 35 + 8 = 43$, $c_{22} = 65 - 35 - 2 + 22 = 50$. Khớp với $AB$ ở Bài 3.2.
+</div>
+
+## Đệ quy theo khối
+
+Với $n = 2^k$, chia $A, B$ thành bốn khối $n/2 \times n/2$ (Bài 3.5) và áp dụng Định lý 1: cần 7 tích khối cỡ $n/2$ và 18 phép cộng/trừ khối. Mỗi tích khối lại được tính bằng chính cách này.
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 2.** Thuật toán Strassen đệ quy tới cỡ $1 \times 1$ dùng đúng $7^k = n^{\log_2 7}$ phép nhân số để nhân hai ma trận $n \times n$ với $n = 2^k$. Tổng số phép tính (kể cả phép cộng) là $O(n^{\log_2 7})$, với $\log_2 7 \approx 2.807$.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Gọi $T(n)$ là số phép nhân. Ta có $T(1) = 1$ và $T(n) = 7\,T(n/2)$, nên $T(2^k) = 7^k$. Vì $7^k = (2^k)^{\log_2 7} = n^{\log_2 7}$, ta có kết quả về phép nhân. Phép cộng: gọi $S(n)$ là tổng số phép tính, $S(n) = 7 S(n/2) + 18 (n/2)^2$. Mở rộng ra,
+
+$$
+S(n) = 7^k S(1) + \tfrac{18}{4} n^2 \left(1 + \tfrac74 + \left(\tfrac74\right)^2 + \cdots + \left(\tfrac74\right)^{k-1}\right).
+$$
+
+Tổng cấp số nhân bằng $\tfrac{(7/4)^k - 1}{3/4} < \tfrac43 (7/4)^k$, và $n^2 (7/4)^k = 4^k (7/4)^k = 7^k$. Vậy $S(n) \le 7^k + 6 \cdot 7^k = 7 \cdot 7^k = O(n^{\log_2 7})$.
+</div>
+
+Nếu $n$ không là lũy thừa của 2, ta thêm hàng, cột số 0 cho đủ; cỡ tăng không quá gấp đôi nên độ phức tạp không đổi.
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 2 (đếm cụ thể).** Với $n = 4$: cách thường $4^3 = 64$ phép nhân; Strassen $7^2 = 49$. Với $n = 1024 = 2^{10}$: $2^{30} \approx 1.07 \times 10^9$ so với $7^{10} \approx 2.8 \times 10^8$, ít hơn khoảng 3.8 lần.
+</div>
+
+## Thực tế và ứng dụng
+
+Trong thực tế, thư viện chỉ đệ quy Strassen tới một cỡ nào đó (thường vài trăm), rồi dùng cách thường đã tối ưu cho bộ nhớ đệm, vì ở cỡ nhỏ chi phí 18 phép cộng khối và việc cấp phát bộ nhớ lớn hơn khoản tiết kiệm phép nhân. Strassen cũng kém ổn định số hơn một chút do các phép trừ.
+
+Câu hỏi "cần bao nhiêu phép nhân" vẫn là bài toán mở. Số mũ tốt nhất hiện biết là khoảng $2.37$, nhưng các thuật toán đó chỉ có lợi với ma trận lớn tới mức không dùng được. Năm 2022, hệ thống AlphaTensor của DeepMind tìm bằng học tăng cường một cách nhân hai ma trận $4 \times 4$ với 47 phép nhân trong số học modulo 2, ít hơn 49 của Strassen hai tầng. Nhân ma trận nhanh quan trọng vì nó là lõi của học sâu: huấn luyện một mô hình ngôn ngữ lớn phần lớn là nhân các ma trận khổng lồ. Thuật toán Cannon (nhân ma trận trên lưới bộ xử lý song song) giải quyết câu hỏi cùng loại cho máy tính song song.
+
+## Minh hoạ
+
+<!-- TODO(Minh hoạ): nhúng interactive_math/linear-algebra/strassen_algorithm_illustration.html và cannon_algorithm_illustration.html (đã có tiếng Việt, PLAN.md Chương 03 bài 6) sau khi chép vào interactives/chapter03/; kiểm tra không gọi polyfill.io trước khi nhúng. -->
+
+Phần Minh hoạ cho bài này đang được chuẩn bị.
+
+## Bài tập
+
+**Bài tập 1 (cơ bản).** Dùng công thức Strassen tính $\begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix}\begin{bmatrix} 3 & 1 \\ 0 & 2 \end{bmatrix}$ và so với cách thường.
+
+<details>
+<summary>Đáp án</summary>
+
+$M_1 = 2 \cdot 5 = 10$, $M_2 = 3 \cdot 3 = 9$, $M_3 = 1 \cdot (-1) = -1$, $M_4 = 1 \cdot (-3) = -3$, $M_5 = 1 \cdot 2 = 2$, $M_6 = 1 \cdot 4 = 4$, $M_7 = (-1) \cdot 2 = -2$. Khi đó $C = \begin{bmatrix} 3 & 1 \\ 6 & 4 \end{bmatrix}$, khớp với cách thường.
+
+</details>
+
+**Bài tập 2 (cơ bản).** Kiểm tra công thức $c_{21} = M_2 + M_4$ bằng khai triển.
+
+<details>
+<summary>Đáp án</summary>
+
+$M_2 + M_4 = a_{21}b_{11} + a_{22}b_{11} + a_{22}b_{21} - a_{22}b_{11} = a_{21}b_{11} + a_{22}b_{21}$.
+
+</details>
+
+**Bài tập 3 (vận dụng).** Với $n = 2^k$, tìm $k$ nhỏ nhất để Strassen đệ quy hết cỡ dùng ít hơn một nửa số phép nhân của cách thường.
+
+<details>
+<summary>Đáp án</summary>
+
+Cần $(7/8)^k < 1/2$, tức $k > \ln 2 / \ln(8/7) \approx 5.19$. Vậy $k = 6$, $n = 64$.
+
+</details>
+
+**Bài tập 4 (vận dụng).** Một biến thể (Winograd) dùng 7 phép nhân và 15 phép cộng khối thay vì 18. Viết lại hệ thức truy hồi và cho biết số mũ có đổi không.
+
+<details>
+<summary>Đáp án</summary>
+
+$S(n) = 7S(n/2) + 15(n/2)^2$. Số mũ vẫn là $\log_2 7$; chỉ hằng số đứng trước thay đổi.
+
+</details>
+
+**Bài tập 5 (nâng cao / lập trình).** Cài đặt Strassen đệ quy trong NumPy, dừng đệ quy ở cỡ $m$ và dùng `@` cho khối nhỏ. Đo thời gian với $n = 1024$ cho $m = 32, 64, 128, 256$ và so với `A @ B`.
+
+<details>
+<summary>Đáp án</summary>
+
+Kết quả phụ thuộc máy, nhưng thường cài đặt Python chậm hơn `A @ B` thuần với mọi $m$, vì BLAS đã rất tối ưu và việc tạo các khối tạm tốn thời gian. Sai số làm tròn của Strassen thường lớn hơn một chút so với `A @ B`, do có thêm các phép trừ.
+
+</details>
+
+## Tóm tắt
+
+<div class="content-box summary-box textbook-block" markdown="1">
+- Nhân theo định nghĩa: $n^3$ phép nhân.
+- Strassen: 7 phép nhân cho tích $2 \times 2$, công thức không dùng tính giao hoán nên áp dụng được cho khối.
+- Đệ quy theo khối cho $n^{\log_2 7} \approx n^{2.81}$ phép nhân và cùng bậc cho tổng số phép tính.
+- Thực tế chỉ có lợi với ma trận lớn; thư viện kết hợp Strassen với cách thường.
+</div>
