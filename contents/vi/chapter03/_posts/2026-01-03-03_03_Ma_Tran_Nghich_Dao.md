@@ -151,9 +151,9 @@ Khoá chỉ dùng được khi $ad - bc$ khả nghịch modulo 26, tức nguyên
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=inverse" title="Minh hoạ: ma trận nghịch đảo đưa lưới về chỗ cũ" description="Kéo t để thấy A⁻¹ đưa lưới của A về lưới ô vuông; thử ma trận suy biến." height="640px" %}
 
-<!-- TODO(reel): inverse-rewind, "Nghịch đảo là chạy phim ngược" (PLAN.md, Chương 03). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Nghịch đảo là chạy phim ngược
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="inverse-rewind.mp4" caption="A kéo mọi điểm đi, A⁻¹ tua ngược từng điểm về chỗ cũ. Khi det A = 0, mặt phẳng bị ép thành một đường, nhiều điểm chồng lên nhau nên không thể chạy ngược. Bản im lặng." %}
 
 ## Bài tập
 

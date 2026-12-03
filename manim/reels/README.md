@@ -19,6 +19,7 @@ lời dẫn lưu trong `vo_scripts_<tên>.py`.
 | `row_column_picture.py` | `RowColumnPicture` | `row-column-picture` | 02-01 |
 | `pivot_rounding.py` | `PivotRounding` | `pivot-rounding` | 02-06 |
 | `composition_grid.py` | `CompositionGrid` | `composition-grid` | 03-02 |
+| `inverse_rewind.py` | `InverseRewind` | `inverse-rewind` | 03-03 |
 
 ## Lồng tiếng (`vo/`, từ template)
 Pipeline giống khoá Toán rời rạc: `vo/narration.py` chứa lời dẫn (`REELS`), `python vo/reel_vo.py probe|plan|mux <tên>`,

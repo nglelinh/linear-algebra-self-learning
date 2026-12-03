@@ -151,9 +151,9 @@ A key works only if $ad - bc$ is invertible modulo 26, i.e. coprime to 26. The H
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=inverse&lang=en" title="Interactive: the inverse matrix undoes the warp" description="Drag t to watch A⁻¹ bring the warped grid back; try a singular matrix." height="640px" %}
 
-<!-- TODO(reel): inverse-rewind, "The inverse plays the film backwards" (PLAN.md, Chapter 03). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: The inverse plays the film backwards
 
-The video for this lesson is in preparation.
+{% include reel.html src="inverse-rewind.mp4" caption="A drags every point away and A⁻¹ rewinds each one back to where it started. When det A = 0 the plane is squashed onto a line, many points land on top of each other, and there is no way back. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 
