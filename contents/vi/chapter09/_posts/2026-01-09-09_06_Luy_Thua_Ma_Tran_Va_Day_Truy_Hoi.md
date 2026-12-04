@@ -108,9 +108,9 @@ Mỗi năm, $10\%$ dân thành phố chuyển về nông thôn và $20\%$ dân n
 
 {% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=power" title="Minh hoạ: luỹ thừa ma trận hội tụ về vectơ riêng trội" description="Bấm +1 nhiều lần: hướng của Aᵏx tiến về vectơ riêng có ∣λ∣ lớn nhất." height="660px" %}
 
-<!-- TODO(reel): fibonacci-power, "Lũy thừa ma trận và tỷ lệ vàng" (PLAN.md, Chương 09). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Lũy thừa ma trận và tỷ lệ vàng
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="fibonacci-power.mp4" caption="Dãy Fibonacci ghép thành vectơ (Fₖ₊₁; Fₖ) = Aᵏ (1; 0) với A = [1 1; 1 0]. Các điểm dồn về hướng riêng (φ; 1), nằm xen kẽ hai bên và ngày càng sát; tỷ số Fₖ₊₁/Fₖ → φ ≈ 1,618. Phương trình đặc trưng λ² − λ − 1 = 0; phép lặp luỹ thừa; công thức Binet Fₖ = (φᵏ − ψᵏ)/√5. Bản im lặng." %}
 
 ## Bài tập
 

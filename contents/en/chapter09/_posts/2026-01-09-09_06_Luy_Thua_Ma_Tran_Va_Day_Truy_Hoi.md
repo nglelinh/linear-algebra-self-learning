@@ -108,9 +108,9 @@ Each year, $10\%$ of city residents move to the countryside and $20\%$ of countr
 
 {% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=power&lang=en" title="Interactive: matrix powers converge to the dominant eigenvector" description="Press +1 repeatedly: the direction of Aᵏx approaches the eigenvector with the largest ∣λ∣." height="660px" %}
 
-<!-- TODO(reel): fibonacci-power, "Matrix powers and the golden ratio" (PLAN.md, Chapter 09). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: Matrix powers and the golden ratio
 
-The video for this lesson is in preparation.
+{% include reel.html src="fibonacci-power.mp4" caption="The Fibonacci sequence packed into vectors (Fₖ₊₁; Fₖ) = Aᵏ (1; 0) with A = [1 1; 1 0]. The points crowd toward the eigendirection (φ; 1), alternating on either side and getting closer; the ratio Fₖ₊₁/Fₖ → φ ≈ 1.618. Characteristic equation λ² − λ − 1 = 0; power iteration; Binet's formula Fₖ = (φᵏ − ψᵏ)/√5. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 

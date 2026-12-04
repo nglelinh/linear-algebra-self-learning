@@ -29,6 +29,7 @@ lời dẫn lưu trong `vo_scripts_<tên>.py`.
 | `gram_schmidt_steps.py` | `GramSchmidtSteps` | `gram-schmidt-steps` | 07-05 |
 | `least_squares_two_views.py` | `LeastSquaresTwoViews` | `least-squares-two-views` | 08-01 |
 | `eigen_directions.py` | `EigenDirections` | `eigen-directions` | 09-01 |
+| `fibonacci_power.py` | `FibonacciPower` | `fibonacci-power` | 09-06 |
 
 ## Lồng tiếng (`vo/`, từ template)
 Pipeline giống khoá Toán rời rạc: `vo/narration.py` chứa lời dẫn (`REELS`), `python vo/reel_vo.py probe|plan|mux <tên>`,
