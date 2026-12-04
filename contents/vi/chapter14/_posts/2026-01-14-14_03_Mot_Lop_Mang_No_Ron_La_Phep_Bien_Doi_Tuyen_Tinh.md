@@ -93,9 +93,9 @@ Trong một Transformer (khoá Học sâu, Chương 07), mỗi token là vectơ 
 
 {% include interactive-frame.html path="interactives/chapter14/lop_no_ron.html" title="Minh hoạ: một lớp mạng nơ-ron bẻ cong mặt phẳng" description="Kéo W, b và chọn hàm kích hoạt để xem lưới biến đổi ra sao." height="660px" %}
 
-<!-- TODO(reel): layer-warps-grid, "Một lớp mạng nơ-ron bẻ cong lưới toạ độ" (PLAN.md, Chương 14). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Một lớp mạng nơ-ron bẻ cong lưới toạ độ
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="layer-warps-grid.mp4" caption="XOR: hai điểm nhãn 0 và hai điểm nhãn 1, không đường thẳng nào tách được. Bước 1, phần afin x ↦ Wx + b với W = [1 1; 1 1], b = (0; −1): lưới bị ép dẹp về một đường vì W có hạng 1. Bước 2, ReLU = max(t, 0): không gian bị gập lại. Trong không gian ẩn h, đường thẳng h₁ − 2h₂ = 1/2 tách được hai nhãn. Bỏ ReLU thì chỉ còn phép afin. Bản im lặng." %}
 
 ## Bài tập
 

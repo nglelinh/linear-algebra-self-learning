@@ -93,9 +93,9 @@ In a Transformer (Deep Learning course, Chapter 07), each token is a vector $x \
 
 {% include interactive-frame.html path="interactives/chapter14/lop_no_ron.html?lang=en" title="Interactive: one neural-network layer warps the plane" description="Drag W and b and pick an activation to see how the grid is transformed." height="660px" %}
 
-<!-- TODO(reel): layer-warps-grid, "A neural network layer warps the coordinate grid" (PLAN.md, Chương 14). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: A neural network layer warps the coordinate grid
 
-The video for this lesson is in preparation.
+{% include reel.html src="layer-warps-grid.mp4" caption="XOR: two points labeled 0 and two labeled 1; no straight line separates them. Step 1, the affine part x ↦ Wx + b with W = [1 1; 1 1], b = (0; −1): the grid is squashed onto one line because W has rank 1. Step 2, ReLU = max(t, 0): space is folded. In the hidden space h, the line h₁ − 2h₂ = 1/2 separates the two labels. Without ReLU only the affine map remains. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 
