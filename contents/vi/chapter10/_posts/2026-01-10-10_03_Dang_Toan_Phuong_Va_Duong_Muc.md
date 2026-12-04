@@ -80,9 +80,9 @@ Gần điểm cực tiểu $x^\ast$ của hàm trơn $f$, khai triển Taylor b�
 
 {% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=level" title="Minh hoạ: Dạng toàn phương và đường mức" description="Kéo a, b, c để xem đường mức và trục chính" height="640px" %}
 
-<!-- TODO(reel): quadratic-form-ellipse, "Elip, hyperbol và hướng chính của dạng toàn phương" (PLAN.md, Chương 10). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Elip, hyperbol và hướng chính của dạng toàn phương
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="quadratic-form-ellipse.mp4" caption="5x² + 2y² = 1 là elip trên các trục; thêm 4xy làm elip xoay nghiêng. Trục của elip là vectơ riêng của A = [5 2; 2 2]: trị riêng 6 (hướng (2; 1), nửa trục 1/√6) và 1 (hướng (1; −2), nửa trục 1). Xoay hệ trục: q = 6y₁² + y₂². Đổi dấu một trị riêng thì elip thành hyperbol. Bản im lặng." %}
 
 ## Bài tập
 

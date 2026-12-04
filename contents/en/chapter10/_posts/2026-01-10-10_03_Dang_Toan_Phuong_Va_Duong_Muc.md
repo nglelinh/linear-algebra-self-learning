@@ -80,9 +80,9 @@ Near a minimum $x^\ast$ of a smooth function $f$, the second-order Taylor expans
 
 {% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=level&lang=en" title="Interactive: Quadratic forms and level curves" description="Drag a, b, c to see level curves and principal axes." height="640px" %}
 
-<!-- TODO(reel): quadratic-form-ellipse, "Ellipses, hyperbolas and the principal directions of a quadratic form" (PLAN.md, Chapter 10). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: Ellipses, hyperbolas and the principal directions of a quadratic form
 
-The video for this lesson is in preparation.
+{% include reel.html src="quadratic-form-ellipse.mp4" caption="5x² + 2y² = 1 is an ellipse aligned with the axes; adding 4xy tilts it. The axes of the ellipse are eigenvectors of A = [5 2; 2 2]: eigenvalue 6 (direction (2; 1), semi-axis 1/√6) and 1 (direction (1; −2), semi-axis 1). Rotating the axes: q = 6y₁² + y₂². Changing the sign of one eigenvalue turns the ellipse into a hyperbola. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 
