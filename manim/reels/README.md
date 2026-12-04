@@ -37,6 +37,7 @@ lời dẫn lưu trong `vo_scripts_<tên>.py`.
 | `markov_stationary.py` | `MarkovStationary` | `markov-stationary` | 13-02 |
 | `perspective_cube.py` | `PerspectiveCube` | `perspective-cube` | 12-03 |
 | `pagerank_bubbles.py` | `PageRankBubbles` | `pagerank-bubbles` | 13-04 |
+| `cosine_embedding.py` | `CosineEmbedding` | `cosine-embedding` | 14-01 |
 
 ## Lồng tiếng (`vo/`, từ template)
 Pipeline giống khoá Toán rời rạc: `vo/narration.py` chứa lời dẫn (`REELS`), `python vo/reel_vo.py probe|plan|mux <tên>`,

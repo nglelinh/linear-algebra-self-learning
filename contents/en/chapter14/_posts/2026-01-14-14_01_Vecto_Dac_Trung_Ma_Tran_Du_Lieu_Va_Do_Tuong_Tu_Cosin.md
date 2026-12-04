@@ -85,9 +85,9 @@ Modern language models turn each sentence, passage or image into an **embedding*
 
 {% include interactive-frame.html path="interactives/chapter14/cosin.html?lang=en" title="Interactive: cosine similarity" description="Drag the document vectors and the query q; compare cosine with distance." height="640px" %}
 
-<!-- TODO(reel): cosine-embedding, "Cosine similarity between embedding vectors" (PLAN.md, Chương 14). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: Cosine similarity between embedding vectors
 
-The video for this lesson is in preparation.
+{% include reel.html src="cosine-embedding.mp4" caption="Documents a = (1; 2; 0), b = (2; 4; 0) = 2a, c = (0; 1; 1), d = (3; 0; 1). By Euclidean distance, c is closer to a than b is (√3 < √5), against intuition. Normalizing onto the unit sphere: a and b coincide. Cosine: cos(a, b) = 1, cos(a, c) ≈ 0.63, cos(a, d) ≈ 0.42. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 

@@ -85,9 +85,9 @@ Các mô hình ngôn ngữ hiện đại biến mỗi câu, đoạn văn hay ả
 
 {% include interactive-frame.html path="interactives/chapter14/cosin.html" title="Minh hoạ: độ tương tự cosin" description="Kéo các vectơ bài báo và truy vấn q, so sánh cosin với khoảng cách." height="640px" %}
 
-<!-- TODO(reel): cosine-embedding, "Độ tương tự cosin giữa các vectơ biểu diễn" (PLAN.md, Chương 14). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Độ tương tự cosin giữa các vectơ biểu diễn
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="cosine-embedding.mp4" caption="Văn bản a = (1; 2; 0), b = (2; 4; 0) = 2a, c = (0; 1; 1), d = (3; 0; 1). Theo khoảng cách Euclid, c gần a hơn b (√3 < √5), trái trực giác. Chuẩn hoá về mặt cầu đơn vị: a và b trùng nhau. Cosin: cos(a, b) = 1, cos(a, c) ≈ 0,63, cos(a, d) ≈ 0,42. Bản im lặng." %}
 
 ## Bài tập
 
