@@ -35,6 +35,8 @@ lời dẫn lưu trong `vo_scripts_<tên>.py`.
 | `pca_rotating_axis.py` | `PcaRotatingAxis` | `pca-rotating-axis` | 11-05 |
 | `homogeneous_lift.py` | `HomogeneousLift` | `homogeneous-lift` | 12-01 |
 | `markov_stationary.py` | `MarkovStationary` | `markov-stationary` | 13-02 |
+| `perspective_cube.py` | `PerspectiveCube` | `perspective-cube` | 12-03 |
+| `pagerank_bubbles.py` | `PageRankBubbles` | `pagerank-bubbles` | 13-04 |
 
 ## Lồng tiếng (`vo/`, từ template)
 Pipeline giống khoá Toán rời rạc: `vo/narration.py` chứa lời dẫn (`REELS`), `python vo/reel_vo.py probe|plan|mux <tên>`,

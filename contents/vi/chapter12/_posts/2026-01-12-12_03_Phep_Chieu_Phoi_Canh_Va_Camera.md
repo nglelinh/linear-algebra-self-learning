@@ -86,9 +86,9 @@ Trong Ví dụ 2, $d = (0, 0, 1)$ cho điểm tụ $(0, 0)$, đúng như đã th
 
 {% include interactive-frame.html path="interactives/chapter12/khoi_lap_phuong_3d.html?mode=cam" title="Minh hoạ: camera và phép chiếu phối cảnh" description="Đổi tiêu cự f, khoảng cách d, bật tắt phối cảnh và xem ảnh trên màn chiếu." height="660px" %}
 
-<!-- TODO(reel): perspective-cube, "Camera lỗ kim nhìn khối lập phương" (PLAN.md, Chương 12). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Camera lỗ kim nhìn khối lập phương
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="perspective-cube.mp4" caption="Màn ảnh ảo z = f = 2. Khối hộp: mặt trước z = 4 chiếu thành hình vuông nửa cạnh 1/2, mặt sau z = 6 thành nửa cạnh 1/3. Bốn cạnh nối hai mặt gặp nhau tại điểm tụ (0; 0). Dời khối ra xa thì ảnh nhỏ dần. Đổi sang pixel: f = 800, tâm (640; 360). Bản im lặng." %}
 
 ## Bài tập
 

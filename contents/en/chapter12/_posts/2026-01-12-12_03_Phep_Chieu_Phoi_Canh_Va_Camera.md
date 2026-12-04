@@ -86,9 +86,9 @@ In Example 2, $d = (0, 0, 1)$ gives the vanishing point $(0, 0)$, as observed.
 
 {% include interactive-frame.html path="interactives/chapter12/khoi_lap_phuong_3d.html?mode=cam&lang=en" title="Interactive: camera and perspective projection" description="Change focal length f and distance d, switch perspective on or off and watch the image." height="660px" %}
 
-<!-- TODO(reel): perspective-cube, "A pinhole camera looks at a cube" (PLAN.md, Chapter 12). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: A pinhole camera looks at a cube
 
-The video for this lesson is in preparation.
+{% include reel.html src="perspective-cube.mp4" caption="Virtual image plane z = f = 2. Box: the front face z = 4 projects to a square of half-side 1/2, the back face z = 6 to half-side 1/3. The four edges joining the two faces meet at the vanishing point (0; 0). Moving the box farther makes its image smaller. Pixel conversion: f = 800, center (640; 360). Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 
