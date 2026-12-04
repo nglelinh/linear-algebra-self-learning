@@ -95,9 +95,9 @@ In continuum mechanics, the deformation gradient $F$ at a point tells what a tin
 
 {% include interactive-frame.html path="interactives/chapter11/svd.html?mode=geo&t=0&lang=en" title="Interactive: SVD as rotate, stretch, rotate" description="Drag the step slider to watch Vᵀ, Σ and U turn the circle into an ellipse." height="640px" %}
 
-<!-- TODO(reel): svd-three-steps, "SVD: from circle to ellipse in three steps" (PLAN.md, Chapter 11). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: SVD: from a circle to an ellipse in three steps
 
-The video for this lesson is in preparation.
+{% include reel.html src="svd-three-steps.mp4" caption="A = [3 0; 4 5] = U Σ Vᵀ. Step 1: Vᵀ rotates by −45°, bringing v₁, v₂ onto the coordinate axes. Step 2: Σ stretches along the two axes by 3√5 and √5. Step 3: U rotates by about 71.6°, bringing the ellipse axes to the directions u₁, u₂. The semi-axes of the ellipse are the singular values. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 

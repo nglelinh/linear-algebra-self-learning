@@ -95,9 +95,9 @@ Trong cơ học môi trường liên tục, gradient biến dạng $F$ tại m�
 
 {% include interactive-frame.html path="interactives/chapter11/svd.html?mode=geo&t=0" title="Minh hoạ: SVD là quay, giãn, quay" description="Kéo thanh bước để xem Vᵀ, Σ, U lần lượt biến đường tròn thành elip." height="640px" %}
 
-<!-- TODO(reel): svd-three-steps, "SVD: từ hình tròn đến elip trong ba bước" (PLAN.md, Chương 11). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: SVD: từ hình tròn đến elip trong ba bước
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="svd-three-steps.mp4" caption="A = [3 0; 4 5] = U Σ Vᵀ. Bước 1: Vᵀ quay −45°, đưa v₁, v₂ về hai trục toạ độ. Bước 2: Σ co giãn dọc hai trục với hệ số 3√5 và √5. Bước 3: U quay khoảng 71,6°, đưa hai trục elip về hướng u₁, u₂. Nửa trục của elip là các giá trị kỳ dị. Bản im lặng." %}
 
 ## Bài tập
 

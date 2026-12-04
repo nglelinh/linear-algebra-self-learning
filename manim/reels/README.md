@@ -31,6 +31,7 @@ lời dẫn lưu trong `vo_scripts_<tên>.py`.
 | `eigen_directions.py` | `EigenDirections` | `eigen-directions` | 09-01 |
 | `fibonacci_power.py` | `FibonacciPower` | `fibonacci-power` | 09-06 |
 | `quadratic_form_ellipse.py` | `QuadraticFormEllipse` | `quadratic-form-ellipse` | 10-03 |
+| `svd_three_steps.py` | `SvdThreeSteps` | `svd-three-steps` | 11-01 |
 
 ## Lồng tiếng (`vo/`, từ template)
 Pipeline giống khoá Toán rời rạc: `vo/narration.py` chứa lời dẫn (`REELS`), `python vo/reel_vo.py probe|plan|mux <tên>`,
