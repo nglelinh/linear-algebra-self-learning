@@ -87,9 +87,9 @@ A GPS receiver measures distances to four or more satellites to find four unknow
 
 {% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=col&lang=en" title="Interactive: projection in the column space and the fitted line" description="Drag three points: the fitted line (left) and the projection of b onto Col A in ℝ³ (right) move together." height="640px" %}
 
-<!-- TODO(reel): least-squares-two-views, "Least squares: the line and the projection" (PLAN.md, Chapter 08). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: Least squares: the line and the projection
 
-The video for this lesson is in preparation.
+{% include reel.html src="least-squares-two-views.mp4" caption="Four points (0; 1), (1; 2), (2; 2), (3; 4). Square each vertical gap into a square; slide the line until the total area is smallest, giving y = 0.9 + 0.9 t. In vector view: the four y-values form b in R⁴, each line is a point Ax on the plane C(A), and the closest one has its residual perpendicular to the plane: AᵀA x̂ = Aᵀb. One outlier pulls the whole line. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 

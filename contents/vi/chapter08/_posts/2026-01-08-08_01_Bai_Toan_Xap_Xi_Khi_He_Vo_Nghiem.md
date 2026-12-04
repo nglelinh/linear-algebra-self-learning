@@ -87,9 +87,9 @@ Máy thu GPS đo khoảng cách đến bốn vệ tinh trở lên để tìm b�
 
 {% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=col" title="Minh hoạ: hình chiếu trong không gian cột và đường thẳng khớp" description="Kéo ba điểm: đường thẳng khớp (trái) và hình chiếu của b lên Col A trong ℝ³ (phải) thay đổi cùng nhau." height="640px" %}
 
-<!-- TODO(reel): least-squares-two-views, "Bình phương tối thiểu: đường thẳng và hình chiếu" (PLAN.md, Chương 08). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Bình phương tối thiểu: đường thẳng và hình chiếu
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="least-squares-two-views.mp4" caption="Bốn điểm (0; 1), (1; 2), (2; 2), (3; 4). Bình phương khoảng hở dọc thành hình vuông; trượt đường thẳng cho tổng diện tích nhỏ nhất, được y = 0,9 + 0,9 t. Nhìn theo vectơ: bốn số y thành b trong R⁴, mỗi đường thẳng là một điểm Ax trên mặt phẳng C(A), gần nhất khi phần dư vuông góc với mặt phẳng: AᵀA x̂ = Aᵀb. Một điểm ngoại lai kéo cả đường đi. Bản im lặng." %}
 
 ## Bài tập
 
