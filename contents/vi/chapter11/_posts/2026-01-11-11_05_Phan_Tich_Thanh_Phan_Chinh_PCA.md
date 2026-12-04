@@ -78,9 +78,9 @@ print(Vt[0], s**2 / (s**2).sum())      # ±[0.707, 0.707], [0.9, 0.1]
 
 {% include interactive-frame.html path="interactives/chapter11/pca.html" title="Minh hoạ: PCA với đám mây điểm" description="Kéo các điểm, xem trục chính PC1, PC2 và phần trăm phương sai giữ lại." height="660px" %}
 
-<!-- TODO(reel): pca-rotating-axis, "PCA: hướng có phương sai lớn nhất" (PLAN.md, Chương 11). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: PCA: hướng có phương sai lớn nhất
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="pca-rotating-axis.mp4" caption="Bốn điểm (3; 2), (2; 3), (0; −1), (−1; 0), tâm μ = (1; 1). Quay một trục thử và đo phương sai của hình chiếu: lớn nhất bằng 6 ở 45°, theo v₁ = (1; 1)/√2; nhỏ nhất 2/3 ở 135°. v₁ giải thích 90% phương sai. Điểm số theo v₁: (3; 3; −3; −3)/√2. Bản im lặng." %}
 
 ## Bài tập
 

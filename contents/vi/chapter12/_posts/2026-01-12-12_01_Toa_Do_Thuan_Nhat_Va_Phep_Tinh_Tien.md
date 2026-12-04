@@ -75,9 +75,9 @@ Một cảnh đồ họa thường là một cây: thế giới chứa chiếc x
 
 {% include interactive-frame.html path="interactives/chapter12/dong_nhat_2d.html?mode=one" title="Minh hoạ: tịnh tiến bằng ma trận 3 × 3" description="Kéo tịnh tiến, góc quay, tỉ lệ và xem ma trận thuần nhất M." height="640px" %}
 
-<!-- TODO(reel): homogeneous-lift, "Tịnh tiến trở thành tuyến tính khi thêm một chiều" (PLAN.md, Chương 12). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Tịnh tiến trở thành tuyến tính khi thêm một chiều
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="homogeneous-lift.mp4" caption="Điểm (x; y) ↔ (x; y; 1): đặt mặt phẳng ảnh ở W = 1. T(3; 0) là phép trượt tuyến tính của R³. Quay 90° quanh c = (2; 1): T(c) R T(−c). Thứ tự quan trọng: quay rồi dời đưa (1; 0) tới (3; 1), dời rồi quay đưa nó tới (0; 4). Bản im lặng." %}
 
 ## Bài tập
 

@@ -78,9 +78,9 @@ print(Vt[0], s**2 / (s**2).sum())      # ±[0.707, 0.707], [0.9, 0.1]
 
 {% include interactive-frame.html path="interactives/chapter11/pca.html?lang=en" title="Interactive: PCA on a point cloud" description="Drag the points and see the principal axes PC1, PC2 and the variance kept." height="660px" %}
 
-<!-- TODO(reel): pca-rotating-axis, "PCA: the direction of largest variance" (PLAN.md, Chapter 11). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: PCA: the direction of largest variance
 
-The video for this lesson is in preparation.
+{% include reel.html src="pca-rotating-axis.mp4" caption="Four points (3; 2), (2; 3), (0; −1), (−1; 0), mean μ = (1; 1). Rotate a trial axis and measure the variance of the projections: largest 6 at 45°, along v₁ = (1; 1)/√2; smallest 2/3 at 135°. v₁ explains 90% of the variance. Scores along v₁: (3; 3; −3; −3)/√2. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 
