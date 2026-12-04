@@ -91,9 +91,9 @@ Google ranks web pages by viewing the web as a matrix $M$: the entry $m_{ij}$ is
 
 {% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&lang=en" title="Interactive: eigenvalues and eigenvectors" description="Drag x around the unit circle: when Ax lines up with x, x is an eigenvector." height="660px" %}
 
-<!-- TODO(reel): eigen-directions, "Which directions don't turn?" (PLAN.md, Chapter 09). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: Which directions don't turn?
 
-The video for this lesson is in preparation.
+{% include reel.html src="eigen-directions.mp4" caption="24 unit vectors under A = [2 1; 1 2]: most of them turn, only the directions (1; 1) and (1; −1) keep their direction, stretched by 3 and by 1. Eigenvalues from det(A − λ I) = λ² − 4λ + 3 = 0. A shear has only one eigendirection; a 60° rotation has no real eigendirection. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 

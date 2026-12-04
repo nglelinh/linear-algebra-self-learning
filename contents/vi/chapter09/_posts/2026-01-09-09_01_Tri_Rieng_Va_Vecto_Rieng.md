@@ -91,9 +91,9 @@ Google xếp hạng trang web bằng cách coi mạng là một ma trận $M$: p
 
 {% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig" title="Minh hoạ: trị riêng và vectơ riêng" description="Kéo x quanh đường tròn đơn vị: khi Ax cùng phương với x, đó là vectơ riêng." height="660px" %}
 
-<!-- TODO(reel): eigen-directions, "Hướng nào không bị xoay?" (PLAN.md, Chương 09). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Hướng nào không bị xoay?
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="eigen-directions.mp4" caption="24 vectơ đơn vị dưới tác động của A = [2 1; 1 2]: hầu hết bị xoay, chỉ hai hướng (1; 1) và (1; −1) giữ nguyên hướng, giãn 3 lần và 1 lần. Tìm trị riêng bằng det(A − λ I) = λ² − 4λ + 3 = 0. Phép trượt chỉ có một hướng riêng; phép quay 60° không có hướng riêng thực. Bản im lặng." %}
 
 ## Bài tập
 
