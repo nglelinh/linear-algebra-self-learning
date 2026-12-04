@@ -92,9 +92,9 @@ In Bayesian statistics and statistical physics we need samples from a complicate
 
 {% include interactive-frame.html path="interactives/chapter13/markov.html?mode=stat&lang=en" title="Interactive: every start converges to the stationary distribution" description="Drag x₀ in the probability triangle and watch xₖ run to π." height="640px" %}
 
-<!-- TODO(reel): markov-stationary, "A Markov chain converges to its stationary distribution" (PLAN.md, Chapter 13). Render on the Mac, embed under "### Short video: ...". -->
+### Short video: Markov chains converge to the stationary distribution
 
-The video for this lesson is in preparation.
+{% include reel.html src="markov-stationary.mp4" caption="Weather: P = [0.8 0.4; 0.2 0.6]. Starting from certainly sunny or certainly rainy, the probability of sun both tends to 2/3: the stationary distribution π = (2/3; 1/3), an eigenvector for eigenvalue 1. The error shrinks by a factor 0.4 each day. Simulation of 60 days: share of sunny days ≈ 0.67. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 

@@ -92,9 +92,9 @@ Trong thống kê Bayes và vật lý thống kê, ta cần lấy mẫu từ m�
 
 {% include interactive-frame.html path="interactives/chapter13/markov.html?mode=stat" title="Minh hoạ: mọi điểm xuất phát đều về phân phối dừng" description="Kéo x₀ trong tam giác xác suất, xem dãy xₖ chạy về π." height="640px" %}
 
-<!-- TODO(reel): markov-stationary, "Chuỗi Markov hội tụ về phân phối dừng" (PLAN.md, Chương 13). Render trên Mac, nhúng dưới "### Video ngắn: ...". -->
+### Video ngắn: Chuỗi Markov hội tụ về phân phối dừng
 
-Phần video cho bài này đang được chuẩn bị.
+{% include reel.html src="markov-stationary.mp4" caption="Thời tiết: P = [0,8 0,4; 0,2 0,6]. Bắt đầu từ nắng chắc chắn hay mưa chắc chắn, xác suất nắng đều tiến về 2/3: phân phối dừng π = (2/3; 1/3), vectơ riêng ứng với trị riêng 1. Sai số co lại 0,4 lần mỗi ngày. Mô phỏng 60 ngày: tỷ lệ ngày nắng ≈ 0,67. Bản im lặng." %}
 
 ## Bài tập
 
