@@ -15,11 +15,11 @@ SEGMENTS = [
     (60.5, 'check', 'Giờ ba vectơ q vuông góc từng đôi, mỗi vectơ dài một. Xoay quanh để thấy rõ.'),
     (70.5, 'qr', 'Những con số vừa trừ không mất đi đâu. Xếp chúng lại thành ma trận tam giác trên R, và A bằng Q nhân R.'),
     (80.9, 'formulas', 'Tóm lại: trừ đi các hình chiếu lên những q đã có, rồi chuẩn hoá.'),
-    (91.1, 'rebuild', 'Đọc ngược cột ba của R: lấy không phẩy bảy một q một, cộng không phẩy bốn một q hai, cộng một phẩy một lăm q ba, ta dựng lại đúng a ba. R tam giác trên vì a j chỉ dùng q một tới q j.'),
+    (91.1, 'rebuild', 'Đọc ngược cột ba của R: cộng lần lượt các phần theo q một, q hai, q ba, ta dựng lại đúng a ba. R tam giác trên vì a j chỉ dùng q một tới q j.'),
     (103.5, 'dependent', 'Nếu a ba bằng a một cộng a hai thì sao? Trừ hai phần chiếu, phần dư bằng không. Không chia được: các cột phụ thuộc, R có số không trên đường chéo.'),
-    (119.5, 'lstsq', 'Giải A x xấp xỉ b bằng QR. Tính Q chuyển vị b, được hình chiếu p trên mặt phẳng. Rồi giải R x bằng Q chuyển vị b từ dưới lên: x hai bằng năm phần sáu, x một bằng một phần ba. Phần dư vuông góc mặt phẳng.'),
+    (119.5, 'lstsq', 'Giải A x xấp xỉ b bằng QR. Tính Q chuyển vị b, được hình chiếu p trên mặt phẳng. Rồi giải R x bằng Q chuyển vị b từ dưới lên: x hai bằng năm phần sáu, x một bằng một phần ba.'),
     (135.8, 'legendre', 'Cùng thuật toán cho hàm, với tích vô hướng là tích phân từ trừ một tới một. x đã vuông góc với một. Từ x bình phương trừ đi một phần ba: hai phần diện tích bù nhau. Từ x mũ ba trừ ba phần năm x. Đó là các đa thức Legendre.'),
-    (158.4, 'approx', 'Có cơ sở trực giao rồi, xấp xỉ một hàm rất dễ: mỗi hệ số là tích vô hướng chia độ dài bình phương. Với trị tuyệt đối của x: hệ số của một là một phần hai, các hàm lẻ cho hệ số không, hệ số của p hai là mười lăm phần mười sáu.'),
+    (158.4, 'approx', 'Xấp xỉ trị tuyệt đối của x: hệ số là tích vô hướng chia độ dài bình phương. Ra một phần hai, các hàm lẻ cho không, và mười lăm phần mười sáu cho p hai.'),
     (170.7, 'puzzle', 'Câu đố: trong mặt phẳng, a một bằng ba, bốn, a hai bằng một, không. q một, q hai là gì, và R bằng bao nhiêu? Bình luận nhé.'),
 ]
 
