@@ -339,7 +339,7 @@ class GramSchmidtSteps(Scene):
 
         # ----- Gram–Schmidt cho hàm: đa thức Legendre -----
         Bt.mark("legendre")
-        old3 = Group(*[m for m in self.mobjects if m is not ttl and m is not cap and m is not spin])
+        old3 = Group(*[m for m in self.mobjects if not isinstance(m, ImageMobject) and m is not ttl and m is not cap and m is not spin])
         for m in old3:
             m.clear_updaters()
         self.play(ReplacementTransform(cap, cap := caption("Cùng thuật toán cho hàm: 1, x, x², x³ trên [−1; 1]")),
