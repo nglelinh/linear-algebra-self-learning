@@ -153,11 +153,121 @@ class BasisImagesColumns(Scene):
         self.play(LaggedStart(FadeIn(f1), FadeIn(f2), FadeIn(f3), lag_ratio=0.6), run_time=2.4)
         self.wait(5.5)
 
+        # ================= PHẦN MỞ RỘNG (≥ 3 phút) =================
+        lm2 = live_text(mtxt, READ_Y, 32, TXT)
+        lc2 = live_text(lambda: f"cột 1 = e₁' = ({nf(st['M'][0, 0])}; {nf(st['M'][1, 0])})     "
+                                f"cột 2 = e₂' = ({nf(st['M'][0, 1])}; {nf(st['M'][1, 1])})", READ2_Y, 26, MINT)
+
+        # ----- co giãn không đều -----
+        Bt.mark("scale")
+        SCL = np.array([[1.5, 0.0], [0.0, 0.6]])
+        self.play(ReplacementTransform(cap, cap := caption("Co giãn: e₁ dài ×1,5, e₂ ngắn ×0,6")),
+                  FadeOut(VGroup(box, card)), FadeIn(lm2), FadeIn(lc2), run_time=0.8)
+        run(lerp(I2, SCL), 4.0)
+        rs = readout("ma trận đường chéo: mỗi trục co giãn riêng, lá cờ bẹt và rộng ra", READ2_Y - 0.6, 25, ACC)
+        self.play(FadeIn(rs), run_time=0.4)
+        self.wait(3.0)
+        self.play(FadeOut(rs), run_time=0.4)
+        run(lerp(SCL, I2), 2.0)
+
+        # ----- đọc ma trận ra hình -----
+        Bt.mark("readm")
+        MR = np.array([[1.0, -1.0], [2.0, 0.5]])
+        vR = np.array([1.5, 1.0])
+        assert np.allclose(MR @ vR, [0.5, 3.5])
+        self.play(ReplacementTransform(cap, cap := caption("Ngược lại: cho M = [1 −1; 2 0,5], đọc cột là biết hình")),
+                  run_time=0.6)
+        rr1 = readout("cột 1 = (1; 2): e₁ đi tới đó;   cột 2 = (−1; 0,5): e₂ đi tới đó", READ2_Y - 0.6, 24, TXT)
+        self.play(FadeIn(rr1), run_time=0.4)
+        run(lerp(I2, MR), 4.0)
+        self.wait(1.0)
+        leg1 = arrow(P(0, 0), P(1.5 * MR[:, 0]), ACC, 6, 0.16)
+        leg2 = arrow(P(1.5 * MR[:, 0]), P(MR @ vR), SOFT, 6, 0.16)
+        self.play(GrowArrow(leg1), run_time=1.0)
+        self.play(GrowArrow(leg2), run_time=1.0)
+        rr2 = readout("M·(1,5; 1) = 1,5·(1; 2) + 1·(−1; 0,5) = (0,5; 3,5)", READ2_Y - 1.2, 25, ROSE)
+        self.play(FadeIn(rr2), flash(P(MR @ vR), ROSE), run_time=0.6)
+        self.wait(3.0)
+        self.play(FadeOut(VGroup(rr1, rr2, leg1, leg2)), run_time=0.4)
+        run(lerp(MR, I2), 2.0)
+
+        # ----- quay một góc bất kỳ -----
+        Bt.mark("rotany")
+        self.play(ReplacementTransform(cap, cap := caption("Quay góc θ bất kỳ: cột là (cos θ; sin θ) và (−sin θ; cos θ)")),
+                  run_time=0.6)
+        thr = ValueTracker(0.0)
+
+        def Rth(t):
+            return np.array([[np.cos(t), -np.sin(t)], [np.sin(t), np.cos(t)]])
+        drv = Mobject()
+        drv.add_updater(lambda m: st.__setitem__("M", Rth(thr.get_value())))
+        self.add(drv)
+        lt = live_text(lambda: f"θ = {int(round(np.degrees(thr.get_value())))}°", READ2_Y - 0.6, 28, ACC)
+        self.play(FadeIn(lt), run_time=0.3)
+        self.play(thr.animate.set_value(TAU), run_time=8.0, rate_func=linear)
+        rq = readout("hai cột luôn dài 1 và vuông góc: lá cờ không méo", READ2_Y - 1.2, 25, MINT)
+        self.play(FadeIn(rq), run_time=0.4)
+        self.wait(2.0)
+        drv.clear_updaters()
+        self.remove(drv)
+        lt.clear_updaters()
+        st["M"] = I2.copy()
+        self.play(FadeOut(VGroup(lt, rq)), run_time=0.4)
+
+        # ----- hợp hai phép: cột của RS -----
+        Bt.mark("compose")
+        RS = ROT @ SHR
+        self.play(ReplacementTransform(cap, cap := caption("Trượt rồi quay 30°: ma trận tích R·S")), run_time=0.6)
+        run(lerp(I2, SHR), 3.0)
+        rc1 = readout("sau trượt S: cột = (1; 0) và (1; 1)", READ2_Y - 0.6, 25, TXT)
+        self.play(FadeIn(rc1), run_time=0.4)
+        self.wait(1.0)
+        run(lerp(SHR, RS), 3.0)
+        rc2 = readout(f"quay tiếp: cột của R·S = R·(1; 0) = ({nf(RS[0, 0])}; {nf(RS[1, 0])}),  R·(1; 1) = ({nf(RS[0, 1])}; {nf(RS[1, 1])})",
+                      READ2_Y - 1.2, 22, ACC)
+        self.play(FadeIn(rc2), run_time=0.4)
+        self.wait(2.5)
+        rc3 = readout("mỗi cột của tích = ma trận bên trái nhân cột tương ứng bên phải", READ2_Y - 1.8, 24, MINT)
+        self.play(FadeIn(rc3), run_time=0.4)
+        self.wait(2.5)
+        self.play(FadeOut(VGroup(rc1, rc2, rc3)), run_time=0.4)
+        run(lerp(RS, I2), 2.0)
+
+        # ----- diện tích và hướng: định thức -----
+        Bt.mark("area")
+        MA = np.array([[1.5, 0.5], [0.5, 1.0]])
+        self.play(ReplacementTransform(cap, cap := caption("Hai cột dựng một hình bình hành: diện tích = |det|")),
+                  run_time=0.6)
+        para = always_redraw(lambda: Polygon(P(0, 0), P(st["M"][:, 0]), P(st["M"][:, 0] + st["M"][:, 1]), P(st["M"][:, 1]),
+                                             stroke_width=2, color=ACC, fill_color=ACC, fill_opacity=0.3))
+        ldet = live_text(lambda: f"det = {nf(np.linalg.det(st['M']))}", READ2_Y - 0.6, 28, ACC)
+        self.play(FadeIn(para), FadeIn(ldet), run_time=0.5)
+        run(lerp(I2, MA), 3.0)
+        rd1 = readout("det [1,5 0,5; 0,5 1] = 1,5 − 0,25 = 1,25: mọi diện tích nhân 1,25", READ2_Y - 1.2, 23, TXT)
+        self.play(FadeIn(rd1), run_time=0.4)
+        self.wait(2.0)
+        run(lerp(MA, REF), 3.0)
+        rd2 = readout("phản xạ: det = −1, diện tích giữ nguyên nhưng lá cờ bị lật mặt", READ2_Y - 1.8, 23, ROSE)
+        self.play(FadeIn(rd2), run_time=0.4)
+        self.wait(2.5)
+        SG = np.array([[1.0, 2.0], [0.5, 1.0]])
+        assert abs(np.linalg.det(SG)) < 1e-12
+        run(lerp(REF, SG), 3.0)
+        rd3 = readout("cột 2 = 2 · cột 1: hình bình hành dẹt thành đoạn thẳng, det = 0", READ2_Y - 2.4, 23, WARN)
+        self.play(FadeIn(rd3), run_time=0.4)
+        self.wait(2.5)
+        run(lerp(SG, I2), 2.0)
+        para.clear_updaters()
+        ldet.clear_updaters()
+        lm2.clear_updaters()
+        lc2.clear_updaters()
+        self.play(FadeOut(VGroup(para, ldet, rd1, rd2, rd3, lm2, lc2)), run_time=0.5)
+
         # ----- câu đố -----
         Bt.mark("puzzle")
         q = fit(Text("Phép quay 90° rồi chiếu lên trục x.\nViết ma trận của nó chỉ bằng cách\ntheo dõi e₁ và e₂ đi đâu.",
                      font=FONT, font_size=30, color=TXT, line_spacing=1.25), 8.2).move_to([0, -2.6, 0])
-        self.play(FadeOut(VGroup(box, card)), ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
+        self.play(ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
                   FadeIn(q), run_time=0.8)
         for _ in range(2):
             run(lerp(I2, ROT), 2.5)
