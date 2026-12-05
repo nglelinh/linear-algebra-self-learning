@@ -263,7 +263,7 @@ class QuadraticFormEllipse(Scene):
         # ================= PHẦN MỞ RỘNG (≥ 3 phút) =================
         # ----- q trên đường tròn đơn vị -----
         Bt.mark("rayleigh")
-        old_all = Group(*[m for m in self.mobjects if m is not ttl and m is not cap])
+        old_all = Group(*[m for m in self.mobjects if not isinstance(m, ImageMobject) and m is not ttl and m is not cap])
         self.play(ReplacementTransform(cap, cap := caption("Cho u chạy trên đường tròn đơn vị: q(u) đi từ 1 tới 6")),
                   FadeOut(old_all), run_time=0.8)
         ax3 = axes()
@@ -447,7 +447,8 @@ class QuadraticFormEllipse(Scene):
         r_d3 = readout("tỉ số λ_max/λ_min = 6 càng lớn, elip càng dẹt, hội tụ càng chậm", -4.35, 23, ROSE)
         self.play(FadeIn(r_d3), run_time=0.4)
         self.wait(3.0)
-        self.play(FadeOut(VGroup(ax4, lvls, segs, dotg, r_d1, r_d2, r_d3)), FadeIn(box), FadeIn(card), run_time=0.8)
+        self.play(FadeOut(VGroup(ax4, lvls, segs, dotg, r_d1, r_d2, r_d3)),
+                  FadeIn(Group(*[m for m in old_all if m is not box and m is not card and all(m is not f for f in card)])), run_time=0.8)
         self.wait(1.0)
 
         # ----- câu đố -----
