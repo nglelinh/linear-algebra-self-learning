@@ -202,7 +202,7 @@ class PageRankBubbles(Scene):
 
         # ----- bảng các vòng lặp luỹ thừa -----
         Bt.mark("iters")
-        old_all = Group(*[m for m in self.mobjects if m is not ttl and m is not cap])
+        old_all = Group(*[m for m in self.mobjects if not isinstance(m, ImageMobject) and m is not ttl and m is not cap])
         ks = list(range(0, 7))
         rows = []
         for i in range(4):
