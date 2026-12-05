@@ -327,10 +327,208 @@ class HomogeneousLift(Scene):
         self.play(LaggedStart(*[FadeIn(f) for f in card], lag_ratio=0.6), run_time=2.4)
         self.wait(8.0)
 
+        # ================= PHẦN MỞ RỘNG (≥ 3 phút) =================
+        PL2 = Plane2D(C=(0, 1.8, 0), U=0.85, R=4.5)
+        Q = PL2.P
+        g2d = PL2.static_grid()
+        HOUSE = np.array([[1, 1, 1], [2, 1, 1], [2, 2, 1], [1.5, 2.6, 1], [1, 2, 1]], float)
+        st = {"m": np.eye(3)}
+
+        def house(color=ACC, op=0.35):
+            pts = [(st["m"] @ v) for v in HOUSE]
+            return Polygon(*[Q(p_[0] / p_[2], p_[1] / p_[2]) for p_ in pts], color=color, stroke_width=4,
+                           fill_color=color, fill_opacity=op)
+
+        def drive(fn, run_time, M0=None):
+            M0 = np.eye(3) if M0 is None else M0
+            tv = ValueTracker(0.0)
+            d = Dot().set_opacity(0)
+            d.add_updater(lambda m: st.__setitem__("m", fn(tv.get_value()) @ M0))
+            self.add(d)
+            self.play(tv.animate.set_value(1.0), run_time=run_time, rate_func=smooth)
+            d.clear_updaters()
+            st["m"] = fn(1.0) @ M0
+            self.remove(d)
+
+        def S3(s):
+            return np.diag([s, s, 1.0])
+
+        # ----- co giãn quanh một điểm -----
+        Bt.mark("scale")
+        self.play(ReplacementTransform(cap, cap := caption("Co giãn ×2 quanh điểm (1; 1): dời – co giãn – dời lại")),
+                  FadeOut(box), FadeOut(card), run_time=0.8)
+        self.play(FadeIn(g2d), run_time=0.6)
+        ghost = house(SOFT, 0.1)
+        hs = always_redraw(house)
+        pin = glow_dot(Q(1, 1), ROSE, 0.06, 0.22)
+        pinl = Text("(1; 1)", font=FONT, font_size=22, color=ROSE).move_to(Q(1, 1) + DL * 0.4)
+        self.play(FadeIn(ghost), FadeIn(hs), FadeIn(pin), FadeIn(pinl), run_time=0.8)
+        rs = []
+        for k, (txt, col, fn) in enumerate([
+                ("1) T(−1; −1): dời điểm (1; 1) về gốc", SOFT, lambda v: T3(-v, -v)),
+                ("2) S(2): co giãn ×2 quanh gốc", ACC, lambda v: S3(1 + v)),
+                ("3) T(1; 1): dời lại", MINT, lambda v: T3(v, v))]):
+            r_ = readout(txt, -3.0 - 0.7 * k, 25, col)
+            rs.append(r_)
+            self.play(FadeIn(r_), run_time=0.4)
+            drive(fn, 2.5, st["m"].copy())
+            self.wait(1.2)
+        Msc = T3(1, 1) @ S3(2) @ T3(-1, -1)
+        assert np.allclose(st["m"], Msc)
+        r_m = readout("T(1; 1) S(2) T(−1; −1) = [2 0 −1; 0 2 −1; 0 0 1]", -5.3, 26, TXT)
+        r_m2 = readout("điểm (1; 1) đứng yên;  (2; 1) → (3; 1)", -6.0, 25, ROSE)
+        self.play(FadeIn(r_m), run_time=0.5)
+        self.wait(3.0)
+        self.play(FadeIn(r_m2), run_time=0.5)
+        self.wait(3.0)
+        hs.clear_updaters()
+        self.play(FadeOut(VGroup(ghost, hs, pin, pinl, r_m, r_m2, *rs)), run_time=0.6)
+
+        # ----- điểm và vectơ -----
+        Bt.mark("pointvec")
+        self.play(ReplacementTransform(cap, cap := caption("Điểm (x; y; 1) và vectơ (x; y; 0) chịu tịnh tiến khác nhau")),
+                  run_time=0.6)
+        st["m"] = np.eye(3)
+        pt0 = np.array([-1.0, 0.5, 1.0])
+        dv = np.array([1.5, 1.0, 0.0])
+
+        def pv():
+            p_ = st["m"] @ pt0
+            d_ = st["m"] @ dv
+            base = Q(p_[0], p_[1])
+            g = VGroup(glow_dot(base, ACC, 0.06, 0.22),
+                       arrow(base, base + PL2.U * np.array([d_[0], d_[1], 0.0]), MINT, 6, 0.18),
+                       Text(f"p = ({nf(p_[0])}; {nf(p_[1])}; 1)", font=FONT, font_size=22, color=ACC).move_to(base + DOWN * 0.45 + LEFT * 0.3),
+                       Text(f"d = ({nf(d_[0])}; {nf(d_[1])}; 0)", font=FONT, font_size=22, color=MINT).move_to(
+                           base + PL2.U * np.array([d_[0], d_[1], 0.0]) + UP * 0.4 + LEFT * 0.5))
+            return g
+        pvg = always_redraw(pv)
+        self.play(FadeIn(pvg), run_time=0.6)
+        r_p1 = readout("T(2; 1): điểm p dời tới (1; 1,5), vectơ d giữ nguyên (cột thứ ba nhân với 0)", -3.0, 23, TXT)
+        self.play(FadeIn(r_p1), run_time=0.4)
+        drive(lambda v: T3(2 * v, v), 3.0)
+        self.wait(2.5)
+        r_p2 = readout("R(90°): quay cả điểm lẫn vectơ", -3.7, 25, ROSE)
+        self.play(FadeIn(r_p2), run_time=0.4)
+        drive(lambda v: R3z(PI / 2 * v), 3.0, st["m"].copy())
+        self.wait(2.0)
+        r_p3 = readout("đồ họa: vec4(p, 1.0) cho điểm, vec4(d, 0.0) cho hướng", -4.4, 25, SOFT)
+        self.play(FadeIn(r_p3), run_time=0.4)
+        self.wait(3.5)
+        pvg.clear_updaters()
+        self.play(FadeOut(VGroup(pvg, r_p1, r_p2, r_p3)), run_time=0.6)
+
+        # ----- nghịch đảo -----
+        Bt.mark("inverse")
+        self.play(ReplacementTransform(cap, cap := caption("Nghịch đảo: [M t; 0 1]⁻¹ = [M⁻¹ −M⁻¹t; 0 1]")), run_time=0.6)
+        st["m"] = np.eye(3)
+        ghost2 = house(SOFT, 0.1)
+        hs2 = always_redraw(house)
+        cdot = glow_dot(Q(2, 1), ROSE, 0.06, 0.22)
+        cl = Text("c = (2; 1)", font=FONT, font_size=22, color=ROSE).move_to(Q(2, 1) + RIGHT * 0.9 + DOWN * 0.1)
+        self.play(FadeIn(ghost2), FadeIn(hs2), FadeIn(cdot), FadeIn(cl), run_time=0.6)
+        r_i1 = readout("A = quay 90° quanh c = [0 −1 3; 1 0 −1; 0 0 1]", -3.0, 25, ACC)
+        self.play(FadeIn(r_i1), run_time=0.4)
+        drive(lambda v: T3(*c) @ R3z(PI / 2 * v) @ T3(*(-c)), 3.0)
+        self.wait(1.5)
+        Minv = np.linalg.inv(M)
+        assert np.allclose(Minv, [[0, 1, 1], [-1, 0, 3], [0, 0, 1]])
+        r_i2 = readout("A⁻¹ = [0 1 1; −1 0 3; 0 0 1]: quay −90° quanh c", -3.7, 25, MINT)
+        self.play(FadeIn(r_i2), run_time=0.4)
+        drive(lambda v: T3(*c) @ R3z(-PI / 2 * v) @ T3(*(-c)), 3.0, st["m"].copy())
+        assert np.allclose(st["m"], np.eye(3))
+        r_i3 = readout("M⁻¹ = Rᵀ,  −M⁻¹t = −Rᵀ(3; −1) = (1; 3):  ngôi nhà về chỗ cũ", -4.4, 24, TXT)
+        self.play(FadeIn(r_i3), run_time=0.4)
+        self.wait(3.5)
+        hs2.clear_updaters()
+        self.play(FadeOut(VGroup(ghost2, hs2, cdot, cl, r_i1, r_i2, r_i3)), run_time=0.6)
+
+        # ----- phản xạ qua đường y = x + 1 -----
+        Bt.mark("reflect")
+        self.play(ReplacementTransform(cap, cap := caption("Phản xạ qua đường y = x + 1 (không qua gốc)")), run_time=0.6)
+        st["m"] = np.eye(3)
+        Fm = np.array([[0.0, 1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0]])
+        Mref = T3(0, 1) @ Fm @ T3(0, -1)
+        assert np.allclose(Mref, [[0, 1, -1], [1, 0, 1], [0, 0, 1]])
+        lin = Line(Q(-3.5, -2.5), Q(3.4, 4.4), color=ROSE, stroke_width=3)
+        lin_l = Text("y = x + 1", font=FONT, font_size=22, color=ROSE).move_to(Q(-2.6, -0.9) + LEFT * 0.6)
+        ghost3 = house(SOFT, 0.1)
+        hs3 = always_redraw(house)
+        self.play(Create(lin), FadeIn(lin_l), FadeIn(ghost3), FadeIn(hs3), run_time=0.8)
+        rr = []
+        for k, (txt, col, fn) in enumerate([
+                ("1) T(0; −1): đưa đường về y = x (qua gốc)", SOFT, lambda v: T3(0, -v)),
+                ("2) F = [0 1; 1 0]: đổi chỗ x và y — phản xạ qua y = x", ACC,
+                 lambda v: np.array([[1 - v, v, 0], [v, 1 - v, 0], [0, 0, 1.0]])),
+                ("3) T(0; 1): dời lại", MINT, lambda v: T3(0, v))]):
+            r_ = readout(txt, -3.0 - 0.7 * k, 24, col)
+            rr.append(r_)
+            self.play(FadeIn(r_), run_time=0.4)
+            drive(fn, 2.2, st["m"].copy())
+            self.wait(1.0)
+        assert np.allclose(st["m"], Mref)
+        r_f = readout("T(0; 1) F T(0; −1) = [0 1 −1; 1 0 1; 0 0 1]:  (1; 1) → (0; 2)", -5.2, 24, TXT)
+        self.play(FadeIn(r_f), run_time=0.5)
+        self.wait(3.5)
+        hs3.clear_updaters()
+        self.play(FadeOut(VGroup(lin, lin_l, ghost3, hs3, r_f, *rr)), run_time=0.6)
+
+        # ----- cánh tay robot: đồ thị cảnh -----
+        Bt.mark("arm")
+        self.play(ReplacementTransform(cap, cap := caption("Cánh tay robot hai khớp: nhân các ma trận theo chuỗi")),
+                  run_time=0.6)
+        L1, L2 = 2.0, 1.5
+        t1 = ValueTracker(np.radians(20))
+        t2 = ValueTracker(np.radians(0))
+
+        def joints():
+            A1 = R3z(t1.get_value())
+            A2 = A1 @ T3(L1, 0) @ R3z(t2.get_value())
+            A3_ = A2 @ T3(L2, 0)
+            o = np.array([0, 0, 1.0])
+            return A1 @ o, A2 @ o, A3_ @ o
+
+        def armg():
+            j0, j1, j2 = joints()
+            g = VGroup(Line(Q(j0[0], j0[1]), Q(j1[0], j1[1]), color=SOFT, stroke_width=10),
+                       Line(Q(j1[0], j1[1]), Q(j2[0], j2[1]), color=MINT, stroke_width=8),
+                       glow_dot(Q(j0[0], j0[1]), TXT, 0.07, 0.2), glow_dot(Q(j1[0], j1[1]), ACC, 0.07, 0.2),
+                       glow_dot(Q(j2[0], j2[1]), ROSE, 0.07, 0.25))
+            return g
+        armm = always_redraw(armg)
+        trail = TracedPath(lambda: Q(*joints()[2][:2]), stroke_color=ROSE, stroke_width=2.5, stroke_opacity=0.7)
+        self.play(FadeIn(armm), run_time=0.6)
+        self.add(trail)
+        ff = readout("đầu tay = R(θ₁) · T(2; 0) · R(θ₂) · T(1,5; 0) · (0; 0; 1)", -3.0, 25, TXT)
+        self.play(FadeIn(ff), run_time=0.5)
+        live = live_text(lambda: "θ₁ = {}°,  θ₂ = {}°   →   đầu tay ({}; {})".format(
+            int(round(np.degrees(t1.get_value()))), int(round(np.degrees(t2.get_value()))),
+            nf(joints()[2][0], 2), nf(joints()[2][1], 2)), -3.8, 26, ROSE)
+        self.play(FadeIn(live), run_time=0.4)
+        self.play(t2.animate.set_value(np.radians(90)), run_time=3.0, rate_func=smooth)
+        self.play(t1.animate.set_value(np.radians(70)), run_time=3.0, rate_func=smooth)
+        self.play(t1.animate.set_value(np.radians(30)), t2.animate.set_value(np.radians(-60)), run_time=3.5,
+                  rate_func=smooth)
+        self.play(t1.animate.set_value(np.radians(90)), t2.animate.set_value(np.radians(0)), run_time=3.0,
+                  rate_func=smooth)
+        r_a1 = readout("θ₁ = 90°, θ₂ = 0°: đầu tay (0; 3,5) — hai khúc thẳng hàng", -4.6, 24, MINT)
+        self.play(FadeIn(r_a1), run_time=0.4)
+        self.wait(2.5)
+        r_a2 = readout("quay khớp vai kéo theo cả khúc dưới: ma trận cha nhân bên trái", -5.3, 24, SOFT)
+        self.play(FadeIn(r_a2), run_time=0.4)
+        self.wait(3.5)
+        r_a3 = readout("trò chơi, CAD, robot: mỗi khớp một ma trận 3 × 3, nhân dọc theo chuỗi", -6.0, 23, TXT)
+        self.play(FadeIn(r_a3), run_time=0.4)
+        self.wait(3.0)
+        armm.clear_updaters()
+        trail.clear_updaters()
+        live.clear_updaters()
+        self.play(FadeOut(VGroup(armm, trail, ff, live, r_a1, r_a2, r_a3, g2d)), run_time=0.6)
+
         Bt.mark("puzzle")
         q = fit(Text("Câu hỏi: viết ma trận 3×3 của phép quay 90° quanh điểm (1; 1).\nĐiểm (2; 1) đi tới đâu?",
                      font=FONT, font_size=28, color=TXT, line_spacing=1.25), 8.2).move_to([0, -3.8, 0])
-        self.play(FadeOut(box), FadeOut(card), ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
+        self.play(ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
                   FadeIn(q), run_time=0.8)
         self.wait(15.0)
         Bt.save()
