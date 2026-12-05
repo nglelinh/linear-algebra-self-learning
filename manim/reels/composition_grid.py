@@ -187,12 +187,102 @@ class CompositionGrid(Scene):
         self.play(LaggedStart(FadeIn(f1), FadeIn(f2), FadeIn(f3), lag_ratio=0.6), run_time=2.4)
         self.wait(5.5)
 
+        # ================= PHẦN MỞ RỘNG (≥ 3 phút) =================
+        # ----- tính từng phần tử của BA -----
+        Bt.mark("entries")
+        self.play(ReplacementTransform(cap, cap := caption("Tính BA bằng tay: hàng của B nhân cột của A")),
+                  FadeOut(VGroup(box, card, mBA2)), run_time=0.8)
+        run(lambda s: BA + (I2 - BA) * s, 2.0)
+        lines = [("B = [0 −1; 1 0],   A = [1 1; 0 1]", TXT),
+                 ("hàng 1 · cột 1 = 0·1 + (−1)·0 = 0;   hàng 1 · cột 2 = 0·1 + (−1)·1 = −1", SOFT),
+                 ("hàng 2 · cột 1 = 1·1 + 0·0 = 1;   hàng 2 · cột 2 = 1·1 + 0·1 = 1", SOFT),
+                 ("BA = [0 −1; 1 1]  ✓  khớp với cột vừa thấy trên lưới", MINT)]
+        objs = []
+        for k, (t_, c_) in enumerate(lines):
+            o = readout(t_, READ_Y - 0.6 * k, 23, c_)
+            objs.append(o)
+            self.play(FadeIn(o, shift=DOWN * 0.15), run_time=0.5)
+            self.wait(2.0)
+        run(lambda s: I2 + (BA - I2) * s, 2.5)
+        self.wait(1.5)
+        self.play(FadeOut(VGroup(*objs)), run_time=0.5)
+        run(lambda s: BA + (I2 - BA) * s, 1.5)
+
+        # ----- quay cộng góc -----
+        Bt.mark("rotadd")
+        self.play(ReplacementTransform(cap, cap := caption("Quay 30° rồi quay 45°: hợp là quay 75°")), run_time=0.6)
+        ra = readout("R(45°)·R(30°) = R(75°): góc cộng lại", READ_Y, 28, TXT)
+        self.play(FadeIn(ra), run_time=0.4)
+        run(lambda s: rot(np.radians(30) * s), 2.5)
+        run(lambda s: rot(np.radians(30 + 45 * s)), 2.5)
+        assert np.allclose(rot(np.radians(45)) @ rot(np.radians(30)), rot(np.radians(75)))
+        rb = readout("với phép quay, thứ tự không quan trọng: R(30°)R(45°) cũng là R(75°)", READ2_Y, 24, MINT)
+        self.play(FadeIn(rb), run_time=0.4)
+        self.wait(2.0)
+        rc_ = readout("cos 75° = cos30°cos45° − sin30°sin45° ≈ 0,26: công thức cộng góc chính là phép nhân ma trận",
+                      READ2_Y - 0.6, 20, ACC)
+        self.play(FadeIn(rc_), run_time=0.4)
+        self.wait(3.0)
+        self.play(FadeOut(VGroup(ra, rb, rc_)), run_time=0.4)
+        run(lambda s: rot(np.radians(75) * (1 - s)), 2.0)
+
+        # ----- hai phản xạ = một phép quay -----
+        Bt.mark("tworef")
+
+        def refl(a):
+            return np.array([[np.cos(2 * a), np.sin(2 * a)], [np.sin(2 * a), -np.cos(2 * a)]])
+        F1, F2 = refl(0.0), refl(np.radians(30))
+        assert np.allclose(F2 @ F1, rot(np.radians(60)))
+        self.play(ReplacementTransform(cap, cap := caption("Phản xạ qua trục x, rồi qua đường 30°: thành phép quay")),
+                  run_time=0.6)
+        m1 = DashedLine(P(-4.2, 0), P(4.2, 0), color=MINT, stroke_width=3)
+        m2 = DashedLine(P(-3.6 * np.cos(np.radians(30)), -3.6 * np.sin(np.radians(30))),
+                        P(3.6 * np.cos(np.radians(30)), 3.6 * np.sin(np.radians(30))), color=ROSE, stroke_width=3)
+        self.play(Create(m1), Create(m2), run_time=0.8)
+        run(lambda s: I2 + (F1 - I2) * s, 2.5)
+        rf1 = readout("sau phản xạ 1: lá cờ bị lật (det = −1)", READ_Y, 26, MINT)
+        self.play(FadeIn(rf1), run_time=0.4)
+        self.wait(1.0)
+        run(lambda s: (I2 + (F2 - I2) * s) @ F1, 2.5)
+        rf2 = readout("lật hai lần: không lật nữa, chỉ còn quay 60° = 2 × 30°", READ2_Y, 26, ROSE)
+        self.play(FadeIn(rf2), run_time=0.4)
+        self.wait(2.5)
+        rf3 = readout("det(F₂F₁) = (−1)·(−1) = 1", READ2_Y - 0.6, 26, ACC)
+        self.play(FadeIn(rf3), run_time=0.4)
+        self.wait(2.5)
+        self.play(FadeOut(VGroup(m1, m2, rf1, rf2, rf3)), run_time=0.4)
+        run(lambda s: F2 @ F1 + (I2 - F2 @ F1) * s, 2.0)
+
+        # ----- khi nào giao hoán -----
+        Bt.mark("commute")
+        D1 = np.diag([1.6, 1.0])
+        D2 = np.diag([1.0, 0.6])
+        self.play(ReplacementTransform(cap, cap := caption("Hai phép co giãn theo trục: đổi thứ tự vẫn như nhau")),
+                  run_time=0.6)
+        run(lambda s: I2 + (D1 - I2) * s, 2.0)
+        run(lambda s: D1 + (D2 @ D1 - D1) * s, 2.0)
+        rd1 = readout("D₂D₁ = [1,6 0; 0 0,6]", READ_Y, 28, TXT)
+        self.play(FadeIn(rd1), run_time=0.4)
+        self.wait(1.0)
+        run(lambda s: D2 @ D1 + (I2 - D2 @ D1) * s, 1.5)
+        run(lambda s: I2 + (D2 - I2) * s, 2.0)
+        run(lambda s: D2 + (D1 @ D2 - D2) * s, 2.0)
+        assert np.allclose(D1 @ D2, D2 @ D1)
+        rd2 = readout("D₁D₂ cho cùng chỗ: ma trận đường chéo luôn giao hoán", READ2_Y, 26, MINT)
+        self.play(FadeIn(rd2), run_time=0.4)
+        self.wait(2.0)
+        rd3 = readout("còn trượt và quay (A, B) thì không: AB ≠ BA", READ2_Y - 0.6, 26, WARN)
+        self.play(FadeIn(rd3), run_time=0.4)
+        self.wait(2.5)
+        self.play(FadeOut(VGroup(rd1, rd2, rd3)), run_time=0.4)
+        run(lambda s: D1 @ D2 + (BA - D1 @ D2) * s, 2.0)
+
         # ----- câu đố -----
         Bt.mark("puzzle")
         F = np.array([[1.0, 0.0], [0.0, -1.0]])
         q = fit(Text("Quay 90° rồi lật qua trục hoành,\nhay lật trước rồi mới quay:\nlá cờ có về cùng một chỗ không?",
                      font=FONT, font_size=32, color=TXT, line_spacing=1.2), 8.2).move_to([0, -2.6, 0])
-        self.play(FadeOut(VGroup(box, card, mBA2)), ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
+        self.play(ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
                   FadeIn(q), run_time=0.8)
         run(lambda s: BA + (I2 - BA) * s, 2.5)
         run(lambda s: rot(np.pi / 2 * s), 3.5)
