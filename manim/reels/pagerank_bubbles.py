@@ -167,10 +167,240 @@ class PageRankBubbles(Scene):
         self.wait(8.0)
 
         # ----- câu đố -----
+        # ================= PHẦN MỞ RỘNG (≥ 3 phút) =================
+        pnames = ["1", "2", "3", "4"]
+
+        def mixc(c1, c2, a):
+            a = float(np.clip(a, 0, 1))
+            h1 = [int(c1[i:i + 2], 16) for i in (1, 3, 5)]
+            h2 = [int(c2[i:i + 2], 16) for i in (1, 3, 5)]
+            return "#" + "".join(f"{int(round(u + (v - u) * a)):02x}" for u, v in zip(h1, h2))
+
+        def table(rows, headers, widths, center=(0, 0), ch=0.62, size=24, row_colors=None):
+            nr, nc = len(rows), len(headers)
+            g = VGroup()
+            cells = [[None] * nc for _ in range(nr)]
+            xs = []
+            x = center[0] - sum(widths) / 2
+            for w in widths:
+                xs.append(x + w / 2)
+                x += w
+            oy = center[1] + nr * ch / 2
+            for i in range(nr):
+                for j in range(nc):
+                    b = Rectangle(width=widths[j], height=ch, stroke_color=SOFT, stroke_width=1.2, stroke_opacity=0.5,
+                                  fill_color="#0d1733", fill_opacity=0.95).move_to([xs[j], oy - (i + 0.5) * ch, 0])
+                    t = Text(rows[i][j], font=FONT, font_size=size, color=TXT if not row_colors else row_colors[i])
+                    t.move_to(b.get_center())
+                    g.add(b, t)
+                    cells[i][j] = VGroup(b, t)
+            heads = VGroup()
+            for j, htxt in enumerate(headers):
+                if htxt:
+                    heads.add(Text(htxt, font=FONT, font_size=size, color=SOFT).move_to([xs[j], oy + 0.42, 0]))
+            return g, cells, heads
+
+        # ----- bảng các vòng lặp luỹ thừa -----
+        Bt.mark("iters")
+        old_all = Group(*[m for m in self.mobjects if m is not ttl and m is not cap])
+        ks = list(range(0, 7))
+        rows = []
+        for i in range(4):
+            rows.append([pnames[i]] + [nf(IT[k][i], 3) for k in ks])
+        T, C, H = table(rows, ["trang"] + [f"r{k}".translate(str.maketrans("0123456", "₀₁₂₃₄₅₆")) for k in ks],
+                        [1.0] + [1.0] * len(ks), center=(0, 3.0), row_colors=[PCOL[i] for i in range(1, 5)], size=23)
+        self.play(ReplacementTransform(cap, cap := caption("Lặp luỹ thừa rₖ₊₁ = G rₖ, bắt đầu từ r₀ = (1/4, …)")),
+                  FadeOut(old_all), run_time=0.8)
+        self.play(FadeIn(H), run_time=0.4)
+        for j in range(len(ks) + 1):
+            self.play(LaggedStart(*[FadeIn(C[i][j]) for i in range(4)], lag_ratio=0.15), run_time=0.55)
+        r_i1 = readout("trang 3: 0,250 → 0,463 → 0,327 → 0,404 → 0,387 → 0,374 …  dao động rồi ổn định", -1.6, 23, ROSE)
+        self.play(FadeIn(r_i1), run_time=0.5)
+        self.wait(3.5)
+        r_i2 = readout("trang 4 luôn 0,038 từ r₁: chỉ nhận phần nhảy ngẫu nhiên (1 − α)/4", -2.3, 23, SOFT)
+        self.play(FadeIn(r_i2), run_time=0.5)
+        self.wait(3.5)
+
+        # đồ thị hội tụ
+        KMAX = 14
+        GX0, GX1, GY0, GY1 = -3.7, 3.9, -6.9, -3.3
+
+        def gp(k, v):
+            return np.array([GX0 + (GX1 - GX0) * k / KMAX, GY0 + (GY1 - GY0) * v / 0.55, 0.0])
+        gax = VGroup(Line(gp(0, 0), gp(KMAX, 0), color=SOFT, stroke_width=1.5, stroke_opacity=0.5),
+                     Line(gp(0, 0), gp(0, 0.55), color=SOFT, stroke_width=1.5, stroke_opacity=0.5))
+        for k in (0, 2, 4, 6, 8, 10, 12, 14):
+            gax.add(Text(str(k), font=FONT, font_size=18, color=SOFT).move_to(gp(k, 0) + DOWN * 0.28))
+        for v in (0.2, 0.4):
+            gax.add(Text(nf(v, 1), font=FONT, font_size=18, color=SOFT).move_to(gp(0, v) + LEFT * 0.35))
+        gax.add(Text("k", font=SERIF, font_size=22, color=SOFT).move_to(gp(KMAX, 0) + RIGHT * 0.3))
+        curves = VGroup()
+        for i in range(4):
+            pts = [gp(k, IT[k][i]) for k in range(KMAX + 1)]
+            curves.add(VMobject(color=PCOL[i + 1], stroke_width=3.5).set_points_as_corners(pts))
+        self.play(FadeIn(gax), run_time=0.6)
+        self.play(LaggedStart(*[Create(c) for c in curves], lag_ratio=0.3), run_time=6.0, rate_func=linear)
+        r_i3 = readout("bốn đường tiến về r ≈ (0,380; 0,199; 0,384; 0,0375)", -7.6, 24, ACC)
+        self.play(FadeIn(r_i3), run_time=0.5)
+        self.wait(3.5)
+
+        # ----- vì sao trang 1 gần bằng trang 3 -----
+        Bt.mark("prestige")
+        self.play(ReplacementTransform(cap, cap := caption("Vì sao trang 1 gần bằng trang 3 dù ít liên kết trỏ vào hơn?")),
+                  FadeOut(T), FadeOut(H), FadeOut(gax), FadeOut(curves), FadeOut(r_i1), FadeOut(r_i2), FadeOut(r_i3),
+                  run_time=0.8)
+        gp_pos = {1: np.array([-2.3, 3.8, 0]), 2: np.array([2.3, 3.8, 0]), 3: np.array([-2.3, 0.9, 0]),
+                  4: np.array([2.3, 0.9, 0])}
+        nodes = {}
+        for i in range(1, 5):
+            c = Circle(radius=0.55, color=PCOL[i], stroke_width=3, fill_color="#0d1733", fill_opacity=1).move_to(gp_pos[i])
+            t = Text(str(i), font=FONT, font_size=32, color=PCOL[i]).move_to(gp_pos[i])
+            nodes[i] = VGroup(c, t)
+        edges2 = {}
+        for (a, b) in LINKS:
+            s, e = gp_pos[a], gp_pos[b]
+            d = (e - s) / np.linalg.norm(e - s)
+            edges2[(a, b)] = arrow(s + d * 0.6, e - d * 0.6, TXT, 3, 0.16)
+        self.play(LaggedStart(*[FadeIn(n) for n in nodes.values()], lag_ratio=0.2), run_time=1.0)
+        self.play(LaggedStart(*[Create(e) for e in edges2.values()], lag_ratio=0.15), run_time=1.5)
+        inl = {1: "vào: 3, 4", 2: "vào: 1", 3: "vào: 1, 2, 4", 4: "vào: —"}
+        il = {}
+        offs = {1: UP * 0.95, 2: UP * 0.95, 3: DOWN * 0.95, 4: DOWN * 0.95}
+        for i in range(1, 5):
+            il[i] = Text(inl[i], font=FONT, font_size=22, color=TXT).move_to(gp_pos[i] + offs[i])
+        self.play(LaggedStart(*[FadeIn(l) for l in il.values()], lag_ratio=0.2), run_time=1.2)
+        r_p1 = readout("đếm liên kết vào: trang 3 có 3, trang 1 có 2 ⇒ trang 3 thắng?", -2.0, 24, TXT)
+        self.play(FadeIn(r_p1), run_time=0.5)
+        self.wait(3.5)
+        self.play(edges2[(3, 1)].animate.set_color(ACC).set_stroke(width=7), nodes[3][0].animate.set_stroke(width=6),
+                  run_time=0.8)
+        r_p2 = readout("nhưng trang 3 chỉ có một liên kết ra, trỏ tới trang 1:\nnó dồn toàn bộ “uy tín” của mình cho trang 1", -3.2, 24, ACC)
+        self.play(FadeOut(r_p1), FadeIn(r_p2), run_time=0.5)
+        self.wait(4.5)
+        r_p3 = readout("PageRank: r₁ ≈ 0,380,  r₃ ≈ 0,384 — gần như ngang nhau", -4.6, 25, MINT)
+        self.play(FadeIn(r_p3), run_time=0.5)
+        self.wait(3.5)
+        r_p4 = readout("trang 4 không có liên kết vào: chỉ nhận (1 − α)/4 = 0,0375", -5.4, 24, SOFT)
+        self.play(FadeIn(r_p4), run_time=0.5)
+        self.wait(3.5)
+
+        # ----- mô phỏng người lướt web -----
+        Bt.mark("sim")
+        self.play(ReplacementTransform(cap, cap := caption("Mô phỏng: người lướt web đi 400 bước theo G")),
+                  *[FadeOut(e) for e in edges2.values()], *[FadeOut(l) for l in il.values()],
+                  FadeOut(r_p2), FadeOut(r_p3), FadeOut(r_p4), run_time=0.8)
+        rng = np.random.default_rng(7)
+        NSTEP = 400
+        path = [0]
+        cur = 0
+        for _ in range(NSTEP):
+            cur = int(rng.choice(4, p=G[:, cur]))
+            path.append(cur)
+        counts = np.zeros(4)
+        frac_hist = [[] for _ in range(4)]
+        for k, s in enumerate(path):
+            counts[s] += 1
+            for i in range(4):
+                frac_hist[i].append(counts[i] / (k + 1))
+        # đưa đồ thị lên trên, biểu đồ cột tần suất ở dưới
+        for i in range(1, 5):
+            pass
+        shift = UP * 0.6
+        self.play(*[nodes[i].animate.shift(shift) for i in range(1, 5)], run_time=0.6)
+        npos = {i: gp_pos[i] + np.array([0, 0.6, 0]) for i in range(1, 5)}
+        edges3 = {}
+        for (a, b) in LINKS:
+            s, e = npos[a], npos[b]
+            d = (e - s) / np.linalg.norm(e - s)
+            edges3[(a, b)] = arrow(s + d * 0.6, e - d * 0.6, TXT, 3, 0.16)
+        self.play(*[Create(e) for e in edges3.values()], run_time=0.8)
+        walker = glow_dot(npos[path[0] + 1], WHITE, 0.07, 0.25)
+        self.play(FadeIn(walker), run_time=0.4)
+        step_tr = ValueTracker(0.0)
+        base_y = -5.6
+        BH = 3.2
+        bx = {i: -3.3 + (i - 1) * 2.2 for i in range(1, 5)}
+        axis_b = Line([-4.2, base_y, 0], [4.2, base_y, 0], color=SOFT, stroke_width=1.5, stroke_opacity=0.5)
+        barsim = {}
+        blab_s = {}
+        for i in range(1, 5):
+            barsim[i] = always_redraw(lambda i=i: Rectangle(
+                width=1.2, height=max(BH * frac_hist[i - 1][int(round(step_tr.get_value()))] / 0.5, 0.01),
+                stroke_width=0, fill_color=PCOL[i], fill_opacity=0.85).move_to(
+                [bx[i], base_y + BH * frac_hist[i - 1][int(round(step_tr.get_value()))] / 0.5 / 2, 0]))
+            blab_s[i] = Text(str(i), font=FONT, font_size=24, color=PCOL[i]).move_to([bx[i], base_y - 0.35, 0])
+        tgt = VGroup()
+        rr = IT[-1]
+        for i in range(1, 5):
+            y = base_y + BH * rr[i - 1] / 0.5
+            tgt.add(DashedLine([bx[i] - 0.75, y, 0], [bx[i] + 0.75, y, 0], color=TXT, stroke_width=2, dash_length=0.08))
+        self.add(*barsim.values())
+        self.play(FadeIn(axis_b), *[FadeIn(l) for l in blab_s.values()], run_time=0.5)
+        live_s = live_text(lambda: f"bước {int(round(step_tr.get_value()))}", -0.9, 26, TXT)
+        self.play(FadeIn(live_s), run_time=0.3)
+        # đi từng bước: 12 bước đầu chậm, sau đó nhanh
+        for k in range(1, 13):
+            a, b = path[k - 1] + 1, path[k] + 1
+            self.play(walker.animate.move_to(npos[b]), step_tr.animate.set_value(k), run_time=0.55)
+        self.play(FadeIn(tgt), run_time=0.5)
+        r_m1 = readout("cột: tỉ lệ thời gian ở mỗi trang; vạch đứt: PageRank", -6.6, 24, TXT)
+        self.play(FadeIn(r_m1), run_time=0.4)
+        self.play(step_tr.animate.set_value(NSTEP), run_time=7.0, rate_func=linear,
+                  )
+        for i in range(1, 5):
+            barsim[i].clear_updaters()
+        fin = [frac_hist[i][NSTEP] for i in range(4)]
+        r_m2 = readout("sau 400 bước: " + ",  ".join(f"{nf(v, 3)}" for v in fin) + "   ≈   PageRank", -7.3, 24, MINT)
+        self.play(FadeIn(r_m2), run_time=0.5)
+        self.wait(3.5)
+
+        # ----- thay đổi α -----
+        Bt.mark("alpha")
+        self.play(ReplacementTransform(cap, cap := caption("Thay đổi hệ số damping α")),
+                  *[FadeOut(e) for e in edges3.values()], *[FadeOut(nodes[i]) for i in range(1, 5)], FadeOut(walker),
+                  *[FadeOut(barsim[i]) for i in range(1, 5)], *[FadeOut(l) for l in blab_s.values()], FadeOut(axis_b),
+                  FadeOut(tgt), FadeOut(live_s), FadeOut(r_m1), FadeOut(r_m2), run_time=0.8)
+        alphas = [0.5, 0.85, 0.95, 1.0]
+        res = []
+        for a in alphas:
+            Ga = a * M + (1 - a) / 4 * np.ones((4, 4))
+            r = np.ones(4) / 4
+            for _ in range(400):
+                r = Ga @ r
+            res.append(r)
+        arows = []
+        for j, a in enumerate(alphas):
+            arows.append([nf(a, 2)] + [nf(v, 3) for v in res[j]])
+        AT, AC, AH = table(arows, ["α", "trang 1", "trang 2", "trang 3", "trang 4"], [1.2, 1.5, 1.5, 1.5, 1.5],
+                           center=(0, 3.2), size=25)
+        self.play(FadeIn(AH), run_time=0.4)
+        for j in range(len(alphas)):
+            self.play(LaggedStart(*[FadeIn(AC[j][c]) for c in range(5)], lag_ratio=0.15), run_time=0.9)
+            self.wait(1.2)
+        r_a1 = readout("α nhỏ: nhảy ngẫu nhiên nhiều ⇒ các trang gần bằng nhau hơn", -0.2, 24, TXT)
+        self.play(FadeIn(r_a1), run_time=0.5)
+        self.wait(3.0)
+        r_a2 = readout("α → 1: trang 4 (không liên kết vào) có hạng → 0", -1.0, 24, SOFT)
+        self.play(FadeIn(r_a2), run_time=0.5)
+        self.wait(3.0)
+        r_a3 = readout("Google chọn α = 0,85: cân bằng giữa theo liên kết và khám phá", -1.8, 24, ACC)
+        self.play(FadeIn(r_a3), run_time=0.5)
+        self.wait(3.5)
+        f_a = Text("rₖ₊₁ = α M rₖ + (1 − α)/n · 1", font=SERIF, font_size=34, color=MINT).move_to([0, -3.6, 0])
+        r_a4 = readout("không cần tạo G dày: chỉ nhân với ma trận thưa M", -4.6, 24, TXT)
+        self.play(FadeIn(f_a), run_time=0.7)
+        self.wait(3.0)
+        self.play(FadeIn(r_a4), run_time=0.5)
+        self.wait(3.5)
+        r_a5 = readout("ví dụ α = 0,5: trang 4 nhận đúng (1 − 0,5)/4 = 0,125", -5.4, 24, SOFT)
+        self.play(FadeIn(r_a5), run_time=0.5)
+        self.wait(3.5)
+        self.play(FadeOut(VGroup(AT, AH, r_a1, r_a2, r_a3, f_a, r_a4, r_a5)), run_time=0.6)
+
         Bt.mark("puzzle")
         q = fit(Text("Câu hỏi: nếu bỏ phần nhảy ngẫu nhiên (α = 1), trang 4 có hạng bao nhiêu?\nVì sao cần α < 1?",
                      font=FONT, font_size=28, color=TXT, line_spacing=1.25), 8.2).move_to([0, -3.9, 0])
-        self.play(FadeOut(box), FadeOut(card), ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
+        self.play(ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
                   FadeIn(q), run_time=0.8)
         self.wait(15.0)
         Bt.save()
