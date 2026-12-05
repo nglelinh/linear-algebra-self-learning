@@ -1,0 +1,4 @@
+# Cloudflare Pages static redirects (served by the CDN, no Pages Function runs).
+# Old GitHub Pages address https://nglelinh.github.io/linear-algebra-self-learning/ -> same page at the domain root.
+/linear-algebra-self-learning/*  /:splat  301
+/linear-algebra-self-learning  /  301
