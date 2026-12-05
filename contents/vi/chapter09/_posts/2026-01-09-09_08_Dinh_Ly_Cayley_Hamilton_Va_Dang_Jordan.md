@@ -43,7 +43,9 @@ $$
 **Chứng minh (trường hợp chéo hoá được).** Với $A = PDP^{-1}$, ta có $A^k = PD^kP^{-1}$ nên $p(A) = Pp(D)P^{-1}$, với $p(D) = \operatorname{diag}(p(\lambda_1), \dots, p(\lambda_n)) = 0$ vì mỗi $\lambda_i$ là nghiệm của $p$. Trường hợp tổng quát được chứng minh qua dạng Jordan (bên dưới) hoặc qua ma trận phụ hợp; ta không trình bày ở đây.
 </div>
 
+<div class="textbook-theorem" markdown="1">
 **Hệ quả.** Với $n = 2$: $A^2 - (\operatorname{tr} A)A + (\det A)I = 0$.
+</div>
 
 - *Nghịch đảo.* Nếu $\det A \neq 0$, nhân hai vế với $A^{-1}$: $A^{-1} = \dfrac{(\operatorname{tr} A)I - A}{\det A}$. Với ví dụ mở đầu: $A^{-1} = \tfrac{1}{10}(7I - A) = \tfrac{1}{10}\begin{bmatrix} 3 & -1 \\ -2 & 4 \end{bmatrix}$.
 - *Luỹ thừa.* Mọi $A^k$ đều viết được dưới dạng $\alpha_kA + \beta_kI$, vì có thể liên tục thay $A^2$ bằng $7A - 10I$.
