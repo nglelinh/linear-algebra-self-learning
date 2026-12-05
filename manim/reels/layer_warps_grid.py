@@ -247,7 +247,7 @@ class LayerWarpsGrid(Scene):
         Bt.mark("table")
         gd.clear_updaters()
         dots.clear_updaters()
-        old_all = Group(*[m for m in self.mobjects if m is not ttl and m is not cap])
+        old_all = Group(*[m for m in self.mobjects if not isinstance(m, ImageMobject) and m is not ttl and m is not cap])
         rows = []
         for p, l in zip(pts4, labs4):
             x = np.array(p)
