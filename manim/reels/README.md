@@ -44,3 +44,7 @@ lời dẫn lưu trong `vo_scripts_<tên>.py`.
 Pipeline giống khoá Toán rời rạc: `vo/narration.py` chứa lời dẫn (`REELS`), `python vo/reel_vo.py probe|plan|mux <tên>`,
 `vo/gm.sh <tên>` (Gemini, thoát 9 khi hết hạn mức), `vo/freeze.py`, `vo/shift_beats.py`, `vo/run_reel.sh`.
 Khoá API ở `~/.config/gemini/tts.env` trên máy dựng: không in, không commit. Chi tiết: README của `course-self-learning-template/manim/reels`.
+| `la_0001_sets_maps_equivalence.py` | `SetsMapsEquivalence` | `la-0001-sets-maps-equivalence` | 00-01 |
+| `la_0003_numpy_vs_sympy.py` | `NumPyVsSymPyMatrices` | `la-0003-numpy-vs-sympy` | 00-03 |
+| `la_0101_vectors_in_rn.py` | `VectorsInRn` | `la-0101-vectors-in-rn` | 01-01 |
+| `la_0103_lines_and_planes.py` | `LinesAndPlanes` | `la-0103-lines-and-planes` | 01-03 |

@@ -118,6 +118,10 @@ SymPy đánh số cột từ $0$, nên `(0, 2)` là cột 1 và cột 3. Hạng 
 
 ## Khi nào dùng công cụ nào
 
+### Video ngắn: NumPy vs SymPy — Tốc độ, sai số dấu phẩy động & ma trận Hilbert
+
+{% include reel.html src="la-0003-numpy-vs-sympy.mp4" caption="Video dài 3 phút 04 giây: So sánh NumPy và SymPy, quan sát số điều kiện ma trận Hilbert làm mất chữ số chính xác float64, quy tắc dùng solve() thay inv(), tránh lỗi '*' vs '@' và câu hỏi tự kiểm (có nhạc nền nhẹ)." %}
+
 - **SymPy** cho ma trận nhỏ có hệ số nguyên hoặc phân số, khi cần kết quả chính xác: kiểm tra bài tập, tìm cơ sở của hạt nhân, tính định thức có tham số.
 - **NumPy** cho ma trận lớn hoặc dữ liệu đo đạc (vốn đã có sai số): bình phương tối thiểu (Chương 08), trị riêng của ma trận lớn (Chương 09), SVD và PCA (Chương 11).
 

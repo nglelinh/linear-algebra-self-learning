@@ -69,6 +69,10 @@ Với $A = \{1, 2, 3\}$ và $B = \{2, 3, 4\}$: $A \cup B = \{1, 2, 3, 4\}$, $A \
 
 ## Ánh xạ
 
+### Video ngắn: Ánh xạ (Đơn · Toàn · Song ánh) & Quan hệ tương đương
+
+{% include reel.html src="la-0001-sets-maps-equivalence.mp4" caption="Video dài 3 phút 10 giây: Minh hoạ trực quan 3 tính chất đơn ánh, toàn ánh, song ánh, kiểm chứng hàm f(x) = x² trên 3 miền, lớp tương đương và câu hỏi tự kiểm (có nhạc nền nhẹ)." %}
+
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 2 (Ánh xạ).** Một *ánh xạ* $f : X \to Y$ gán cho mỗi phần tử $x \in X$ đúng một phần tử $f(x) \in Y$. Tập $X$ là *tập nguồn*, $Y$ là *tập đích*. *Ảnh* của $f$ là
 

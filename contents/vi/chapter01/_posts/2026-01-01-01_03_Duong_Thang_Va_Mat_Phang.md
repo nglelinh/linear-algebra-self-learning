@@ -162,6 +162,10 @@ Nếu $n \cdot d = 0$, tia song song với mặt phẳng và không chạm. Nế
 
 ## Minh hoạ
 
+### Video ngắn: Đường thẳng tham số x(t) = p₀ + tv & Mặt phẳng pháp tuyến n·(x − p₀) = 0
+
+{% include reel.html src="la-0103-lines-and-planes.mp4" caption="Video dài 3 phút 04 giây: Trực quan hoá đường thẳng tham số, kiểm chứng tích vô hướng pháp tuyến n·(x − p₀) = 0, tính tay khoảng cách điểm đến mặt phẳng và cầu nối sang hệ Ax = b (có nhạc nền nhẹ)." %}
+
 {% include interactive-frame.html path="interactives/chapter01/duong_mat_3d.html" title="Minh hoạ: đường thẳng và mặt phẳng trong ℝ³" description="Đổi p, d, n, c; kéo chuột để xoay; xem giao điểm." height="700px" %}
 
 ## Bài tập
