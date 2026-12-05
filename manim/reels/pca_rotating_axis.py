@@ -200,10 +200,182 @@ class PcaRotatingAxis(Scene):
         self.wait(8.0)
 
         # ----- câu đố -----
+        # ================= PHẦN MỞ RỘNG (≥ 3 phút) =================
+        # ----- tính C từng bước -----
+        Bt.mark("matrix")
+        old_all = Group(*[m for m in self.mobjects if m is not ttl and m is not cap])
+        self.play(ReplacementTransform(cap, cap := caption("Tính ma trận hiệp phương sai C từng bước")),
+                  FadeOut(old_all), run_time=0.8)
+        lines = [("dữ liệu đã trừ trung bình:  (2; 1), (1; 2), (−1; −2), (−2; −1)", TXT),
+                 ("Σ x² = 4 + 1 + 1 + 4 = 10,   Σ y² = 1 + 4 + 4 + 1 = 10", SOFT),
+                 ("Σ xy = 2 + 2 + 2 + 2 = 8", SOFT),
+                 ("C = XᵀX / (n − 1) = (1/3)·[10 8; 8 10]", ACC),
+                 ("det(C − λI) = 0:  λ = (10 ± 8)/3  ⇒  λ₁ = 6,  λ₂ = 2/3", MINT),
+                 ("tỉ lệ phương sai giải thích: 6 / (6 + 2/3) = 90%", TXT)]
+        objs = []
+        for k, (t_, c_) in enumerate(lines):
+            o = readout(t_, 4.8 - 0.85 * k, 26, c_)
+            objs.append(o)
+            self.play(FadeIn(o, shift=DOWN * 0.15), run_time=0.5)
+            self.wait(2.4)
+        # biểu đồ cột phương sai
+        bars = VGroup()
+        for i, (v, col, nm) in enumerate([(6.0, ACC, "λ₁ = 6"), (2 / 3, SOFT, "λ₂ = 2/3")]):
+            xx = -1.5 + 3.0 * i
+            h = 3.2 * v / 6
+            bars.add(Rectangle(width=1.6, height=h, stroke_width=0, fill_color=col, fill_opacity=0.85).move_to(
+                [xx, -5.6 + h / 2, 0]))
+            bars.add(Text(nm, font=FONT, font_size=24, color=col).move_to([xx, -5.95, 0]))
+        self.play(LaggedStart(*[GrowFromEdge(b, DOWN) if isinstance(b, Rectangle) else FadeIn(b) for b in bars],
+                              lag_ratio=0.2), run_time=1.5)
+        self.wait(3.0)
+        self.play(FadeOut(VGroup(*objs, bars)), run_time=0.6)
+
+        # ----- đám mây điểm -----
+        Bt.mark("cloud")
+        rng = np.random.default_rng(5)
+        Z = rng.multivariate_normal([0, 0], [[3, 1.6], [1.6, 1.2]], 160)
+        Z = Z - Z.mean(axis=0)
+        SZ = np.cov(Z.T)
+        wz, Vz = np.linalg.eigh(SZ)
+        lz1, lz2 = wz[1], wz[0]
+        vz1 = Vz[:, 1] * np.sign(Vz[0, 1])
+        vz2 = np.array([-vz1[1], vz1[0]])
+        PL3 = Plane2D(C=(0, 1.7, 0), U=0.75, R=5.5)
+        Q = PL3.P
+        self.play(ReplacementTransform(cap, cap := caption("160 điểm: quay trục thử, đo phương sai của hình chiếu")),
+                  run_time=0.6)
+        axc = VGroup(Line(Q(-5.5, 0), Q(5.5, 0), color=TXT, stroke_width=1.5, stroke_opacity=0.35),
+                     Line(Q(0, -4.5), Q(0, 4.5), color=TXT, stroke_width=1.5, stroke_opacity=0.35))
+        dots = VGroup(*[Dot(Q(*z), radius=0.045, color=SOFT, fill_opacity=0.8) for z in Z])
+        self.play(FadeIn(axc), LaggedStart(*[FadeIn(d) for d in dots], lag_ratio=0.01), run_time=2.0)
+        th = ValueTracker(0.0)
+
+        def ud():
+            return np.array([np.cos(th.get_value()), np.sin(th.get_value())])
+        tline = always_redraw(lambda: Line(Q(*(-5.2 * ud())), Q(*(5.2 * ud())), color=ACC, stroke_width=3))
+        live = live_text(lambda: f"θ = {int(round(np.degrees(th.get_value())))}°     phương sai = {nf(float(ud() @ SZ @ ud()), 2)}",
+                         -2.6, 27, TXT)
+        self.play(FadeIn(tline), FadeIn(live), run_time=0.5)
+        ang1 = float(np.arctan2(vz1[1], vz1[0]))
+        self.play(th.animate.set_value(PI), run_time=6.0, rate_func=linear)
+        self.play(th.animate.set_value(ang1), run_time=2.0, rate_func=smooth)
+        tline.clear_updaters()
+        live.clear_updaters()
+        r_c1 = readout(f"lớn nhất ở θ ≈ {int(round(np.degrees(ang1)))}°:  λ₁ ≈ {nf(lz1, 2)};  vuông góc: λ₂ ≈ {nf(lz2, 2)}",
+                       -3.3, 25, ACC)
+        self.play(FadeIn(r_c1), run_time=0.4)
+        self.wait(2.5)
+        # elip hiệp phương sai
+        ell = VGroup()
+        for k_, op in [(1, 0.9), (2, 0.5)]:
+            ts = np.linspace(0, TAU, 120)
+            pts = [Q(*(k_ * (np.sqrt(lz1) * np.cos(t) * vz1 + np.sqrt(lz2) * np.sin(t) * vz2))) for t in ts]
+            ell.add(VMobject(color=MINT, stroke_width=3, stroke_opacity=op).set_points_smoothly(pts))
+        a1 = arrow(Q(0, 0), Q(*(2 * np.sqrt(lz1) * vz1)), ACC, 5, 0.16)
+        a2 = arrow(Q(0, 0), Q(*(2 * np.sqrt(lz2) * vz2)), ROSE, 5, 0.14)
+        self.play(Create(ell), GrowArrow(a1), GrowArrow(a2), run_time=1.5)
+        r_c2 = readout(f"elip 1σ, 2σ: nửa trục √λ theo v₁, v₂;  v₁ giải thích {int(round(100 * lz1 / (lz1 + lz2)))}%",
+                       -4.0, 24, MINT)
+        self.play(FadeIn(r_c2), run_time=0.4)
+        self.wait(3.0)
+
+        # ----- nén về 1 chiều -----
+        Bt.mark("compress")
+        self.play(ReplacementTransform(cap, cap := caption("Nén 2 chiều → 1 chiều: chiếu mỗi điểm lên v₁")),
+                  FadeOut(ell), FadeOut(a2), FadeOut(r_c1), FadeOut(r_c2), FadeOut(live), run_time=0.6)
+        proj_pts = [(z @ vz1) * vz1 for z in Z]
+        res = VGroup(*[Line(Q(*z), Q(*pp), color=ROSE, stroke_width=1, stroke_opacity=0.6) for z, pp in zip(Z, proj_pts)])
+        self.play(Create(res), run_time=1.5)
+        self.play(*[d.animate.move_to(Q(*pp)).set_color(ACC) for d, pp in zip(dots, proj_pts)], run_time=3.0)
+        err = float(np.mean([np.sum((z - pp) ** 2) for z, pp in zip(Z, proj_pts)]) * 160 / 159)
+        r_k1 = readout("mỗi điểm chỉ còn một số: điểm số z = v₁ᵀx", -3.0, 25, TXT)
+        r_k2 = readout(f"sai số bình phương trung bình ≈ {nf(err, 2)} = λ₂: phần phương sai bị bỏ đi", -3.7, 24, ROSE)
+        self.play(FadeIn(r_k1), run_time=0.4)
+        self.wait(2.5)
+        self.play(FadeIn(r_k2), run_time=0.4)
+        self.wait(3.0)
+        self.play(FadeOut(VGroup(dots, res, a1, tline, axc, r_k1, r_k2)), run_time=0.6)
+
+        # ----- 3 chiều -----
+        Bt.mark("pca3d")
+        rng3 = np.random.default_rng(11)
+        Rm = np.linalg.qr(rng3.normal(size=(3, 3)))[0]
+        Y = rng3.normal(size=(120, 3)) @ np.diag([2.2, 1.2, 0.25]) @ Rm.T
+        Y = Y - Y.mean(axis=0)
+        w3, V3 = np.linalg.eigh(np.cov(Y.T))
+        w3, V3 = w3[::-1], V3[:, ::-1]
+        az = ValueTracker(0.3)
+        EL3 = np.radians(20)
+        C3 = np.array([0.0, 1.6, 0.0])
+        U3 = 0.62
+
+        def p3(v):
+            a = az.get_value()
+            x1 = np.cos(a) * v[0] - np.sin(a) * v[1]
+            y1 = np.sin(a) * v[0] + np.cos(a) * v[1]
+            return C3 + U3 * np.array([x1, v[2] * np.cos(EL3) + y1 * np.sin(EL3), 0.0])
+
+        def cloud3():
+            g = VGroup()
+            for y in Y:
+                g.add(Dot(p3(y), radius=0.04, color=SOFT, fill_opacity=0.8))
+            for k_, col in zip(range(3), [ACC, MINT, ROSE]):
+                g.add(arrow(p3(np.zeros(3)), p3(2 * np.sqrt(w3[k_]) * V3[:, k_]), col, 5, 0.14))
+            return g
+        cl3 = always_redraw(cloud3)
+        self.play(ReplacementTransform(cap, cap := caption("3 chiều: 120 điểm, ba thành phần chính v₁, v₂, v₃")),
+                  FadeIn(cl3), run_time=0.8)
+        self.play(az.animate.set_value(0.3 + TAU / 2), run_time=8.0, rate_func=linear)
+        r_31 = readout(f"λ ≈ {nf(w3[0], 2)},  {nf(w3[1], 2)},  {nf(w3[2], 3)}:  v₃ (hồng) rất ngắn", -3.0, 25, TXT)
+        self.play(FadeIn(r_31), run_time=0.4)
+        self.play(az.animate.set_value(0.3 + TAU), run_time=8.0, rate_func=linear)
+        sh = [100 * w / w3.sum() for w in w3]
+        r_32 = readout(f"tỉ lệ: {int(round(sh[0]))}% + {int(round(sh[1]))}% + {nf(sh[2], 1)}%:  dữ liệu gần như nằm trên một mặt phẳng",
+                       -3.7, 23, MINT)
+        self.play(FadeIn(r_32), run_time=0.4)
+        self.wait(2.5)
+        r_33 = readout("giữ v₁, v₂: nén 3 số còn 2 số mà gần như không mất thông tin", -4.4, 24, ACC)
+        self.play(FadeIn(r_33), run_time=0.4)
+        self.wait(3.0)
+        cl3.clear_updaters()
+        self.play(FadeOut(VGroup(cl3, r_31, r_32, r_33)), run_time=0.6)
+
+        # ----- tái tạo bốn điểm ban đầu từ một thành phần -----
+        Bt.mark("recon")
+        self.play(ReplacementTransform(cap, cap := caption("Quay lại bốn điểm: giữ một số mỗi điểm rồi dựng lại")),
+                  run_time=0.6)
+        hdr = ["x (đã trừ TB)", "z = v₁ᵀx", "x̂ = z·v₁", "sai số x − x̂"]
+        rows_ = [["(2; 1)", "3/√2 ≈ 2,12", "(1,5; 1,5)", "(0,5; −0,5)"],
+                 ["(1; 2)", "3/√2 ≈ 2,12", "(1,5; 1,5)", "(−0,5; 0,5)"],
+                 ["(−1; −2)", "−3/√2", "(−1,5; −1,5)", "(0,5; −0,5)"],
+                 ["(−2; −1)", "−3/√2", "(−1,5; −1,5)", "(−0,5; 0,5)"]]
+        for xv, row in zip(X, rows_):
+            zz = xv @ V1
+            assert np.allclose(zz * V1 + (xv - zz * V1), xv) and abs(abs(zz) - 3 / 2 ** 0.5) < 1e-9
+        xs_ = [-3.0, -0.9, 1.1, 3.1]
+        tbl = VGroup()
+        for j_, h in enumerate(hdr):
+            tbl.add(Text(h, font=FONT, font_size=21, color=SOFT).move_to([xs_[j_], 4.4, 0]))
+        self.play(FadeIn(tbl), run_time=0.5)
+        for i_, row in enumerate(rows_):
+            rr = VGroup(*[Text(t_, font=FONT, font_size=23, color=(TXT, ACC, MINT, ROSE)[j_])
+                          .move_to([xs_[j_], 3.6 - 0.7 * i_, 0]) for j_, t_ in enumerate(row)])
+            tbl.add(rr)
+            self.play(FadeIn(rr, shift=DOWN * 0.1), run_time=0.5)
+            self.wait(1.6)
+        r_e1 = readout("mỗi sai số có bình phương độ dài 0,25 + 0,25 = 0,5", 0.2, 25, ROSE)
+        self.play(FadeIn(r_e1), run_time=0.4)
+        self.wait(2.0)
+        r_e2 = readout("tổng 4 · 0,5 = 2, chia (n − 1) = 3:  2/3 = λ₂ đúng như dự đoán", -0.5, 25, MINT)
+        self.play(FadeIn(r_e2), run_time=0.4)
+        self.wait(3.0)
+        self.play(FadeOut(VGroup(tbl, r_e1, r_e2)), run_time=0.6)
+
         Bt.mark("puzzle")
         q = fit(Text("Câu hỏi: ba điểm (0; −1), (−1; 0), (1; 1) (đã là dữ liệu trừ trung bình).\nThành phần chính thứ nhất theo hướng nào?",
                      font=FONT, font_size=28, color=TXT, line_spacing=1.25), 8.2).move_to([0, -3.8, 0])
-        self.play(FadeOut(box), FadeOut(card), ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
+        self.play(ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
                   FadeIn(q), run_time=0.8)
         self.wait(15.0)
         Bt.save()
