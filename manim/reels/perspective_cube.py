@@ -259,7 +259,7 @@ class PerspectiveCube(Scene):
 
         # ----- xoay khối lập phương -----
         Bt.mark("orbit")
-        old_all = Group(*[m for m in self.mobjects if m is not ttl and m is not cap])
+        old_all = Group(*[m for m in self.mobjects if not isinstance(m, ImageMobject) and m is not ttl and m is not cap])
         self.play(ReplacementTransform(cap, cap := caption("Xoay khối lập phương trước camera: ảnh thay đổi theo phép chiếu")),
                   FadeOut(old_all), run_time=0.8)
         fr = frame2()
