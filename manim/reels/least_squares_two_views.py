@@ -260,11 +260,138 @@ class LeastSquaresTwoViews(Scene):
         self.play(LaggedStart(*[FadeIn(f) for f in card], lag_ratio=0.6), run_time=2.4)
         self.wait(7.0)
 
+        # ================= PHẦN MỞ RỘNG (≥ 3 phút) =================
+        # ----- phần dư của đường tốt nhất -----
+        Bt.mark("residvec")
+        self.play(FadeOut(box), FadeOut(card), FadeOut(ram2),
+                  ReplacementTransform(cap, cap := caption("Đưa điểm cuối về 4: nhìn kỹ phần dư của đường tốt nhất")),
+                  run_time=0.8)
+        lam_b = ValueTracker(1.0)
+        drv.add_updater(lambda m: (ST.__setitem__("lam", lam_b.get_value()), ST.__setitem__("x", lsq(gy()))))
+        self.play(lam_b.animate.set_value(0.0), run_time=3.0, rate_func=smooth)
+        drv.clear_updaters()
+        ST["lam"], ST["x"] = 0.0, X0.copy()
+        E = Y0 - A @ X0
+        assert np.allclose(E, [0.1, 0.2, -0.7, 0.4]) and np.isclose(E.sum(), 0) and np.isclose(T @ E, 0)
+        ram3 = VMobject().set_points_as_corners([p_pt() + sq * UP, p_pt() + sq * UP + sq * E1, p_pt() + sq * E1]) \
+            .set_stroke(TXT, 2.5)
+        self.play(FadeIn(ram3), run_time=0.5)
+        e_lines = [("e = b − A x̂ = (0,1; 0,2; −0,7; 0,4)", ROSE),
+                   ("cột 1 · e = 0,1 + 0,2 − 0,7 + 0,4 = 0", TXT),
+                   ("cột 2 · e = 0·0,1 + 1·0,2 + 2·(−0,7) + 3·0,4 = 0", TXT),
+                   ("|e|² = 0,01 + 0,04 + 0,49 + 0,16 = 0,7  ✓", MINT)]
+        eo = []
+        for k, (t_, c_) in enumerate(e_lines):
+            o = readout(t_, -2.9 - 0.6 * k, 24, c_)
+            eo.append(o)
+            self.play(FadeIn(o, shift=DOWN * 0.15), run_time=0.5)
+            self.wait(1.8)
+        self.wait(1.5)
+
+        # ----- đi qua điểm trung bình -----
+        Bt.mark("centroid")
+        self.play(FadeOut(VGroup(*eo)),
+                  ReplacementTransform(cap, cap := caption("Tổng phần dư bằng 0 ⇒ đường đi qua điểm trung bình")),
+                  run_time=0.6)
+        mpt = glow_dot(tp(1.5, 2.25), WARN)
+        self.play(FadeIn(mpt), flash(tp(1.5, 2.25), WARN), run_time=0.8)
+        rc1 = readout("trung bình: t̄ = 1,5,  ȳ = (1 + 2 + 2 + 4)/4 = 2,25", -2.9, 25, WARN)
+        rc2 = readout("0,9 + 0,9 · 1,5 = 2,25  ✓", -3.5, 26, MINT)
+        self.play(FadeIn(rc1), run_time=0.4)
+        self.wait(1.5)
+        self.play(FadeIn(rc2), run_time=0.4)
+        self.wait(1.0)
+        # xoay đường quanh điểm trung bình: tổng bình phương chỉ tăng
+        lvc = live_text(lambda: f"y = {nf(gx()[0])} + {nf(gx()[1])}·t      tổng bình phương = {nf(sse())}",
+                        -4.1, 25, ROSE)
+        self.play(FadeIn(lvc), run_time=0.4)
+        ang = ValueTracker(0.0)
+
+        def piv(a):
+            d = 0.9 + 0.6 * np.sin(a)
+            return np.array([2.25 - 1.5 * d, d])
+        drv.add_updater(lambda m: ST.__setitem__("x", piv(ang.get_value())))
+        self.play(ang.animate.set_value(2 * np.pi), run_time=6.0, rate_func=smooth)
+        drv.clear_updaters()
+        ST["x"] = X0.copy()
+        self.wait(1.5)
+        self.play(FadeOut(VGroup(rc1, rc2, lvc, mpt)), run_time=0.4)
+
+        # ----- giải phương trình chuẩn -----
+        Bt.mark("solve")
+        self.play(ReplacementTransform(cap, cap := caption("Giải AᵀA x̂ = Aᵀb từng bước")), run_time=0.6)
+        s_lines = [("4c + 6d = 9      6c + 14d = 18", TXT),
+                   ("nhân pt 1 với 1,5:   6c + 9d = 13,5", SOFT),
+                   ("trừ đi:   5d = 4,5   ⇒   d = 0,9", ACC),
+                   ("4c = 9 − 6 · 0,9 = 3,6   ⇒   c = 0,9", MINT)]
+        so = []
+        for k, (t_, c_) in enumerate(s_lines):
+            o = readout(t_, -2.9 - 0.6 * k, 25, c_)
+            so.append(o)
+            self.play(FadeIn(o, shift=DOWN * 0.15), run_time=0.5)
+            self.wait(2.0)
+        self.play(flash(tp(1.5, 2.25), MINT), run_time=0.6)
+        self.wait(1.0)
+        self.play(FadeOut(VGroup(*so)), run_time=0.4)
+
+        # ----- ma trận chiếu -----
+        Bt.mark("pmat")
+        PM = A @ np.linalg.inv(A.T @ A) @ A.T
+        assert np.allclose(PM @ Y0, [0.9, 1.8, 2.7, 3.6]) and np.allclose(PM @ PM, PM)
+        self.play(ReplacementTransform(cap, cap := caption("Ma trận chiếu P = A(AᵀA)⁻¹Aᵀ đưa b về A x̂")),
+                  run_time=0.6)
+        p_lines = [("P = (1/20) [14 8 2 −4; 8 6 4 2; 2 4 6 8; −4 2 8 14]", TXT),
+                   ("P b = (0,9; 1,8; 2,7; 3,6): đúng các điểm trên đường thẳng", MINT),
+                   ("P² = P: chiếu hai lần cũng như chiếu một lần", ACC)]
+        po = []
+        for k, (t_, c_) in enumerate(p_lines):
+            o = readout(t_, -2.9 - 0.6 * k, 23, c_)
+            po.append(o)
+            self.play(FadeIn(o, shift=DOWN * 0.15), run_time=0.5)
+            self.wait(2.2)
+        self.play(flash(p_pt(), MINT), run_time=0.6)
+        self.wait(1.0)
+        self.play(FadeOut(VGroup(*po)), run_time=0.4)
+
+        # ----- thêm cột t²: parabol -----
+        Bt.mark("parabola")
+        A3 = np.column_stack([np.ones(4), T, T ** 2])
+        X3 = np.linalg.solve(A3.T @ A3, A3.T @ Y0)
+        assert np.allclose(X3, [1.15, 0.15, 0.25]) and np.isclose(np.sum((Y0 - A3 @ X3) ** 2), 0.45)
+        self.play(ReplacementTransform(cap, cap := caption("Thêm cột t² vào A: khớp một parabol y = c + dt + et²")),
+                  run_time=0.6)
+        mix = ValueTracker(0.0)
+
+        def curve():
+            w = mix.get_value()
+            co = (1 - w) * np.array([X0[0], X0[1], 0.0]) + w * X3
+            return ParametricFunction(lambda t: tp(t, co[0] + co[1] * t + co[2] * t * t),
+                                      t_range=[-0.4, 3.45, 0.05], color=WARN, stroke_width=4)
+        cv = always_redraw(curve)
+        self.play(FadeIn(cv), OPS["sq"].animate.set_value(0.0), run_time=0.6)
+        self.play(mix.animate.set_value(1.0), run_time=3.0, rate_func=smooth)
+        q_lines = [("AᵀA = [4 6 14; 6 14 36; 14 36 98],  Aᵀb = (9; 18; 46)", TXT),
+                   ("x̂ = (1,15; 0,15; 0,25):  y = 1,15 + 0,15 t + 0,25 t²", WARN),
+                   ("tổng bình phương 0,45 < 0,7: C(A) to hơn nên b gần hơn", MINT)]
+        qo = []
+        for k, (t_, c_) in enumerate(q_lines):
+            o = readout(t_, -2.9 - 0.6 * k, 23, c_)
+            qo.append(o)
+            self.play(FadeIn(o, shift=DOWN * 0.15), run_time=0.5)
+            self.wait(2.2)
+        self.wait(1.5)
+        self.play(FadeOut(VGroup(*qo)), FadeOut(cv), FadeOut(ram3), OPS["sq"].animate.set_value(1.0),
+                  FadeIn(ram2), run_time=0.8)
+        lam_c = ValueTracker(0.0)
+        drv.add_updater(lambda m: (ST.__setitem__("lam", lam_c.get_value()), ST.__setitem__("x", lsq(gy()))))
+        self.play(lam_c.animate.set_value(1.0), run_time=2.0, rate_func=smooth)
+        drv.clear_updaters()
+
         # ----- câu đố -----
         Bt.mark("puzzle")
         q = fit(Text("Ba điểm (0; 0), (1; 1), (2; 1).\nĐường thẳng bình phương tối thiểu là gì?",
                      font=FONT, font_size=30, color=TXT, line_spacing=1.25), 8.2).move_to([0, -3.4, 0])
-        self.play(FadeOut(box), FadeOut(card), ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
+        self.play(ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
                   FadeIn(q), run_time=0.8)
         self.wait(15.0)
         Bt.save()
