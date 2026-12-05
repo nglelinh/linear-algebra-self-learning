@@ -218,11 +218,127 @@ class FibonacciPower(Scene):
         self.play(LaggedStart(*[FadeIn(f) for f in card], lag_ratio=0.6), run_time=2.4)
         self.wait(8.0)
 
+        # ================= PHẦN MỞ RỘNG (≥ 3 phút) =================
+        # ----- bảng luỹ thừa, định thức và đẳng thức Cassini -----
+        Bt.mark("table")
+        self.play(FadeOut(box), FadeOut(card),
+                  ReplacementTransform(cap, cap := caption("Bản thân Aᵏ chứa ba số Fibonacci liền nhau")), run_time=0.8)
+        A2, A3, A5 = (np.linalg.matrix_power(A, k) for k in (2, 3, 5))
+        assert np.allclose(A2, [[2, 1], [1, 1]]) and np.allclose(A3, [[3, 2], [2, 1]]) and np.allclose(A5, [[8, 5], [5, 3]])
+        tl = [("A² = [2 1; 1 1]     A³ = [3 2; 2 1]     A⁵ = [8 5; 5 3]", TXT),
+              ("Aᵏ = [Fₖ₊₁  Fₖ;  Fₖ  Fₖ₋₁]", MINT)]
+        to = []
+        for k, (t_, c_) in enumerate(tl):
+            o = readout(t_, -2.9 - 0.6 * k, 26, c_)
+            to.append(o)
+            self.play(FadeIn(o, shift=DOWN * 0.15), run_time=0.5)
+            self.wait(2.0)
+        sqs = VGroup()
+        for k, col in zip(range(0, 4), (SOFT, ACC, WARN, ROSE)):
+            Mk = np.linalg.matrix_power(A, k)
+            sqs.add(Polygon(*[P(Mk @ np.array(v, dtype=float)) for v in ((0, 0), (1, 0), (1, 1), (0, 1))],
+                            stroke_color=col, stroke_width=3, fill_color=col, fill_opacity=0.25))
+        for s_ in sqs:
+            self.play(FadeIn(s_), run_time=0.7)
+            self.wait(0.4)
+        t3 = readout("ảnh của ô vuông đơn vị: dẹt dần theo hướng (φ; 1) nhưng diện tích luôn bằng 1", -4.1, 23, WARN)
+        self.play(FadeIn(t3), run_time=0.4)
+        self.wait(1.5)
+        assert 8 * 3 - 5 * 5 == -1 and round(np.linalg.det(A5)) == -1
+        t4 = readout("det Aᵏ = (−1)ᵏ  ⇒  Fₖ₊₁Fₖ₋₁ − Fₖ² = (−1)ᵏ;   k = 5: 8·3 − 5² = −1", -4.7, 23, MINT)
+        self.play(FadeIn(t4), run_time=0.4)
+        self.wait(3.0)
+        self.play(FadeOut(VGroup(*to, t3, t4, sqs)), run_time=0.5)
+
+        # ----- bình phương liên tiếp -----
+        Bt.mark("fast")
+        self.play(ReplacementTransform(cap, cap := caption("Tính F₁₆ nhanh: bình phương liên tiếp")), run_time=0.6)
+        A8, A16 = np.linalg.matrix_power(A, 8), np.linalg.matrix_power(A, 16)
+        assert np.allclose(A8, [[34, 21], [21, 13]]) and np.allclose(A16, [[1597, 987], [987, 610]])
+        fl = [("A → A² → A⁴ → A⁸ → A¹⁶: chỉ 4 phép nhân thay vì 15", TXT),
+              ("A⁴ = [5 3; 3 2]      A⁸ = (A⁴)² = [34 21; 21 13]", SOFT),
+              ("A¹⁶ = (A⁸)² = [1597 987; 987 610]   ⇒   F₁₆ = 987", MINT),
+              ("Fₙ cần khoảng log₂ n phép nhân ma trận 2 × 2", ACC)]
+        fo = []
+        for k, (t_, c_) in enumerate(fl):
+            o = readout(t_, -2.9 - 0.6 * k, 25, c_)
+            fo.append(o)
+            self.play(FadeIn(o, shift=DOWN * 0.15), run_time=0.5)
+            self.wait(2.2)
+        self.wait(1.0)
+        self.play(FadeOut(VGroup(*fo)), run_time=0.5)
+
+        # ----- số Lucas: vectơ đầu khác -----
+        Bt.mark("lucas")
+        self.play(ReplacementTransform(cap, cap := caption("Bắt đầu từ (1; 2): dãy Lucas 2, 1, 3, 4, 7, 11, …")),
+                  run_time=0.6)
+        LP = [np.array([1.0, 2.0])]
+        for _ in range(3):
+            LP.append(A @ LP[-1])
+        assert np.allclose(LP, [[1, 2], [3, 1], [4, 3], [7, 4]])
+        ldots = VGroup(*[glow_dot(P(p), ROSE) for p in LP])
+        larr = VGroup(*[Arrow(P(LP[k]), P(LP[k + 1]), buff=0.08, color=ROSE, stroke_width=3,
+                              max_tip_length_to_length_ratio=0.15) for k in range(3)])
+        lr = readout("Lₖ₊₁/Lₖ:  3/1 = 3   4/3 ≈ 1,33   7/4 = 1,75   11/7 ≈ 1,571   18/11 ≈ 1,636", -2.9, 23, ROSE)
+        self.play(FadeIn(ldots[0]), run_time=0.4)
+        for k in range(3):
+            self.play(GrowArrow(larr[k]), FadeIn(ldots[k + 1]), run_time=0.8)
+            self.wait(0.4)
+        self.play(FadeIn(lr), run_time=0.4)
+        self.wait(2.0)
+        assert abs(PHI ** 10 + PSI ** 10 - 123) < 1e-9
+        lr2 = readout("cùng bị hút về hướng (φ; 1): tỉ số cũng → φ", -3.5, 25, MINT)
+        lr3 = readout("Lₖ = φᵏ + ψᵏ   (L₁₀ = 123,  φ¹⁰ ≈ 122,99)", -4.1, 25, ACC)
+        self.play(FadeIn(lr2), run_time=0.4)
+        self.wait(2.0)
+        self.play(FadeIn(lr3), run_time=0.4)
+        self.wait(3.0)
+        self.play(FadeOut(VGroup(ldots, larr, lr, lr2, lr3)), run_time=0.5)
+
+        # ----- truy hồi khác: xₖ₊₁ = xₖ + 2xₖ₋₁ -----
+        Bt.mark("general")
+        B2 = np.array([[1.0, 2.0], [1.0, 0.0]])
+        xs = [0, 1]
+        for _ in range(8):
+            xs.append(xs[-1] + 2 * xs[-2])
+        assert xs[:9] == [0, 1, 1, 3, 5, 11, 21, 43, 85]
+        assert all((2 ** k - (-1) ** k) // 3 == xs[k] for k in range(10))
+        assert np.allclose(np.sort(np.linalg.eigvals(B2)), [-1, 2])
+        self.play(ReplacementTransform(cap, cap := caption("Truy hồi khác: xₖ₊₁ = xₖ + 2xₖ₋₁")), run_time=0.6)
+        gl = [("0, 1, 1, 3, 5, 11, 21, 43, 85, …", ACC),
+              ("ma trận [1 2; 1 0]:  λ² − λ − 2 = 0  ⇒  λ = 2, λ = −1", TXT),
+              ("xₖ = (2ᵏ − (−1)ᵏ)/3:   tỉ số 85/43 ≈ 1,977 → 2", MINT),
+              ("trị riêng lớn nhất quyết định tốc độ tăng của mọi dãy truy hồi tuyến tính", WARN)]
+        go = []
+        for k, (t_, c_) in enumerate(gl):
+            o = readout(t_, -2.9 - 0.6 * k, 24, c_)
+            go.append(o)
+            self.play(FadeIn(o, shift=DOWN * 0.15), run_time=0.5)
+            self.wait(2.4)
+        self.wait(1.0)
+        self.play(FadeOut(VGroup(*go)), run_time=0.5)
+
+        # ----- đẳng thức nhân đôi từ Aᵐ⁺ⁿ = AᵐAⁿ -----
+        Bt.mark("double")
+        self.play(ReplacementTransform(cap, cap := caption("A²ⁿ = (Aⁿ)²: đẳng thức Fibonacci miễn phí")), run_time=0.6)
+        assert F[10] == F[5] * (F[6] + F[4]) == 55 and F[11] == F[6] ** 2 + F[5] ** 2 == 89
+        dl = [("A⁵ = [8 5; 5 3]   ⇒   A¹⁰ = (A⁵)² = [89 55; 55 34]", TXT),
+              ("góc trên phải:  F₁₀ = 5·8 + 3·5 = Fₙ(Fₙ₊₁ + Fₙ₋₁) = 55", MINT),
+              ("góc trên trái:  F₁₁ = 8² + 5² = Fₙ₊₁² + Fₙ² = 89", ACC)]
+        dd = []
+        for k, (t_, c_) in enumerate(dl):
+            o = readout(t_, -2.9 - 0.6 * k, 24, c_)
+            dd.append(o)
+            self.play(FadeIn(o, shift=DOWN * 0.15), run_time=0.5)
+            self.wait(2.2)
+        self.wait(1.0)
+        self.play(FadeOut(VGroup(*dd)), run_time=0.5)
+
         # ----- câu đố -----
         Bt.mark("puzzle")
         q = fit(Text("Câu hỏi: F₂₀ = 6765. Không tính φ²⁰, hãy đoán F₂₁\nbằng cách dùng tỷ lệ vàng (làm tròn).",
                      font=FONT, font_size=30, color=TXT, line_spacing=1.25), 8.2).move_to([0, -3.6, 0])
-        self.play(FadeOut(box), FadeOut(card), ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
+        self.play(ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
                   FadeIn(q), run_time=0.8)
         self.wait(15.0)
         Bt.save()
