@@ -216,11 +216,149 @@ class DeterminantArea(Scene):
         self.play(LaggedStart(*[FadeIn(f) for f in (f1, f2, f3, f4)], lag_ratio=0.5), run_time=2.6)
         self.wait(5.5)
 
+        # ================= PHẦN MỞ RỘNG (≥ 3 phút) =================
+        M_end0 = Am @ Bm
+        dl2 = live_text(det_txt, READ_Y, 28, TXT)
+
+        # ----- định thức của nghịch đảo -----
+        Bt.mark("invdet")
+        Minv = np.linalg.inv(M_end0)
+        self.play(ReplacementTransform(cap, cap := caption("Tua ngược: det(M⁻¹) = 1 / det M")),
+                  FadeOut(VGroup(box, card)), FadeIn(dl2), run_time=0.8)
+        ri1 = readout("M = AB có det 3: ô vuông to gấp 3", READ2_Y - 0.3, 26, TXT)
+        self.play(FadeIn(ri1), run_time=0.4)
+        self.wait(1.0)
+        run(lerp(M_end0, I2), 3.0)
+        run(lerp(I2, Minv), 3.0)
+        ri2 = readout("M⁻¹ co diện tích lại còn 1/3 ≈ 0,33:  det M · det M⁻¹ = det I = 1", READ2_Y - 0.9, 24, MINT)
+        self.play(FadeIn(ri2), run_time=0.4)
+        self.wait(3.0)
+        self.play(FadeOut(VGroup(ri1, ri2)), run_time=0.4)
+        run(lerp(Minv, I2), 2.0)
+
+        # ----- ba phép biến đổi cột -----
+        Bt.mark("colops")
+        self.play(ReplacementTransform(cap, cap := caption("Ba phép biến đổi cột và tác dụng lên det")), run_time=0.6)
+        Ms1 = np.array([[1.0, 0.8], [0.0, 1.0]])
+        Ms2 = np.array([[2.0, 0.8], [0.0, 1.0]])
+        Ms3 = Ms2[:, ::-1].copy()
+        run(lerp(I2, Ms1), 3.0)
+        ro1 = readout("cột 2 + 0,8·cột 1: trượt, det giữ nguyên 1", READ2_Y - 0.3, 26, TXT)
+        self.play(FadeIn(ro1), run_time=0.4)
+        self.wait(1.5)
+        run(lerp(Ms1, Ms2), 3.0)
+        ro2 = readout("nhân cột 1 với 2: det nhân 2", READ2_Y - 0.9, 26, ACC)
+        self.play(FadeIn(ro2), run_time=0.4)
+        self.wait(1.5)
+        run(lerp(Ms2, Ms3), 3.0)
+        ro3 = readout("đổi chỗ hai cột: det đổi dấu, thành −2", READ2_Y - 1.5, 26, WARN)
+        self.play(FadeIn(ro3), run_time=0.4)
+        self.wait(2.5)
+        self.play(FadeOut(VGroup(ro1, ro2, ro3)), run_time=0.4)
+        run(lerp(Ms3, I2), 2.0)
+
+        # ----- diện tích tam giác -----
+        Bt.mark("triangle")
+        self.play(ReplacementTransform(cap, cap := caption("Ứng dụng: diện tích tam giác bằng ½|det|")),
+                  FadeOut(VGroup(par, c1, c2, dl2)), run_time=0.6)
+        Ta, Tb, Tc = np.array([-1.0, -0.5]), np.array([2.0, 0.5]), np.array([0.5, 3.0])
+        u_, v_ = Tb - Ta, Tc - Ta
+        dT = det(np.c_[u_, v_])
+        assert abs(dT - 9.0) < 1e-9
+        tri = Polygon(P(Ta), P(Tb), P(Tc), color=MINT, fill_color=MINT, fill_opacity=0.35, stroke_width=3)
+        labs = VGroup(*[Text(t_, font=FONT, font_size=22, color=TXT).next_to(P(p_), d_, 0.08)
+                        for t_, p_, d_ in (("A(−1; −0,5)", Ta, DL), ("B(2; 0,5)", Tb, RIGHT), ("C(0,5; 3)", Tc, UP))])
+        self.play(Create(tri), FadeIn(labs), run_time=1.0)
+        ua = arrow(P(Ta), P(Tb), ACC, 6, 0.16)
+        va = arrow(P(Ta), P(Tc), SOFT, 6, 0.16)
+        self.play(GrowArrow(ua), GrowArrow(va), run_time=0.8)
+        rt1 = readout("AB = (3; 1),  AC = (1,5; 3,5):  det = 3·3,5 − 1·1,5 = 9", READ_Y, 25, TXT)
+        assert abs(det(np.c_[[3, 1], [1.5, 3.5]]) - 9) < 1e-9
+        self.play(FadeIn(rt1), run_time=0.4)
+        self.wait(2.0)
+        para_t = Polygon(P(Ta), P(Tb), P(Tb + v_), P(Tc), color=ACC, fill_color=ACC, fill_opacity=0.15, stroke_width=2)
+        self.play(FadeIn(para_t), run_time=0.8)
+        rt2 = readout("hình bình hành có diện tích 9, tam giác là một nửa: 4,5", READ2_Y, 26, MINT)
+        self.play(FadeIn(rt2), run_time=0.4)
+        self.wait(3.0)
+        self.play(FadeOut(VGroup(tri, labs, ua, va, para_t, rt1, rt2)), run_time=0.5)
+
+        # ----- dấu của det: điểm nằm bên trái hay phải -----
+        Bt.mark("orient")
+        self.play(ReplacementTransform(cap, cap := caption("Dấu của det cho biết điểm nằm bên trái hay bên phải một đường")),
+                  run_time=0.6)
+        Oa, Ob = np.array([-2.5, -1.0]), np.array([3.0, 1.5])
+        dir_ = Ob - Oa
+        lnO = arrow(P(Oa), P(Ob), SOFT, 5, 0.18)
+        tp = ValueTracker(0.0)
+
+        def pp_():
+            t = tp.get_value()
+            return np.array([2.2 * np.cos(t), 0.6 + 2.0 * np.sin(1.3 * t)])
+
+        def sgn():
+            return det(np.c_[dir_, pp_() - Oa])
+        pdot = always_redraw(lambda: glow_dot(P(pp_()), MINT if sgn() > 0 else WARN))
+        pv = always_redraw(lambda: DashedLine(P(Oa), P(pp_()), color=MINT if sgn() > 0 else WARN, stroke_width=2.5))
+        self.play(GrowArrow(lnO), FadeIn(pdot), FadeIn(pv), run_time=0.8)
+        lo = live_text(lambda: f"det(d, p − a) = {nfmt(sgn())}:  " + ("bên trái" if sgn() > 0 else "bên phải"), READ_Y, 28, TXT)
+        self.play(FadeIn(lo), run_time=0.4)
+        self.play(tp.animate.set_value(TAU), run_time=8.0, rate_func=linear)
+        roo = readout("đồ hoạ máy tính dùng phép thử này để biết điểm có nằm trong tam giác", READ2_Y, 24, ACC)
+        self.play(FadeIn(roo), run_time=0.4)
+        self.wait(2.5)
+        for m_ in (pdot, pv, lo):
+            m_.clear_updaters()
+        self.play(FadeOut(VGroup(lnO, pdot, pv, lo, roo)), run_time=0.5)
+
+        # ----- khối hộp 3 chiều: thể tích -----
+        Bt.mark("volume")
+        self.play(ReplacementTransform(cap, cap := caption("Trong 3 chiều: det là hệ số co giãn thể tích")),
+                  FadeOut(grid), FadeOut(g0), run_time=0.6)
+        OC = np.array([-0.9, 1.2, 0.0])
+
+        def pr3(v):
+            x_, y_, z_ = v
+            return OC + 1.35 * np.array([x_ + 0.55 * y_ * np.cos(0.6), z_ + 0.55 * y_ * np.sin(0.6), 0.0])
+        CB = [np.array([a_, b_, c_], float) for a_ in (0, 1) for b_ in (0, 1) for c_ in (0, 1)]
+        ED = [(i, j) for i in range(8) for j in range(i + 1, 8) if np.sum(np.abs(CB[i] - CB[j])) == 1]
+        M3 = np.array([[1.6, 0.6, 0.0], [0.0, 1.2, 0.4], [0.0, 0.0, 1.5]])
+        vt = ValueTracker(0.0)
+        wt = ValueTracker(0.0)
+        MS = M3.copy()
+        MS[2, 2] = 0.0
+        assert abs(det(MS)) < 1e-12
+
+        def M3t():
+            Mg = (1 - vt.get_value()) * np.eye(3) + vt.get_value() * M3
+            return (1 - wt.get_value()) * Mg + wt.get_value() * MS
+
+        def box3():
+            Mg = M3t()
+            return VGroup(*[Line(pr3(Mg @ CB[i]), pr3(Mg @ CB[j]), color=ACC, stroke_width=3) for i, j in ED])
+        bx = always_redraw(box3)
+        lv3 = live_text(lambda: f"thể tích = det = {nfmt(det(M3t()))}",
+                        READ_Y, 28, ACC)
+        self.play(FadeIn(bx), FadeIn(lv3), run_time=0.6)
+        self.play(vt.animate.set_value(1.0), run_time=4.0, rate_func=smooth_rf)
+        rv = readout("ma trận tam giác trên: det = tích đường chéo 1,6 · 1,2 · 1,5 = 2,88", READ2_Y, 24, MINT)
+        assert abs(det(M3) - 2.88) < 1e-9
+        self.play(FadeIn(rv), run_time=0.4)
+        self.wait(3.0)
+        self.play(wt.animate.set_value(1.0), run_time=3.0, rate_func=smooth_rf)
+        rv2 = readout("cột 3 nằm trong mặt phẳng của cột 1 và 2: hộp dẹt thành tấm phẳng, det = 0", READ2_Y - 0.6, 22, WARN)
+        self.play(FadeIn(rv2), run_time=0.4)
+        self.wait(2.5)
+        bx.clear_updaters()
+        lv3.clear_updaters()
+        self.play(FadeOut(VGroup(bx, lv3, rv, rv2)), FadeIn(grid), FadeIn(g0), FadeIn(par), FadeIn(c1), FadeIn(c2), run_time=0.8)
+        run(lerp(I2, M_end0), 2.0)
+
         # ----- câu đố -----
         Bt.mark("puzzle")
         q = fit(Text("Ma trận [3 1; 2 k].\nk bằng bao nhiêu thì diện tích bằng 0?\nk nào thì ô vuông bị lật?",
                      font=FONT, font_size=30, color=TXT, line_spacing=1.25), 8.2).move_to([0, -2.6, 0])
-        self.play(FadeOut(VGroup(box, card)), ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
+        self.play(ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
                   FadeIn(q), run_time=0.8)
         M_end = Am @ Bm
         for _ in range(2):
