@@ -235,13 +235,126 @@ class InverseRewind(Scene):
         self.play(LaggedStart(FadeIn(f1), FadeIn(f2), FadeIn(f3), lag_ratio=0.6), run_time=2.4)
         self.wait(5.0)
 
+        # ================= PHẦN MỞ RỘNG (≥ 3 phút) =================
+        # ----- công thức 2×2: ví dụ thứ hai -----
+        Bt.mark("formula2")
+        Cm = np.array([[1.0, 1.0], [-1.0, 1.0]])
+        Cmi = np.array([[1.0, -1.0], [1.0, 1.0]]) / 2
+        assert np.allclose(Cm @ Cmi, I2)
+        self.play(ReplacementTransform(cap, cap := caption("Ví dụ: C = [1 1; −1 1] quay −45° và giãn √2")),
+                  FadeOut(VGroup(box, card)), run_time=0.8)
+        rf1 = readout("det C = 1·1 − 1·(−1) = 2", READ_Y, 28, TXT)
+        self.play(FadeIn(rf1), run_time=0.4)
+        run(lambda s: I2 + (Cm - I2) * s, 3.0)
+        rf2 = readout("C⁻¹ = ½·[1 −1; 1 1]: quay ngược +45°, co 1/√2", READ2_Y, 27, MINT)
+        self.play(FadeIn(rf2), run_time=0.4)
+        self.wait(1.5)
+        run(lambda s: Cm + (I2 - Cm) * s, 3.0)
+        rf3 = readout("kiểm tra: C·C⁻¹ = ½·[1 + 1, −1 + 1; −1 + 1, 1 + 1] = I  ✓", READ2_Y - 0.6, 25, ACC)
+        self.play(FadeIn(rf3), run_time=0.4)
+        self.wait(3.0)
+        self.play(FadeOut(VGroup(rf1, rf2, rf3)), run_time=0.5)
+
+        # ----- Gauss–Jordan: tua ngược bằng phép biến đổi hàng -----
+        Bt.mark("gaussjordan")
+        E1 = np.array([[1.0, -1.0], [0.0, 1.0]])
+        E2 = np.array([[1.0, 0.0], [-1.0, 1.0]])
+        assert np.allclose(E2 @ E1 @ A, I2) and np.allclose(E2 @ E1, Ai)
+        self.play(ReplacementTransform(cap, cap := caption("Gauss–Jordan: mỗi phép biến đổi hàng tua ngược một phần")),
+                  run_time=0.6)
+        run(lambda s: I2 + (A - I2) * s, 2.5)
+        rg0 = readout("[A | I] = [2 1 | 1 0;  1 1 | 0 1]", READ_Y, 27, TXT)
+        self.play(FadeIn(rg0), run_time=0.4)
+        self.wait(1.5)
+        rg1 = readout("h₁ − h₂:  [1 0 | 1 −1;  1 1 | 0 1]", READ2_Y, 27, SOFT)
+        self.play(FadeIn(rg1), run_time=0.4)
+        run(lambda s: A + (E1 @ A - A) * s, 3.0)
+        self.wait(1.0)
+        rg2 = readout("h₂ − h₁:  [1 0 | 1 −1;  0 1 | −1 2]", READ2_Y - 0.6, 27, SOFT)
+        self.play(FadeIn(rg2), run_time=0.4)
+        run(lambda s: E1 @ A + (I2 - E1 @ A) * s, 3.0)
+        rg3 = readout("lưới về lại ô vuông: bên phải chính là A⁻¹ = [1 −1; −1 2] = E₂E₁", READ2_Y - 1.2, 24, MINT)
+        self.play(FadeIn(rg3), run_time=0.4)
+        self.wait(3.0)
+        self.play(FadeOut(VGroup(rg0, rg1, rg2, rg3)), run_time=0.5)
+
+        # ----- giải hệ bằng tua ngược -----
+        Bt.mark("solve")
+        bvec = np.array([3.0, 2.0])
+        xsol = Ai @ bvec
+        assert np.allclose(xsol, [1, 1]) and np.allclose(A @ xsol, bvec)
+        self.play(ReplacementTransform(cap, cap := caption("Giải Ax = (3; 2): tua ngược điểm b về x")), run_time=0.6)
+        run(lambda s: I2 + (A - I2) * s, 2.0)
+        bdot = glow_dot(P(bvec), ROSE)
+        bdot.add_updater(lambda m: m.move_to(P(st["M"] @ xsol)))
+        bl_ = Text("b = (3; 2)", font=FONT, font_size=24, color=ROSE).next_to(P(bvec), UR, 0.1)
+        self.play(FadeIn(bdot, scale=0.5), FadeIn(bl_), run_time=0.6)
+        rs1 = readout("x = A⁻¹ b = (1·3 − 1·2;  −1·3 + 2·2) = (1; 1)", READ_Y, 27, TXT)
+        self.play(FadeIn(rs1), run_time=0.4)
+        self.wait(1.5)
+        run(lambda s: A + (I2 - A) * s, 4.0, FadeOut(bl_))
+        rs2 = readout("điểm b trở về (1; 1): góc trên của ô vuông vàng.  A(1; 1) = (3; 2) ✓", READ2_Y, 24, MINT)
+        self.play(FadeIn(rs2), flash(P(xsol), MINT), run_time=0.6)
+        self.wait(3.0)
+        bdot.clear_updaters()
+        self.play(FadeOut(VGroup(bdot, rs1, rs2)), run_time=0.5)
+
+        # ----- thứ tự: (RA)⁻¹ = A⁻¹R⁻¹ -----
+        Bt.mark("order")
+        R90 = np.array([[0.0, -1.0], [1.0, 0.0]])
+        self.play(ReplacementTransform(cap, cap := caption("Hai bước nối nhau: tua ngược theo thứ tự ngược lại")),
+                  run_time=0.6)
+        ro1 = readout("làm A trước rồi quay 90° (R):  M = R A", READ_Y, 27, TXT)
+        self.play(FadeIn(ro1), run_time=0.4)
+        run(lambda s: I2 + (A - I2) * s, 2.0)
+        run(lambda s: A + (R90 @ A - A) * s, 2.0)
+        ro2 = readout("tua: bỏ quay trước (R⁻¹), rồi mới bỏ A:  M⁻¹ = A⁻¹ R⁻¹", READ2_Y, 26, MINT)
+        self.play(FadeIn(ro2), run_time=0.4)
+        run(lambda s: R90 @ A + (A - R90 @ A) * s, 2.0)
+        run(lambda s: A + (I2 - A) * s, 2.0)
+        ro3 = readout("như mang tất rồi đi giày: cởi giày trước, cởi tất sau", READ2_Y - 0.6, 26, ACC)
+        self.play(FadeIn(ro3), run_time=0.4)
+        self.wait(3.0)
+        self.play(FadeOut(VGroup(ro1, ro2, ro3)), run_time=0.5)
+
+        # ----- gần suy biến: nhạy cảm -----
+        Bt.mark("sensitive")
+        At52 = At(0.52)
+        At52i = np.linalg.inv(At52)
+        assert np.allclose(At52i, [[13, -25], [-25, 50]])
+        self.play(ReplacementTransform(cap, cap := caption("Gần suy biến: b nhích một chút, x nhảy rất xa")), run_time=0.6)
+        rn1 = readout("A = [2 1; 1 0,52]: det = 0,04,  A⁻¹ = [13 −25; −25 50]", READ_Y, 25, TXT)
+        self.play(FadeIn(rn1), run_time=0.4)
+        b0 = np.array([1.0, 0.5])
+        ph = ValueTracker(0.0)
+
+        def bcur():
+            return b0 + 0.05 * np.array([np.cos(ph.get_value()), np.sin(ph.get_value())])
+        bd2 = always_redraw(lambda: glow_dot(P(bcur()), ROSE))
+        xd2 = always_redraw(lambda: glow_dot(P(At52i @ bcur()), MINT))
+        xtr = always_redraw(lambda: VMobject().set_points_as_corners(
+            [P(At52i @ (b0 + 0.05 * np.array([np.cos(a), np.sin(a)]))) for a in np.linspace(0, max(ph.get_value(), 1e-3), 60)]
+        ).set_stroke(MINT, 3, 0.8))
+        self.play(FadeIn(bd2), FadeIn(xd2), run_time=0.6)
+        self.add(xtr)
+        lx = live_text(lambda: f"b = ({nfmt(bcur()[0], 2)}; {nfmt(bcur()[1], 2)})  →  x = A⁻¹b = ({nfmt((At52i @ bcur())[0], 2)}; {nfmt((At52i @ bcur())[1], 2)})",
+                       READ2_Y, 25, MINT)
+        self.play(FadeIn(lx), run_time=0.4)
+        self.play(ph.animate.set_value(TAU), run_time=7.0, rate_func=linear)
+        rn2 = readout("b dịch 0,05 mà x dịch tới gần 3: det nhỏ thì nghịch đảo khuếch đại sai số", READ2_Y - 0.6, 23, ROSE)
+        self.play(FadeIn(rn2), run_time=0.4)
+        self.wait(3.0)
+        for m in (bd2, xd2, xtr, lx):
+            m.clear_updaters()
+        self.play(FadeOut(VGroup(bd2, xd2, xtr, lx, rn1, rn2)), run_time=0.5)
+
         # ----- câu đố -----
         Bt.mark("puzzle")
         K = A
         q = fit(Text("Ma trận [3 1; k 2].\nVới k bằng bao nhiêu thì không thể chạy phim ngược?\n"
                      "Khi đó mặt phẳng bị ép lên đường nào?", font=FONT, font_size=30, color=TXT,
                      line_spacing=1.25), 8.2).move_to([0, -2.6, 0])
-        self.play(FadeOut(VGroup(box, card)), ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
+        self.play(ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
                   FadeIn(q), run_time=0.8)
         assert np.max(np.abs(K @ [1.5, 1.5])) <= 4.5  # lưới [-1,5; 1,5]² vẫn trong khung
         for _ in range(2):
