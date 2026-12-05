@@ -268,13 +268,175 @@ class PivotRounding(Scene):
         self.play(LaggedStart(FadeIn(f1), FadeIn(f2), FadeIn(f3), lag_ratio=0.6), run_time=2.4)
         self.wait(6.5)
 
+        # ================= PHẦN MỞ RỘNG (≥ 3 phút) =================
+        old_all = Group(*[m_ for m_ in self.mobjects if not isinstance(m_, ImageMobject) and m_ is not ttl and m_ is not cap])
+        keep_back = Group(*[m_ for m_ in old_all if m_ is not box and m_ is not card and all(m_ is not f_ for f_ in card)])
+
+        # ----- bảng: chốt ε nhỏ dần -----
+        Bt.mark("table")
+        self.play(ReplacementTransform(cap, cap := caption("3 chữ số, không đổi hàng: thử nhiều chốt ε")),
+                  FadeOut(old_all), run_time=0.8)
+        hdr = ["chốt ε", "m = 1/ε", "y máy tính", "x máy tính", "x đúng"]
+        xs_ = [-3.3, -1.7, 0.0, 1.7, 3.3]
+        tb = VGroup(*[Text(h, font=FONT, font_size=23, color=SOFT).move_to([xs_[j], 4.6, 0]) for j, h in enumerate(hdr)])
+        self.play(FadeIn(tb), run_time=0.5)
+        for i_, (e, lab) in enumerate([(1e-1, "0,1"), (1e-3, "0,001"), (1e-4, "0,0001"), (1e-5, "0,00001")]):
+            mm = r3(1 / e)
+            yy = r3(r3(2 - mm) / r3(1 - mm))
+            xx = r3(r3(1 - yy) / e)
+            xtrue = 1 / (1 - e)
+            bad = abs(xx - xtrue) > 0.05
+            vals = [lab, f"{int(mm):,}".replace(",", " "), nf_(yy), nf_(xx), nf_(xtrue, 5)]
+            row = VGroup(*[Text(v, font=FONT, font_size=24, color=(WARN if (bad and j == 3) else (MINT if j == 3 else TXT)))
+                           .move_to([xs_[j], 3.8 - 0.75 * i_, 0]) for j, v in enumerate(vals)])
+            tb.add(row)
+            self.play(FadeIn(row, shift=DOWN * 0.1), run_time=0.5)
+            self.wait(1.8)
+        rt = readout("ε càng nhỏ, m càng lớn: tới 10⁻⁴ thì phần đuôi của y rơi mất, x sai hoàn toàn", 0.3, 24, WARN)
+        self.play(FadeIn(rt), run_time=0.4)
+        self.wait(3.0)
+        self.play(FadeOut(VGroup(tb, rt)), run_time=0.5)
+
+        # ----- đổi hàng ghi lại bằng PA = LU -----
+        Bt.mark("plu")
+        self.play(ReplacementTransform(cap, cap := caption("Ghi lại phép đổi hàng: PA = LU")), run_time=0.6)
+        lines = [("A = [0,0001 1; 1 1]", TXT),
+                 ("P = [0 1; 1 0]: đổi hàng 1 và 2  →  PA = [1 1; 0,0001 1]", SOFT),
+                 ("L = [1 0; 0,0001 1]: hệ số nhân m = 0,0001 nằm dưới đường chéo", MINT),
+                 ("U = [1 1; 0 0,9999]: tam giác trên, chốt 1 và ≈ 1", MINT),
+                 ("giải Ly = Pb rồi Ux = y: mọi hệ số nhân |m| ≤ 1", ACC)]
+        objs = []
+        for k, (t_, c_) in enumerate(lines):
+            o = readout(t_, 4.4 - 0.75 * k, 25, c_)
+            objs.append(o)
+            self.play(FadeIn(o, shift=DOWN * 0.15), run_time=0.5)
+            self.wait(2.0)
+        assert np.allclose(np.array([[1, 0], [1e-4, 1]]) @ np.array([[1, 1], [0, 1 - 1e-4]]), [[1, 1], [1e-4, 1]])
+        self.wait(1.0)
+        self.play(FadeOut(VGroup(*objs)), run_time=0.5)
+
+        # ----- ma trận 3×3 với pivot từng phần -----
+        Bt.mark("three")
+        self.play(ReplacementTransform(cap, cap := caption("Hệ 3×3: mỗi cột chọn chốt có |giá trị| lớn nhất")), run_time=0.6)
+        A3 = np.array([[1.0, 2.0, 1.0], [4.0, 1.0, 0.0], [2.0, 5.0, 3.0]])
+
+        def mat3(M_, hi_row=None, hi_col=None, y0=3.2):
+            g = VGroup()
+            for i in range(3):
+                for j in range(3):
+                    col = ACC if (i == hi_row and j == hi_col) else TXT
+                    g.add(Text(nf_(M_[i, j], 3), font=FONT, font_size=28, color=col).move_to([-1.6 + 1.6 * j, y0 - 0.75 * i, 0]))
+            br = VGroup(Text("[", font=FONT, font_size=110, color=SOFT).move_to([-2.6, y0 - 0.75, 0]),
+                        Text("]", font=FONT, font_size=110, color=SOFT).move_to([2.6, y0 - 0.75, 0]))
+            return VGroup(g, br)
+        m0 = mat3(A3, 1, 0)
+        self.play(FadeIn(m0), run_time=0.6)
+        s1 = readout("cột 1: |4| lớn nhất ở hàng 2  →  đổi hàng 1 ↔ 2", 0.6, 25, ACC)
+        self.play(FadeIn(s1), run_time=0.4)
+        self.wait(2.0)
+        B1 = A3[[1, 0, 2]]
+        B2 = B1.copy()
+        B2[1] = B1[1] - 0.25 * B1[0]
+        B2[2] = B1[2] - 0.5 * B1[0]
+        m1 = mat3(B2, 2, 1)
+        s2 = readout("khử: h₂ − ¼h₁,  h₃ − ½h₁  (|m| ≤ 1)", -0.1, 25, MINT)
+        self.play(ReplacementTransform(m0, m1), FadeIn(s2), run_time=1.0)
+        self.wait(2.0)
+        s3 = readout("cột 2: |4,5| > |1,75|  →  đổi hàng 2 ↔ 3, rồi h₃ − (1,75/4,5)h₂", -0.8, 24, ACC)
+        self.play(FadeIn(s3), run_time=0.4)
+        self.wait(1.5)
+        B3 = B2[[0, 2, 1]]
+        B3[2] = B3[2] - (B3[2, 1] / B3[1, 1]) * B3[1]
+        assert abs(B3[2, 1]) < 1e-12 and abs(abs(np.prod(np.diag(B3))) - abs(np.linalg.det(A3))) < 1e-9
+        m2 = mat3(B3)
+        self.play(ReplacementTransform(m1, m2), run_time=1.0)
+        s4 = readout(f"U tam giác trên: |det A| = 4 · 4,5 · {nf_(abs(B3[2, 2]), 3)} = {nf_(abs(np.linalg.det(A3)), 3)}", -1.5, 24, TXT)
+        self.play(FadeIn(s4), run_time=0.4)
+        self.wait(3.0)
+        self.play(FadeOut(VGroup(m2, s1, s2, s3, s4)), run_time=0.5)
+
+        # ----- khi đổi hàng cũng không cứu được -----
+        Bt.mark("illcond")
+        self.play(ReplacementTransform(cap, cap := caption("Hệ gần suy biến: đổi hàng cũng không cứu được")), run_time=0.6)
+        QC, QU = np.array([0.0, 2.4, 0.0]), 1.3
+
+        def Q(x_, y_):
+            return QC + QU * np.array([x_ - 1, y_ - 1, 0.0])
+        qg = VGroup(*[Line(Q(v, -1.0), Q(v, 3.0), color=SOFT, stroke_width=1, stroke_opacity=0.15) for v in np.arange(-0.5, 2.6, 0.5)],
+                    *[Line(Q(-1.0, v), Q(3.0, v), color=SOFT, stroke_width=1, stroke_opacity=0.15) for v in np.arange(-0.5, 2.6, 0.5)])
+        db = ValueTracker(0.0)
+        la_ = Line(Q(-0.9, 2.9), Q(2.9, -0.9), color=ACC, stroke_width=4)
+
+        def l2():
+            c = 2.0001 + db.get_value()
+            # x + 1,0001 y = c
+            return Line(Q(c - 1.0001 * 2.9, 2.9), Q(c + 1.0001 * 0.9, -0.9), color=SOFT, stroke_width=4)
+        lb_ = always_redraw(l2)
+
+        def sol():
+            c = 2.0001 + db.get_value()
+            y_ = (c - 2) / 0.0001
+            return np.array([2 - y_, y_])
+        sd = always_redraw(lambda: glow_dot(Q(*np.clip(sol(), -0.9, 2.9)), MINT))
+        self.play(FadeIn(qg), Create(la_), Create(lb_), FadeIn(sd), run_time=1.0)
+        lv = live_text(lambda: f"x + y = 2,   x + 1,0001y = {nf_(2.0001 + db.get_value(), 5)}   →   (x; y) = ({nf_(sol()[0], 2)}; {nf_(sol()[1], 2)})",
+                       -0.5, 23, TXT)
+        self.play(FadeIn(lv), run_time=0.4)
+        self.play(db.animate.set_value(0.0001), run_time=4.0, rate_func=smooth_rf)
+        ri1 = readout("vế phải đổi 0,0001 mà nghiệm nhảy từ (1; 1) tới (0; 2)", -1.2, 24, WARN)
+        self.play(FadeIn(ri1), run_time=0.4)
+        self.wait(2.0)
+        self.play(db.animate.set_value(0.0), run_time=2.5, rate_func=smooth_rf)
+        ri2 = readout("hai đường gần song song: số điều kiện lớn, lỗi do bài toán chứ không do thuật toán", -1.9, 22, MINT)
+        self.play(FadeIn(ri2), run_time=0.4)
+        self.wait(3.0)
+        for m_ in (lb_, sd, lv):
+            m_.clear_updaters()
+        self.play(FadeOut(VGroup(qg, la_, lb_, sd, lv, ri1, ri2)), run_time=0.5)
+
+        # ----- kiểm tra bằng phần dư r = b − A·x̂ -----
+        Bt.mark("residual")
+        self.play(ReplacementTransform(cap, cap := caption("Kiểm tra đáp số: phần dư r = b − A·x̂")), run_time=0.6)
+        Ar = np.array([[EPS, 1.0], [1.0, 1.0]])
+        br_ = np.array([1.0, 2.0])
+        r_np = br_ - Ar @ np.array([0.0, 1.0])
+        r_p = br_ - Ar @ np.array([1.0, 1.0])
+        assert np.allclose(r_np, [0.0, 1.0]) and np.allclose(r_p, [-EPS, 0.0])
+        t1 = readout("không đổi hàng: x̂ = (0; 1)  →  r = (0; 1)", 4.4, 26, WARN)
+        t2 = readout("có đổi hàng: x̂ = (1; 1)  →  r = (−0,0001; 0)", 2.4, 26, MINT)
+        base_x = -3.2
+        gr = ValueTracker(0.0)
+        BW = 6.4
+
+        def rbar(val, y_, col):
+            w_ = max(BW * val * gr.get_value(), 0.02)
+            return Rectangle(width=w_, height=0.42, stroke_width=0, fill_color=col, fill_opacity=0.85
+                             ).move_to([base_x + w_ / 2, y_, 0])
+        rb1 = always_redraw(lambda: rbar(np.linalg.norm(r_np), 3.6, WARN))
+        rb2 = always_redraw(lambda: rbar(np.linalg.norm(r_p), 1.6, MINT))
+        self.play(FadeIn(t1), FadeIn(t2), run_time=0.6)
+        self.add(rb1, rb2)
+        self.play(gr.animate.set_value(1.0), run_time=2.5, rate_func=smooth_rf)
+        rr1 = readout("|r| = 1: nghiệm không đổi hàng không thoả phương trình 2", 0.6, 24, WARN)
+        rr2 = readout("|r| = 0,0001: gần như vô hình, đúng tới cỡ làm tròn", -0.1, 24, MINT)
+        self.play(FadeIn(rr1), run_time=0.4)
+        self.wait(2.0)
+        self.play(FadeIn(rr2), run_time=0.4)
+        self.wait(2.0)
+        rr3 = readout("thế ngược lại vào hệ là cách rẻ nhất để bắt lỗi làm tròn", -0.8, 24, ACC)
+        self.play(FadeIn(rr3), run_time=0.4)
+        self.wait(3.0)
+        rb1.clear_updaters()
+        rb2.clear_updaters()
+        self.play(FadeOut(VGroup(t1, t2, rb1, rb2, rr1, rr2, rr3)), run_time=0.5)
+        self.play(FadeIn(keep_back), run_time=0.6)
+
         # ----- câu đố -----
         Bt.mark("puzzle")
         q = fit(Text("Vẫn 3 chữ số, không đổi hàng, nhưng chốt là 0,01:\n0,01x + y = 1,  x + y = 2.\n"
                      "Máy tính ra x bằng bao nhiêu? Sai bao nhiêu phần trăm?", font=FONT, font_size=30, color=TXT,
                      line_spacing=1.25), 8.2).move_to([0, -1.6, 0])
-        self.play(FadeOut(VGroup(box, card)),
-                  ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)), FadeIn(q), run_time=1.0)
+        self.play(ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)), FadeIn(q), run_time=1.0)
         T9 = 14.0
         e2 = 0.01
         qp = Pen(lambda s: P(-0.85 + 3.7 * s / T9, 1 - e2 * (-0.85 + 3.7 * s / T9)), ACC, trail=0.8, lit_opacity=0.4)
@@ -283,6 +445,14 @@ class PivotRounding(Scene):
         self.play(qp.s.animate.set_value(T9), run_time=T9, rate_func=linear)
         self.wait(4.0)
         Bt.save()
+
+
+def nf_(x, d=3):
+    x = 0.0 if abs(x) < 0.5 * 10 ** -d else x
+    s = f"{x:.{d}f}"
+    if "." in s:
+        s = s.rstrip("0").rstrip(".")
+    return s.replace(".", ",").replace("-", "−")
 
 
 def fmt_e(e):
