@@ -182,11 +182,169 @@ class RankNullity3D(Scene):
         self.play(LaggedStart(*[FadeIn(f) for f in card], lag_ratio=0.6), run_time=2.4)
         self.wait(7.0)
 
+        # ================= PHẦN MỞ RỘNG (≥ 3 phút) =================
+        # ----- giải Tv = 0 bằng khử -----
+        Bt.mark("rref")
+        self.play(ReplacementTransform(cap, cap := caption("Tìm hạt nhân bằng đại số: giải Tv = 0")),
+                  FadeOut(box), FadeOut(card), run_time=0.8)
+        kl2 = always_redraw(lambda: Line(proj(-1.4 * K), proj(1.8 * K), color=WARN, stroke_width=3, stroke_opacity=0.7))
+        self.play(FadeIn(kl2), run_time=0.5)
+        lines_ = [("x − z = 0,   y − z = 0", TXT),
+                  ("ma trận [1 0 −1; 0 1 −1]: trụ ở cột x, y;  z là biến tự do", SOFT),
+                  ("đặt z = t:  x = t,  y = t  ⇒  ker T = { t(1; 1; 1) }", WARN),
+                  ("số biến tự do = 3 − số trụ = 3 − 2 = 1 = dim ker T", MINT)]
+        objs = []
+        for k, (t_, c_) in enumerate(lines_):
+            o = readout(t_, READ_Y - 0.62 * k, 25, c_)
+            objs.append(o)
+            self.play(FadeIn(o, shift=DOWN * 0.15), run_time=0.5)
+            self.wait(2.4)
+        self.wait(1.0)
+        self.play(FadeOut(VGroup(*objs)), run_time=0.5)
+
+        # ----- ảnh = không gian cột -----
+        Bt.mark("columns")
+        self.play(ReplacementTransform(cap, cap := caption("Ảnh của T là không gian sinh bởi các cột")), run_time=0.6)
+        cv = [np.array([1.0, 0, 0]), np.array([0, 1.0, 0]), np.array([-1.0, -1.0, 0])]
+        cc = [ACC, SOFT, ROSE]
+        cvs = VGroup(*[always_redraw(lambda v=v, c=c: arrow(proj([0, 0, 0]), proj(v * 1.5), c, 6, 0.16))
+                       for v, c in zip(cv, cc)])
+        cls = VGroup(*[always_redraw(lambda v=v, c=c, n=n: Text(n, font=FONT, font_size=24, color=c)
+                                     .next_to(proj(v * 1.5), UP, 0.06))
+                       for v, c, n in zip(cv, cc, ["c₁", "c₂", "c₃"])])
+        self.play(LaggedStart(*[FadeIn(m) for m in cvs], lag_ratio=0.4), FadeIn(cls), run_time=1.5)
+        rc1 = readout("cột của T:  c₁ = (1; 0),  c₂ = (0; 1),  c₃ = (−1; −1)", READ_Y, 25, TXT)
+        self.play(FadeIn(rc1), run_time=0.4)
+        self.wait(2.5)
+        rc2 = readout("c₁, c₂ độc lập, đã phủ cả mặt phẳng  ⇒  hạng = dim im T = 2", READ2_Y, 25, MINT)
+        self.play(FadeIn(rc2), run_time=0.4)
+        self.wait(2.0)
+        tt = [np.zeros(3), cv[0], cv[0] + cv[1], np.zeros(3)]
+        chain = VGroup(*[always_redraw(lambda a=a, b=b, c=c: arrow(proj(a), proj(b), c, 5, 0.14))
+                         for a, b, c in zip(tt[:-1], tt[1:], cc)])
+        self.play(FadeOut(cvs), FadeOut(cls), LaggedStart(*[FadeIn(m) for m in chain], lag_ratio=0.5), run_time=1.5)
+        rc3 = readout("1·c₁ + 1·c₂ + 1·c₃ = 0: quay về gốc  ⇒  (1; 1; 1) ∈ ker T", READ2_Y - 0.6, 25, WARN)
+        self.play(FadeIn(rc3), run_time=0.4)
+        self.wait(3.0)
+        for m in [*cvs, *cls, *chain]:
+            m.clear_updaters()
+        self.play(FadeOut(VGroup(chain, rc1, rc2, rc3)), run_time=0.5)
+
+        # ----- tập nghiệm của T(v) = w -----
+        Bt.mark("preimage")
+        self.play(ReplacementTransform(cap, cap := caption("Giải T(v) = (1; 0,5): cả một đường thẳng nghiệm")), run_time=0.6)
+        w0 = np.array([1.0, 0.5, 0.0])
+        assert np.allclose(T @ (w0 + 1.0 * K), [1, 0.5])
+        pre = ValueTracker(0.0)
+        ppts = [w0 + t * K for t in np.linspace(-0.6, 1.4, 7)]
+        pdots = VGroup(*[glow_dot(proj(p), ACC) for p in ppts])
+        for d, p in zip(pdots, ppts):
+            d.add_updater(lambda m, p=p: m.move_to(proj(squash(p, pre.get_value()))))
+        pline = always_redraw(lambda: Line(proj(w0 - 0.8 * K), proj(w0 + 1.6 * K), color=ACC, stroke_width=3,
+                                           stroke_opacity=0.7 * (1 - pre.get_value()) + 0.03))
+        self.play(FadeIn(pline), FadeIn(pdots), run_time=0.8)
+        rp1 = readout("ví dụ v = (2; 1,5; 1):  T(v) = (2 − 1; 1,5 − 1) = (1; 0,5)", READ_Y, 25, TXT)
+        self.play(FadeIn(rp1), run_time=0.4)
+        self.wait(2.0)
+        self.play(pre.animate.set_value(1.0), run_time=4.0, rate_func=smooth_rf)
+        self.play(flash(proj(w0), ACC), run_time=0.6)
+        rp2 = readout("v = (1; 0,5; 0) + t(1; 1; 1):  nghiệm riêng + hạt nhân", READ2_Y, 26, ACC)
+        self.play(FadeIn(rp2), run_time=0.4)
+        self.wait(3.0)
+        for d in pdots:
+            d.clear_updaters()
+        pline.clear_updaters()
+        kl2.clear_updaters()
+        self.play(FadeOut(VGroup(pdots, pline, kl2, rp1, rp2)), run_time=0.5)
+
+        # ----- các phép biến đổi khác: hạng 1 và hạng 3 -----
+        Bt.mark("rank1")
+        self.play(ReplacementTransform(cap, cap := caption("Phép khác: chiếu lên đường (1; 1; 1), hạng chỉ còn 1")),
+                  FadeOut(cube), FadeOut(frame), run_time=0.6)
+        MS = {"M": np.outer(K, K) / 3, "s": 0.0}
+        msv = ValueTracker(0.0)
+        drv2 = Mobject()
+        drv2.add_updater(lambda m: MS.__setitem__("s", msv.get_value()))
+        self.add(drv2)
+
+        def mapped(p):
+            return (1 - MS["s"]) * p + MS["s"] * (MS["M"] @ p)
+        cube2 = VGroup(*[Dot(proj(p), radius=0.055, color=c) for p, c in zip(cube_pts, cols)])
+        for d, p in zip(cube2, cube_pts):
+            d.add_updater(lambda m, p=p: m.move_to(proj(mapped(p))))
+        frame2 = always_redraw(lambda: VGroup(*[Line(proj(mapped(e(0))), proj(mapped(e(1))), color=SOFT,
+                                                     stroke_width=1.5, stroke_opacity=0.5) for e in edges]))
+        self.play(FadeIn(cube2), FadeIn(frame2), run_time=0.8)
+        r11 = readout("P(v) = ((x + y + z)/3)·(1; 1; 1)", READ_Y, 27, TXT)
+        self.play(FadeIn(r11), run_time=0.4)
+        self.play(msv.animate.set_value(1.0), run_time=5.0, rate_func=smooth_rf)
+        r12 = readout("ảnh: một đường thẳng, dim im P = 1", READ2_Y, 26, MINT)
+        self.play(FadeIn(r12), run_time=0.4)
+        self.wait(1.5)
+        b1 = np.array([1.0, -1.0, 0]) / 2 ** 0.5
+        b2 = np.array([1.0, 1.0, -2.0]) / 6 ** 0.5
+        kpl = always_redraw(lambda: Polygon(*[proj(1.6 * (u * b1 + v * b2)) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))],
+                                            stroke_width=1.5, stroke_color=WARN, stroke_opacity=0.6,
+                                            fill_color=WARN, fill_opacity=0.15))
+        kv = ValueTracker(0.0)
+        kpts = [1.4 * (u * b1 + v * b2) for u in np.linspace(-1, 1, 5) for v in np.linspace(-1, 1, 5)]
+        kdots = VGroup(*[Dot(proj(p), radius=0.05, color=WARN) for p in kpts])
+        for d, p in zip(kdots, kpts):
+            d.add_updater(lambda m, p=p: m.move_to(proj((1 - kv.get_value()) * p)))
+        self.play(FadeIn(kpl), FadeIn(kdots), run_time=0.8)
+        r13 = readout("hạt nhân: mặt phẳng x + y + z = 0, mọi điểm của nó về gốc", READ2_Y - 0.6, 25, WARN)
+        self.play(FadeIn(r13), run_time=0.4)
+        self.play(kv.animate.set_value(1.0), run_time=3.5, rate_func=smooth_rf)
+        r14 = readout("dim ker = 2,  dim im = 1:   2 + 1 = 3", READ2_Y - 1.2, 28, ACC)
+        self.play(FadeIn(r14), run_time=0.4)
+        self.wait(3.0)
+        for d in kdots:
+            d.clear_updaters()
+        kpl.clear_updaters()
+        self.play(FadeOut(VGroup(kdots, kpl, r11, r12, r13, r14)), msv.animate.set_value(0.0), run_time=1.5)
+
+        Bt.mark("rank3")
+        self.play(ReplacementTransform(cap, cap := caption("Phép trượt H(x, y, z) = (x + 0,5z; y; z): không mất chiều nào")),
+                  run_time=0.6)
+        MS["M"] = np.array([[1.0, 0, 0.5], [0, 1.0, 0], [0, 0, 1.0]])
+        r31 = readout("det H = 1 ≠ 0: khối lập phương thành khối hộp xiên, không bẹp", READ_Y, 25, TXT)
+        self.play(FadeIn(r31), run_time=0.4)
+        self.play(msv.animate.set_value(1.0), run_time=4.0, rate_func=smooth_rf)
+        r32 = readout("ker H = {0}: dim 0;   ảnh = cả không gian: dim 3;   0 + 3 = 3", READ2_Y, 25, MINT)
+        self.play(FadeIn(r32), run_time=0.4)
+        self.wait(3.0)
+        r33 = readout("hạng cao thì hạt nhân nhỏ: tổng luôn bằng số chiều nguồn", READ2_Y - 0.6, 25, ACC)
+        self.play(FadeIn(r33), run_time=0.4)
+        self.wait(2.5)
+        for d in cube2:
+            d.clear_updaters()
+        frame2.clear_updaters()
+        drv2.clear_updaters()
+        self.play(FadeOut(VGroup(cube2, frame2, r31, r32, r33)), FadeIn(cube), FadeIn(frame), run_time=0.8)
+
+        # ----- bảng tổng kết các trường hợp -----
+        Bt.mark("summary")
+        self.play(ReplacementTransform(cap, cap := caption("Mọi ma trận từ R³: hạng + số khuyết = 3")), run_time=0.6)
+        A35 = np.array([[1.0, 2, 0, 1, 0], [0, 0, 1, 2, 0], [0, 0, 0, 0, 1]])
+        assert np.linalg.matrix_rank(A35) == 3
+        sl = [("ép xuống sàn T:  hạng 2 + khuyết 1 = 3", TXT),
+              ("chiếu lên một đường:  hạng 1 + khuyết 2 = 3", SOFT),
+              ("trượt H:  hạng 3 + khuyết 0 = 3;   ma trận 0:  0 + 3 = 3", ACC),
+              ("hệ 3 phương trình, 5 ẩn, hạng 3  ⇒  nghiệm có 5 − 3 = 2 tham số tự do", MINT)]
+        so = []
+        for k, (t_, c_) in enumerate(sl):
+            o = readout(t_, READ_Y - 0.6 * k, 25, c_)
+            so.append(o)
+            self.play(FadeIn(o, shift=DOWN * 0.15), run_time=0.5)
+            self.wait(2.0)
+        self.wait(1.0)
+        self.play(FadeOut(VGroup(*so)), run_time=0.5)
+
         # ----- câu đố -----
         Bt.mark("puzzle")
         q = fit(Text("T(x, y, z) = (x + y; y + z).\nHạt nhân của T là đường thẳng nào?\nẢnh có mấy chiều?",
                      font=FONT, font_size=30, color=TXT, line_spacing=1.25), 8.2).move_to([0, -3.1, 0])
-        self.play(FadeOut(box), FadeOut(card), ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
+        self.play(ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
                   FadeIn(q), run_time=0.8)
         drv.add_updater(lambda m: st.__setitem__("s", sq.get_value()))
         self.play(sq.animate.set_value(0.0), run_time=4.0, rate_func=smooth_rf)
