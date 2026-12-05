@@ -204,10 +204,245 @@ class PerspectiveCube(Scene):
         self.wait(8.0)
 
         # ----- câu đố -----
+        # ================= PHẦN MỞ RỘNG (≥ 3 phút) =================
+        IC2 = np.array([0.0, 2.0, 0.0])
+        IU2 = 3.0
+
+        def J(xp, yp):
+            return IC2 + IU2 * np.array([xp, yp, 0.0])
+
+        def frame2():
+            return Rectangle(width=IU2 * 2.6, height=IU2 * 2.6, color=SOFT, stroke_width=2,
+                             stroke_opacity=0.6).move_to(IC2)
+
+        def pj(p_, f_=F):
+            return J(f_ * p_[0] / p_[2], f_ * p_[1] / p_[2])
+
+        def clipJ(a, b):
+            lo, hi = IC2 - IU2 * 1.3, IC2 + IU2 * 1.3
+            d = b - a
+            t0, t1 = 0.0, 1.0
+            for k in range(2):
+                if abs(d[k]) < 1e-12:
+                    if a[k] < lo[k] or a[k] > hi[k]:
+                        return None
+                    continue
+                u1, u2 = (lo[k] - a[k]) / d[k], (hi[k] - a[k]) / d[k]
+                t0, t1 = max(t0, min(u1, u2)), min(t1, max(u1, u2))
+            if t1 - t0 < 1e-9:
+                return None
+            return a + t0 * d, a + t1 * d
+
+        CUBE = np.array([[x_, y_, z_] for x_ in (-1, 1) for y_ in (-1, 1) for z_ in (-1, 1)], float)
+        EDGES = [(i, j) for i in range(8) for j in range(i + 1, 8) if np.sum(np.abs(CUBE[i] - CUBE[j])) == 2]
+
+        def cube_lines(R, center, f_=F, col_front=ACC, col_back=SOFT):
+            pts = (R @ CUBE.T).T + center
+            g = VGroup()
+            for i, j in EDGES:
+                a, b = pj(pts[i], f_), pj(pts[j], f_)
+                cl = clipJ(a, b)
+                if cl is None:
+                    continue
+                zc = (pts[i][2] + pts[j][2]) / 2
+                col = col_front if zc < center[2] else col_back
+                g.add(Line(cl[0], cl[1], color=col, stroke_width=3.5))
+            return g
+
+        def Ry(a):
+            c_, s_ = np.cos(a), np.sin(a)
+            return np.array([[c_, 0, s_], [0, 1, 0], [-s_, 0, c_]])
+
+        def Rx(a):
+            c_, s_ = np.cos(a), np.sin(a)
+            return np.array([[1, 0, 0], [0, c_, -s_], [0, s_, c_]])
+
+        # ----- xoay khối lập phương -----
+        Bt.mark("orbit")
+        old_all = Group(*[m for m in self.mobjects if m is not ttl and m is not cap])
+        self.play(ReplacementTransform(cap, cap := caption("Xoay khối lập phương trước camera: ảnh thay đổi theo phép chiếu")),
+                  FadeOut(old_all), run_time=0.8)
+        fr = frame2()
+        self.play(Create(fr), run_time=0.6)
+        ang = ValueTracker(0.0)
+        cen = np.array([0.0, 0.0, 5.0])
+        cb = always_redraw(lambda: cube_lines(Rx(0.35) @ Ry(ang.get_value()), cen))
+        self.play(FadeIn(cb), run_time=0.6)
+        r_o1 = readout("khối lập phương cạnh 2, tâm (0; 0; 5), xoay quanh trục dọc", -2.6, 24, TXT)
+        self.play(FadeIn(r_o1), run_time=0.4)
+        self.play(ang.animate.set_value(PI / 2), run_time=6.0, rate_func=linear)
+        r_o2 = readout("mỗi đỉnh (x; y; z) → (2x/z; 2y/z): cạnh gần (vàng) to hơn cạnh xa (xanh)", -3.3, 23, ACC)
+        self.play(FadeIn(r_o2), run_time=0.4)
+        self.play(ang.animate.set_value(PI), run_time=6.0, rate_func=linear)
+        r_o3 = readout("ảnh của các cạnh song song không còn song song: chúng hội tụ", -4.0, 24, MINT)
+        self.play(FadeIn(r_o3), run_time=0.4)
+        self.wait(2.5)
+        cb.clear_updaters()
+        self.play(FadeOut(cb), FadeOut(r_o1), FadeOut(r_o2), FadeOut(r_o3), run_time=0.5)
+
+        # ----- dolly zoom -----
+        Bt.mark("dolly")
+        self.play(ReplacementTransform(cap, cap := caption("Dolly zoom: lùi camera đồng thời tăng f, mặt trước giữ nguyên cỡ")),
+                  run_time=0.6)
+        dd = ValueTracker(0.0)
+
+        def dolly():
+            d = dd.get_value()
+            f_ = F * (4 + d) / 4
+            return cube_lines(np.eye(3), np.array([0.0, 0.0, 5.0 + d]), f_)
+        cbd = always_redraw(dolly)
+        def dl_txt():
+            d = dd.get_value()
+            f_ = F * (4 + d) / 4
+            return f"lùi {nf(d, 1)}:  f = {nf(f_, 2)},  nửa cạnh ảnh: trước 0,5, sau {nf(f_ / (6 + d), 2)}"
+        live = live_text(dl_txt, -2.6, 25, TXT)
+        self.play(FadeIn(cbd), FadeIn(live), run_time=0.6)
+        self.play(dd.animate.set_value(12.0), run_time=6.0, rate_func=smooth)
+        r_d1 = readout("mặt trước: f·1/z = 1/2 không đổi;  mặt sau phình to dần về gần 1/2", -3.3, 23, ACC)
+        self.play(FadeIn(r_d1), run_time=0.4)
+        self.wait(2.0)
+        self.play(dd.animate.set_value(0.0), run_time=4.0, rate_func=smooth)
+        r_d2 = readout("camera càng xa, ảnh càng “phẳng”: gần phép chiếu trực giao", -4.0, 24, MINT)
+        self.play(FadeIn(r_d2), run_time=0.4)
+        self.wait(3.0)
+        cbd.clear_updaters()
+        live.clear_updaters()
+        self.play(FadeOut(cbd), FadeOut(live), FadeOut(r_d1), FadeOut(r_d2), run_time=0.5)
+
+        # ----- đường ray: điểm tụ -----
+        Bt.mark("rails")
+        self.play(ReplacementTransform(cap, cap := caption("Đường ray: hai ray song song tụ về một điểm tụ")), run_time=0.6)
+        cz = ValueTracker(0.0)
+
+        def rails():
+            z0 = cz.get_value()
+            g = VGroup()
+            for xr in (-1.0, 1.0):
+                a, b = pj(np.array([xr, -1.0, 1.2])), pj(np.array([xr, -1.0, 400.0]))
+                cl = clipJ(a, b)
+                if cl is not None:
+                    g.add(Line(cl[0], cl[1], color=ACC, stroke_width=3.5))
+            k0 = int(np.ceil(z0 / 2.0))
+            for k in range(k0, k0 + 30):
+                zs = 2.0 * k - z0
+                if zs < 1.2:
+                    continue
+                a, b = pj(np.array([-1.3, -1.0, zs])), pj(np.array([1.3, -1.0, zs]))
+                cl = clipJ(a, b)
+                if cl is not None:
+                    g.add(Line(cl[0], cl[1], color=SOFT, stroke_width=max(4.0 * 4 / zs, 0.6), stroke_opacity=0.8))
+                # cột điện bên phải
+                if k % 3 == 0:
+                    a, b = pj(np.array([2.2, -1.0, zs])), pj(np.array([2.2, 1.5, zs]))
+                    cl = clipJ(a, b)
+                    if cl is not None:
+                        g.add(Line(cl[0], cl[1], color=ROSE, stroke_width=max(5.0 * 4 / zs, 0.6)))
+            return g
+        rl_ = always_redraw(rails)
+        vp = glow_dot(J(0, 0), MINT, 0.06, 0.25)
+        vpl = Text("điểm tụ (0; 0)", font=FONT, font_size=22, color=MINT).move_to(J(0, 0) + UP * 0.4)
+        self.play(FadeIn(rl_), run_time=0.6)
+        self.play(FadeIn(vp), FadeIn(vpl), run_time=0.5)
+        r_r1 = readout("ray x = ±1, y = −1, hướng d = (0; 0; 1): ảnh (±2/z; −2/z) → (0; 0) khi z → ∞", -2.6, 22, TXT)
+        self.play(FadeIn(r_r1), run_time=0.4)
+        self.play(cz.animate.set_value(12.0), run_time=8.0, rate_func=linear)
+        r_r2 = readout("tàu chạy tới: tà vẹt và cột điện lớn dần rồi trượt ra khỏi khung", -3.3, 23, SOFT)
+        self.play(FadeIn(r_r2), run_time=0.4)
+        self.play(cz.animate.set_value(24.0), run_time=6.0, rate_func=linear)
+        r_r3 = readout("điểm tụ đứng yên: nó chỉ phụ thuộc hướng d, không phụ thuộc vị trí", -4.0, 23, MINT)
+        self.play(FadeIn(r_r3), run_time=0.4)
+        self.wait(3.0)
+        rl_.clear_updaters()
+        self.play(FadeOut(VGroup(rl_, vp, vpl, r_r1, r_r2, r_r3)), run_time=0.5)
+
+        # ----- phối cảnh hai điểm tụ -----
+        Bt.mark("twopt")
+        self.play(ReplacementTransform(cap, cap := caption("Xoay khối 45°: hai họ cạnh nằm ngang, hai điểm tụ trên đường chân trời")),
+                  run_time=0.6)
+        az2 = ValueTracker(PI / 4)
+        F1 = 1.0
+        cen2 = np.array([0.0, -0.6, 4.0])
+
+        def twopt():
+            R = Ry(az2.get_value())
+            pts = (R @ CUBE.T).T + cen2
+            g = VGroup()
+            hz = clipJ(J(-3, 0), J(3, 0))
+            g.add(Line(hz[0], hz[1], color=MINT, stroke_width=1.5, stroke_opacity=0.6))
+            for i, j in EDGES:
+                a, b = pj(pts[i], F1), pj(pts[j], F1)
+                cl = clipJ(a, b)
+                if cl is not None:
+                    g.add(Line(cl[0], cl[1], color=ACC, stroke_width=3.5))
+                d = pts[j] - pts[i]
+                if abs(d[1]) < 1e-9 and abs(d[2]) > 1e-6:
+                    vp_ = J(F1 * d[0] / d[2], 0)
+                    near = a if pts[i][2] < pts[j][2] else b
+                    cl2 = clipJ(near, vp_)
+                    if cl2 is not None:
+                        g.add(DashedLine(cl2[0], cl2[1], color=ROSE if d[0] / d[2] > 0 else SOFT, stroke_width=1.3,
+                                         dash_length=0.08, stroke_opacity=0.7))
+            for col, xv in [(ROSE, F1 * np.tan(az2.get_value())), (SOFT, -F1 / np.tan(az2.get_value()))]:
+                if abs(xv) <= 1.28:
+                    g.add(glow_dot(J(xv, 0), col, 0.06, 0.22))
+            return g
+        tp = always_redraw(twopt)
+        self.play(FadeIn(tp), run_time=0.6)
+        r_t1 = readout("f = 1, cạnh hướng (1; 0; ±1): điểm tụ (f·dₓ/d_z; 0) = (1; 0) và (−1; 0)", -2.6, 23, TXT)
+        self.play(FadeIn(r_t1), run_time=0.4)
+        self.wait(3.0)
+        r_t2 = readout("đường chân trời y′ = 0: ảnh của mọi hướng nằm ngang (d_y = 0)", -3.3, 23, MINT)
+        self.play(FadeIn(r_t2), run_time=0.4)
+        self.wait(2.0)
+        live2 = live_text(lambda: f"góc xoay {int(round(np.degrees(az2.get_value())))}°:  điểm tụ x′ = tan = {nf(np.tan(az2.get_value()), 2)}  và  −cot = {nf(-1 / np.tan(az2.get_value()), 2)}",
+                          -4.0, 22, ACC)
+        self.play(FadeIn(live2), run_time=0.4)
+        self.play(az2.animate.set_value(np.radians(20)), run_time=5.0, rate_func=smooth)
+        self.wait(1.0)
+        self.play(az2.animate.set_value(np.radians(60)), run_time=4.0, rate_func=smooth)
+        self.wait(1.5)
+        tp.clear_updaters()
+        live2.clear_updaters()
+        self.play(FadeOut(VGroup(tp, live2, r_t1, r_t2)), run_time=0.5)
+
+        # ----- ma trận camera K -----
+        Bt.mark("kmat")
+        self.play(ReplacementTransform(cap, cap := caption("Ma trận camera: K = [f 0 cₓ; 0 f c_y; 0 0 1]")),
+                  FadeOut(fr), run_time=0.6)
+        lines = [("f = 800,  tâm ảnh (cₓ; c_y) = (640; 360),  P = (0,5; −0,2; 4)", TXT),
+                 ("K P = (800·0,5 + 640·4;  800·(−0,2) + 360·4;  4)", SOFT),
+                 ("    = (2960;  1280;  4)", ACC),
+                 ("chia cho W = 4:  (u; v) = (740; 320)  (pixel)", MINT),
+                 ("một phép nhân ma trận 3 × 3 rồi một phép chia: cả GPU dùng cách này", TXT)]
+        objs = []
+        for k, (t_, c_) in enumerate(lines):
+            o = readout(t_, 4.6 - 1.0 * k, 26, c_)
+            objs.append(o)
+            self.play(FadeIn(o, shift=DOWN * 0.15), run_time=0.5)
+            self.wait(2.6)
+        assert np.allclose(np.array([[800, 0, 640], [0, 800, 360], [0, 0, 1]]) @ [0.5, -0.2, 4], [2960, 1280, 4])
+        # đồ thị kích thước ảnh theo z
+        GX0, GX1, GY0 = -3.6, 3.6, -6.6
+
+        def gq(z, h):
+            return np.array([GX0 + (GX1 - GX0) * (z - 1) / 11, GY0 + 3.0 * h, 0.0])
+        gax = VGroup(Line(gq(1, 0), gq(12, 0), color=SOFT, stroke_width=1.5, stroke_opacity=0.5),
+                     Line(gq(1, 0), gq(1, 1.05), color=SOFT, stroke_width=1.5, stroke_opacity=0.5))
+        for z in (2, 4, 6, 8, 10, 12):
+            gax.add(Text(str(z), font=FONT, font_size=19, color=SOFT).move_to(gq(z, 0) + DOWN * 0.28))
+        gax.add(Text("z", font=SERIF, font_size=22, color=SOFT).move_to(gq(12, 0) + RIGHT * 0.3))
+        curve = VMobject(color=ROSE, stroke_width=4).set_points_as_corners([gq(z, 2.0 / z) for z in np.linspace(2, 12, 80)])
+        glab = Text("cỡ ảnh của đoạn dài 1:  f/z = 2/z", font=FONT, font_size=23, color=ROSE).move_to(gq(7, 0.95))
+        self.play(FadeIn(gax), FadeIn(glab), Create(curve), run_time=2.5)
+        r_k = readout("z gấp đôi ⇒ ảnh nhỏ một nửa:  z = 4 → 0,5;  z = 8 → 0,25", -7.4, 23, TXT)
+        self.play(FadeIn(r_k), run_time=0.4)
+        self.wait(3.0)
+        self.play(FadeOut(VGroup(*objs, gax, curve, glab, r_k)), run_time=0.6)
+
         Bt.mark("puzzle")
         q = fit(Text("Câu hỏi: cùng camera f = 2, điểm P = (1; 1; 5).\nẢnh của P trên màn ảnh ở đâu? Nếu dời P ra z = 10 thì sao?",
                      font=FONT, font_size=28, color=TXT, line_spacing=1.25), 8.2).move_to([0, -5.0, 0])
-        self.play(FadeOut(boxc), FadeOut(card), ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
+        self.play(ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
                   FadeIn(q), run_time=0.8)
         self.wait(15.0)
         Bt.save()
