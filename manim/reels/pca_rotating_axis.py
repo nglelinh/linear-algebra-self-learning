@@ -203,7 +203,7 @@ class PcaRotatingAxis(Scene):
         # ================= PHẦN MỞ RỘNG (≥ 3 phút) =================
         # ----- tính C từng bước -----
         Bt.mark("matrix")
-        old_all = Group(*[m for m in self.mobjects if m is not ttl and m is not cap])
+        old_all = Group(*[m for m in self.mobjects if not isinstance(m, ImageMobject) and m is not ttl and m is not cap])
         self.play(ReplacementTransform(cap, cap := caption("Tính ma trận hiệp phương sai C từng bước")),
                   FadeOut(old_all), run_time=0.8)
         lines = [("dữ liệu đã trừ trung bình:  (2; 1), (1; 2), (−1; −2), (−2; −1)", TXT),
