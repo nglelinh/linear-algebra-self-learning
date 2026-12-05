@@ -176,12 +176,140 @@ class EigenDirections(Scene):
         self.play(LaggedStart(*[FadeIn(f) for f in card], lag_ratio=0.6), run_time=2.4)
         self.wait(7.0)
 
+        # ================= PHẦN MỞ RỘNG (≥ 3 phút) =================
+        # ----- ma trận không đối xứng -----
+        Bt.mark("nonsym")
+        A_NS = np.array([[3.0, 1.0], [0.0, 2.0]])
+        assert np.allclose(A_NS @ [1, 0], [3, 0]) and np.allclose(A_NS @ [1, -1], [2, -2])
+        self.play(FadeOut(VGroup(box, card)), s.animate.set_value(0.0),
+                  ReplacementTransform(cap, cap := caption("Không đối xứng: hai hướng riêng không vuông góc")), run_time=1.0)
+        ST["A"] = A_NS
+        A_NSs = A_NS / 1.6
+        ST["A"] = A_NSs
+        rn0 = readout("A = [3 1; 0 2]   (vẽ thu nhỏ 1/1,6 cho vừa khung)", -2.6, 28, ACC)
+        self.play(FadeIn(rn0), run_time=0.4)
+        self.play(s.animate.set_value(1.0), run_time=4.0, rate_func=smooth)
+        n1 = DashedLine(P(-3.9, 0), P(3.9, 0), color=MINT, stroke_width=2.5)
+        n2 = DashedLine(P(-2.7, 2.7), P(2.7, -2.7), color=MINT, stroke_width=2.5)
+        self.play(HL.animate.set_value(1.0), FadeIn(n1), FadeIn(n2), run_time=1.0)
+        rn1 = readout("det(A − λI) = (3 − λ)(2 − λ):  λ = 3 hướng (1; 0),  λ = 2 hướng (1; −1)", -3.3, 23, MINT)
+        self.play(FadeIn(rn1), run_time=0.4)
+        self.wait(3.0)
+        rn2 = readout("góc giữa hai hướng 45°, không phải 90°: chỉ ma trận đối xứng mới vuông góc", -3.9, 23, TXT)
+        self.play(FadeIn(rn2), run_time=0.4)
+        self.wait(3.0)
+
+        # ----- phản xạ: trị riêng âm -----
+        Bt.mark("reflect")
+        A_RF = np.array([[0.0, 1.0], [1.0, 0.0]])
+        self.play(FadeOut(VGroup(rn1, rn2, n1, n2)), s.animate.set_value(0.0), HL.animate.set_value(0.0),
+                  ReplacementTransform(cap, cap := caption("Phản xạ qua y = x: trị riêng 1 và −1")), run_time=1.2)
+        ST["A"] = A_RF
+        self.play(ReplacementTransform(rn0, rn0 := readout("A = [0 1; 1 0]", -2.6, 32, ACC)), run_time=0.6)
+        self.play(HL.animate.set_value(1.0), run_time=0.6)
+        self.play(s.animate.set_value(0.5), run_time=2.5, rate_func=smooth)
+        rf1 = readout("giữa đường (s = ½): mọi vectơ dồn lên đường y = x", -3.3, 25, SOFT)
+        self.play(FadeIn(rf1), run_time=0.4)
+        self.wait(1.5)
+        self.play(s.animate.set_value(1.0), run_time=2.5, rate_func=smooth)
+        rf2 = readout("A(1; 1) = 1·(1; 1) đứng yên,  A(1; −1) = −1·(1; −1) lật ngược", -3.9, 24, MINT)
+        self.play(FadeIn(rf2), run_time=0.4)
+        self.wait(2.0)
+        rf3 = readout("λ âm vẫn là hướng riêng: v và Av cùng một đường thẳng", -4.5, 24, ROSE)
+        self.play(FadeIn(rf3), run_time=0.4)
+        self.wait(2.5)
+
+        # ----- vết và định thức -----
+        Bt.mark("tracedet")
+        self.play(FadeOut(VGroup(rf1, rf2, rf3, rn0)), HL.animate.set_value(0.0),
+                  ReplacementTransform(cap, cap := caption("Kiểm tra nhanh: tổng trị riêng = vết, tích = định thức")),
+                  run_time=0.8)
+        rows = [("A", "λ", "λ₁ + λ₂ = vết", "λ₁·λ₂ = det"),
+                ("[2 1; 1 2]", "3, 1", "4 = 2 + 2", "3 = 4 − 1"),
+                ("[3 1; 0 2]", "3, 2", "5 = 3 + 2", "6 = 6 − 0"),
+                ("[0 1; 1 0]", "1, −1", "0 = 0 + 0", "−1 = 0 − 1"),
+                ("quay 60°", "½ ± 0,87i", "1 = ½ + ½", "1 = ¼ + ¾")]
+        tb = VGroup()
+        xs_ = [-3.2, -1.15, 0.9, 3.0]
+        for i_, row in enumerate(rows):
+            for j_, t_ in enumerate(row):
+                tb.add(Text(t_, font=FONT, font_size=24 if i_ else 22,
+                            color=(SOFT if i_ == 0 else (ACC if j_ == 0 else (MINT if j_ >= 2 else TXT))))
+                       .move_to([xs_[j_], -2.7 - 0.62 * i_, 0]))
+        self.play(RO.animate.set_value(0.25), run_time=0.5)
+        for i_ in range(5):
+            self.play(FadeIn(VGroup(*tb[4 * i_:4 * i_ + 4]), shift=DOWN * 0.1), run_time=0.5)
+            self.wait(1.8)
+        self.wait(1.5)
+        self.play(FadeOut(tb), run_time=0.5)
+
+        # ----- lặp luỹ thừa -----
+        Bt.mark("power")
+        self.play(ReplacementTransform(cap, cap := caption("Nhân A nhiều lần: mọi vectơ quay dần về hướng trị riêng lớn")),
+                  s.animate.set_value(0.0), run_time=0.8)
+        ST["A"] = A_SYM
+        vk = np.array([1.0, -0.6])
+        vk = vk / np.linalg.norm(vk)
+        seq = [vk]
+        for _ in range(6):
+            u_ = A_SYM @ seq[-1]
+            seq.append(u_ / np.linalg.norm(u_))
+        arrs = VGroup()
+        rp = readout(f"v₀ = ({nf(seq[0][0])}; {nf(seq[0][1])}),  góc với (1; 1): {nf(np.degrees(np.arccos(seq[0] @ [2 ** -.5, 2 ** -.5])), 0)}°",
+                     -3.3, 25, TXT)
+        a0 = arrow(P(0, 0), P(2.6 * seq[0]), spectral_n(0, 7), 6, 0.16)
+        arrs.add(a0)
+        self.play(GrowArrow(a0), FadeIn(rp), run_time=0.8)
+        for k in range(1, 7):
+            ak = arrow(P(0, 0), P(2.6 * seq[k]), spectral_n(k, 7), 6, 0.16)
+            ang_k = np.degrees(np.arccos(np.clip(seq[k] @ [2 ** -.5, 2 ** -.5], -1, 1)))
+            rp_new = readout(f"v{'₀₁₂₃₄₅₆'[k]} = A v{'₀₁₂₃₄₅₆'[k - 1]} / |·|:  góc với (1; 1) còn {nf(ang_k, 1)}°", -3.3, 25, TXT)
+            self.play(TransformFromCopy(arrs[-1], ak), ReplacementTransform(rp, rp_new), run_time=0.9)
+            rp = rp_new
+            arrs.add(ak)
+            self.wait(0.6)
+        rpo = readout("thành phần theo (1; −1) co theo (1/3)ᵏ: λ₂/λ₁ càng nhỏ, hội tụ càng nhanh", -3.9, 23, MINT)
+        self.play(FadeIn(rpo), run_time=0.4)
+        self.wait(3.0)
+        self.play(FadeOut(VGroup(arrs, rp, rpo)), run_time=0.5)
+
+        # ----- cơ sở riêng: chỉ giãn, không trượt -----
+        Bt.mark("eigbasis")
+        self.play(ReplacementTransform(cap, cap := caption("Hình vuông dựng trên hướng riêng: A chỉ kéo giãn, không làm xiên")),
+                  run_time=0.6)
+        sq_s = ValueTracker(0.0)
+        e_1, e_2 = np.array([1.0, 1.0]) / 2 ** 0.5, np.array([1.0, -1.0]) / 2 ** 0.5
+
+        def Ms():
+            return (1 - sq_s.get_value()) * np.eye(2) + sq_s.get_value() * A_SYM
+
+        def sqr(c1_, c2_, col, off):
+            return Polygon(*[P(Ms() @ (off + a_ * c1_ + b_ * c2_)) for a_, b_ in ((0, 0), (1, 0), (1, 1), (0, 1))],
+                           stroke_color=col, stroke_width=3, fill_color=col, fill_opacity=0.18)
+        sq1 = always_redraw(lambda: sqr(0.8 * e_1, 0.8 * e_2, MINT, np.array([0.0, 0.0])))
+        sq2 = always_redraw(lambda: sqr(np.array([0.7, 0]), np.array([0, 0.7]), ROSE, np.array([-1.2, 0.3])))
+        self.play(FadeIn(sq1), FadeIn(sq2), RO.animate.set_value(0.0), run_time=0.8)
+        self.play(sq_s.animate.set_value(1.0), run_time=4.0, rate_func=smooth)
+        re1 = readout("xanh (theo hướng riêng): thành hình chữ nhật, giãn ×3 và ×1", -3.3, 24, MINT)
+        re2 = readout("đỏ (theo trục x, y): thành hình bình hành xiên", -3.9, 24, ROSE)
+        self.play(FadeIn(re1), run_time=0.4)
+        self.wait(1.5)
+        self.play(FadeIn(re2), run_time=0.4)
+        self.wait(2.0)
+        re3 = readout("diện tích cả hai đều nhân 3 = det A = λ₁·λ₂", -4.5, 24, ACC)
+        self.play(FadeIn(re3), run_time=0.4)
+        self.wait(2.5)
+        sq1.clear_updaters()
+        sq2.clear_updaters()
+        self.play(FadeOut(VGroup(sq1, sq2, re1, re2, re3)), RO.animate.set_value(1.0), run_time=0.8)
+        self.wait(0.5)
+
         # ----- câu đố -----
         Bt.mark("puzzle")
         self.play(s.animate.set_value(0.0), run_time=1.0)
         q = fit(Text("A = [4 1; 2 3].\nHai hướng nào không bị xoay? Trị riêng bằng bao nhiêu?",
                      font=FONT, font_size=30, color=TXT, line_spacing=1.25), 8.2).move_to([0, -3.4, 0])
-        self.play(FadeOut(box), FadeOut(card), ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
+        self.play(ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
                   FadeIn(q), run_time=0.8)
         self.wait(14.0)
         Bt.save()
