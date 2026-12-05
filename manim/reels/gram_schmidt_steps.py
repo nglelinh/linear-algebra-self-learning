@@ -239,11 +239,206 @@ class GramSchmidtSteps(Scene):
         self.play(LaggedStart(*[FadeIn(f) for f in card], lag_ratio=0.6), run_time=2.4)
         self.wait(7.0)
 
+        # ================= PHẦN MỞ RỘNG (≥ 3 phút) =================
+        def seg(p_, q_, color, width=6):
+            return always_redraw(lambda: arrow(proj(p_), proj(q_), color, width, 0.16))
+
+        # ----- dựng lại a₃ từ cột của R -----
+        Bt.mark("rebuild")
+        self.play(ReplacementTransform(cap, cap := caption("Đọc ngược cột 3 của R: a₃ = 0,71·q₁ + 0,41·q₂ + 1,15·q₃")),
+                  FadeOut(box), FadeOut(card), run_time=0.8)
+        c1, c2, c3 = R[0, 2] * q1, R[0, 2] * q1 + R[1, 2] * q2, a3
+        assert np.allclose(c3, R[0, 2] * q1 + R[1, 2] * q2 + R[2, 2] * q3)
+        k1 = seg(np.zeros(3), c1, ACC)
+        k2 = seg(c1, c2, SOFT)
+        k3 = seg(c2, c3, ROSE)
+        rr1 = readout(f"bước 1:  {nf(R[0, 2])}·q₁ = {vec(c1)}", READ_Y, 26, ACC)
+        self.play(FadeIn(k1), FadeIn(rr1), run_time=1.0)
+        self.wait(2.0)
+        rr2 = readout(f"+ {nf(R[1, 2])}·q₂  →  {vec(c2)}   (vẫn trong mặt phẳng q₁, q₂)", READ2_Y, 26, SOFT)
+        self.play(FadeIn(k2), FadeIn(rr2), run_time=1.0)
+        self.wait(2.0)
+        rr3 = readout(f"+ {nf(R[2, 2])}·q₃  →  {vec(c3)} = a₃  ✓", READ2_Y - 0.6, 26, ROSE)
+        self.play(FadeIn(k3), FadeIn(rr3), run_time=1.0)
+        tips["a3b"] = lambda: a3
+        A3b = varrow("a3b", TXT, 4)
+        self.play(FadeIn(A3b), run_time=0.6)
+        rr4 = readout("R tam giác trên vì aⱼ chỉ dùng q₁ … qⱼ", READ2_Y - 1.2, 26, MINT)
+        self.play(FadeIn(rr4), run_time=0.4)
+        self.wait(3.0)
+        for m in (k1, k2, k3, A3b):
+            m.clear_updaters()
+        self.play(FadeOut(VGroup(k1, k2, k3, A3b, rr1, rr2, rr3, rr4)), run_time=0.6)
+
+        # ----- vectơ phụ thuộc -----
+        Bt.mark("dependent")
+        d3 = a1 + a2
+        self.play(ReplacementTransform(cap, cap := caption("Nếu a₃ = a₁ + a₂ = (2; 1; 1) thì sao?")),
+                  FadeOut(Q3), FadeOut(LQ3), run_time=0.6)
+        pl2 = always_redraw(lambda: Polygon(*[proj(u * q1 + v * q2) for u, v in ((-1.6, -1.1), (1.6, -1.1), (1.6, 1.1),
+                                                                                 (-1.6, 1.1))],
+                                            stroke_width=1.5, stroke_color=MINT, stroke_opacity=0.5,
+                                            fill_color=MINT, fill_opacity=0.12))
+        sd = ValueTracker(0.0)
+        e1_, e2_ = q1 @ d3, q2 @ d3
+        assert np.allclose(d3 - e1_ * q1 - e2_ * q2, 0)
+        tips["d3"] = lambda: d3 - min(sd.get_value(), 1) * e1_ * q1 - max(0.0, sd.get_value() - 1) * e2_ * q2
+        D3 = varrow("d3", ROSE, 8)
+        self.play(FadeIn(pl2), FadeIn(D3), run_time=0.8)
+        rd1 = readout(f"a₃ · q₁ = {nf(e1_)},   a₃ · q₂ = {nf(e2_)}", READ_Y, 27, WARN)
+        self.play(FadeIn(rd1), run_time=0.4)
+        self.play(sd.animate.set_value(2.0), run_time=5.0, rate_func=linear)
+        rd2 = readout("phần dư v₃ = 0: a₃ đã nằm sẵn trong mặt phẳng của q₁, q₂", READ2_Y, 26, ROSE)
+        self.play(FadeIn(rd2), flash(proj([0, 0, 0]), ROSE), run_time=0.8)
+        self.wait(2.0)
+        rd3 = readout("không chia được cho |v₃| = 0  ⇒  các cột phụ thuộc, hạng A = 2", READ2_Y - 0.6, 26, TXT)
+        rd4 = readout("R có số 0 trên đường chéo: Gram–Schmidt phát hiện cột thừa", READ2_Y - 1.2, 26, MINT)
+        self.play(FadeIn(rd3), run_time=0.4)
+        self.wait(2.0)
+        self.play(FadeIn(rd4), run_time=0.4)
+        self.wait(3.0)
+        D3.clear_updaters()
+        self.play(FadeOut(VGroup(D3, rd1, rd2, rd3, rd4)), run_time=0.6)
+
+        # ----- bình phương tối thiểu bằng QR -----
+        Bt.mark("lstsq")
+        bb = np.array([0.5, 1.0, 1.5])
+        A2c = A[:, :2]
+        xs = np.linalg.lstsq(A2c, bb, rcond=None)[0]
+        pp = A2c @ xs
+        assert np.allclose(xs, [1 / 3, 5 / 6]) and np.allclose(bb - pp, v3)
+        self.play(ReplacementTransform(cap, cap := caption("Giải Ax ≈ b bằng QR: A = [a₁ a₂], b = (0,5; 1; 1,5)")),
+                  run_time=0.6)
+        tips["bb"] = lambda: bb
+        tips["pp"] = lambda: pp
+        BB = varrow("bb", ACC, 7)
+        LB = vlabel("bb", "b", ACC, UR)
+        self.play(FadeIn(BB), FadeIn(LB), run_time=0.8)
+        qb1, qb2 = q1 @ bb, q2 @ bb
+        rl1 = readout(f"Qᵀb:  q₁·b = {nf(qb1)},   q₂·b = {nf(qb2)}", READ_Y, 26, TXT)
+        self.play(FadeIn(rl1), run_time=0.4)
+        self.wait(2.0)
+        PPa = varrow("pp", MINT, 7)
+        dropb = always_redraw(lambda: DashedLine(proj(bb), proj(pp), color=ROSE, stroke_width=3))
+        self.play(FadeIn(PPa), Create(dropb), run_time=1.2)
+        rl2 = readout(f"hình chiếu p = (q₁·b) q₁ + (q₂·b) q₂ = {vec(pp)}", READ2_Y, 25, MINT)
+        self.play(FadeIn(rl2), run_time=0.4)
+        self.wait(2.5)
+        rl3 = readout(f"Rx = Qᵀb:  {nf(R[1, 1])}·x₂ = {nf(qb2)} ⇒ x₂ = 5/6;   {nf(R[0, 0])}·x₁ + {nf(R[0, 1])}·x₂ = {nf(qb1)} ⇒ x₁ = 1/3",
+                      READ2_Y - 0.6, 21, ACC)
+        self.play(FadeIn(rl3), run_time=0.4)
+        self.wait(3.0)
+        rl4 = readout(f"phần dư b − p = {vec(bb - pp)} = v₃: vuông góc mặt phẳng", READ2_Y - 1.2, 25, ROSE)
+        self.play(FadeIn(rl4), run_time=0.4)
+        SP["r"] = 0.3
+        self.wait(4.0)
+        SP["r"] = 0.06
+        for m in (BB, LB, PPa, dropb, pl2):
+            m.clear_updaters()
+        self.play(FadeOut(VGroup(BB, LB, PPa, dropb, pl2, rl1, rl2, rl3, rl4)), run_time=0.6)
+
+        # ----- Gram–Schmidt cho hàm: đa thức Legendre -----
+        Bt.mark("legendre")
+        old3 = Group(*[m for m in self.mobjects if m is not ttl and m is not cap and m is not spin])
+        for m in old3:
+            m.clear_updaters()
+        self.play(ReplacementTransform(cap, cap := caption("Cùng thuật toán cho hàm: 1, x, x², x³ trên [−1; 1]")),
+                  FadeOut(old3), run_time=0.8)
+        GC, GU, GV = np.array([0.0, 2.0, 0.0]), 3.4, 2.4
+
+        def G(x_, y_):
+            return GC + np.array([GU * x_, GV * y_, 0.0])
+        gax = VGroup(Line(G(-1.1, 0), G(1.1, 0), color=TXT, stroke_width=1.5, stroke_opacity=0.4),
+                     Line(G(0, -1.1), G(0, 1.2), color=TXT, stroke_width=1.5, stroke_opacity=0.4))
+        for v in (-1, 1):
+            gax.add(Text(str(v).replace("-", "−"), font=FONT, font_size=19, color=TXT).set_opacity(0.5)
+                    .next_to(G(v, 0), DOWN, 0.08))
+            gax.add(Text(str(v).replace("-", "−"), font=FONT, font_size=19, color=TXT).set_opacity(0.5)
+                    .next_to(G(0, v), LEFT, 0.08))
+        self.play(FadeIn(gax), run_time=0.5)
+        r_l0 = readout("tích vô hướng của hai hàm:  ⟨f, g⟩ = ∫ f(x) g(x) dx  từ −1 tới 1", READ_Y, 25, TXT)
+        self.play(FadeIn(r_l0), run_time=0.4)
+        xs_ = np.linspace(-1, 1, 81)
+
+        def curve(fn, col, w=4):
+            return VMobject(stroke_color=col, stroke_width=w).set_points_smoothly([G(x_, fn(x_)) for x_ in xs_])
+        c0 = curve(lambda x_: 1.0, ACC)
+        c1 = curve(lambda x_: x_, SOFT)
+        l0 = Text("p₀ = 1", font=FONT, font_size=23, color=ACC).move_to(G(-0.75, 1.12))
+        l1 = Text("p₁ = x", font=FONT, font_size=23, color=SOFT).move_to(G(0.78, 0.6))
+        self.play(Create(c0), FadeIn(l0), run_time=1.0)
+        self.play(Create(c1), FadeIn(l1), run_time=1.0)
+        r_l1 = readout("⟨x, 1⟩ = ∫ x dx = 0: x đã vuông góc với 1, giữ nguyên", READ2_Y, 25, SOFT)
+        self.play(FadeIn(r_l1), run_time=0.4)
+        self.wait(2.0)
+        sh = ValueTracker(0.0)
+        c2 = always_redraw(lambda: curve(lambda x_: x_ ** 2 - sh.get_value() / 3, ROSE, 5))
+
+        def area():
+            s_ = sh.get_value() / 3
+            g = VGroup()
+            for lo, hi in ((-1, -np.sqrt(s_)), (-np.sqrt(s_), np.sqrt(s_)), (np.sqrt(s_), 1)):
+                if hi - lo < 1e-3:
+                    continue
+                xx = np.linspace(lo, hi, 30)
+                pts = [G(x_, 0) for x_ in (lo, hi)][::-1] + [G(x_, x_ ** 2 - s_) for x_ in xx]
+                mid = (lo + hi) / 2
+                col = MINT if mid ** 2 - s_ >= 0 else WARN
+                g.add(Polygon(*pts, stroke_width=0, fill_color=col, fill_opacity=0.25))
+            return g
+        ar = always_redraw(area)
+        self.play(FadeIn(c2), FadeIn(ar), run_time=0.8)
+        r_l2 = readout("⟨x², 1⟩ = 2/3,  ⟨1, 1⟩ = 2  ⇒  trừ (2/3)/2 · 1 = 1/3;   ⟨x², x⟩ = 0", READ2_Y - 0.6, 24, ROSE)
+        self.play(FadeIn(r_l2), run_time=0.4)
+        self.play(sh.animate.set_value(1.0), run_time=3.0, rate_func=smooth)
+        r_l3 = readout("p₂ = x² − 1/3: diện tích xanh và đỏ bù nhau, ∫ p₂·1 dx = 0", READ2_Y - 1.2, 24, MINT)
+        self.play(FadeIn(r_l3), run_time=0.4)
+        self.wait(3.0)
+        c2.clear_updaters()
+        ar.clear_updaters()
+        self.play(FadeOut(ar), run_time=0.4)
+        s3 = ValueTracker(0.0)
+        c3c = always_redraw(lambda: curve(lambda x_: x_ ** 3 - s3.get_value() * 0.6 * x_, MINT, 5))
+        self.play(FadeIn(c3c), FadeOut(r_l1), FadeOut(r_l2), FadeOut(r_l3), run_time=0.6)
+        r_l4 = readout("⟨x³, x⟩ = 2/5,  ⟨x, x⟩ = 2/3  ⇒  trừ (3/5)·x:   p₃ = x³ − 3x/5", READ2_Y, 24, MINT)
+        self.play(FadeIn(r_l4), run_time=0.4)
+        self.play(s3.animate.set_value(1.0), run_time=3.0, rate_func=smooth)
+        r_l5 = readout("đây là các đa thức Legendre (sai khác hằng số): cơ sở trực giao của hàm", READ2_Y - 0.6, 23, ACC)
+        self.play(FadeIn(r_l5), run_time=0.4)
+        self.wait(3.5)
+        c3c.clear_updaters()
+        self.play(FadeOut(VGroup(gax, c0, c1, c2, c3c, l0, l1, r_l0, r_l4, r_l5)), run_time=0.6)
+
+        # ----- xấp xỉ |x| bằng chiếu lên p₀, p₂ -----
+        Bt.mark("approx")
+        self.play(ReplacementTransform(cap, cap := caption("Dùng cơ sở trực giao: xấp xỉ |x| tốt nhất bằng bậc 2")),
+                  FadeIn(gax), run_time=0.6)
+        fa = curve(lambda x_: abs(x_), WARN, 5)
+        self.play(Create(fa), run_time=0.8)
+        wa = ValueTracker(0.0)
+        wb = ValueTracker(0.0)
+        apx = always_redraw(lambda: curve(lambda x_: 0.5 * wa.get_value() + (15 / 16) * wb.get_value() * (x_ ** 2 - 1 / 3),
+                                          MINT, 4))
+        self.add(apx)
+        ra1 = readout("hệ số = ⟨f, pₖ⟩ / ⟨pₖ, pₖ⟩:   ⟨|x|, 1⟩ / ⟨1, 1⟩ = 1/2", READ_Y, 24, ACC)
+        self.play(FadeIn(ra1), wa.animate.set_value(1.0), run_time=1.5)
+        self.wait(1.5)
+        ra2 = readout("⟨|x|, x⟩ = 0, ⟨|x|, x³ − 3x/5⟩ = 0: |x| chẵn, bỏ p₁, p₃", READ2_Y, 24, SOFT)
+        self.play(FadeIn(ra2), run_time=0.4)
+        self.wait(1.5)
+        ra3 = readout("⟨|x|, p₂⟩ = 1/6,  ⟨p₂, p₂⟩ = 8/45  ⇒  hệ số 15/16", READ2_Y - 0.6, 24, ROSE)
+        self.play(FadeIn(ra3), wb.animate.set_value(1.0), run_time=2.0)
+        ra4 = readout("|x| ≈ 1/2 + (15/16)(x² − 1/3) = (15x² + 3)/16", READ2_Y - 1.2, 25, MINT)
+        self.play(FadeIn(ra4), run_time=0.4)
+        self.wait(3.0)
+        apx.clear_updaters()
+        self.play(FadeOut(VGroup(gax, fa, apx, ra1, ra2, ra3, ra4)), run_time=0.6)
+
         # ----- câu đố -----
         Bt.mark("puzzle")
         q = fit(Text("Trong mặt phẳng: a₁ = (3; 4), a₂ = (1; 0).\nq₁, q₂ là gì? Ma trận R bằng bao nhiêu?",
                      font=FONT, font_size=30, color=TXT, line_spacing=1.25), 8.2).move_to([0, -3.0, 0])
-        self.play(FadeOut(box), FadeOut(card), ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
+        self.play(ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
                   FadeIn(q), run_time=0.8)
         self.wait(14.0)
         Bt.save()
