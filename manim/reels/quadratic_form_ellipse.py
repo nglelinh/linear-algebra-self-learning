@@ -260,11 +260,201 @@ class QuadraticFormEllipse(Scene):
         self.play(LaggedStart(*[FadeIn(f) for f in card], lag_ratio=0.6), run_time=2.4)
         self.wait(8.0)
 
+        # ================= PHẦN MỞ RỘNG (≥ 3 phút) =================
+        # ----- q trên đường tròn đơn vị -----
+        Bt.mark("rayleigh")
+        old_all = Group(*[m for m in self.mobjects if m is not ttl and m is not cap])
+        self.play(ReplacementTransform(cap, cap := caption("Cho u chạy trên đường tròn đơn vị: q(u) đi từ 1 tới 6")),
+                  FadeOut(old_all), run_time=0.8)
+        ax3 = axes()
+        ellr = level_curve(A1, ACC, 4)
+        circ = Circle(radius=PL.U, color=SOFT, stroke_width=2, stroke_opacity=0.6).move_to(P(0, 0))
+        self.play(FadeIn(ax3), Create(circ), Create(ellr), run_time=1.2)
+        tq = ValueTracker(0.0)
+
+        def uq():
+            a = tq.get_value()
+            return np.array([np.cos(a), np.sin(a)])
+
+        def qv(a):
+            u = np.array([np.cos(a), np.sin(a)])
+            return float(u @ A1 @ u)
+        uarr = always_redraw(lambda: arrow(P(0, 0), P(*uq()), SOFT, 5, 0.14))
+        rdot = always_redraw(lambda: glow_dot(P(*(uq() / np.sqrt(qv(tq.get_value())))), ACC, 0.06, 0.2))
+        GX0, GX1, GYb = -3.6, 3.6, -7.4
+
+        def gq(a, v):
+            return np.array([GX0 + (GX1 - GX0) * a / PI, GYb + 0.38 * v, 0.0])
+        gax = VGroup(Line(gq(0, 0), gq(PI, 0), color=SOFT, stroke_width=1.5, stroke_opacity=0.5),
+                     Line(gq(0, 0), gq(0, 6.5), color=SOFT, stroke_width=1.5, stroke_opacity=0.5))
+        for v in (1, 6):
+            gax.add(DashedLine(gq(0, v), gq(PI, v), color=SOFT, stroke_width=1, stroke_opacity=0.35, dash_length=0.06))
+            gax.add(Text(str(v), font=FONT, font_size=19, color=SOFT).move_to(gq(0, v) + LEFT * 0.25))
+        gax.add(Text("θ", font=SERIF, font_size=22, color=SOFT).move_to(gq(PI, 0) + RIGHT * 0.3))
+        gcur = always_redraw(lambda: VMobject(color=ROSE, stroke_width=4).set_points_as_corners(
+            [gq(a, qv(a)) for a in np.linspace(0, max(tq.get_value(), 0.02), 60)]))
+        live = live_text(lambda: f"θ = {int(round(np.degrees(tq.get_value())))}°:  q(u) = uᵀAu = {nf(qv(tq.get_value()), 2)},  điểm elip ở khoảng cách 1/√q",
+                         -3.1, 22, TXT)
+        self.play(FadeIn(uarr), FadeIn(rdot), FadeIn(gax), FadeIn(gcur), FadeIn(live), run_time=0.6)
+        self.play(tq.animate.set_value(PI), run_time=8.0, rate_func=linear)
+        a1, a2 = float(np.arctan2(1, 2)), float(np.arctan2(1, 2) + PI / 2)
+        mk = VGroup(glow_dot(gq(a1, 6), MINT, 0.07, 0.25), glow_dot(gq(a2, 1), ROSE, 0.07, 0.25))
+        self.play(FadeIn(mk), run_time=0.4)
+        r_r1 = readout("lớn nhất 6 tại θ ≈ 26,6° (hướng (2; 1)), nhỏ nhất 1 tại θ ≈ 116,6° (hướng (1; −2))",
+                       -3.75, 22, MINT)
+        self.play(FadeIn(r_r1), run_time=0.4)
+        self.wait(2.5)
+        r_r2 = readout("max và min của uᵀAu trên |u| = 1 chính là λ lớn nhất và λ nhỏ nhất", -4.35, 23, ACC)
+        self.play(FadeIn(r_r2), run_time=0.4)
+        self.wait(3.0)
+        for m in (uarr, rdot, gcur, live):
+            m.clear_updaters()
+        self.play(FadeOut(VGroup(uarr, rdot, gcur, live, gax, mk, r_r1, r_r2, circ, ellr)), run_time=0.6)
+
+        # ----- ví dụ thứ hai -----
+        Bt.mark("worked")
+        AW = np.array([[1.0, 0.5], [0.5, 1.0]])
+        assert np.allclose(np.linalg.eigvalsh(AW), [0.5, 1.5])
+        self.play(ReplacementTransform(cap, cap := caption("Ví dụ: x² + xy + y² = 1, giải từng bước")), run_time=0.6)
+        lines = [("A = [1 ½; ½ 1]   (hệ số xy chia đôi)", TXT),
+                 ("det(A − λI) = (1 − λ)² − ¼ = 0  ⇒  λ = 3/2,  λ = 1/2", SOFT),
+                 ("λ = 3/2: hướng (1; 1);   λ = 1/2: hướng (1; −1)", MINT),
+                 ("q = (3/2)y₁² + (1/2)y₂²  ⇒  nửa trục √(2/3) ≈ 0,82 và √2 ≈ 1,41", ACC)]
+        objs = []
+        for k, (t_, c_) in enumerate(lines):
+            o = readout(t_, -3.1 - 0.65 * k, 24, c_)
+            objs.append(o)
+            self.play(FadeIn(o, shift=DOWN * 0.15), run_time=0.5)
+            self.wait(2.2)
+        d1 = np.array([1.0, 1.0]) / 2 ** 0.5
+        d2 = np.array([1.0, -1.0]) / 2 ** 0.5
+        ew = level_curve(AW, ACC, 5)
+        g1 = DashedLine(P(-1.7 * d1), P(1.7 * d1), color=MINT, stroke_width=3)
+        g2 = DashedLine(P(-2.0 * d2), P(2.0 * d2), color=ROSE, stroke_width=3)
+        sg1 = Line(P(0, 0), P(d1 * (2 / 3) ** 0.5), color=MINT, stroke_width=7)
+        sg2 = Line(P(0, 0), P(d2 * 2 ** 0.5), color=ROSE, stroke_width=7)
+        self.play(Create(g1), Create(g2), run_time=1.0)
+        self.play(Create(ew), Create(sg1), Create(sg2), run_time=2.0)
+        r_w = readout("kiểm tra điểm (1; −1): 1 − 1 + 1 = 1 ✓  (đầu nửa trục dài √2)", -5.75, 23, TXT)
+        self.play(FadeIn(r_w), run_time=0.4)
+        self.wait(3.0)
+        self.play(FadeOut(VGroup(*objs, r_w, ew, g1, g2, sg1, sg2)), run_time=0.6)
+
+        # ----- cho λ₂ chạy qua 0 -----
+        Bt.mark("degen")
+        self.play(ReplacementTransform(cap, cap := caption("Giữ λ₁ = 6, cho λ₂ giảm từ 1 qua 0 xuống −3")), run_time=0.6)
+        l2t = ValueTracker(1.0)
+        P1, P2 = np.outer(Q1, Q1), np.outer(Q2, Q2)
+
+        def Al():
+            return 6 * P1 + l2t.get_value() * P2
+        dg = always_redraw(lambda: level_curve(Al(), ACC, 5))
+
+        def kind():
+            l = l2t.get_value()
+            if l > 1e-6:
+                return "xác định dương: elip"
+            if l > -1e-6:
+                return "nửa xác định: hai đường thẳng song song"
+            return "không xác định: hyperbol"
+        live2 = live_text(lambda: f"λ₁ = 6,  λ₂ = {nf(l2t.get_value(), 2)}:  {kind()}", -3.1, 25, TXT)
+        self.add(dg)
+        self.play(FadeIn(live2), run_time=0.5)
+        self.play(l2t.animate.set_value(0.15), run_time=4.0, rate_func=smooth)
+        r_g1 = readout("λ₂ nhỏ: nửa trục 1/√λ₂ dài ra, elip kéo dài theo hướng (1; −2)", -3.75, 23, SOFT)
+        self.play(FadeIn(r_g1), run_time=0.4)
+        self.play(l2t.animate.set_value(0.0), run_time=1.5, rate_func=smooth)
+        r_g2 = readout("λ₂ = 0: q = 6y₁² = 1  ⇒  y₁ = ±1/√6, hai đường thẳng", -4.35, 23, MINT)
+        self.play(FadeIn(r_g2), run_time=0.4)
+        self.wait(2.5)
+        self.play(l2t.animate.set_value(-3.0), run_time=4.0, rate_func=smooth)
+        r_g3 = readout("λ₂ < 0: hyperbol;  cả hai λ < 0 thì q = 1 không có điểm nào", -4.95, 23, ROSE)
+        self.play(FadeIn(r_g3), run_time=0.4)
+        self.wait(3.0)
+        dg.clear_updaters()
+        live2.clear_updaters()
+        self.play(FadeOut(VGroup(dg, live2, r_g1, r_g2, r_g3, ax3)), run_time=0.6)
+
+        # ----- mặt q(x, y) trong 3D -----
+        Bt.mark("surface")
+        self.play(ReplacementTransform(cap, cap := caption("Đồ thị z = q(x, y): cái bát, và mặt yên ngựa")), run_time=0.6)
+        azs = ValueTracker(-0.6)
+        mt = ValueTracker(0.0)
+        EL = np.radians(28)
+        C3 = np.array([0.0, 0.9, 0.0])
+
+        def Am3():
+            return (1 - mt.get_value()) * A1 + mt.get_value() * AH
+
+        def p3(x, y, z):
+            a = azs.get_value()
+            x1 = np.cos(a) * x - np.sin(a) * y
+            y1 = np.sin(a) * x + np.cos(a) * y
+            return C3 + 1.7 * np.array([x1, 0.3 * z * np.cos(EL) + y1 * np.sin(EL), 0.0])
+
+        def surf():
+            M = Am3()
+            g = VGroup()
+            ss = np.linspace(-1, 1, 25)
+            for k_ in np.linspace(-1, 1, 9):
+                for pts in ([(k_, s) for s in ss], [(s, k_) for s in ss]):
+                    q_ = [float(np.array(p) @ M @ np.array(p)) for p in pts]
+                    g.add(VMobject(stroke_color=SOFT, stroke_width=1.6, stroke_opacity=0.7).set_points_as_corners(
+                        [p3(px, py, min(max(qq, -4), 7)) for (px, py), qq in zip(pts, q_)]))
+            for br in branches(M):
+                pts = [p_ for p_ in br if abs(p_[0]) <= 1 and abs(p_[1]) <= 1]
+                if len(pts) > 2:
+                    g.add(VMobject(stroke_color=ACC, stroke_width=4).set_points_as_corners(
+                        [p3(p_[0], p_[1], 1.0) for p_ in pts]))
+            return g
+        sf = always_redraw(surf)
+        self.play(FadeIn(sf), run_time=0.8)
+        r_s1 = readout("bát (λ₁, λ₂ > 0): cắt ở độ cao z = 1 được đúng elip q = 1 (vàng)", -4.6, 23, ACC)
+        self.play(FadeIn(r_s1), run_time=0.4)
+        self.play(azs.animate.set_value(-0.6 + PI), run_time=7.0, rate_func=linear)
+        self.play(mt.animate.set_value(1.0), run_time=3.0, rate_func=smooth)
+        r_s2 = readout("λ₂ < 0: yên ngựa, lên theo (2; 1), xuống theo (1; −2); lát cắt z = 1 là hyperbol", -5.25, 22, ROSE)
+        self.play(FadeIn(r_s2), run_time=0.4)
+        self.play(azs.animate.set_value(-0.6 + 2 * PI), run_time=7.0, rate_func=linear)
+        sf.clear_updaters()
+        self.play(FadeOut(VGroup(sf, r_s1, r_s2)), run_time=0.6)
+
+        # ----- gradient descent trên elip dẹt -----
+        Bt.mark("descent")
+        self.play(ReplacementTransform(cap, cap := caption("Gradient descent trên q = xᵀAx: bước zigzag theo elip dẹt")),
+                  run_time=0.6)
+        ax4 = axes()
+        lvls = VGroup(*[level_curve(A1, SOFT, 2.5, c=c_, opacity=0.6) for c_ in (0.25, 1.0, 2.0, 4.0)])
+        self.play(FadeIn(ax4), Create(lvls), run_time=1.5)
+        xk = np.array([1.6, -1.6])
+        path = [xk.copy()]
+        for _ in range(14):
+            xk = xk - 0.15 * (2 * A1 @ xk)
+            path.append(xk.copy())
+        assert np.linalg.norm(path[-1]) < 0.06
+        r_d1 = readout("x ← x − η·∇q = x − 0,15·2Ax,  bắt đầu tại (1,6; −1,6)", -3.1, 24, TXT)
+        self.play(FadeIn(r_d1), run_time=0.4)
+        dotg = glow_dot(P(*path[0]), ACC, 0.07, 0.25)
+        self.play(FadeIn(dotg), run_time=0.3)
+        segs = VGroup()
+        for a_, b_ in zip(path[:-1], path[1:]):
+            sgm = Line(P(*a_), P(*b_), color=ACC, stroke_width=3)
+            segs.add(sgm)
+            self.play(Create(sgm), dotg.animate.move_to(P(*b_)), run_time=0.45)
+        r_d2 = readout("theo (2; 1) nhân −0,8 mỗi bước (zigzag), theo (1; −2) nhân 0,7", -3.75, 23, MINT)
+        self.play(FadeIn(r_d2), run_time=0.4)
+        self.wait(2.5)
+        r_d3 = readout("tỉ số λ_max/λ_min = 6 càng lớn, elip càng dẹt, hội tụ càng chậm", -4.35, 23, ROSE)
+        self.play(FadeIn(r_d3), run_time=0.4)
+        self.wait(3.0)
+        self.play(FadeOut(VGroup(ax4, lvls, segs, dotg, r_d1, r_d2, r_d3)), FadeIn(box), FadeIn(card), run_time=0.8)
+        self.wait(1.0)
+
         # ----- câu đố -----
         Bt.mark("puzzle")
         q = fit(Text("Câu hỏi: 3x² + 2xy + 3y² = 1.\nTrục chính theo hướng nào, nửa trục dài bao nhiêu?",
                      font=FONT, font_size=30, color=TXT, line_spacing=1.25), 8.2).move_to([0, -3.8, 0])
-        self.play(FadeOut(box), FadeOut(card), ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
+        self.play(ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)),
                   FadeIn(q), run_time=0.8)
         self.wait(15.0)
         Bt.save()
