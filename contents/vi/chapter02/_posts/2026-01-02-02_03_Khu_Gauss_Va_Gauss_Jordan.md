@@ -151,6 +151,10 @@ $$
 
 ## Minh hoạ
 
+### Video ngắn: Khử Gauss (REF) & Gauss–Jordan (RREF) từng bước trên ma trận 3×3
+
+{% include reel.html src="la-0203-gauss-jordan.mp4" caption="Video dài 3 phút 09 giây: Phân biệt dạng bậc thang REF và rút gọn RREF, hoạt ảnh khử ma trận 3×3 từng bước, so sánh chi phí O(n³), chọn trụ bộ phận và câu hỏi tự kiểm (có nhạc nền nhẹ)." %}
+
 {% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=u" title="Minh hoạ: khử Gauss và Gauss–Jordan" description="Khử xuôi tới dạng bậc thang, rồi tiếp tục tới dạng bậc thang rút gọn." height="680px" %}
 
 ## Bài tập

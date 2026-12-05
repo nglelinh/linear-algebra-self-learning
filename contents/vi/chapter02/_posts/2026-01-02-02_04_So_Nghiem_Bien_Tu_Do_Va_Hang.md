@@ -130,6 +130,10 @@ Hạng của ma trận hệ số là 2 (phương trình $C$ là hệ quả của
 
 ## Minh hoạ
 
+### Video ngắn: Hạng ma trận (Rank), Biến tự do & Định lý 3 trường hợp số nghiệm
+
+{% include reel.html src="la-0204-rank-solutions.mp4" caption="Video dài 3 phút 04 giây: Định lý Rouché–Capelli, sơ đồ 3 trường hợp 0 / 1 / ∞ nghiệm, ví dụ biểu diễn nghiệm tham số trên RREF 2×4, chứng minh vì sao không có đúng 2 nghiệm và câu hỏi tự kiểm (có nhạc nền nhẹ)." %}
+
 {% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=inf" title="Minh hoạ: số nghiệm, biến tự do và hạng" description="Chọn ví dụ vô nghiệm, nghiệm duy nhất, vô số nghiệm; xem hạng và nghiệm tổng quát." height="680px" %}
 
 ## Bài tập

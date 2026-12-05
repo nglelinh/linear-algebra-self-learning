@@ -48,3 +48,7 @@ Khoá API ở `~/.config/gemini/tts.env` trên máy dựng: không in, không co
 | `la_0003_numpy_vs_sympy.py` | `NumPyVsSymPyMatrices` | `la-0003-numpy-vs-sympy` | 00-03 |
 | `la_0101_vectors_in_rn.py` | `VectorsInRn` | `la-0101-vectors-in-rn` | 01-01 |
 | `la_0103_lines_and_planes.py` | `LinesAndPlanes` | `la-0103-lines-and-planes` | 01-03 |
+| `la_0202_row_operations.py` | `ElementaryRowOperations` | `la-0202-row-operations` | 02-02 |
+| `la_0203_gauss_jordan.py` | `GaussJordanElimination` | `la-0203-gauss-jordan` | 02-03 |
+| `la_0204_rank_solutions.py` | `RankAndSolutions` | `la-0204-rank-solutions` | 02-04 |
+| `la_0205_homogeneous_general.py` | `HomogeneousGeneralSolution` | `la-0205-homogeneous-general` | 02-05 |

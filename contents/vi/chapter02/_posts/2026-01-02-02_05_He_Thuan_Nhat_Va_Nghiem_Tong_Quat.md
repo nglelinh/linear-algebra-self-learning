@@ -121,6 +121,10 @@ Lý do giống hệt Định lý 3: phép $y \mapsto y'' + y$ "tuyến tính" gi
 
 ## Minh hoạ
 
+### Video ngắn: Hệ thuần nhất Ax = 0 & Cấu trúc nghiệm tổng quát x = xₚ + xₕ
+
+{% include reel.html src="la-0205-homogeneous-general.mp4" caption="Video dài 3 phút 02 giây: Hình học phép tịnh tiến không gian hạch Null(A) theo nghiệm riêng xₚ, ví dụ tách x = xₚ + xₕ, liên hệ tới phương trình vi phân tuyến tính và câu hỏi tự kiểm (có nhạc nền nhẹ)." %}
+
 {% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=hom" title="Minh hoạ: hệ thuần nhất và nghiệm tổng quát" description="Hệ thuần nhất luôn có nghiệm 0; nghiệm tổng quát = nghiệm riêng + tổ hợp các vectơ của Nul A." height="680px" %}
 
 ## Bài tập

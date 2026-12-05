@@ -111,6 +111,10 @@ Trong một mạch điện, định luật Kirchhoff cho một phương trình t
 
 ## Minh hoạ
 
+### Video ngắn: 3 phép biến đổi sơ cấp trên hàng & Bảo toàn tập nghiệm
+
+{% include reel.html src="la-0202-row-operations.mp4" caption="Video dài 3 phút 04 giây: Minh hoạ hình học đường thẳng xoay quanh giao điểm cố định khi khử hàng, biến đổi [A | b] → [I | x], tính khả nghịch của 3 phép biến đổi và câu hỏi tự kiểm (có nhạc nền nhẹ)." %}
+
 {% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=swap" title="Minh hoạ: khử Gauss từng bước" description="Bấm ▶ để thực hiện từng phép biến đổi sơ cấp trên hàng, với phân số chính xác." height="680px" %}
 
 ## Bài tập
