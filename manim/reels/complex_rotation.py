@@ -219,9 +219,120 @@ class ComplexRotation(Scene):
         self.play(LaggedStart(FadeIn(f1), FadeIn(f2), FadeIn(row3), lag_ratio=0.6), run_time=2.4)
         self.wait(5.5)
 
+        # ================= PHẦN MỞ RỘNG (≥ 3 phút) =================
+        # ----- nhân số phức = nhân ma trận -----
+        B.mark("matrix")
+        self.play(FadeOut(VGroup(box, card, geo)),
+                  ReplacementTransform(cap, cap := caption("Nhân với 1 + i chính là ma trận [1 −1; 1 1]")), run_time=0.8)
+        I2 = np.eye(2)
+        W1 = np.array([[1.0, -1.0], [1.0, 1.0]])
+        assert abs((1 + 1j) * (2 + 1j) - (1 + 3j)) < 1e-12 and np.allclose(W1 @ [2, 1], [1, 3])
+        stM = {"M": I2.copy()}
+        mg = MovingGrid(PL, lambda: stM["M"], E=2.0, n=8, opacity=0.6)
+        zd = always_redraw(lambda: glow_dot(P(*(stM["M"] @ [2.0, 1.0])), ACC))
+        self.play(FadeIn(mg), FadeIn(zd), run_time=0.6)
+
+        def runm(f, T):
+            s = ValueTracker(0.0)
+            s.add_updater(lambda m: stM.__setitem__("M", f(m.get_value())))
+            self.add(s)
+            self.play(s.animate.set_value(1.0), run_time=T, rate_func=smooth)
+            s.clear_updaters()
+            self.remove(s)
+
+        def rs(th, r):
+            return lambda u: (1 + (r - 1) * u) * np.array([[np.cos(th * u), -np.sin(th * u)],
+                                                           [np.sin(th * u), np.cos(th * u)]])
+        runm(rs(np.pi / 4, np.sqrt(2)), 3.0)
+        m_l = [("(1 + i)(2 + i) = 2 + i + 2i + i² = 1 + 3i", ACC),
+               ("[1 −1; 1 1] · (2; 1) = (1; 3)   — cùng một kết quả", MINT),
+               ("cột 1 = ảnh của 1 = 1 + i;   cột 2 = ảnh của i = −1 + i", TXT)]
+        mo = []
+        for k, (t_, c_) in enumerate(m_l):
+            o = readout(t_, READ_Y - 0.6 * k, 25, c_)
+            mo.append(o)
+            self.play(FadeIn(o, shift=DOWN * 0.15), run_time=0.5)
+            self.wait(2.0)
+        self.play(flash(P(1, 3), ACC), run_time=0.6)
+        self.wait(1.0)
+        self.play(FadeOut(VGroup(*mo)), run_time=0.4)
+
+        # ----- chia = quay ngược -----
+        B.mark("divide")
+        self.play(ReplacementTransform(cap, cap := caption("Chia cho 1 + i: quay ngược 45°, co lại √2 lần")), run_time=0.6)
+        assert abs(1 / (1 + 1j) - (1 - 1j) / 2) < 1e-12 and abs((1 + 3j) / (1 + 1j) - (2 + 1j)) < 1e-12
+        M0 = stM["M"].copy()
+        runm(lambda u: rs(-np.pi / 4, 1 / np.sqrt(2))(u) @ M0, 3.0)
+        stM["M"] = I2.copy()
+        d_l = [("1/(1 + i) = (1 − i)/2: độ dài 1/√2, góc −45°", ROSE),
+               ("(1 + 3i)/(1 + i) = 2 + i   — về đúng điểm cũ", MINT),
+               ("ma trận nghịch đảo: [1 −1; 1 1]⁻¹ = (1/2)[1 1; −1 1]", TXT)]
+        do = []
+        for k, (t_, c_) in enumerate(d_l):
+            o = readout(t_, READ_Y - 0.6 * k, 25, c_)
+            do.append(o)
+            self.play(FadeIn(o, shift=DOWN * 0.15), run_time=0.5)
+            self.wait(2.0)
+        self.wait(1.0)
+        self.play(FadeOut(VGroup(*do)), run_time=0.4)
+
+        # ----- liên hợp = phản xạ -----
+        B.mark("conj")
+        self.play(ReplacementTransform(cap, cap := caption("Liên hợp z̄: phản xạ qua trục thực")), run_time=0.6)
+        Fx = np.array([[1.0, 0.0], [0.0, -1.0]])
+        zbar = glow_dot(P(2, -1), ROSE)
+        runm(lambda u: I2 + (Fx - I2) * u, 2.5)
+        self.add(zbar)
+        assert abs((2 + 1j) * (2 - 1j) - 5) < 1e-12
+        c_l = [("z = 2 + i  →  z̄ = 2 − i", ROSE),
+               ("z · z̄ = 4 − i² = 5 = |z|²: góc +θ và −θ triệt tiêu", MINT),
+               ("det = −1: phản xạ đảo hướng, không phải phép nhân số phức nào", WARN)]
+        co = []
+        for k, (t_, c_) in enumerate(c_l):
+            o = readout(t_, READ_Y - 0.6 * k, 25, c_)
+            co.append(o)
+            self.play(FadeIn(o, shift=DOWN * 0.15), run_time=0.5)
+            self.wait(2.0)
+        runm(lambda u: Fx + (I2 - Fx) * u, 2.0)
+        self.play(FadeOut(VGroup(*co, zbar)), run_time=0.4)
+
+        # ----- e^{iθ} và công thức cộng góc -----
+        B.mark("euler")
+        self.play(ReplacementTransform(cap, cap := caption("cos θ + i sin θ chạy trên đường tròn đơn vị")),
+                  FadeOut(zd), run_time=0.6)
+        uc = Circle(radius=PL.U, color=SOFT, stroke_width=2, stroke_opacity=0.6).move_to(P(0, 0))
+        th = ValueTracker(0.0)
+        ud = always_redraw(lambda: glow_dot(P(np.cos(th.get_value()), np.sin(th.get_value())), WARN))
+        ua = always_redraw(lambda: arrow(P(0, 0), P(np.cos(th.get_value()), np.sin(th.get_value())), WARN))
+        lt = live_text(lambda: f"θ = {int(round(np.degrees(th.get_value())))}°   cos θ = {vn(np.cos(th.get_value()))}"
+                               f"   sin θ = {vn(np.sin(th.get_value()))}", READ_Y, 26, WARN)
+        self.play(Create(uc), FadeIn(ud), FadeIn(ua), FadeIn(lt), run_time=0.8)
+        stM["M"] = I2.copy()
+        self.play(th.animate.set_value(np.radians(30)), run_time=1.5)
+        e_l = [("ma trận quay: [cos θ  −sin θ;  sin θ  cos θ]", TXT),
+               ("quay 30° rồi 45° = quay 75°: nhân hai số phức đơn vị", SOFT),
+               ("phần thực: cos 75° = cos30°cos45° − sin30°sin45° ≈ 0,26", MINT)]
+        eo = []
+        for k, (t_, c_) in enumerate(e_l):
+            o = readout(t_, READ2_Y - 0.6 * k, 24, c_)
+            eo.append(o)
+            if k == 1:
+                runm(rs(np.radians(45), 1.0), 2.0)
+                self.play(th.animate.set_value(np.radians(75)), FadeIn(o, shift=DOWN * 0.15), run_time=1.0)
+            else:
+                self.play(FadeIn(o, shift=DOWN * 0.15), run_time=0.5)
+            self.wait(2.0)
+        assert abs(np.cos(np.radians(30)) * np.cos(np.radians(45)) - 0.5 * np.sin(np.radians(45)) - np.cos(np.radians(75))) < 1e-12
+        self.play(th.animate.set_value(np.radians(75) + 2 * np.pi), run_time=4.0, rate_func=smooth)
+        self.wait(1.0)
+        for m in (ud, ua, lt):
+            m.clear_updaters()
+        self.play(FadeOut(VGroup(*eo, ud, ua, lt, uc)), run_time=0.5)
+        runm(lambda u: rs(np.radians(45), 1.0)(1 - u), 1.5)
+        self.play(FadeOut(mg), run_time=0.5)
+
         # --- B10: câu đố ---
         B.mark("puzzle")
-        self.play(FadeOut(VGroup(box, card, geo)), run_time=0.8)
         q = para_text("Nhân với số w nào thì đúng 6 lần\nlà quay về chỗ cũ? Có mấy số như vậy?")
         self.play(ReplacementTransform(cap, cap := caption("Câu đố cho bạn", color=ACC)), FadeIn(q), run_time=0.8)
         T10 = 13.0
