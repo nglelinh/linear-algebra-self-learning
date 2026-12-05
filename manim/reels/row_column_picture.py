@@ -204,9 +204,165 @@ class RowColumnPicture(Scene):
         self.play(LaggedStart(*[FadeIn(f) for f in card], lag_ratio=0.6), run_time=2.8)
         self.wait(6.0)
 
+        # ================= PHẦN MỞ RỘNG (≥ 3 phút) =================
+        old_all = Group(*[m_ for m_ in self.mobjects if not isinstance(m_, ImageMobject) and m_ is not ttl and m_ is not cap])
+        keep_back = Group(*[m_ for m_ in old_all if m_ is not box and m_ is not card and all(m_ is not f_ for f_ in card)])
+        sol_pt = np.array([2.0, 3.0])
+
+        def eqline(a_, b_, c_, col, w=4):
+            seg = line_seg([a_, b_], c_)
+            return Line(P(seg[0]), P(seg[1]), color=col, stroke_width=w)
+
+        # ----- khử Gauss trong cách nhìn hàng -----
+        Bt.mark("elim_row")
+        self.play(ReplacementTransform(cap, cap := caption("Khử Gauss nhìn theo hàng: đường 2 quay quanh nghiệm")),
+                  FadeOut(old_all), run_time=0.8)
+        gg = PL.static_grid(opacity=0.14)
+        self.add(gg)
+        L1 = eqline(2, -1, 1, ACC)
+        ev = ValueTracker(0.0)
+
+        def coef2():
+            s_ = ev.get_value()
+            return (1 - s_) * np.array([1.0, 1.0, 5.0]) + s_ * np.array([0.0, 1.5, 4.5])
+        L2 = always_redraw(lambda: eqline(*coef2(), SOFT))
+        sdot = glow_dot(P(sol_pt), MINT)
+        self.play(Create(L1), Create(L2), FadeIn(sdot), run_time=1.0)
+        e1 = readout("hàng 1:  2x − y = 1", READ_Y, 28, ACC)
+        e2 = live_text(lambda: f"hàng 2:  {vn(coef2()[0], 2)}x + {vn(coef2()[1], 2)}y = {vn(coef2()[2], 2)}", READ2_Y, 28, SOFT)
+        self.play(FadeIn(e1), FadeIn(e2), run_time=0.4)
+        self.wait(1.0)
+        rr = readout("h₂ − ½·h₁:  x biến mất, còn  1,5y = 4,5  ⇒  y = 3", READ2_Y - 0.6, 26, MINT)
+        self.play(ev.animate.set_value(1.0), run_time=4.0, rate_func=smooth_rf)
+        self.play(FadeIn(rr), run_time=0.4)
+        self.wait(2.0)
+        L2.clear_updaters()
+        e2.clear_updaters()
+        fv = ValueTracker(0.0)
+
+        def coef1():
+            s_ = fv.get_value()
+            return (1 - s_) * np.array([2.0, -1.0, 1.0]) + s_ * np.array([2.0, 0.0, 4.0])
+        L1b = always_redraw(lambda: eqline(*coef1(), ACC))
+        self.remove(L1)
+        self.add(L1b)
+        rr2 = readout("thế ngược h₁ + ⅔·h₂:  2x = 4  ⇒  x = 2: đường 1 thành thẳng đứng", READ2_Y - 1.2, 24, ACC)
+        self.play(fv.animate.set_value(1.0), FadeIn(rr2), run_time=3.5, rate_func=smooth_rf)
+        rr3 = readout("phép biến đổi hàng không làm dời giao điểm (2; 3)", READ2_Y - 1.8, 25, TXT)
+        self.play(FadeIn(rr3), flash(P(sol_pt), MINT), run_time=0.6)
+        self.wait(2.5)
+        L1b.clear_updaters()
+        self.play(FadeOut(VGroup(L1b, L2, e1, e2, rr, rr2, rr3)), run_time=0.5)
+
+        # ----- cùng phép khử nhìn theo cột -----
+        Bt.mark("elim_col")
+        self.play(ReplacementTransform(cap, cap := caption("Nhìn theo cột: các cột đổi, nhưng hệ số 2 và 3 giữ nguyên")),
+                  FadeOut(sdot), run_time=0.6)
+        cv_ = ValueTracker(0.0)
+
+        def cols():
+            s_ = cv_.get_value()
+            c1 = (1 - s_) * C1 + s_ * np.array([2.0, 0.0])
+            c2 = (1 - s_) * C2 + s_ * np.array([-1.0, 1.5])
+            return c1, c2
+        cg = always_redraw(lambda: VGroup(
+            arrow(P(0, 0), P(2 * cols()[0]), ACC, 6, 0.16),
+            arrow(P(2 * cols()[0]), P(2 * cols()[0] + 3 * cols()[1]), SOFT, 6, 0.16),
+            glow_dot(P(2 * cols()[0] + 3 * cols()[1]), ROSE)))
+        self.play(FadeIn(cg), run_time=0.6)
+        lc_ = live_text(lambda: f"2·({vn(cols()[0][0], 2)}; {vn(cols()[0][1], 2)}) + 3·({vn(cols()[1][0], 2)}; {vn(cols()[1][1], 2)}) = ({vn((2 * cols()[0] + 3 * cols()[1])[0], 2)}; {vn((2 * cols()[0] + 3 * cols()[1])[1], 2)})",
+                        READ_Y, 26, TXT)
+        self.play(FadeIn(lc_), run_time=0.4)
+        self.wait(1.0)
+        self.play(cv_.animate.set_value(1.0), run_time=4.0, rate_func=smooth_rf)
+        rc1 = readout("sau khử: cột (2; 0), (−1; 1,5), vế phải (1; 4,5)", READ2_Y, 26, MINT)
+        self.play(FadeIn(rc1), run_time=0.4)
+        self.wait(2.0)
+        rc2 = readout("thành phần thứ hai: 0·2 + 1,5·3 = 4,5 — chỉ còn một ẩn y", READ2_Y - 0.6, 25, ACC)
+        self.play(FadeIn(rc2), run_time=0.4)
+        self.wait(2.5)
+        cg.clear_updaters()
+        lc_.clear_updaters()
+        self.play(FadeOut(VGroup(cg, lc_, rc1, rc2)), run_time=0.5)
+
+        # ----- quy tắc Cramer: tỉ số diện tích -----
+        Bt.mark("cramer")
+        self.play(ReplacementTransform(cap, cap := caption("Quy tắc Cramer: nghiệm là tỉ số hai diện tích")), run_time=0.6)
+        par0 = Polygon(P(0, 0), P(C1), P(C1 + C2), P(C2), color=ACC, fill_color=ACC, fill_opacity=0.25, stroke_width=2.5)
+        self.play(FadeIn(par0), run_time=0.6)
+        rk1 = readout("hình bình hành của hai cột: diện tích = det A = 2·1 − (−1)·1 = 3", READ_Y, 25, ACC)
+        self.play(FadeIn(rk1), run_time=0.4)
+        self.wait(2.0)
+        par1 = Polygon(P(0, 0), P(BV), P(BV + C2), P(C2), color=MINT, fill_color=MINT, fill_opacity=0.25, stroke_width=2.5)
+        self.play(ReplacementTransform(par0.copy(), par1), run_time=1.2)
+        rk2 = readout("thay cột 1 bằng b:  det [1 −1; 5 1] = 1 + 5 = 6  ⇒  x = 6/3 = 2", READ2_Y, 25, MINT)
+        self.play(FadeIn(rk2), run_time=0.4)
+        self.wait(2.5)
+        par2 = Polygon(P(0, 0), P(C1), P(C1 + BV), P(BV), color=ROSE, fill_color=ROSE, fill_opacity=0.25, stroke_width=2.5)
+        self.play(ReplacementTransform(par1, par2), run_time=1.2)
+        rk3 = readout("thay cột 2 bằng b:  det [2 1; 1 5] = 10 − 1 = 9  ⇒  y = 9/3 = 3", READ2_Y - 0.6, 25, ROSE)
+        self.play(FadeIn(rk3), run_time=0.4)
+        self.wait(3.0)
+        assert abs(np.linalg.det(np.c_[BV, C2]) - 6) < 1e-9 and abs(np.linalg.det(np.c_[C1, BV]) - 9) < 1e-9
+        self.play(FadeOut(VGroup(par0, par2, rk1, rk2, rk3)), run_time=0.5)
+
+        # ----- thêm phương trình thứ ba -----
+        Bt.mark("third")
+        self.play(ReplacementTransform(cap, cap := caption("Thêm phương trình thứ ba: ba đường có chung một điểm không?")),
+                  run_time=0.6)
+        La = eqline(2, -1, 1, ACC)
+        Lb = eqline(1, 1, 5, SOFT)
+        tv = ValueTracker(-1.0)
+        Lc = always_redraw(lambda: eqline(1, -1, tv.get_value(), ROSE))
+        self.play(Create(La), Create(Lb), Create(Lc), run_time=1.2)
+        lt_ = live_text(lambda: f"x − y = {vn(tv.get_value(), 1)}", READ_Y, 30, ROSE)
+        self.play(FadeIn(lt_), run_time=0.4)
+        rt1 = readout("x − y = −1 đi qua (2; 3): cả ba đường gặp nhau, hệ vẫn có nghiệm", READ2_Y, 24, MINT)
+        self.play(FadeIn(rt1), flash(P(sol_pt), MINT), run_time=0.6)
+        self.wait(2.0)
+        self.play(tv.animate.set_value(1.5), run_time=3.5, rate_func=smooth_rf)
+        rt2 = readout("đổi vế phải: ba đường tạo thành tam giác, không có điểm chung", READ2_Y - 0.6, 24, WARN)
+        self.play(FadeIn(rt2), run_time=0.4)
+        self.wait(2.0)
+        rt3 = readout("theo cột: b = (1; 5; 1,5) nằm ngoài mặt phẳng của hai cột trong 3 chiều", READ2_Y - 1.2, 23, TXT)
+        self.play(FadeIn(rt3), run_time=0.4)
+        self.wait(3.0)
+        Lc.clear_updaters()
+        lt_.clear_updaters()
+        self.play(FadeOut(VGroup(La, Lb, Lc, lt_, rt1, rt2, rt3, gg)), run_time=0.5)
+
+        # ----- cách nhìn thứ ba: x = A⁻¹ b -----
+        Bt.mark("inverse")
+        A_ = np.c_[C1, C2]
+        Ai = np.linalg.inv(A_)
+        assert np.allclose(Ai @ BV, sol_pt) and np.allclose(3 * Ai, [[1, 1], [-1, 2]])
+        self.play(ReplacementTransform(cap, cap := caption("Cách nhìn thứ ba: x = A⁻¹ b")), FadeIn(gg), run_time=0.6)
+        iv = ValueTracker(0.0)
+
+        def ipt():
+            s_ = iv.get_value()
+            M_ = (1 - s_) * np.eye(2) + s_ * Ai
+            return M_ @ BV
+        iarr = always_redraw(lambda: arrow(P(0, 0), P(ipt()), ROSE, 6, 0.16))
+        idot = always_redraw(lambda: glow_dot(P(ipt()), ROSE))
+        self.play(FadeIn(iarr), FadeIn(idot), run_time=0.5)
+        ri0 = readout("A = [2 −1; 1 1],  det A = 3,  A⁻¹ = ⅓·[1 1; −1 2]", READ_Y, 26, ACC)
+        self.play(FadeIn(ri0), run_time=0.4)
+        self.wait(1.5)
+        self.play(iv.animate.set_value(1.0), run_time=3.5, rate_func=smooth_rf)
+        ri1 = readout("A⁻¹·(1; 5) = ⅓·(1 + 5; −1 + 10) = (2; 3): đúng giao điểm", READ2_Y, 25, MINT)
+        self.play(FadeIn(ri1), flash(P(sol_pt), MINT), run_time=0.6)
+        self.wait(2.0)
+        ri2 = readout("A⁻¹ chỉ tồn tại khi det A ≠ 0 — đúng lúc hai cách nhìn còn một nghiệm", READ2_Y - 0.6, 23, TXT)
+        self.play(FadeIn(ri2), run_time=0.4)
+        self.wait(2.5)
+        iarr.clear_updaters()
+        idot.clear_updaters()
+        self.play(FadeOut(VGroup(iarr, idot, ri0, ri1, ri2, gg)), run_time=0.5)
+        self.play(FadeIn(keep_back), run_time=0.6)
+
         # ----- câu đố -----
         Bt.mark("puzzle")
-        self.play(FadeOut(VGroup(box, card)), run_time=0.6)
         kk = ValueTracker(2.0)
         pl1 = Line(P(line_seg([1, 2], 3)[0]), P(line_seg([1, 2], 3)[1]), color=ACC, stroke_width=3.5)
         pl2 = always_redraw(lambda: Line(P(line_seg([2, 4], kk.get_value())[0]),
