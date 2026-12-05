@@ -177,9 +177,153 @@ class DotProductShadow(Scene):
         self.play(LaggedStart(FadeIn(f1), FadeIn(f2), FadeIn(f3), lag_ratio=0.6), run_time=2.4)
         self.wait(5.0)
 
+        # ================= PHẦN MỞ RỘNG (≥ 3 phút) =================
+        # ----- góc giữa hai vectơ -----
+        Bt.mark("angle")
+        self.play(ReplacementTransform(cap, cap := caption("Từ tích vô hướng ra góc: a = (2; 1), b = (1; 2)")),
+                  FadeOut(VGroup(box, card)), fade.animate.set_value(0.0), run_time=0.8)
+        arc = always_redraw(lambda: Arc(radius=1.0 * PL.U, start_angle=np.deg2rad(T["aang"].get_value()),
+                                        angle=np.deg2rad(theta()), arc_center=P(0, 0), color=ROSE, stroke_width=4))
+        self.play(Create(arc), run_time=0.8)
+        ra1 = readout("|a| = |b| = √5,   a · b = 2·1 + 1·2 = 4", READ_Y, 28, TXT)
+        self.play(FadeIn(ra1), run_time=0.4)
+        self.wait(2.0)
+        ra2 = readout("cos θ = a · b / (|a|·|b|) = 4 / 5 = 0,8   ⇒   θ ≈ 36,9°", READ2_Y, 27, ROSE)
+        self.play(FadeIn(ra2), run_time=0.4)
+        self.wait(2.5)
+        assert abs(np.degrees(np.arccos(0.8)) - 36.87) < 0.01
+        ra3 = readout("không cần thước đo góc: chỉ nhân và cộng", READ2_Y - 0.6, 26, MINT)
+        self.play(FadeIn(ra3), run_time=0.4)
+        self.wait(2.5)
+        self.play(FadeOut(VGroup(ra1, ra2, ra3)), run_time=0.5)
+
+        # ----- vectơ chiếu và phần vuông góc -----
+        Bt.mark("projvec")
+        self.play(ReplacementTransform(cap, cap := caption("Bóng thành vectơ: p = (a · b / a · a)·a")), FadeOut(arc),
+                  run_time=0.6)
+        arc.clear_updaters()
+        rem = always_redraw(lambda: arrow(P(proj()), P(b()), ROSE, 5, 0.14))
+        rp1 = readout("p = (4/5)·(2; 1) = (1,6; 0,8)", READ_Y, 28, MINT)
+        self.play(FadeIn(rp1), flash(P(proj()), MINT), run_time=0.6)
+        self.wait(2.0)
+        self.play(FadeIn(rem), run_time=0.6)
+        rp2 = readout("phần còn lại b − p = (−0,6; 1,2):  a · (b − p) = −1,2 + 1,2 = 0", READ2_Y, 25, ROSE)
+        self.play(FadeIn(rp2), run_time=0.4)
+        self.wait(2.5)
+        rp3 = readout("b = p + (b − p): một phần dọc a, một phần vuông góc a", READ2_Y - 0.6, 26, TXT)
+        self.play(FadeIn(rp3), run_time=0.4)
+        self.wait(2.5)
+        self.play(FadeOut(VGroup(rp1, rp2, rp3)), run_time=0.5)
+
+        # ----- bất đẳng thức Cauchy–Schwarz -----
+        Bt.mark("cauchy")
+        self.play(ReplacementTransform(cap, cap := caption("Quay b một vòng: a · b không bao giờ vượt |a|·|b| = 5")),
+                  FadeOut(rem), run_time=0.6)
+        rem.clear_updaters()
+        BY, BW = -0.9, 3.4
+        bax = VGroup(Line([-BW, BY, 0], [BW, BY, 0], color=TXT, stroke_width=1.5, stroke_opacity=0.5),
+                     Text("−5", font=FONT, font_size=20, color=WARN).move_to([-BW, BY - 0.3, 0]),
+                     Text("0", font=FONT, font_size=20, color=TXT).move_to([0, BY - 0.3, 0]),
+                     Text("5", font=FONT, font_size=20, color=MINT).move_to([BW, BY - 0.3, 0]))
+        bar = always_redraw(lambda: Rectangle(width=max(abs(dot()) / 5 * BW, 0.01), height=0.3, stroke_width=0,
+                                              fill_color=MINT if dot() >= 0 else WARN, fill_opacity=0.8)
+                            .move_to([dot() / 10 * BW, BY, 0]))
+        lc = live_text(lambda: f"θ = {theta() % 360:.0f}°:   a · b = {vn(dot())},   cos θ = {vn(dot() / 5)}", READ_Y, 28, ACC)
+        self.play(FadeIn(bax), FadeIn(bar), FadeIn(lc), run_time=0.6)
+        b0ang = T["bang"].get_value()
+        self.play(T["bang"].animate.set_value(b0ang + 360.0), run_time=9.0, rate_func=linear)
+        rc1 = readout("|a · b| ≤ |a|·|b|: bằng nhau chỉ khi b cùng phương với a", READ2_Y, 26, MINT)
+        self.play(FadeIn(rc1), run_time=0.4)
+        self.wait(2.5)
+        T["bang"].set_value(b0ang)
+        bar.clear_updaters()
+        lc.clear_updaters()
+        self.play(FadeOut(VGroup(bax, bar, lc, rc1)), run_time=0.5)
+
+        # ----- đường mức a · x = c -----
+        Bt.mark("levels")
+        self.play(ReplacementTransform(cap, cap := caption("Mọi x có cùng a · x = c nằm trên một đường vuông góc với a")),
+                  FadeOut(VGroup(b_ar, lb, shadow, drop)), run_time=0.6)
+        av = np.array([2.0, 1.0])
+        nv = np.array([-1.0, 2.0]) / 5 ** 0.5
+        lvl = VGroup()
+        for c in range(-4, 5):
+            base = c * av / 5
+            col = MINT if c > 0 else (WARN if c < 0 else TXT)
+            lvl.add(Line(P(base - 2.4 * nv), P(base + 2.4 * nv), color=col, stroke_width=2, stroke_opacity=0.45))
+        self.play(LaggedStart(*[Create(m) for m in lvl], lag_ratio=0.1), run_time=1.5)
+        cv = ValueTracker(-4.0)
+        hl = always_redraw(lambda: Line(P(cv.get_value() * av / 5 - 2.4 * nv), P(cv.get_value() * av / 5 + 2.4 * nv),
+                                        color=ACC, stroke_width=5))
+        ld = always_redraw(lambda: glow_dot(P(cv.get_value() * av / 5 + 1.2 * np.sin(2 * cv.get_value()) * nv), ACC))
+        ll = live_text(lambda: f"a · x = {vn(cv.get_value(), 1)}:  đường cách gốc {vn(cv.get_value() / 5 ** 0.5)} theo hướng a",
+                       READ_Y, 26, ACC)
+        self.play(FadeIn(hl), FadeIn(ld), FadeIn(ll), run_time=0.5)
+        self.play(cv.animate.set_value(4.0), run_time=6.0, rate_func=smooth_rf)
+        rl1 = readout("x trượt dọc đường thì bóng trên a không đổi: a · x giữ nguyên", READ2_Y, 25, TXT)
+        self.play(FadeIn(rl1), run_time=0.4)
+        self.play(cv.animate.set_value(1.0), run_time=2.5, rate_func=smooth_rf)
+        rl2 = readout("đây là phương trình đường thẳng 2x + y = c, a là vectơ pháp tuyến", READ2_Y - 0.6, 25, MINT)
+        self.play(FadeIn(rl2), run_time=0.4)
+        self.wait(2.5)
+        for m in (hl, ld, ll):
+            m.clear_updaters()
+        self.play(FadeOut(VGroup(lvl, hl, ld, ll, rl1, rl2)), FadeIn(VGroup(b_ar, lb, shadow, drop)), run_time=0.6)
+
+        # ----- nhân ma trận = các tích vô hướng -----
+        Bt.mark("matvec")
+        r2v = np.array([-1.0, 3.0])
+        Mx = np.array([[2.0, 1.0], [-1.0, 3.0]])
+        assert np.allclose(Mx @ [1, 2], [4, 5])
+        self.play(ReplacementTransform(cap, cap := caption("Nhân ma trận với vectơ: mỗi hàng là một tích vô hướng")),
+                  run_time=0.6)
+        r2a = arrow(P(0, 0), P(r2v), ROSE)
+        r2l = Text("hàng 2 = (−1; 3)", font=FONT, font_size=22, color=ROSE).next_to(P(r2v), LEFT, 0.1)
+        r1l = Text("hàng 1 = a", font=FONT, font_size=22, color=ACC).next_to(P(av), DR, 0.05)
+        sh2 = Line(P(0, 0), P((r2v @ [1, 2]) / (r2v @ r2v) * r2v), color=MINT, stroke_width=10).set_opacity(0.8)
+        dr2 = DashedLine(P(1, 2), P((r2v @ [1, 2]) / (r2v @ r2v) * r2v), color=TXT, stroke_width=2, dash_length=0.08)
+        self.play(GrowArrow(r2a), FadeIn(r2l), FadeIn(r1l), run_time=0.8)
+        rm1 = readout("[2 1; −1 3]·(1; 2) = (hàng 1 · b;  hàng 2 · b)", READ_Y, 27, TXT)
+        self.play(FadeIn(rm1), run_time=0.4)
+        self.wait(1.5)
+        self.play(Create(dr2), Create(sh2), run_time=1.0)
+        rm2 = readout("= (2 + 2;  −1 + 6) = (4; 5)", READ2_Y, 28, MINT)
+        self.play(FadeIn(rm2), run_time=0.4)
+        self.wait(2.0)
+        rm3 = readout("hàng 2 · b = |hàng 2| × bóng = √10 × 5/√10 = 5", READ2_Y - 0.6, 26, ROSE)
+        self.play(FadeIn(rm3), run_time=0.4)
+        self.wait(3.0)
+        self.play(FadeOut(VGroup(r2a, r2l, r1l, sh2, dr2, rm1, rm2, rm3)), run_time=0.6)
+
+        # ----- công của lực và phép thử vuông góc -----
+        Bt.mark("work")
+        self.play(ReplacementTransform(cap, cap := caption("Vật lý: công = lực · quãng đường")),
+                  T["aang"].animate.set_value(0.0), T["alen"].animate.set_value(3.0),
+                  T["bang"].animate.set_value(float(np.rad2deg(np.arctan2(1, 3)))),
+                  T["blen"].animate.set_value(float(np.sqrt(10))), run_time=1.5)
+        assert np.isclose(np.dot([3, 1], [3, 0]), 9) and np.isclose(np.dot([2, 1], [-1, 2]), 0)
+        wl = [("đi d = (3; 0), lực F = (3; 1):  F · d = 9 + 0 = 9", ACC),
+              ("chỉ phần lực dọc theo đường đi (bóng = 3) mới sinh công", MINT)]
+        wo = []
+        for k, (t_, c_) in enumerate(wl):
+            o = readout(t_, READ_Y - 0.6 * k, 25, c_)
+            wo.append(o)
+            self.play(FadeIn(o, shift=DOWN * 0.15), run_time=0.5)
+            self.wait(1.8)
+        self.play(T["bang"].animate.set_value(90.0), T["blen"].animate.set_value(1.5), run_time=1.5)
+        w3 = readout("lực vuông góc đường đi: bóng = 0, công = 0", READ2_Y - 0.6, 25, ROSE)
+        self.play(FadeIn(w3), run_time=0.4)
+        self.wait(1.5)
+        self.play(T["aang"].animate.set_value(float(np.rad2deg(np.arctan2(1, 2)))), T["alen"].animate.set_value(float(np.sqrt(5))),
+                  T["bang"].animate.set_value(float(np.rad2deg(np.arctan2(2, -1)))), T["blen"].animate.set_value(float(np.sqrt(5))),
+                  run_time=1.5)
+        w4 = readout("(2; 1) · (−1; 2) = −2 + 2 = 0  ⇒  vuông góc, không cần đo góc", READ2_Y - 1.2, 25, WARN)
+        self.play(FadeIn(w4), run_time=0.4)
+        self.wait(2.5)
+        self.play(FadeOut(VGroup(*wo, w3, w4)), run_time=0.5)
+
         # ----- câu đố -----
         Bt.mark("puzzle")
-        self.play(FadeOut(VGroup(box, card)), run_time=0.6)
         self.play(T["aang"].animate.set_value(np.rad2deg(np.arctan2(1.6, 1.2))), T["alen"].animate.set_value(2.0),
                   T["blen"].animate.set_value(2.5), T["bang"].animate.set_value(140.0), fade.animate.set_value(0.0),
                   run_time=1.5)
