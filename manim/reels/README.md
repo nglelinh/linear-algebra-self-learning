@@ -33,6 +33,7 @@ lời dẫn lưu trong `vo_scripts_<tên>.py`.
 | `quadratic_form_ellipse.py` | `QuadraticFormEllipse` | `quadratic-form-ellipse` | 10-03 |
 | `svd_three_steps.py` | `SvdThreeSteps` | `svd-three-steps` | 11-01 |
 | `pca_rotating_axis.py` | `PcaRotatingAxis` | `pca-rotating-axis` | 11-05 |
+| `pca_covariance_eigen.py` | `PcaCovarianceEigen` | `pca-covariance-eigen` | 11-05 |
 | `homogeneous_lift.py` | `HomogeneousLift` | `homogeneous-lift` | 12-01 |
 | `markov_stationary.py` | `MarkovStationary` | `markov-stationary` | 13-02 |
 | `perspective_cube.py` | `PerspectiveCube` | `perspective-cube` | 12-03 |

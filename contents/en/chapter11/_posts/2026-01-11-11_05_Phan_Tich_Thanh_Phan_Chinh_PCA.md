@@ -58,6 +58,16 @@ $X^TX$ has eigenvalues $18$ (direction $(1, 1)$) and $2$ (direction $(1, -1)$), 
 
 The fraction of variance explained by the first $k$ components is $\dfrac{\sigma_1^2 + \dots + \sigma_k^2}{\sigma_1^2 + \dots + \sigma_d^2}$, exactly the "energy" ratio of Lesson 11-03. Pick the smallest $k$ reaching a threshold (say $90\%$ or $95\%$), or use the elbow of the scree plot.
 
+<div class="textbook-statement" markdown="1">
+**Remember (direction of largest variance).** The unit direction $u$ that maximizes the variance of the projections $u^TCu$ is the eigenvector $v_1$ for the largest eigenvalue $\lambda_1$ of the covariance matrix $C$, and the variance along it is exactly $\lambda_1$. Keeping only $v_1$ retains the fraction
+
+$$
+\frac{\lambda_1}{\lambda_1 + \lambda_2 + \dots + \lambda_d} = \frac{\lambda_1}{\operatorname{tr} C}
+$$
+
+of the variance. Example: $C = \begin{bmatrix} 10 & 6 \\ 6 & 5 \end{bmatrix}$ has $\lambda_1 = 14$, $\lambda_2 = 1$ (trace $15$, determinant $14$), so $v_1 \parallel (3, 2)$ keeps $14/15 \approx 93.3\%$ of the variance.
+</div>
+
 **Standardization.** PCA is sensitive to units: a feature in meters and one in millimeters give very different results. When features have different units, divide each column of $X$ by its standard deviation before PCA (equivalent to PCA on the correlation matrix).
 
 ## Application: dimensionality reduction and visualization
@@ -81,6 +91,10 @@ print(Vt[0], s**2 / (s**2).sum())      # ±[0.707, 0.707], [0.9, 0.1]
 ### Short video: PCA: the direction of largest variance
 
 {% include reel.html src="pca-rotating-axis.mp4" caption="Four points (3; 2), (2; 3), (0; −1), (−1; 0), mean μ = (1; 1). Rotate a trial axis and measure the variance of the projections: largest 6 at 45°, along v₁ = (1; 1)/√2; smallest 2/3 at 135°. v₁ explains 90% of the variance. Scores along v₁: (3; 3; −3; −3)/√2. Silent version; on-screen text in Vietnamese." %}
+
+### Short video: PCA is the eigenvectors of the covariance matrix
+
+{% include reel.html src="pca-covariance-eigen.mp4" caption="200 points with covariance matrix Σ = [10 6; 6 5]. Rotate a trial axis: the projected variance uᵀΣu is largest, 14, at 33.7° and smallest, 1, in the perpendicular direction. Σ maps the unit circle to an ellipse; only the directions (3; 2) and (2; −3) are not turned: they are the eigenvectors. λ² − 15λ + 14 = 0 gives λ = 14 and 1, so the main axis keeps 14/15 ≈ 93.3% of the variance. Compare regression of y on x (slope 0.6), x on y (5/6) and the principal axis (2/3). Rescaling y × 10 turns the axis to 83° (99.5%), so standardize first. Silent version; on-screen text in Vietnamese." %}
 
 ## Exercises
 

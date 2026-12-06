@@ -58,6 +58,16 @@ $X^TX$ có trị riêng $18$ (hướng $(1, 1)$) và $2$ (hướng $(1, -1)$), n
 
 Tỷ lệ phương sai giải thích bởi $k$ thành phần đầu là $\dfrac{\sigma_1^2 + \dots + \sigma_k^2}{\sigma_1^2 + \dots + \sigma_d^2}$, đúng bằng tỷ lệ "năng lượng" của Bài 11-03. Chọn $k$ nhỏ nhất đạt ngưỡng (chẳng hạn $90\%$ hoặc $95\%$), hoặc theo khuỷu của đồ thị (scree plot).
 
+<div class="textbook-statement" markdown="1">
+**Ghi nhớ (hướng phương sai lớn nhất).** Hướng đơn vị $u$ làm cực đại phương sai của hình chiếu $u^TCu$ là vectơ riêng $v_1$ ứng với trị riêng lớn nhất $\lambda_1$ của ma trận hiệp phương sai $C$, và phương sai dọc hướng đó bằng đúng $\lambda_1$. Chỉ giữ $v_1$ thì tỷ lệ phương sai giữ lại là
+
+$$
+\frac{\lambda_1}{\lambda_1 + \lambda_2 + \dots + \lambda_d} = \frac{\lambda_1}{\operatorname{tr} C}.
+$$
+
+Ví dụ: $C = \begin{bmatrix} 10 & 6 \\ 6 & 5 \end{bmatrix}$ có $\lambda_1 = 14$, $\lambda_2 = 1$ (vết $15$, định thức $14$), nên $v_1 \parallel (3, 2)$ giữ $14/15 \approx 93{,}3\%$ phương sai.
+</div>
+
 **Chuẩn hoá.** PCA nhạy với đơn vị đo: một đặc trưng đo bằng mét và một đặc trưng đo bằng milimét sẽ cho kết quả rất khác. Khi các đặc trưng có đơn vị khác nhau, chia mỗi cột của $X$ cho độ lệch chuẩn của nó trước khi làm PCA (tương đương làm PCA trên ma trận tương quan).
 
 ## Ứng dụng: giảm chiều và trực quan hoá
@@ -81,6 +91,10 @@ print(Vt[0], s**2 / (s**2).sum())      # ±[0.707, 0.707], [0.9, 0.1]
 ### Video ngắn: PCA: hướng có phương sai lớn nhất
 
 {% include reel.html src="pca-rotating-axis.mp4" caption="Bốn điểm (3; 2), (2; 3), (0; −1), (−1; 0), tâm μ = (1; 1). Quay một trục thử và đo phương sai của hình chiếu: lớn nhất bằng 6 ở 45°, theo v₁ = (1; 1)/√2; nhỏ nhất 2/3 ở 135°. v₁ giải thích 90% phương sai. Điểm số theo v₁: (3; 3; −3; −3)/√2. Bản im lặng." %}
+
+### Video ngắn: PCA là vectơ riêng của ma trận hiệp phương sai
+
+{% include reel.html src="pca-covariance-eigen.mp4" caption="200 điểm có ma trận hiệp phương sai Σ = [10 6; 6 5]. Quay trục thử: phương sai hình chiếu uᵀΣu lớn nhất bằng 14 ở 33,7° và nhỏ nhất bằng 1 ở hướng vuông góc. Σ biến đường tròn đơn vị thành elip; chỉ hai hướng (3; 2) và (2; −3) không bị lệch: đó là vectơ riêng. λ² − 15λ + 14 = 0 cho λ = 14 và 1, trục chính giữ 14/15 ≈ 93,3% phương sai. So sánh hồi quy y theo x (hệ số góc 0,6), x theo y (5/6) và trục chính (2/3). Đổi đơn vị y × 10 làm trục chính quay tới 83° (giữ 99,5%), nên cần chuẩn hoá. Bản im lặng." %}
 
 ## Bài tập
 
