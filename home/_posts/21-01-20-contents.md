@@ -8,7 +8,7 @@ owner: Nguyen Le Linh
 
 # Nội dung khoá học
 
-Khoá học gồm 15 chương (Chương 00 đến 14) và khoảng 83 bài, trong đó 8 bài tùy chọn. Mỗi bài có phiên bản tiếng Việt và tiếng Anh. Kế hoạch chi tiết nằm trong tệp `PLAN.md` của kho mã nguồn.
+Khoá học gồm 15 chương (Chương 00 đến 14) và khoảng 83 bài, trong đó 8 bài tùy chọn. Mỗi bài có phiên bản tiếng Việt và tiếng Anh.
 
 ### Chương 0: Chuẩn bị: ngôn ngữ và công cụ
 
