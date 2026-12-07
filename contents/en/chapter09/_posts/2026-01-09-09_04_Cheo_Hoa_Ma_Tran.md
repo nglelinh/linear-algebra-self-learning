@@ -96,6 +96,10 @@ Two species in an ecosystem have populations $x_k$, $y_k$ that change yearly by 
 
 {% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=diag&preset=gen&lang=en" title="Interactive: diagonalization A = PDP⁻¹ step by step" description="Drag the step slider: P⁻¹ switches to eigen-coordinates, D stretches, P switches back." height="660px" %}
 
+### Short video: Diagonalization: choose axes so A only stretches
+
+{% include reel.html src="diagonalization-eigenbasis.mp4" caption="A = P·D·P⁻¹ for A = [4 1; 2 3]: the eigenvector grid, powers A^k, decoupling, counting eigen-directions and the system x' = Ax." %}
+
 ## Exercises
 
 **Exercise 1.** Diagonalize $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$.

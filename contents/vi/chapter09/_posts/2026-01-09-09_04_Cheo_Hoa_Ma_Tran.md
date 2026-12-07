@@ -96,6 +96,10 @@ Hai loài cùng sống trong một hệ sinh thái có số lượng $x_k$, $y_k
 
 {% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=diag&preset=gen" title="Minh hoạ: chéo hoá A = PDP⁻¹ từng bước" description="Kéo thanh bước: P⁻¹ đổi sang toạ độ riêng, D kéo dãn, P đưa về." height="660px" %}
 
+### Video ngắn: Chéo hoá: chọn trục để A chỉ còn kéo giãn
+
+{% include reel.html src="diagonalization-eigenbasis.mp4" caption="A = P·D·P⁻¹ với A = [4 1; 2 3]: lưới dựng trên vectơ riêng, luỹ thừa A^k, tách biến, đếm hướng riêng và hệ x' = Ax." %}
+
 ## Bài tập
 
 **Bài tập 1.** Chéo hoá $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$.
