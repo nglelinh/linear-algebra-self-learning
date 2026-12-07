@@ -112,6 +112,10 @@ An engineer analysing stress in a steel plate does not use fixed $x, y$ axes, bu
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=similar&lang=en" title="Interactive: similar matrices P⁻¹AP" description="The same map written in the basis {p₁, p₂}; trace and determinant stay the same." height="660px" %}
 
+### Short video: One transformation, two coordinate systems: similar matrices
+
+{% include reel.html src="similar-matrices.mp4" caption="Two synchronized panels, standard and basis-B coordinates: P⁻¹AP, projection, reflection, the power A¹⁰, equal traces and the principal axes of stress." %}
+
 ## Exercises
 
 **Exercise 1 (basic).** Let $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$ and $B = \{(1, 1), (1, -2)\}$. Compute $[T]_B = P^{-1}AP$.

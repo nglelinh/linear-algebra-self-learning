@@ -112,6 +112,10 @@ Kỹ sư phân tích ứng suất trong một tấm thép không dùng trục $x
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=similar" title="Minh hoạ: ma trận đồng dạng P⁻¹AP" description="Cùng một phép biến đổi viết trong cơ sở {p₁, p₂}; vết và định thức không đổi." height="660px" %}
 
+### Video ngắn: Một phép biến đổi, hai hệ toạ độ: ma trận đồng dạng
+
+{% include reel.html src="similar-matrices.mp4" caption="Hai khung đồng bộ: toạ độ chuẩn và toạ độ theo cơ sở B, công thức P⁻¹AP, chiếu, phản xạ, luỹ thừa A¹⁰, vết bằng nhau và trục chính của ứng suất." %}
+
 ## Bài tập
 
 **Bài tập 1 (cơ bản).** Cho $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$ và $B = \{(1, 1), (1, -2)\}$. Tính $[T]_B = P^{-1}AP$.
