@@ -7,7 +7,7 @@ lang: vi
 categories:
 - chapter03
 lesson_type: required
-excerpt: "Cộng ma trận, nhân với số, nhân hai ma trận và chuyển vị; khi nào các phép toán xác định và các tính chất cơ bản."
+excerpt: "Cộng ma trận, nhân với số, tích ma trận với vectơ và cách viết hệ Ax = b, nhân hai ma trận và chuyển vị; khi nào các phép toán xác định và các tính chất cơ bản."
 ---
 
 <div class="textbook-objectives" markdown="1">
@@ -15,6 +15,7 @@ excerpt: "Cộng ma trận, nhân với số, nhân hai ma trận và chuyển v
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
 - cộng hai ma trận, nhân ma trận với một số, nhân hai ma trận và lấy chuyển vị;
+- tính tích ma trận với vectơ $Ax$ theo cột và theo hàng, và viết một hệ phương trình của Chương 2 dưới dạng $Ax = b$;
 - kiểm tra cỡ của hai ma trận để biết phép nhân có xác định không và kết quả có cỡ nào;
 - dùng các tính chất kết hợp, phân phối của phép nhân ma trận, và biết rằng phép nhân không giao hoán.
 
@@ -50,10 +51,46 @@ Ma trận không $0$ có mọi phần tử bằng 0. *Ma trận đơn vị* $I_n
 
 Hai phép này làm theo từng phần tử, giống phép toán trên vectơ. Vì vậy chúng thoả đúng tám tính chất của Định lý 1, Bài 1.1. Ma trận cỡ $m \times n$ có thể xem như một vectơ có $mn$ thành phần.
 
+## Tích ma trận với vectơ và cách viết $Ax = b$
+
+Ở Chương 2, ma trận mở rộng $[A \mid b]$ chỉ là bảng ghi hệ số. Bây giờ ta cho ma trận nhân với vectơ. Định nghĩa dưới đây được chọn để vế trái của hệ phương trình trở thành một tích.
+
+<div class="textbook-definition" markdown="1">
+**Định nghĩa 3 (Tích ma trận với vectơ).** Cho ma trận $A$ cỡ $m \times n$ với các cột $a_1, \dots, a_n \in \mathbb{R}^m$ và $x \in \mathbb{R}^n$. Ta định nghĩa
+
+$$
+Ax = x_1 a_1 + x_2 a_2 + \cdots + x_n a_n .
+$$
+</div>
+
+Thành phần thứ $i$ của $Ax$ là $a_{i1}x_1 + \cdots + a_{in}x_n$, tức tích vô hướng của hàng $i$ của $A$ với $x$. Vậy $Ax$ có hai cách tính: theo cột (tổ hợp các cột) và theo hàng (các tích vô hướng). Đây đúng là hai cách nhìn hệ phương trình ở [Bài 2.1]({{ site.baseurl }}/contents/vi/chapter02/02_01_He_Phuong_Trinh_Tuyen_Tinh/).
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 1.** Với $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \\ 0 & -1 \end{bmatrix}$ và $x = (2, -1)$: theo cột, $Ax = 2(1, 3, 0) - (2, 4, -1) = (0, 2, 1)$; theo hàng, $1\cdot 2 + 2 \cdot(-1) = 0$, $3 \cdot 2 + 4 \cdot (-1) = 2$, $0 \cdot 2 + (-1)(-1) = 1$. Hai cách cho cùng kết quả.
+</div>
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 1 (Hệ phương trình là $Ax = b$).** Hệ có ma trận mở rộng $[A \mid b]$ chính là phương trình $Ax = b$: vectơ $x$ là nghiệm của hệ khi và chỉ khi $Ax = b$. Đặc biệt, hệ thuần nhất ở [Bài 2.5]({{ site.baseurl }}/contents/vi/chapter02/02_05_He_Thuan_Nhat_Va_Nghiem_Tong_Quat/) là $Ax = 0$, và $\operatorname{Nul} A = \{x : Ax = 0\}$.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Thành phần thứ $i$ của $Ax$ là vế trái của phương trình thứ $i$. Vậy $Ax = b$ khi và chỉ khi mọi phương trình đều đúng.
+</div>
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 2 (Tính tuyến tính).** Với mọi $x, y \in \mathbb{R}^n$ và số $c, d$: $A(cx + dy) = c\,Ax + d\,Ay$.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Theo Định nghĩa 3, $A(cx + dy) = \sum_j (c x_j + d y_j) a_j = c \sum_j x_j a_j + d \sum_j y_j a_j$, dùng Định lý 1 của Bài 1.1.
+</div>
+
+Với cách viết mới, các kết quả của Chương 2 gọn hơn nhiều. Định lý 2 của Bài 2.1 (không có đúng hai nghiệm) chỉ còn một dòng: nếu $Au = Av = b$ thì $A\big((1 - t)u + tv\big) = (1 - t)b + tb = b$. Định lý 3 của Bài 2.5 thành: nếu $Ax_p = b$ thì mọi nghiệm của $Ax = b$ có dạng $x_p + x_h$ với $Ax_h = 0$. Từ đây về sau, khoá học viết hệ phương trình là $Ax = b$.
+
 ## Nhân hai ma trận
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 3 (Tích hai ma trận).** Cho $A$ cỡ $m \times n$ và $B$ cỡ $n \times p$. Tích $AB$ là ma trận cỡ $m \times p$ với
+**Định nghĩa 4 (Tích hai ma trận).** Cho $A$ cỡ $m \times n$ và $B$ cỡ $n \times p$. Tích $AB$ là ma trận cỡ $m \times p$ với
 
 $$
 (AB)_{ij} = a_{i1} b_{1j} + a_{i2} b_{2j} + \cdots + a_{in} b_{nj} = \sum_{k=1}^{n} a_{ik} b_{kj} .
@@ -64,10 +101,10 @@ Nói cách khác, phần tử $(i, j)$ của $AB$ là tích vô hướng của h
 
 Phép nhân chỉ xác định khi **số cột của $A$ bằng số hàng của $B$**. Quy tắc nhớ: $(m \times n)(n \times p) = (m \times p)$; hai số ở giữa phải bằng nhau và "triệt tiêu".
 
-Với $p = 1$, $B$ là một vectơ cột và $AB$ là tích ma trận với vectơ của Bài 2.1. Hơn nữa, cột $j$ của $AB$ bằng $A$ nhân với cột $j$ của $B$: $AB = [A b_1 \ \cdots \ A b_p]$. Bài 3.2 khai thác điều này.
+Với $p = 1$, $B$ là một vectơ cột và $AB$ chính là tích ma trận với vectơ ở Định nghĩa 3. Hơn nữa, cột $j$ của $AB$ bằng $A$ nhân với cột $j$ của $B$: $AB = [A b_1 \ \cdots \ A b_p]$. Bài 3.2 khai thác điều này.
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 1.** Cho $C = \begin{bmatrix} 1 & 0 & 2 \\ -1 & 3 & 1 \end{bmatrix}$ (cỡ $2 \times 3$) và $D = \begin{bmatrix} 3 & 1 \\ 2 & 1 \\ 1 & 0 \end{bmatrix}$ (cỡ $3 \times 2$). Khi đó $CD$ có cỡ $2 \times 2$:
+**Ví dụ 2.** Cho $C = \begin{bmatrix} 1 & 0 & 2 \\ -1 & 3 & 1 \end{bmatrix}$ (cỡ $2 \times 3$) và $D = \begin{bmatrix} 3 & 1 \\ 2 & 1 \\ 1 & 0 \end{bmatrix}$ (cỡ $3 \times 2$). Khi đó $CD$ có cỡ $2 \times 2$:
 
 $$
 CD = \begin{bmatrix} 1\cdot3 + 0\cdot2 + 2\cdot1 & 1\cdot1 + 0 + 0 \\ -3 + 6 + 1 & -1 + 3 + 0 \end{bmatrix} = \begin{bmatrix} 5 & 1 \\ 4 & 2 \end{bmatrix},
@@ -83,7 +120,7 @@ $CD$ và $DC$ thậm chí không cùng cỡ.
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2 (không giao hoán).** Với $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ và $B = \begin{bmatrix} 5 & 6 \\ 7 & 8 \end{bmatrix}$:
+**Ví dụ 3 (không giao hoán).** Với $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ và $B = \begin{bmatrix} 5 & 6 \\ 7 & 8 \end{bmatrix}$:
 
 $$
 AB = \begin{bmatrix} 19 & 22 \\ 43 & 50 \end{bmatrix}, \qquad BA = \begin{bmatrix} 23 & 34 \\ 31 & 46 \end{bmatrix}.
@@ -93,7 +130,7 @@ Hai ma trận vuông cùng cấp nhưng $AB \ne BA$. Bài 3.2 giải thích bằ
 </div>
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1 (Tính chất của phép nhân).** Với các ma trận có cỡ phù hợp và số $c$:
+**Định lý 3 (Tính chất của phép nhân).** Với các ma trận có cỡ phù hợp và số $c$:
 
 1. $(AB)C = A(BC)$ (kết hợp);
 2. $A(B + C) = AB + AC$ và $(A + B)C = AC + BC$ (phân phối);
@@ -123,10 +160,10 @@ còn phần tử $(i, l)$ của $A(BC)$ là $\sum_k a_{ik} (BC)_{kl} = \sum_k \s
 ## Chuyển vị
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 4 (Chuyển vị).** *Chuyển vị* của $A$ cỡ $m \times n$ là ma trận $A^T$ cỡ $n \times m$ với $(A^T)_{ij} = a_{ji}$: hàng của $A$ thành cột của $A^T$.
+**Định nghĩa 5 (Chuyển vị).** *Chuyển vị* của $A$ cỡ $m \times n$ là ma trận $A^T$ cỡ $n \times m$ với $(A^T)_{ij} = a_{ji}$: hàng của $A$ thành cột của $A^T$.
 </div>
 
-Ví dụ, với $C$ ở Ví dụ 1, $C^T = \begin{bmatrix} 1 & -1 \\ 0 & 3 \\ 2 & 1 \end{bmatrix}$. Tích vô hướng viết được bằng chuyển vị: $x \cdot y = x^T y$ khi $x, y$ là vectơ cột. Các tính chất của chuyển vị, trong đó có $(AB)^T = B^T A^T$, ở Bài 3.5.
+Ví dụ, với $C$ ở Ví dụ 2, $C^T = \begin{bmatrix} 1 & -1 \\ 0 & 3 \\ 2 & 1 \end{bmatrix}$. Tích vô hướng viết được bằng chuyển vị: $x \cdot y = x^T y$ khi $x, y$ là vectơ cột. Các tính chất của chuyển vị, trong đó có $(AB)^T = B^T A^T$, ở Bài 3.5.
 
 ## Ứng dụng: bảng điểm và hệ thống gợi ý
 
@@ -140,7 +177,7 @@ Các hệ thống gợi ý phim dùng cùng ý tưởng ở quy mô lớn: ma tr
 
 ## Bài tập
 
-**Bài tập 1 (cơ bản).** Với $C, D$ ở Ví dụ 1, tính $2C - D^T$.
+**Bài tập 1 (cơ bản).** Với $C, D$ ở Ví dụ 2, tính $2C - D^T$.
 
 <details>
 <summary>Đáp án</summary>
@@ -189,6 +226,7 @@ $N^2$ chỉ có phần tử $(1, 3)$ bằng 1; $N^3 = 0$. Vì $I$ giao hoán v�
 
 <div class="content-box summary-box textbook-block" markdown="1">
 - Cộng và nhân với số làm theo từng phần tử.
+- $Ax = x_1 a_1 + \cdots + x_n a_n$ (theo cột) và thành phần thứ $i$ là hàng $i$ nhân vô hướng với $x$; hệ $[A \mid b]$ của Chương 2 viết gọn là $Ax = b$.
 - $(AB)_{ij}$ = hàng $i$ của $A$ nhân vô hướng với cột $j$ của $B$; cần $(m \times n)(n \times p)$.
 - Phép nhân kết hợp, phân phối, có phần tử đơn vị $I$, nhưng không giao hoán, và $AB = 0$ không kéo theo $A = 0$ hay $B = 0$.
 - Chuyển vị đổi hàng thành cột; $x \cdot y = x^T y$.

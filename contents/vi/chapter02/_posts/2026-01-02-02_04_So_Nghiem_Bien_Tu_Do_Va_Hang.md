@@ -40,7 +40,7 @@ Hàng cuối là $0 = 0$: luôn đúng, không cho thêm thông tin. Chỉ còn 
 Theo Định lý 2 của Bài 2.3, vị trí các cột chốt không phụ thuộc cách khử, nên hạng được xác định rõ. Hạng không vượt quá số hàng và không vượt quá số cột, vì mỗi hàng và mỗi cột có nhiều nhất một phần tử chốt.
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 2 (Biến chốt, biến tự do).** Xét hệ $Ax = b$ và một dạng bậc thang của $[A \mid b]$. Ẩn $x_j$ ứng với một cột chốt của $A$ gọi là *biến chốt* (biến cơ sở). Các ẩn còn lại gọi là *biến tự do*.
+**Định nghĩa 2 (Biến chốt, biến tự do).** Xét hệ có ma trận mở rộng $[A \mid b]$ và một dạng bậc thang của nó. Ẩn $x_j$ ứng với một cột chốt của $A$ gọi là *biến chốt* (biến cơ sở). Các ẩn còn lại gọi là *biến tự do*.
 </div>
 
 Ở ví dụ mở đầu, cột 1 và 2 là cột chốt nên $x, y$ là biến chốt; $z$ là biến tự do. Hạng của $A$ là 2.
@@ -48,7 +48,7 @@ Theo Định lý 2 của Bài 2.3, vị trí các cột chốt không phụ thu�
 ## Định lý về số nghiệm
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1 (Kronecker–Capelli).** Cho hệ $Ax = b$ với $A$ cỡ $m \times n$.
+**Định lý 1 (Kronecker–Capelli).** Cho hệ $m$ phương trình, $n$ ẩn với ma trận mở rộng $[A \mid b]$ ($A$ cỡ $m \times n$).
 
 1. Hệ có nghiệm khi và chỉ khi $\operatorname{rank} A = \operatorname{rank}\,[A \mid b]$, tức là cột cuối của dạng bậc thang không chứa phần tử chốt.
 2. Khi hệ có nghiệm: nếu $\operatorname{rank} A = n$ thì nghiệm duy nhất; nếu $\operatorname{rank} A < n$ thì có vô số nghiệm, và nghiệm tổng quát có đúng $n - \operatorname{rank} A$ tham số.

@@ -55,7 +55,7 @@ The condition $c \ne 0$ in operation 2 is essential. Multiplying an equation by 
 ## The solution set does not change
 
 <div class="textbook-theorem" markdown="1">
-**Theorem 1.** If the augmented matrices $[A \mid b]$ and $[A' \mid b']$ are row equivalent, then the systems $Ax = b$ and $A'x = b'$ have the same solution set.
+**Theorem 1.** If the augmented matrices $[A \mid b]$ and $[A' \mid b']$ are row equivalent, then the corresponding systems have the same solution set.
 </div>
 
 <div class="textbook-proof" markdown="1">

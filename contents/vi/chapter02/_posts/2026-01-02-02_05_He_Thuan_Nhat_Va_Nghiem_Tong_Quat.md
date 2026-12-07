@@ -7,15 +7,15 @@ lang: vi
 categories:
 - chapter02
 lesson_type: required
-excerpt: "Tập nghiệm của Ax = 0 là span của một số vectơ; nghiệm tổng quát của Ax = b là một nghiệm riêng cộng nghiệm của hệ thuần nhất."
+excerpt: "Tập nghiệm của hệ thuần nhất là span của một số vectơ; nghiệm tổng quát của một hệ là một nghiệm riêng cộng nghiệm của hệ thuần nhất tương ứng."
 ---
 
 <div class="textbook-objectives" markdown="1">
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- giải hệ thuần nhất $Ax = 0$ và viết tập nghiệm dưới dạng span của các vectơ cụ thể;
-- viết nghiệm tổng quát của $Ax = b$ dưới dạng nghiệm riêng cộng nghiệm của hệ thuần nhất;
+- giải hệ thuần nhất (mọi vế phải bằng 0) và viết tập nghiệm dưới dạng span của các vectơ cụ thể;
+- viết nghiệm tổng quát của một hệ dưới dạng nghiệm riêng cộng nghiệm của hệ thuần nhất tương ứng;
 - chứng minh hệ thuần nhất có nhiều ẩn hơn phương trình luôn có nghiệm khác không;
 - giải thích cấu trúc tập nghiệm bằng hình học: một tập con qua gốc được tịnh tiến đi.
 
@@ -34,7 +34,13 @@ Thử thay vectơ $(2, -1, 1)$ vào vế trái: $2 - 3 + 1 = 0$, $2 - 1 - 1 = 0$
 ## Hệ thuần nhất
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Hệ thuần nhất).** Hệ $Ax = 0$ gọi là *hệ thuần nhất*. Nó luôn có *nghiệm tầm thường* $x = 0$. Tập nghiệm của nó gọi là *không gian nghiệm* hay *hạt nhân* của $A$, ký hiệu $\operatorname{Nul} A$.
+**Định nghĩa 1 (Hệ thuần nhất).** Hệ tuyến tính có mọi vế phải bằng 0, tức ma trận mở rộng $[A \mid 0]$, gọi là *hệ thuần nhất*. Nó luôn có *nghiệm tầm thường* $x = 0$. Tập nghiệm của nó gọi là *không gian nghiệm* hay *hạt nhân* của $A$, ký hiệu $\operatorname{Nul} A$. Với một hệ $[A \mid b]$, hệ $[A \mid 0]$ (giữ vế trái, thay vế phải bằng 0) gọi là *hệ thuần nhất tương ứng*.
+</div>
+
+Để viết gọn, gọi $L_i(x) = a_{i1}x_1 + \cdots + a_{in}x_n$ là vế trái của phương trình thứ $i$. Cộng từng số hạng, ta có $L_i(u + v) = L_i(u) + L_i(v)$ và $L_i(cu) = c\,L_i(u)$.
+
+<div class="content-box insight-box textbook-block" markdown="1">
+**Ghi chú.** Ở [Bài 3.1]({{ site.baseurl }}/contents/vi/chapter03/03_01_Cac_Phep_Toan_Tren_Ma_Tran/), sau khi có tích ma trận với vectơ, hệ thuần nhất được viết gọn là $Ax = 0$ và hệ $[A \mid b]$ là $Ax = b$. Ở đây ta chỉ cần các phương trình.
 </div>
 
 <div class="textbook-theorem" markdown="1">
@@ -42,7 +48,7 @@ Thử thay vectơ $(2, -1, 1)$ vào vế trái: $2 - 3 + 1 = 0$, $2 - 1 - 1 = 0$
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** $A(u + v) = Au + Av = 0 + 0 = 0$ và $A(cu) = c\,Au = 0$, dùng tính chất $A(cx + dy) = c\,Ax + d\,Ay$ của Bài 2.1.
+**Chứng minh.** Với mọi phương trình $i$: $L_i(u + v) = L_i(u) + L_i(v) = 0 + 0 = 0$ và $L_i(cu) = c\,L_i(u) = 0$.
 </div>
 
 Như vậy $\operatorname{Nul} A$ chứa $0$ và đóng với hai phép toán: đó là một không gian con. Cách khử Gauss cho thấy nó luôn là span của một số vectơ cụ thể.
@@ -83,7 +89,7 @@ Hai vectơ này độc lập tuyến tính: nhìn thành phần thứ 2 và th�
 ## Nghiệm tổng quát của hệ không thuần nhất
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 3 (Cấu trúc tập nghiệm).** Giả sử $x_p$ là một nghiệm của $Ax = b$ (gọi là *nghiệm riêng*). Khi đó tập nghiệm của $Ax = b$ là
+**Định lý 3 (Cấu trúc tập nghiệm).** Giả sử $x_p$ là một nghiệm của hệ $[A \mid b]$ (gọi là *nghiệm riêng*). Khi đó tập nghiệm của hệ là
 
 $$
 \{\, x_p + x_h : x_h \in \operatorname{Nul} A \,\}.
@@ -91,10 +97,10 @@ $$
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Nếu $x_h \in \operatorname{Nul} A$ thì $A(x_p + x_h) = b + 0 = b$, nên $x_p + x_h$ là nghiệm. Ngược lại, nếu $Ax = b$ thì $A(x - x_p) = b - b = 0$, nên $x_h = x - x_p$ thuộc $\operatorname{Nul} A$ và $x = x_p + x_h$.
+**Chứng minh.** Nếu $x_h \in \operatorname{Nul} A$ thì $L_i(x_p + x_h) = b_i + 0 = b_i$ với mọi $i$, nên $x_p + x_h$ là nghiệm. Ngược lại, nếu $x$ là nghiệm thì $L_i(x - x_p) = b_i - b_i = 0$ với mọi $i$, nên $x_h = x - x_p$ thuộc $\operatorname{Nul} A$ và $x = x_p + x_h$.
 </div>
 
-Hình học: tập nghiệm của $Ax = b$ là $\operatorname{Nul} A$ *tịnh tiến* đi một vectơ $x_p$. Trong $\mathbb{R}^3$, nếu $\operatorname{Nul} A$ là một đường thẳng qua gốc thì tập nghiệm của $Ax = b$ là một đường thẳng song song với nó; nếu $\operatorname{Nul} A = \{0\}$ thì nghiệm duy nhất. Đổi vế phải $b$ chỉ làm dời chỗ tập nghiệm, không làm đổi hình dạng của nó.
+Hình học: tập nghiệm của hệ $[A \mid b]$ là $\operatorname{Nul} A$ *tịnh tiến* đi một vectơ $x_p$. Trong $\mathbb{R}^3$, nếu $\operatorname{Nul} A$ là một đường thẳng qua gốc thì tập nghiệm của hệ là một đường thẳng song song với nó; nếu $\operatorname{Nul} A = \{0\}$ thì nghiệm duy nhất. Đổi vế phải $b$ chỉ làm dời chỗ tập nghiệm, không làm đổi hình dạng của nó.
 
 <div class="textbook-example" markdown="1">
 **Ví dụ 2.** Với $A$ ở Ví dụ 1 và $b = (3, 8, 5)$, dạng bậc thang rút gọn của $[A \mid b]$ có hai hàng khác 0: $x_1 + 2x_2 - x_4 = 1$ và $x_3 + 2x_4 = 2$. Cho các biến tự do bằng 0 được nghiệm riêng $x_p = (1, 0, 2, 0)$. Kiểm tra: $1 + 2 = 3$, $2 + 6 = 8$, $1 + 4 = 5$. Nghiệm tổng quát:
@@ -116,11 +122,11 @@ $$
 y = 1 + c_1 \cos t + c_2 \sin t .
 $$
 
-Lý do giống hệt Định lý 3: phép $y \mapsto y'' + y$ "tuyến tính" giống như $x \mapsto Ax$, tức là giữ phép cộng và phép nhân với số. Khoá Phương trình vi phân dùng chính cấu trúc "nghiệm riêng + nghiệm thuần nhất" này. Trong kỹ thuật, nghiệm thuần nhất mô tả dao động tự do của hệ, còn nghiệm riêng mô tả phản ứng với lực tác động bên ngoài.
+Lý do giống hệt Định lý 3: phép $y \mapsto y'' + y$ "tuyến tính" giống như các vế trái $L_i$, tức là giữ phép cộng và phép nhân với số. Khoá Phương trình vi phân dùng chính cấu trúc "nghiệm riêng + nghiệm thuần nhất" này. Trong kỹ thuật, nghiệm thuần nhất mô tả dao động tự do của hệ, còn nghiệm riêng mô tả phản ứng với lực tác động bên ngoài.
 
 ## Minh hoạ
 
-### Video ngắn: Hệ thuần nhất Ax = 0 & Cấu trúc nghiệm tổng quát x = xₚ + xₕ
+### Video ngắn: Hệ thuần nhất & Cấu trúc nghiệm tổng quát x = xₚ + xₕ
 
 {% include reel.html src="la-0205-homogeneous-general.mp4" caption="Video dài 3 phút 02 giây: Hình học phép tịnh tiến không gian hạch Null(A) theo nghiệm riêng xₚ, ví dụ tách x = xₚ + xₕ, liên hệ tới phương trình vi phân tuyến tính và câu hỏi tự kiểm (có nhạc nền nhẹ)." %}
 
@@ -137,7 +143,7 @@ Hạng 1, hai biến tự do $x_2 = s$, $x_3 = t$: $x_1 = s - 2t$. $\operatornam
 
 </details>
 
-**Bài tập 2 (cơ bản).** Biết $x_p = (1, 1)$ là một nghiệm của $Ax = b$ và $\operatorname{Nul} A = \operatorname{span}\{(2, -1)\}$. Viết nghiệm tổng quát và chỉ ra một nghiệm khác.
+**Bài tập 2 (cơ bản).** Biết $x_p = (1, 1)$ là một nghiệm của hệ $[A \mid b]$ và $\operatorname{Nul} A = \operatorname{span}\{(2, -1)\}$. Viết nghiệm tổng quát và chỉ ra một nghiệm khác.
 
 <details>
 <summary>Đáp án</summary>
@@ -155,12 +161,12 @@ $R_2 \to R_2 - 2R_1$: $3x_3 = -3$, $x_3 = -1$. Khi đó $x_1 + 2x_2 = 3$. Với 
 
 </details>
 
-**Bài tập 4 (vận dụng).** Chứng minh: nếu $x_1$ và $x_2$ là hai nghiệm của $Ax = b$ thì $x_1 - x_2 \in \operatorname{Nul} A$, nhưng $x_1 + x_2$ là nghiệm của $Ax = 2b$ chứ không phải của $Ax = b$ (khi $b \ne 0$).
+**Bài tập 4 (vận dụng).** Chứng minh: nếu $x_1$ và $x_2$ là hai nghiệm của hệ $[A \mid b]$ thì $x_1 - x_2 \in \operatorname{Nul} A$, nhưng $x_1 + x_2$ là nghiệm của hệ $[A \mid 2b]$ chứ không phải của hệ $[A \mid b]$ (khi $b \ne 0$).
 
 <details>
 <summary>Đáp án</summary>
 
-$A(x_1 - x_2) = b - b = 0$ và $A(x_1 + x_2) = 2b \ne b$. Vì vậy tập nghiệm của hệ không thuần nhất không phải không gian con.
+Với mọi $i$: $L_i(x_1 - x_2) = b_i - b_i = 0$ và $L_i(x_1 + x_2) = 2b_i$. Vì $b \ne 0$ nên có $b_i \ne 0$, và khi đó $2b_i \ne b_i$. Vì vậy tập nghiệm của hệ không thuần nhất không phải không gian con.
 
 </details>
 
@@ -176,7 +182,8 @@ SymPy trả về đúng $(-2, 1, 0, 0)$ và $(1, 0, -2, 1)$. SciPy trả về ha
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">
-- $\operatorname{Nul} A$ = tập nghiệm của $Ax = 0$; nó chứa $0$, đóng với phép cộng và phép nhân với số, và là span của $n - \operatorname{rank} A$ vectơ đọc ra từ dạng bậc thang rút gọn.
+- $\operatorname{Nul} A$ = tập nghiệm của hệ thuần nhất $[A \mid 0]$; nó chứa $0$, đóng với phép cộng và phép nhân với số, và là span của $n - \operatorname{rank} A$ vectơ đọc ra từ dạng bậc thang rút gọn.
 - Hệ thuần nhất có nhiều ẩn hơn phương trình luôn có nghiệm khác không.
-- Nghiệm tổng quát của $Ax = b$ là $x_p + x_h$ với $x_h \in \operatorname{Nul} A$: tập nghiệm là $\operatorname{Nul} A$ tịnh tiến đi.
+- Nghiệm tổng quát của hệ $[A \mid b]$ là $x_p + x_h$ với $x_h \in \operatorname{Nul} A$: tập nghiệm là $\operatorname{Nul} A$ tịnh tiến đi.
+- Ở Bài 3.1, hai hệ này được viết gọn là $Ax = 0$ và $Ax = b$.
 </div>

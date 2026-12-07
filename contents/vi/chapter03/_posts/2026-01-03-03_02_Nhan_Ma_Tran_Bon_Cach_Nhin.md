@@ -41,7 +41,7 @@ Trượt trước rồi quay, hay quay trước rồi trượt: hình vuông đ�
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Phần tử thứ $i$ của cột $j$ của $AB$ là $\sum_k a_{ik} b_{kj}$, cũng là phần tử thứ $i$ của $A b_j$. Theo Định nghĩa 2 của Bài 2.1, $A b_j = \sum_k b_{kj} a_k$ là tổ hợp các cột $a_k$ của $A$.
+**Chứng minh.** Phần tử thứ $i$ của cột $j$ của $AB$ là $\sum_k a_{ik} b_{kj}$, cũng là phần tử thứ $i$ của $A b_j$. Theo Định nghĩa 3 của Bài 3.1, $A b_j = \sum_k b_{kj} a_k$ là tổ hợp các cột $a_k$ của $A$.
 </div>
 
 Hệ quả: mọi cột của $AB$ nằm trong span các cột của $A$. Dùng cách này khi hỏi về *không gian cột*, hoặc khi giải nhiều hệ $Ax = b_j$ cùng lúc.

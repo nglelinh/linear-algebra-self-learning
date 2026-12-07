@@ -40,7 +40,7 @@ The last row says $0 = 0$: always true, no information. Only two equations $x - 
 By Theorem 2 of Lesson 2.3 the pivot positions do not depend on how we eliminate, so the rank is well defined. The rank is at most the number of rows and at most the number of columns, since each row and each column contains at most one pivot.
 
 <div class="textbook-definition" markdown="1">
-**Definition 2 (Pivot and free variables).** Consider the system $Ax = b$ and an echelon form of $[A \mid b]$. An unknown $x_j$ corresponding to a pivot column of $A$ is a *pivot variable* (basic variable). The other unknowns are *free variables*.
+**Definition 2 (Pivot and free variables).** Consider a system with augmented matrix $[A \mid b]$ and an echelon form of it. An unknown $x_j$ corresponding to a pivot column of $A$ is a *pivot variable* (basic variable). The other unknowns are *free variables*.
 </div>
 
 In the opening example columns 1 and 2 are pivot columns, so $x, y$ are pivot variables and $z$ is free. The rank of $A$ is 2.
@@ -48,7 +48,7 @@ In the opening example columns 1 and 2 are pivot columns, so $x, y$ are pivot va
 ## The theorem on the number of solutions
 
 <div class="textbook-theorem" markdown="1">
-**Theorem 1 (Rouché–Capelli).** Let $A$ be $m \times n$ and consider $Ax = b$.
+**Theorem 1 (Rouché–Capelli).** Consider a system of $m$ equations in $n$ unknowns with augmented matrix $[A \mid b]$ ($A$ is $m \times n$).
 
 1. The system is consistent if and only if $\operatorname{rank} A = \operatorname{rank}\,[A \mid b]$, i.e. the last column of the echelon form contains no pivot.
 2. If the system is consistent: when $\operatorname{rank} A = n$ the solution is unique; when $\operatorname{rank} A < n$ there are infinitely many solutions, and the general solution has exactly $n - \operatorname{rank} A$ parameters.

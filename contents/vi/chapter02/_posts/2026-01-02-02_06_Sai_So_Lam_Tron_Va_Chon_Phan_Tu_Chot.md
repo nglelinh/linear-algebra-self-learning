@@ -84,10 +84,10 @@ $$
 
 ## Khi lỗi nằm ở bài toán: số điều kiện
 
-Chọn chốt chữa được lỗi do thuật toán. Nó không chữa được bài toán vốn nhạy cảm. Nếu hai đường thẳng gần như song song, một thay đổi nhỏ của vế phải làm giao điểm chạy rất xa. Mức độ nhạy này đo bằng *số điều kiện* $\kappa(A)$, sẽ định nghĩa chính xác ở Chương 11 qua các giá trị kỳ dị. Quy tắc kinh nghiệm: giải $Ax = b$ trên `float64` mất khoảng $\log_{10}\kappa(A)$ chữ số chính xác trong 16 chữ số.
+Chọn chốt chữa được lỗi do thuật toán. Nó không chữa được bài toán vốn nhạy cảm. Nếu hai đường thẳng gần như song song, một thay đổi nhỏ của vế phải làm giao điểm chạy rất xa. Mức độ nhạy này đo bằng *số điều kiện* $\kappa(A)$ của ma trận hệ số $A$, sẽ định nghĩa chính xác ở Chương 11 qua các giá trị kỳ dị. Quy tắc kinh nghiệm: giải hệ trên `float64` mất khoảng $\log_{10}\kappa(A)$ chữ số chính xác trong 16 chữ số.
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 3 (ma trận Hilbert).** Ma trận Hilbert $H_{ij} = \dfrac{1}{i + j - 1}$ cỡ $10 \times 10$ có $\kappa(H) \approx 1.6 \times 10^{13}$. Lấy $x = (1, \dots, 1)$, tính $b = Hx$, rồi giải lại $Hx = b$ bằng `numpy.linalg.solve` (có chọn chốt): sai số lớn nhất khoảng $2 \times 10^{-4}$. Mất khoảng 13 chữ số, đúng như dự đoán.
+**Ví dụ 3 (ma trận Hilbert).** Ma trận Hilbert $H_{ij} = \dfrac{1}{i + j - 1}$ cỡ $10 \times 10$ có $\kappa(H) \approx 1.6 \times 10^{13}$. Chọn vế phải $b$ để nghiệm đúng là $x = (1, \dots, 1)$, tức $b_i$ là tổng các phần tử ở hàng $i$ của $H$, rồi giải hệ bằng `numpy.linalg.solve` (có chọn chốt): sai số lớn nhất khoảng $2 \times 10^{-4}$. Mất khoảng 13 chữ số, đúng như dự đoán.
 </div>
 
 ## Ứng dụng: mô phỏng kỹ thuật

@@ -7,16 +7,16 @@ lang: en
 categories:
 - chapter02
 lesson_type: required
-excerpt: "Writing a system as Ax = b; a solution is an intersection of lines or planes (rows) or the coefficients of a combination of columns (columns)."
+excerpt: "Recording a system as an augmented matrix; a solution is an intersection of lines or planes (rows) or the coefficients of a combination of columns (columns)."
 ---
 
 <div class="textbook-objectives" markdown="1">
 
 **Learning objectives.** After this lesson you can:
 
-- write a linear system in matrix form $Ax = b$ and as an augmented matrix $[A \mid b]$;
+- write the coefficient matrix and the augmented matrix $[A \mid b]$ of a linear system;
 - explain a solution through the row picture: an intersection of lines or planes;
-- explain a solution through the column picture: the coefficients that combine the columns of $A$ into $b$;
+- explain a solution through the column picture: the coefficients that combine the coefficient columns into the right-hand side $b$;
 - recognise the three possibilities: no solution, exactly one, infinitely many.
 
 </div>
@@ -34,7 +34,7 @@ $$
 
 Adding the equations gives $3x = 6$, so $x = 2$ and $y = 3$. This lesson is not about how to solve (that is Lesson 2.3) but about how to *look at* a system. There are two pictures, and both are used throughout the course.
 
-## Linear systems and matrix form
+## Linear systems and the augmented matrix
 
 <div class="textbook-definition" markdown="1">
 **Definition 1 (Linear system).** A *system of $m$ linear equations in $n$ unknowns* has the form
@@ -50,7 +50,11 @@ $$
 with real coefficients $a_{ij}$ and right-hand sides $b_i$. A *solution* is a vector $x = (x_1, \dots, x_n)$ satisfying every equation. The *solution set* is the set of all solutions. The system is *consistent* if it has at least one solution.
 </div>
 
-The table of coefficients $A = [a_{ij}]$ with $m$ rows and $n$ columns is the *coefficient matrix*. Appending the column $b$ gives the *augmented matrix* $[A \mid b]$. The system is written compactly as $Ax = b$, where the product $Ax$ is defined in Section 4.
+The table of coefficients $A = [a_{ij}]$ with $m$ rows and $n$ columns is the *coefficient matrix*. Appending the right-hand side column $b = (b_1, \dots, b_m)$ gives the *augmented matrix* $[A \mid b]$. Each row of $[A \mid b]$ is one equation; each column (except the last) holds the coefficients of one unknown. "The system $[A \mid b]$" means the system with this augmented matrix.
+
+<div class="content-box insight-box textbook-block" markdown="1">
+**Note.** In Chapter 2 a matrix is only a **table of coefficients** for row operations. We do not add or multiply matrices yet. Many books write the system compactly as $Ax = b$; that notation needs the matrix–vector product, introduced in [Lesson 3.1]({{ site.baseurl }}/contents/en/chapter03/03_01_Cac_Phep_Toan_Tren_Ma_Tran/).
+</div>
 
 <div class="textbook-example" markdown="1">
 **Example 1.** The opening system has
@@ -78,36 +82,34 @@ $$
 
 Now the question is: how many copies of the first column and of the second column combine to $b$? This is exactly the question $b \in \operatorname{span}$ from Lesson 1.4. The answer $x = 2$, $y = 3$: two copies of the arrow $(2, 1)$ give $(4, 2)$, then three copies of $(-1, 1)$ reach $(1, 5)$.
 
-<div class="textbook-definition" markdown="1">
-**Definition 2 (Matrix–vector product).** Let $A$ be an $m \times n$ matrix with columns $a_1, \dots, a_n \in \mathbb{R}^m$ and let $x \in \mathbb{R}^n$. Define
-
-$$
-Ax = x_1 a_1 + x_2 a_2 + \cdots + x_n a_n .
-$$
-</div>
-
-The $i$-th component of $Ax$ is $a_{i1}x_1 + \cdots + a_{in}x_n$, the dot product of row $i$ of $A$ with $x$. So the same product $Ax$ can be computed in two ways: by columns (a combination of columns) and by rows (dot products). The two pictures of a system come from here.
+Let $a_1, \dots, a_n \in \mathbb{R}^m$ be the columns of the coefficient matrix ($a_j$ holds the coefficients of the unknown $x_j$). The column form above is a *vector equation*: it uses only vector addition and scalar multiplication from Chapter 1.
 
 <div class="textbook-theorem" markdown="1">
-**Theorem 1 (The two pictures agree).** The system $Ax = b$ is consistent if and only if $b$ lies in the span of the columns of $A$. Moreover $x$ is a solution if and only if $x_1, \dots, x_n$ are the coefficients of a representation $b = x_1 a_1 + \cdots + x_n a_n$.
+**Theorem 1 (The two pictures agree).** The tuple $(x_1, \dots, x_n)$ solves the system $[A \mid b]$ if and only if
+
+$$
+x_1 a_1 + x_2 a_2 + \cdots + x_n a_n = b .
+$$
+
+Hence the system is consistent if and only if $b$ lies in the span of the columns $a_1, \dots, a_n$.
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Proof.** By Definition 2, the equation $Ax = b$ is the equation $x_1 a_1 + \cdots + x_n a_n = b$. Comparing $i$-th components of both sides gives exactly the $i$-th equation of the system. So the two conditions coincide.
+**Proof.** Vector addition and scaling act component by component (Lesson 1.1), so the $i$-th component of the left side is $a_{i1}x_1 + \cdots + a_{in}x_n$. Two vectors are equal when all components are equal. Comparing $i$-th components gives exactly the $i$-th equation of the system. So the two conditions coincide.
 </div>
 
 <div class="textbook-theorem" markdown="1">
-**Theorem 2 (Never exactly two solutions).** If $Ax = b$ has two different solutions, it has infinitely many.
+**Theorem 2 (Never exactly two solutions).** If a linear system has two different solutions, it has infinitely many.
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Proof.** Suppose $Au = b$ and $Av = b$ with $u \ne v$. For every number $t$ let $w = u + t(v - u)$. Since $A(cx + dy) = cAx + dAy$ (check directly from Definition 2),
+**Proof.** Suppose $u \ne v$ are both solutions. For every number $t$ let $w = (1 - t)u + t v$. In the $i$-th equation:
 
 $$
-Aw = Au + t(Av - Au) = b + t(b - b) = b .
+\sum_{j} a_{ij} w_j = (1 - t)\sum_{j} a_{ij} u_j + t \sum_{j} a_{ij} v_j = (1 - t) b_i + t b_i = b_i .
 $$
 
-Different $t$ give different $w$, because $v - u \ne 0$. Geometrically: the whole line through $u$ and $v$ consists of solutions.
+So $w$ satisfies every equation. Different $t$ give different $w = u + t(v - u)$, because $v - u \ne 0$. Geometrically: the whole line through $u$ and $v$ consists of solutions.
 </div>
 
 ## Examples
@@ -138,7 +140,7 @@ $$
 a + b + c = 2, \qquad 4a + 2b + c = 3, \qquad 9a + 3b + c = 6.
 $$
 
-Subtracting the first equation from the other two: $3a + b = 1$ and $8a + 2b = 4$, i.e. $4a + b = 2$. Hence $a = 1$, $b = -2$, $c = 3$, and the parabola is $y = x^2 - 2x + 3$. The equations are linear in the *coefficients* $a, b, c$ even though the curve is not a line. This is the idea behind interpolation and regression (Chapter 08): plotting software and linear machine-learning models all reduce to a system $Ax = b$.
+Subtracting the first equation from the other two: $3a + b = 1$ and $8a + 2b = 4$, i.e. $4a + b = 2$. Hence $a = 1$, $b = -2$, $c = 3$, and the parabola is $y = x^2 - 2x + 3$. The equations are linear in the *coefficients* $a, b, c$ even though the curve is not a line. This is the idea behind interpolation and regression (Chapter 08): plotting software and linear machine-learning models all reduce to a linear system like this.
 
 ## Interactive (Minh hoạ)
 
@@ -159,12 +161,12 @@ $A = \begin{bmatrix} 3 & 0 & -1 \\ 1 & 1 & 1 \end{bmatrix}$, $[A \mid b] = \left
 
 </details>
 
-**Exercise 2 (basic).** Compute $Ax$ by columns and by rows for $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \\ 0 & -1 \end{bmatrix}$, $x = (2, -1)$.
+**Exercise 2 (basic).** Write the system $x + 2y = 0$, $3x + 4y = 2$, $-y = 1$ as a vector equation in columns. Is it consistent?
 
 <details>
 <summary>Answer</summary>
 
-By columns: $2(1, 3, 0) - (2, 4, -1) = (0, 2, 1)$. By rows: $1\cdot 2 + 2 \cdot(-1) = 0$, $3 \cdot 2 + 4 \cdot (-1) = 2$, $0 - (-1) = 1$.
+$x(1, 3, 0) + y(2, 4, -1) = (0, 2, 1)$. The third equation gives $y = -1$, the first gives $x = 2$, and the second holds: $6 - 4 = 2$. So the solution is $(2, -1)$, i.e. $(0, 2, 1) = 2(1, 3, 0) - (2, 4, -1)$ lies in the span of the two columns.
 
 </details>
 
@@ -186,20 +188,21 @@ $c = 1$; $a + b = -1$; $4a + 2b = 2$. Hence $a = 2$, $b = -3$: $y = 2x^2 - 3x + 
 
 </details>
 
-**Exercise 5 (advanced).** Prove $A(cx + dy) = c\,Ax + d\,Ay$ for all $x, y \in \mathbb{R}^n$ and numbers $c, d$ (used in Theorem 2).
+**Exercise 5 (advanced).** Let $u, v$ be two solutions of the system $[A \mid b]$. Prove that $(1 - t)u + tv$ is a solution for every $t$, but $u + v$ is not a solution when $b \ne 0$.
 
 <details>
 <summary>Answer</summary>
 
-By Definition 2, $A(cx + dy) = \sum_j (c x_j + d y_j) a_j = c \sum_j x_j a_j + d \sum_j y_j a_j$, using Theorem 1 of Lesson 1.1.
+The first part is the proof of Theorem 2. For $u + v$: the $i$-th equation gives $\sum_j a_{ij}(u_j + v_j) = b_i + b_i = 2b_i$. Since $b \ne 0$, some $b_i \ne 0$, and then $2b_i \ne b_i$, so $u + v$ fails the $i$-th equation.
 
 </details>
 
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">
-- A system of $m$ equations in $n$ unknowns is written $Ax = b$; the augmented matrix is $[A \mid b]$.
+- A system of $m$ equations in $n$ unknowns is recorded by its augmented matrix $[A \mid b]$, a table of coefficients for row operations.
 - Row picture: solutions are intersections of lines or planes.
-- Column picture: $Ax = x_1 a_1 + \cdots + x_n a_n$, and the system is consistent if and only if $b$ is in the span of the columns.
+- Column picture: the system is the vector equation $x_1 a_1 + \cdots + x_n a_n = b$, and it is consistent if and only if $b$ is in the span of the columns.
+- The compact notation $Ax = b$ (matrix–vector product) comes in Lesson 3.1.
 - A linear system has no solution, exactly one, or infinitely many.
 </div>

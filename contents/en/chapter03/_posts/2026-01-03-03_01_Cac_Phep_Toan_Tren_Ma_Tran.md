@@ -7,7 +7,7 @@ lang: en
 categories:
 - chapter03
 lesson_type: required
-excerpt: "Adding matrices, scalar multiplication, multiplying two matrices and transposing; when the operations are defined and their basic properties."
+excerpt: "Adding matrices, scalar multiplication, the matrix–vector product and the notation Ax = b, multiplying two matrices and transposing; when the operations are defined and their basic properties."
 ---
 
 <div class="textbook-objectives" markdown="1">
@@ -15,6 +15,7 @@ excerpt: "Adding matrices, scalar multiplication, multiplying two matrices and t
 **Learning objectives.** After this lesson you can:
 
 - add two matrices, multiply a matrix by a number, multiply two matrices and take a transpose;
+- compute the matrix–vector product $Ax$ by columns and by rows, and write a Chapter 2 system as $Ax = b$;
 - check the sizes of two matrices to see whether their product is defined and what size it has;
 - use associativity and distributivity of matrix multiplication, and know that it is not commutative.
 
@@ -50,10 +51,46 @@ The zero matrix $0$ has all entries 0. The *identity matrix* $I_n$ is the square
 
 Both operations act entry by entry, as for vectors. So they satisfy exactly the eight properties of Theorem 1, Lesson 1.1. An $m \times n$ matrix can be viewed as a vector with $mn$ components.
 
+## The matrix–vector product and the notation $Ax = b$
+
+In Chapter 2 the augmented matrix $[A \mid b]$ was only a table of coefficients. Now we let a matrix multiply a vector. The definition below is chosen so that the left side of a linear system becomes a product.
+
+<div class="textbook-definition" markdown="1">
+**Definition 3 (Matrix–vector product).** Let $A$ be an $m \times n$ matrix with columns $a_1, \dots, a_n \in \mathbb{R}^m$ and let $x \in \mathbb{R}^n$. Define
+
+$$
+Ax = x_1 a_1 + x_2 a_2 + \cdots + x_n a_n .
+$$
+</div>
+
+The $i$-th component of $Ax$ is $a_{i1}x_1 + \cdots + a_{in}x_n$, the dot product of row $i$ of $A$ with $x$. So $Ax$ can be computed in two ways: by columns (a combination of columns) and by rows (dot products). These are exactly the two pictures of a system in [Lesson 2.1]({{ site.baseurl }}/contents/en/chapter02/02_01_He_Phuong_Trinh_Tuyen_Tinh/).
+
+<div class="textbook-example" markdown="1">
+**Example 1.** With $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \\ 0 & -1 \end{bmatrix}$ and $x = (2, -1)$: by columns, $Ax = 2(1, 3, 0) - (2, 4, -1) = (0, 2, 1)$; by rows, $1\cdot 2 + 2 \cdot(-1) = 0$, $3 \cdot 2 + 4 \cdot (-1) = 2$, $0 \cdot 2 + (-1)(-1) = 1$. Both ways give the same result.
+</div>
+
+<div class="textbook-theorem" markdown="1">
+**Theorem 1 (A system is $Ax = b$).** The system with augmented matrix $[A \mid b]$ is exactly the equation $Ax = b$: a vector $x$ solves the system if and only if $Ax = b$. In particular, the homogeneous system of [Lesson 2.5]({{ site.baseurl }}/contents/en/chapter02/02_05_He_Thuan_Nhat_Va_Nghiem_Tong_Quat/) is $Ax = 0$, and $\operatorname{Nul} A = \{x : Ax = 0\}$.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Proof.** The $i$-th component of $Ax$ is the left side of equation $i$. So $Ax = b$ exactly when every equation holds.
+</div>
+
+<div class="textbook-theorem" markdown="1">
+**Theorem 2 (Linearity).** For all $x, y \in \mathbb{R}^n$ and numbers $c, d$: $A(cx + dy) = c\,Ax + d\,Ay$.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Proof.** By Definition 3, $A(cx + dy) = \sum_j (c x_j + d y_j) a_j = c \sum_j x_j a_j + d \sum_j y_j a_j$, using Theorem 1 of Lesson 1.1.
+</div>
+
+With this notation the results of Chapter 2 become much shorter. Theorem 2 of Lesson 2.1 (never exactly two solutions) is one line: if $Au = Av = b$ then $A\big((1 - t)u + tv\big) = (1 - t)b + tb = b$. Theorem 3 of Lesson 2.5 becomes: if $Ax_p = b$, every solution of $Ax = b$ has the form $x_p + x_h$ with $Ax_h = 0$. From now on the course writes linear systems as $Ax = b$.
+
 ## Multiplying two matrices
 
 <div class="textbook-definition" markdown="1">
-**Definition 3 (Matrix product).** Let $A$ be $m \times n$ and $B$ be $n \times p$. The product $AB$ is the $m \times p$ matrix with
+**Definition 4 (Matrix product).** Let $A$ be $m \times n$ and $B$ be $n \times p$. The product $AB$ is the $m \times p$ matrix with
 
 $$
 (AB)_{ij} = a_{i1} b_{1j} + a_{i2} b_{2j} + \cdots + a_{in} b_{nj} = \sum_{k=1}^{n} a_{ik} b_{kj} .
@@ -64,10 +101,10 @@ In words, entry $(i, j)$ of $AB$ is the dot product of row $i$ of $A$ with colum
 
 The product is defined only when **the number of columns of $A$ equals the number of rows of $B$**. Mnemonic: $(m \times n)(n \times p) = (m \times p)$; the two inner numbers must agree and "cancel".
 
-For $p = 1$, $B$ is a column vector and $AB$ is the matrix–vector product of Lesson 2.1. Moreover, column $j$ of $AB$ is $A$ times column $j$ of $B$: $AB = [A b_1 \ \cdots \ A b_p]$. Lesson 3.2 builds on this.
+For $p = 1$, $B$ is a column vector and $AB$ is the matrix–vector product of Definition 3. Moreover, column $j$ of $AB$ is $A$ times column $j$ of $B$: $AB = [A b_1 \ \cdots \ A b_p]$. Lesson 3.2 builds on this.
 
 <div class="textbook-example" markdown="1">
-**Example 1.** Let $C = \begin{bmatrix} 1 & 0 & 2 \\ -1 & 3 & 1 \end{bmatrix}$ ($2 \times 3$) and $D = \begin{bmatrix} 3 & 1 \\ 2 & 1 \\ 1 & 0 \end{bmatrix}$ ($3 \times 2$). Then $CD$ is $2 \times 2$:
+**Example 2.** Let $C = \begin{bmatrix} 1 & 0 & 2 \\ -1 & 3 & 1 \end{bmatrix}$ ($2 \times 3$) and $D = \begin{bmatrix} 3 & 1 \\ 2 & 1 \\ 1 & 0 \end{bmatrix}$ ($3 \times 2$). Then $CD$ is $2 \times 2$:
 
 $$
 CD = \begin{bmatrix} 1\cdot3 + 0\cdot2 + 2\cdot1 & 1\cdot1 + 0 + 0 \\ -3 + 6 + 1 & -1 + 3 + 0 \end{bmatrix} = \begin{bmatrix} 5 & 1 \\ 4 & 2 \end{bmatrix},
@@ -83,7 +120,7 @@ $CD$ and $DC$ do not even have the same size.
 </div>
 
 <div class="textbook-example" markdown="1">
-**Example 2 (not commutative).** With $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ and $B = \begin{bmatrix} 5 & 6 \\ 7 & 8 \end{bmatrix}$:
+**Example 3 (not commutative).** With $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ and $B = \begin{bmatrix} 5 & 6 \\ 7 & 8 \end{bmatrix}$:
 
 $$
 AB = \begin{bmatrix} 19 & 22 \\ 43 & 50 \end{bmatrix}, \qquad BA = \begin{bmatrix} 23 & 34 \\ 31 & 46 \end{bmatrix}.
@@ -93,7 +130,7 @@ Both are square of the same order, yet $AB \ne BA$. Lesson 3.2 explains this geo
 </div>
 
 <div class="textbook-theorem" markdown="1">
-**Theorem 1 (Properties of the product).** For matrices of compatible sizes and a number $c$:
+**Theorem 3 (Properties of the product).** For matrices of compatible sizes and a number $c$:
 
 1. $(AB)C = A(BC)$ (associativity);
 2. $A(B + C) = AB + AC$ and $(A + B)C = AC + BC$ (distributivity);
@@ -123,10 +160,10 @@ and entry $(i, l)$ of $A(BC)$ is $\sum_k a_{ik} (BC)_{kl} = \sum_k \sum_j a_{ik}
 ## Transpose
 
 <div class="textbook-definition" markdown="1">
-**Definition 4 (Transpose).** The *transpose* of an $m \times n$ matrix $A$ is the $n \times m$ matrix $A^T$ with $(A^T)_{ij} = a_{ji}$: the rows of $A$ become the columns of $A^T$.
+**Definition 5 (Transpose).** The *transpose* of an $m \times n$ matrix $A$ is the $n \times m$ matrix $A^T$ with $(A^T)_{ij} = a_{ji}$: the rows of $A$ become the columns of $A^T$.
 </div>
 
-For $C$ in Example 1, $C^T = \begin{bmatrix} 1 & -1 \\ 0 & 3 \\ 2 & 1 \end{bmatrix}$. The dot product can be written with a transpose: $x \cdot y = x^T y$ for column vectors $x, y$. The properties of the transpose, including $(AB)^T = B^T A^T$, are in Lesson 3.5.
+For $C$ in Example 2, $C^T = \begin{bmatrix} 1 & -1 \\ 0 & 3 \\ 2 & 1 \end{bmatrix}$. The dot product can be written with a transpose: $x \cdot y = x^T y$ for column vectors $x, y$. The properties of the transpose, including $(AB)^T = B^T A^T$, are in Lesson 3.5.
 
 ## Application: grade sheets and recommender systems
 
@@ -140,7 +177,7 @@ Movie recommender systems use the same idea at scale: a "user × feature" matrix
 
 ## Exercises
 
-**Exercise 1 (basic).** With $C, D$ from Example 1, compute $2C - D^T$.
+**Exercise 1 (basic).** With $C, D$ from Example 2, compute $2C - D^T$.
 
 <details>
 <summary>Answer</summary>
@@ -189,6 +226,7 @@ $N^2$ has a single 1 at position $(1, 3)$; $N^3 = 0$. Since $I$ commutes with $N
 
 <div class="content-box summary-box textbook-block" markdown="1">
 - Addition and scalar multiplication act entry by entry.
+- $Ax = x_1 a_1 + \cdots + x_n a_n$ (by columns), and its $i$-th component is row $i$ dotted with $x$; the system $[A \mid b]$ of Chapter 2 is written $Ax = b$.
 - $(AB)_{ij}$ = row $i$ of $A$ dotted with column $j$ of $B$; sizes must be $(m \times n)(n \times p)$.
 - The product is associative, distributive, has identity $I$, but is not commutative, and $AB = 0$ does not force $A = 0$ or $B = 0$.
 - The transpose turns rows into columns; $x \cdot y = x^T y$.

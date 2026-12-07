@@ -84,10 +84,10 @@ In column 1, $\lvert 3 \rvert > \lvert 1 \rvert$, so swap: $(3, 1 \mid 4)$ goes 
 
 ## When the problem is to blame: the condition number
 
-Pivoting cures errors caused by the algorithm. It cannot cure a problem that is sensitive by nature. If two lines are nearly parallel, a small change in the right-hand side moves their intersection far away. This sensitivity is measured by the *condition number* $\kappa(A)$, defined precisely in Chapter 11 through singular values. Rule of thumb: solving $Ax = b$ in `float64` loses about $\log_{10}\kappa(A)$ of the 16 digits.
+Pivoting cures errors caused by the algorithm. It cannot cure a problem that is sensitive by nature. If two lines are nearly parallel, a small change in the right-hand side moves their intersection far away. This sensitivity is measured by the *condition number* $\kappa(A)$ of the coefficient matrix $A$, defined precisely in Chapter 11 through singular values. Rule of thumb: solving a system in `float64` loses about $\log_{10}\kappa(A)$ of the 16 digits.
 
 <div class="textbook-example" markdown="1">
-**Example 3 (the Hilbert matrix).** The $10 \times 10$ Hilbert matrix $H_{ij} = \dfrac{1}{i + j - 1}$ has $\kappa(H) \approx 1.6 \times 10^{13}$. Take $x = (1, \dots, 1)$, compute $b = Hx$, then solve $Hx = b$ again with `numpy.linalg.solve` (with pivoting): the largest error is about $2 \times 10^{-4}$. About 13 digits are lost, as predicted.
+**Example 3 (the Hilbert matrix).** The $10 \times 10$ Hilbert matrix $H_{ij} = \dfrac{1}{i + j - 1}$ has $\kappa(H) \approx 1.6 \times 10^{13}$. Choose the right-hand side $b$ so that the exact solution is $x = (1, \dots, 1)$, i.e. $b_i$ is the sum of row $i$ of $H$, then solve the system with `numpy.linalg.solve` (with pivoting): the largest error is about $2 \times 10^{-4}$. About 13 digits are lost, as predicted.
 </div>
 
 ## Application: engineering simulation

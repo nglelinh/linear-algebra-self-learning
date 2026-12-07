@@ -41,7 +41,7 @@ This is the definition from Lesson 3.1: $(AB)_{ij}$ is the dot product of row $i
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Proof.** Entry $i$ of column $j$ of $AB$ is $\sum_k a_{ik} b_{kj}$, which is also entry $i$ of $A b_j$. By Definition 2 of Lesson 2.1, $A b_j = \sum_k b_{kj} a_k$ is a combination of the columns $a_k$ of $A$.
+**Proof.** Entry $i$ of column $j$ of $AB$ is $\sum_k a_{ik} b_{kj}$, which is also entry $i$ of $A b_j$. By Definition 3 of Lesson 3.1, $A b_j = \sum_k b_{kj} a_k$ is a combination of the columns $a_k$ of $A$.
 </div>
 
 Consequence: every column of $AB$ lies in the span of the columns of $A$. Use this view for questions about the *column space*, or when solving several systems $Ax = b_j$ at once.

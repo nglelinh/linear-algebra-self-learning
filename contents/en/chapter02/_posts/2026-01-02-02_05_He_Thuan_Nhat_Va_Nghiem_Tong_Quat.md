@@ -7,15 +7,15 @@ lang: en
 categories:
 - chapter02
 lesson_type: required
-excerpt: "The solution set of Ax = 0 is the span of a few vectors; the general solution of Ax = b is a particular solution plus the solutions of the homogeneous system."
+excerpt: "The solution set of a homogeneous system is the span of a few vectors; the general solution of a system is a particular solution plus the solutions of the associated homogeneous system."
 ---
 
 <div class="textbook-objectives" markdown="1">
 
 **Learning objectives.** After this lesson you can:
 
-- solve a homogeneous system $Ax = 0$ and write its solution set as the span of explicit vectors;
-- write the general solution of $Ax = b$ as a particular solution plus solutions of the homogeneous system;
+- solve a homogeneous system (all right-hand sides 0) and write its solution set as the span of explicit vectors;
+- write the general solution of a system as a particular solution plus solutions of the associated homogeneous system;
 - prove that a homogeneous system with more unknowns than equations has a nonzero solution;
 - explain the structure of the solution set geometrically: a set through the origin, shifted.
 
@@ -34,7 +34,13 @@ Substitute the vector $(2, -1, 1)$ into the left-hand sides: $2 - 3 + 1 = 0$, $2
 ## Homogeneous systems
 
 <div class="textbook-definition" markdown="1">
-**Definition 1 (Homogeneous system).** The system $Ax = 0$ is *homogeneous*. It always has the *trivial solution* $x = 0$. Its solution set is the *null space* (or *kernel*) of $A$, written $\operatorname{Nul} A$.
+**Definition 1 (Homogeneous system).** A linear system whose right-hand sides are all 0, i.e. with augmented matrix $[A \mid 0]$, is *homogeneous*. It always has the *trivial solution* $x = 0$. Its solution set is the *null space* (or *kernel*) of $A$, written $\operatorname{Nul} A$. For a system $[A \mid b]$, the system $[A \mid 0]$ (same left sides, right sides replaced by 0) is its *associated homogeneous system*.
+</div>
+
+To keep things short, let $L_i(x) = a_{i1}x_1 + \cdots + a_{in}x_n$ be the left side of equation $i$. Adding term by term gives $L_i(u + v) = L_i(u) + L_i(v)$ and $L_i(cu) = c\,L_i(u)$.
+
+<div class="content-box insight-box textbook-block" markdown="1">
+**Note.** In [Lesson 3.1]({{ site.baseurl }}/contents/en/chapter03/03_01_Cac_Phep_Toan_Tren_Ma_Tran/), once the matrix–vector product is available, the homogeneous system is written $Ax = 0$ and the system $[A \mid b]$ is written $Ax = b$. Here we only need the equations.
 </div>
 
 <div class="textbook-theorem" markdown="1">
@@ -42,7 +48,7 @@ Substitute the vector $(2, -1, 1)$ into the left-hand sides: $2 - 3 + 1 = 0$, $2
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Proof.** $A(u + v) = Au + Av = 0 + 0 = 0$ and $A(cu) = c\,Au = 0$, using the property $A(cx + dy) = c\,Ax + d\,Ay$ from Lesson 2.1.
+**Proof.** For every equation $i$: $L_i(u + v) = L_i(u) + L_i(v) = 0 + 0 = 0$ and $L_i(cu) = c\,L_i(u) = 0$.
 </div>
 
 So $\operatorname{Nul} A$ contains $0$ and is closed under both operations: it is a subspace. Elimination shows it is always the span of explicit vectors.
@@ -83,7 +89,7 @@ Theorem 2 completes the proof of Theorem 3 in Lesson 1.5: $k > n$ vectors in $\m
 ## The general solution of a non-homogeneous system
 
 <div class="textbook-theorem" markdown="1">
-**Theorem 3 (Structure of the solution set).** Let $x_p$ be one solution of $Ax = b$ (a *particular solution*). Then the solution set of $Ax = b$ is
+**Theorem 3 (Structure of the solution set).** Let $x_p$ be one solution of the system $[A \mid b]$ (a *particular solution*). Then the solution set of the system is
 
 $$
 \{\, x_p + x_h : x_h \in \operatorname{Nul} A \,\}.
@@ -91,10 +97,10 @@ $$
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Proof.** If $x_h \in \operatorname{Nul} A$ then $A(x_p + x_h) = b + 0 = b$, so $x_p + x_h$ is a solution. Conversely, if $Ax = b$ then $A(x - x_p) = b - b = 0$, so $x_h = x - x_p$ lies in $\operatorname{Nul} A$ and $x = x_p + x_h$.
+**Proof.** If $x_h \in \operatorname{Nul} A$ then $L_i(x_p + x_h) = b_i + 0 = b_i$ for every $i$, so $x_p + x_h$ is a solution. Conversely, if $x$ is a solution then $L_i(x - x_p) = b_i - b_i = 0$ for every $i$, so $x_h = x - x_p$ lies in $\operatorname{Nul} A$ and $x = x_p + x_h$.
 </div>
 
-Geometry: the solution set of $Ax = b$ is $\operatorname{Nul} A$ *translated* by a vector $x_p$. In $\mathbb{R}^3$, if $\operatorname{Nul} A$ is a line through the origin, the solution set of $Ax = b$ is a parallel line; if $\operatorname{Nul} A = \{0\}$ the solution is unique. Changing the right-hand side $b$ only moves the solution set; it does not change its shape.
+Geometry: the solution set of the system $[A \mid b]$ is $\operatorname{Nul} A$ *translated* by a vector $x_p$. In $\mathbb{R}^3$, if $\operatorname{Nul} A$ is a line through the origin, the solution set of the system is a parallel line; if $\operatorname{Nul} A = \{0\}$ the solution is unique. Changing the right-hand side $b$ only moves the solution set; it does not change its shape.
 
 <div class="textbook-example" markdown="1">
 **Example 2.** With $A$ from Example 1 and $b = (3, 8, 5)$, the reduced echelon form of $[A \mid b]$ has two nonzero rows: $x_1 + 2x_2 - x_4 = 1$ and $x_3 + 2x_4 = 2$. Setting the free variables to 0 gives the particular solution $x_p = (1, 0, 2, 0)$. Check: $1 + 2 = 3$, $2 + 6 = 8$, $1 + 4 = 5$. General solution:
@@ -116,7 +122,7 @@ $$
 y = 1 + c_1 \cos t + c_2 \sin t .
 $$
 
-The reason is exactly Theorem 3: the map $y \mapsto y'' + y$ is "linear" like $x \mapsto Ax$, i.e. it respects addition and scalar multiplication. The Differential Equations course uses this "particular + homogeneous" structure throughout. In engineering, the homogeneous solution describes the free vibration of a system and the particular solution its response to an external force.
+The reason is exactly Theorem 3: the map $y \mapsto y'' + y$ is "linear" like the left sides $L_i$, i.e. it respects addition and scalar multiplication. The Differential Equations course uses this "particular + homogeneous" structure throughout. In engineering, the homogeneous solution describes the free vibration of a system and the particular solution its response to an external force.
 
 ## Interactive (Minh hoạ)
 
@@ -133,7 +139,7 @@ Rank 1, two free variables $x_2 = s$, $x_3 = t$: $x_1 = s - 2t$. $\operatorname{
 
 </details>
 
-**Exercise 2 (basic).** Suppose $x_p = (1, 1)$ solves $Ax = b$ and $\operatorname{Nul} A = \operatorname{span}\{(2, -1)\}$. Write the general solution and give another solution.
+**Exercise 2 (basic).** Suppose $x_p = (1, 1)$ solves the system $[A \mid b]$ and $\operatorname{Nul} A = \operatorname{span}\{(2, -1)\}$. Write the general solution and give another solution.
 
 <details>
 <summary>Answer</summary>
@@ -151,12 +157,12 @@ $R_2 \to R_2 - 2R_1$: $3x_3 = -3$, $x_3 = -1$. Then $x_1 + 2x_2 = 3$. With $x_2 
 
 </details>
 
-**Exercise 4 (applied).** Prove: if $x_1$ and $x_2$ solve $Ax = b$, then $x_1 - x_2 \in \operatorname{Nul} A$, but $x_1 + x_2$ solves $Ax = 2b$, not $Ax = b$ (when $b \ne 0$).
+**Exercise 4 (applied).** Prove: if $x_1$ and $x_2$ solve the system $[A \mid b]$, then $x_1 - x_2 \in \operatorname{Nul} A$, but $x_1 + x_2$ solves the system $[A \mid 2b]$, not $[A \mid b]$ (when $b \ne 0$).
 
 <details>
 <summary>Answer</summary>
 
-$A(x_1 - x_2) = b - b = 0$ and $A(x_1 + x_2) = 2b \ne b$. That is why the solution set of a non-homogeneous system is not a subspace.
+For every $i$: $L_i(x_1 - x_2) = b_i - b_i = 0$ and $L_i(x_1 + x_2) = 2b_i$. Since $b \ne 0$, some $b_i \ne 0$, and then $2b_i \ne b_i$. That is why the solution set of a non-homogeneous system is not a subspace.
 
 </details>
 
@@ -172,7 +178,8 @@ SymPy returns exactly $(-2, 1, 0, 0)$ and $(1, 0, -2, 1)$. SciPy returns two dif
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">
-- $\operatorname{Nul} A$ is the solution set of $Ax = 0$; it contains $0$, is closed under addition and scaling, and is the span of $n - \operatorname{rank} A$ vectors read off from the reduced echelon form.
+- $\operatorname{Nul} A$ is the solution set of the homogeneous system $[A \mid 0]$; it contains $0$, is closed under addition and scaling, and is the span of $n - \operatorname{rank} A$ vectors read off from the reduced echelon form.
 - A homogeneous system with more unknowns than equations always has a nonzero solution.
-- The general solution of $Ax = b$ is $x_p + x_h$ with $x_h \in \operatorname{Nul} A$: the solution set is $\operatorname{Nul} A$ shifted.
+- The general solution of the system $[A \mid b]$ is $x_p + x_h$ with $x_h \in \operatorname{Nul} A$: the solution set is $\operatorname{Nul} A$ shifted.
+- In Lesson 3.1 these two systems are written compactly as $Ax = 0$ and $Ax = b$.
 </div>
