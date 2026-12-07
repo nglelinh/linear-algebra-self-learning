@@ -122,6 +122,10 @@ Back to the opening example with $n = 1000$ and 50 load cases. Separate eliminat
 
 {% include interactive-frame.html path="interactives/chapter03/phan_ra_lu.html?lang=en" title="Interactive: LU factorization step by step" description="Each elimination step writes its multiplier into L; at the end L·U = A is checked." height="560px" %}
 
+### Short video: LU factorization: eliminate once, reuse many times
+
+{% include reel.html src="lu-factorization.mp4" caption="Gaussian elimination stores its multipliers in L, A·x = b is solved by two substitutions, and why LU is about 43 times faster than re-eliminating for 50 right-hand sides." %}
+
 ## Exercises
 
 **Exercise 1 (basic).** Write the $3 \times 3$ elementary matrix of $R_3 \to R_3 + 5R_1$ and its inverse.

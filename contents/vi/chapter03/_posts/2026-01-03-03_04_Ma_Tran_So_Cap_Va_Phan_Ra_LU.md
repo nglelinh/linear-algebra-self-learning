@@ -122,6 +122,10 @@ Quay lại ví dụ mở đầu với $n = 1000$ và 50 trường hợp tải. K
 
 {% include interactive-frame.html path="interactives/chapter03/phan_ra_lu.html" title="Minh hoạ: phân rã LU từng bước" description="Mỗi bước khử ghi hệ số vào L; cuối cùng kiểm tra L·U = A." height="560px" %}
 
+### Video ngắn: Phân rã LU: khử một lần, dùng nhiều lần
+
+{% include reel.html src="lu-factorization.mp4" caption="Khử Gauss ghi hệ số nhân vào L, giải A·x = b bằng hai lần thế, và vì sao LU nhanh hơn khử lại từ đầu khoảng 43 lần với 50 vế phải." %}
+
 ## Bài tập
 
 **Bài tập 1 (cơ bản).** Viết ma trận sơ cấp $3 \times 3$ cho phép $R_3 \to R_3 + 5R_1$ và nghịch đảo của nó.
