@@ -3,7 +3,6 @@ layout: post
 title: "General Inner Products and Norms"
 chapter: '07'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter07

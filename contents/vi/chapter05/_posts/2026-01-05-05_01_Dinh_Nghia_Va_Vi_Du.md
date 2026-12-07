@@ -3,7 +3,6 @@ layout: post
 title: "Không gian vectơ: định nghĩa và ví dụ"
 chapter: '05'
 order: 1
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter05

@@ -3,7 +3,6 @@ layout: post
 title: "Transpose, symmetric matrices and block matrices"
 chapter: '03'
 order: 5
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter03

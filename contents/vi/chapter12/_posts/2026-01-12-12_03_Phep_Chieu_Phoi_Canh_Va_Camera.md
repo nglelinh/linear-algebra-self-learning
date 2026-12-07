@@ -3,7 +3,6 @@ layout: post
 title: "Phép chiếu phối cảnh và camera"
 chapter: '12'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter12

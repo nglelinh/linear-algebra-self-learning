@@ -3,7 +3,6 @@ layout: post
 title: "Fast matrix multiplication: Strassen's algorithm"
 chapter: '03'
 order: 6
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter03

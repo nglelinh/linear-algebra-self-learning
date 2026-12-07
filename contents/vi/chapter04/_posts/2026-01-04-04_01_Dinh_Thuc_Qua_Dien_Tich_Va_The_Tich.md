@@ -3,7 +3,6 @@ layout: post
 title: "Định thức cấp 2 và cấp 3 qua diện tích và thể tích"
 chapter: '04'
 order: 1
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter04

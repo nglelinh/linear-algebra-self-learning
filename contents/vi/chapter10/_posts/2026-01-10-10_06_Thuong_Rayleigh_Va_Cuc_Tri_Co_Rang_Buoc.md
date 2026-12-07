@@ -3,7 +3,6 @@ layout: post
 title: "Thương Rayleigh và cực trị có ràng buộc"
 chapter: '10'
 order: 6
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter10

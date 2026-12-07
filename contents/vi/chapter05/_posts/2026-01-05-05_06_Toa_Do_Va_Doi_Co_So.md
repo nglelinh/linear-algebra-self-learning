@@ -3,7 +3,6 @@ layout: post
 title: "Toạ độ và đổi cơ sở"
 chapter: '05'
 order: 6
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter05

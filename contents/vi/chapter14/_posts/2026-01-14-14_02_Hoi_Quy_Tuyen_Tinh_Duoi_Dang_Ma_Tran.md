@@ -3,7 +3,6 @@ layout: post
 title: "Hồi quy tuyến tính dưới dạng ma trận"
 chapter: '14'
 order: 2
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter14

@@ -3,7 +3,6 @@ layout: post
 title: "Conditioning and Ridge Regression"
 chapter: '08'
 order: 5
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter08

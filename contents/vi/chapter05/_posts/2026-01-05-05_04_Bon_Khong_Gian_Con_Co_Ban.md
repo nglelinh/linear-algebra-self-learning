@@ -3,7 +3,6 @@ layout: post
 title: "Bốn không gian con cơ bản"
 chapter: '05'
 order: 4
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter05

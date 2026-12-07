@@ -3,7 +3,6 @@ layout: post
 title: "Ma trận nghịch đảo"
 chapter: '03'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter03

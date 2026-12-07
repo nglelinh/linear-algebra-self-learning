@@ -3,7 +3,6 @@ layout: post
 title: "Toạ độ thuần nhất và phép tịnh tiến"
 chapter: '12'
 order: 1
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter12

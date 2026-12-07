@@ -3,7 +3,6 @@ layout: post
 title: "Phân tích thành phần chính (PCA)"
 chapter: '11'
 order: 5
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter11

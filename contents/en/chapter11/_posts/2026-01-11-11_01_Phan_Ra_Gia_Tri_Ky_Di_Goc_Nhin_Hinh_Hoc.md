@@ -3,7 +3,6 @@ layout: post
 title: "The Singular Value Decomposition: A Geometric View"
 chapter: '11'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter11

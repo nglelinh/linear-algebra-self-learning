@@ -3,7 +3,6 @@ layout: post
 title: "Hệ phương trình vi phân tuyến tính x′ = Ax"
 chapter: '09'
 order: 7
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter09

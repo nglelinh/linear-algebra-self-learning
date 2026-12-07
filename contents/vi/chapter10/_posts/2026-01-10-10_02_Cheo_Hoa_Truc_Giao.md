@@ -3,7 +3,6 @@ layout: post
 title: "Chéo hoá trực giao"
 chapter: '10'
 order: 2
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter10

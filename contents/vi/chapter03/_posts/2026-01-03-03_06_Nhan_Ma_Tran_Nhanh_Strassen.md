@@ -3,7 +3,6 @@ layout: post
 title: "Nhân ma trận nhanh: thuật toán Strassen"
 chapter: '03'
 order: 6
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter03

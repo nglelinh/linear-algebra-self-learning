@@ -3,7 +3,6 @@ layout: post
 title: "Phép biến đổi sơ cấp trên hàng"
 chapter: '02'
 order: 2
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter02

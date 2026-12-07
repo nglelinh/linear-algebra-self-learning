@@ -3,7 +3,6 @@ layout: post
 title: "Quá trình Gram–Schmidt"
 chapter: '07'
 order: 5
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter07

@@ -3,7 +3,6 @@ layout: post
 title: "Làm việc với ma trận trên máy tính"
 chapter: '00'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter00

@@ -3,7 +3,6 @@ layout: post
 title: "Laplace expansion and the adjugate"
 chapter: '04'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter04

@@ -3,7 +3,6 @@ layout: post
 title: "Ma trận sơ cấp và phân rã LU"
 chapter: '03'
 order: 4
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter03

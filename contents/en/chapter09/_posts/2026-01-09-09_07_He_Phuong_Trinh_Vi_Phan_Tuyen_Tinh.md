@@ -3,7 +3,6 @@ layout: post
 title: "Linear Systems of Differential Equations x′ = Ax"
 chapter: '09'
 order: 7
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter09

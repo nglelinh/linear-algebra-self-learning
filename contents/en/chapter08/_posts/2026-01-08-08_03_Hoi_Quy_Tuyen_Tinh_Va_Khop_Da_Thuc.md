@@ -3,7 +3,6 @@ layout: post
 title: "Linear Regression and Polynomial Fitting"
 chapter: '08'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter08

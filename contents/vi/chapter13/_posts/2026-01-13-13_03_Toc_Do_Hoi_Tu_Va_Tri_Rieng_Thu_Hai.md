@@ -3,7 +3,6 @@ layout: post
 title: "Tốc độ hội tụ và trị riêng thứ hai"
 chapter: '13'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter13

@@ -3,7 +3,6 @@ layout: post
 title: "Basis and dimension"
 chapter: '05'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter05

@@ -3,7 +3,6 @@ layout: post
 title: "Định lý phổ cho ma trận đối xứng thực"
 chapter: '10'
 order: 1
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter10

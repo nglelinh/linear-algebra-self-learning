@@ -3,7 +3,6 @@ layout: post
 title: "Ma trận xác định dương"
 chapter: '10'
 order: 4
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter10

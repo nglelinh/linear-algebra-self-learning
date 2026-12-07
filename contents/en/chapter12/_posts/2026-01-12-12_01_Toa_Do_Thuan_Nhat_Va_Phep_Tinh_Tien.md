@@ -3,7 +3,6 @@ layout: post
 title: "Homogeneous Coordinates and Translations"
 chapter: '12'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter12

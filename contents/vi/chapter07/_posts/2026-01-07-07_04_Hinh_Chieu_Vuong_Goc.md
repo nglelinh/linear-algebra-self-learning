@@ -3,7 +3,6 @@ layout: post
 title: "Hình chiếu vuông góc"
 chapter: '07'
 order: 4
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter07

@@ -3,7 +3,6 @@ layout: post
 title: "Phân phối dừng và trị riêng 1"
 chapter: '13'
 order: 2
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter13

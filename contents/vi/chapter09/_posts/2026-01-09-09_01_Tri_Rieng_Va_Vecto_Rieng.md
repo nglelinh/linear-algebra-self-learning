@@ -3,7 +3,6 @@ layout: post
 title: "Trị riêng và vectơ riêng"
 chapter: '09'
 order: 1
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter09

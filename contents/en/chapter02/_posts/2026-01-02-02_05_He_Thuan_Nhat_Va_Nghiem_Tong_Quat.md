@@ -3,7 +3,6 @@ layout: post
 title: "Homogeneous systems and the general solution"
 chapter: '02'
 order: 5
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter02

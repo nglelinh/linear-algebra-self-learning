@@ -3,7 +3,6 @@ layout: post
 title: "Matrices in different bases and similar matrices"
 chapter: '06'
 order: 5
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter06

@@ -3,7 +3,6 @@ layout: post
 title: "The Spectral Theorem for Real Symmetric Matrices"
 chapter: '10'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter10

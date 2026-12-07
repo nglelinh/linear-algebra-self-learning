@@ -3,7 +3,6 @@ layout: post
 title: "Elementary matrices and the LU factorization"
 chapter: '03'
 order: 4
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter03

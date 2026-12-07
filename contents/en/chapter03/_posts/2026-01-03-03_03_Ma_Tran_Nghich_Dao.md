@@ -3,7 +3,6 @@ layout: post
 title: "The inverse matrix"
 chapter: '03'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter03

@@ -3,7 +3,6 @@ layout: post
 title: Nội dung khoá học
 chapter: home
 order: 1
-owner: Nguyen Le Linh
 ---
 
 # Nội dung khoá học

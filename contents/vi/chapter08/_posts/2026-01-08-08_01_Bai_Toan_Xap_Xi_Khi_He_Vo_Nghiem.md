@@ -3,7 +3,6 @@ layout: post
 title: "Bài toán xấp xỉ khi hệ vô nghiệm"
 chapter: '08'
 order: 1
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter08

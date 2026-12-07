@@ -3,7 +3,6 @@ layout: post
 title: "Low-Rank Approximation and the Eckart–Young Theorem"
 chapter: '11'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter11

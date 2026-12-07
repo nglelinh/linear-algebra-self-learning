@@ -3,7 +3,6 @@ layout: post
 title: "Chuỗi Markov và ma trận chuyển"
 chapter: '13'
 order: 1
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter13

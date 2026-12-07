@@ -3,7 +3,6 @@ layout: post
 title: "A Neural Network Layer Is a Linear Transformation"
 chapter: '14'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter14

@@ -1,6 +1,6 @@
 # Tự học Đại số tuyến tính / Linear Algebra Self-Learning
 
-Khoá học Đại số tuyến tính song ngữ Việt – Anh cho sinh viên đại học, tác giả Nguyen Le Linh. Trang web dựng bằng Jekyll (theme Lanyon), triển khai lên GitHub Pages: https://nglelinh.github.io/linear-algebra-self-learning/
+Khoá học Đại số tuyến tính song ngữ Việt – Anh cho sinh viên đại học. Trang web dựng bằng Jekyll (theme Lanyon), triển khai lên GitHub Pages: https://nglelinh.github.io/linear-algebra-self-learning/
 
 Kế hoạch chương, bài, reel và Minh hoạ nằm trong [`PLAN.md`](PLAN.md). Hiện kho chỉ có khung site và kế hoạch, chưa có nội dung bài giảng.
 

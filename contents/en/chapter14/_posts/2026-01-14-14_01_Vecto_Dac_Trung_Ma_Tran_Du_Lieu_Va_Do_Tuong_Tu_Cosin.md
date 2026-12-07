@@ -3,7 +3,6 @@ layout: post
 title: "Feature Vectors, Data Matrices and Cosine Similarity"
 chapter: '14'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter14

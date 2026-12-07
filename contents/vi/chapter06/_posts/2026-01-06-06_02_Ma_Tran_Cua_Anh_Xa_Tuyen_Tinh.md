@@ -3,7 +3,6 @@ layout: post
 title: "Ma trận của ánh xạ tuyến tính"
 chapter: '06'
 order: 2
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter06

@@ -3,7 +3,6 @@ layout: post
 title: "Geometric transformations in ℝ² and ℝ³"
 chapter: '06'
 order: 6
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter06

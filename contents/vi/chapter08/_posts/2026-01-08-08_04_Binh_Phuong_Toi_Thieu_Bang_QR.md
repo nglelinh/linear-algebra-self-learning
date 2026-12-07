@@ -3,7 +3,6 @@ layout: post
 title: "Bình phương tối thiểu bằng QR"
 chapter: '08'
 order: 4
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter08

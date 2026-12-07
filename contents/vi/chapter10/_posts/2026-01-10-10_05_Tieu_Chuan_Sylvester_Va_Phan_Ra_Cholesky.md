@@ -3,7 +3,6 @@ layout: post
 title: "Tiêu chuẩn Sylvester và phân rã Cholesky"
 chapter: '10'
 order: 5
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter10

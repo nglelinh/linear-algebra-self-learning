@@ -3,7 +3,6 @@ layout: post
 title: "Working with Matrices on a Computer"
 chapter: '00'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter00

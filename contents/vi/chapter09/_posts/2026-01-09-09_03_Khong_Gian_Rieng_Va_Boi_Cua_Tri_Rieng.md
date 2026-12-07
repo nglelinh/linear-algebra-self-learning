@@ -3,7 +3,6 @@ layout: post
 title: "Không gian riêng và bội của trị riêng"
 chapter: '09'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter09

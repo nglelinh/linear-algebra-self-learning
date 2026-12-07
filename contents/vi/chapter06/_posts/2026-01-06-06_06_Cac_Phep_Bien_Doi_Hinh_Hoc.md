@@ -3,7 +3,6 @@ layout: post
 title: "Các phép biến đổi hình học trong ℝ² và ℝ³"
 chapter: '06'
 order: 6
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter06

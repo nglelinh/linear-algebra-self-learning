@@ -3,7 +3,6 @@ layout: post
 title: "Hệ phương trình tuyến tính: cách nhìn theo hàng và theo cột"
 chapter: '02'
 order: 1
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter02

@@ -3,7 +3,6 @@ layout: post
 title: "Khử Gauss và Gauss–Jordan"
 chapter: '02'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter02

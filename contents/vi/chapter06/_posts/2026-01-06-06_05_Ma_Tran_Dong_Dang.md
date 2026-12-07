@@ -3,7 +3,6 @@ layout: post
 title: "Ma trận trong các cơ sở khác nhau và ma trận đồng dạng"
 chapter: '06'
 order: 5
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter06

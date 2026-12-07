@@ -3,7 +3,6 @@ layout: post
 title: "Số phức và trường số"
 chapter: '00'
 order: 2
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter00

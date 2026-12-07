@@ -3,7 +3,6 @@ layout: post
 title: "Khai triển Laplace và ma trận phụ hợp"
 chapter: '04'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter04

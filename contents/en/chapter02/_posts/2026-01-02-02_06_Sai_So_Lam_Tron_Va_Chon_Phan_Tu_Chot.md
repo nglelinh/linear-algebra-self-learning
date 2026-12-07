@@ -3,7 +3,6 @@ layout: post
 title: "Rounding errors and pivoting"
 chapter: '02'
 order: 6
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter02

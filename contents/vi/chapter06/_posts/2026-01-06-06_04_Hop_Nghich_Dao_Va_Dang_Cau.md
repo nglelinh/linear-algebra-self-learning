@@ -3,7 +3,6 @@ layout: post
 title: "Hợp, nghịch đảo và đẳng cấu"
 chapter: '06'
 order: 4
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter06

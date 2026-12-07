@@ -3,7 +3,6 @@ layout: post
 title: "Approximating When a System Has No Solution"
 chapter: '08'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter08

@@ -3,7 +3,6 @@ layout: post
 title: "Eigenspaces and Multiplicities"
 chapter: '09'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter09

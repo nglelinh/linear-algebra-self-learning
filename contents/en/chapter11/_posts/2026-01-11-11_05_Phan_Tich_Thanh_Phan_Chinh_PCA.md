@@ -3,7 +3,6 @@ layout: post
 title: "Principal Component Analysis (PCA)"
 chapter: '11'
 order: 5
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter11

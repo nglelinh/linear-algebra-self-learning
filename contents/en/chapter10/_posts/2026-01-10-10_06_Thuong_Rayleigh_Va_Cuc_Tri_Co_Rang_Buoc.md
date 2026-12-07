@@ -3,7 +3,6 @@ layout: post
 title: "The Rayleigh Quotient and Constrained Extrema"
 chapter: '10'
 order: 6
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter10

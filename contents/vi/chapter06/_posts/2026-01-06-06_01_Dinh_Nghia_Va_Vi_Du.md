@@ -3,7 +3,6 @@ layout: post
 title: "Ánh xạ tuyến tính: định nghĩa và ví dụ"
 chapter: '06'
 order: 1
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter06

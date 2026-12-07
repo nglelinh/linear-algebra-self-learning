@@ -3,7 +3,6 @@ layout: post
 title: "The matrix of a linear map"
 chapter: '06'
 order: 2
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter06

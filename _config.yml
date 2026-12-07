@@ -1,6 +1,6 @@
 # Setup
 title:               "Linear Algebra Self-Learning"
-description:         'Linear Algebra Self-Learning Course (EN/VI) by Nguyen Le Linh'
+description:         'Linear Algebra Self-Learning Course (EN/VI)'
 url:                 https://nglelinh.github.io
 baseurl:             '/linear-algebra-self-learning'
 imgurl:              https://nglelinh.github.io/linear-algebra-self-learning/img
@@ -52,10 +52,6 @@ t:
     back_to_chapter: "Quay lại đầu chương"
     content_updating: "Nội dung đang được cập nhật..."
     open_interactive: "Mở minh hoạ ở cửa sổ riêng"
-# About/contact
-author:
-  name:              Nguyen Le Linh
-  email:             nglelinh@gmail.com
 
 # Gems
 plugins:

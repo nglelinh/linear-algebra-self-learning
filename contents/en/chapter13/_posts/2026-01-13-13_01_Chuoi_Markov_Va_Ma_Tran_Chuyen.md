@@ -3,7 +3,6 @@ layout: post
 title: "Markov Chains and Transition Matrices"
 chapter: '13'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter13

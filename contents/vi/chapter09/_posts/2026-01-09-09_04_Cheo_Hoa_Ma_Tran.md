@@ -3,7 +3,6 @@ layout: post
 title: "Chéo hoá ma trận"
 chapter: '09'
 order: 4
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter09

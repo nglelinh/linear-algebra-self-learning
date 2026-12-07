@@ -3,7 +3,6 @@ layout: post
 title: "Định thức của tích và ý nghĩa hình học"
 chapter: '04'
 order: 5
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter04

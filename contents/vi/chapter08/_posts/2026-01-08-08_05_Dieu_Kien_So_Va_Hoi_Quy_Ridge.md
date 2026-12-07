@@ -3,7 +3,6 @@ layout: post
 title: "Điều kiện số và hồi quy ridge"
 chapter: '08'
 order: 5
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter08

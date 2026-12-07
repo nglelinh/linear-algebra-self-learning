@@ -3,7 +3,6 @@ layout: post
 title: "Hệ gợi ý bằng phân rã ma trận"
 chapter: '14'
 order: 4
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter14

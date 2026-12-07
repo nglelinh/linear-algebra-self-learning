@@ -3,7 +3,6 @@ layout: post
 title: "Matrix Powers and Recurrences"
 chapter: '09'
 order: 6
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter09

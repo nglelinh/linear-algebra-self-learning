@@ -3,7 +3,6 @@ layout: post
 title: "Complex Numbers and Fields"
 chapter: '00'
 order: 2
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter00

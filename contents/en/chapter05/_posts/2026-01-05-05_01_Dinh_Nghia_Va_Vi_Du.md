@@ -3,7 +3,6 @@ layout: post
 title: "Vector spaces: definition and examples"
 chapter: '05'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter05

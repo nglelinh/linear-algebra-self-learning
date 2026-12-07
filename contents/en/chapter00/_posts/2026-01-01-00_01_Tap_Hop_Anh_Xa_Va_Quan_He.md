@@ -3,7 +3,6 @@ layout: post
 title: "Sets, Maps and Relations"
 chapter: '00'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter00

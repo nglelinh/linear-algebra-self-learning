@@ -3,7 +3,6 @@ layout: post
 title: "Phân rã giá trị kỳ dị: góc nhìn hình học"
 chapter: '11'
 order: 1
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter11

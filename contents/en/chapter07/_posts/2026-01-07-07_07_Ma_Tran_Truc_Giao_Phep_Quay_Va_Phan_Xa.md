@@ -3,7 +3,6 @@ layout: post
 title: "Orthogonal Matrices, Rotations and Reflections"
 chapter: '07'
 order: 7
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter07

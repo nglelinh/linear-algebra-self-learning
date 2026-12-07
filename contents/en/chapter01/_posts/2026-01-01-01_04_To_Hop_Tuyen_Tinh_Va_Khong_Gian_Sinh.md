@@ -3,7 +3,6 @@ layout: post
 title: "Linear combinations and span"
 chapter: '01'
 order: 4
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter01

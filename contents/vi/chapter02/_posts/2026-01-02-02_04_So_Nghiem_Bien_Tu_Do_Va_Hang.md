@@ -3,7 +3,6 @@ layout: post
 title: "Số nghiệm, biến tự do và hạng"
 chapter: '02'
 order: 4
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter02

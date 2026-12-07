@@ -3,7 +3,6 @@ layout: post
 title: "Không gian đa thức và không gian hàm"
 chapter: '05'
 order: 7
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter05

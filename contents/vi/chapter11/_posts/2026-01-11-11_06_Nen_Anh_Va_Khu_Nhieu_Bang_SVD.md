@@ -3,7 +3,6 @@ layout: post
 title: "Nén ảnh và khử nhiễu bằng SVD"
 chapter: '11'
 order: 6
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter11

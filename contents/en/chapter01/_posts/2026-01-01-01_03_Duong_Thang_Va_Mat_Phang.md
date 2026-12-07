@@ -3,7 +3,6 @@ layout: post
 title: "Lines and planes"
 chapter: '01'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter01

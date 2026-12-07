@@ -3,7 +3,6 @@ layout: post
 title: "Rate of Convergence and the Second Eigenvalue"
 chapter: '13'
 order: 3
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter13

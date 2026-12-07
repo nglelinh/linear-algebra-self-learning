@@ -3,7 +3,6 @@ layout: post
 title: "Image Compression and Denoising with the SVD"
 chapter: '11'
 order: 6
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter11

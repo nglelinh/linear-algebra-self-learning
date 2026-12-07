@@ -3,7 +3,6 @@ layout: post
 title: "Hồi quy tuyến tính và khớp đa thức"
 chapter: '08'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter08

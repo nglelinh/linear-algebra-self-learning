@@ -3,7 +3,6 @@ layout: post
 title: "Tính chất của định thức"
 chapter: '04'
 order: 2
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter04

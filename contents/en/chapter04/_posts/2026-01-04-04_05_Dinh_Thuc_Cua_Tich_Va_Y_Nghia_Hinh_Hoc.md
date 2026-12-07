@@ -3,7 +3,6 @@ layout: post
 title: "The determinant of a product and its geometric meaning"
 chapter: '04'
 order: 5
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter04

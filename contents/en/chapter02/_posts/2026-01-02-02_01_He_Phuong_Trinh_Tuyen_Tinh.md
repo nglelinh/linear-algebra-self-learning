@@ -3,7 +3,6 @@ layout: post
 title: "Linear systems: the row picture and the column picture"
 chapter: '02'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter02

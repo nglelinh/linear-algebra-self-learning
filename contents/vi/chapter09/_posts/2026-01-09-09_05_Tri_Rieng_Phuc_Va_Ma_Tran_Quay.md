@@ -3,7 +3,6 @@ layout: post
 title: "Trị riêng phức và ma trận quay"
 chapter: '09'
 order: 5
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter09

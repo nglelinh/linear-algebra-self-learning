@@ -3,7 +3,6 @@ layout: post
 title: "Transformation Chains and the Order of Matrix Products"
 chapter: '12'
 order: 4
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter12

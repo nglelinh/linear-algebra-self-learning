@@ -3,7 +3,6 @@ layout: post
 title: "Stationary Distributions and the Eigenvalue 1"
 chapter: '13'
 order: 2
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter13

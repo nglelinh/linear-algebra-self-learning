@@ -3,7 +3,6 @@ layout: post
 title: "Number of solutions, free variables and rank"
 chapter: '02'
 order: 4
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter02

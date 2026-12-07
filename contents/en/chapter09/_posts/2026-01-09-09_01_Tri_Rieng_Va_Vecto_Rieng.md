@@ -3,7 +3,6 @@ layout: post
 title: "Eigenvalues and Eigenvectors"
 chapter: '09'
 order: 1
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter09

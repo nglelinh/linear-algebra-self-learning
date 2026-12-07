@@ -3,7 +3,6 @@ layout: post
 title: "Lũy thừa ma trận và dãy truy hồi"
 chapter: '09'
 order: 6
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter09

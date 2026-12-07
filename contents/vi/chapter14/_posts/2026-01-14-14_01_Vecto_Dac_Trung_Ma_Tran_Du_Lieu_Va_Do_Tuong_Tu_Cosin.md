@@ -3,7 +3,6 @@ layout: post
 title: "Vectơ đặc trưng, ma trận dữ liệu và độ tương tự cosin"
 chapter: '14'
 order: 1
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter14

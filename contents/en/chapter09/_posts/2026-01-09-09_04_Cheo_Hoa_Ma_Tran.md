@@ -3,7 +3,6 @@ layout: post
 title: "Diagonalization"
 chapter: '09'
 order: 4
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter09

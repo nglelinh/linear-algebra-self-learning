@@ -3,7 +3,6 @@ layout: post
 title: "Orthogonal Projection"
 chapter: '07'
 order: 4
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter07

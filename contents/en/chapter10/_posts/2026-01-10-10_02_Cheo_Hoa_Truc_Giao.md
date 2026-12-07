@@ -3,7 +3,6 @@ layout: post
 title: "Orthogonal Diagonalization"
 chapter: '10'
 order: 2
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter10

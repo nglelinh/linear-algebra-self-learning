@@ -3,7 +3,6 @@ layout: post
 title: "Hệ thuần nhất và nghiệm tổng quát"
 chapter: '02'
 order: 5
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter02

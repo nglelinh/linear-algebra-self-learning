@@ -3,7 +3,6 @@ layout: post
 title: "Recommender Systems by Matrix Factorisation"
 chapter: '14'
 order: 4
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter14

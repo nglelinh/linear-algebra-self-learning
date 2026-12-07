@@ -3,7 +3,6 @@ layout: post
 title: "Nhân ma trận: bốn cách nhìn"
 chapter: '03'
 order: 2
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter03

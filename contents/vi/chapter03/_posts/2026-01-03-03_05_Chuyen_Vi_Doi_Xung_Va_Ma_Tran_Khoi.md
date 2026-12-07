@@ -3,7 +3,6 @@ layout: post
 title: "Chuyển vị, ma trận đối xứng và ma trận khối"
 chapter: '03'
 order: 5
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter03

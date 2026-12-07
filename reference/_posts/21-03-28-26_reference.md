@@ -3,7 +3,6 @@ layout: post
 title: "reference"
 chapter: "26"
 order: 1
-owner: "Nguyen Le Linh"
 lang: vi
 ---
 

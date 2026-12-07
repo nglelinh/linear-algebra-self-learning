@@ -3,7 +3,6 @@ layout: post
 title: "Độc lập tuyến tính"
 chapter: '01'
 order: 5
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter01

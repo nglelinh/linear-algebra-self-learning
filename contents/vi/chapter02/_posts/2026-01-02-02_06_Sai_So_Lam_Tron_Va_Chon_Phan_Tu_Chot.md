@@ -3,7 +3,6 @@ layout: post
 title: "Sai số làm tròn và chọn phần tử chốt"
 chapter: '02'
 order: 6
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter02

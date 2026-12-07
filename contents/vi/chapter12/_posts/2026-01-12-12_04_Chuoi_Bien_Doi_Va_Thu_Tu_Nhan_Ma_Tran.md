@@ -3,7 +3,6 @@ layout: post
 title: "Chuỗi biến đổi và thứ tự nhân ma trận"
 chapter: '12'
 order: 4
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter12

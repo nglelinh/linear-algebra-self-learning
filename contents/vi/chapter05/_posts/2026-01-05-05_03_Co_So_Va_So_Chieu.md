@@ -3,7 +3,6 @@ layout: post
 title: "Cơ sở và số chiều"
 chapter: '05'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter05

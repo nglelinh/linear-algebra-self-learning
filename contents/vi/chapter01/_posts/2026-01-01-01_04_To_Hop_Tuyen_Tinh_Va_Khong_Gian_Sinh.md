@@ -3,7 +3,6 @@ layout: post
 title: "Tổ hợp tuyến tính và không gian sinh"
 chapter: '01'
 order: 4
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter01

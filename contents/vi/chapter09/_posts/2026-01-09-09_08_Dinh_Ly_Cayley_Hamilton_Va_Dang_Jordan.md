@@ -3,7 +3,6 @@ layout: post
 title: "Định lý Cayley–Hamilton và dạng Jordan"
 chapter: '09'
 order: 8
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter09

@@ -3,7 +3,6 @@ layout: post
 title: "Positive Definite Matrices"
 chapter: '10'
 order: 4
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter10

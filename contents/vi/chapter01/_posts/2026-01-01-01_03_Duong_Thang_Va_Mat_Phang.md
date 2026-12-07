@@ -3,7 +3,6 @@ layout: post
 title: "Đường thẳng và mặt phẳng"
 chapter: '01'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter01

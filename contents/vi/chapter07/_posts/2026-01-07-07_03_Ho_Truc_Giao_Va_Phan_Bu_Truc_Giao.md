@@ -3,7 +3,6 @@ layout: post
 title: "Họ trực giao và phần bù trực giao"
 chapter: '07'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter07

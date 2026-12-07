@@ -3,7 +3,6 @@ layout: post
 title: "Tích vô hướng tổng quát và chuẩn"
 chapter: '07'
 order: 1
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter07

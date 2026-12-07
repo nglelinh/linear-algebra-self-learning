@@ -3,7 +3,6 @@ layout: post
 title: "Xấp xỉ hạng thấp và định lý Eckart–Young"
 chapter: '11'
 order: 3
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter11

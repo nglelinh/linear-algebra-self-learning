@@ -3,7 +3,6 @@ layout: post
 title: "Tensors and the Shape of Data"
 chapter: '14'
 order: 5
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter14

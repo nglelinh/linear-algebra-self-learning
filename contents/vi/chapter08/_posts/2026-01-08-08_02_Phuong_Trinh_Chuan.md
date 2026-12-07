@@ -3,7 +3,6 @@ layout: post
 title: "Phương trình chuẩn"
 chapter: '08'
 order: 2
-owner: Nguyen Le Linh
 lang: vi
 categories:
 - chapter08

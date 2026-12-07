@@ -3,7 +3,6 @@ layout: post
 title: "Linear Regression in Matrix Form"
 chapter: '14'
 order: 2
-owner: Nguyen Le Linh
 lang: en
 categories:
 - chapter14
