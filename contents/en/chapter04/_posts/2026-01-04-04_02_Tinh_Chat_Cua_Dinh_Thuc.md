@@ -148,6 +148,10 @@ A practical warning: the determinant is a poor measure of being "nearly singular
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=shear&lang=en" title="Interactive: adding a multiple of a column keeps the determinant" description="Drag k: the parallelogram shears but its area stays the same." height="640px" %}
 
+### Short video: Determinant properties through the area of a parallelogram
+
+{% include reel.html src="determinant-properties.mp4" caption="Scaling a row, adding a multiple of another row, swapping rows, linearity in a row; triangular matrices, Gaussian elimination, and why elimination beats n! terms." %}
+
 ## Exercises
 
 **Exercise 1 (basic).** Compute by elimination: $\begin{vmatrix} 1 & 1 & 1 & 1 \\ 1 & 2 & 2 & 2 \\ 1 & 2 & 3 & 3 \\ 1 & 2 & 3 & 4 \end{vmatrix}$.

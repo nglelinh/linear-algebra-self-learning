@@ -148,6 +148,10 @@ Một lưu ý thực tế: định thức không phải thước đo tốt cho "
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=shear" title="Minh hoạ: cộng bội cột không đổi định thức" description="Kéo k: hình bình hành bị trượt nhưng diện tích giữ nguyên." height="640px" %}
 
+### Video ngắn: Tính chất của định thức qua diện tích hình bình hành
+
+{% include reel.html src="determinant-properties.mp4" caption="Nhân hàng, cộng k lần hàng khác, đổi chỗ hàng, tuyến tính theo hàng; ma trận tam giác, khử Gauss và vì sao dùng khử Gauss thay cho n! số hạng." %}
+
 ## Bài tập
 
 **Bài tập 1 (cơ bản).** Tính bằng khử Gauss: $\begin{vmatrix} 1 & 1 & 1 & 1 \\ 1 & 2 & 2 & 2 \\ 1 & 2 & 3 & 3 \\ 1 & 2 & 3 & 4 \end{vmatrix}$.
