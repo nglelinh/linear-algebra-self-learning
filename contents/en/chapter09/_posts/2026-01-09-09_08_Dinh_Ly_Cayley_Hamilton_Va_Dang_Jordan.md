@@ -111,6 +111,35 @@ $N^2$ has a single $1$ in position $(1, 3)$; $N^3 = 0$. So $e^{tN} = I + tN + \t
 
 </details>
 
+## Chapter 9 Problem Set (10 Problems)
+
+1. Find eigenvalues and eigenvectors of $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$.
+2. Diagonalize $A = \begin{pmatrix} 1 & 4 \\ 2 & 3 \end{pmatrix}$ as $P D P^{-1}$.
+3. Compute $A^{10}$ for $A = \begin{pmatrix} 3 & 0 \\ 4 & 1 \end{pmatrix}$.
+4. Find the complex eigenvalues of $R(\pi/2) = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$.
+5. Solve $\vec{x}'(t) = \begin{pmatrix} 2 & 0 \\ 0 & -3 \end{pmatrix}\vec{x}(t)$ with $\vec{x}(0) = (1, 4)^T$.
+6. Prove $\prod \lambda_i = \det(A)$ and $\sum \lambda_i = \text{tr}(A)$.
+7. Verify Cayley–Hamilton ($A^2 - 5A - 2I = 0$) for $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$.
+8. Use Cayley–Hamilton to express $A^{-1}$ in terms of $A$ and $I$ for Problem 7.
+9. Explain why $J = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$ is not diagonalizable.
+10. Derive Binet's Fibonacci formula using the eigenvalues of $\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$.
+
+<details markdown="1">
+<summary>Answers & Hints (Chapter 9)</summary>
+
+1. $\lambda = 5$: $(1, 1)^T$; $\lambda = 2$: $(1, -2)^T$.
+2. $P = \begin{pmatrix} 1 & 2 \\ 1 & -1 \end{pmatrix}, D = \text{diag}(5, -1)$.
+3. $\begin{pmatrix} 3^{10} & 0 \\ 2(3^{10}-1) & 1 \end{pmatrix}$.
+4. $\pm i$.
+5. $(e^{2t}, 4e^{-3t})^T$.
+6. Compare coefficients of $\det(\lambda I - A)$.
+7. $A^2 = \begin{pmatrix} 7 & 10 \\ 15 & 22 \end{pmatrix} = 5A + 2I$.
+8. $A^{-1} = \tfrac{1}{2}(A - 5I)$.
+9. Algebraic multiplicity $2$, geometric multiplicity $1$.
+10. $\lambda = (1 \pm \sqrt{5})/2$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

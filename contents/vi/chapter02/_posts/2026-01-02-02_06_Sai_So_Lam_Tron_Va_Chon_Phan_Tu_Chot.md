@@ -149,6 +149,35 @@ Không chọn chốt: hệ mở đầu cho $x = 0$. Có chọn chốt: $x = 1$, 
 
 </details>
 
+## Bài tập tổng hợp Chương 2 (10 bài)
+
+1. Giải hệ $\begin{cases} 2x + y = 5 \\ x - 3y = -1 \end{cases}$ bằng phép khử Gauss.
+2. Đưa ma trận $\begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 1 & 1 & 1 \end{pmatrix}$ về dạng bậc thang rút gọn (RREF).
+3. Tìm hạng của ma trận $A = \begin{pmatrix} 1 & 2 & -1 & 3 \\ 2 & 4 & -2 & 6 \\ 0 & 1 & 1 & -1 \end{pmatrix}$.
+4. Giải hệ thuần nhất $Ax = 0$ với $A = \begin{pmatrix} 1 & -2 & 1 & 3 \\ 2 & -4 & 3 & 5 \end{pmatrix}$.
+5. Tìm điều kiện của $m$ để hệ $\begin{cases} x + y + z = 1 \\ x + 2y + 3z = 2 \\ 2x + 3y + mz = 3 \end{cases}$ có nghiệm duy nhất.
+6. Tìm $m$ để hệ ở bài 5 có vô số nghiệm và tìm nghiệm tổng quát khi đó.
+7. Tìm $a, b, c$ để parabol $y = ax^2 + bx + c$ đi qua $(0, 1), (1, 3), (-1, 5)$.
+8. Cân bằng phương trình hóa học $x_1 \text{Fe} + x_2 \text{O}_2 \to x_3 \text{Fe}_2\text{O}_3$ bằng hệ thuần nhất.
+9. Giải hệ $\begin{cases} 10^{-4} x + y = 1 \\ x + y = 2 \end{cases}$ với có và không có chọn phần tử chốt một phần (3 chữ số có nghĩa).
+10. Chứng minh nếu $Ax = b$ có hai nghiệm phân biệt $x_1 \ne x_2$, thì nó có vô số nghiệm.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Chương 2)</summary>
+
+1. $(x, y) = (2, 1)$.
+2. $\begin{pmatrix} 1 & 0 & -1 \\ 0 & 1 & 2 \\ 0 & 0 & 0 \end{pmatrix}$.
+3. $\text{rank}(A) = 2$.
+4. $x = t_1(2, 1, 0, 0)^T + t_2(-4, 0, 1, 1)^T$.
+5. $m \ne 4$.
+6. $m = 4$: $(z, 1-2z, z)^T$? Kiểm tra: $y = 1 - 2z$, $x = z \implies x+y+z=1$, $x+2y+3z = z+2-4z+3z=2$. Đúng!
+7. $a = 3, b = -1, c = 1$.
+8. $(x_1, x_2, x_3) = (4, 3, 2)$.
+9. Không đổi hàng làm mất chính xác $x$; đổi hàng cho $x \approx 1{,}00, y \approx 1{,}00$.
+10. Mọi $(1-t)x_1 + t x_2$ ($t \in \mathbb{R}$) đều là nghiệm.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

@@ -158,6 +158,35 @@ It is the image of the unit ball (volume $\tfrac43 \pi$) under $\operatorname{di
 
 </details>
 
+## Chapter 4 Problem Set (10 Problems)
+
+1. Compute $\det\begin{pmatrix} 2 & 1 & 3 \\ 0 & -1 & 4 \\ 0 & 0 & 5 \end{pmatrix}$.
+2. Find the area of the parallelogram spanned by $(2, 1)$ and $(1, 3)$.
+3. Factor the Vandermonde determinant $\det\begin{pmatrix} 1 & 1 & 1 \\ a & b & c \\ a^2 & b^2 & c^2 \end{pmatrix}$.
+4. Compute $\det\begin{pmatrix} 1 & 2 & 3 & 4 \\ 2 & 3 & 4 & 1 \\ 3 & 4 & 1 & 2 \\ 4 & 1 & 2 & 3 \end{pmatrix}$.
+5. Find $m$ such that $\begin{pmatrix} 1 & 2 & 1 \\ 2 & m & 2 \\ 1 & 1 & m \end{pmatrix}$ is singular.
+6. Use Cramer's rule to solve $\begin{cases} 3x + 2y = 7 \\ x - 4y = -7 \end{cases}$.
+7. If $A$ is $3\times 3$ with $\det(A) = 3$, find $\det(2A)$, $\det(A^T A^{-1})$, and $\det(A^4)$.
+8. Prove $\det(A) = 0$ for any odd-sized skew-symmetric matrix.
+9. Find the volume of the parallelepiped spanned by $(1, 0, 1)$, $(0, 2, 1)$, $(1, 1, 3)$.
+10. Prove $\det(\text{adj}(A)) = (\det A)^{n-1}$ for an invertible $n\times n$ matrix $A$.
+
+<details markdown="1">
+<summary>Answers & Hints (Chapter 4)</summary>
+
+1. $-10$.
+2. $5$.
+3. $(b-a)(c-a)(c-b)$.
+4. $160$.
+5. $m \in \{1, 4\}$.
+6. $(1, 2)$.
+7. $24$, $1$, $81$.
+8. $\det(A) = \det(-A) = (-1)^n \det(A) = -\det(A)$.
+9. $5$.
+10. Take $\det$ of $A\,\text{adj}(A) = (\det A)I_n$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

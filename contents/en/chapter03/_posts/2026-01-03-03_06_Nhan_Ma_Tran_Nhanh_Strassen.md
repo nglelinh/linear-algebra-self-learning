@@ -151,6 +151,35 @@ Results depend on the machine, but a Python implementation is usually slower tha
 
 </details>
 
+## Chapter 3 Problem Set (10 Problems)
+
+1. Compute $AB$ and $BA$ for $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ and $B = \begin{pmatrix} 0 & 1 \\ -1 & 2 \end{pmatrix}$.
+2. Find all $2\times 2$ matrices commuting with $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$.
+3. Compute $A^n$ for $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$.
+4. Invert $A = \begin{pmatrix} 2 & 5 \\ 1 & 3 \end{pmatrix}$.
+5. Use Gauss–Jordan elimination to invert $\begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}$.
+6. Find the $LU$ factorization of $A = \begin{pmatrix} 2 & 3 \\ 4 & 9 \end{pmatrix}$.
+7. Prove $(AB)^{-1} = B^{-1} A^{-1}$ for invertible $A, B$.
+8. Prove that every skew-symmetric matrix ($A^T = -A$) has zero diagonal entries.
+9. Find the inverse of the block diagonal matrix $\begin{pmatrix} A & 0 \\ 0 & B \end{pmatrix}$.
+10. Compare scalar multiplications for $4\times 4$ matrices: standard ($n^3$) vs. Strassen ($7^2$).
+
+<details markdown="1">
+<summary>Answers & Hints (Chapter 3)</summary>
+
+1. $AB = \begin{pmatrix} -2 & 5 \\ -4 & 11 \end{pmatrix}$, $BA = \begin{pmatrix} 3 & 4 \\ 5 & 6 \end{pmatrix}$.
+2. $\begin{pmatrix} a & b \\ 0 & a \end{pmatrix}$.
+3. $\begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix}$.
+4. $\begin{pmatrix} 3 & -5 \\ -1 & 2 \end{pmatrix}$.
+5. $\tfrac{1}{2}\begin{pmatrix} 1 & -1 & 1 \\ 1 & 1 & -1 \\ -1 & 1 & 1 \end{pmatrix}$.
+6. $L = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}, U = \begin{pmatrix} 2 & 3 \\ 0 & 3 \end{pmatrix}$.
+7. $(AB)(B^{-1}A^{-1}) = I$.
+8. $a_{ii} = -a_{ii} \implies a_{ii} = 0$.
+9. $\text{diag}(A^{-1}, B^{-1})$.
+10. $64$ vs. $49$ (two levels of recursion).
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

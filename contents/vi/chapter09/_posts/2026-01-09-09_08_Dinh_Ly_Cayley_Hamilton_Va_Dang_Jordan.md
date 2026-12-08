@@ -113,6 +113,35 @@ $N^2$ chỉ có số $1$ ở vị trí $(1, 3)$; $N^3 = 0$. Vậy $e^{tN} = I + 
 
 </details>
 
+## Bài tập tổng hợp Chương 9 (10 bài)
+
+1. Tìm trị riêng và vectơ riêng của $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$.
+2. Chéo hóa ma trận $A = \begin{pmatrix} 1 & 4 \\ 2 & 3 \end{pmatrix}$ dưới dạng $P D P^{-1}$.
+3. Dùng chéo hóa tính $A^{10}$ với $A = \begin{pmatrix} 3 & 0 \\ 4 & 1 \end{pmatrix}$.
+4. Tìm trị riêng phức của ma trận quay $R(\pi/2) = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$.
+5. Giải hệ vi phân $\vec{x}'(t) = \begin{pmatrix} 2 & 0 \\ 0 & -3 \end{pmatrix}\vec{x}(t)$ với $\vec{x}(0) = (1, 4)^T$.
+6. Chứng minh tích các trị riêng bằng $\det(A)$ và tổng các trị riêng bằng $\text{tr}(A)$.
+7. Kiểm chứng định lý Cayley–Hamilton cho $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ ($A^2 - 5A - 2I = 0$).
+8. Dùng Cayley–Hamilton biểu diễn $A^{-1}$ theo $A$ và $I$ cho ma trận ở bài 7.
+9. Ma trận $J = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$ có chéo hóa được không? Vì sao?
+10. Tìm số hạng tổng quát $F_n$ của dãy Fibonacci qua trị riêng của $\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Chương 9)</summary>
+
+1. $\lambda_1 = 5$ với $(1, 1)^T$; $\lambda_2 = 2$ với $(1, -2)^T$.
+2. $\lambda = 5, -1$; $P = \begin{pmatrix} 1 & 2 \\ 1 & -1 \end{pmatrix}$, $D = \text{diag}(5, -1)$.
+3. $P = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}$, $D^{10} = \text{diag}(3^{10}, 1) \implies A^{10} = \begin{pmatrix} 3^{10} & 0 \\ 2(3^{10}-1) & 1 \end{pmatrix}$.
+4. $\lambda = \pm i$.
+5. $(e^{2t}, 4e^{-3t})^T$.
+6. Từ hệ số tự do và hệ số $\lambda^{n-1}$ của $\det(\lambda I - A)$.
+7. $A^2 = \begin{pmatrix} 7 & 10 \\ 15 & 22 \end{pmatrix} = 5A + 2I$.
+8. $A^{-1} = \tfrac{1}{2}(A - 5I)$.
+9. Không, vì bội đại số của $\lambda = 2$ là $2$ nhưng bội hình học là $1$.
+10. $F_n = \dfrac{1}{\sqrt{5}}\left[\left(\dfrac{1+\sqrt{5}}{2}\right)^n - \left(\dfrac{1-\sqrt{5}}{2}\right)^n\right]$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

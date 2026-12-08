@@ -142,6 +142,35 @@ For very small $\lambda$, the solution for $b'$ stays near $(0.5, 1.5)$. The two
 
 </details>
 
+## Chapter 8 Problem Set (10 Problems)
+
+1. Solve $A^T A \hat{x} = A^T b$ for $A = (1, 1, 1)^T$ and $b = (1, 3, 5)^T$.
+2. Fit $y = ax + b$ by least squares to $(0, 0), (1, 2), (2, 2)$.
+3. Compute the projection matrix $P = A(A^T A)^{-1}A^T$ for $A = (1, 2, 2)^T$.
+4. Verify $P^2 = P$ and $P^T = P$ for any orthogonal projection matrix.
+5. Compute the residual $e = b - A\hat{x}$ in Problem 1 and check $A^T e = 0$.
+6. Why is $QR$ numerically preferable to normal equations $A^T A \hat{x} = A^T b$?
+7. Find $\kappa_2(A)$ for $A = \text{diag}(10, 0.1)$.
+8. Derive the closed-form solution to Ridge regression $\min_x \lVert Ax - b\rVert^2 + \lambda \lVert x\rVert^2$.
+9. Prove $A^T A + \lambda I$ is always invertible for $\lambda > 0$.
+10. Fit $y = c_0 + c_1 x + c_2 x^2$ to $(-1, 2), (0, 1), (1, 2), (2, 5)$.
+
+<details markdown="1">
+<summary>Answers & Hints (Chapter 8)</summary>
+
+1. $\hat{x} = 3$.
+2. $y = x + 1/3$.
+3. $\tfrac{1}{9} A A^T$.
+4. Expand $(A(A^TA)^{-1}A^T)^2$.
+5. $e = (-2, 0, 2)^T$, $A^T e = 0$.
+6. Normal equations square the condition number: $\kappa(A^T A) = \kappa(A)^2$.
+7. $100$.
+8. $(A^T A + \lambda I)^{-1} A^T b$.
+9. $x^T(A^T A + \lambda I)x = \lVert Ax\rVert^2 + \lambda\lVert x\rVert^2 > 0$ for $x \ne 0$.
+10. $y = 1 + x^2$ (exact fit).
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

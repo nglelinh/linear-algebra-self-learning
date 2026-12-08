@@ -168,6 +168,35 @@ The determinant is $(t - 1)^2$, so the matrix is singular exactly when $t = 1$.
 
 </details>
 
+## Chapter 0 Problem Set (10 Problems)
+
+1. Show that $f: \mathbb{R} \to \mathbb{R}$, $f(x) = x^3$, is bijective and find $f^{-1}$.
+2. For $f(x) = x^2$ on $\mathbb{R}$, find the preimage $f^{-1}([1, 4])$.
+3. Write $z = 1 - i\sqrt{3}$ in polar (trigonometric) form.
+4. Compute $(1 + i)^{10}$ using De Moivre's theorem.
+5. Solve $z^3 = 8$ in $\mathbb{C}$.
+6. Compute $(2 + 3i)(4 - i)$ and its modulus.
+7. If $A$ is $3\times 4$ and $B$ is $4\times 2$, what is the shape of $AB$ and how many scalar multiplications does it take?
+8. In NumPy, if `A` has shape `(100, 50)` and `x` has shape `(50,)`, what are the shapes of `A @ x` and `x.T @ A.T`?
+9. Why does floating-point arithmetic give $(10^{16} + 1) - 10^{16} = 0$?
+10. Verify distributivity for $z_1 = 1+i$, $z_2 = 2$, $z_3 = -i$.
+
+<details markdown="1">
+<summary>Answers & Hints (Chapter 0)</summary>
+
+1. Strictly increasing and unbounded; $f^{-1}(y) = \sqrt[3]{y}$.
+2. $[-2, -1] \cup [1, 2]$.
+3. $2(\cos(-\pi/3) + i\sin(-\pi/3))$.
+4. $32i$.
+5. $2, -1 \pm i\sqrt{3}$.
+6. $11 + 10i$, modulus $\sqrt{221}$.
+7. $3\times 2$; $24$ multiplications.
+8. Both `(100,)`.
+9. IEEE-754 double precision has 53 mantissa bits ($\approx 16$ decimal digits), absorbing $1$.
+10. Both sides equal $3 + i$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

@@ -149,6 +149,35 @@ Without pivoting the opening system gives $x = 0$. With pivoting it gives $x = 1
 
 </details>
 
+## Chapter 2 Problem Set (10 Problems)
+
+1. Solve $\begin{cases} 2x + y = 5 \\ x - 3y = -1 \end{cases}$ by Gaussian elimination.
+2. Reduce $\begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 1 & 1 & 1 \end{pmatrix}$ to RREF.
+3. Find the rank of $A = \begin{pmatrix} 1 & 2 & -1 & 3 \\ 2 & 4 & -2 & 6 \\ 0 & 1 & 1 & -1 \end{pmatrix}$.
+4. Find the general solution to $Ax = 0$ for $A = \begin{pmatrix} 1 & -2 & 1 & 3 \\ 2 & -4 & 3 & 5 \end{pmatrix}$.
+5. Find all $m$ for which $\begin{cases} x + y + z = 1 \\ x + 2y + 3z = 2 \\ 2x + 3y + mz = 3 \end{cases}$ has a unique solution.
+6. Find $m$ for infinitely many solutions in Problem 5 and write the general solution.
+7. Fit $y = ax^2 + bx + c$ through $(0, 1), (1, 3), (-1, 5)$.
+8. Balance $x_1 \text{Fe} + x_2 \text{O}_2 \to x_3 \text{Fe}_2\text{O}_3$ as a homogeneous system.
+9. Compare solving $\begin{cases} 10^{-4} x + y = 1 \\ x + y = 2 \end{cases}$ with and without partial pivoting at 3 significant digits.
+10. Prove that if $Ax = b$ has two distinct solutions $x_1 \ne x_2$, it has infinitely many.
+
+<details markdown="1">
+<summary>Answers & Hints (Chapter 2)</summary>
+
+1. $(2, 1)$.
+2. $\begin{pmatrix} 1 & 0 & -1 \\ 0 & 1 & 2 \\ 0 & 0 & 0 \end{pmatrix}$.
+3. $2$.
+4. $t_1(2, 1, 0, 0)^T + t_2(-4, 0, 1, 1)^T$.
+5. $m \ne 4$.
+6. $m = 4$: $(z, 1 - 2z, z)^T$.
+7. $a = 3, b = -1, c = 1$.
+8. $(4, 3, 2)$.
+9. Partial pivoting avoids dividing by $10^{-4}$ and preserves $x \approx 1.00, y \approx 1.00$.
+10. $(1-t)x_1 + tx_2$ is a solution for every $t \in \mathbb{R}$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

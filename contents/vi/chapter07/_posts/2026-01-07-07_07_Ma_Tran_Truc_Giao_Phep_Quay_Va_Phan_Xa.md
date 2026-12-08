@@ -161,6 +161,35 @@ Cột thứ nhất là vectơ đơn vị nên có dạng $(\cos\theta, \sin\thet
 
 </details>
 
+## Bài tập tổng hợp Chương 7 (10 bài)
+
+1. Kiểm chứng bất đẳng thức Cauchy–Schwarz cho $u = (1, 2, -2)$ và $v = (3, 0, 4)$.
+2. Tìm hình chiếu vuông góc của $b = (3, 4)$ lên đường thẳng sinh bởi $a = (1, 2)$.
+3. Tìm phần bù trực giao $W^\perp$ của $W = \text{span}\{(1, 1, 1)\}$ trong $\mathbb{R}^3$.
+4. Trực chuẩn hóa Gram–Schmidt cho cơ sở $\{(1, 1, 0), (1, 0, 1)\}$.
+5. Tìm phân rã $A = QR$ của $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \\ 0 & 0 \end{pmatrix}$? (Thử với $A = \begin{pmatrix} 3 & 1 \\ 4 & 2 \end{pmatrix}$.)
+6. Kiểm tra $Q = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$ có phải ma trận trực giao không và tìm $Q^{-1}$.
+7. Chứng minh mọi ma trận trực giao $Q$ đều bảo toàn độ dài: $\lVert Qx\rVert = \lVert x\rVert$.
+8. Tìm ma trận phản xạ Householder $H = I - 2\dfrac{uu^T}{u^T u}$ đối xứng qua đường thẳng $x + y = 0$ trong $\mathbb{R}^2$.
+9. Trong không gian $\mathcal{P}_1$ với tích vô hướng $\langle f, g\rangle = \int_0^1 f(x)g(x)\,dx$, trực giao hóa $\{1, x\}$.
+10. Chứng minh nếu $Q$ trực giao thì $\det(Q) = \pm 1$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Chương 7)</summary>
+
+1. $\lvert u\cdot v\rvert = 5 \le \lVert u\rVert \lVert v\rVert = 3\cdot 5 = 15$.
+2. $\dfrac{3+8}{5}(1, 2) = \left(\tfrac{11}{5}, \tfrac{22}{5}\right)$.
+3. Mặt phẳng $x + y + z = 0$, $\dim W^\perp = 2$.
+4. $q_1 = \tfrac{1}{\sqrt{2}}(1, 1, 0)$, $q_2 = \tfrac{1}{\sqrt{6}}(1, -1, 2)$.
+5. $Q = \begin{pmatrix} 3/5 & -4/5 \\ 4/5 & 3/5 \end{pmatrix}$, $R = \begin{pmatrix} 5 & 11/5 \\ 0 & 2/5 \end{pmatrix}$.
+6. $Q^T Q = I_2 \implies Q^{-1} = Q^T$.
+7. $\lVert Qx\rVert^2 = x^T Q^T Q x = x^T x = \lVert x\rVert^2$.
+8. $u = (1, 1)^T \implies H = \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}$.
+9. $\{1, x - \tfrac{1}{2}\}$.
+10. $1 = \det(I) = \det(Q^T Q) = (\det Q)^2 \implies \det Q = \pm 1$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

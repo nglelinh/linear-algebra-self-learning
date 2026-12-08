@@ -112,6 +112,35 @@ Dùng `U, s_, Vt = np.linalg.svd(At, full_matrices=False)` và `Ak = (U[:, :k] *
 
 </details>
 
+## Bài tập tổng hợp Chương 11 (10 bài)
+
+1. Tìm các giá trị kỳ dị của $A = \begin{pmatrix} 3 & 0 \\ 0 & -2 \end{pmatrix}$.
+2. Tìm phân rã SVD đầy đủ của $A = \begin{pmatrix} 3 & 4 \end{pmatrix}$.
+3. Tính SVD rút gọn của ma trận hạng $1$: $A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$.
+4. Tìm xấp xỉ hạng $1$ tốt nhất (theo chuẩn Frobenius) của $A = \text{diag}(5, 2, 0.5)$ và tính sai số xấp xỉ.
+5. Tính giả nghịch đảo Moore–Penrose $A^+$ của $A = \begin{pmatrix} 3 \\ 4 \end{pmatrix}$.
+6. Dùng SVD giải nghiệm chuẩn tối thiểu của hệ $x + 2y = 5$.
+7. Chứng minh các giá trị kỳ dị khác $0$ của $A$ bằng căn bậc hai các trị riêng dương của $A^T A$.
+8. Chứng minh $\lVert A\rVert_F^2 = \sum_i \sigma_i^2$.
+9. Một ảnh cỡ $1000\times 1000$ được nén bằng SVD giữ lại $k = 50$ thành phần đầu. Tỉ lệ số tham số lưu giữ là bao nhiêu?
+10. Giải thích mối liên hệ giữa ma trận hiệp phương sai $\tfrac{1}{n-1} X^T X$ trong PCA và các vectơ kỳ dị phải $V$ của ma trận dữ liệu đã quy tâm $X$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Chương 11)</summary>
+
+1. $\sigma_1 = 3, \sigma_2 = 2$.
+2. $U = (1)$, $\Sigma = (5, 0)$, $V = \begin{pmatrix} 3/5 & -4/5 \\ 4/5 & 3/5 \end{pmatrix}$.
+3. $\sigma_1 = 5$, $u_1 = \tfrac{1}{\sqrt{5}}(1, 2)^T$, $v_1 = \tfrac{1}{\sqrt{5}}(1, 2)^T$.
+4. $\text{diag}(5, 0, 0)$; sai số Frobenius $\sqrt{2^2 + 0{,}5^2} = \sqrt{4{,}25}$.
+5. $A^+ = \tfrac{1}{25}(3, 4)$.
+6. $x = 1, y = 2$ (hình chiếu của gốc lên đường thẳng).
+7. Từ $A^T A = V \Sigma^T \Sigma V^T$.
+8. Do chuẩn Frobenius bất biến dưới phép nhân ma trận trực giao $U, V^T$.
+9. $50(1000 + 1000 + 1) / 10^6 \approx 10\%$.
+10. Các cột của $V$ chính là các vectơ riêng trực chuẩn của $X^T X$ (các trục chính PCA).
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

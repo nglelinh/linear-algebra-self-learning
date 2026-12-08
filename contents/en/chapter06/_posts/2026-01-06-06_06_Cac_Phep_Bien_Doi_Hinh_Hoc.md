@@ -172,6 +172,35 @@ $M = T(c)\, R(\theta)\, T(-c)$, where $T(c)$ is the translation matrix. $M(c_1, 
 
 </details>
 
+## Chapter 6 Problem Set (10 Problems)
+
+1. Verify $T(x, y) = (x + y, x - 2y, 3y)$ is linear and write its standard matrix.
+2. Is $T(x, y) = (x + 1, 2y)$ linear? Why or why not?
+3. Find $\ker(T)$ and $\text{im}(T)$ for $T(x, y, z) = (x, y, 0)$.
+4. Write the matrix of a $90^\circ$ counterclockwise rotation in $\mathbb{R}^2$.
+5. Write the matrix of reflection across the line $y = x$ in $\mathbb{R}^2$.
+6. For $D(p) = p'$ on $\mathcal{P}_2$, write its matrix in $\{1, x, x^2\}$ and find $\ker(D), \text{im}(D)$.
+7. Compute $P^{-1} A P$ for $A = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$ and $P = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$.
+8. Prove similar matrices have the same trace and determinant.
+9. Write the horizontal shear matrix mapping $(1, 0) \mapsto (1, 0)$ and $(0, 1) \mapsto (k, 1)$.
+10. If $T: V \to W$ is linear with $\dim V = \dim W < \infty$, prove $T$ is injective iff it is surjective.
+
+<details markdown="1">
+<summary>Answers & Hints (Chapter 6)</summary>
+
+1. $\begin{pmatrix} 1 & 1 \\ 1 & -2 \\ 0 & 3 \end{pmatrix}$.
+2. No, $T(0, 0) \ne (0, 0)$.
+3. $\ker(T) = \text{span}\{(0,0,1)\}$, $\text{im}(T) = xy$-plane.
+4. $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$.
+5. $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$.
+6. $\begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix}$; $\ker = \text{constants}$, $\text{im} = \mathcal{P}_1$.
+7. $\begin{pmatrix} 1 & 4 \\ 0 & 3 \end{pmatrix}$.
+8. $\text{tr}(P^{-1}AP) = \text{tr}(A)$ by cyclic property of trace.
+9. $\begin{pmatrix} 1 & k \\ 0 & 1 \end{pmatrix}$.
+10. Immediate from Rank–Nullity.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

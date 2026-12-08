@@ -161,6 +161,35 @@ The first column is a unit vector, so it is $(\cos\theta, \sin\theta)$. The seco
 
 </details>
 
+## Chapter 7 Problem Set (10 Problems)
+
+1. Verify Cauchy–Schwarz for $u = (1, 2, -2)$ and $v = (3, 0, 4)$.
+2. Project $b = (3, 4)$ orthogonally onto $\text{span}\{(1, 2)\}$.
+3. Find $W^\perp$ for $W = \text{span}\{(1, 1, 1)\}$ in $\mathbb{R}^3$.
+4. Apply Gram–Schmidt to $\{(1, 1, 0), (1, 0, 1)\}$.
+5. Find the $QR$ factorization of $A = \begin{pmatrix} 3 & 1 \\ 4 & 2 \end{pmatrix}$.
+6. Show $Q = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$ is orthogonal and find $Q^{-1}$.
+7. Prove every orthogonal matrix preserves norms: $\lVert Qx\rVert = \lVert x\rVert$.
+8. Find the Householder reflection matrix across $x + y = 0$ in $\mathbb{R}^2$.
+9. Orthonormalize $\{1, x\}$ under $\langle f, g\rangle = \int_0^1 f(x)g(x)\,dx$.
+10. Prove $\det(Q) = \pm 1$ for any orthogonal matrix $Q$.
+
+<details markdown="1">
+<summary>Answers & Hints (Chapter 7)</summary>
+
+1. $5 \le 3\cdot 5 = 15$.
+2. $(11/5, 22/5)$.
+3. $x + y + z = 0$.
+4. $q_1 = \tfrac{1}{\sqrt{2}}(1,1,0)$, $q_2 = \tfrac{1}{\sqrt{6}}(1,-1,2)$.
+5. $Q = \begin{pmatrix} 3/5 & -4/5 \\ 4/5 & 3/5 \end{pmatrix}$, $R = \begin{pmatrix} 5 & 11/5 \\ 0 & 2/5 \end{pmatrix}$.
+6. $Q^{-1} = Q^T$.
+7. $\lVert Qx\rVert^2 = x^T Q^T Q x = \lVert x\rVert^2$.
+8. $\begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}$.
+9. $\{1, \sqrt{12}(x - 1/2)\}$.
+10. $(\det Q)^2 = \det(Q^T Q) = 1$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

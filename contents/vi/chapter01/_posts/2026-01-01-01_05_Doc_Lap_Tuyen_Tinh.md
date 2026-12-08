@@ -177,6 +177,35 @@ Hạng lần đầu là 2 (phụ thuộc), lần sau là 3 (độc lập). Một
 
 </details>
 
+## Bài tập tổng hợp Chương 1 (10 bài)
+
+1. Cho $u = (1, -2, 3)$ và $v = (2, 1, -1)$. Tính $3u - 2v$ và $u\cdot v$.
+2. Tìm góc giữa $u = (1, 1, 0)$ và $v = (0, 1, 1)$.
+3. Tìm $k$ để $u = (1, k, -2)$ vuông góc với $v = (3, 2, 1)$.
+4. Viết phương trình tham số đường thẳng qua $A(1, 0, -1)$ có vectơ chỉ phương $d = (2, -3, 4)$.
+5. Viết phương trình mặt phẳng qua $M(1, 2, 1)$ và vuông góc với $n = (2, -1, 3)$.
+6. Kiểm tra xem $w = (5, 1, 7)$ có thuộc $\text{span}\{(1, 2, 1), (2, -1, 3)\}$ không.
+7. Xét tính độc lập tuyến tính của $\{(1, 1, 0), (0, 1, 1), (1, 0, 1)\}$ trong $\mathbb{R}^3$.
+8. Tìm $m$ để ba vectơ $(1, 2, 1)$, $(2, 1, 3)$, $(1, -1, m)$ phụ thuộc tuyến tính.
+9. Chứng minh bất kỳ $4$ vectơ nào trong $\mathbb{R}^3$ đều phụ thuộc tuyến tính.
+10. Nếu $\{u, v\}$ độc lập tuyến tính, chứng minh $\{u + v, u - v\}$ cũng độc lập tuyến tính.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Chương 1)</summary>
+
+1. $3u - 2v = (-1, -8, 11)$; $u\cdot v = -3$.
+2. $\cos\theta = \tfrac{1}{2} \implies \theta = 60^\circ$.
+3. $3 + 2k - 2 = 0 \implies k = -\tfrac{1}{2}$.
+4. $(x, y, z) = (1 + 2t, -3t, -1 + 4t)$.
+5. $2x - y + 3z = 3$.
+6. Có: $w = 1\cdot(1, 2, 1) + 2\cdot(2, -1, 3)$.
+7. Độc lập tuyến tính (định thức bằng $2 \ne 0$).
+8. $(1, -1, m) = (2, 1, 3) - (1, 2, 1) \implies m = 2$.
+9. Số vectơ lớn hơn số chiều $3$ của $\mathbb{R}^3$.
+10. $a(u+v) + b(u-v) = (a+b)u + (a-b)v = 0 \implies a+b=0, a-b=0 \implies a=b=0$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

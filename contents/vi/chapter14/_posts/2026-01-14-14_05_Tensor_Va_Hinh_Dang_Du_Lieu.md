@@ -131,6 +131,35 @@ Reshape đọc các phần tử theo hàng $0, 1, 2, 3, 4, 5$ rồi xếp lại:
 
 </details>
 
+## Bài tập tổng hợp Chương 14 (10 bài)
+
+1. Tính độ tương tự cosin giữa hai vectơ đặc trưng $u = (1, 2, 2)$ và $v = (2, 1, -2)$.
+2. Tại sao trong xử lý ngôn ngữ tự nhiên ta thường dùng độ tương tự cosin thay cho khoảng cách Euclid?
+3. Một tầng tuyến tính trong mạng nơ-ron nhận đầu vào $x \in \mathbb{R}^{128}$ và trả ra $y \in \mathbb{R}^{64}$ ($y = Wx + b$). Tìm kích thước của $W$, $b$ và tổng số tham số học được.
+4. Nếu một mạng 2 tầng không có hàm kích hoạt phi tuyến ($y = W_2(W_1 x)$), tại sao nó chỉ tương đương với 1 tầng duy nhất?
+5. Trong phân rã ma trận hệ gợi ý $R \approx U V^T$ ($R$ cỡ $1000\times 500$, hạng ẩn $k = 20$), so sánh số phần tử của $R$ với tổng tham số của $U, V$.
+6. Cho tensor ảnh màu kích thước `(32, 224, 224, 3)` (batch, height, width, channels). Tổng số phần tử là bao nhiêu?
+7. Tính gradient của hàm mất mát bình phương $L(w) = \tfrac{1}{2}\lVert Xw - y\rVert^2$ theo $w$.
+8. Viết công thức một bước cập nhật Gradient Descent cho bài 7 với tốc độ học $\eta$.
+9. Trong cơ chế Self-Attention của Transformer, nếu $Q, K$ có cỡ $(T, d_k)$, tại sao $QK^T / \sqrt{d_k}$ có cỡ $T\times T$?
+10. Giải thích vì sao chuẩn hóa dữ liệu (trừ trung bình, chia độ lệch chuẩn) giúp ma trận $X^T X$ có số điều kiện tốt hơn khi huấn luyện mô hình tuyến tính.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Chương 14)</summary>
+
+1. $\cos\theta = \dfrac{2 + 2 - 4}{3\cdot 3} = 0$ (hai vectơ trực giao).
+2. Độ tương tự cosin bất biến với độ dài văn bản (chỉ đo góc giữa các hướng chủ đề).
+3. $W$ cỡ $64\times 128$, $b$ cỡ $64$; tổng $64\cdot 128 + 64 = 8256$ tham số.
+4. Tích hai phép biến đổi tuyến tính $W_2 W_1$ vẫn là một ma trận tuyến tính $W$.
+5. $500\,000$ phần tử so với $(1000 + 500)\times 20 = 30\,000$ tham số.
+6. $32 \times 224 \times 224 \times 3 = 4\,816\,896$.
+7. $\nabla_w L = X^T(Xw - y)$.
+8. $w_{\text{new}} = w - \eta X^T(Xw - y)$.
+9. $(T \times d_k)(d_k \times T) = T \times T$, đo mức tương đồng giữa mọi cặp token.
+10. Đưa các đặc trưng về cùng thang đo giúp các trị riêng của $X^T X$ đồng đều hơn, giảm $\kappa(X^T X)$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

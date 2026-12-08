@@ -158,6 +158,35 @@ Không: $(\det A)^2 = \det(-I) = -1$ là vô lý với số thực. (Với cấp
 
 </details>
 
+## Bài tập tổng hợp Chương 4 (10 bài)
+
+1. Tính định thức $\det\begin{pmatrix} 2 & 1 & 3 \\ 0 & -1 & 4 \\ 0 & 0 & 5 \end{pmatrix}$.
+2. Tính diện tích hình bình hành tạo bởi $(2, 1)$ và $(1, 3)$.
+3. Tính $\det\begin{pmatrix} 1 & 1 & 1 \\ a & b & c \\ a^2 & b^2 & c^2 \end{pmatrix}$ (định thức Vandermonde).
+4. Tính $\det\begin{pmatrix} 1 & 2 & 3 & 4 \\ 2 & 3 & 4 & 1 \\ 3 & 4 & 1 & 2 \\ 4 & 1 & 2 & 3 \end{pmatrix}$.
+5. Tìm $m$ để ma trận $\begin{pmatrix} 1 & 2 & 1 \\ 2 & m & 2 \\ 1 & 1 & m \end{pmatrix}$ không khả nghịch.
+6. Dùng quy tắc Cramer giải $\begin{cases} 3x + 2y = 7 \\ x - 4y = -7 \end{cases}$.
+7. Cho $\det(A) = 3$ với $A$ cỡ $3\times 3$. Tính $\det(2A)$, $\det(A^T A^{-1})$ và $\det(A^4)$.
+8. Chứng minh nếu $A$ phản đối xứng cỡ lẻ ($n = 2k+1$) thì $\det(A) = 0$.
+9. Tính thể tích hình hộp tạo bởi $(1, 0, 1)$, $(0, 2, 1)$, $(1, 1, 3)$.
+10. Cho $A$ khả nghịch cỡ $n\times n$. Chứng minh $\det(\text{adj}(A)) = (\det A)^{n-1}$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Chương 4)</summary>
+
+1. $-10$.
+2. $\lvert 2\cdot 3 - 1\cdot 1\rvert = 5$.
+3. $(b - a)(c - a)(c - b)$.
+4. Cộng tất cả các hàng vào hàng 1 rút $10$, rồi khử: $160$.
+5. $\det = (m - 4)(m - 1) = 0 \implies m \in \{1, 4\}$.
+6. $(x, y) = (1, 2)$.
+7. $\det(2A) = 2^3\cdot 3 = 24$; $\det(A^T A^{-1}) = 1$; $\det(A^4) = 81$.
+8. $\det(A) = \det(A^T) = \det(-A) = (-1)^n \det(A) = -\det(A) \implies \det(A) = 0$.
+9. $\lvert\det\rvert = 5$.
+10. Từ $A\,\text{adj}(A) = (\det A)I_n$, lấy $\det$ hai vế: $\det A \cdot \det(\text{adj}(A)) = (\det A)^n$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

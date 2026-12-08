@@ -112,6 +112,35 @@ Use `U, s_, Vt = np.linalg.svd(At, full_matrices=False)` and `Ak = (U[:, :k] * s
 
 </details>
 
+## Chapter 11 Problem Set (10 Problems)
+
+1. Find the singular values of $A = \begin{pmatrix} 3 & 0 \\ 0 & -2 \end{pmatrix}$.
+2. Compute an SVD of $A = \begin{pmatrix} 3 & 4 \end{pmatrix}$.
+3. Compute the compact SVD of the rank-$1$ matrix $A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$.
+4. Find the best rank-$1$ approximation to $A = \text{diag}(5, 2, 0.5)$ and its Frobenius error.
+5. Compute the Moore–Penrose pseudoinverse $A^+$ of $A = (3, 4)^T$.
+6. Find the minimum-norm solution to $x + 2y = 5$.
+7. Prove nonzero singular values of $A$ are square roots of nonzero eigenvalues of $A^T A$.
+8. Prove $\lVert A\rVert_F^2 = \sum_i \sigma_i^2$.
+9. A $1000\times 1000$ image is compressed with rank-$50$ SVD. What fraction of storage is used?
+10. Explain how right singular vectors $V$ of centered data $X$ equal the principal directions of $\tfrac{1}{n-1}X^T X$.
+
+<details markdown="1">
+<summary>Answers & Hints (Chapter 11)</summary>
+
+1. $3, 2$.
+2. $\sigma_1 = 5$, $u_1 = (1)$, $v_1 = (3/5, 4/5)^T$.
+3. $\sigma_1 = 5$, $u_1 = v_1 = \tfrac{1}{\sqrt{5}}(1, 2)^T$.
+4. $\text{diag}(5, 0, 0)$, error $\sqrt{4.25}$.
+5. $\tfrac{1}{25}(3, 4)$.
+6. $(1, 2)^T$.
+7. From $A^T A = V(\Sigma^T\Sigma)V^T$.
+8. Orthogonal invariance of $\lVert\cdot\rVert_F$.
+9. $\approx 10\%$.
+10. $X^T X v_i = \sigma_i^2 v_i$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

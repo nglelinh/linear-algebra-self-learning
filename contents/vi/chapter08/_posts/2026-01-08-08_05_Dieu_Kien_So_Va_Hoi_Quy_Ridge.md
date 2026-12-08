@@ -142,6 +142,35 @@ Với $\lambda$ rất nhỏ, nghiệm của $b'$ ở gần $(0{,}5;\ 1{,}5)$. Ha
 
 </details>
 
+## Bài tập tổng hợp Chương 8 (10 bài)
+
+1. Cho $A = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ và $b = \begin{pmatrix} 1 \\ 3 \\ 5 \end{pmatrix}$. Giải phương trình chuẩn $A^T A \hat{x} = A^T b$.
+2. Tìm đường thẳng bình phương tối thiểu $y = ax + b$ khớp nhất với $(0, 0), (1, 2), (2, 2)$.
+3. Tìm ma trận chiếu vuông góc $P = A(A^T A)^{-1}A^T$ lên cột của $A = (1, 2, 2)^T$.
+4. Kiểm chứng các tính chất của ma trận chiếu: $P^2 = P$ và $P^T = P$.
+5. Tính phần dư $e = b - A\hat{x}$ trong bài 1 và kiểm tra $A^T e = 0$.
+6. Tại sao khi $A$ gần suy biến, giải $(A^T A)\hat{x} = A^T b$ kém ổn định hơn giải bằng phân rã $A = QR$?
+7. Tính số điều kiện $\kappa_2(A) = \sigma_{\max}/\sigma_{\min}$ của $A = \begin{pmatrix} 10 & 0 \\ 0 & 0{,}1 \end{pmatrix}$.
+8. Viết nghiệm đóng của hồi quy Ridge: $\min_x \lVert Ax - b\rVert^2 + \lambda \lVert x\rVert^2$ ($\lambda > 0$).
+9. Chứng minh $A^T A + \lambda I$ luôn khả nghịch với mọi $\lambda > 0$ và mọi ma trận $A$.
+10. Khớp parabol $y = c_0 + c_1 x + c_2 x^2$ với 4 điểm $(-1, 2), (0, 1), (1, 2), (2, 5)$ bằng ma trận thiết kế $A$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Chương 8)</summary>
+
+1. $3\hat{x} = 9 \implies \hat{x} = 3$.
+2. $y = x + \tfrac{1}{3}$.
+3. $P = \tfrac{1}{9}\begin{pmatrix} 1 & 2 & 2 \\ 2 & 4 & 4 \\ 2 & 4 & 4 \end{pmatrix}$.
+4. Kiểm tra trực tiếp $P^T = P$ và $P^2 = P$.
+5. $e = (-2, 0, 2)^T \implies A^T e = -2 + 0 + 2 = 0$.
+6. Vì $\kappa(A^T A) = \kappa(A)^2$, bình phương số điều kiện.
+7. $\kappa_2(A) = 10 / 0{,}1 = 100$.
+8. $\hat{x}_{\text{ridge}} = (A^T A + \lambda I)^{-1} A^T b$.
+9. Với $x \ne 0$: $x^T(A^T A + \lambda I)x = \lVert Ax\rVert^2 + \lambda\lVert x\rVert^2 > 0$.
+10. Đường cong $y = 1 + x^2$ khớp chính xác cả 4 điểm!
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

@@ -114,6 +114,35 @@ $\lVert Ax \rVert^2 = x^T(A^TA)x$, with $A^TA$ symmetric positive semidefinite. 
 
 </details>
 
+## Chapter 10 Problem Set (10 Problems)
+
+1. Orthogonally diagonalize $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ as $Q \Lambda Q^T$.
+2. Orthogonally diagonalize $A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$.
+3. Write the symmetric matrix for $q(x, y) = 3x^2 - 4xy + 5y^2$.
+4. Rotate $5x^2 + 4xy + 5y^2 = 9$ to principal axes and identify the conic.
+5. Use Sylvester's criterion to test positive definiteness of $\begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & 1 \\ 0 & 1 & 2 \end{pmatrix}$.
+6. Find all $c$ such that $\begin{pmatrix} 1 & 2 \\ 2 & c \end{pmatrix}$ is positive definite.
+7. Find the Cholesky factorization $A = L L^T$ of $\begin{pmatrix} 4 & 2 \\ 2 & 10 \end{pmatrix}$.
+8. Find the min and max of the Rayleigh quotient for $A = \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}$.
+9. Prove eigenvectors of a real symmetric matrix with distinct eigenvalues are orthogonal.
+10. Prove every positive definite matrix has strictly positive eigenvalues and is invertible.
+
+<details markdown="1">
+<summary>Answers & Hints (Chapter 10)</summary>
+
+1. $\Lambda = \text{diag}(3, 1)$, $Q = \tfrac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$.
+2. $\Lambda = \text{diag}(5, 0)$, $Q = \tfrac{1}{\sqrt{5}}\begin{pmatrix} 1 & -2 \\ 2 & 1 \end{pmatrix}$.
+3. $\begin{pmatrix} 3 & -2 \\ -2 & 5 \end{pmatrix}$.
+4. $7u^2 + 3v^2 = 9$ (ellipse).
+5. Leading principal minors $2, 3, 4 > 0$: positive definite.
+6. $c > 4$.
+7. $L = \begin{pmatrix} 2 & 0 \\ 1 & 3 \end{pmatrix}$.
+8. Min $2$, max $4$.
+9. $(\lambda_1 - \lambda_2)(v_1\cdot v_2) = 0$.
+10. $v^T A v = \lambda \lVert v\rVert^2 > 0$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

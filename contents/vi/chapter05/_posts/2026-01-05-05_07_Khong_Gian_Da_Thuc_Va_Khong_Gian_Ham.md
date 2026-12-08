@@ -124,6 +124,35 @@ Dùng `Poly(p, x).all_coeffs()` (đảo thứ tự) để lấy toạ độ. H�
 
 </details>
 
+## Bài tập tổng hợp Chương 5 (10 bài)
+
+1. Tập $W = \{(x, y, z) \in \mathbb{R}^3 : 2x - y + z = 0\}$ có phải là không gian con của $\mathbb{R}^3$ không? Tìm số chiều của $W$.
+2. Tập $\{(x, y) : xy = 0\}$ có phải là không gian con của $\mathbb{R}^2$ không?
+3. Tìm một cơ sở cho không gian cột $C(A)$ và không gian nghiệm $N(A)$ của $A = \begin{pmatrix} 1 & 2 & 0 & 1 \\ 2 & 4 & 1 & 3 \end{pmatrix}$.
+4. Tìm số chiều của $N(A)$ và $N(A^T)$ nếu $A$ cỡ $5\times 8$ có hạng $3$.
+5. Tìm tọa độ của $v = (5, 7)$ trong cơ sở $B = \{(1, 1), (1, -1)\}$.
+6. Tìm ma trận chuyển cơ sở từ $B = \{(1, 1), (1, -1)\}$ sang cơ sở chính tắc $E$.
+7. Xét tính độc lập tuyến tính của $\{1 + x, x + x^2, 1 + x^2\}$ trong $\mathcal{P}_2$.
+8. Tìm một cơ sở của không gian con $\{p \in \mathcal{P}_2 : p(1) = 0\}$.
+9. Chứng minh tập nghiệm của phương trình vi phân $y'' + y = 0$ là không gian vectơ $2$ chiều.
+10. Nếu $U, W$ là hai không gian con của $V$, chứng minh $\dim(U + W) = \dim U + \dim W - \dim(U \cap W)$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Chương 5)</summary>
+
+1. Có (mặt phẳng qua gốc $O$); $\dim W = 2$.
+2. Không (vì $(1, 0) + (0, 1) = (1, 1) \notin$ tập).
+3. Cơ sở $C(A)$: $\{(1, 2)^T, (0, 1)^T\}$; cơ sở $N(A)$: $\{(-2, 1, 0, 0)^T, (-1, 0, -1, 1)^T\}$.
+4. $\dim N(A) = 8 - 3 = 5$; $\dim N(A^T) = 5 - 3 = 2$.
+5. $(6, -1)^T$.
+6. $\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$.
+7. Độc lập tuyến tính ($\det = 2 \ne 0$).
+8. $\{x - 1, x^2 - 1\}$ ($\dim = 2$).
+9. Nghiệm tổng quát $c_1\cos x + c_2\sin x$ sinh bởi $\{\cos x, \sin x\}$ độc lập tuyến tính.
+10. Mở rộng cơ sở của $U \cap W$ thành cơ sở của $U$ và $W$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

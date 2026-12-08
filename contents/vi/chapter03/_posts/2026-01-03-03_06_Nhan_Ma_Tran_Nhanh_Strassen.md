@@ -151,6 +151,35 @@ Kết quả phụ thuộc máy, nhưng thường cài đặt Python chậm hơn 
 
 </details>
 
+## Bài tập tổng hợp Chương 3 (10 bài)
+
+1. Cho $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ và $B = \begin{pmatrix} 0 & 1 \\ -1 & 2 \end{pmatrix}$. Tính $AB$ và $BA$.
+2. Tìm tất cả ma trận $X$ cỡ $2\times 2$ giao hoán được với $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$.
+3. Tính $A^n$ với $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$.
+4. Tìm ma trận nghịch đảo $A^{-1}$ của $A = \begin{pmatrix} 2 & 5 \\ 1 & 3 \end{pmatrix}$.
+5. Dùng phương pháp Gauss–Jordan tìm nghịch đảo của $\begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}$.
+6. Tìm phân rã $A = LU$ cho $A = \begin{pmatrix} 2 & 3 \\ 4 & 9 \end{pmatrix}$.
+7. Chứng minh $(AB)^T = B^T A^T$ và $(AB)^{-1} = B^{-1} A^{-1}$ (khi $A, B$ khả nghịch).
+8. Nếu $A$ phản đối xứng ($A^T = -A$), chứng minh các phần tử đường chéo chính của $A$ đều bằng $0$.
+9. Cho ma trận khối $M = \begin{pmatrix} A & 0 \\ 0 & B \end{pmatrix}$ với $A, B$ khả nghịch. Viết $M^{-1}$.
+10. So sánh số phép nhân vô hướng khi nhân hai ma trận $4\times 4$ bằng cách thông thường và thuật toán Strassen ($1$ bước đệ quy).
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Chương 3)</summary>
+
+1. $AB = \begin{pmatrix} -2 & 5 \\ -4 & 11 \end{pmatrix}$, $BA = \begin{pmatrix} 3 & 4 \\ 5 & 6 \end{pmatrix}$.
+2. $X = \begin{pmatrix} a & b \\ 0 & a \end{pmatrix}$.
+3. $\begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix}$.
+4. $\begin{pmatrix} 3 & -5 \\ -1 & 2 \end{pmatrix}$.
+5. $\tfrac{1}{2}\begin{pmatrix} 1 & -1 & 1 \\ 1 & 1 & -1 \\ -1 & 1 & 1 \end{pmatrix}$.
+6. $L = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}$, $U = \begin{pmatrix} 2 & 3 \\ 0 & 3 \end{pmatrix}$.
+7. Kiểm tra $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = I$.
+8. $a_{ii} = -a_{ii} \implies a_{ii} = 0$.
+9. $\begin{pmatrix} A^{-1} & 0 \\ 0 & B^{-1} \end{pmatrix}$.
+10. Thông thường $4^3 = 64$; Strassen $1$ bước: $7 \times 2^3 = 56$ (hoặc $7^2 = 49$ nếu đệ quy 2 bước).
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

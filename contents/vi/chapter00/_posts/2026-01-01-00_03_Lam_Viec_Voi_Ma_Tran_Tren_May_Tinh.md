@@ -172,6 +172,35 @@ Với NumPy, kết quả khác ma trận đơn vị rõ rệt (sai số có th�
 
 </details>
 
+## Bài tập tổng hợp Chương 0 (10 bài)
+
+1. Cho ánh xạ $f: \mathbb{R} \to \mathbb{R}$, $f(x) = x^3$. Chứng minh $f$ là song ánh và tìm $f^{-1}$.
+2. Cho $f(x) = x^2$ trên $\mathbb{R}$. Tìm $f^{-1}([1, 4])$.
+3. Viết số phức $z = 1 - i\sqrt{3}$ dưới dạng lượng giác.
+4. Tính $(1 + i)^{10}$ bằng công thức De Moivre.
+5. Giải phương trình $z^3 = 8$ trên $\mathbb{C}$.
+6. Tính tích $(2 + 3i)(4 - i)$ và môđun của nó.
+7. Cho ma trận $A$ cỡ $3\times 4$ và $B$ cỡ $4\times 2$. Cỡ của $AB$ là bao nhiêu và cần bao nhiêu phép nhân vô hướng để tính?
+8. Trong Python/NumPy, nếu `A` cỡ $(100, 50)$ và `x` cỡ $(50,)`, nêu cỡ của `A @ x` và `x.T @ A.T`.
+9. Tại sao cộng hai số thực dấu phẩy động $(10^{16} + 1) - 10^{16}$ trên máy tính cho kết quả $0$?
+10. Kiểm tra tính chất phân phối của phép nhân số phức trên $z_1 = 1+i$, $z_2 = 2$, $z_3 = -i$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Chương 0)</summary>
+
+1. Hàm tăng ngặt và liên tục từ $-\infty$ đến $+\infty$; $f^{-1}(y) = \sqrt[3]{y}$.
+2. $[-2, -1] \cup [1, 2]$.
+3. $2\left(\cos\left(-\tfrac{\pi}{3}\right) + i\sin\left(-\tfrac{\pi}{3}\right)\right)$.
+4. $(\sqrt{2})^{10} e^{i 10\pi/4} = 32 i$.
+5. $z_k = 2 e^{i 2k\pi/3}$ với $k = 0, 1, 2$ ($2, -1 \pm i\sqrt{3}$).
+6. $11 + 10i$; môđun $\sqrt{13}\cdot\sqrt{17} = \sqrt{221}$.
+7. Cỡ $3\times 2$; cần $3\cdot 2\cdot 4 = 24$ phép nhân.
+8. Cả hai đều có cỡ `(100,)`.
+9. Do độ chính xác $53$ bit của chuẩn IEEE-754 ($\approx 16$ chữ số thập phân) làm tròn mất số $1$.
+10. $z_1(z_2 + z_3) = (1+i)(2-i) = 3+i = 2(1+i) + (1+i)(-i)$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

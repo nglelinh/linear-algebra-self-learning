@@ -131,6 +131,35 @@ Reshape reads the entries row by row, $0, 1, 2, 3, 4, 5$, and refills: $\begin{b
 
 </details>
 
+## Chapter 14 Problem Set (10 Problems)
+
+1. Compute the cosine similarity between $u = (1, 2, 2)$ and $v = (2, 1, -2)$.
+2. Why is cosine similarity often preferred over Euclidean distance for text embeddings?
+3. A linear layer maps $\mathbb{R}^{128} \to \mathbb{R}^{64}$ via $y = Wx + b$. Find the shapes of $W, b$ and total trainable parameters.
+4. Why does stacking two linear layers $W_2(W_1 x)$ without nonlinearity collapse to a single linear layer?
+5. In matrix factorization $R \approx UV^T$ ($1000\times 500$, $k = 20$), compare entries of $R$ vs. total parameters in $U, V$.
+6. How many scalars are in an image batch tensor of shape `(32, 224, 224, 3)`?
+7. Compute $\nabla_w L$ for $L(w) = \tfrac{1}{2}\lVert Xw - y\rVert^2$.
+8. Write one gradient descent step for Problem 7 with learning rate $\eta$.
+9. In Transformer self-attention, why does $Q K^T$ have shape $T\times T$ when $Q, K$ are $T\times d_k$?
+10. Why does feature standardization improve the condition number of $X^T X$?
+
+<details markdown="1">
+<summary>Answers & Hints (Chapter 14)</summary>
+
+1. $0$ (orthogonal).
+2. Invariant to document length; compares angle/topic direction.
+3. $64\times 128$ and $64$; $8{,}256$ parameters.
+4. $W_2 W_1$ is still a single matrix $W$.
+5. $500{,}000$ vs. $30{,}000$.
+6. $4{,}816{,}896$.
+7. $X^T(Xw - y)$.
+8. $w \leftarrow w - \eta X^T(Xw - y)$.
+9. $(T\times d_k)(d_k\times T) = T\times T$ (pairwise token scores).
+10. Equalizes feature scales, reducing spread between $\sigma_{\max}$ and $\sigma_{\min}$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

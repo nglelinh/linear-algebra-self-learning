@@ -145,6 +145,35 @@ $n' = (A^{-1})^Tn = (0, \tfrac13, 1)$, $t' = At = (0, 3, -1)$, $n' \cdot t' = 1 
 
 </details>
 
+## Bài tập tổng hợp Chương 12 (10 bài)
+
+1. Viết ma trận tịnh tiến $3\times 3$ trong tọa độ thuần nhất 2D dịch chuyển điểm đi $(\Delta x, \Delta y) = (4, -3)$.
+2. Áp dụng phép quay $90^\circ$ quanh gốc rồi tịnh tiến $(2, 1)$ cho điểm $(1, 0)$.
+3. Đảo thứ tự ở bài 2 (tịnh tiến trước, quay sau) và so sánh kết quả.
+4. Viết ma trận $3\times 3$ quay điểm $(x, y)$ một góc $\theta$ quanh tâm bất kỳ $(c_x, c_y)$.
+5. Viết ma trận $4\times 4$ quay góc $\theta$ quanh trục $Oz$ trong $\mathbb{R}^3$.
+6. Tính tích $T(0, 0, -5) R_y(\pi/2)$ tác động lên điểm $(1, 0, 0, 1)^T$.
+7. Trong phép chiếu phối cảnh đơn giản $(x, y, z) \mapsto (d\cdot x/z, d\cdot y/z)$, viết ma trận $4\times 4$ tương ứng trước khi chia cho tọa độ thứ tư $w$.
+8. Chứng minh ma trận $R_z(\alpha) R_z(\beta) = R_z(\alpha + \beta)$.
+9. Tại sao vectơ hướng (như vectơ pháp tuyến) dùng tọa độ thuần nhất $w = 0$ thay vì $w = 1$?
+10. Tìm ma trận nghịch đảo của phép tịnh tiến $T(a, b, c)$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Chương 12)</summary>
+
+1. $\begin{pmatrix} 1 & 0 & 4 \\ 0 & 1 & -3 \\ 0 & 0 & 1 \end{pmatrix}$.
+2. $(1, 0) \to (0, 1) \to (2, 2)$.
+3. $(1, 0) \to (3, 1) \to (-1, 3)$ (khác hoàn toàn!).
+4. $T(c_x, c_y) R(\theta) T(-c_x, -c_y)$.
+5. $\text{diag}(R_2(\theta), 1, 1)$.
+6. $(0, 0, -6, 1)^T$.
+7. Hàng cuối là $(0, 0, 1/d, 0)$ (hoặc $d$ ở đường chéo và $w = z$).
+8. Dùng công thức cộng $\sin, \cos$.
+9. Để phép tịnh tiến không làm thay đổi vectơ hướng.
+10. $T(-a, -b, -c)$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

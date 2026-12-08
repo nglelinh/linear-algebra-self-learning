@@ -172,6 +172,35 @@ $M = T(c)\, R(\theta)\, T(-c)$ với $T(c)$ là ma trận tịnh tiến. $M(c_1,
 
 </details>
 
+## Bài tập tổng hợp Chương 6 (10 bài)
+
+1. Kiểm tra $T(x, y) = (x + y, x - 2y, 3y)$ có phải ánh xạ tuyến tính không và viết ma trận của $T$.
+2. Ánh xạ $T(x, y) = (x + 1, 2y)$ có tuyến tính không? Vì sao?
+3. Tìm hạt nhân $\ker(T)$ và ảnh $\text{im}(T)$ của phép chiếu $T(x, y, z) = (x, y, 0)$.
+4. Viết ma trận của phép quay ngược chiều kim đồng hồ góc $90^\circ$ quanh gốc $O$ trong $\mathbb{R}^2$.
+5. Viết ma trận của phép phản xạ qua đường thẳng $y = x$ trong $\mathbb{R}^2$.
+6. Cho $D: \mathcal{P}_2 \to \mathcal{P}_2$, $D(p) = p'$. Viết ma trận của $D$ trong cơ sở $\{1, x, x^2\}$ và tìm $\ker(D), \text{im}(D)$.
+7. Cho $A = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$ và $P = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$. Tính ma trận đồng dạng $P^{-1} A P$.
+8. Chứng minh hai ma trận đồng dạng $A$ và $B = P^{-1} A P$ có cùng vết ($\text{tr}(A) = \text{tr}(B)$) và cùng định thức.
+9. Tìm ma trận của phép biến dạng trượt (shear) theo phương $x$ đưa $(0, 1)$ thành $(k, 1)$ và giữ nguyên $(1, 0)$.
+10. Chứng minh nếu $T: V \to W$ tuyến tính và $\dim V = \dim W < \infty$, thì $T$ đơn ánh khi và chỉ khi $T$ toàn ánh.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Chương 6)</summary>
+
+1. Tuyến tính; ma trận $\begin{pmatrix} 1 & 1 \\ 1 & -2 \\ 0 & 3 \end{pmatrix}$.
+2. Không, vì $T(0, 0) = (1, 0) \ne (0, 0)$.
+3. $\ker(T) = \text{span}\{(0, 0, 1)\}$, $\text{im}(T) = \text{mặt phẳng } Oxy$.
+4. $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$.
+5. $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$.
+6. $\begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix}$; $\ker(D) = \text{hằng số}$, $\text{im}(D) = \mathcal{P}_1$.
+7. $\begin{pmatrix} 1 & 4 \\ 0 & 3 \end{pmatrix}$.
+8. $\text{tr}(P^{-1}AP) = \text{tr}(APP^{-1}) = \text{tr}(A)$.
+9. $\begin{pmatrix} 1 & k \\ 0 & 1 \end{pmatrix}$.
+10. Từ $\dim\ker(T) + \dim\text{im}(T) = \dim V = \dim W$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

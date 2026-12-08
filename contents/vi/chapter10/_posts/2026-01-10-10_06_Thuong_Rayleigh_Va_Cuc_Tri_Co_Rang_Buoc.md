@@ -114,6 +114,35 @@ $\lVert Ax \rVert^2 = x^T(A^TA)x$, với $A^TA$ đối xứng nửa xác định
 
 </details>
 
+## Bài tập tổng hợp Chương 10 (10 bài)
+
+1. Chéo hóa trực giao $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ dưới dạng $Q \Lambda Q^T$.
+2. Chéo hóa trực giao $A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$.
+3. Viết ma trận đối xứng $A$ của dạng toàn phương $q(x, y) = 3x^2 - 4xy + 5y^2$.
+4. Đưa đường cong $5x^2 + 4xy + 5y^2 = 9$ về dạng chính tắc và nhận dạng hình học.
+5. Dùng tiêu chuẩn Sylvester kiểm tra tính xác định dương của $A = \begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & 1 \\ 0 & 1 & 2 \end{pmatrix}$.
+6. Tìm $c$ để $A = \begin{pmatrix} 1 & 2 \\ 2 & c \end{pmatrix}$ xác định dương.
+7. Tìm phân rã Cholesky $A = L L^T$ cho $A = \begin{pmatrix} 4 & 2 \\ 2 & 10 \end{pmatrix}$.
+8. Tìm giá trị lớn nhất và nhỏ nhất của thương số Rayleigh $R(x) = \dfrac{x^T A x}{x^T x}$ với $A = \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}$.
+9. Chứng minh với mọi ma trận đối xứng thực $A$, hai vectơ riêng ứng với hai trị riêng phân biệt luôn trực giao.
+10. Chứng minh nếu $A$ xác định dương thì mọi trị riêng của $A$ đều dương và $A$ khả nghịch.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Chương 10)</summary>
+
+1. $\Lambda = \text{diag}(3, 1)$, $Q = \tfrac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$.
+2. $\Lambda = \text{diag}(5, 0)$, $Q = \tfrac{1}{\sqrt{5}}\begin{pmatrix} 1 & -2 \\ 2 & 1 \end{pmatrix}$.
+3. $A = \begin{pmatrix} 3 & -2 \\ -2 & 5 \end{pmatrix}$.
+4. Trị riêng $7, 3 \implies 7u^2 + 3v^2 = 9$ (hình elip).
+5. Định thức con chính: $\Delta_1 = 2 > 0, \Delta_2 = 3 > 0, \Delta_3 = 4 > 0$: xác định dương.
+6. $c > 4$.
+7. $L = \begin{pmatrix} 2 & 0 \\ 1 & 3 \end{pmatrix}$.
+8. $\min = \lambda_{\min} = 2$, $\max = \lambda_{\max} = 4$.
+9. $\lambda_1 (v_1\cdot v_2) = (Av_1)\cdot v_2 = v_1\cdot(Av_2) = \lambda_2(v_1\cdot v_2)$.
+10. $v^T A v = \lambda \lVert v\rVert^2 > 0 \implies \lambda > 0$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

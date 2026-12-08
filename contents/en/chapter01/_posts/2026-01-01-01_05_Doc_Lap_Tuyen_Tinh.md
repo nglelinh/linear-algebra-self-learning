@@ -177,6 +177,35 @@ The rank is 2 the first time (dependent) and 3 the second time (independent). A 
 
 </details>
 
+## Chapter 1 Problem Set (10 Problems)
+
+1. For $u = (1, -2, 3)$ and $v = (2, 1, -1)$, compute $3u - 2v$ and $u\cdot v$.
+2. Find the angle between $u = (1, 1, 0)$ and $v = (0, 1, 1)$.
+3. Find $k$ so that $u = (1, k, -2)$ is orthogonal to $v = (3, 2, 1)$.
+4. Write the parametric line through $A(1, 0, -1)$ with direction $d = (2, -3, 4)$.
+5. Find the plane through $M(1, 2, 1)$ with normal $n = (2, -1, 3)$.
+6. Determine whether $w = (5, 1, 7)$ lies in $\text{span}\{(1, 2, 1), (2, -1, 3)\}$.
+7. Test $\{(1, 1, 0), (0, 1, 1), (1, 0, 1)\}$ for linear independence in $\mathbb{R}^3$.
+8. Find $m$ so that $(1, 2, 1)$, $(2, 1, 3)$, $(1, -1, m)$ are linearly dependent.
+9. Explain why any $4$ vectors in $\mathbb{R}^3$ must be linearly dependent.
+10. If $\{u, v\}$ is linearly independent, prove $\{u + v, u - v\}$ is also linearly independent.
+
+<details markdown="1">
+<summary>Answers & Hints (Chapter 1)</summary>
+
+1. $(-1, -8, 11)$ and $-3$.
+2. $60^\circ$.
+3. $k = -1/2$.
+4. $(1+2t, -3t, -1+4t)$.
+5. $2x - y + 3z = 3$.
+6. Yes: $w = 1(1,2,1) + 2(2,-1,3)$.
+7. Linearly independent ($\det = 2 \ne 0$).
+8. $m = 2$.
+9. A $3\times 4$ homogeneous system always has at least one free variable.
+10. $(a+b)u + (a-b)v = 0 \implies a+b=a-b=0 \implies a=b=0$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

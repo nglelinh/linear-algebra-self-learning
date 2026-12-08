@@ -145,6 +145,35 @@ $n' = (A^{-1})^Tn = (0, \tfrac13, 1)$, $t' = At = (0, 3, -1)$, and $n' \cdot t' 
 
 </details>
 
+## Chapter 12 Problem Set (10 Problems)
+
+1. Write the $3\times 3$ 2D homogeneous translation matrix for $(\Delta x, \Delta y) = (4, -3)$.
+2. Rotate $(1, 0)$ by $90^\circ$ about the origin, then translate by $(2, 1)$.
+3. Reverse the order in Problem 2 and compare results.
+4. Express a rotation by $\theta$ about an arbitrary pivot $(c_x, c_y)$ as a product of three $3\times 3$ matrices.
+5. Write the $4\times 4$ rotation matrix about the $z$-axis by angle $\theta$.
+6. Apply $T(0, 0, -5) R_y(\pi/2)$ to $(1, 0, 0, 1)^T$.
+7. Write a $4\times 4$ perspective projection matrix before homogeneous division.
+8. Verify $R_z(\alpha) R_z(\beta) = R_z(\alpha + \beta)$.
+9. Why do direction vectors use homogeneous coordinate $w = 0$ instead of $w = 1$?
+10. Find the inverse of $T(a, b, c)$.
+
+<details markdown="1">
+<summary>Answers & Hints (Chapter 12)</summary>
+
+1. $\begin{pmatrix} 1 & 0 & 4 \\ 0 & 1 & -3 \\ 0 & 0 & 1 \end{pmatrix}$.
+2. $(2, 2)$.
+3. $(-1, 3)$.
+4. $T(c_x, c_y) R(\theta) T(-c_x, -c_y)$.
+5. Block diagonal with $R_2(\theta)$ and $I_2$.
+6. $(0, 0, -6, 1)^T$.
+7. Put $1/d$ in the $(4, 3)$ entry so $w = z/d$.
+8. Angle addition identities.
+9. So translations leave direction vectors unchanged.
+10. $T(-a, -b, -c)$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">
