@@ -128,6 +128,68 @@ Eigenvalues satisfy $\lambda^2 = \lambda$, so $\lambda \in \{0, 1\}$. The spectr
 
 </details>
 
+**Exercise 5.** Orthogonally diagonalize $A = \begin{bmatrix} 7 & 2 \\ 2 & 4 \end{bmatrix}$ as $A = Q\Lambda Q^T$ and write its spectral decomposition.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$\operatorname{tr} A = 11$ and $\det A = 24$, so $\lambda_1 = 8$ with $q_1 = \frac{1}{\sqrt{5}}(2, 1)$ and $\lambda_2 = 3$ with $q_2 = \frac{1}{\sqrt{5}}(-1, 2)$. Thus
+$$Q = \frac{1}{\sqrt{5}}\begin{bmatrix} 2 & -1 \\ 1 & 2 \end{bmatrix}, \quad \Lambda = \operatorname{diag}(8, 3), \quad A = \frac{8}{5}\begin{bmatrix} 4 & 2 \\ 2 & 1 \end{bmatrix} + \frac{3}{5}\begin{bmatrix} 1 & -2 \\ -2 & 4 \end{bmatrix}.$$
+
+</details>
+
+**Exercise 6.** Compute the symmetric positive definite square root $\sqrt{A}$ of $A = \begin{bmatrix} 5 & 4 \\ 4 & 5 \end{bmatrix}$ such that $(\sqrt{A})^2 = A$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The eigenvalues are $\lambda_1 = 9$ with $q_1 = \frac{1}{\sqrt{2}}(1, 1)$ and $\lambda_2 = 1$ with $q_2 = \frac{1}{\sqrt{2}}(-1, 1)$. Hence
+$$\sqrt{A} = Q\begin{bmatrix} 3 & 0 \\ 0 & 1 \end{bmatrix}Q^T = \frac{1}{2}\begin{bmatrix} 1 & -1 \\ 1 & 1 \end{bmatrix}\begin{bmatrix} 3 & 0 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & 1 \\ -1 & 1 \end{bmatrix} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}.$$
+Check: $\begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}^2 = \begin{bmatrix} 5 & 4 \\ 4 & 5 \end{bmatrix}$.
+
+</details>
+
+**Exercise 7.** Use orthogonal diagonalization to compute $e^{tA}$ for $A = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Eigenvalues $\lambda_1 = 2$ with $q_1 = \frac{1}{\sqrt{2}}(1, 1)$ and $\lambda_2 = 0$ with $q_2 = \frac{1}{\sqrt{2}}(-1, 1)$. Thus
+$$e^{tA} = e^{2t}q_1 q_1^T + e^0 q_2 q_2^T = \frac{e^{2t}}{2}\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix} + \frac{1}{2}\begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} = \frac{1}{2}\begin{bmatrix} e^{2t}+1 & e^{2t}-1 \\ e^{2t}-1 & e^{2t}+1 \end{bmatrix}.$$
+
+</details>
+
+**Exercise 8.** Orthogonally diagonalize $A = \begin{bmatrix} 1 & 0 & 1 \\ 0 & 2 & 0 \\ 1 & 0 & 1 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$\det(A - \lambda I) = (2 - \lambda)\left[(1 - \lambda)^2 - 1\right] = -\lambda(2 - \lambda)^2$, giving $\lambda = 2$ (multiplicity $2$) and $\lambda = 0$ (multiplicity $1$).
+- $E_2$: orthonormal basis $\left\{(0, 1, 0),\, \frac{1}{\sqrt{2}}(1, 0, 1)\right\}$.
+- $E_0$: orthonormal basis $\left\{\frac{1}{\sqrt{2}}(-1, 0, 1)\right\}$.
+Thus $Q = \begin{bmatrix} 0 & 1/\sqrt{2} & -1/\sqrt{2} \\ 1 & 0 & 0 \\ 0 & 1/\sqrt{2} & 1/\sqrt{2} \end{bmatrix}$ and $\Lambda = \operatorname{diag}(2, 2, 0)$.
+
+</details>
+
+**Exercise 9.** Prove that if $A = Q\Lambda Q^T$ is orthogonally diagonalizable, then $\sum_{i,j} a_{ij}^2 = \operatorname{tr}(A^2) = \sum_{i=1}^n \lambda_i^2$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Since $A$ is symmetric, $\operatorname{tr}(A^2) = \operatorname{tr}(A^T A) = \sum_{i,j} a_{ij}^2$. On the other hand, $A^2 = Q\Lambda^2 Q^T$, and trace is similarity-invariant, so $\operatorname{tr}(A^2) = \operatorname{tr}(Q\Lambda^2 Q^T) = \operatorname{tr}(\Lambda^2) = \sum_{i=1}^n \lambda_i^2$.
+
+</details>
+
+**Exercise 10 (advanced).** Let $C$ be a symmetric covariance matrix with positive eigenvalues $\lambda_1, \dots, \lambda_n > 0$ and spectral decomposition $C = \sum_{i=1}^n \lambda_i q_i q_i^T$. Prove that the whitening matrix $W = C^{-1/2} = \sum_{i=1}^n \lambda_i^{-1/2} q_i q_i^T$ satisfies $W^T C W = I$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Write $C = Q\Lambda Q^T$ and $W = Q\Lambda^{-1/2}Q^T$. Since $W$ is symmetric, $W^T = W$, and therefore
+$$W^T C W = (Q\Lambda^{-1/2}Q^T)(Q\Lambda Q^T)(Q\Lambda^{-1/2}Q^T) = Q\Lambda^{-1/2}\Lambda\Lambda^{-1/2}Q^T = QQ^T = I.$$
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

@@ -140,6 +140,60 @@ Nếu $A^T A x = 0$ thì $x^T A^T A x = \lVert Ax \rVert^2 = 0$, nên $Ax = 0$. 
 
 </details>
 
+**Bài tập 6 (cơ bản).** Cho $A = \begin{bmatrix} 1 & 2 & -1 & 3 \\ 2 & 4 & -2 & 6 \\ -1 & -2 & 2 & -1 \end{bmatrix}$. Tìm $\operatorname{rank} A$, $\dim \operatorname{Nul} A$, $\dim \operatorname{Row} A$ và $\dim \operatorname{Nul} A^T$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Khử Gauss: hàng 2 trừ $2$ lần hàng 1 thành $(0, 0, 0, 0)$; hàng 3 cộng hàng 1 thành $(0, 0, 1, 2)$. Có $2$ chốt nên $\operatorname{rank} A = 2$. Do đó $\dim \operatorname{Row} A = 2$, $\dim \operatorname{Nul} A = 4 - 2 = 2$, $\dim \operatorname{Nul} A^T = 3 - 2 = 1$.
+
+</details>
+
+**Bài tập 7 (cơ bản).** Một ma trận cỡ $5 \times 3$ có thể có $\dim \operatorname{Nul} A = 0$ không? Có thể có $\dim \operatorname{Nul} A^T = 1$ không? Giải thích.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Có thể có $\dim \operatorname{Nul} A = 0$ (khi $\operatorname{rank} A = 3$, tức 3 cột độc lập tuyến tính). Không thể có $\dim \operatorname{Nul} A^T = 1$, vì $\operatorname{rank} A \le 3$ nên $\dim \operatorname{Nul} A^T = 5 - \operatorname{rank} A \ge 2$.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Một đồ thị liên thông có $6$ đỉnh và $10$ cạnh. Xét ma trận liên thuộc đỉnh–cạnh $A$ cỡ $6 \times 10$ (mỗi cột ứng với một cạnh, có một $+1$ và một $-1$). Biết $\operatorname{rank} A = 5$, hãy tìm số vòng độc lập (số chiều của $\operatorname{Nul} A$).
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Theo định lý hạng–số khuyết, $\dim \operatorname{Nul} A = 10 - \operatorname{rank} A = 10 - 5 = 5$. Đồ thị có đúng $5$ vòng độc lập (khớp công thức $E - V + 1 = 10 - 6 + 1 = 5$).
+
+</details>
+
+**Bài tập 9 (vận dụng).** Cho $A$ cỡ $m \times n$ và $B$ cỡ $n \times p$. Chứng minh $\operatorname{rank}(AB) \le \min(\operatorname{rank} A, \operatorname{rank} B)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Mỗi cột của $AB$ là tổ hợp tuyến tính các cột của $A$, nên $\operatorname{Col}(AB) \subseteq \operatorname{Col} A \implies \operatorname{rank}(AB) \le \operatorname{rank} A$. Tương tự, mọi hàng của $AB$ là tổ hợp các hàng của $B$, nên $\operatorname{Row}(AB) \subseteq \operatorname{Row} B \implies \operatorname{rank}(AB) \le \operatorname{rank} B$ (hoặc lấy chuyển vị $(AB)^T = B^T A^T$).
+
+</details>
+
+**Bài tập 10 (vận dụng).** Cho ma trận vuông $A$ cỡ $n \times n$ thoả $A^2 = 0$. Chứng minh $\operatorname{rank} A \le \frac{n}{2}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vì $A(Ax) = 0$ với mọi $x$, ta có $\operatorname{Col} A \subseteq \operatorname{Nul} A$, suy ra $\operatorname{rank} A \le \dim \operatorname{Nul} A = n - \operatorname{rank} A$. Chuyển vế được $2 \operatorname{rank} A \le n$, hay $\operatorname{rank} A \le \frac{n}{2}$.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Chứng minh bất đẳng thức hạng Sylvester cho hai ma trận vuông $A, B$ cỡ $n \times n$: $\operatorname{rank}(AB) \ge \operatorname{rank} A + \operatorname{rank} B - n$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Xét ánh xạ tuyến tính $T : \operatorname{Col} B \to \mathbb{R}^n$ cho bởi $T(y) = Ay$. Ảnh của $T$ là $\operatorname{Col}(AB)$, còn hạt nhân của $T$ là $\operatorname{Col} B \cap \operatorname{Nul} A$. Theo định lý hạng–số khuyết cho $T$: $\operatorname{rank} B = \operatorname{rank}(AB) + \dim(\operatorname{Col} B \cap \operatorname{Nul} A) \le \operatorname{rank}(AB) + \dim \operatorname{Nul} A = \operatorname{rank}(AB) + (n - \operatorname{rank} A)$, suy ra điều phải chứng minh.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

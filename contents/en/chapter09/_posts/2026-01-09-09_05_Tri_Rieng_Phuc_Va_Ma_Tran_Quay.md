@@ -132,6 +132,63 @@ $p_A$ is a real cubic, which has at least one real root (an odd-degree polynomia
 
 </details>
 
+**Exercise 5.** Find the complex eigenvalues and eigenvectors of $A = \begin{bmatrix} 1 & -2 \\ 2 & 1 \end{bmatrix}$, and identify the scaling factor and rotation angle.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$p_A(\lambda) = (1 - \lambda)^2 + 4 = 0 \implies \lambda = 1 \pm 2i$.
+- $\lambda = 1 + 2i$: $(A - (1+2i)I)v = 0 \implies -2iv_1 - 2v_2 = 0$, giving $v = (i, 1)$.
+- $\lambda = 1 - 2i$: $\bar{v} = (-i, 1)$.
+Scaling factor $r = \sqrt{1^2 + 2^2} = \sqrt{5}$, rotation angle $\varphi = \arctan 2 \approx 63.4^\circ$.
+
+</details>
+
+**Exercise 6.** Factor $A = \begin{bmatrix} 1 & -1 \\ 2 & 3 \end{bmatrix}$ into $A = PCP^{-1}$ with $C = \begin{bmatrix} a & -b \\ b & a \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$\operatorname{tr} A = 4$, $\det A = 5$, so $\lambda^2 - 4\lambda + 5 = 0 \implies \lambda = 2 \pm i$. For $\lambda = 2 - i$: $(A - (2-i)I)v = \begin{bmatrix} -1+i & -1 \\ 2 & 1+i \end{bmatrix} v = 0$, giving $v = (1, -1+i) = (1, -1) + i(0, 1)$. Setting $P = \begin{bmatrix} 1 & 0 \\ -1 & 1 \end{bmatrix}$ yields $P^{-1}AP = \begin{bmatrix} 2 & -1 \\ 1 & 2 \end{bmatrix}$.
+
+</details>
+
+**Exercise 7.** Let $A = \begin{bmatrix} 0.5 & -0.5 \\ 0.5 & 0.5 \end{bmatrix}$. Find the eigenvalues and describe the long-term trajectory of $x_k = A^k x_0$ as $k \to \infty$ for $x_0 \ne 0$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$A = \frac{1}{\sqrt{2}} R_{45^\circ}$, with eigenvalues $\lambda = 0.5 \pm 0.5i$, modulus $\lvert\lambda\rvert = \frac{1}{\sqrt{2}} < 1$, and angle $\varphi = 45^\circ$. At each step, $x_k$ rotates $45^\circ$ counterclockwise and shrinks by $1/\sqrt{2}$, spiraling inward to the origin $(0, 0)$.
+
+</details>
+
+**Exercise 8.** Find all real values of $c$ such that $A = \begin{bmatrix} 2 & c \\ 1 & 4 \end{bmatrix}$ has complex (non-real) eigenvalues.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$\operatorname{tr} A = 6$ and $\det A = 8 - c$. For $p_A(\lambda) = \lambda^2 - 6\lambda + (8 - c)$ to have non-real roots, we need $(\operatorname{tr} A)^2 - 4\det A < 0 \iff 36 - 4(8 - c) < 0 \iff 4 + 4c < 0 \iff c < -1$.
+
+</details>
+
+**Exercise 9.** Prove that if $v \in \mathbb{C}^n$ is an eigenvector of a real matrix $A$ with non-real eigenvalue $\lambda = a + bi$ ($b \ne 0$), then $\operatorname{Re} v$ and $\operatorname{Im} v$ are linearly independent in $\mathbb{R}^n$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Suppose $\operatorname{Re} v$ and $\operatorname{Im} v$ are linearly dependent over $\mathbb{R}$. Then one is a real scalar multiple of the other, so there exists $z \in \mathbb{C} \setminus \{0\}$ such that $w = zv \in \mathbb{R}^n \setminus \{0\}$ (for instance, if $\operatorname{Im} v = t\operatorname{Re} v$, take $z = (1 + it)^{-1}$). Then $Aw = \lambda w$. Since $A$ and $w$ are real, $Aw \in \mathbb{R}^n$, forcing $\lambda w \in \mathbb{R}^n$ and hence $\lambda \in \mathbb{R}$, contradicting $b \ne 0$.
+
+</details>
+
+**Exercise 10 (advanced).** A $3 \times 3$ real matrix $A$ has $\det A = 5$ and one eigenvalue $1 + 2i$. Find the other two eigenvalues and $\operatorname{tr} A$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Since $A$ is real, the conjugate $1 - 2i$ is also an eigenvalue. Let the third eigenvalue be $\lambda_3 \in \mathbb{R}$. Then $(1 + 2i)(1 - 2i)\lambda_3 = \det A = 5 \implies 5\lambda_3 = 5 \implies \lambda_3 = 1$. Thus the other two eigenvalues are $1 - 2i$ and $1$, and $\operatorname{tr} A = (1 + 2i) + (1 - 2i) + 1 = 3$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

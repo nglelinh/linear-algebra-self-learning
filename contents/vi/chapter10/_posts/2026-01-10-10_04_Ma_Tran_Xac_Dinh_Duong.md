@@ -128,6 +128,64 @@ $x^T(A + B)x = x^TAx + x^TBx > 0$ khi $x \neq 0$. $AB$ không nhất thiết đ�
 
 </details>
 
+**Bài tập 6.** Xét tính xác định dấu của dạng toàn phương $q(x, y) = 3x^2 - 4xy + 2y^2$ bằng cả hai cách: trị riêng và bù bình phương.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Ma trận $A = \begin{bmatrix} 3 & -2 \\ -2 & 2 \end{bmatrix}$ có $a_{11} = 3 > 0$ và $\det A = 6 - 4 = 2 > 0$, nên cả hai trị riêng đều dương ($\frac{5 \pm \sqrt{17}}{2} > 0$): xác định dương. Bù bình phương:
+$$q(x, y) = 3\left(x - \frac{2}{3}y\right)^2 + \frac{2}{3}y^2 > 0 \quad \forall (x, y) \ne (0, 0).$$
+
+</details>
+
+**Bài tập 7.** Với những giá trị thực nào của $k$ thì ma trận $A = \begin{bmatrix} 2 & k & 0 \\ k & 2 & 0 \\ 0 & 0 & 5 \end{bmatrix}$ là: (a) xác định dương; (b) nửa xác định dương nhưng không xác định dương; (c) không xác định?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Các trị riêng của $A$ là $5$, $2 + k$ và $2 - k$.
+- (a) Xác định dương $\iff 2 + k > 0$ và $2 - k > 0 \iff \lvert k \rvert < 2$.
+- (b) Nửa xác định dương (có trị riêng $0$, không âm) $\iff k = \pm 2$.
+- (c) Không xác định $\iff \lvert k \rvert > 2$.
+
+</details>
+
+**Bài tập 8.** Ma trận $A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$ có xác định dương hay nửa xác định dương không? Tìm một vectơ $x \ne 0$ sao cho $x^T A x = 0$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$\operatorname{tr} A = 5$, $\det A = 0$, nên trị riêng là $5$ và $0$: $A$ nửa xác định dương (không xác định dương). Vì $q(x_1, x_2) = (x_1 + 2x_2)^2$, chọn $x = (2, -1) \ne 0$ ta có $x^T A x = 0$.
+
+</details>
+
+**Bài tập 9.** Chứng minh rằng nếu $A$ đối xứng xác định dương thì mọi phần tử trên đường chéo chính $a_{ii} > 0$. Cho một ví dụ cho thấy điều ngược lại không đúng.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Với vectơ cơ sở chuẩn $e_i \ne 0$, ta có $a_{ii} = e_i^T A e_i > 0$. Điều ngược lại sai: chẳng hạn $A = \begin{bmatrix} 1 & 3 \\ 3 & 1 \end{bmatrix}$ có $a_{11} = a_{22} = 1 > 0$, nhưng $\det A = -8 < 0$ nên có trị riêng $-2 < 0$ (không xác định).
+
+</details>
+
+**Bài tập 10.** Phân loại điểm dừng $(0, 0, 0)$ của hàm $f(x, y, z) = x^2 + 2y^2 + 3z^2 + 2xy + 2yz$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Ta có $f(x, y, z) = (x + y)^2 + (y + z)^2 + 2z^2 > 0$ với mọi $(x, y, z) \ne (0, 0, 0)$. (Cách khác: ma trận $A = \begin{bmatrix} 1 & 1 & 0 \\ 1 & 2 & 1 \\ 0 & 1 & 3 \end{bmatrix}$ có các định thức con chính đầu $1, 1, 2 > 0$.) Do đó $(0, 0, 0)$ là điểm cực tiểu chặt.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Cho ma trận $B$ cỡ $m \times n$ bất kỳ. Chứng minh $B^T B$ luôn nửa xác định dương, và $B^T B$ xác định dương khi và chỉ khi $\operatorname{rank}(B) = n$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$B^T B$ đối xứng và với mọi $x \in \mathbb{R}^n$, $x^T(B^T B)x = (Bx)^T(Bx) = \|Bx\|^2 \ge 0$, nên $B^T B$ nửa xác định dương. Dấu bằng xảy ra $\iff Bx = 0$. Vậy $x^T(B^T B)x > 0$ với mọi $x \ne 0 \iff \operatorname{Null}(B) = \{0\} \iff \operatorname{rank}(B) = n$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

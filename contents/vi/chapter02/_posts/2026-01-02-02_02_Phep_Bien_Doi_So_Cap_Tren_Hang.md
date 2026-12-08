@@ -163,6 +163,69 @@ Với hai hàng $u, v$: $R_1 \to R_1 + R_2$ cho $(u + v, v)$; $R_2 \to R_2 - R_1
 
 </details>
 
+**Bài tập 6 (cơ bản).** Cho ma trận $\begin{bmatrix} 2 & 4 & -2 \\ 1 & 3 & 5 \end{bmatrix}$. Thực hiện lần lượt $R_1 \to \tfrac12 R_1$, rồi $R_2 \to R_2 - R_1$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Sau $R_1 \to \tfrac12 R_1$: $\begin{bmatrix} 1 & 2 & -1 \\ 1 & 3 & 5 \end{bmatrix}$.
+Sau $R_2 \to R_2 - R_1$: $\begin{bmatrix} 1 & 2 & -1 \\ 0 & 1 & 6 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 7 (cơ bản).** Tìm phép biến đổi hàng sơ cấp biến $A = \begin{bmatrix} 1 & 3 \\ 4 & 10 \end{bmatrix}$ thành $B = \begin{bmatrix} 1 & 3 \\ 0 & -2 \end{bmatrix}$, rồi tìm phép biến đổi ngược biến $B$ thành $A$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+- Từ $A$ sang $B$: $R_2 \to R_2 - 4R_1$.
+- Từ $B$ sang $A$: $R_2 \to R_2 + 4R_1$.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Hai ma trận $\begin{bmatrix} 1 & 2 & 3 \\ 2 & 5 & 7 \end{bmatrix}$ và $\begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \end{bmatrix}$ có tương đương hàng với nhau không? Chứng minh.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Có. Từ ma trận đầu: $R_2 \to R_2 - 2R_1$ cho $\begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & 1 \end{bmatrix}$, rồi $R_1 \to R_1 - 2R_2$ cho $\begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Giải thích vì sao phép $R_2 \to 0 \cdot R_2$ **không** phải là phép biến đổi sơ cấp trên hàng. Cho ví dụ hai hệ có tập nghiệm khác nhau nếu cho phép phép biến đổi này.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Phép loại 2 yêu cầu nhân hàng với hằng số $c \ne 0$ để phép biến đổi khả nghịch. Nếu nhân hàng với $0$, thông tin của phương trình bị xoá mất và không thể khôi phục. Ví dụ: hệ $x = 1, y = 2$ có nghiệm duy nhất $(1, 2)$, nhưng sau $R_2 \to 0 \cdot R_2$ thành $x = 1, 0 = 0$, có vô số nghiệm $(1, t)$.
+
+</details>
+
+**Bài tập 10 (vận dụng).** Dùng các phép biến đổi sơ cấp trên hàng để giải hệ:
+$$\begin{cases} x + y + z = 6, \\ 2y + 5z = -4, \\ 2x + 5y - z = 27. \end{cases}$$
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Viết ma trận mở rộng $\left[\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & 2 & 5 & -4 \\ 2 & 5 & -1 & 27 \end{array}\right]$.
+- $R_3 \to R_3 - 2R_1$: $\left[\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & 2 & 5 & -4 \\ 0 & 3 & -3 & 15 \end{array}\right]$.
+- $R_3 \to \tfrac13 R_3$ rồi $R_2 \leftrightarrow R_3$: $\left[\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & 1 & -1 & 5 \\ 0 & 2 & 5 & -4 \end{array}\right]$.
+- $R_3 \to R_3 - 2R_2$: $\left[\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & 1 & -1 & 5 \\ 0 & 0 & 7 & -14 \end{array}\right]$.
+Suy ra $z = -2$, $y = 5 + z = 3$, $x = 6 - y - z = 5$. Nghiệm là $(5, 3, -2)$.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Chứng minh rằng quan hệ "tương đương hàng" ($A \sim B$ nếu biến đổi được $A$ thành $B$ bằng hữu hạn phép biến đổi sơ cấp trên hàng) là một quan hệ tương đương trên tập các ma trận cỡ $m \times n$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+- **Phản xạ:** $A \sim A$ qua $0$ phép biến đổi (hoặc $R_1 \to 1 \cdot R_1$).
+- **Đối xứng:** Mỗi phép biến đổi sơ cấp đều có phép ngược cùng là phép biến đổi sơ cấp; nếu $E_k \cdots E_1$ biến $A$ thành $B$, thì dãy nghịch đảo theo thứ tự ngược lại biến $B$ thành $A$.
+- **Bắc cầu:** Nếu $A \to B$ qua $p$ phép và $B \to C$ qua $q$ phép, nối hai dãy lại ta biến $A \to C$ qua $p + q$ phép.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

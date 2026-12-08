@@ -157,6 +157,60 @@ If $Ax = 0$ then $A^T A x = 0$. Conversely, if $A^T A x = 0$ then $0 = x^T A^T A
 
 </details>
 
+**Exercise 6 (basic).** Verify that $u_1 = (1, 1, 1)$, $u_2 = (1, -1, 0)$, and $u_3 = (1, 1, -2)$ form an orthogonal basis of $\mathbb{R}^3$, then find the coordinates of $x = (4, 1, -2)$ in this basis without solving a linear system.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$u_1 \cdot u_2 = 0$, $u_1 \cdot u_3 = 0$, $u_2 \cdot u_3 = 0$, and $\lVert u_1 \rVert^2 = 3$, $\lVert u_2 \rVert^2 = 2$, $\lVert u_3 \rVert^2 = 6$. The coordinates are $c_1 = \frac{4 + 1 - 2}{3} = 1$, $c_2 = \frac{4 - 1}{2} = \frac{3}{2}$, and $c_3 = \frac{4 + 1 + 4}{6} = \frac{3}{2}$, so $x = u_1 + \frac{3}{2}u_2 + \frac{3}{2}u_3$.
+
+</details>
+
+**Exercise 7 (basic).** Find a basis for $W^\perp$ where $W = \operatorname{span}\{(1, 2, -1, 1),\ (0, 1, 1, -1)\} \subseteq \mathbb{R}^4$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$W^\perp$ is the solution space of $x_1 + 2x_2 - x_3 + x_4 = 0$ and $x_2 + x_3 - x_4 = 0$. Setting $x_3 = s, x_4 = t$ gives $x_2 = t - s$ and $x_1 = 3s - 3t$. A basis for $W^\perp$ is $\{(3, -1, 1, 0),\ (-3, 1, 0, 1)\}$.
+
+</details>
+
+**Exercise 8 (applied).** Let $A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \\ -1 & -2 \end{bmatrix}$. Find bases for $\operatorname{Col} A$ and $(\operatorname{Col} A)^\perp = \operatorname{Nul} A^T$, and check that $\dim(\operatorname{Col} A) + \dim(\operatorname{Col} A)^\perp = 3$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Column 2 is twice column 1, so $\operatorname{Col} A = \operatorname{span}\{(1, 2, -1)\}$ has dimension $1$. $(\operatorname{Col} A)^\perp$ consists of $(y_1, y_2, y_3)$ satisfying $y_1 + 2y_2 - y_3 = 0$, with basis $\{(-2, 1, 0),\ (1, 0, 1)\}$ and dimension $2$. Their dimensions sum to $1 + 2 = 3$.
+
+</details>
+
+**Exercise 9 (applied).** Using the solvability condition ($Ax = b$ is consistent $\iff b \perp \operatorname{Nul} A^T$), find the conditions on $b = (b_1, b_2, b_3)$ for the system $x_1 + 2x_2 = b_1$, $2x_1 + 4x_2 = b_2$, $-x_1 - 2x_2 = b_3$ to be consistent.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+From Exercise 8, $\operatorname{Nul} A^T = \operatorname{span}\{(-2, 1, 0), (1, 0, 1)\}$. Orthogonality $b \perp \operatorname{Nul} A^T$ gives $-2b_1 + b_2 = 0$ and $b_1 + b_3 = 0$, i.e., $b_2 = 2b_1$ and $b_3 = -b_1$.
+
+</details>
+
+**Exercise 10 (applied).** Prove that any orthogonal set of nonzero vectors $\{u_1, \dots, u_k\}$ in an inner product space $V$ is linearly independent.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Suppose $c_1 u_1 + \dots + c_k u_k = \mathbf{0}$. Taking the inner product with $u_j$ kills all terms with $i \ne j$, leaving $c_j \lVert u_j \rVert^2 = 0$. Since $u_j \ne \mathbf{0}$, $\lVert u_j \rVert^2 > 0$, forcing $c_j = 0$ for every $j$.
+
+</details>
+
+**Exercise 11 (advanced).** For any subspace $W$ of a finite-dimensional inner product space $V$, prove that $(W^\perp)^\perp = W$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Every $w \in W$ is orthogonal to every $z \in W^\perp$, so $W \subseteq (W^\perp)^\perp$. Moreover, $\dim(W^\perp) = \dim V - \dim W$ and $\dim((W^\perp)^\perp) = \dim V - \dim(W^\perp) = \dim W$. A subspace of equal dimension inside a larger space must equal it: $(W^\perp)^\perp = W$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

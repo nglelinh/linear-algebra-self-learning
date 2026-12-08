@@ -128,6 +128,64 @@ $x^T(A + B)x = x^TAx + x^TBx > 0$ for $x \neq 0$. $AB$ need not be symmetric: wi
 
 </details>
 
+**Exercise 6.** Classify $q(x, y) = 3x^2 - 4xy + 2y^2$ using both eigenvalues (or $2 \times 2$ determinant) and completing the square.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$A = \begin{bmatrix} 3 & -2 \\ -2 & 2 \end{bmatrix}$ has $a_{11} = 3 > 0$ and $\det A = 6 - 4 = 2 > 0$, so both eigenvalues are positive ($\frac{5 \pm \sqrt{17}}{2} > 0$): positive definite. Completing the square:
+$$q(x, y) = 3\left(x - \frac{2}{3}y\right)^2 + \frac{2}{3}y^2 > 0 \quad \forall (x, y) \ne (0, 0).$$
+
+</details>
+
+**Exercise 7.** For which real values of $k$ is $A = \begin{bmatrix} 2 & k & 0 \\ k & 2 & 0 \\ 0 & 0 & 5 \end{bmatrix}$: (a) positive definite; (b) positive semidefinite but not positive definite; (c) indefinite?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The eigenvalues of $A$ are $5$, $2 + k$, and $2 - k$.
+- (a) Positive definite $\iff 2 + k > 0$ and $2 - k > 0 \iff \lvert k \rvert < 2$.
+- (b) Positive semidefinite (not PD) $\iff k = \pm 2$.
+- (c) Indefinite $\iff \lvert k \rvert > 2$.
+
+</details>
+
+**Exercise 8.** Is $A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$ positive definite or positive semidefinite? Find a nonzero vector $x$ with $x^T A x = 0$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$\operatorname{tr} A = 5$ and $\det A = 0$, so the eigenvalues are $5$ and $0$: $A$ is positive semidefinite (not positive definite). Since $q(x_1, x_2) = (x_1 + 2x_2)^2$, $x = (2, -1) \ne 0$ gives $x^T A x = 0$.
+
+</details>
+
+**Exercise 9.** Prove that if $A$ is symmetric positive definite, then every diagonal entry satisfies $a_{ii} > 0$. Give a counterexample showing the converse is false.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+For each standard basis vector $e_i \ne 0$, $a_{ii} = e_i^T A e_i > 0$. The converse fails: $A = \begin{bmatrix} 1 & 3 \\ 3 & 1 \end{bmatrix}$ has $a_{11} = a_{22} = 1 > 0$, yet $\det A = -8 < 0$ (eigenvalues $4, -2$, indefinite).
+
+</details>
+
+**Exercise 10.** Classify the stationary point $(0, 0, 0)$ of $f(x, y, z) = x^2 + 2y^2 + 3z^2 + 2xy + 2yz$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$f(x, y, z) = (x + y)^2 + (y + z)^2 + 2z^2 > 0$ for all $(x, y, z) \ne (0, 0, 0)$ (equivalently, the leading principal minors of $A = \begin{bmatrix} 1 & 1 & 0 \\ 1 & 2 & 1 \\ 0 & 1 & 3 \end{bmatrix}$ are $1, 1, 2 > 0$). Hence $(0, 0, 0)$ is a strict local (and global) minimum.
+
+</details>
+
+**Exercise 11 (advanced).** Let $B$ be any $m \times n$ matrix. Prove that $B^T B$ is always positive semidefinite, and that $B^T B$ is positive definite if and only if $\operatorname{rank}(B) = n$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$B^T B$ is symmetric, and for every $x \in \mathbb{R}^n$, $x^T(B^T B)x = \|Bx\|^2 \ge 0$, so $B^T B$ is positive semidefinite. Equality holds iff $Bx = 0$. Thus $x^T(B^T B)x > 0$ for all $x \ne 0 \iff \operatorname{Null}(B) = \{0\} \iff \operatorname{rank}(B) = n$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

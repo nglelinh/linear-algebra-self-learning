@@ -162,6 +162,60 @@ $\operatorname{diag}(1, 0)^2 = \operatorname{diag}(1, 0)$ và $\operatorname{dia
 
 </details>
 
+**Bài tập 6 (cơ bản).** Cho $A = \begin{bmatrix} 1 & 3 \\ 0 & 2 \end{bmatrix}$ và $P = \begin{bmatrix} 1 & 3 \\ 0 & 1 \end{bmatrix}$. Tính $B = P^{-1} A P$ và kiểm tra $\operatorname{tr}(B) = \operatorname{tr}(A)$, $\det(B) = \det(A)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$P^{-1} = \begin{bmatrix} 1 & -3 \\ 0 & 1 \end{bmatrix}$. Tính $P^{-1} A P = \begin{bmatrix} 1 & -3 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 1 & 6 \\ 0 & 2 \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix}$. Cả $A$ và $B$ đều có vết $3$ và định thức $2$.
+
+</details>
+
+**Bài tập 7 (cơ bản).** Hai ma trận $A = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$ và $B = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$ có đồng dạng không? Điều này cho thấy gì về vết và định thức?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Không: với mọi ma trận khả nghịch $P$, $P^{-1} I P = I \ne A$. Dù $A$ và $B$ cùng vết $2$ và cùng định thức $1$, chúng không đồng dạng; vậy cùng vết và định thức chỉ là điều kiện cần, chưa đủ.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Cho $T : \mathbb{R}^2 \to \mathbb{R}^2$ là phép phản xạ qua đường thẳng $y = 2x$. Dùng cơ sở thích hợp $B = \{(1, 2), (-2, 1)\}$ để viết $[T]_B$, rồi tính ma trận chính tắc $[T]_E = P [T]_B P^{-1}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$T(1, 2) = (1, 2)$ và $T(-2, 1) = (2, -1) = -(-2, 1)$, nên $[T]_B = \begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}$. Với $P = \begin{bmatrix} 1 & -2 \\ 2 & 1 \end{bmatrix}$, $P^{-1} = \frac{1}{5}\begin{bmatrix} 1 & 2 \\ -2 & 1 \end{bmatrix}$, ta được $[T]_E = \frac{1}{5}\begin{bmatrix} -3 & 4 \\ 4 & 3 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Biết $A = P D P^{-1}$ với $D = \begin{bmatrix} 3 & 0 \\ 0 & -1 \end{bmatrix}$ và $P = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$. Tính $A$ và $A^4$ mà không nhân trực tiếp $A$ bốn lần.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$P^{-1} = \frac{1}{2}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$, nên $A = P D P^{-1} = \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$. Vì $D^4 = \operatorname{diag}(81, 1)$, ta có $A^4 = P D^4 P^{-1} = \begin{bmatrix} 41 & 40 \\ 40 & 41 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 10 (vận dụng).** Chứng minh rằng nếu $A$ và $B$ đồng dạng ($B = P^{-1} A P$) thì $A^T$ và $B^T$ cũng đồng dạng.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Lấy chuyển vị hai vế của $B = P^{-1} A P$ được $B^T = P^T A^T (P^{-1})^T = (P^T) A^T (P^T)^{-1}$. Đặt $Q = (P^T)^{-1}$ (khả nghịch) thì $B^T = Q^{-1} A^T Q$, nên $A^T$ và $B^T$ đồng dạng.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Chứng minh quan hệ đồng dạng trên $M_{n \times n}$ là một quan hệ tương đương (phản xạ, đối xứng, bắc cầu), và hai ma trận đồng dạng luôn có cùng hạng.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Phản xạ: $A = I^{-1} A I$. Đối xứng: $B = P^{-1} A P \implies A = (P^{-1})^{-1} B P^{-1}$. Bắc cầu: $B = P^{-1} A P$ và $C = Q^{-1} B Q \implies C = (PQ)^{-1} A (PQ)$. Nếu $B = P^{-1} A P$, nhân với ma trận khả nghịch không đổi hạng nên $\operatorname{rank} B = \operatorname{rank}(P^{-1} A P) = \operatorname{rank} A$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

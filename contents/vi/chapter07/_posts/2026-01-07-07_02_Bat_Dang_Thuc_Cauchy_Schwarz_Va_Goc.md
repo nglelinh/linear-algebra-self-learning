@@ -167,6 +167,60 @@ Bất đẳng thức tam giác với $u = (u - v) + v$ cho $\lVert u \rVert - \l
 
 </details>
 
+**Bài tập 6 (cơ bản).** Tìm góc $\theta$ giữa hai vectơ $u = (1, -2, 2)$ và $v = (2, 2, -1)$ trong $\mathbb{R}^3$ với tích vô hướng chính tắc.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$u \cdot v = 2 - 4 - 2 = -4$, $\lVert u \rVert = 3$, $\lVert v \rVert = 3$. Do đó $\cos\theta = -\frac{4}{9}$, hay $\theta = \arccos(-4/9) \approx 116{,}4^\circ$.
+
+</details>
+
+**Bài tập 7 (cơ bản).** Trong $C[0, 1]$ với tích vô hướng $\langle f, g \rangle = \int_0^1 f(x)g(x)\,dx$, tính $\cos\theta$ giữa hai hàm $f(x) = 1$ và $g(x) = x$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$\langle 1, x \rangle = \int_0^1 x\,dx = \frac{1}{2}$, $\lVert 1 \rVert = 1$, $\lVert x \rVert = \sqrt{\int_0^1 x^2\,dx} = \frac{1}{\sqrt{3}}$. Suy ra $\cos\theta = \frac{1/2}{1 \cdot 1/\sqrt{3}} = \frac{\sqrt{3}}{2}$, nên góc giữa hai hàm là $30^\circ$.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Hai văn bản có vectơ tần suất từ là $d_1 = (3, 1, 0, 2)$ và $d_2 = (6, 2, 0, 4)$, còn văn bản thứ ba là $d_3 = (0, 1, 4, 0)$. Tính độ tương tự cosin giữa $(d_1, d_2)$ và giữa $(d_1, d_3)$, và giải thích vì sao độ dài văn bản không làm thay đổi độ tương tự cosin.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vì $d_2 = 2d_1$, $\cos(d_1, d_2) = 1$ (giống hệt về tỉ lệ từ). Với $d_1, d_3$: $d_1 \cdot d_3 = 1$, $\lVert d_1 \rVert = \sqrt{14}$, $\lVert d_3 \rVert = \sqrt{17}$, nên $\cos(d_1, d_3) = \frac{1}{\sqrt{238}} \approx 0{,}065$. Vì công thức chia cho $\lVert d_i \rVert \lVert d_j \rVert$, nhân một vectơ với hằng số dương $c$ triệt tiêu hoàn toàn.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Dùng bất đẳng thức Cauchy–Schwarz, chứng minh rằng với mọi số thực $x_1, \dots, x_n$: $\left(\sum_{i=1}^n x_i\right)^2 \le n \sum_{i=1}^n x_i^2$. Dấu bằng xảy ra khi nào?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Áp dụng Cauchy–Schwarz cho $u = (x_1, \dots, x_n)$ và $v = (1, \dots, 1)$ trong $\mathbb{R}^n$: $(u \cdot v)^2 \le \lVert u \rVert^2 \lVert v \rVert^2$, tức $\left(\sum x_i\right)^2 \le \left(\sum x_i^2\right) \cdot n$. Dấu bằng khi $u$ tỉ lệ với $v$, tức $x_1 = x_2 = \dots = x_n$.
+
+</details>
+
+**Bài tập 10 (vận dụng).** Kiểm chứng bất đẳng thức tam giác $\lVert u + v \rVert \le \lVert u \rVert + \lVert v \rVert$ với $u = (3, 4)$ và $v = (5, -12)$. Tổng quát, dấu bằng xảy ra khi nào?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$u + v = (8, -8)$ có $\lVert u + v \rVert = \sqrt{128} = 8\sqrt{2} \approx 11{,}31$, trong khi $\lVert u \rVert + \lVert v \rVert = 5 + 13 = 18$, đúng với $8\sqrt{2} < 18$. Tổng quát, dấu bằng xảy ra khi $u = 0$, $v = 0$, hoặc $u = cv$ với $c > 0$ (cùng hướng).
+
+</details>
+
+**Bài tập 11 (nâng cao).** Cho $u, v$ là hai vectơ trong không gian tích vô hướng $V$. Chứng minh định lý Pythagore: $\lVert u + v \rVert^2 = \lVert u \rVert^2 + \lVert v \rVert^2$ khi và chỉ khi $u \perp v$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Ta có $\lVert u + v \rVert^2 = \langle u + v, u + v \rangle = \lVert u \rVert^2 + 2\langle u, v \rangle + \lVert v \rVert^2$. Do đó $\lVert u + v \rVert^2 = \lVert u \rVert^2 + \lVert v \rVert^2 \iff 2\langle u, v \rangle = 0 \iff \langle u, v \rangle = 0$, tức $u \perp v$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

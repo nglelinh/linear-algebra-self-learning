@@ -120,6 +120,64 @@ $A(Bv) = B(Av) = B(\lambda v) = \lambda (Bv)$. Kết quả này là bước then
 
 </details>
 
+**Bài tập 5.** Tìm các trị riêng, bội đại số, bội hình học và cơ sở của các không gian riêng đối với $A = \begin{bmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+- $\lambda = 2$: bội đại số $2$. $A - 2I = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}$ có hạng $2$, nên bội hình học $3 - 2 = 1$, cơ sở $E_2 = \operatorname{span}\{(1, 0, 0)\}$.
+- $\lambda = 3$: bội đại số $1$, bội hình học $1$, cơ sở $E_3 = \operatorname{span}\{(0, 0, 1)\}$.
+
+</details>
+
+**Bài tập 6.** Cho $A = \begin{bmatrix} 4 & 1 & 0 \\ 0 & 4 & 1 \\ 0 & 0 & 4 \end{bmatrix}$. Tìm bội đại số, bội hình học và một cơ sở của không gian riêng $E_4$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$p_A(\lambda) = (4 - \lambda)^3$, nên $\lambda = 4$ có bội đại số $3$. Ma trận $A - 4I = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix}$ có hạng $2$, nên bội hình học là $3 - 2 = 1$, và $E_4 = \operatorname{span}\{(1, 0, 0)\}$.
+
+</details>
+
+**Bài tập 7.** Với những giá trị nào của $a, b \in \mathbb{R}$ thì ma trận $A = \begin{bmatrix} 2 & a & b \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{bmatrix}$ có bội hình học của $\lambda = 2$ bằng $3$? Khi nào bội hình học bằng $2$?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Ta có $A - 2I = \begin{bmatrix} 0 & a & b \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}$, với bội hình học $\dim E_2 = 3 - \operatorname{rank}(A - 2I)$.
+- $\dim E_2 = 3 \iff \operatorname{rank}(A - 2I) = 0 \iff a = b = 0$.
+- $\dim E_2 = 2 \iff \operatorname{rank}(A - 2I) = 1 \iff (a, b) \ne (0, 0)$.
+
+</details>
+
+**Bài tập 8.** Giả sử một ma trận $3 \times 3$ có hai trị riêng: $\lambda_1 = 1$ với bội đại số $2$, và $\lambda_2 = 4$ với bội đại số $1$. Các cặp giá trị $(\dim E_1, \dim E_4)$ nào có thể xảy ra?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vì $1 \le \text{bội hình học} \le \text{bội đại số}$, ta luôn có $\dim E_4 = 1$, còn $\dim E_1 \in \{1, 2\}$. Vậy hai khả năng có thể xảy ra là $(1, 1)$ (thiếu vectơ riêng) hoặc $(2, 1)$ (đủ $3$ vectơ riêng độc lập).
+
+</details>
+
+**Bài tập 9.** Chứng minh $E_\lambda(A)$ luôn là một không gian con của $\mathbb{R}^n$. Ngoài ra, nếu $A$ khả nghịch và $\lambda$ là trị riêng của $A$, chứng minh $E_\lambda(A) = E_{\lambda^{-1}}(A^{-1})$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$E_\lambda(A) = \operatorname{Null}(A - \lambda I)$ là không gian nghiệm thuần nhất của một ma trận nên luôn là không gian con. Nếu $A$ khả nghịch thì $\lambda \ne 0$, và với mọi $v$:
+$$Av = \lambda v \iff \lambda^{-1} v = A^{-1} v \iff v \in E_{\lambda^{-1}}(A^{-1}).$$
+
+</details>
+
+**Bài tập 10 (nâng cao).** Cho ma trận $A = \begin{bmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{bmatrix}$. Không khai triển $\det(A - \lambda I)$, hãy tìm tất cả trị riêng, bội đại số, bội hình học và cơ sở từng không gian riêng.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Ma trận có hạng $1$, nên $\dim E_0 = \dim \operatorname{Null}(A) = 3 - 1 = 2$, với cơ sở $\{(1, -1, 0), (1, 0, -1)\}$. Mặt khác $A(1, 1, 1) = 3(1, 1, 1)$, nên $\lambda = 3$ là trị riêng với $(1, 1, 1) \in E_3$. Vì tổng các bội hình học đã đạt $\ge 2 + 1 = 3$, không còn trị riêng nào khác; cả hai trị riêng đều có bội hình học bằng bội đại số ($2$ cho $\lambda = 0$, $1$ cho $\lambda = 3$).
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

@@ -214,6 +214,68 @@ Với $x = p + t(q - p)$: $n \cdot x = n\cdot p + t(n \cdot q - n \cdot p) = d +
 
 </details>
 
+**Bài tập 6 (cơ bản).** Tìm khoảng cách từ điểm $P = (2, -1, 3)$ đến mặt phẳng $2x - y + 2z = 5$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Áp dụng công thức khoảng cách $d(P, \Pi) = \dfrac{\lvert n \cdot P - d \rvert}{\lVert n \rVert}$ với $n = (2, -1, 2)$, $d = 5$:
+$$d(P, \Pi) = \frac{\lvert 2(2) - (-1) + 2(3) - 5 \rvert}{\sqrt{2^2 + (-1)^2 + 2^2}} = \frac{\lvert 4 + 1 + 6 - 5 \rvert}{3} = \frac{6}{3} = 2.$$
+
+</details>
+
+**Bài tập 7 (cơ bản).** Tìm giao điểm của đường thẳng $\ell(t) = (1, 2, -1) + t(2, -1, 3)$ với mặt phẳng $x + 2y + z = 10$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Thay $x = 1 + 2t$, $y = 2 - t$, $z = -1 + 3t$ vào phương trình mặt phẳng:
+$$(1 + 2t) + 2(2 - t) + (-1 + 3t) = 10 \iff 4 + 3t = 10 \iff t = 2.$$
+Giao điểm là $\ell(2) = (5, 0, 5)$.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Xác định góc nhọn giữa hai mặt phẳng $x + y = 2$ và $y + z = 3$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Các vectơ pháp tuyến là $n_1 = (1, 1, 0)$ và $n_2 = (0, 1, 1)$. Ta có:
+$$\cos \theta = \frac{\lvert n_1 \cdot n_2 \rvert}{\lVert n_1 \rVert \, \lVert n_2 \rVert} = \frac{1}{\sqrt{2}\sqrt{2}} = \frac{1}{2},$$
+suy ra $\theta = 60^\circ$ ($\pi/3$ radian).
+
+</details>
+
+**Bài tập 9 (vận dụng).** Viết phương trình mặt phẳng đi qua điểm $A = (1, 0, -2)$ và vuông góc với đường thẳng $x = 2 + 3t$, $y = -1 + t$, $z = 4 - 2t$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Vectơ chỉ phương của đường thẳng là $v = (3, 1, -2)$, cũng là vectơ pháp tuyến của mặt phẳng. Phương trình mặt phẳng là:
+$$3(x - 1) + 1(y - 0) - 2(z + 2) = 0 \iff 3x + y - 2z = 7.$$
+
+</details>
+
+**Bài tập 10 (vận dụng).** Trong dò tia (ray tracing), một tia xuất phát từ $O = (0, 0, 5)$ theo hướng $d = (1, 2, -2)$ hướng tới mặt phẳng $z = 1$. Tia có cắt mặt phẳng không? Nếu có, tìm toạ độ điểm va chạm và giá trị $t$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Phương trình tia: $r(t) = (t, 2t, 5 - 2t)$ với $t \ge 0$. Tại mặt phẳng $z = 1$: $5 - 2t = 1 \implies t = 2 > 0$. Vậy tia cắt mặt phẳng tại $(2, 4, 1)$.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Cho hai đường thẳng chéo nhau $\ell_1(t) = (1, 0, 0) + t(0, 1, 1)$ và $\ell_2(s) = (0, 1, 0) + s(1, 0, 1)$. Tính khoảng cách ngắn nhất giữa $\ell_1$ và $\ell_2$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Vectơ chỉ phương lần lượt là $u = (0, 1, 1)$ và $v = (1, 0, 1)$. Vectơ vuông góc chung $n = u \times v = (1, 1, -1)$ có $\lVert n \rVert = \sqrt{3}$. Lấy $P_1 = (1, 0, 0) \in \ell_1$ và $P_2 = (0, 1, 0) \in \ell_2$, ta có $P_2 - P_1 = (-1, 1, 0)$. Khoảng cách ngắn nhất là:
+$$d(\ell_1, \ell_2) = \frac{\lvert (P_2 - P_1) \cdot n \rvert}{\lVert n \rVert} = \frac{\lvert -1 + 1 + 0 \rvert}{\sqrt{3}} = 0.$$
+Hai đường thẳng thực ra cắt nhau (tại $(1, 1, 1)$ với $t = 1, s = 1$)!
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

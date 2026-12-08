@@ -133,6 +133,62 @@ Without standardization the explained variance ratios are about $92\%, 5\%, 2\%,
 
 </details>
 
+**Exercise 5.** Perform PCA on the four centered points $(-2, -2)$, $(-1, 1)$, $(1, -1)$, $(2, 2)$: compute $X^T X$, both principal directions, and the proportion of variance explained by the first principal component.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+With $X = \begin{bmatrix} -2 & -2 \\ -1 & 1 \\ 1 & -1 \\ 2 & 2 \end{bmatrix}$, we get $X^T X = \begin{bmatrix} 10 & 6 \\ 6 & 10 \end{bmatrix}$. Its eigenvalues are $\lambda_1 = 16$ with $v_1 = \frac{1}{\sqrt{2}}(1, 1)$ and $\lambda_2 = 4$ with $v_2 = \frac{1}{\sqrt{2}}(1, -1)$. The first principal component is $v_1 = \frac{1}{\sqrt{2}}(1, 1)$, explaining $16 / (16 + 4) = 80\%$ of the total variance.
+
+</details>
+
+**Exercise 6.** A centered dataset of $n = 10$ samples in $\mathbb{R}^3$ has data matrix $X$ with singular values $\sigma_1 = 6$, $\sigma_2 = 3$, $\sigma_3 = 1$. Find the sample variances along the three principal components and the total sample variance.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The sample variance along the $i$-th principal component is $\lambda_i = \frac{\sigma_i^2}{n - 1} = \frac{\sigma_i^2}{9}$. Thus $\lambda_1 = 36/9 = 4$, $\lambda_2 = 9/9 = 1$, $\lambda_3 = 1/9$, and the total sample variance is $4 + 1 + 1/9 = 46/9 \approx 5.11$.
+
+</details>
+
+**Exercise 7.** Two features have sample covariance matrix $C = \begin{bmatrix} 5 & 2 \\ 2 & 2 \end{bmatrix}$. Find the first principal component $v_1$ and the percentage of variance it explains.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$\operatorname{tr} C = 7$ and $\det C = 6$, so the eigenvalues of $C$ are $\lambda_1 = 6$ and $\lambda_2 = 1$. The unit eigenvector for $\lambda_1 = 6$ is $v_1 = \frac{1}{\sqrt{5}}(2, 1)^T$, capturing $6 / (6 + 1) = 6/7 \approx 85.7\%$ of the variance.
+
+</details>
+
+**Exercise 8.** For the $4$ points in Exercise 5, compute the $1$D projections $z = Xv_1$, the $2$D reconstructions $\hat{X} = z v_1^T$, and the total squared reconstruction error $\|X - \hat{X}\|_F^2$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+With $v_1 = \frac{1}{\sqrt{2}}(1, 1)^T$, $z = Xv_1 = (-2\sqrt{2},\, 0,\, 0,\, 2\sqrt{2})^T$. The reconstructions $\hat{X} = z v_1^T$ are $(-2, -2)$, $(0, 0)$, $(0, 0)$, $(2, 2)$. The residual rows of $X - \hat{X}$ are $(0, 0)$, $(-1, 1)$, $(1, -1)$, $(0, 0)$, so $\|X - \hat{X}\|_F^2 = 2 + 2 = 4 = \sigma_2^2$.
+
+</details>
+
+**Exercise 9.** Suppose a dataset with two equal-variance features $(x_1, x_2)$ has $x_1$ accidentally duplicated into a third column $(x_1, x_2, x_1)$. How does this affect the total variance and the first principal component?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The total variance increases by $\operatorname{Var}(x_1)$, and $x_1$ receives double weight in $X^T X$, pulling the first principal component toward the duplicated feature even though no new information was added.
+
+</details>
+
+**Exercise 10 (advanced).** Prove that among all unit vectors $v \in \mathbb{R}^d$, the direction maximizing the projected sample variance $\frac{1}{n-1}\|Xv\|_2^2$ is the first right singular vector $v_1$ of the centered data matrix $X$, with maximum variance $\frac{\sigma_1^2}{n-1}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Write $X = U\Sigma V^T$. Since $U$ and $V = [v_1\ \dots\ v_d]$ are orthogonal, let $c = V^T v$, so $\|c\|_2 = \|v\|_2 = 1$ and
+$$\|Xv\|_2^2 = \|U\Sigma V^T v\|_2^2 = \|\Sigma c\|_2^2 = \sum_{i=1}^r \sigma_i^2 c_i^2 \le \sigma_1^2 \sum_{i=1}^d c_i^2 = \sigma_1^2.$$
+Equality holds at $c = (\pm 1, 0, \dots, 0)^T$, i.e., $v = \pm v_1$, giving maximum projected variance $\frac{\sigma_1^2}{n-1}$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

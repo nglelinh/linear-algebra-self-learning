@@ -182,6 +182,70 @@ Khi khử, SymPy có thể chia cho $3 - m$ mà không xét riêng trường h�
 
 </details>
 
+**Bài tập 6 (cơ bản).** Ma trận mở rộng của một hệ phương trình đã được đưa về dạng bậc thang rút gọn:
+$$\left[\begin{array}{cccc|c} 1 & 0 & 2 & 0 & 3 \\ 0 & 1 & -1 & 0 & 4 \\ 0 & 0 & 0 & 1 & -2 \\ 0 & 0 & 0 & 0 & 0 \end{array}\right].$$
+Xác định hạng của ma trận hệ số, các biến chốt, các biến tự do, và viết nghiệm tổng quát.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+- Hạng $r = 3$; biến chốt là $x_1, x_2, x_4$; biến tự do là $x_3 = t \in \mathbb{R}$.
+- Nghiệm tổng quát: $x_1 = 3 - 2t$, $x_2 = 4 + t$, $x_3 = t$, $x_4 = -2$.
+
+</details>
+
+**Bài tập 7 (cơ bản).** Một hệ gồm $4$ phương trình và $3$ ẩn có ma trận hệ số hạng $3$. Hỏi hệ có bao nhiêu biến tự do? Hệ luôn có nghiệm với mọi vế phải $b \in \mathbb{R}^4$ không?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Số biến tự do là $n - r = 3 - 3 = 0$. Nếu hệ có nghiệm thì nghiệm là duy nhất. Tuy nhiên, vì số phương trình ($4$) lớn hơn hạng ($3$), luôn có một hàng toàn $0$ ở ma trận hệ số; nếu phần tử tương ứng ở cột vế phải khác $0$ thì hệ **vô nghiệm**. Vậy không phải mọi $b \in \mathbb{R}^4$ hệ đều có nghiệm.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Tìm tất cả các giá trị của $a$ để ma trận $A = \begin{bmatrix} 1 & 2 & 1 \\ 2 & 4 & a \\ 3 & 6 & 3 \end{bmatrix}$ có hạng bằng $1$, và khi nào hạng bằng $2$?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Khử hàng: $R_2 \to R_2 - 2R_1$ và $R_3 \to R_3 - 3R_1$ cho:
+$$\begin{bmatrix} 1 & 2 & 1 \\ 0 & 0 & a - 2 \\ 0 & 0 & 0 \end{bmatrix}.$$
+- Nếu $a = 2$: chỉ có $1$ hàng khác $0$, nên $\operatorname{rank}(A) = 1$.
+- Nếu $a \ne 2$: có $2$ hàng khác $0$, nên $\operatorname{rank}(A) = 2$.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Một hệ phương trình $3$ phương trình, $5$ ẩn có nghiệm. Số tham số tự do tối thiểu trong nghiệm tổng quát là bao nhiêu?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Vì số hàng là $m = 3$, nên hạng $r \le 3$. Số biến tự do là $n - r = 5 - r \ge 5 - 3 = 2$. Vậy có **ít nhất $2$** tham số tự do.
+
+</details>
+
+**Bài tập 10 (vận dụng).** Biện luận số nghiệm của hệ theo $a, b$:
+$$\begin{cases} x + y = 1, \\ 2x + ay = b. \end{cases}$$
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Khử $R_2 \to R_2 - 2R_1$ trên ma trận mở rộng cho $\left[\begin{array}{cc|c} 1 & 1 & 1 \\ 0 & a - 2 & b - 2 \end{array}\right]$.
+- Nếu $a \ne 2$: có $2$ chốt ở phần hệ số, hệ có **nghiệm duy nhất**.
+- Nếu $a = 2$ và $b \ne 2$: hàng $2$ là $[0\ 0 \mid b - 2]$ với $b - 2 \ne 0$, hệ **vô nghiệm**.
+- Nếu $a = 2$ và $b = 2$: hạng $1 < 2$, hệ có **vô số nghiệm** ($1$ biến tự do).
+
+</details>
+
+**Bài tập 11 (nâng cao).** Chứng minh rằng $\operatorname{rank}(A) \le \min(m, n)$ với mọi ma trận $A$ cỡ $m \times n$. Khi $m < n$, hệ thuần nhất $Ax = 0$ có thể chỉ có nghiệm tầm thường $x = 0$ được không?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Mỗi hàng chứa tối đa một phần tử chốt, nên $r \le m$; mỗi cột cũng chứa tối đa một phần tử chốt, nên $r \le n$. Vậy $r \le \min(m, n)$. Khi $m < n$, ta có $r \le m < n$, suy ra số biến tự do $n - r \ge 1$. Do đó $Ax = 0$ luôn có vô số nghiệm (không thể chỉ có $x = 0$).
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

@@ -179,6 +179,60 @@ Chọn cơ sở trực chuẩn $u_1, \dots, u_k$ của $W$ và đặt $Q = [u_1 
 
 </details>
 
+**Bài tập 6 (cơ bản).** Tìm hình chiếu vuông góc của $b = (3, 1, 5)$ lên đường thẳng đi qua $a = (1, 2, -2)$, và kiểm tra phần dư $b - \hat{b}$ vuông góc với $a$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$\hat{b} = \frac{b \cdot a}{a \cdot a} a = \frac{3 + 2 - 10}{1 + 4 + 4}(1, 2, -2) = -\frac{5}{9}(1, 2, -2) = \left(-\frac{5}{9}, -\frac{10}{9}, \frac{10}{9}\right)$. Phần dư $b - \hat{b} = \left(\frac{32}{9}, \frac{19}{9}, \frac{35}{9}\right)$ có tích vô hướng với $a$ bằng $\frac{32 + 38 - 70}{9} = 0$.
+
+</details>
+
+**Bài tập 7 (cơ bản).** Chiếu $b = (2, 1, 3, -1)$ lên $W = \operatorname{span}\{(1, 1, 0, 0),\ (0, 0, 1, 1)\}$ và tính khoảng cách từ $b$ đến $W$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Hai vectơ cơ sở đã trực giao. $\hat{b} = \frac{3}{2}(1, 1, 0, 0) + \frac{2}{2}(0, 0, 1, 1) = \left(\frac{3}{2}, \frac{3}{2}, 1, 1\right)$. Phần dư $b - \hat{b} = \left(\frac{1}{2}, -\frac{1}{2}, 2, -2\right)$, nên khoảng cách $d(b, W) = \lVert b - \hat{b} \rVert = \sqrt{\frac{1}{4} + \frac{1}{4} + 4 + 4} = \sqrt{\frac{17}{2}}$.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Cho $W = \operatorname{Col} A$ với $A = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 0 & 1 \end{bmatrix}$. Tính ma trận chiếu $P = A(A^T A)^{-1} A^T$ lên $W$ và chiếu vectơ $b = (3, 0, 3)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$A^T A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, $(A^T A)^{-1} = \frac{1}{3}\begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}$, nên $P = \frac{1}{3}\begin{bmatrix} 2 & 1 & -1 \\ 1 & 2 & 1 \\ -1 & 1 & 2 \end{bmatrix}$. Khi đó $\hat{b} = Pb = (1, 2, 1)$.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Trong $C[-1, 1]$ với $\langle f, g \rangle = \int_{-1}^{1} f(x)g(x)\,dx$, tìm đa thức bậc nhất $a + bx$ xấp xỉ tốt nhất (gần nhất theo chuẩn tích phân) cho hàm $f(x) = x^2$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Hai hàm $1$ và $x$ trực giao trên $[-1, 1]$ vì $\int_{-1}^1 x\,dx = 0$. Hình chiếu của $x^2$ lên $\operatorname{span}\{1, x\}$ là $a \cdot 1 + b \cdot x$ với $a = \frac{\int_{-1}^1 x^2\,dx}{\int_{-1}^1 1\,dx} = \frac{2/3}{2} = \frac{1}{3}$ và $b = \frac{\int_{-1}^1 x^3\,dx}{\int_{-1}^1 x^2\,dx} = 0$. Đa thức tốt nhất là $p(x) = \frac{1}{3}$.
+
+</details>
+
+**Bài tập 10 (vận dụng).** Cho $u \in \mathbb{R}^n$ là vectơ đơn vị ($\lVert u \rVert = 1$) và đặt $P = u u^T$. Kiểm tra $P^2 = P$, $P^T = P$, và giải thích ý nghĩa hình học của $I - P$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$P^2 = u(u^T u)u^T = u(1)u^T = P$ và $P^T = (u^T)^T u^T = u u^T = P$. Với mọi $x$, $Px$ là hình chiếu của $x$ lên đường thẳng qua $u$, còn $(I - P)x = x - Px$ là thành phần của $x$ vuông góc với $u$ (tức hình chiếu lên siêu phẳng $u^\perp$).
+
+</details>
+
+**Bài tập 11 (nâng cao).** Chứng minh định lý xấp xỉ tốt nhất: nếu $\hat{x} = \operatorname{proj}_W(x)$ thì $\lVert x - \hat{x} \rVert < \lVert x - w \rVert$ với mọi $w \in W$, $w \ne \hat{x}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Viết $x - w = (x - \hat{x}) + (\hat{x} - w)$. Vì $x - \hat{x} \in W^\perp$ và $\hat{x} - w \in W$, hai vectơ này trực giao. Theo định lý Pythagore, $\lVert x - w \rVert^2 = \lVert x - \hat{x} \rVert^2 + \lVert \hat{x} - w \rVert^2 > \lVert x - \hat{x} \rVert^2$ do $w \ne \hat{x}$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

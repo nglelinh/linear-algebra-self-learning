@@ -153,6 +153,60 @@ If $c \ne 0$, multiply by $1/c$: $v = 1 \cdot v = (\tfrac1c c) v = \tfrac1c (cv)
 
 </details>
 
+**Exercise 6 (basic).** Which of the following are vector spaces with the usual operations? (a) $\{(x, y) \in \mathbb{R}^2 : x + 2y = 0\}$; (b) $\{p \in P_3 : p(1) = 0\}$; (c) $\{p \in P_3 : p(1) = 1\}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+(a) Yes: closed under addition and scalar multiplication, and contains $(0, 0)$. (b) Yes: if $p(1) = q(1) = 0$, then $(p + q)(1) = 0$ and $(cp)(1) = 0$. (c) No: it does not contain the zero polynomial (since $0(1) = 0 \ne 1$).
+
+</details>
+
+**Exercise 7 (basic).** In $M_{2 \times 2}$, let $A = \begin{bmatrix} 1 & -2 \\ 3 & 0 \end{bmatrix}$ and $B = \begin{bmatrix} 0 & 4 \\ -1 & 2 \end{bmatrix}$. Compute $2A - 3B$ and find $X \in M_{2 \times 2}$ such that $2A + X = B$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$2A - 3B = \begin{bmatrix} 2 & -4 \\ 6 & 0 \end{bmatrix} - \begin{bmatrix} 0 & 12 \\ -3 & 6 \end{bmatrix} = \begin{bmatrix} 2 & -16 \\ 9 & -6 \end{bmatrix}$, and $X = B - 2A = \begin{bmatrix} -2 & 8 \\ -7 & 2 \end{bmatrix}$.
+
+</details>
+
+**Exercise 8 (applied).** On $\mathbb{R}^2$, define addition $(x_1, y_1) \oplus (x_2, y_2) = (x_1 + x_2 + 1,\ y_1 + y_2 - 2)$ and scaling $c \odot (x, y) = (cx + c - 1,\ cy - 2c + 2)$. Find the zero vector $\mathbf{0}_\oplus$, the additive inverse of $(3, -1)$, and verify that $0 \odot (3, -1) = \mathbf{0}_\oplus$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Setting $(x, y) \oplus (e_1, e_2) = (x, y)$ gives $e_1 + 1 = 0$ and $e_2 - 2 = 0$, so $\mathbf{0}_\oplus = (-1, 2)$. The inverse of $(3, -1)$ satisfies $(3 + x' + 1,\ -1 + y' - 2) = (-1, 2)$, giving $(-5, 5)$. Check: $0 \odot (3, -1) = (-1, 2) = \mathbf{0}_\oplus$.
+
+</details>
+
+**Exercise 9 (applied).** Two $2 \times 2$ grayscale images $I_1 = \begin{bmatrix} 40 & 100 \\ 60 & 180 \end{bmatrix}$ and $I_2 = \begin{bmatrix} 120 & 80 \\ 200 & 60 \end{bmatrix}$ are blended via $I = 0.25 I_1 + 0.75 I_2$ in $\mathbb{R}^{2 \times 2}$. Compute $I$, and explain why matrices with entries restricted to $[0, 255]$ do not form a vector space while $\mathbb{R}^{2 \times 2}$ does.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$I = \begin{bmatrix} 10 & 25 \\ 15 & 45 \end{bmatrix} + \begin{bmatrix} 90 & 60 \\ 150 & 45 \end{bmatrix} = \begin{bmatrix} 100 & 85 \\ 165 & 90 \end{bmatrix}$. Matrices restricted to $[0, 255]$ are not closed under negative or large scalar multiplication (e.g., $2I_1$ exceeds $255$, $-I_1$ is negative), so image processing embeds images into $\mathbb{R}^{2 \times 2}$ and clips only at the end.
+
+</details>
+
+**Exercise 10 (advanced).** Using only the eight vector space axioms (and the real-number identity $1 + (-1) = 0$), prove that $(-1)v = -v$ for every $v \in V$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$v + (-1)v = 1 \cdot v + (-1)v = (1 + (-1))v = 0 \cdot v = \mathbf{0}$ (using axioms 5, 8 and the consequence $0 \cdot v = \mathbf{0}$). By uniqueness of the additive inverse of $v$, $(-1)v = -v$.
+
+</details>
+
+**Exercise 11 (advanced).** Suppose $V$ is a real vector space containing at least one nonzero vector $v \ne \mathbf{0}$. Prove that $V$ must contain infinitely many distinct vectors.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Consider $\{cv : c \in \mathbb{R}\} \subseteq V$. If $c_1 v = c_2 v$ with $c_1 \ne c_2$, then $(c_1 - c_2)v = \mathbf{0}$. Multiplying by $(c_1 - c_2)^{-1}$ yields $v = \mathbf{0}$, a contradiction. Thus all $cv$ for $c \in \mathbb{R}$ are distinct, so $V$ is infinite.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

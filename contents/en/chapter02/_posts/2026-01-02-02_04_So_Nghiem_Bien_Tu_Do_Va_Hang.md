@@ -178,6 +178,70 @@ During elimination SymPy may divide by $3 - m$ without treating $3 - m = 0$ sepa
 
 </details>
 
+**Exercise 6 (basic).** The augmented matrix of a system has RREF:
+$$\left[\begin{array}{cccc|c} 1 & 0 & 2 & 0 & 3 \\ 0 & 1 & -1 & 0 & 4 \\ 0 & 0 & 0 & 1 & -2 \\ 0 & 0 & 0 & 0 & 0 \end{array}\right].$$
+Identify the rank of the coefficient matrix, the pivot variables, the free variables, and write the general solution.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+- Rank $r = 3$; pivot variables: $x_1, x_2, x_4$; free variable: $x_3 = t \in \mathbb{R}$.
+- General solution: $x_1 = 3 - 2t$, $x_2 = 4 + t$, $x_3 = t$, $x_4 = -2$.
+
+</details>
+
+**Exercise 7 (basic).** A linear system of $4$ equations in $3$ unknowns has coefficient matrix of rank $3$. How many free variables does it have? Must it be consistent for every right-hand side $b \in \mathbb{R}^4$?
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Number of free variables is $n - r = 3 - 3 = 0$, so any solution is unique. However, since there are $4$ rows and rank $3$, the RREF has a zero row in the coefficient block; if the corresponding entry in $b$ reduces to a nonzero value, the system is **inconsistent**. So it is not consistent for every $b \in \mathbb{R}^4$.
+
+</details>
+
+**Exercise 8 (applied).** Find all values of $a$ for which $A = \begin{bmatrix} 1 & 2 & 1 \\ 2 & 4 & a \\ 3 & 6 & 3 \end{bmatrix}$ has rank $1$, and when it has rank $2$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Row operations $R_2 \to R_2 - 2R_1$ and $R_3 \to R_3 - 3R_1$ yield:
+$$\begin{bmatrix} 1 & 2 & 1 \\ 0 & 0 & a - 2 \\ 0 & 0 & 0 \end{bmatrix}.$$
+- If $a = 2$: $\operatorname{rank}(A) = 1$.
+- If $a \ne 2$: $\operatorname{rank}(A) = 2$.
+
+</details>
+
+**Exercise 9 (applied).** A consistent system of $3$ equations in $5$ unknowns is given. What is the minimum possible number of free parameters in its general solution?
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Since $m = 3$, the rank satisfies $r \le 3$. Thus the number of free variables is $n - r = 5 - r \ge 5 - 3 = 2$. There are **at least $2$** free parameters.
+
+</details>
+
+**Exercise 10 (applied).** Discuss the number of solutions in terms of $a, b$:
+$$\begin{cases} x + y = 1, \\ 2x + ay = b. \end{cases}$$
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Applying $R_2 \to R_2 - 2R_1$ gives $\left[\begin{array}{cc|c} 1 & 1 & 1 \\ 0 & a - 2 & b - 2 \end{array}\right]$.
+- $a \ne 2$: **unique solution**.
+- $a = 2, b \ne 2$: **no solution**.
+- $a = 2, b = 2$: **infinitely many solutions** ($1$ free variable).
+
+</details>
+
+**Exercise 11 (advanced).** Prove that $\operatorname{rank}(A) \le \min(m, n)$ for every $m \times n$ matrix $A$. When $m < n$, can the homogeneous system $Ax = 0$ have only the trivial solution $x = 0$?
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Each row contains at most one pivot, so $r \le m$; each column contains at most one pivot, so $r \le n$. Hence $r \le \min(m, n)$. When $m < n$, we get $r \le m < n$, so there are $n - r \ge 1$ free variables and $Ax = 0$ always has infinitely many nontrivial solutions.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

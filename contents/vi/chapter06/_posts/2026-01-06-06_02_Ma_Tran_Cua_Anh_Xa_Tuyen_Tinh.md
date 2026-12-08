@@ -156,6 +156,60 @@ Lưu bốn đỉnh thành ma trận $2 \times 4$ `S`, vẽ `A @ S` cho từng `A
 
 </details>
 
+**Bài tập 6 (cơ bản).** Viết ma trận chính tắc của $T(x_1, x_2, x_3) = (2x_1 - x_2 + 4x_3,\; x_2 - 3x_3,\; 5x_1)$ và tính $T(1, 2, -1)$ bằng phép nhân ma trận.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$A = \begin{bmatrix} 2 & -1 & 4 \\ 0 & 1 & -3 \\ 5 & 0 & 0 \end{bmatrix}$. Nhân với $(1, 2, -1)^T$ được $(-4, 5, 5)^T$.
+
+</details>
+
+**Bài tập 7 (cơ bản).** Tìm ma trận của toán tử đạo hàm $D : P_2 \to P_2$, $D(p) = p'$, theo cơ sở $B = \{1, x, x^2\}$ ở cả miền nguồn và miền đích.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$D(1) = 0$, $D(x) = 1$, $D(x^2) = 2x$. Xếp toạ độ các ảnh thành cột theo cơ sở $B$: $[D]_B = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Tìm ma trận của $T : \mathbb{R}^2 \to \mathbb{R}^2$, $T(x, y) = (2x + y,\ x - y)$, theo cơ sở nguồn $B = \{(1, 1), (1, -1)\}$ và cơ sở đích $C = \{(1, 0), (0, 2)\}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$T(1, 1) = (3, 0) = 3(1, 0) + 0(0, 2)$ và $T(1, -1) = (1, 2) = 1(1, 0) + 1(0, 2)$. Vậy $[T]_{C \leftarrow B} = \begin{bmatrix} 3 & 1 \\ 0 & 1 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Trong đồ hoạ 2D, viết ma trận $2 \times 2$ thực hiện phép co giãn theo trục $x$ hệ số $2$, theo trục $y$ hệ số $3$, rồi quay ngược chiều kim đồng hồ $90^\circ$. Áp dụng lên điểm $(1, 1)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$R_{90^\circ} S = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix} \begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix} = \begin{bmatrix} 0 & -3 \\ 2 & 0 \end{bmatrix}$. Ảnh của $(1, 1)$ là $(-3, 2)$.
+
+</details>
+
+**Bài tập 10 (vận dụng).** Xét ánh xạ vết $\operatorname{tr} : M_{2 \times 2} \to \mathbb{R}$, $\operatorname{tr}(A) = a_{11} + a_{22}$. Tìm ma trận của $\operatorname{tr}$ theo cơ sở $\{E_{11}, E_{12}, E_{21}, E_{22}\}$ và $\{1\}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$\operatorname{tr}(E_{11}) = 1$, $\operatorname{tr}(E_{12}) = 0$, $\operatorname{tr}(E_{21}) = 0$, $\operatorname{tr}(E_{22}) = 1$, nên ma trận là $[1\ \ 0\ \ 0\ \ 1]$.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Cho $T : V \to W$ và $S : W \to U$ là các ánh xạ tuyến tính, với các cơ sở $B, C, D$ lần lượt của $V, W, U$. Chứng minh $[S \circ T]_{D \leftarrow B} = [S]_{D \leftarrow C}\,[T]_{C \leftarrow B}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Với mọi $v \in V$, theo định nghĩa ma trận của ánh xạ tuyến tính: $[(S \circ T)(v)]_D = [S(T(v))]_D = [S]_{D \leftarrow C}[T(v)]_C = [S]_{D \leftarrow C}[T]_{C \leftarrow B}[v]_B$. Vì đẳng thức đúng với mọi $[v]_B \in \mathbb{R}^{\dim V}$, hai ma trận bằng nhau.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

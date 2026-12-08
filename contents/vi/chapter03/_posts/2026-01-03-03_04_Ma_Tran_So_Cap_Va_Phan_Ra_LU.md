@@ -172,6 +172,69 @@ Nếu $A = LU$ thì $a_{11} = l_{11} u_{11} = 0$, nên $l_{11} = 0$ hoặc $u_{1
 
 </details>
 
+**Bài tập 6 (cơ bản).** Viết ma trận sơ cấp $E$ cỡ $3 \times 3$ cho hai phép biến đổi sau và tìm $E^{-1}$ của mỗi ma trận:
+(a) $R_2 \to -4R_2$,
+(b) $R_1 \leftrightarrow R_3$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+(a) $E = \begin{bmatrix} 1 & 0 & 0 \\ 0 & -4 & 0 \\ 0 & 0 & 1 \end{bmatrix}$, $E^{-1} = \begin{bmatrix} 1 & 0 & 0 \\ 0 & -1/4 & 0 \\ 0 & 0 & 1 \end{bmatrix}$.
+(b) $E = \begin{bmatrix} 0 & 0 & 1 \\ 0 & 1 & 0 \\ 1 & 0 & 0 \end{bmatrix}$, $E^{-1} = E$.
+
+</details>
+
+**Bài tập 7 (cơ bản).** Cho $L = \begin{bmatrix} 1 & 0 \\ 3 & 1 \end{bmatrix}$ và $U = \begin{bmatrix} 2 & -1 \\ 0 & 5 \end{bmatrix}$. Giải hệ $LUx = \begin{bmatrix} 4 \\ 17 \end{bmatrix}$ qua hai bước thế xuôi $Ly = b$ và thế ngược $Ux = y$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+- Thế xuôi $Ly = b$: $y_1 = 4$, $3y_1 + y_2 = 17 \implies y_2 = 5$.
+- Thế ngược $Ux = y$: $5x_2 = 5 \implies x_2 = 1$, $2x_1 - x_2 = 4 \implies x_1 = \tfrac52$.
+Nghiệm: $x = (5/2, 1)^T$.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Tìm phân rã $A = LU$ của $A = \begin{bmatrix} 2 & 4 & -2 \\ 4 & 9 & -3 \\ -2 & -3 & 7 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+- $R_2 \to R_2 - 2R_1$ ($l_{21} = 2$), $R_3 \to R_3 + R_1$ ($l_{31} = -1$) cho $\begin{bmatrix} 2 & 4 & -2 \\ 0 & 1 & 1 \\ 0 & 1 & 5 \end{bmatrix}$.
+- $R_3 \to R_3 - R_2$ ($l_{32} = 1$) cho $U = \begin{bmatrix} 2 & 4 & -2 \\ 0 & 1 & 1 \\ 0 & 0 & 4 \end{bmatrix}$, và $L = \begin{bmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ -1 & 1 & 1 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Tìm phân rã $PA = LU$ cho $A = \begin{bmatrix} 0 & 2 & 1 \\ 1 & -1 & 3 \\ 2 & 0 & 1 \end{bmatrix}$ (chọn chốt theo độ lớn hoặc đổi hàng để tránh chốt $0$).
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Đổi $R_1 \leftrightarrow R_2$ ($P = \begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}$) được $PA = \begin{bmatrix} 1 & -1 & 3 \\ 0 & 2 & 1 \\ 2 & 0 & 1 \end{bmatrix}$.
+Khử $R_3 \to R_3 - 2R_1$ ($l_{31} = 2$) được $\begin{bmatrix} 1 & -1 & 3 \\ 0 & 2 & 1 \\ 0 & 2 & -5 \end{bmatrix}$, rồi $R_3 \to R_3 - R_2$ ($l_{32} = 1$) cho:
+$$L = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 2 & 1 & 1 \end{bmatrix},\quad U = \begin{bmatrix} 1 & -1 & 3 \\ 0 & 2 & 1 \\ 0 & 0 & -6 \end{bmatrix}.$$
+
+</details>
+
+**Bài tập 10 (vận dụng).** Giải thích vì sao khi giải $Ax = b_k$ cho $k = 1, \dots, 100$ với ma trận $A$ cỡ $n \times n$ cố định, dùng phân rã $LU$ (một lần $O(n^3)$ rồi $100$ lần thế xuôi–ngược $O(n^2)$) nhanh hơn nhiều so với khử Gauss độc lập $100$ lần.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Khử Gauss độc lập tốn $100 \times \tfrac23 n^3$ phép toán. Phân rã $LU$ chỉ tốn $\tfrac23 n^3$ một lần duy nhất, sau đó mỗi vế phải chỉ tốn $2n^2$ phép toán (thế xuôi và thế ngược), tổng cộng $\tfrac23 n^3 + 200n^2$, tiết kiệm gần $100$ lần khi $n$ lớn.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Chứng minh rằng nếu $A$ khả nghịch và có phân rã $A = LU$ (với $L$ tam giác dưới đơn vị, $U$ tam giác trên), thì phân rã $A = LU$ là **duy nhất**.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Giả sử $A = L_1 U_1 = L_2 U_2$. Vì $A$ khả nghịch nên $L_1, L_2, U_1, U_2$ đều khả nghịch. Suy ra $L_2^{-1} L_1 = U_2 U_1^{-1}$.
+Vế trái là tích các ma trận tam giác dưới đơn vị nên là tam giác dưới đơn vị; vế phải là tích các ma trận tam giác trên nên là tam giác trên. Ma trận vừa tam giác dưới đơn vị vừa tam giác trên chỉ có thể là $I$. Do đó $L_1 = L_2$ và $U_1 = U_2$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

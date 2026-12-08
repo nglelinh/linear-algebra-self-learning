@@ -180,6 +180,65 @@ Theo cột: cột $j$ của $AB$ là $A b_j = A\,0 = 0$. Theo hàng: hàng $i$ c
 
 </details>
 
+**Bài tập 6 (cơ bản).** Cho $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ và $B = \begin{bmatrix} 2 & -1 \\ 1 & 3 \end{bmatrix}$. Hãy viết lại $AB$ dưới dạng tổng của $2$ ma trận hạng $1$ (cách nhìn 4: tổng các tích cột–hàng).
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+$$AB = \begin{bmatrix} 1 \\ 3 \end{bmatrix}\begin{bmatrix} 2 & -1 \end{bmatrix} + \begin{bmatrix} 2 \\ 4 \end{bmatrix}\begin{bmatrix} 1 & 3 \end{bmatrix} = \begin{bmatrix} 2 & -1 \\ 6 & -3 \end{bmatrix} + \begin{bmatrix} 2 & 6 \\ 4 & 12 \end{bmatrix} = \begin{bmatrix} 4 & 5 \\ 10 & 9 \end{bmatrix}.$$
+
+</details>
+
+**Bài tập 7 (cơ bản).** Dùng cách nhìn theo hàng (Cách 3) để tính hàng thứ nhất của $AB$ với $A = \begin{bmatrix} 2 & -1 & 3 \\ 0 & 4 & 1 \end{bmatrix}$ và $B = \begin{bmatrix} 1 & 0 \\ -2 & 5 \\ 3 & 1 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Hàng 1 của $AB$ là tổ hợp tuyến tính các hàng của $B$ theo hệ số hàng 1 của $A$:
+$$2\begin{bmatrix} 1 & 0 \end{bmatrix} - 1\begin{bmatrix} -2 & 5 \end{bmatrix} + 3\begin{bmatrix} 3 & 1 \end{bmatrix} = \begin{bmatrix} 13 & -2 \end{bmatrix}.$$
+
+</details>
+
+**Bài tập 8 (vận dụng).** Cho $E = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ -3 & 0 & 1 \end{bmatrix}$ và $A$ là ma trận $3 \times 4$ bất kỳ có các hàng $r_1, r_2, r_3$. Dùng cách nhìn theo hàng để mô tả các hàng của $EA$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Các hàng của $EA$ là tổ hợp tuyến tính của các hàng của $A$: hàng 1 là $r_1$, hàng 2 là $r_2$, hàng 3 là $r_3 - 3r_1$. Nhân bên trái với $E$ tương ứng với phép biến đổi hàng $R_3 \to R_3 - 3R_1$.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Cho $A$ là ma trận $m \times n$ và $D = \operatorname{diag}(d_1, \dots, d_n)$. Dùng cách nhìn theo cột và theo hàng để mô tả sự khác biệt giữa $AD$ và $DA$ (khi $m = n$).
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+- Trong $AD$, cột $j$ của $A$ được nhân với $d_j$.
+- Trong $DA$, hàng $i$ của $A$ được nhân với $d_i$.
+
+</details>
+
+**Bài tập 10 (vận dụng).** Giải thích bằng Cách 2 (theo cột) vì sao tích $AB$ thoả mãn: mọi cột của $AB$ đều là tổ hợp tuyến tính của các cột của $A$. Từ đó suy ra $\operatorname{rank}(AB) \le \operatorname{rank}(A)$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Cột $j$ của $AB$ là $A b_j = \sum_{k} b_{kj} a_k$, tức tổ hợp tuyến tính của các cột của $A$. Do đó không gian cột của $AB$ nằm gọn trong không gian cột của $A$, suy ra $\operatorname{rank}(AB) \le \operatorname{rank}(A)$.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Cho $u \in \mathbb{R}^m$ và $v \in \mathbb{R}^n$ khác $0$. Chứng minh rằng với ma trận tích ngoài $M = u v^T$ (cỡ $m \times n$), mọi ma trận tích $M^2$ (khi $m = n$) đều thoả $M^2 = (v^T u) M$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Áp dụng tính kết hợp của phép nhân ma trận:
+$$M^2 = (u v^T)(u v^T) = u (v^T u) v^T.$$
+Vì $v^T u$ là một số vô hướng ($1 \times 1$), ta có thể đưa ra trước:
+$$M^2 = (v^T u)(u v^T) = (v^T u) M.$$
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

@@ -154,6 +154,60 @@ Apply $T$ to a nontrivial relation $\sum c_i v_i = 0$ to get $\sum c_i T(v_i) = 
 
 </details>
 
+**Exercise 6 (basic).** Which of the following maps are linear? (a) $T(x, y) = (x + 2y,\ 3x - y)$; (b) $S(x, y) = (xy,\ x + y)$; (c) $R : M_{2 \times 2} \to M_{2 \times 2}$ defined by $R(A) = A + A^T$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+(a) Linear. (b) Not linear: $S(2, 2) = (4, 4) \ne 2S(1, 1) = (2, 4)$. (c) Linear: $(cA + B) + (cA + B)^T = c(A + A^T) + (B + B^T)$.
+
+</details>
+
+**Exercise 7 (basic).** Consider $T : P_2 \to P_2$ defined by $T(p)(x) = p(x + 1) - p(x)$. Verify that $T$ is linear and compute $T(1)$, $T(x)$, and $T(x^2)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$T(ap + bq)(x) = (ap + bq)(x + 1) - (ap + bq)(x) = aT(p)(x) + bT(q)(x)$, so $T$ is linear. Also $T(1) = 0$, $T(x) = (x + 1) - x = 1$, and $T(x^2) = (x + 1)^2 - x^2 = 2x + 1$.
+
+</details>
+
+**Exercise 8 (applied).** A linear map $T : \mathbb{R}^3 \to \mathbb{R}^2$ satisfies $T(1, 0, 1) = (2, -1)$, $T(0, 1, 1) = (1, 3)$, and $T(0, 0, 1) = (0, 2)$. Find $T(x, y, z)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Since $e_3 = (0, 0, 1)$, $e_1 = (1, 0, 1) - e_3$, and $e_2 = (0, 1, 1) - e_3$, we have $T(e_3) = (0, 2)$, $T(e_1) = (2, -3)$, and $T(e_2) = (1, 1)$. Thus $T(x, y, z) = x(2, -3) + y(1, 1) + z(0, 2) = (2x + y,\ -3x + y + 2z)$.
+
+</details>
+
+**Exercise 9 (applied).** In a linear circuit (superposition principle), input $u_1$ produces output $y_1 = (2, 4, -2)$ and input $u_2$ produces $y_2 = (-1, 3, 5)$. What output does $3u_1 - 2u_2$ produce? Why does a rectifier $y = \max(u, 0)$ violate superposition?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+By linearity, the output is $3y_1 - 2y_2 = (6 + 2,\ 12 - 6,\ -6 - 10) = (8, 6, -16)$. A rectifier fails homogeneity for negative scalars: for $u = 1$, $\max(-u, 0) = 0 \ne -\max(u, 0) = -1$.
+
+</details>
+
+**Exercise 10 (applied).** Let $T : \mathbb{R}^n \to \mathbb{R}$ be a linear functional. Prove that there exists a unique vector $a \in \mathbb{R}^n$ such that $T(x) = a \cdot x$ for all $x \in \mathbb{R}^n$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Set $a_i = T(e_i)$ and $a = (a_1, \dots, a_n)$. For any $x = \sum_{i=1}^n x_i e_i$, linearity gives $T(x) = \sum_{i=1}^n x_i T(e_i) = \sum_{i=1}^n a_i x_i = a \cdot x$. If $a \cdot x = a' \cdot x$ for all $x$, testing $x = e_i$ shows $a_i = a'_i$, so $a$ is unique.
+
+</details>
+
+**Exercise 11 (advanced).** Prove that a map $T : V \to W$ is linear if and only if $T(cu + v) = cT(u) + T(v)$ for all $u, v \in V$ and all scalars $c \in \mathbb{R}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The forward direction is immediate: $T(cu + v) = T(cu) + T(v) = cT(u) + T(v)$. Conversely, setting $c = 1$ gives additivity $T(u + v) = T(u) + T(v)$. Setting $c = 0, u = v = \mathbf{0}$ gives $T(\mathbf{0}) = T(\mathbf{0}) + T(\mathbf{0})$, so $T(\mathbf{0}) = \mathbf{0}$; then setting $v = \mathbf{0}$ yields $T(cu) = cT(u)$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

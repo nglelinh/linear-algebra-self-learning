@@ -203,6 +203,69 @@ Phản xạ: $u - u = 0 \in L$. Đối xứng: nếu $u - v = t(1,1)$ thì $v - 
 
 </details>
 
+**Bài tập 6 (cơ bản).** Cho $A = \{1, 2, 3, 4\}$ và $B = \{2, 4, 6\}$. Tìm $A \cup B$, $A \cap B$, $A \setminus B$, và $B \setminus A$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+- $A \cup B = \{1, 2, 3, 4, 6\}$.
+- $A \cap B = \{2, 4\}$.
+- $A \setminus B = \{1, 3\}$.
+- $B \setminus A = \{6\}$.
+
+</details>
+
+**Bài tập 7 (cơ bản).** Cho ánh xạ $f : \mathbb{R} \to \mathbb{R}$ xác định bởi $f(x) = 2x - 5$. Chứng minh $f$ là song ánh và tìm ánh xạ ngược $f^{-1}(y)$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Với mọi $y \in \mathbb{R}$, phương trình $2x - 5 = y$ có nghiệm duy nhất $x = \dfrac{y + 5}{2}$. Do đó $f$ vừa đơn ánh vừa toàn ánh, nên $f$ là song ánh và $f^{-1}(y) = \dfrac{y + 5}{2}$.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Cho $f : \mathbb{R} \to \mathbb{R}$, $f(x) = x^2$. Tìm ảnh $f([-1, 2])$ và nghịch ảnh $f^{-1}([1, 4])$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+- Khi $x \in [-1, 2]$, giá trị nhỏ nhất của $x^2$ là $0$ (tại $x = 0$) và lớn nhất là $4$ (tại $x = 2$), nên $f([-1, 2]) = [0, 4]$.
+- $f^{-1}([1, 4]) = \{x \in \mathbb{R} : 1 \le x^2 \le 4\} = [-2, -1] \cup [1, 2]$.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Chứng minh công thức De Morgan: với mọi tập con $A, B \subseteq X$, ta có $(A \cup B)^c = A^c \cap B^c$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Với mọi $x \in X$:
+$$x \in (A \cup B)^c \iff x \notin A \cup B \iff (x \notin A \text{ và } x \notin B) \iff (x \in A^c \text{ và } x \in B^c) \iff x \in A^c \cap B^c.$$
+
+</details>
+
+**Bài tập 10 (vận dụng).** Trên tập số nguyên $\mathbb{Z}$, định nghĩa $a \equiv b \pmod 3$ nếu $a - b$ chia hết cho $3$. Chứng minh đây là một quan hệ tương đương và liệt kê tất cả các lớp tương đương phân biệt.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+- **Phản xạ:** $a - a = 0 = 3 \cdot 0$.
+- **Đối xứng:** Nếu $a - b = 3k$ thì $b - a = 3(-k)$.
+- **Bắc cầu:** Nếu $a - b = 3k$ và $b - c = 3m$ thì $a - c = 3(k + m)$.
+- Có đúng $3$ lớp tương đương là $[0] = \{3k : k \in \mathbb{Z}\}$, $[1] = \{3k + 1 : k \in \mathbb{Z}\}$, và $[2] = \{3k + 2 : k \in \mathbb{Z}\}$.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Cho $f : X \to Y$ và $g : Y \to Z$. Chứng minh rằng nếu $g \circ f$ là toàn ánh thì $g$ là toàn ánh. Có suy ra $f$ là toàn ánh được không? Cho phản ví dụ nếu không.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Lấy bất kỳ $z \in Z$. Vì $g \circ f$ toàn ánh nên tồn tại $x \in X$ sao cho $g(f(x)) = z$. Đặt $y = f(x) \in Y$, ta có $g(y) = z$, suy ra $g$ toàn ánh.
+Tuy nhiên $f$ **không nhất thiết** toàn ánh. Phản ví dụ: $X = \{1\}$, $Y = \{1, 2\}$, $Z = \{0\}$, $f(1) = 1$, $g(1) = g(2) = 0$. Khi đó $(g \circ f)(1) = 0$ (toàn ánh), nhưng $f$ không toàn ánh vì $2 \notin \operatorname{im} f$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

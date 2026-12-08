@@ -128,6 +128,60 @@ Degree 1 is too simple (underfitting). Degree 9 passes through all 10 points wit
 
 </details>
 
+**Exercise 6 (basic).** Fit a line $y = a + bt$ by least squares to the points $(-1, 0)$, $(0, 1)$, $(1, 3)$, $(2, 4)$, and compute the fitted values $\hat{y}$ and residuals $r = y - \hat{y}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$A = \begin{bmatrix} 1 & -1 \\ 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{bmatrix}$, $A^T A = \begin{bmatrix} 4 & 2 \\ 2 & 6 \end{bmatrix}$, $A^T y = \begin{bmatrix} 8 \\ 11 \end{bmatrix}$. Solving gives $a = 1.3$ and $b = 1.4$ (line $y = 1.3 + 1.4t$). Thus $\hat{y} = (-0.1,\ 1.3,\ 2.7,\ 4.1)$ and $r = (0.1,\ -0.3,\ 0.3,\ -0.1)$.
+
+</details>
+
+**Exercise 7 (basic).** Compute the coefficient of determination $R^2 = 1 - \frac{\lVert y - \hat{y} \rVert^2}{\lVert y - \bar{y}\mathbf{1} \rVert^2}$ for the fit in Exercise 6.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$\lVert y - \hat{y} \rVert^2 = 0.1^2 + (-0.3)^2 + 0.3^2 + (-0.1)^2 = 0.2$. With $\bar{y} = 2$, $\lVert y - \bar{y}\mathbf{1} \rVert^2 = (-2)^2 + (-1)^2 + 1^2 + 2^2 = 10$. Hence $R^2 = 1 - \frac{0.2}{10} = 0.98$.
+
+</details>
+
+**Exercise 8 (applied).** In a Hooke's law experiment, spring extensions $x = (1, 2, 3, 4)\text{ cm}$ correspond to forces $F = (2.1,\ 3.9,\ 6.2,\ 7.8)\text{ N}$. Fit the zero-intercept model $F = kx$ by least squares to estimate the spring constant $k$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$\hat{k} = \frac{x \cdot F}{x \cdot x} = \frac{1(2.1) + 2(3.9) + 3(6.2) + 4(7.8)}{1 + 4 + 9 + 16} = \frac{59.7}{30} = 1.99\text{ N/cm}$.
+
+</details>
+
+**Exercise 9 (applied).** Write the $4 \times 3$ design matrix for the two-variable linear model $y = \beta_0 + \beta_1 x_1 + \beta_2 x_2$ on data $(x_1, x_2, y)$: $(1, 0, 3)$, $(0, 1, 2)$, $(1, 1, 5)$, $(2, 1, 7)$, and set up the normal equations $A^T A \hat{\beta} = A^T y$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$A = \begin{bmatrix} 1 & 1 & 0 \\ 1 & 0 & 1 \\ 1 & 1 & 1 \\ 1 & 2 & 1 \end{bmatrix}$, $y = \begin{bmatrix} 3 \\ 2 \\ 5 \\ 7 \end{bmatrix}$. Then $A^T A = \begin{bmatrix} 4 & 4 & 3 \\ 4 & 6 & 3 \\ 3 & 3 & 3 \end{bmatrix}$ and $A^T y = \begin{bmatrix} 17 \\ 22 \\ 14 \end{bmatrix}$.
+
+</details>
+
+**Exercise 10 (applied).** Explain why centering the predictor $t$ around its mean $\bar{t}$ (using $t - \bar{t}$ instead of $t$) makes the two columns of the simple linear regression design matrix orthogonal, and how this simplifies solving for the slope and intercept.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The first column is $\mathbf{1} = (1, \dots, 1)^T$ and the second is $t - \bar{t}\mathbf{1}$. Their dot product is $\sum_{i=1}^m (t_i - \bar{t}) = 0$, making $A^T A$ diagonal: the intercept decouples as $\bar{y}$ and the slope is just the 1D projection $\hat{b} = \frac{(t - \bar{t}\mathbf{1}) \cdot y}{\lVert t - \bar{t}\mathbf{1} \rVert^2}$.
+
+</details>
+
+**Exercise 11 (advanced).** Prove that in any linear regression model containing an intercept column $\mathbf{1}$, the residuals sum to zero ($\sum_{i=1}^m r_i = 0$), and for simple linear regression $y = a + bt$ the point $(\bar{t}, \bar{y})$ lies on the fitted line.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Since $\mathbf{1}$ is the first column of $A$ and $r = y - \hat{y} \perp \operatorname{Col} A$, we have $\mathbf{1} \cdot r = \sum_{i=1}^m r_i = 0$. Hence $\sum \hat{y}_i = \sum y_i$, and dividing by $m$ gives $\bar{y} = \frac{1}{m}\sum (\hat{a} + \hat{b} t_i) = \hat{a} + \hat{b}\bar{t}$, so $(\bar{t}, \bar{y})$ lies on the fitted line.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

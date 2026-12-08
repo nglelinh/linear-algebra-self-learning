@@ -137,6 +137,60 @@ $A\hat{x} \in \operatorname{Col} A$ and $b - A\hat{x} \perp \operatorname{Col} A
 
 </details>
 
+**Exercise 6 (basic).** Find the least-squares solution $\hat{x}$ of the inconsistent system $x_1 = 2$, $x_1 = 4$, $x_1 = 9$ (i.e., $A = [1, 1, 1]^T$, $b = (2, 4, 9)^T$), then compute the residual $r = b - A\hat{x}$ and $\lVert r \rVert^2$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$\hat{x} = \frac{2 + 4 + 9}{3} = 5$. The residual is $r = (2, 4, 9) - (5, 5, 5) = (-3, -1, 4)$, and $\lVert r \rVert^2 = 9 + 1 + 16 = 26$.
+
+</details>
+
+**Exercise 7 (basic).** Set up the system $Ax = b$ for fitting a line $y = C + Dt$ through $(0, 1)$, $(1, 3)$, $(2, 4)$, $(3, 4)$, and verify that $b \notin \operatorname{Col} A$ (inconsistent).
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$A = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{bmatrix}$, $b = (1, 3, 4, 4)^T$. The first two equations give $C = 1$ and $D = 2$, but the third equation gives $1 + 2(2) = 5 \ne 4$, so the system is inconsistent and $b \notin \operatorname{Col} A$.
+
+</details>
+
+**Exercise 8 (applied).** Let $A = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{bmatrix}$ and $b = (1, 1, 4)^T$. Verify directly that for $\hat{x} = (\tfrac{1}{2}, \tfrac{3}{2})^T$, the residual $b - A\hat{x}$ is orthogonal to $\operatorname{Col} A$, proving $\hat{x}$ is the least-squares solution.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$A\hat{x} = (\tfrac{1}{2}, 2, \tfrac{7}{2})^T$, so $r = b - A\hat{x} = (\tfrac{1}{2}, -1, \tfrac{1}{2})^T$. Its dot product with column 1 of $A$ is $\tfrac{1}{2} - 1 + \tfrac{1}{2} = 0$, and with column 2 is $0 - 1 + 2(\tfrac{1}{2}) = 0$. Since $r \perp \operatorname{Col} A$, $\hat{x}$ is the least-squares solution.
+
+</details>
+
+**Exercise 9 (applied).** In a 1D positioning problem, three beacons at $x_1 = 0$, $x_2 = 10$, $x_3 = 20$ measure distances $4$, $5$, and $15$ to a receiver at $p \in (0, 20)$ (giving $p \approx 4$, $10 - p \approx 5$, $20 - p \approx 15$). Write this as $Ap = b$ and find the least-squares estimate $\hat{p}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Rewriting gives $p = 4$, $-p = -5$, $-p = -5$, i.e., $A = [1, -1, -1]^T$ and $b = (4, -5, -5)^T$. Then $\hat{p} = \frac{A^T b}{A^T A} = \frac{4 + 5 + 5}{3} = \frac{14}{3} \approx 4.67$.
+
+</details>
+
+**Exercise 10 (applied).** Suppose $A$ is $m \times n$ with $\operatorname{rank} A < n$ (linearly dependent columns). Explain why the least-squares solution $\hat{x}$ is not unique, even though the projection $\hat{b} = A\hat{x}$ onto $\operatorname{Col} A$ is unique.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The orthogonal projection $\hat{b}$ of $b$ onto the subspace $\operatorname{Col} A$ is always unique. However, since $\operatorname{Nul} A \ne \{0\}$, if $A\hat{x} = \hat{b}$ then $A(\hat{x} + z) = \hat{b}$ for every $z \in \operatorname{Nul} A$, giving infinitely many least-squares solutions.
+
+</details>
+
+**Exercise 11 (advanced).** Prove that if $\hat{x}$ satisfies $A^T(b - A\hat{x}) = 0$, then $\lVert b - Ax \rVert^2 = \lVert b - A\hat{x} \rVert^2 + \lVert A(\hat{x} - x) \rVert^2$ for every $x \in \mathbb{R}^n$, and conclude that $\hat{x}$ minimizes $\lVert b - Ax \rVert$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Write $b - Ax = (b - A\hat{x}) + A(\hat{x} - x)$. The dot product of these two terms is $(b - A\hat{x})^T A(\hat{x} - x) = (A^T(b - A\hat{x}))^T (\hat{x} - x) = 0$. By Pythagoras, $\lVert b - Ax \rVert^2 = \lVert b - A\hat{x} \rVert^2 + \lVert A(\hat{x} - x) \rVert^2 \ge \lVert b - A\hat{x} \rVert^2$ for all $x$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

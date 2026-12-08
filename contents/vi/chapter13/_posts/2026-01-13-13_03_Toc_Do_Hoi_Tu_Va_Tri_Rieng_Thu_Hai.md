@@ -122,6 +122,64 @@ $P_{\text{đường}}$ có trị riêng $1, 0, -1$, nên chuỗi lười có $1,
 
 </details>
 
+**Bài tập 5.** Cho chuỗi $2$ trạng thái $P = \begin{bmatrix} 0{,}6 & 0{,}2 \\ 0{,}4 & 0{,}8 \end{bmatrix}$. Tìm phân phối dừng $\pi$, trị riêng thứ hai $\lambda_2$ và khoảng phổ $1 - \lvert\lambda_2\rvert$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Giải $P\pi = \pi$ được $\pi = (\frac{1}{3}, \frac{2}{3})^T$. Từ $\operatorname{tr} P = 1{,}4 = 1 + \lambda_2$ suy ra $\lambda_2 = 0{,}4$. Khoảng phổ là $1 - \lvert\lambda_2\rvert = 0{,}6$.
+
+</details>
+
+**Bài tập 6.** Với $P$ ở Bài tập 5 và trạng thái đầu $x_0 = (1, 0)^T$, tìm công thức tường minh cho $x_k = P^k x_0$ và số bước $k$ nhỏ nhất sao cho $\lvert (x_k)_1 - \frac{1}{3} \rvert < 10^{-3}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vectơ riêng ứng với $\lambda_2 = 0{,}4$ là $v_2 = (1, -1)^T$. Viết $x_0 = \pi + \frac{2}{3}v_2$, suy ra
+$$x_k = \begin{bmatrix} 1/3 \\ 2/3 \end{bmatrix} + \frac{2}{3}(0{,}4)^k \begin{bmatrix} 1 \\ -1 \end{bmatrix}.$$
+Cần $\frac{2}{3}(0{,}4)^k < 10^{-3} \iff 0{,}4^k < 0{,}0015$. Vì $0{,}4^7 \approx 0{,}00164$ và $0{,}4^8 \approx 0{,}000655$, nên $k$ nhỏ nhất là $k = 8$.
+
+</details>
+
+**Bài tập 7.** Chéo hoá $P = \begin{bmatrix} 0{,}5 & 0{,}25 \\ 0{,}5 & 0{,}75 \end{bmatrix}$ để viết $P^k$ dưới dạng $\pi \mathbf{1}^T + \lambda_2^k E_2$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$\lambda_1 = 1$ với $\pi = (1/3, 2/3)^T$, và $\lambda_2 = \operatorname{tr} P - 1 = 0{,}25$ với $v_2 = (-1, 1)^T$. Chọn $Q = \begin{bmatrix} 1/3 & -1 \\ 2/3 & 1 \end{bmatrix}$, $Q^{-1} = \begin{bmatrix} 1 & 1 \\ -2/3 & 1/3 \end{bmatrix}$, suy ra
+$$P^k = \frac{1}{3}\begin{bmatrix} 1 & 1 \\ 2 & 2 \end{bmatrix} + \left(\frac{1}{4}\right)^k \frac{1}{3}\begin{bmatrix} 2 & -1 \\ -2 & 1 \end{bmatrix}.$$
+
+</details>
+
+**Bài tập 8.** Tìm tất cả trị riêng của ma trận bước ngẫu nhiên trên chu trình $4$ đỉnh $P = \frac{1}{2}\begin{bmatrix} 0 & 1 & 0 & 1 \\ 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \\ 1 & 0 & 1 & 0 \end{bmatrix}$, và giải thích vì sao $P^k$ không hội tụ khi $k \to \infty$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vì $\operatorname{rank}(P) = 2$, $P$ có trị riêng $0$ bội $2$. Hai trị riêng còn lại từ $P(1,1,1,1)^T = (1,1,1,1)^T$ và $P(1,-1,1,-1)^T = -(1,-1,1,-1)^T$ là $\lambda = 1$ và $\lambda = -1$. Do có trị riêng $\lambda = -1$ với môđun bằng $1$, $P^k$ dao động giữa $P$ (khi $k$ lẻ) và $P^2$ (khi $k$ chẵn), không hội tụ.
+
+</details>
+
+**Bài tập 9.** Xét bước ngẫu nhiên lười $P_{\text{lười}} = \frac{1}{2}(I + P)$ cho chu trình $4$ đỉnh ở Bài tập 8. Tìm các trị riêng của $P_{\text{lười}}$ và tốc độ hội tụ $\lvert \lambda_2 \rvert$ của nó.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Nếu $P$ có trị riêng $\lambda_i$ thì $\frac{1}{2}(I + P)$ có trị riêng $\frac{1 + \lambda_i}{2}$. Từ $1, 0, 0, -1$ ta được các trị riêng của $P_{\text{lười}}$ là $1, \frac{1}{2}, \frac{1}{2}, 0$. Trị riêng lớn thứ hai theo môđun là $\frac{1}{2} < 1$, nên chuỗi lười hội tụ về phân phối đều với tốc độ $(1/2)^k$.
+
+</details>
+
+**Bài tập 10 (nâng cao).** Cho ma trận ngẫu nhiên theo cột $P$ cỡ $3 \times 3$ chéo hoá được với các trị riêng $1, \lambda_2, \lambda_3$ thoả $\lvert\lambda_2\rvert, \lvert\lambda_3\rvert < 1$. Chứng minh $\lim_{k \to \infty} P^k = \pi \mathbf{1}^T$, trong đó $\pi$ là phân phối dừng duy nhất ($P\pi = \pi$, $\mathbf{1}^T\pi = 1$).
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Gọi $P = Q \operatorname{diag}(1, \lambda_2, \lambda_3) Q^{-1}$, trong đó cột đầu của $Q$ là $\pi$ (với $\mathbf{1}^T \pi = 1$). Vì $\mathbf{1}^T P = \mathbf{1}^T$, hàng đầu của $Q^{-1}$ phải là một vectơ riêng trái ứng với $\lambda_1 = 1$, tức tỷ lệ với $\mathbf{1}^T$. Do $(Q^{-1}Q)_{11} = 1$ và $\mathbf{1}^T \pi = 1$, hàng đầu của $Q^{-1}$ chính xác là $\mathbf{1}^T$. Khi $k \to \infty$, $\lambda_2^k, \lambda_3^k \to 0$, nên
+$$P^k = Q\operatorname{diag}(1, \lambda_2^k, \lambda_3^k)Q^{-1} \xrightarrow{k \to \infty} Q\operatorname{diag}(1, 0, 0)Q^{-1} = \pi\mathbf{1}^T.$$
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

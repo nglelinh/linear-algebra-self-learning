@@ -133,6 +133,62 @@ Không chuẩn hoá, tỷ lệ phương sai giải thích xấp xỉ $92\%, 5\%,
 
 </details>
 
+**Bài tập 5.** Thực hiện PCA cho bốn điểm đã quy tâm $(-2, -2)$, $(-1, 1)$, $(1, -1)$, $(2, 2)$: tính $X^T X$, hai thành phần chính và tỷ lệ phương sai giải thích của thành phần chính thứ nhất.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Ta có $X = \begin{bmatrix} -2 & -2 \\ -1 & 1 \\ 1 & -1 \\ 2 & 2 \end{bmatrix}$, suy ra $X^T X = \begin{bmatrix} 10 & 6 \\ 6 & 10 \end{bmatrix}$. Trị riêng là $\lambda_1 = 16$ với $v_1 = \frac{1}{\sqrt{2}}(1, 1)$ và $\lambda_2 = 4$ với $v_2 = \frac{1}{\sqrt{2}}(1, -1)$. Thành phần chính thứ nhất là $v_1 = \frac{1}{\sqrt{2}}(1, 1)$, giải thích $16 / (16 + 4) = 80\%$ tổng phương sai.
+
+</details>
+
+**Bài tập 6.** Một tập dữ liệu gồm $n = 10$ mẫu trong $\mathbb{R}^3$ sau khi trừ trung bình có ma trận $X$ với các giá trị kỳ dị $\sigma_1 = 6$, $\sigma_2 = 3$, $\sigma_3 = 1$. Tính phương sai mẫu dọc theo từng thành phần chính và tổng phương sai mẫu.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Phương sai mẫu dọc theo thành phần chính thứ $i$ là $\lambda_i = \frac{\sigma_i^2}{n - 1} = \frac{\sigma_i^2}{9}$. Vậy $\lambda_1 = 36/9 = 4$, $\lambda_2 = 9/9 = 1$, $\lambda_3 = 1/9$. Tổng phương sai mẫu là $4 + 1 + 1/9 = 46/9 \approx 5{,}11$.
+
+</details>
+
+**Bài tập 7.** Cho hai đặc trưng có ma trận hiệp phương sai mẫu $C = \begin{bmatrix} 5 & 2 \\ 2 & 2 \end{bmatrix}$. Tìm thành phần chính thứ nhất $v_1$ và tỷ lệ phần trăm phương sai nó giữ lại.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$\operatorname{tr} C = 7$, $\det C = 6$, nên trị riêng của $C$ là $\lambda_1 = 6$ và $\lambda_2 = 1$. Vectơ riêng đơn vị ứng với $\lambda_1 = 6$ là $v_1 = \frac{1}{\sqrt{5}}(2, 1)^T$. Tỷ lệ phương sai giữ lại là $6 / (6 + 1) = 6/7 \approx 85{,}7\%$.
+
+</details>
+
+**Bài tập 8.** Với $4$ điểm trong Bài tập 5, hãy tính toạ độ chiếu $1$ chiều $z = Xv_1$, điểm tái tạo $2$ chiều $\hat{X} = z v_1^T$ và tổng bình phương sai số tái tạo $\|X - \hat{X}\|_F^2$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Với $v_1 = \frac{1}{\sqrt{2}}(1, 1)^T$, ta có $z = Xv_1 = (-2\sqrt{2},\, 0,\, 0,\, 2\sqrt{2})^T$. Tái tạo $\hat{X} = zv_1^T$ cho bốn điểm $(-2, -2)$, $(0, 0)$, $(0, 0)$, $(2, 2)$. Sai số tái tạo $X - \hat{X}$ có các hàng $(0, 0)$, $(-1, 1)$, $(1, -1)$, $(0, 0)$, nên $\|X - \hat{X}\|_F^2 = 2 + 2 = 4 = \sigma_2^2$.
+
+</details>
+
+**Bài tập 9.** Giả sử trong một bộ dữ liệu có $2$ đặc trưng $(x_1, x_2)$ với phương sai bằng nhau, ta vô tình nhân bản thêm một cột giống hệt $x_1$ (thành $(x_1, x_2, x_1)$) mà không chuẩn hoá lại. Điều này ảnh hưởng thế nào đến tổng phương sai và hướng thành phần chính thứ nhất?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Tổng phương sai tăng thêm đúng bằng $\operatorname{Var}(x_1)$, và hướng của $x_1$ bị khuếch đại trọng số lên gấp đôi trong $X^T X$, làm thành phần chính thứ nhất bị kéo lệch về phía $x_1$ (dù thực chất không có thông tin mới nào được thêm vào).
+
+</details>
+
+**Bài tập 10 (nâng cao).** Chứng minh rằng trong mọi vectơ đơn vị $v \in \mathbb{R}^d$, hướng tối đa hoá phương sai chiếu $\frac{1}{n-1}\|Xv\|_2^2$ chính là vectơ kỳ dị phải thứ nhất $v_1$ của ma trận dữ liệu đã quy tâm $X$, với giá trị lớn nhất bằng $\frac{\sigma_1^2}{n-1}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Viết $X = U\Sigma V^T$. Vì $U$ trực giao và $V = [v_1\ \dots\ v_d]$ trực giao, đặt $c = V^T v$ thì $\|c\|_2 = \|v\|_2 = 1$ và
+$$\|Xv\|_2^2 = \|U\Sigma V^T v\|_2^2 = \|\Sigma c\|_2^2 = \sum_{i=1}^r \sigma_i^2 c_i^2 \le \sigma_1^2 \sum_{i=1}^d c_i^2 = \sigma_1^2.$$
+Dấu bằng đạt được khi $c = (\pm 1, 0, \dots, 0)^T$, tức $v = \pm v_1$, khi đó phương sai chiếu đạt cực đại $\frac{\sigma_1^2}{n-1}$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

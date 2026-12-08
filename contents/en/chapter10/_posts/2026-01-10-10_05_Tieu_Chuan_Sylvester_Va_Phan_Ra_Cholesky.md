@@ -150,6 +150,64 @@ With $L$ from Exercise 3: `x = mu[:, None] + L @ z`, where `z` is a $2 \times 10
 
 </details>
 
+**Exercise 6.** Use Sylvester's criterion to check whether $A = \begin{bmatrix} 3 & 1 & 0 \\ 1 & 3 & 1 \\ 0 & 1 & 3 \end{bmatrix}$ is positive definite.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The leading principal minors are $D_1 = 3 > 0$, $D_2 = 9 - 1 = 8 > 0$, and $D_3 = 3 \cdot 8 - 1 \cdot 3 = 21 > 0$. All three are positive, so $A$ is positive definite.
+
+</details>
+
+**Exercise 7.** Compute the Cholesky factorization $A = LL^T$ of $A = \begin{bmatrix} 9 & 6 & -3 \\ 6 & 5 & -4 \\ -3 & -4 & 14 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+- Column 1: $l_{11} = \sqrt{9} = 3$, $l_{21} = 6/3 = 2$, $l_{31} = -3/3 = -1$.
+- Column 2: $l_{22} = \sqrt{5 - 2^2} = 1$, $l_{32} = (-4 - 2(-1))/1 = -2$.
+- Column 3: $l_{33} = \sqrt{14 - (-1)^2 - (-2)^2} = \sqrt{9} = 3$.
+Thus $L = \begin{bmatrix} 3 & 0 & 0 \\ 2 & 1 & 0 \\ -1 & -2 & 3 \end{bmatrix}$.
+
+</details>
+
+**Exercise 8.** Use the Cholesky factorization from Exercise 7 to solve $Ax = \begin{bmatrix} 18 \\ 12 \\ 3 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Forward substitution $Ly = (18, 12, 3)^T$: $3y_1 = 18 \implies y_1 = 6$; $2(6) + y_2 = 12 \implies y_2 = 0$; $-6 - 2(0) + 3y_3 = 3 \implies y_3 = 3$.
+Back substitution $L^T x = (6, 0, 3)^T$: $3x_3 = 3 \implies x_3 = 1$; $x_2 - 2(1) = 0 \implies x_2 = 2$; $3x_1 + 2(2) - 1 = 6 \implies x_1 = 1$. Hence $x = (1, 2, 1)^T$.
+
+</details>
+
+**Exercise 9.** Use Sylvester's criterion to find all real values of $a$ for which $A = \begin{bmatrix} 1 & 2 & 0 \\ 2 & a & 1 \\ 0 & 1 & 1 \end{bmatrix}$ is positive definite.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$D_1 = 1 > 0$; $D_2 = a - 4 > 0 \iff a > 4$; $D_3 = \det A = 1(a - 1) - 2(2) = a - 5 > 0 \iff a > 5$. Combining these gives $a > 5$.
+
+</details>
+
+**Exercise 10.** Give an example of a $2 \times 2$ symmetric matrix with $D_1 \ge 0$ and $D_2 \ge 0$ (even $D_1 = D_2 = 0$) that is **not** positive semidefinite. Explain why Sylvester's criterion requires strict inequalities $> 0$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Take $A = \begin{bmatrix} 0 & 0 \\ 0 & -1 \end{bmatrix}$. Here $D_1 = 0 \ge 0$ and $D_2 = \det A = 0 \ge 0$, yet $e_2^T A e_2 = -1 < 0$, so $A$ is not positive semidefinite. When a leading minor vanishes, Cholesky elimination breaks down and the remaining trailing entries are no longer controlled by the leading minors alone (positive semidefiniteness requires *all* principal minors $\ge 0$).
+
+</details>
+
+**Exercise 11 (advanced).** Let $A = LL^T$ be the Cholesky factorization of a symmetric positive definite matrix $A$. Prove that $\det A = \prod_{i=1}^n l_{ii}^2$ and $\operatorname{tr} A = \sum_{i \ge j} l_{ij}^2$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Since $L$ is lower triangular, $\det L = \prod_{i=1}^n l_{ii}$, so $\det A = (\det L)(\det L^T) = \prod_{i=1}^n l_{ii}^2$. Moreover, the $i$-th diagonal entry of $A = LL^T$ is $(LL^T)_{ii} = \sum_{j=1}^i l_{ij}^2$, hence $\operatorname{tr} A = \sum_{i=1}^n \sum_{j=1}^i l_{ij}^2 = \sum_{i \ge j} l_{ij}^2$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

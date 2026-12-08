@@ -144,6 +144,60 @@ $P_{D \leftarrow C} P_{C \leftarrow B} [v]_B = P_{D \leftarrow C} [v]_C = [v]_D$
 
 </details>
 
+**Bài tập 6 (cơ bản).** Trong $\mathbb{R}^2$, cho cơ sở $B = \{(1, 2), (3, 5)\}$. Tìm toạ độ $[v]_B$ của vectơ $v = (4, 7)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Giải $c_1(1, 2) + c_2(3, 5) = (4, 7)$: từ $c_1 + 3c_2 = 4$ và $2c_1 + 5c_2 = 7$, suy ra $c_2 = 1$, $c_1 = 1$. Vậy $[v]_B = (1, 1)$.
+
+</details>
+
+**Bài tập 7 (cơ bản).** Cho cơ sở $B = \{(1, 0, 1), (0, 1, 1), (1, 1, 0)\}$ của $\mathbb{R}^3$. Viết $P_{E \leftarrow B}$ và $P_{B \leftarrow E}$ (với $E$ là cơ sở chính tắc), rồi tính $[(2, 4, 2)]_B$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$P_{E \leftarrow B} = \begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 1 & 1 & 0 \end{bmatrix}$, nghịch đảo là $P_{B \leftarrow E} = \frac{1}{2}\begin{bmatrix} 1 & -1 & 1 \\ -1 & 1 & 1 \\ 1 & 1 & -1 \end{bmatrix}$. Nhân với $(2, 4, 2)$ được $[(2, 4, 2)]_B = (0, 2, 2)$ (kiểm tra: $2(0,1,1) + 2(1,1,0) = (2,4,2)$).
+
+</details>
+
+**Bài tập 8 (vận dụng).** Trong $P_2$, cho $B = \{1, 1 + t, 1 + t + t^2\}$ và $C = \{1, t, t^2\}$. Tìm $P_{C \leftarrow B}$, $P_{B \leftarrow C}$ và toạ độ $[3 - t + 2t^2]_B$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$P_{C \leftarrow B} = \begin{bmatrix} 1 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{bmatrix}$, nên $P_{B \leftarrow C} = \begin{bmatrix} 1 & -1 & 0 \\ 0 & 1 & -1 \\ 0 & 0 & 1 \end{bmatrix}$. Với $[p]_C = (3, -1, 2)$, ta có $[p]_B = P_{B \leftarrow C}[p]_C = (4, -3, 2)$. Kiểm tra: $4(1) - 3(1 + t) + 2(1 + t + t^2) = 3 - t + 2t^2$.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Một robot di chuyển trên mặt phẳng có hệ trục gắn trên thân gồm vectơ tiến $b_1 = (\tfrac{3}{5}, \tfrac{4}{5})$ và vectơ sang trái $b_2 = (-\tfrac{4}{5}, \tfrac{3}{5})$. Một vật cản ở toạ độ thế giới $p = (5, 5)$. Tìm toạ độ $[p]_B$ để biết vật cản ở phía trước bao nhiêu và lệch trái bao nhiêu theo góc nhìn robot.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$P_{E \leftarrow B} = \begin{bmatrix} 3/5 & -4/5 \\ 4/5 & 3/5 \end{bmatrix}$ là ma trận trực giao nên $P_{B \leftarrow E} = P_{E \leftarrow B}^T = \begin{bmatrix} 3/5 & 4/5 \\ -4/5 & 3/5 \end{bmatrix}$. Do đó $[p]_B = (7, -1)$: vật cản cách $7$ đơn vị về phía trước và $1$ đơn vị về bên phải.
+
+</details>
+
+**Bài tập 10 (vận dụng).** Biết ma trận chuyển cơ sở giữa hai cơ sở $B = \{b_1, b_2\}$ và $C = \{c_1, c_2\}$ là $P_{C \leftarrow B} = \begin{bmatrix} 2 & 1 \\ -1 & 3 \end{bmatrix}$. Hãy biểu diễn $b_1, b_2$ theo $c_1, c_2$, và tìm $[v]_B$ khi biết $[v]_C = (1, 5)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Các cột của $P_{C \leftarrow B}$ là $[b_1]_C$ và $[b_2]_C$, nên $b_1 = 2c_1 - c_2$ và $b_2 = c_1 + 3c_2$. Đảo ma trận: $P_{B \leftarrow C} = \frac{1}{7}\begin{bmatrix} 3 & -1 \\ 1 & 2 \end{bmatrix}$. Nhân với $(1, 5)$ được $[v]_B = (-\tfrac{2}{7}, \tfrac{11}{7})$.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Chứng minh rằng với hai cơ sở bất kỳ $B, C$ của không gian vectơ $n$ chiều $V$, ma trận chuyển cơ sở $P_{C \leftarrow B}$ luôn khả nghịch và $(P_{C \leftarrow B})^{-1} = P_{B \leftarrow C}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Với mọi $v \in V$, $[v]_B = P_{B \leftarrow C} [v]_C = P_{B \leftarrow C} P_{C \leftarrow B} [v]_B$. Vì $[v]_B$ chạy khắp $\mathbb{R}^n$ khi $v$ chạy khắp $V$, suy ra $P_{B \leftarrow C} P_{C \leftarrow B} = I_n$. Tương tự $P_{C \leftarrow B} P_{B \leftarrow C} = I_n$, nên $P_{C \leftarrow B}$ khả nghịch với nghịch đảo là $P_{B \leftarrow C}$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

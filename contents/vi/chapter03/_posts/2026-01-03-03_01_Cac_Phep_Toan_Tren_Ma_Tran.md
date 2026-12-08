@@ -222,6 +222,65 @@ $N^2$ chỉ có phần tử $(1, 3)$ bằng 1; $N^3 = 0$. Vì $I$ giao hoán v�
 
 </details>
 
+**Bài tập 6 (cơ bản).** Cho $A = \begin{bmatrix} 1 & -2 & 3 \\ 0 & 4 & -1 \end{bmatrix}$ và $B = \begin{bmatrix} 2 & 1 \\ -1 & 0 \\ 3 & 2 \end{bmatrix}$. Tính $AB$ và $BA$ (nếu xác định).
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+- $AB$ cỡ $2 \times 2$: $AB = \begin{bmatrix} 1(2)+(-2)(-1)+3(3) & 1(1)+(-2)(0)+3(2) \\ 0(2)+4(-1)+(-1)(3) & 0(1)+4(0)+(-1)(2) \end{bmatrix} = \begin{bmatrix} 13 & 7 \\ -7 & -2 \end{bmatrix}$.
+- $BA$ cỡ $3 \times 3$: $BA = \begin{bmatrix} 2 & 0 & 5 \\ -1 & 2 & -3 \\ 3 & 2 & 7 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 7 (cơ bản).** Tính tích ma trận với vectơ $Ax$ với $A = \begin{bmatrix} 2 & 0 & -1 \\ 1 & 3 & 2 \\ -1 & 1 & 4 \end{bmatrix}$ và $x = \begin{bmatrix} 1 \\ -2 \\ 3 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+$Ax = 1\begin{bmatrix} 2 \\ 1 \\ -1 \end{bmatrix} - 2\begin{bmatrix} 0 \\ 3 \\ 1 \end{bmatrix} + 3\begin{bmatrix} -1 \\ 2 \\ 4 \end{bmatrix} = \begin{bmatrix} -1 \\ 1 \\ 9 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Cho $A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$ và $B = \begin{bmatrix} 2 & -4 \\ -1 & 2 \end{bmatrix}$. Tính $AB$ và $BA$. Từ đó rút ra nhận xét gì về phép nhân ma trận so với phép nhân số thực?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+- $AB = \begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix}$, trong khi $BA = \begin{bmatrix} -6 & -12 \\ 3 & 6 \end{bmatrix} \ne 0$.
+- Nhận xét: (1) $AB = 0$ không suy ra được $A = 0$ hay $B = 0$; (2) phép nhân ma trận không giao hoán ($AB \ne BA$).
+
+</details>
+
+**Bài tập 9 (vận dụng).** Ma trận vuông $A$ thoả $A^2 = A$ gọi là ma trận luỹ đẳng. Kiểm tra $P = \begin{bmatrix} 1/2 & 1/2 \\ 1/2 & 1/2 \end{bmatrix}$ có luỹ đẳng không. Tìm một ma trận đường chéo $2 \times 2$ khác $0$ và $I$ cũng luỹ đẳng.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+- $P^2 = \begin{bmatrix} 1/4+1/4 & 1/4+1/4 \\ 1/4+1/4 & 1/4+1/4 \end{bmatrix} = \begin{bmatrix} 1/2 & 1/2 \\ 1/2 & 1/2 \end{bmatrix} = P$, nên $P$ luỹ đẳng.
+- Ma trận đường chéo: $D = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$ (hoặc $\begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix}$).
+
+</details>
+
+**Bài tập 10 (vận dụng).** Vết (trace) của ma trận vuông $A$ cỡ $n \times n$ là $\operatorname{tr}(A) = \sum_{i=1}^n a_{ii}$. Chứng minh với mọi $A$ cỡ $m \times n$ và $B$ cỡ $n \times m$, ta có $\operatorname{tr}(AB) = \operatorname{tr}(BA)$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+$$\operatorname{tr}(AB) = \sum_{i=1}^m (AB)_{ii} = \sum_{i=1}^m \sum_{j=1}^n a_{ij} b_{ji} = \sum_{j=1}^n \sum_{i=1}^m b_{ji} a_{ij} = \sum_{j=1}^n (BA)_{jj} = \operatorname{tr}(BA).$$
+
+</details>
+
+**Bài tập 11 (nâng cao).** Với $A = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$, hãy tính $A^2, A^3$, dự đoán công thức $A^k$ với $k \ge 1$ nguyên dương và chứng minh bằng quy nạp.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+$A^2 = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}$, $A^3 = \begin{bmatrix} 1 & 3 \\ 0 & 1 \end{bmatrix}$, dự đoán $A^k = \begin{bmatrix} 1 & k \\ 0 & 1 \end{bmatrix}$.
+Chứng minh quy nạp: đúng với $k = 1$. Giả sử đúng với $k$, khi đó:
+$$A^{k+1} = A^k A = \begin{bmatrix} 1 & k \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 1 & k + 1 \\ 0 & 1 \end{bmatrix}.$$
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

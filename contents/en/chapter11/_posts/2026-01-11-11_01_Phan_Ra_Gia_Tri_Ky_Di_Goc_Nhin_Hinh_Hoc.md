@@ -136,6 +136,65 @@ $\det A = \det U\det\Sigma\det V^T$ with $\det U, \det V = \pm1$ (orthogonal mat
 
 </details>
 
+**Exercise 5.** Write a full SVD $A = U\Sigma V^T$ of $A = \begin{bmatrix} 0 & 4 \\ -3 & 0 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Notice $Ae_2 = 4e_1$ and $Ae_1 = -3e_2$. Thus $\sigma_1 = 4$, $\sigma_2 = 3$, right singular vectors $v_1 = e_2 = (0, 1)$, $v_2 = e_1 = (1, 0)$, and left singular vectors $u_1 = e_1 = (1, 0)$, $u_2 = -e_2 = (0, -1)$. Hence
+$$U = \begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}, \quad \Sigma = \begin{bmatrix} 4 & 0 \\ 0 & 3 \end{bmatrix}, \quad V = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}.$$
+
+</details>
+
+**Exercise 6.** Write the SVD of the rank-$1$ matrix $A = \begin{bmatrix} 3 & 4 \\ 6 & 8 \end{bmatrix}$ in the form $\sigma_1 u_1 v_1^T$, and describe the image of the unit circle under $A$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Since $A = \begin{bmatrix} 1 \\ 2 \end{bmatrix}\begin{bmatrix} 3 & 4 \end{bmatrix}$, we have $\sigma_1 = \sqrt{1^2+2^2}\,\sqrt{3^2+4^2} = 5\sqrt{5}$, $u_1 = \frac{1}{\sqrt{5}}(1, 2)^T$, $v_1 = \frac{1}{5}(3, 4)^T$, and $\sigma_2 = 0$. The image of the unit circle is the line segment from $-5\sqrt{5}\,u_1$ to $5\sqrt{5}\,u_1$, i.e. from $(-5, -10)$ to $(5, 10)$.
+
+</details>
+
+**Exercise 7.** A $3 \times 3$ matrix $A$ has singular values $\sigma_1 = 6$, $\sigma_2 = 2$, $\sigma_3 = 0$. Find $\operatorname{rank}(A)$, the spectral norm $\|A\|_2$, the Frobenius norm $\|A\|_F$, and state whether $A$ is invertible.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+- $\operatorname{rank}(A) = 2$ (number of positive singular values).
+- $\|A\|_2 = \sigma_1 = 6$.
+- $\|A\|_F = \sqrt{\sigma_1^2 + \sigma_2^2 + \sigma_3^2} = \sqrt{36 + 4 + 0} = \sqrt{40} = 2\sqrt{10}$.
+- Since $\sigma_3 = 0$, $\lvert\det A\rvert = \sigma_1\sigma_2\sigma_3 = 0$, so $A$ is singular (not invertible).
+
+</details>
+
+**Exercise 8.** Prove that if $A = U\Sigma V^T$ is an SVD of $A$, then $V\Sigma^T U^T$ is an SVD of $A^T$. Deduce that $A$ and $A^T$ have the same nonzero singular values.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Taking transposes gives $A^T = (U\Sigma V^T)^T = V\Sigma^T U^T$. Since $V$ and $U$ are orthogonal and $\Sigma^T$ is diagonal with the same nonnegative entries $\sigma_1 \ge \dots \ge \sigma_r > 0$ on its main diagonal, $V\Sigma^T U^T$ is an SVD of $A^T$.
+
+</details>
+
+**Exercise 9.** Let $Q_1 \in \mathbb{R}^{m \times m}$ and $Q_2 \in \mathbb{R}^{n \times n}$ be orthogonal matrices. Prove that $Q_1 A Q_2$ has the exact same singular values as $A$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+If $A = U\Sigma V^T$ is an SVD of $A$, then $Q_1 A Q_2 = (Q_1 U)\Sigma(Q_2^T V)^T$. Because products of orthogonal matrices are orthogonal, $Q_1 U$ and $Q_2^T V$ are orthogonal, so this is an SVD of $Q_1 A Q_2$ with the same $\Sigma$ (and hence the same singular values).
+
+</details>
+
+**Exercise 10 (advanced).** Use the SVD $A = U\Sigma V^T$ to prove that $\|A\|_F^2 = \operatorname{tr}(A^T A) = \sum_{i=1}^r \sigma_i^2$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+We have $A^T A = (V\Sigma^T U^T)(U\Sigma V^T) = V(\Sigma^T \Sigma)V^T$. Because trace is invariant under orthogonal similarity,
+$$\|A\|_F^2 = \sum_{i,j} a_{ij}^2 = \operatorname{tr}(A^T A) = \operatorname{tr}(V(\Sigma^T \Sigma)V^T) = \operatorname{tr}(\Sigma^T \Sigma) = \sum_{i=1}^r \sigma_i^2.$$
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

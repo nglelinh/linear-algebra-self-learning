@@ -176,6 +176,69 @@ $M^{-1} = \begin{bmatrix} A^{-1} & -A^{-1} B D^{-1} \\ 0 & D^{-1} \end{bmatrix}$
 
 </details>
 
+**Bài tập 6 (cơ bản).** Cho $A = \begin{bmatrix} 1 & 2 \\ -1 & 3 \\ 0 & 4 \end{bmatrix}$. Tính $A^T A$ và $A A^T$, và kiểm tra rằng cả hai đều là ma trận đối xứng.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+$$A^T A = \begin{bmatrix} 2 & -1 \\ -1 & 29 \end{bmatrix},\quad A A^T = \begin{bmatrix} 5 & 5 & 8 \\ 5 & 10 & 12 \\ 8 & 12 & 16 \end{bmatrix}.$$
+Cả hai đều thoả $M^T = M$ (vì $(A^T A)^T = A^T (A^T)^T = A^T A$ và $(A A^T)^T = A A^T$).
+
+</details>
+
+**Bài tập 7 (cơ bản).** Ma trận vuông $K$ thoả $K^T = -K$ được gọi là ma trận phản đối xứng. Cho ví dụ một ma trận phản đối xứng $3 \times 3$ khác $0$, và chứng minh mọi phần tử trên đường chéo chính của $K$ phải bằng $0$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Ví dụ: $K = \begin{bmatrix} 0 & 2 & -1 \\ -2 & 0 & 5 \\ 1 & -5 & 0 \end{bmatrix}$.
+Chứng minh: $(K^T)_{ii} = k_{ii}$, mà $K^T = -K$ nên $k_{ii} = -k_{ii} \implies 2k_{ii} = 0 \implies k_{ii} = 0$.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Dùng nhân ma trận theo khối để tính tích $\begin{bmatrix} I_2 & A \\ 0 & I_2 \end{bmatrix} \begin{bmatrix} I_2 & B \\ 0 & I_2 \end{bmatrix}$ với $A, B$ là các ma trận $2 \times 2$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+$$\begin{bmatrix} I_2 & A \\ 0 & I_2 \end{bmatrix} \begin{bmatrix} I_2 & B \\ 0 & I_2 \end{bmatrix} = \begin{bmatrix} I_2^2 + A \cdot 0 & I_2 B + A I_2 \\ 0 \cdot I_2 + I_2 \cdot 0 & 0 \cdot B + I_2^2 \end{bmatrix} = \begin{bmatrix} I_2 & A + B \\ 0 & I_2 \end{bmatrix}.$$
+
+</details>
+
+**Bài tập 9 (vận dụng).** Chứng minh rằng nếu $A$ khả nghịch thì $A^T$ cũng khả nghịch và $(A^T)^{-1} = (A^{-1})^T$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Lấy chuyển vị hai vế của $A A^{-1} = I$ và $A^{-1} A = I$:
+$$(A^{-1})^T A^T = I^T = I,\quad A^T (A^{-1})^T = I^T = I.$$
+Theo định nghĩa nghịch đảo, $A^T$ khả nghịch và $(A^T)^{-1} = (A^{-1})^T$.
+
+</details>
+
+**Bài tập 10 (vận dụng).** Chứng minh rằng mọi ma trận vuông $A$ bất kỳ đều viết được một cách duy nhất dưới dạng tổng $A = S + K$, trong đó $S$ đối xứng ($S^T = S$) và $K$ phản đối xứng ($K^T = -K$).
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Đặt $S = \tfrac12(A + A^T)$ và $K = \tfrac12(A - A^T)$. Dễ thấy $S^T = S$, $K^T = -K$, và $S + K = A$.
+Tính duy nhất: nếu $A = S_1 + K_1$ thì $A^T = S_1 - K_1$, suy ra $S_1 = \tfrac12(A + A^T) = S$ và $K_1 = \tfrac12(A - A^T) = K$.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Cho ma trận khối $M = \begin{bmatrix} A & B \\ C & D \end{bmatrix}$ với $A$ vuông khả nghịch. Biết rằng có thể khử khối $C$ bằng phép nhân khối:
+$$\begin{bmatrix} I & 0 \\ -CA^{-1} & I \end{bmatrix} \begin{bmatrix} A & B \\ C & D \end{bmatrix} = \begin{bmatrix} A & B \\ 0 & S \end{bmatrix}.$$
+Tìm biểu thức của khối $S$ (gọi là phần bù Schur của $A$ trong $M$).
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Thực hiện phép nhân khối:
+- Khối $(2, 1)$: $-CA^{-1}A + C = 0$.
+- Khối $(2, 2)$: $S = -CA^{-1}B + D = D - C A^{-1} B$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

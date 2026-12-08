@@ -157,6 +157,60 @@ Nếu $Ax = 0$ thì $A^T A x = 0$. Ngược lại, nếu $A^T A x = 0$ thì $0 =
 
 </details>
 
+**Bài tập 6 (cơ bản).** Kiểm tra $u_1 = (1, 1, 1)$, $u_2 = (1, -1, 0)$, $u_3 = (1, 1, -2)$ lập thành một cơ sở trực giao của $\mathbb{R}^3$, rồi tìm toạ độ của $x = (4, 1, -2)$ theo cơ sở này mà không giải hệ phương trình.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$u_1 \cdot u_2 = 0$, $u_1 \cdot u_3 = 0$, $u_2 \cdot u_3 = 0$, và $\lVert u_1 \rVert^2 = 3$, $\lVert u_2 \rVert^2 = 2$, $\lVert u_3 \rVert^2 = 6$. Các hệ số: $c_1 = \frac{4 + 1 - 2}{3} = 1$, $c_2 = \frac{4 - 1}{2} = \frac{3}{2}$, $c_3 = \frac{4 + 1 + 4}{6} = \frac{3}{2}$. Vậy $x = u_1 + \frac{3}{2}u_2 + \frac{3}{2}u_3$.
+
+</details>
+
+**Bài tập 7 (cơ bản).** Tìm một cơ sở của $W^\perp$ với $W = \operatorname{span}\{(1, 2, -1, 1),\ (0, 1, 1, -1)\} \subseteq \mathbb{R}^4$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$W^\perp$ là không gian nghiệm của hệ $x_1 + 2x_2 - x_3 + x_4 = 0$ và $x_2 + x_3 - x_4 = 0$. Đặt $x_3 = s, x_4 = t$ được $x_2 = t - s$ và $x_1 = -2(t - s) + s - t = 3s - 3t$. Cơ sở của $W^\perp$: $(3, -1, 1, 0)$ và $(-3, 1, 0, 1)$.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Cho $A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \\ -1 & -2 \end{bmatrix}$. Tìm cơ sở của $\operatorname{Col} A$ và $(\operatorname{Col} A)^\perp = \operatorname{Nul} A^T$, đồng thời kiểm tra $\dim(\operatorname{Col} A) + \dim(\operatorname{Col} A)^\perp = 3$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Cột 2 gấp đôi cột 1, nên $\operatorname{Col} A = \operatorname{span}\{(1, 2, -1)\}$ có chiều $1$. $(\operatorname{Col} A)^\perp$ gồm các vectơ $(y_1, y_2, y_3)$ thoả $y_1 + 2y_2 - y_3 = 0$, có cơ sở $(-2, 1, 0)$ và $(1, 0, 1)$, chiều $2$. Tổng số chiều $1 + 2 = 3$.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Dùng điều kiện có nghiệm ($Ax = b$ có nghiệm $\iff b \perp \operatorname{Nul} A^T$), xác định điều kiện trên $b = (b_1, b_2, b_3)$ để hệ $x_1 + 2x_2 = b_1$, $2x_1 + 4x_2 = b_2$, $-x_1 - 2x_2 = b_3$ có nghiệm.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Từ Bài tập 8, $\operatorname{Nul} A^T = \operatorname{span}\{(-2, 1, 0), (1, 0, 1)\}$. Điều kiện $b \perp \operatorname{Nul} A^T$ cho $-2b_1 + b_2 = 0$ và $b_1 + b_3 = 0$, tức $b_2 = 2b_1$ và $b_3 = -b_1$.
+
+</details>
+
+**Bài tập 10 (vận dụng).** Chứng minh mọi họ trực giao gồm các vectơ khác $0$ là $\{u_1, \dots, u_k\}$ trong không gian tích vô hướng $V$ đều độc lập tuyến tính.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Giả sử $c_1 u_1 + \dots + c_k u_k = \mathbf{0}$. Lấy tích vô hướng hai vế với $u_j$: vì $\langle u_i, u_j \rangle = 0$ khi $i \ne j$, ta còn $c_j \lVert u_j \rVert^2 = 0$. Vì $u_j \ne \mathbf{0}$ nên $\lVert u_j \rVert^2 > 0$, suy ra $c_j = 0$ với mọi $j$.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Với mọi không gian con $W$ của không gian tích vô hướng hữu hạn chiều $V$, chứng minh $(W^\perp)^\perp = W$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Mọi $w \in W$ vuông góc với mọi $z \in W^\perp$, nên $W \subseteq (W^\perp)^\perp$. Mặt khác, $\dim(W^\perp) = \dim V - \dim W$ và $\dim((W^\perp)^\perp) = \dim V - \dim(W^\perp) = \dim W$. Một không gian con nằm trong không gian khác cùng số chiều thì phải trùng nhau: $(W^\perp)^\perp = W$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

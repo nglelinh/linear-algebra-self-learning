@@ -156,6 +156,60 @@ Store the four corners as a $2 \times 4$ matrix `S` and plot `A @ S` for each `A
 
 </details>
 
+**Exercise 6 (basic).** Write the standard matrix of $T(x_1, x_2, x_3) = (2x_1 - x_2 + 4x_3,\; x_2 - 3x_3,\; 5x_1)$ and compute $T(1, 2, -1)$ via matrix multiplication.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$A = \begin{bmatrix} 2 & -1 & 4 \\ 0 & 1 & -3 \\ 5 & 0 & 0 \end{bmatrix}$. Multiplying by $(1, 2, -1)^T$ gives $(-4, 5, 5)^T$.
+
+</details>
+
+**Exercise 7 (basic).** Find the matrix of the derivative operator $D : P_2 \to P_2$, $D(p) = p'$, with respect to the basis $B = \{1, x, x^2\}$ on both domain and codomain.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$D(1) = 0$, $D(x) = 1$, and $D(x^2) = 2x$. Writing their coordinate vectors in $B$ as columns gives $[D]_B = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{bmatrix}$.
+
+</details>
+
+**Exercise 8 (applied).** Find the matrix of $T : \mathbb{R}^2 \to \mathbb{R}^2$, $T(x, y) = (2x + y,\ x - y)$, with respect to the domain basis $B = \{(1, 1), (1, -1)\}$ and codomain basis $C = \{(1, 0), (0, 2)\}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$T(1, 1) = (3, 0) = 3(1, 0) + 0(0, 2)$ and $T(1, -1) = (1, 2) = 1(1, 0) + 1(0, 2)$. Thus $[T]_{C \leftarrow B} = \begin{bmatrix} 3 & 1 \\ 0 & 1 \end{bmatrix}$.
+
+</details>
+
+**Exercise 9 (applied).** In 2D computer graphics, write the $2 \times 2$ matrix that first scales $x$ by $2$ and $y$ by $3$, then rotates counterclockwise by $90^\circ$. Apply it to $(1, 1)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$R_{90^\circ} S = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix} \begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix} = \begin{bmatrix} 0 & -3 \\ 2 & 0 \end{bmatrix}$. The image of $(1, 1)$ is $(-3, 2)$.
+
+</details>
+
+**Exercise 10 (applied).** Consider the trace map $\operatorname{tr} : M_{2 \times 2} \to \mathbb{R}$, $\operatorname{tr}(A) = a_{11} + a_{22}$. Find its matrix with respect to $\{E_{11}, E_{12}, E_{21}, E_{22}\}$ and $\{1\}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Since $\operatorname{tr}(E_{11}) = 1$, $\operatorname{tr}(E_{12}) = 0$, $\operatorname{tr}(E_{21}) = 0$, and $\operatorname{tr}(E_{22}) = 1$, the matrix is $[1\ \ 0\ \ 0\ \ 1]$.
+
+</details>
+
+**Exercise 11 (advanced).** Let $T : V \to W$ and $S : W \to U$ be linear maps, with bases $B, C, D$ of $V, W, U$ respectively. Prove that $[S \circ T]_{D \leftarrow B} = [S]_{D \leftarrow C}\,[T]_{C \leftarrow B}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+For every $v \in V$, $[(S \circ T)(v)]_D = [S(T(v))]_D = [S]_{D \leftarrow C}[T(v)]_C = [S]_{D \leftarrow C}[T]_{C \leftarrow B}[v]_B$. Because this holds for all $[v]_B \in \mathbb{R}^{\dim V}$, the two matrices are equal.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

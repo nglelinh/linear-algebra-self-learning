@@ -127,6 +127,63 @@ $z = fB/d = 700 \cdot 0{,}12/21 = 4$ m.
 
 </details>
 
+**Bài tập 5.** Một camera có ma trận nội tại $K = \begin{bmatrix} 500 & 0 & 320 \\ 0 & 500 & 240 \\ 0 & 0 & 1 \end{bmatrix}$ (đơn vị pixel). Điểm trong hệ toạ độ camera là $X_c = (1, -0{,}4, 5)^T$ sẽ chiếu lên toạ độ pixel $(u, v)$ nào?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Nhân $K X_c = \begin{bmatrix} 500(1) + 320(5) \\ 500(-0{,}4) + 240(5) \\ 5 \end{bmatrix} = \begin{bmatrix} 2100 \\ 1000 \\ 5 \end{bmatrix}$. Chia cho $W = 5$, toạ độ ảnh là $(u, v) = (420, 200)$ pixel.
+
+</details>
+
+**Bài tập 6.** Với $f = 1$, tìm điểm tụ của họ đường thẳng song song có vectơ chỉ phương $d = (3, -2, 6)$, và kiểm tra rằng điểm $p(t) = (3t, -2t, 6t + 1)$ tiến về điểm tụ đó khi $t \to \infty$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Điểm tụ là $(f d_x / d_z,\, f d_y / d_z) = (3/6,\, -2/6) = (0{,}5;\ -1/3)$. Ảnh của $p(t)$ là
+$$\left(\frac{3t}{6t + 1},\, \frac{-2t}{6t + 1}\right) \xrightarrow{t \to \infty} \left(\frac{1}{2},\, -\frac{1}{3}\right).$$
+
+</details>
+
+**Bài tập 7.** Chứng minh rằng hai điểm $3$D có $Z_1, Z_2 > 0$ là $P_1 = (X_1, Y_1, Z_1)$ và $P_2 = (X_2, Y_2, Z_2)$ cho cùng ảnh trên mặt phẳng chiếu $z = f$ khi và chỉ khi chúng nằm trên cùng một tia xuất phát từ gốc toạ độ $(0, 0, 0)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Hai điểm có cùng ảnh $\iff \frac{f X_1}{Z_1} = \frac{f X_2}{Z_2}$ và $\frac{f Y_1}{Z_1} = \frac{f Y_2}{Z_2}$. Đặt $k = Z_2 / Z_1 > 0$, điều kiện trên tương đương $X_2 = k X_1$, $Y_2 = k Y_1$, $Z_2 = k Z_1$, tức $P_2 = k P_1$ ($k > 0$), nghĩa là $P_1$ và $P_2$ nằm trên cùng một tia qua gốc toạ độ.
+
+</details>
+
+**Bài tập 8.** Một camera trong thế giới thực đặt tại tâm quang học $C = (0, 0, 10)^T$ và xoay một góc $R = R_y(90^\circ) = \begin{bmatrix} 0 & 0 & 1 \\ 0 & 1 & 0 \\ -1 & 0 & 0 \end{bmatrix}$ (chuyển từ hệ thế giới sang hệ camera theo $X_c = R(X_w - C) = R X_w + t$). Tính $t = -RC$ và viết ma trận ngoại tại $[R \mid t]$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$t = -RC = -\begin{bmatrix} 0 & 0 & 1 \\ 0 & 1 & 0 \\ -1 & 0 & 0 \end{bmatrix}\begin{bmatrix} 0 \\ 0 \\ 10 \end{bmatrix} = \begin{bmatrix} -10 \\ 0 \\ 0 \end{bmatrix}$. Ma trận ngoại tại là
+$$[R \mid t] = \begin{bmatrix} 0 & 0 & 1 & -10 \\ 0 & 1 & 0 & 0 \\ -1 & 0 & 0 & 0 \end{bmatrix}.$$
+
+</details>
+
+**Bài tập 9.** Giải thích vì sao phép chiếu phối cảnh luôn biến một đường thẳng $3$D (không đi qua tâm camera) thành một đường thẳng $2$D trên mặt phẳng ảnh.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Một đường thẳng $3$D không đi qua gốc toạ độ (tâm lỗ kim) cùng với gốc toạ độ xác định duy nhất một mặt phẳng đi qua gốc toạ độ trong $\mathbb{R}^3$. Giao tuyến của mặt phẳng đó với mặt phẳng ảnh $z = f$ là một đường thẳng $2$D; mọi điểm trên đường thẳng $3$D đều có tia chiếu nằm trong mặt phẳng này nên ảnh của chúng nằm trên giao tuyến đó.
+
+</details>
+
+**Bài tập 10 (nâng cao).** Trong hệ hai camera (stereo) có khoảng cách đáy $B$, tiêu cự $f$ (pixel) và độ chênh $d$ (pixel), độ sâu được tính bởi $z = fB/d$. Hãy lấy đạo hàm để tìm độ nhạy $\lvert dz / dd \rvert = z^2/(fB)$, và tính sai số độ sâu $\Delta z$ khi $f = 800$ px, $B = 0{,}1$ m, vật ở khoảng cách $z = 10$ m và sai số đo độ chênh là $\Delta d = 0{,}5$ px.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Đạo hàm $z(d) = fB d^{-1}$ cho $\frac{dz}{dd} = -\frac{fB}{d^2} = -\frac{z^2}{fB}$, nên $\left\lvert \frac{dz}{dd} \right\rvert = \frac{z^2}{fB}$ (sai số tăng theo bình phương khoảng cách). Thay số:
+$$\Delta z \approx \frac{z^2}{fB}\Delta d = \frac{10^2}{800 \cdot 0{,}1} \cdot 0{,}5 = \frac{100}{80} \cdot 0{,}5 = 0{,}625\text{ m}.$$
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

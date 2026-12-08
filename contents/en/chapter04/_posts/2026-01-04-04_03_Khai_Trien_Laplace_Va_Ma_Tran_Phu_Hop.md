@@ -187,6 +187,68 @@ The Laplace time grows by about a factor $n$ each time $n$ increases by 1 (like 
 
 </details>
 
+**Exercise 6 (basic).** Compute the determinant via Laplace expansion along the row or column with the most zeros:
+$$\det A = \begin{vmatrix} 1 & 0 & 2 & 0 \\ 3 & 1 & -1 & 4 \\ 0 & 0 & 5 & 0 \\ 2 & -2 & 1 & 1 \end{vmatrix}.$$
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Expand along row 3 (only $a_{33} = 5 \ne 0$, sign $(-1)^{3+3} = +1$):
+$$\det A = 5 \begin{vmatrix} 1 & 0 & 0 \\ 3 & 1 & 4 \\ 2 & -2 & 1 \end{vmatrix} = 5 \cdot 1 \cdot (1 + 8) = 45.$$
+
+</details>
+
+**Exercise 7 (basic).** Find the adjugate $\operatorname{adj} A$ and $A^{-1}$ for $A = \begin{bmatrix} 3 & 5 \\ 1 & 2 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+$\det A = 6 - 5 = 1$. Cofactors: $C_{11} = 2$, $C_{12} = -1$, $C_{21} = -5$, $C_{22} = 3$. Hence:
+$$A^{-1} = \operatorname{adj} A = \begin{bmatrix} 2 & -5 \\ -1 & 3 \end{bmatrix}.$$
+
+</details>
+
+**Exercise 8 (applied).** Find $\operatorname{adj} A$ for $A = \begin{bmatrix} 1 & 0 & 2 \\ 0 & 3 & 0 \\ 1 & 0 & 1 \end{bmatrix}$ and verify $A(\operatorname{adj} A) = (\det A)I$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+$\det A = -3$. The cofactor matrix and adjugate are:
+$$C = \begin{bmatrix} 3 & 0 & -3 \\ 0 & -1 & 0 \\ -6 & 0 & 3 \end{bmatrix},\quad \operatorname{adj} A = C^T = \begin{bmatrix} 3 & 0 & -6 \\ 0 & -1 & 0 \\ -3 & 0 & 3 \end{bmatrix}.$$
+Multiplying gives $A(\operatorname{adj} A) = -3I$.
+
+</details>
+
+**Exercise 9 (applied).** In a Hill cipher modulo $26$, the key matrix $K = \begin{bmatrix} 3 & 3 \\ 2 & 5 \end{bmatrix}$ has $\det K = 9$. Find $K^{-1} \pmod{26}$ using $K^{-1} \equiv (\det K)^{-1} \operatorname{adj} K \pmod{26}$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Since $9 \cdot 3 = 27 \equiv 1 \pmod{26}$, we have $9^{-1} \equiv 3 \pmod{26}$. Also $\operatorname{adj} K = \begin{bmatrix} 5 & -3 \\ -2 & 3 \end{bmatrix}$, so:
+$$K^{-1} \equiv 3 \begin{bmatrix} 5 & -3 \\ -2 & 3 \end{bmatrix} = \begin{bmatrix} 15 & -9 \\ -6 & 9 \end{bmatrix} \equiv \begin{bmatrix} 15 & 17 \\ 20 & 9 \end{bmatrix} \pmod{26}.$$
+
+</details>
+
+**Exercise 10 (applied).** Evaluate the $3 \times 3$ Vandermonde determinant:
+$$V(x_1, x_2, x_3) = \begin{vmatrix} 1 & x_1 & x_1^2 \\ 1 & x_2 & x_2^2 \\ 1 & x_3 & x_3^2 \end{vmatrix}.$$
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Subtract row 1 from rows 2 and 3, then expand along column 1:
+$$V = \begin{vmatrix} x_2 - x_1 & x_2^2 - x_1^2 \\ x_3 - x_1 & x_3^2 - x_1^2 \end{vmatrix} = (x_2 - x_1)(x_3 - x_1)(x_3 - x_2).$$
+
+</details>
+
+**Exercise 11 (advanced).** For a block upper-triangular matrix $M = \begin{bmatrix} A & B \\ 0 & D \end{bmatrix}$ where $A, D$ are $2 \times 2$, prove that $\det M = (\det A)(\det D)$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Row-reducing $A$ in the first $2$ rows and $D$ in the last $2$ rows reduces $M$ to upper-triangular form without mixing the two blocks, so $\det M = (\det A)(\det D)$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

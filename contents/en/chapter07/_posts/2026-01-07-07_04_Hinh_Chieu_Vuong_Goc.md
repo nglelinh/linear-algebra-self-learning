@@ -179,6 +179,60 @@ Choose an orthonormal basis $u_1, \dots, u_k$ of $W$ and let $Q = [u_1 \cdots u_
 
 </details>
 
+**Exercise 6 (basic).** Find the orthogonal projection of $b = (3, 1, 5)$ onto the line spanned by $a = (1, 2, -2)$, and verify that the residual $b - \hat{b}$ is orthogonal to $a$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$\hat{b} = \frac{b \cdot a}{a \cdot a} a = \frac{3 + 2 - 10}{1 + 4 + 4}(1, 2, -2) = -\frac{5}{9}(1, 2, -2) = \left(-\frac{5}{9}, -\frac{10}{9}, \frac{10}{9}\right)$. The residual $b - \hat{b} = \left(\frac{32}{9}, \frac{19}{9}, \frac{35}{9}\right)$ has dot product $\frac{32 + 38 - 70}{9} = 0$ with $a$.
+
+</details>
+
+**Exercise 7 (basic).** Project $b = (2, 1, 3, -1)$ onto $W = \operatorname{span}\{(1, 1, 0, 0),\ (0, 0, 1, 1)\}$ and find the distance from $b$ to $W$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The two basis vectors are already orthogonal. $\hat{b} = \frac{3}{2}(1, 1, 0, 0) + \frac{2}{2}(0, 0, 1, 1) = \left(\frac{3}{2}, \frac{3}{2}, 1, 1\right)$. The residual is $b - \hat{b} = \left(\frac{1}{2}, -\frac{1}{2}, 2, -2\right)$, so $d(b, W) = \lVert b - \hat{b} \rVert = \sqrt{\frac{1}{4} + \frac{1}{4} + 4 + 4} = \sqrt{\frac{17}{2}}$.
+
+</details>
+
+**Exercise 8 (applied).** Let $W = \operatorname{Col} A$ where $A = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 0 & 1 \end{bmatrix}$. Compute the projection matrix $P = A(A^T A)^{-1} A^T$ onto $W$ and project $b = (3, 0, 3)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$A^T A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ and $(A^T A)^{-1} = \frac{1}{3}\begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}$, giving $P = \frac{1}{3}\begin{bmatrix} 2 & 1 & -1 \\ 1 & 2 & 1 \\ -1 & 1 & 2 \end{bmatrix}$. Then $\hat{b} = Pb = (1, 2, 1)$.
+
+</details>
+
+**Exercise 9 (applied).** In $C[-1, 1]$ with $\langle f, g \rangle = \int_{-1}^{1} f(x)g(x)\,dx$, find the best linear approximation $a + bx$ (closest in the integral norm) to $f(x) = x^2$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Since $\int_{-1}^1 x\,dx = 0$, $1$ and $x$ are orthogonal on $[-1, 1]$. Projecting $x^2$ onto $\operatorname{span}\{1, x\}$ gives $a = \frac{\int_{-1}^1 x^2\,dx}{\int_{-1}^1 1\,dx} = \frac{2/3}{2} = \frac{1}{3}$ and $b = \frac{\int_{-1}^1 x^3\,dx}{\int_{-1}^1 x^2\,dx} = 0$, so the best linear approximation is $p(x) = \frac{1}{3}$.
+
+</details>
+
+**Exercise 10 (applied).** Let $u \in \mathbb{R}^n$ be a unit vector ($\lVert u \rVert = 1$) and set $P = u u^T$. Verify that $P^2 = P$ and $P^T = P$, and describe the geometric action of $I - P$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$P^2 = u(u^T u)u^T = u(1)u^T = P$ and $P^T = (u^T)^T u^T = u u^T = P$. For any $x$, $Px$ is the projection of $x$ onto the line through $u$, so $(I - P)x = x - Px$ is the component of $x$ perpendicular to $u$ (the projection onto $u^\perp$).
+
+</details>
+
+**Exercise 11 (advanced).** Prove the best approximation theorem: if $\hat{x} = \operatorname{proj}_W(x)$, then $\lVert x - \hat{x} \rVert < \lVert x - w \rVert$ for every $w \in W$ with $w \ne \hat{x}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Write $x - w = (x - \hat{x}) + (\hat{x} - w)$. Since $x - \hat{x} \in W^\perp$ and $\hat{x} - w \in W$, these two terms are orthogonal. By Pythagoras, $\lVert x - w \rVert^2 = \lVert x - \hat{x} \rVert^2 + \lVert \hat{x} - w \rVert^2 > \lVert x - \hat{x} \rVert^2$ whenever $w \ne \hat{x}$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

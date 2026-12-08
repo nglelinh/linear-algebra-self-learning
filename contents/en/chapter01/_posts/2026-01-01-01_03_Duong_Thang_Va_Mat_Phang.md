@@ -210,6 +210,68 @@ For $x = p + t(q - p)$: $n \cdot x = n\cdot p + t(n \cdot q - n \cdot p) = d + t
 
 </details>
 
+**Exercise 6 (basic).** Find the distance from the point $P = (2, -1, 3)$ to the plane $2x - y + 2z = 5$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Using $d(P, \Pi) = \dfrac{\lvert n \cdot P - d \rvert}{\lVert n \rVert}$ with $n = (2, -1, 2)$ and $d = 5$:
+$$d(P, \Pi) = \frac{\lvert 2(2) - (-1) + 2(3) - 5 \rvert}{\sqrt{2^2 + (-1)^2 + 2^2}} = \frac{\lvert 4 + 1 + 6 - 5 \rvert}{3} = \frac{6}{3} = 2.$$
+
+</details>
+
+**Exercise 7 (basic).** Find the intersection of the line $\ell(t) = (1, 2, -1) + t(2, -1, 3)$ with the plane $x + 2y + z = 10$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Substitute $x = 1 + 2t$, $y = 2 - t$, $z = -1 + 3t$ into the plane equation:
+$$(1 + 2t) + 2(2 - t) + (-1 + 3t) = 10 \iff 4 + 3t = 10 \iff t = 2.$$
+The intersection point is $\ell(2) = (5, 0, 5)$.
+
+</details>
+
+**Exercise 8 (applied).** Find the acute angle between the two planes $x + y = 2$ and $y + z = 3$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+The normal vectors are $n_1 = (1, 1, 0)$ and $n_2 = (0, 1, 1)$. Thus:
+$$\cos \theta = \frac{\lvert n_1 \cdot n_2 \rvert}{\lVert n_1 \rVert \, \lVert n_2 \rVert} = \frac{1}{\sqrt{2}\sqrt{2}} = \frac{1}{2},$$
+so $\theta = 60^\circ$ ($\pi/3$ radians).
+
+</details>
+
+**Exercise 9 (applied).** Write an equation of the plane passing through $A = (1, 0, -2)$ and perpendicular to the line $x = 2 + 3t$, $y = -1 + t$, $z = 4 - 2t$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+The direction vector of the line $v = (3, 1, -2)$ is normal to the plane. Hence the plane is:
+$$3(x - 1) + 1(y - 0) - 2(z + 2) = 0 \iff 3x + y - 2z = 7.$$
+
+</details>
+
+**Exercise 10 (applied).** In ray tracing, a ray starts at $O = (0, 0, 5)$ with direction $d = (1, 2, -2)$ toward the plane $z = 1$. Does the ray hit the plane? If so, find the hit point and the parameter $t$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+The ray is $r(t) = (t, 2t, 5 - 2t)$ for $t \ge 0$. Setting $z = 1$ gives $5 - 2t = 1 \implies t = 2 > 0$. So the ray hits the plane at $(2, 4, 1)$.
+
+</details>
+
+**Exercise 11 (advanced).** Consider the lines $\ell_1(t) = (1, 0, 0) + t(0, 1, 1)$ and $\ell_2(s) = (0, 1, 0) + s(1, 0, 1)$. Compute the shortest distance between $\ell_1$ and $\ell_2$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+The direction vectors are $u = (0, 1, 1)$ and $v = (1, 0, 1)$, so a common perpendicular is $n = u \times v = (1, 1, -1)$ with $\lVert n \rVert = \sqrt{3}$. Taking $P_1 = (1, 0, 0) \in \ell_1$ and $P_2 = (0, 1, 0) \in \ell_2$, we have $P_2 - P_1 = (-1, 1, 0)$ and:
+$$d(\ell_1, \ell_2) = \frac{\lvert (P_2 - P_1) \cdot n \rvert}{\lVert n \rVert} = \frac{\lvert -1 + 1 + 0 \rvert}{\sqrt{3}} = 0.$$
+The two lines actually intersect (at $(1, 1, 1)$ when $t = 1, s = 1$)!
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

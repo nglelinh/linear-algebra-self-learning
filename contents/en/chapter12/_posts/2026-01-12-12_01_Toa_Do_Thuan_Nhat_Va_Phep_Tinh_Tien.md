@@ -116,6 +116,67 @@ Block multiplication: $\begin{bmatrix} M_1M_2 & M_1t_2 + t_1 \\ 0^T & 1 \end{bma
 
 </details>
 
+**Exercise 5.** Write the $3 \times 3$ homogeneous matrix for translating by $(3, -2)$ followed by rotating $90^\circ$ counterclockwise about the origin. Find the image of $(1, 4)$ under this composition.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Translation goes on the right and rotation on the left:
+$$M = R(90^\circ)T(3, -2) = \begin{bmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & 0 & 3 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{bmatrix} = \begin{bmatrix} 0 & -1 & 2 \\ 1 & 0 & 3 \\ 0 & 0 & 1 \end{bmatrix}.$$
+Applying this to $(1, 4, 1)^T$ gives $(-2, 4, 1)^T$, i.e., the point $(-2, 4)$.
+
+</details>
+
+**Exercise 6.** Write the $3 \times 3$ homogeneous matrix for reflecting across the line $y = x + 1$ (translate by $(0, -1)$, reflect across $y = x$, translate back by $(0, 1)$), and test it on $(0, 1)$ and $(1, 0)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$$M = T(0, 1)\begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}T(0, -1) = \begin{bmatrix} 0 & 1 & -1 \\ 1 & 0 & 1 \\ 0 & 0 & 1 \end{bmatrix}.$$
+Check: $(0, 1) \mapsto (0, 1)$ (on the mirror line), and $(1, 0) \mapsto (-1, 2)$.
+
+</details>
+
+**Exercise 7.** Find the $3 \times 3$ affine matrix that maps the unit square $[0, 1]^2$ (vertices $(0, 0), (1, 0), (0, 1), (1, 1)$) to the parallelogram with vertices $(1, 2)$, $(3, 2)$, $(2, 5)$, $(4, 5)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$(0, 0) \mapsto (1, 2)$ gives $t = (1, 2)^T$. The two edges from $(1, 2)$ are $(3, 2) - (1, 2) = (2, 0)^T$ and $(2, 5) - (1, 2) = (1, 3)^T$, which form the columns of $M$. Thus the matrix is
+$$\begin{bmatrix} 2 & 1 & 1 \\ 0 & 3 & 2 \\ 0 & 0 & 1 \end{bmatrix}.$$
+Check: $(1, 1) \mapsto (2+1+1,\, 0+3+2) = (4, 5)$.
+
+</details>
+
+**Exercise 8.** Consider the $2$D shear $S_k = \begin{bmatrix} 1 & k & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$ and translation $T(a, b)$. When does $S_k T(a, b) = T(a, b) S_k$?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$S_k T(a, b) = \begin{bmatrix} 1 & k & a + kb \\ 0 & 1 & b \\ 0 & 0 & 1 \end{bmatrix}$, whereas $T(a, b) S_k = \begin{bmatrix} 1 & k & a \\ 0 & 1 & b \\ 0 & 0 & 1 \end{bmatrix}$. They are equal if and only if $kb = 0$, i.e., $k = 0$ (no shear) or $b = 0$ (translation parallel to the shear direction).
+
+</details>
+
+**Exercise 9.** In homogeneous coordinates, contrast how an affine matrix $\begin{bmatrix} M & t \\ 0^T & 1 \end{bmatrix}$ acts on a **point** $p = (x, y, 1)^T$ versus a **direction vector** $v = (dx, dy, 0)^T$. Verify that the difference of two points $p_2 - p_1$ transforms as a direction vector.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+A point $p$ maps to $(Mx + t, 1)^T$ (translated by $t$), while a direction vector $v$ maps to $(Mv, 0)^T$ (unaffected by $t$). For two points $p_1, p_2$, $p_2 - p_1 = (x_2 - x_1, y_2 - y_1, 0)^T$ has third coordinate $0$, and $(Mx_2 + t) - (Mx_1 + t) = M(x_2 - x_1)$, independent of $t$.
+
+</details>
+
+**Exercise 10 (advanced).** Find the fixed point $c$ of the $2$D affine transformation $y = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}x + \begin{bmatrix} 2 \\ 4 \end{bmatrix}$, and rewrite the transformation as a rotation around $c$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Solving $c = Mc + t \iff (I - M)c = t$:
+$$\begin{bmatrix} 1 & 1 \\ -1 & 1 \end{bmatrix}c = \begin{bmatrix} 2 \\ 4 \end{bmatrix} \implies c = \begin{bmatrix} -1 \\ 3 \end{bmatrix}.$$
+Hence $y - c = M(x - c)$, which is a $90^\circ$ counterclockwise rotation around $c = (-1, 3)$, i.e., $T(-1, 3)R(90^\circ)T(1, -3)$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

@@ -187,6 +187,68 @@ Thời gian Laplace tăng khoảng $n$ lần mỗi khi $n$ tăng 1 (tăng như $
 
 </details>
 
+**Bài tập 6 (cơ bản).** Tính định thức sau bằng cách khai triển Laplace theo hàng hoặc cột có nhiều số $0$ nhất:
+$$\det A = \begin{vmatrix} 1 & 0 & 2 & 0 \\ 3 & 1 & -1 & 4 \\ 0 & 0 & 5 & 0 \\ 2 & -2 & 1 & 1 \end{vmatrix}.$$
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Khai triển theo hàng 3: chỉ có $a_{33} = 5 \ne 0$, dấu $(-1)^{3+3} = +1$:
+$$\det A = 5 \begin{vmatrix} 1 & 0 & 0 \\ 3 & 1 & 4 \\ 2 & -2 & 1 \end{vmatrix} = 5 \cdot 1 \cdot (1 - (-8)) = 45.$$
+
+</details>
+
+**Bài tập 7 (cơ bản).** Tính ma trận phụ hợp $\operatorname{adj} A$ và $A^{-1}$ cho $A = \begin{bmatrix} 3 & 5 \\ 1 & 2 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+$\det A = 6 - 5 = 1$. Các phần bù đại số: $C_{11} = 2$, $C_{12} = -1$, $C_{21} = -5$, $C_{22} = 3$. Vậy:
+$$A^{-1} = \operatorname{adj} A = \begin{bmatrix} 2 & -5 \\ -1 & 3 \end{bmatrix}.$$
+
+</details>
+
+**Bài tập 8 (vận dụng).** Tìm $\operatorname{adj} A$ với $A = \begin{bmatrix} 1 & 0 & 2 \\ 0 & 3 & 0 \\ 1 & 0 & 1 \end{bmatrix}$ và kiểm tra $A (\operatorname{adj} A) = (\det A) I$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+$\det A = 3(1 - 2) = -3$. Ma trận phần bù đại số là:
+$$C = \begin{bmatrix} 3 & 0 & -3 \\ 0 & -1 & 0 \\ -6 & 0 & 3 \end{bmatrix},\quad \operatorname{adj} A = C^T = \begin{bmatrix} 3 & 0 & -6 \\ 0 & -1 & 0 \\ -3 & 0 & 3 \end{bmatrix}.$$
+Kiểm tra: $A (\operatorname{adj} A) = \begin{bmatrix} -3 & 0 & 0 \\ 0 & -3 & 0 \\ 0 & 0 & -3 \end{bmatrix} = -3 I$.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Trong mật mã Hill modulo $26$, ma trận khoá $K = \begin{bmatrix} 3 & 3 \\ 2 & 5 \end{bmatrix}$ có $\det K = 9$. Tìm $K^{-1} \pmod{26}$ bằng công thức $K^{-1} \equiv (\det K)^{-1} \operatorname{adj} K \pmod{26}$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Ta có $9 \cdot 3 = 27 \equiv 1 \pmod{26}$, nên $9^{-1} \equiv 3 \pmod{26}$. Ngoài ra $\operatorname{adj} K = \begin{bmatrix} 5 & -3 \\ -2 & 3 \end{bmatrix}$. Nhân với $3$ rồi lấy modulo $26$:
+$$K^{-1} \equiv 3 \begin{bmatrix} 5 & -3 \\ -2 & 3 \end{bmatrix} = \begin{bmatrix} 15 & -9 \\ -6 & 9 \end{bmatrix} \equiv \begin{bmatrix} 15 & 17 \\ 20 & 9 \end{bmatrix} \pmod{26}.$$
+
+</details>
+
+**Bài tập 10 (vận dụng).** Tính định thức Vandermonde tổng quát cấp $3$:
+$$V(x_1, x_2, x_3) = \begin{vmatrix} 1 & x_1 & x_1^2 \\ 1 & x_2 & x_2^2 \\ 1 & x_3 & x_3^2 \end{vmatrix}.$$
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Trừ hàng 1 khỏi hàng 2 và hàng 3, rồi khai triển theo cột 1:
+$$V = \begin{vmatrix} x_2 - x_1 & x_2^2 - x_1^2 \\ x_3 - x_1 & x_3^2 - x_1^2 \end{vmatrix} = (x_2 - x_1)(x_3 - x_1)\begin{vmatrix} 1 & x_2 + x_1 \\ 1 & x_3 + x_1 \end{vmatrix} = (x_2 - x_1)(x_3 - x_1)(x_3 - x_2).$$
+
+</details>
+
+**Bài tập 11 (nâng cao).** Cho ma trận khối tam giác trên $M = \begin{bmatrix} A & B \\ 0 & D \end{bmatrix}$ với $A$ cỡ $2 \times 2$ và $D$ cỡ $2 \times 2$. Dùng khai triển Laplace (hoặc khử hàng) chứng minh $\det M = (\det A)(\det D)$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Nếu viết $M = \begin{bmatrix} A & 0 \\ 0 & I_2 \end{bmatrix} \begin{bmatrix} I_2 & A^{-1}B \\ 0 & D \end{bmatrix}$ (khi $A$ khả nghịch), hoặc dùng trực tiếp phép biến đổi hàng sơ cấp: đưa $A$ về tam giác trên bằng các phép trên $2$ hàng đầu (nhân định thức với $\det A$) và đưa $D$ về tam giác trên bằng các phép trên $2$ hàng cuối (nhân định thức với $\det D$). Kết quả là tích các phần tử chéo: $(\det A)(\det D)$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

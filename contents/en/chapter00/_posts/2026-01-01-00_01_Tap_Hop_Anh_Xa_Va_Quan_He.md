@@ -199,6 +199,69 @@ Reflexive: $u - u = 0 \in L$. Symmetric: if $u - v = t(1,1)$ then $v - u = (-t)(
 
 </details>
 
+**Exercise 6 (basic).** Let $A = \{1, 2, 3, 4\}$ and $B = \{2, 4, 6\}$. Find $A \cup B$, $A \cap B$, $A \setminus B$, and $B \setminus A$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+- $A \cup B = \{1, 2, 3, 4, 6\}$.
+- $A \cap B = \{2, 4\}$.
+- $A \setminus B = \{1, 3\}$.
+- $B \setminus A = \{6\}$.
+
+</details>
+
+**Exercise 7 (basic).** Let $f : \mathbb{R} \to \mathbb{R}$ be defined by $f(x) = 2x - 5$. Prove that $f$ is bijective and find its inverse $f^{-1}(y)$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+For every $y \in \mathbb{R}$, the equation $2x - 5 = y$ has the unique solution $x = \dfrac{y + 5}{2}$. Thus $f$ is both injective and surjective (hence bijective), with $f^{-1}(y) = \dfrac{y + 5}{2}$.
+
+</details>
+
+**Exercise 8 (applied).** Let $f : \mathbb{R} \to \mathbb{R}$, $f(x) = x^2$. Find the image $f([-1, 2])$ and the preimage $f^{-1}([1, 4])$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+- For $x \in [-1, 2]$, the minimum of $x^2$ is $0$ (at $x = 0$) and the maximum is $4$ (at $x = 2$), so $f([-1, 2]) = [0, 4]$.
+- $f^{-1}([1, 4]) = \{x \in \mathbb{R} : 1 \le x^2 \le 4\} = [-2, -1] \cup [1, 2]$.
+
+</details>
+
+**Exercise 9 (applied).** Prove De Morgan's law: for any subsets $A, B \subseteq X$, $(A \cup B)^c = A^c \cap B^c$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+For any $x \in X$:
+$$x \in (A \cup B)^c \iff x \notin A \cup B \iff (x \notin A \text{ and } x \notin B) \iff (x \in A^c \text{ and } x \in B^c) \iff x \in A^c \cap B^c.$$
+
+</details>
+
+**Exercise 10 (applied).** On $\mathbb{Z}$, define $a \equiv b \pmod 3$ if $3$ divides $a - b$. Prove this is an equivalence relation and list all distinct equivalence classes.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+- **Reflexive:** $a - a = 0 = 3 \cdot 0$.
+- **Symmetric:** If $a - b = 3k$, then $b - a = 3(-k)$.
+- **Transitive:** If $a - b = 3k$ and $b - c = 3m$, then $a - c = 3(k + m)$.
+- There are $3$ distinct equivalence classes: $[0] = \{3k : k \in \mathbb{Z}\}$, $[1] = \{3k + 1 : k \in \mathbb{Z}\}$, and $[2] = \{3k + 2 : k \in \mathbb{Z}\}$.
+
+</details>
+
+**Exercise 11 (advanced).** Let $f : X \to Y$ and $g : Y \to Z$. Prove that if $g \circ f$ is surjective, then $g$ is surjective. Must $f$ also be surjective? Give a counterexample if not.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Take any $z \in Z$. Since $g \circ f$ is surjective, there exists $x \in X$ with $g(f(x)) = z$. Setting $y = f(x) \in Y$ gives $g(y) = z$, so $g$ is surjective.
+However, $f$ need **not** be surjective. Counterexample: $X = \{1\}$, $Y = \{1, 2\}$, $Z = \{0\}$, $f(1) = 1$, $g(1) = g(2) = 0$. Then $(g \circ f)(1) = 0$ is surjective, while $2 \notin \operatorname{im} f$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

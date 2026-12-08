@@ -132,6 +132,63 @@ $p_A$ là đa thức thực bậc 3, có ít nhất một nghiệm thực (đa t
 
 </details>
 
+**Bài tập 5.** Tìm các trị riêng phức và vectơ riêng tương ứng của $A = \begin{bmatrix} 1 & -2 \\ 2 & 1 \end{bmatrix}$. Xác định hệ số co giãn và góc quay.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$p_A(\lambda) = (1 - \lambda)^2 + 4 = 0 \implies \lambda = 1 \pm 2i$.
+- $\lambda = 1 + 2i$: $(A - (1+2i)I)v = 0 \implies -2iv_1 - 2v_2 = 0$, chọn $v = (i, 1)$.
+- $\lambda = 1 - 2i$: $\bar{v} = (-i, 1)$.
+Hệ số co giãn $r = \sqrt{1^2 + 2^2} = \sqrt{5}$, góc quay $\varphi = \arctan 2 \approx 63{,}4^\circ$.
+
+</details>
+
+**Bài tập 6.** Phân tích ma trận $A = \begin{bmatrix} 1 & -1 \\ 2 & 3 \end{bmatrix}$ về dạng $A = PCP^{-1}$ với $C = \begin{bmatrix} a & -b \\ b & a \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$\operatorname{tr} A = 4$, $\det A = 5$, nên $\lambda^2 - 4\lambda + 5 = 0 \implies \lambda = 2 \pm i$. Với $\lambda = 2 - i$: $(A - (2-i)I)v = \begin{bmatrix} -1+i & -1 \\ 2 & 1+i \end{bmatrix} v = 0$, chọn $v = (1, -1+i) = (1, -1) + i(0, 1)$. Đặt $P = \begin{bmatrix} 1 & 0 \\ -1 & 1 \end{bmatrix}$, khi đó $P^{-1}AP = \begin{bmatrix} 2 & -1 \\ 1 & 2 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 7.** Cho $A = \begin{bmatrix} 0{,}5 & -0{,}5 \\ 0{,}5 & 0{,}5 \end{bmatrix}$. Tìm trị riêng và mô tả quỹ đạo dài hạn của $x_k = A^k x_0$ khi $k \to \infty$ với $x_0 \ne 0$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$A = \frac{1}{\sqrt{2}} R_{45^\circ}$, có trị riêng $\lambda = 0{,}5 \pm 0{,}5i$, môđun $\lvert\lambda\rvert = \frac{1}{\sqrt{2}} < 1$ và góc $\varphi = 45^\circ$. Ở mỗi bước, $x_k$ quay $45^\circ$ ngược chiều kim đồng hồ và co ngắn còn $1/\sqrt{2}$ lần, nên quỹ đạo xoắn ốc hội tụ về gốc toạ độ $(0, 0)$.
+
+</details>
+
+**Bài tập 8.** Tìm tất cả giá trị thực của $c$ sao cho $A = \begin{bmatrix} 2 & c \\ 1 & 4 \end{bmatrix}$ có cặp trị riêng phức (không thực).
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$\operatorname{tr} A = 6$, $\det A = 8 - c$. Điều kiện để $p_A(\lambda) = \lambda^2 - 6\lambda + (8 - c)$ có nghiệm không thực là $(\operatorname{tr} A)^2 - 4\det A < 0 \iff 36 - 4(8 - c) < 0 \iff 4 + 4c < 0 \iff c < -1$.
+
+</details>
+
+**Bài tập 9.** Chứng minh rằng nếu $v \in \mathbb{C}^n$ là vectơ riêng của ma trận thực $A$ ứng với trị riêng không thực $\lambda = a + bi$ ($b \ne 0$), thì hai vectơ thực $\operatorname{Re} v$ và $\operatorname{Im} v$ độc lập tuyến tính trong $\mathbb{R}^n$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Giả sử $\operatorname{Re} v$ và $\operatorname{Im} v$ phụ thuộc tuyến tính thực, tức tồn tại $c_1, c_2 \in \mathbb{R}$ không đồng thời bằng $0$ sao cho $c_1 \operatorname{Re} v + c_2 \operatorname{Im} v = 0$. Khi đó tồn tại $z \in \mathbb{C} \setminus \{0\}$ sao cho $zv \in \mathbb{R}^n$ (chẳng hạn nếu $\operatorname{Im} v = t\operatorname{Re} v$ thì $v = (1+it)\operatorname{Re} v$, suy ra $(1+it)^{-1}v \in \mathbb{R}^n$). Đặt $w = zv \in \mathbb{R}^n \setminus \{0\}$, ta vẫn có $Aw = \lambda w$. Vì $A$ và $w$ đều thực nên $Aw \in \mathbb{R}^n$, kéo theo $\lambda w \in \mathbb{R}^n \implies \lambda \in \mathbb{R}$, mâu thuẫn với $b \ne 0$.
+
+</details>
+
+**Bài tập 10 (nâng cao).** Một ma trận thực $A$ cỡ $3 \times 3$ có $\det A = 5$ và một trị riêng là $1 + 2i$. Tìm hai trị riêng còn lại và vết $\operatorname{tr} A$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vì $A$ là ma trận thực, trị riêng liên hợp $1 - 2i$ cũng là trị riêng của $A$. Gọi trị riêng thứ ba là $\lambda_3 \in \mathbb{R}$. Ta có $(1 + 2i)(1 - 2i)\lambda_3 = \det A = 5 \implies 5\lambda_3 = 5 \implies \lambda_3 = 1$. Do đó hai trị riêng còn lại là $1 - 2i$ và $1$, và $\operatorname{tr} A = (1 + 2i) + (1 - 2i) + 1 = 3$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

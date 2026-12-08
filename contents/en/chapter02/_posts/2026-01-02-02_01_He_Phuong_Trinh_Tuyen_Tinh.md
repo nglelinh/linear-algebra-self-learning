@@ -197,6 +197,61 @@ The first part is the proof of Theorem 2. For $u + v$: the $i$-th equation gives
 
 </details>
 
+**Exercise 6 (basic).** Write the linear system corresponding to the augmented matrix:
+$$\left[\begin{array}{ccc|c} 2 & -1 & 0 & 4 \\ 0 & 3 & 5 & -2 \\ 1 & 1 & -2 & 0 \end{array}\right].$$
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+$$\begin{cases} 2x_1 - x_2 = 4, \\ 3x_2 + 5x_3 = -2, \\ x_1 + x_2 - 2x_3 = 0. \end{cases}$$
+
+</details>
+
+**Exercise 7 (basic).** Rewrite the vector equation $x_1 \begin{bmatrix} 1 \\ 2 \end{bmatrix} + x_2 \begin{bmatrix} -3 \\ 1 \end{bmatrix} = \begin{bmatrix} 7 \\ 0 \end{bmatrix}$ as a linear system and solve for $(x_1, x_2)$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+The system is $x_1 - 3x_2 = 7$ and $2x_1 + x_2 = 0$. Substituting $x_2 = -2x_1$ into the first equation gives $7x_1 = 7 \implies x_1 = 1$, $x_2 = -2$.
+
+</details>
+
+**Exercise 8 (applied).** Describe geometrically (in the row picture) the solution set of $x + y + z = 2$ and $2x + 2y + 2z = 5$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+The two equations represent two distinct parallel planes in $\mathbb{R}^3$ ($x + y + z = 2$ and $x + y + z = 2.5$). Since they never intersect, the system is **inconsistent** (no solution).
+
+</details>
+
+**Exercise 9 (applied).** Find the line $y = ax + b$ passing through $(1, 3)$ and $(4, -3)$ by setting up a linear system for $(a, b)$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+System: $a + b = 3$ and $4a + b = -3$. Subtracting gives $3a = -6 \implies a = -2$, and $b = 5$. Thus $y = -2x + 5$.
+
+</details>
+
+**Exercise 10 (applied).** In the column picture, when does a linear system $Ax = b$ have at least one solution?
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+$Ax = b$ is consistent if and only if $b$ can be written as a linear combination of the columns of $A$, i.e., $b \in \operatorname{span}\{a_1, \dots, a_n\}$.
+
+</details>
+
+**Exercise 11 (advanced).** Find the cubic polynomial $p(x) = ax^3 + bx^2 + cx + d$ passing through $(0, 1)$, $(1, 2)$, $(-1, 0)$, and $(2, 9)$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+At $x = 0$, $d = 1$. At $x = 1$ and $x = -1$: $a + b + c = 1$ and $-a + b - c = -1$. Adding gives $2b = 0 \implies b = 0$ and $a + c = 1$. At $x = 2$: $8a + 2c + 1 = 9 \implies 4a + c = 4$. Subtracting $a + c = 1$ gives $3a = 3 \implies a = 1$, $c = 0$. Hence $p(x) = x^3 + 1$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

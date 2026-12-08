@@ -142,6 +142,67 @@ Gợi ý: `U, s, Vt = np.linalg.svd(R_filled, full_matrices=False)`; `Rk = U[:, 
 
 </details>
 
+**Bài tập 5.** Cho ma trận người dùng $U = \begin{bmatrix} 2 & 1 \\ 0 & 3 \\ 1 & 2 \end{bmatrix}$ và ma trận sản phẩm $V = \begin{bmatrix} 1 & 0 \\ 2 & 1 \\ 0 & 2 \end{bmatrix}$. Tính ma trận dự đoán điểm đánh giá $\hat{R} = UV^T$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$$\hat{R} = \begin{bmatrix} 2 & 1 \\ 0 & 3 \\ 1 & 2 \end{bmatrix}\begin{bmatrix} 1 & 2 & 0 \\ 0 & 1 & 2 \end{bmatrix} = \begin{bmatrix} 2 & 5 & 2 \\ 0 & 3 & 6 \\ 1 & 4 & 4 \end{bmatrix}.$$
+
+</details>
+
+**Bài tập 6.** Một ma trận đánh giá cỡ $10\,000 \times 2\,000$ chỉ quan sát được $1\%$ số ô (tức $200\,000$ đánh giá). Nếu dùng phân rã hạng $k = 15$ dạng $\hat{R} = UV^T$, mô hình có tổng cộng bao nhiêu tham số và tỷ lệ số quan sát trên mỗi tham số là bao nhiêu?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$U$ có $10\,000 \times 15 = 150\,000$ tham số và $V$ có $2\,000 \times 15 = 30\,000$ tham số, tổng cộng $180\,000$ tham số. Tỷ lệ số đánh giá quan sát trên mỗi tham số là $200\,000 / 180\,000 \approx 1{,}11$ (khá sát ngưỡng quá khớp, nên hiệu chỉnh $\lambda > 0$ rất cần thiết).
+
+</details>
+
+**Bài tập 7.** Giả sử người dùng $i$ chỉ đánh giá hai phim $1$ và $2$ với ma trận đặc trưng phim $V_i = \begin{bmatrix} 2 & 0 \\ 0 & 1 \end{bmatrix}$, điểm đánh giá $r_i = \begin{bmatrix} 4 \\ 3 \end{bmatrix}$ và hệ số hiệu chỉnh $\lambda = 1$. Giải phương trình ALS $(V_i^T V_i + \lambda I)u_i = V_i^T r_i$ để tìm $u_i$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$V_i^T V_i + I = \begin{bmatrix} 4 & 0 \\ 0 & 1 \end{bmatrix} + \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 5 & 0 \\ 0 & 2 \end{bmatrix}$, và $V_i^T r_i = \begin{bmatrix} 8 \\ 3 \end{bmatrix}$. Suy ra $u_i = \left(\frac{8}{5},\, \frac{3}{2}\right)^T = (1{,}6;\ 1{,}5)^T$.
+
+</details>
+
+**Bài tập 8.** So sánh nghiệm $u_i$ ở Bài tập 7 ($\lambda = 1$) với trường hợp không hiệu chỉnh ($\lambda = 0$). Toạ độ nào bị co về $0$ mạnh hơn, và vì sao?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Khi $\lambda = 0$, $(V_i^T V_i)u_i = V_i^T r_i$ cho $u_i = (2, 3)^T$. Với $\lambda = 1$:
+- Toạ độ thứ nhất giảm từ $2$ xuống $1{,}6$ (giữ $80\% = \frac{4}{4+1}$).
+- Toạ độ thứ hai giảm từ $3$ xuống $1{,}5$ (chỉ giữ $50\% = \frac{1}{1+1}$).
+Toạ độ thứ hai bị co mạnh hơn vì dữ liệu dọc theo trục thứ hai yếu hơn ($1$ so với $4$ trong $V_i^T V_i$), nên hiệu chỉnh $\lambda$ kéo các hướng ít thông tin về $0$ mạnh hơn.
+
+</details>
+
+**Bài tập 9.** Giả sử một bộ phim mới $j$ vừa được thêm vào hệ thống và chưa có bất kỳ đánh giá nào (vấn đề *cold start*). Phương trình cập nhật ALS có hiệu chỉnh $(U_j^T U_j + \lambda I)v_j = U_j^T r_{\cdot j}$ cho kết quả $v_j$ bằng bao nhiêu khi $\lambda > 0$?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vì chưa có đánh giá nào, $U_j$ và $r_{\cdot j}$ rỗng nên $U_j^T U_j = 0$ và $U_j^T r_{\cdot j} = 0$. Phương trình trở thành $\lambda I v_j = 0 \implies v_j = 0$ (vectơ không), nên mọi dự đoán cho phim mới mặc định bằng $0$ (hoặc bằng trung bình toàn cục nếu mô hình có tách phần thiên lệch).
+
+</details>
+
+**Bài tập 10 (nâng cao).** Tính gradient theo $u_i$ của hàm mục tiêu có hiệu chỉnh
+$$J(u_i) = \frac{1}{2}\|V_i u_i - r_i\|_2^2 + \frac{\lambda}{2}\|u_i\|_2^2,$$
+cho $\nabla_{u_i} J = 0$ để chứng minh nghiệm tối ưu thoả $(V_i^T V_i + \lambda I)u_i = V_i^T r_i$, và giải thích vì sao ma trận hệ số luôn xác định dương với mọi $\lambda > 0$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Khai triển $J(u_i) = \frac{1}{2}(u_i^T V_i^T V_i u_i - 2 r_i^T V_i u_i + r_i^T r_i) + \frac{\lambda}{2}u_i^T u_i$. Lấy gradient theo $u_i$:
+$$\nabla_{u_i} J = V_i^T V_i u_i - V_i^T r_i + \lambda u_i = (V_i^T V_i + \lambda I)u_i - V_i^T r_i = 0.$$
+Với mọi $x \ne 0$ và $\lambda > 0$, ta có $x^T(V_i^T V_i + \lambda I)x = \|V_i x\|_2^2 + \lambda \|x\|_2^2 > 0$, nên ma trận hệ số luôn đối xứng xác định dương và phương trình luôn có nghiệm duy nhất.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

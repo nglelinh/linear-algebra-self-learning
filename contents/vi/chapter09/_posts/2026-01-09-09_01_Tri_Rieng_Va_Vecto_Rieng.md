@@ -141,6 +141,68 @@ $f' = \lambda f$ có nghiệm $f(x) = ce^{\lambda x}$. Mọi số $\lambda$ đ�
 
 </details>
 
+**Bài tập 6.** Kiểm tra các vectơ $(1, 1, 1)$, $(1, 0, 1)$ và $(2, 1, 0)$ xem vectơ nào là vectơ riêng của $A = \begin{bmatrix} 3 & -2 & 0 \\ 0 & 1 & 0 \\ 1 & -2 & 2 \end{bmatrix}$, và tìm trị riêng tương ứng.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+- $A(1, 1, 1) = (1, 1, 1) = 1 \cdot (1, 1, 1)$: là vectơ riêng với $\lambda = 1$.
+- $A(1, 0, 1) = (3, 0, 3) = 3 \cdot (1, 0, 1)$: là vectơ riêng với $\lambda = 3$.
+- $A(2, 1, 0) = (4, 1, 0)$ không cùng phương với $(2, 1, 0)$, nên không phải vectơ riêng.
+
+</details>
+
+**Bài tập 7.** Không cần tính định thức, tìm tất cả trị riêng và không gian riêng tương ứng của phép chiếu vuông góc $P$ lên đường thẳng $y = 2x$ trong $\mathbb{R}^2$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Mọi vectơ nằm trên đường thẳng $y = 2x$ được giữ nguyên: $\lambda = 1$ với không gian riêng $\operatorname{span}\{(1, 2)\}$. Mọi vectơ vuông góc với đường thẳng này bị chiếu thành $0$: $\lambda = 0$ với không gian riêng $\operatorname{span}\{(2, -1)\}$.
+
+</details>
+
+**Bài tập 8.** Chứng minh rằng nếu $v$ là vectơ riêng của $A$ ứng với trị riêng $\lambda$, thì với mọi đa thức $p(t) = c_0 + c_1 t + \dots + c_m t^m$, vectơ $v$ cũng là vectơ riêng của ma trận $p(A)$ ứng với trị riêng $p(\lambda)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Bằng quy nạp, $A^k v = \lambda^k v$ với mọi $k \ge 0$ (với $A^0 = I$). Do đó
+$$p(A)v = (c_0 I + c_1 A + \dots + c_m A^m)v = c_0 v + c_1 \lambda v + \dots + c_m \lambda^m v = p(\lambda)v.$$
+Vì $v \ne 0$, $v$ là vectơ riêng của $p(A)$ với trị riêng $p(\lambda)$.
+
+</details>
+
+**Bài tập 9.** Chứng minh rằng nếu ma trận $A$ có một hàng hoặc một cột toàn số $0$ thì $\lambda = 0$ là một trị riêng của $A$. Cho một ví dụ ma trận $2 \times 2$ không có phần tử nào bằng $0$ nhưng vẫn nhận $\lambda = 0$ làm trị riêng.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Nếu $A$ có một hàng hoặc cột toàn $0$, thì $\det(A) = 0$, tức $A$ suy biến, nên tồn tại $v \ne 0$ sao cho $Av = 0 = 0 \cdot v$. Ví dụ $A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$ không có phần tử nào bằng $0$, nhưng $A(2, -1) = (0, 0)$ nên $\lambda = 0$ là trị riêng.
+
+</details>
+
+**Bài tập 10.** Chứng minh trực tiếp (không dùng quy nạp tổng quát) rằng hai vectơ riêng $v_1, v_2$ ứng với hai trị riêng phân biệt $\lambda_1 \ne \lambda_2$ thì độc lập tuyến tính.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Giả sử $c_1 v_1 + c_2 v_2 = 0$. Nhân hai vế với $A$: $c_1 \lambda_1 v_1 + c_2 \lambda_2 v_2 = 0$. Nhân phương trình đầu với $\lambda_2$ rồi trừ đi: $c_1(\lambda_1 - \lambda_2)v_1 = 0$. Vì $\lambda_1 \ne \lambda_2$ và $v_1 \ne 0$, suy ra $c_1 = 0$, từ đó $c_2 v_2 = 0 \implies c_2 = 0$.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Trên không gian $\mathcal{P}_2$ các đa thức bậc $\le 2$, xét toán tử tuyến tính $T(p)(x) = x p'(x)$. Tìm tất cả các trị riêng và đa thức riêng tương ứng của $T$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Với $p(x) = a_0 + a_1 x + a_2 x^2$, ta có $T(p)(x) = a_1 x + 2a_2 x^2$. Giải $T(p) = \lambda p$:
+- $\lambda = 0$: $a_1 = a_2 = 0$, đa thức riêng là các hằng số khác $0$, $\operatorname{span}\{1\}$.
+- $\lambda = 1$: $a_0 = a_2 = 0$, đa thức riêng $\operatorname{span}\{x\}$.
+- $\lambda = 2$: $a_0 = a_1 = 0$, đa thức riêng $\operatorname{span}\{x^2\}$.
+(Không còn trị riêng nào khác vì $\dim \mathcal{P}_2 = 3$.)
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

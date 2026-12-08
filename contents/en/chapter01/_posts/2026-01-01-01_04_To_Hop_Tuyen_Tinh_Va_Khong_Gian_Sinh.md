@@ -179,6 +179,63 @@ For $b = (2,3,5)$ the residual is 0 and the solution is $(2, 3)$: $b$ is in the 
 
 </details>
 
+**Exercise 6 (basic).** Express $b = (5, 1)$ as a linear combination of $v_1 = (2, -1)$ and $v_2 = (1, 2)$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Solve $c_1(2, -1) + c_2(1, 2) = (5, 1)$: $2c_1 + c_2 = 5$ and $-c_1 + 2c_2 = 1$. Multiplying the second by $2$ and adding to the first yields $5c_2 = 7 \implies c_2 = \tfrac75$, and then $c_1 = \tfrac95$. Thus $b = \tfrac95 v_1 + \tfrac75 v_2$.
+
+</details>
+
+**Exercise 7 (basic).** Let $v_1 = (1, 0, 1)$, $v_2 = (0, 1, 1)$, $v_3 = (1, 1, 2)$. Is $\operatorname{span}\{v_1, v_2, v_3\}$ a line, a plane, or all of $\mathbb{R}^3$?
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Notice $v_3 = v_1 + v_2$, so $v_3$ is redundant and $\operatorname{span}\{v_1, v_2, v_3\} = \operatorname{span}\{v_1, v_2\}$. Since $v_1, v_2$ are not collinear, the span is a **plane** through the origin (given by $x + y - z = 0$).
+
+</details>
+
+**Exercise 8 (applied).** Two foods $F_1, F_2$ supply (protein, carbs) per serving as $(3, 2)$ and $(1, 4)$ grams. Can we combine nonnegative amounts of $F_1$ and $F_2$ to get exactly $(7, 14)$ grams?
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Solve $x_1(3, 2) + x_2(1, 4) = (7, 14)$: $3x_1 + x_2 = 7$ and $x_1 + 2x_2 = 7$. Subtracting gives $2x_1 - x_2 = 0 \implies x_2 = 2x_1 \implies 5x_1 = 7 \implies x_1 = 1.4 \ge 0$, $x_2 = 2.8 \ge 0$. Yes: $1.4$ servings of $F_1$ and $2.8$ servings of $F_2$.
+
+</details>
+
+**Exercise 9 (applied).** Find a condition on $b_1, b_2, b_3$ for $b = (b_1, b_2, b_3)$ to lie in $\operatorname{span}\{(1, 2, -1), (2, 1, 1)\}$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Both spanning vectors are orthogonal to $n = (1, 2, -1) \times (2, 1, 1) = (3, -3, -3)$, parallel to $(1, -1, -1)$. Thus $b$ is in the span if and only if $b \cdot (1, -1, -1) = 0$, i.e., $b_1 - b_2 - b_3 = 0$.
+
+</details>
+
+**Exercise 10 (applied).** Prove that for any finite set $S = \{v_1, \dots, v_k\} \subseteq \mathbb{R}^n$, $\operatorname{span}(S)$ contains $0$ and is closed under vector addition and scalar multiplication.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+- Setting all coefficients to $0$ gives $0 = 0v_1 + \dots + 0v_k \in \operatorname{span}(S)$.
+- If $u = \sum c_i v_i$ and $w = \sum d_i v_i$, then $u + w = \sum (c_i + d_i) v_i \in \operatorname{span}(S)$.
+- For any $\alpha \in \mathbb{R}$, $\alpha u = \sum (\alpha c_i) v_i \in \operatorname{span}(S)$.
+
+</details>
+
+**Exercise 11 (advanced).** Let $u, v, w \in \mathbb{R}^n$. If $w \notin \operatorname{span}\{u, v\}$ but $w \in \operatorname{span}\{u, v, z\}$, prove that $z \in \operatorname{span}\{u, v, w\}$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Since $w \in \operatorname{span}\{u, v, z\}$, there exist $a, b, c \in \mathbb{R}$ such that $w = au + bv + cz$. If $c = 0$, then $w = au + bv \in \operatorname{span}\{u, v\}$, contradicting the assumption. Thus $c \ne 0$, and therefore:
+$$z = \frac{1}{c}w - \frac{a}{c}u - \frac{b}{c}v \in \operatorname{span}\{u, v, w\}.$$
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

@@ -127,6 +127,65 @@ Singular matrices have rank $\le n - 1$. By Theorem 1 with $k = n - 1$, the smal
 
 </details>
 
+**Exercise 5.** Given $A = U\Sigma V^T$ with $U = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$, $\Sigma = \begin{bmatrix} 5 & 0 & 0 \\ 0 & 2 & 0 \end{bmatrix}$, $V^T = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}$, compute the best rank-$1$ approximation $A_1$, as well as $\|A - A_1\|_2$ and $\|A - A_1\|_F$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$A_1 = \sigma_1 u_1 v_1^T = 5 \cdot \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ 1 \end{bmatrix}\begin{bmatrix} 1 & 0 & 0 \end{bmatrix} = \frac{5}{\sqrt{2}}\begin{bmatrix} 1 & 0 & 0 \\ 1 & 0 & 0 \end{bmatrix}$. By the Eckart–Young theorem, $\|A - A_1\|_2 = \sigma_2 = 2$ and $\|A - A_1\|_F = \sigma_2 = 2$.
+
+</details>
+
+**Exercise 6.** A $2000 \times 1500$ grayscale image is approximated by $A_k$. Find the largest integer $k$ such that the compressed storage $k(m + n + 1)$ is strictly less than $20\%$ of the original $mn$ entries.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The original image has $2000 \times 1500 = 3{,}000{,}000$ entries, so $20\%$ is $600{,}000$. Each rank-$1$ term stores $2000 + 1500 + 1 = 3501$ numbers. Solving $3501 k < 600{,}000$ gives $k < 171.38$, so the largest integer is $k = 171$.
+
+</details>
+
+**Exercise 7.** A matrix $A$ has singular values $8, 4, 2, 1$. Compute the relative error in both spectral norm $\|A - A_k\|_2 / \|A\|_2$ and Frobenius norm $\|A - A_k\|_F / \|A\|_F$ for $k = 1, 2, 3$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+We have $\|A\|_2 = 8$ and $\|A\|_F^2 = 64 + 16 + 4 + 1 = 85$.
+- $k = 1$: spectral $4/8 = 0.50$; Frobenius $\sqrt{21/85} \approx 0.497$.
+- $k = 2$: spectral $2/8 = 0.25$; Frobenius $\sqrt{5/85} = 1/\sqrt{17} \approx 0.243$.
+- $k = 3$: spectral $1/8 = 0.125$; Frobenius $\sqrt{1/85} \approx 0.108$.
+
+</details>
+
+**Exercise 8.** In a recommender system, a $5000 \times 1000$ user–item rating matrix is modeled by a rank-$20$ factorization $UV^T$ ($U$ is $5000 \times 20$, $V$ is $1000 \times 20$). Compare the number of stored parameters to the full matrix.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The full matrix has $5{,}000{,}000$ entries, whereas the rank-$20$ factorization stores $20(5000 + 1000) = 120{,}000$ parameters, which is $2.4\%$ of the original size (over $41\times$ compression).
+
+</details>
+
+**Exercise 9.** Explain why for every $k \ge 1$, the approximation $A_k = \sum_{i=1}^k \sigma_i u_i v_i^T$ has the same spectral norm $\|A_k\|_2 = \sigma_1$ as $A$, and why $\sigma_1 / \sigma_k$ acts as the effective condition number on its row space.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The nonzero singular values of $A_k$ are $\sigma_1 \ge \dots \ge \sigma_k > 0$, so $\|A_k\|_2 = \sigma_1 = \|A\|_2$. Restricted to its row space $\operatorname{span}\{v_1, \dots, v_k\}$, $A_k$ stretches unit vectors by at most $\sigma_1$ and at least $\sigma_k$, giving an effective condition number $\sigma_1 / \sigma_k$ (much smaller than $\sigma_1 / \sigma_r$ when tiny noisy singular values are truncated).
+
+</details>
+
+**Exercise 10 (advanced).** Let $B$ be any $m \times n$ matrix with $\operatorname{rank}(B) \le k < r$. Prove the spectral-norm Eckart–Young inequality $\|A - B\|_2 \ge \sigma_{k+1}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Since $\operatorname{rank}(B) \le k$, $\dim \operatorname{Null}(B) \ge n - k$. Let $W = \operatorname{span}\{v_1, \dots, v_{k+1}\}$, which has dimension $k + 1$. Because $(n - k) + (k + 1) = n + 1 > n$, the intersection $\operatorname{Null}(B) \cap W$ contains a unit vector $x$ ($\|x\|_2 = 1$). Then $Bx = 0$ and $x = \sum_{i=1}^{k+1} c_i v_i$ with $\sum c_i^2 = 1$, so
+$$\|(A - B)x\|_2^2 = \|Ax\|_2^2 = \sum_{i=1}^{k+1} \sigma_i^2 c_i^2 \ge \sigma_{k+1}^2 \sum_{i=1}^{k+1} c_i^2 = \sigma_{k+1}^2.$$
+Hence $\|A - B\|_2 \ge \|(A - B)x\|_2 \ge \sigma_{k+1}$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

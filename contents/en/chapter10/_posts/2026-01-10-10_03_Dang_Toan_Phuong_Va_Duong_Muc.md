@@ -121,6 +121,62 @@ $A = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ has eigenvalues $2$ and $0$. 
 
 </details>
 
+**Exercise 5.** Write the symmetric matrix of the quadratic form $q(x_1, x_2, x_3) = 2x_1^2 - x_2^2 + 4x_3^2 - 2x_1x_2 + 8x_1x_3$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$A = \begin{bmatrix} 2 & -1 & 4 \\ -1 & -1 & 0 \\ 4 & 0 & 4 \end{bmatrix}$.
+
+</details>
+
+**Exercise 6.** Identify the conic $5x^2 - 4xy + 8y^2 = 36$, and find its principal axes and semi-axis lengths.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$A = \begin{bmatrix} 5 & -2 \\ -2 & 8 \end{bmatrix}$ has $\operatorname{tr} A = 13$ and $\det A = 36$, giving eigenvalues $\lambda_1 = 9$ (direction $(1, -2)$) and $\lambda_2 = 4$ (direction $(2, 1)$). Canonical form: $9y_1^2 + 4y_2^2 = 36 \iff \frac{y_1^2}{4} + \frac{y_2^2}{9} = 1$. This is an ellipse with semi-axis $2$ along $(1, -2)$ and semi-axis $3$ along $(2, 1)$.
+
+</details>
+
+**Exercise 7.** Identify the level curve $2x^2 + 4xy - y^2 = 1$ using the principal axis theorem.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$A = \begin{bmatrix} 2 & 2 \\ 2 & -1 \end{bmatrix}$ has $\operatorname{tr} A = 1$ and $\det A = -6$, giving eigenvalues $\lambda_1 = 3$ (direction $(2, 1)$) and $\lambda_2 = -2$ (direction $(-1, 2)$). Canonical form: $3y_1^2 - 2y_2^2 = 1$, a hyperbola whose transverse axis lies along $(2, 1)$.
+
+</details>
+
+**Exercise 8.** Find the maximum and minimum values of $q(x, y) = 5x^2 + 4xy + 2y^2$ on the unit circle $x^2 + y^2 = 1$, and state where they are attained.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$A = \begin{bmatrix} 5 & 2 \\ 2 & 2 \end{bmatrix}$ has eigenvalues $\lambda_{\max} = 6$ (along $\pm \frac{1}{\sqrt{5}}(2, 1)$) and $\lambda_{\min} = 1$ (along $\pm \frac{1}{\sqrt{5}}(1, -2)$). On $y_1^2 + y_2^2 = 1$, $q = 6y_1^2 + y_2^2$, so $\max q = 6$ at $\pm \frac{1}{\sqrt{5}}(2, 1)$ and $\min q = 1$ at $\pm \frac{1}{\sqrt{5}}(1, -2)$.
+
+</details>
+
+**Exercise 9.** Identify the quadric surface $x_1^2 + x_2^2 + x_3^2 + 2x_1x_2 = 1$ in $\mathbb{R}^3$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$A = \begin{bmatrix} 1 & 1 & 0 \\ 1 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$ has eigenvalues $2, 1, 0$. The canonical form is $2y_1^2 + y_2^2 = 1$ (independent of $y_3$, the $(1, -1, 0)$ direction). This is an elliptic cylinder with axis parallel to $(1, -1, 0)$.
+
+</details>
+
+**Exercise 10 (advanced).** Consider $f(x, y) = x^2 + 4xy + 5y^2 - 2x - 6y + 3$. Find its stationary point $(x_0, y_0)$ and rewrite $f$ in shifted coordinates $u = x - x_0$, $v = y - y_0$ to show that its level curves $f(x, y) = c$ ($c > 1$) are concentric ellipses.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Setting $\nabla f = (2x + 4y - 2,\, 4x + 10y - 6) = (0, 0)$ yields $(x_0, y_0) = (-1, 1)$ with $f(-1, 1) = 1$. Expanding around $(-1, 1)$ gives
+$$f(x, y) = 1 + u^2 + 4uv + 5v^2 = 1 + \begin{bmatrix} u & v \end{bmatrix}\begin{bmatrix} 1 & 2 \\ 2 & 5 \end{bmatrix}\begin{bmatrix} u \\ v \end{bmatrix}.$$
+The Hessian $\begin{bmatrix} 1 & 2 \\ 2 & 5 \end{bmatrix}$ has $\operatorname{tr} = 6 > 0$ and $\det = 1 > 0$, so both eigenvalues are positive. Thus for $c > 1$, $f(x, y) = c$ is an ellipse centered at $(-1, 1)$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

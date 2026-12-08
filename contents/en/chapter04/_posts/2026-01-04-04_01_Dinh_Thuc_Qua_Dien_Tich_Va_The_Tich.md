@@ -174,6 +174,65 @@ Expanding (or subtracting row 1 from the other rows) gives $(x_2 - x_1)(y_3 - y_
 
 </details>
 
+**Exercise 6 (basic).** Compute $\begin{vmatrix} 3 & 5 \\ -2 & 4 \end{vmatrix}$ and $\begin{vmatrix} 2 & 1 & 0 \\ -1 & 3 & 2 \\ 4 & 0 & 1 \end{vmatrix}$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+- $\begin{vmatrix} 3 & 5 \\ -2 & 4 \end{vmatrix} = 12 - (-10) = 22$.
+- $\begin{vmatrix} 2 & 1 & 0 \\ -1 & 3 & 2 \\ 4 & 0 & 1 \end{vmatrix} = 2(3) - 1(-1 - 8) + 0 = 15$.
+
+</details>
+
+**Exercise 7 (basic).** Find the area of the parallelogram spanned by $u = (3, 1)$ and $v = (-1, 4)$ in $\mathbb{R}^2$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Area is $\lvert \det([u\ v]) \rvert = \left\lvert \begin{vmatrix} 3 & -1 \\ 1 & 4 \end{vmatrix} \right\rvert = \lvert 12 - (-1) \rvert = 13$.
+
+</details>
+
+**Exercise 8 (applied).** Find the volume of the parallelepiped spanned by $u = (1, 2, 0)$, $v = (0, 1, 3)$, $w = (2, 0, 1)$ in $\mathbb{R}^3$. Is $(u, v, w)$ right-handed or left-handed?
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+$$\det \begin{bmatrix} 1 & 0 & 2 \\ 2 & 1 & 0 \\ 0 & 3 & 1 \end{bmatrix} = 1(1) + 2(6) = 13.$$
+The volume is $13$, and since $\det > 0$, $(u, v, w)$ is right-handed.
+
+</details>
+
+**Exercise 9 (applied).** Compute the area of the quadrilateral $ABCD$ with vertices in counterclockwise order: $A(0, 0)$, $B(4, 0)$, $C(3, 3)$, $D(1, 2)$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Split into triangles $ABC$ and $ACD$:
+- $\text{Area}(\triangle ABC) = \tfrac12 \left\lvert \begin{vmatrix} 4 & 3 \\ 0 & 3 \end{vmatrix} \right\rvert = 6$.
+- $\text{Area}(\triangle ACD) = \tfrac12 \left\lvert \begin{vmatrix} 3 & 1 \\ 3 & 2 \end{vmatrix} \right\rvert = 1.5$.
+Total area is $6 + 1.5 = 7.5$.
+
+</details>
+
+**Exercise 10 (applied).** In 2D graphics, to test whether $P = (x, y)$ lies to the left or right of the directed segment from $A(1, 1)$ to $B(4, 3)$, we check the sign of $\det([B - A\ \ P - A])$. Which side is $P = (2, 3)$ on?
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+$B - A = (3, 2)$ and $P - A = (1, 2)$, so $\begin{vmatrix} 3 & 1 \\ 2 & 2 \end{vmatrix} = 4 > 0$. Since it is positive, $P$ lies to the **left** of the directed ray $AB$.
+
+</details>
+
+**Exercise 11 (advanced).** A $2 \times 2$ linear transformation $A$ has $\det A = -3$. What is the new area of a polygon of area $10$ under $x \mapsto Ax$, and how does its orientation change?
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Area scales by $\lvert \det A \rvert = 3$, giving $10 \times 3 = 30$. Because $\det A < 0$, orientation is reversed (counterclockwise vertices become clockwise).
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

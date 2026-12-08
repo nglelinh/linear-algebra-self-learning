@@ -114,6 +114,60 @@ At $d = 5$ all three are close. As $d$ grows, the normal equations fail first (a
 
 </details>
 
+**Exercise 5 (basic).** Use the QR factorization of $A = \begin{bmatrix} 1 & 1 \\ 1 & 0 \\ 0 & 1 \end{bmatrix}$ (with $q_1 = \frac{1}{\sqrt{2}}(1, 1, 0)^T$, $q_2 = \frac{1}{\sqrt{6}}(1, -1, 2)^T$, $R = \begin{bmatrix} \sqrt{2} & 1/\sqrt{2} \\ 0 & \sqrt{3/2} \end{bmatrix}$) to solve the least-squares problem $Ax = (2, 0, 2)^T$ via $R\hat{x} = Q^T b$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$Q^T b = \begin{bmatrix} 2/\sqrt{2} \\ 6/\sqrt{6} \end{bmatrix} = \begin{bmatrix} \sqrt{2} \\ \sqrt{6} \end{bmatrix}$. Back substitution gives $\sqrt{\frac{3}{2}}\,\hat{x}_2 = \sqrt{6} \implies \hat{x}_2 = 2$, and $\sqrt{2}\,\hat{x}_1 + \frac{1}{\sqrt{2}}(2) = \sqrt{2} \implies \hat{x}_1 = 0$. Thus $\hat{x} = (0, 2)^T$.
+
+</details>
+
+**Exercise 6 (basic).** Given $A = QR$ with $Q = \frac{1}{3}\begin{bmatrix} 2 & 1 \\ 2 & -2 \\ 1 & 2 \end{bmatrix}$, $R = \begin{bmatrix} 3 & 3 \\ 0 & 3 \end{bmatrix}$, and $b = (3, 3, 6)^T$, find $\hat{x}$ from $R\hat{x} = Q^T b$ and compute the least-squares error $\lVert b - A\hat{x} \rVert$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$Q^T b = \frac{1}{3}(18, 9)^T = (6, 3)^T$. Solving $3\hat{x}_2 = 3 \implies \hat{x}_2 = 1$ and $3\hat{x}_1 + 3(1) = 6 \implies \hat{x}_1 = 1$ gives $\hat{x} = (1, 1)^T$. The error is $\lVert b - A\hat{x} \rVert = \sqrt{\lVert b \rVert^2 - \lVert Q^T b \rVert^2} = \sqrt{54 - 45} = 3$.
+
+</details>
+
+**Exercise 7 (applied).** Let $A = QR$ where $Q$ is $m \times n$ with orthonormal columns and $R$ is $n \times n$ invertible. Show that the normal equations $A^T A \hat{x} = A^T b$ reduce algebraically to $R\hat{x} = Q^T b$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Substituting $A = QR$ into the normal equations gives $R^T Q^T Q R \hat{x} = R^T Q^T b$. Since $Q^T Q = I_n$, this simplifies to $R^T R \hat{x} = R^T Q^T b$. Because $R$ is invertible, $R^T$ is invertible; multiplying both sides by $(R^T)^{-1}$ yields $R\hat{x} = Q^T b$.
+
+</details>
+
+**Exercise 8 (applied).** In recursive least squares (RLS), suppose we already have $A_k = Q_k R_k$ and $c_k = Q_k^T b_k$. When a new row $a_{k+1}^T$ and measurement $b_{k+1}$ arrive, we form $\begin{bmatrix} R_k \\ a_{k+1}^T \end{bmatrix}$ and apply orthogonal rotations to restore an upper-triangular $R_{k+1}$. Explain why we do not need to store the past rows $A_k$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+All projection and norm information from the $k$ previous measurements is summarized in the $n \times n$ upper-triangular matrix $R_k$ and the length-$n$ vector $c_k$. Since orthogonal transformations preserve Euclidean norms, updating QR on the $(n+1) \times n$ matrix produces the exact new least-squares solution using only $O(n^2)$ memory instead of $O(kn)$.
+
+</details>
+
+**Exercise 9 (applied).** Consider fitting $y = a + bt$ at $t = 1000, 1001, 1002$. Write the original matrix $A$ and explain why centering $t' = t - 1001$ dramatically reduces the condition number $\kappa(A)$ and prevents accuracy loss in the normal equations.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+For $t = 1000, 1001, 1002$, the two columns of $A$ are $(1, 1, 1)^T$ and $(1000, 1001, 1002)^T$, which are nearly parallel, giving $\kappa(A) \approx 3 \times 10^6$ and $\kappa(A^T A) \approx 10^{13}$. Centering to $t' = (-1, 0, 1)^T$ makes the columns orthogonal with norms $\sqrt{3}$ and $\sqrt{2}$, reducing the condition number to $\kappa(A') = \sqrt{3/2} \approx 1.22$.
+
+</details>
+
+**Exercise 10 (advanced).** Prove that for any $m \times n$ matrix $A$ with full column rank, $\kappa(A^T A) = \kappa(A)^2$, and explain why in IEEE 64-bit floating point ($\epsilon_{\text{mach}} \approx 2.2 \times 10^{-16}$), QR succeeds when $\kappa(A) \approx 10^8$ whereas the normal equations lose all digits.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+If $A$ has singular values $\sigma_1 \ge \dots \ge \sigma_n > 0$, then $A^T A$ has eigenvalues (and singular values) $\sigma_1^2 \ge \dots \ge \sigma_n^2 > 0$. Thus $\kappa_2(A^T A) = \frac{\sigma_1^2}{\sigma_n^2} = \kappa_2(A)^2$. When $\kappa(A) \approx 10^8$, QR loses roughly $8$ digits (leaving $\approx 8$ accurate digits), whereas the normal equations face $\kappa(A^T A) \approx 10^{16} \approx 1/\epsilon_{\text{mach}}$, losing all $16$ digits.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

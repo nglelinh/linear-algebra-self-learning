@@ -197,6 +197,65 @@ Phần đầu là chứng minh của Định lý 2. Với $u + v$: phương trì
 
 </details>
 
+**Bài tập 6 (cơ bản).** Chuyển ma trận mở rộng sau thành hệ phương trình tuyến tính:
+$$\left[\begin{array}{ccc|c} 2 & -1 & 0 & 4 \\ 0 & 3 & 5 & -2 \\ 1 & 1 & -2 & 0 \end{array}\right].$$
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+$$\begin{cases} 2x_1 - x_2 = 4, \\ 3x_2 + 5x_3 = -2, \\ x_1 + x_2 - 2x_3 = 0. \end{cases}$$
+
+</details>
+
+**Bài tập 7 (cơ bản).** Viết phương trình vectơ $x_1 \begin{bmatrix} 1 \\ 2 \end{bmatrix} + x_2 \begin{bmatrix} -3 \\ 1 \end{bmatrix} = \begin{bmatrix} 7 \\ 0 \end{bmatrix}$ thành hệ phương trình tuyến tính và giải tìm $(x_1, x_2)$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Hệ là $x_1 - 3x_2 = 7$ và $2x_1 + x_2 = 0$. Từ $x_2 = -2x_1$, thay vào phương trình đầu: $x_1 + 6x_1 = 7 \implies x_1 = 1$, $x_2 = -2$.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Mô tả bằng hình học (theo cách nhìn theo hàng) tập nghiệm của hệ $x + y + z = 2$ và $2x + 2y + 2z = 5$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Hai phương trình biểu diễn hai mặt phẳng song song phân biệt trong $\mathbb{R}^3$ (cùng vectơ pháp tuyến $(1, 1, 1)$ nhưng hằng số vế phải khác nhau sau khi rút gọn: $x + y + z = 2$ và $x + y + z = 2.5$). Chúng không cắt nhau nên hệ **vô nghiệm**.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Tìm đường thẳng $y = ax + b$ đi qua hai điểm $(1, 3)$ và $(4, -3)$ bằng cách lập hệ phương trình cho $(a, b)$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Hệ: $a + b = 3$ và $4a + b = -3$. Trừ hai phương trình được $3a = -6 \implies a = -2$, suy ra $b = 5$. Đường thẳng là $y = -2x + 5$.
+
+</details>
+
+**Bài tập 10 (vận dụng).** Cho hệ $Ax = b$. Theo cách nhìn theo cột, khi nào hệ $Ax = b$ có nghiệm?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Hệ $Ax = b$ có nghiệm khi và chỉ khi vectơ vế phải $b$ là một tổ hợp tuyến tính của các cột của $A$, tức $b \in \operatorname{span}\{a_1, \dots, a_n\}$.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Tìm đa thức bậc ba $p(x) = ax^3 + bx^2 + cx + d$ đi qua bốn điểm $(0, 1)$, $(1, 2)$, $(-1, 0)$, $(2, 9)$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Thay $x = 0 \implies d = 1$. Với $x = 1$ và $x = -1$:
+$a + b + c + 1 = 2 \implies a + b + c = 1$ và $-a + b - c + 1 = 0 \implies -a + b - c = -1$.
+Cộng hai phương trình cho $2b = 0 \implies b = 0$, nên $a + c = 1$.
+Thay $x = 2$: $8a + 4(0) + 2c + 1 = 9 \implies 4a + c = 4$.
+Trừ $a + c = 1$ cho $3a = 3 \implies a = 1$, $c = 0$. Vậy $p(x) = x^3 + 1$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

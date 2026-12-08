@@ -126,6 +126,66 @@ $\lVert x - y \rVert^2 = \lVert x \rVert^2 - 2x^Ty + \lVert y \rVert^2 = 2 - 2x^
 
 </details>
 
+**Exercise 5.** Given the data matrix $X = \begin{bmatrix} 1 & 2 & 0 \\ 2 & 4 & 0 \\ 0 & 1 & 1 \end{bmatrix}$, compute the Gram matrix $K = XX^T$ and the cosine similarity matrix $S = \hat{X}\hat{X}^T$. Which pair of samples is most similar?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$$K = XX^T = \begin{bmatrix} 5 & 10 & 2 \\ 10 & 20 & 4 \\ 2 & 4 & 2 \end{bmatrix}.$$
+The row norms are $\sqrt{5}, 2\sqrt{5}, \sqrt{2}$, so
+$$S = \begin{bmatrix} 1 & 1 & 2/\sqrt{10} \\ 1 & 1 & 2/\sqrt{10} \\ 2/\sqrt{10} & 2/\sqrt{10} & 1 \end{bmatrix}.$$
+Samples $1$ and $2$ have identical direction ($S_{12} = 1$) because row $2$ is twice row $1$.
+
+</details>
+
+**Exercise 6.** Compute the cosine similarity and Euclidean distance between $x = (3, 4)$ and $y = (6, 8)$, and compare with $z = (4, -3)$. Explain why $\cos(x, y) = 1$ even though $\|x - y\|_2 = 5$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+- $\cos(x, y) = \frac{18 + 32}{5 \cdot 10} = 1$, while $\|x - y\|_2 = \|(3, 4)\|_2 = 5$.
+- $\cos(x, z) = \frac{12 - 12}{5 \cdot 5} = 0$, while $\|x - z\|_2 = \|(-1, 7)\|_2 = \sqrt{50} = 5\sqrt{2}$.
+Cosine similarity measures only the angle (invariant to positive scaling), whereas Euclidean distance depends on magnitude as well.
+
+</details>
+
+**Exercise 7.** Use the Gram matrix $K = XX^T$ from Exercise 5 to compute $\|x_1 - x_3\|_2^2$ and $\|x_2 - x_3\|_2^2$ via $K_{ii} - 2K_{ij} + K_{jj}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+- $\|x_1 - x_3\|_2^2 = K_{11} - 2K_{13} + K_{33} = 5 - 2(2) + 2 = 3$.
+- $\|x_2 - x_3\|_2^2 = K_{22} - 2K_{23} + K_{33} = 20 - 2(4) + 2 = 14$.
+
+</details>
+
+**Exercise 8.** Three normalized document embeddings are stored: $\hat{e}_1 = (1, 0, 0)$, $\hat{e}_2 = (\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}, 0)$, $\hat{e}_3 = (0, 0, 1)$. For query $q = (3, 1, 2)$, rank the documents by cosine similarity without normalizing $q$, and explain why this ranking is exact.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Compute $\hat{E}q$: $\hat{e}_1^T q = 3$, $\hat{e}_2^T q = \frac{4}{\sqrt{2}} = 2\sqrt{2} \approx 2.828$, $\hat{e}_3^T q = 2$. Because each $\hat{e}_i$ has unit norm and $\|q\|_2 > 0$ is a common positive constant across all three items, the ordering of $\hat{e}_i^T q$ is identical to that of $\cos(\hat{e}_i, q)$: rank $1 > 2 > 3$.
+
+</details>
+
+**Exercise 9.** Prove that for any nonzero $x, y \in \mathbb{R}^d$, $-1 \le \cos(x, y) \le 1$, and $\cos(x, y) = 1$ if and only if $y = tx$ for some $t > 0$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+By the Cauchy–Schwarz inequality (Lesson 07-02), $\lvert x^T y \rvert \le \|x\|_2 \|y\|_2$; dividing by $\|x\|_2 \|y\|_2 > 0$ gives $-1 \le \cos(x, y) \le 1$. Equality $\cos(x, y) = 1$ holds iff $x^T y = \|x\|_2 \|y\|_2 > 0$, which holds iff $x$ and $y$ point in the same direction ($y = tx$ with $t = \|y\|_2 / \|x\|_2 > 0$).
+
+</details>
+
+**Exercise 10 (advanced).** Let $X \in \mathbb{R}^{n \times d}$, $K = XX^T$, and $C = X^T X$. Prove that $K$ and $C$ are both symmetric positive semidefinite and have the exact same nonzero eigenvalues.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+For any $u \in \mathbb{R}^n$, $u^T K u = \|X^T u\|_2^2 \ge 0$; for any $v \in \mathbb{R}^d$, $v^T C v = \|Xv\|_2^2 \ge 0$, so both are symmetric positive semidefinite. If $Cv = \lambda v$ with $\lambda \ne 0$ and $v \ne 0$, set $u = Xv$. Then $u \ne 0$ (otherwise $\lambda v = X^T Xv = 0$, impossible) and $Ku = X(X^T Xv) = X(\lambda v) = \lambda u$. Conversely, $Ku = \lambda u$ implies $C(X^T u) = \lambda(X^T u)$. Hence $K$ and $C$ share the exact same nonzero eigenvalues.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

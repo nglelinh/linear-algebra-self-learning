@@ -127,6 +127,63 @@ $z = fB/d = 700 \cdot 0.12/21 = 4$ m.
 
 </details>
 
+**Exercise 5.** A camera has intrinsic matrix $K = \begin{bmatrix} 500 & 0 & 320 \\ 0 & 500 & 240 \\ 0 & 0 & 1 \end{bmatrix}$ (in pixels). Where does the camera-space point $X_c = (1, -0.4, 5)^T$ project in pixel coordinates $(u, v)$?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Multiplying gives $K X_c = \begin{bmatrix} 500(1) + 320(5) \\ 500(-0.4) + 240(5) \\ 5 \end{bmatrix} = \begin{bmatrix} 2100 \\ 1000 \\ 5 \end{bmatrix}$. Dividing by $W = 5$ yields pixel coordinates $(u, v) = (420, 200)$.
+
+</details>
+
+**Exercise 6.** With $f = 1$, find the vanishing point of parallel lines with direction $d = (3, -2, 6)$, and check that $p(t) = (3t, -2t, 6t + 1)$ approaches this point as $t \to \infty$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The vanishing point is $(f d_x / d_z,\, f d_y / d_z) = (3/6,\, -2/6) = (0.5,\, -1/3)$. The projection of $p(t)$ is
+$$\left(\frac{3t}{6t + 1},\, \frac{-2t}{6t + 1}\right) \xrightarrow{t \to \infty} \left(\frac{1}{2},\, -\frac{1}{3}\right).$$
+
+</details>
+
+**Exercise 7.** Prove that two $3$D points $P_1 = (X_1, Y_1, Z_1)$ and $P_2 = (X_2, Y_2, Z_2)$ with $Z_1, Z_2 > 0$ project to the same point on the image plane $z = f$ if and only if they lie on the same ray from the origin $(0, 0, 0)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+They have the same image $\iff \frac{f X_1}{Z_1} = \frac{f X_2}{Z_2}$ and $\frac{f Y_1}{Z_1} = \frac{f Y_2}{Z_2}$. Letting $k = Z_2 / Z_1 > 0$, this is equivalent to $X_2 = k X_1$, $Y_2 = k Y_1$, $Z_2 = k Z_1$, i.e., $P_2 = k P_1$ ($k > 0$), meaning both lie on the same ray from the origin.
+
+</details>
+
+**Exercise 8.** A camera has optical center at world coordinates $C = (0, 0, 10)^T$ and rotation $R = R_y(90^\circ) = \begin{bmatrix} 0 & 0 & 1 \\ 0 & 1 & 0 \\ -1 & 0 & 0 \end{bmatrix}$ (mapping world to camera coordinates via $X_c = R(X_w - C) = R X_w + t$). Compute $t = -RC$ and write the extrinsic matrix $[R \mid t]$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$t = -RC = -\begin{bmatrix} 0 & 0 & 1 \\ 0 & 1 & 0 \\ -1 & 0 & 0 \end{bmatrix}\begin{bmatrix} 0 \\ 0 \\ 10 \end{bmatrix} = \begin{bmatrix} -10 \\ 0 \\ 0 \end{bmatrix}$. The extrinsic matrix is
+$$[R \mid t] = \begin{bmatrix} 0 & 0 & 1 & -10 \\ 0 & 1 & 0 & 0 \\ -1 & 0 & 0 & 0 \end{bmatrix}.$$
+
+</details>
+
+**Exercise 9.** Explain geometrically why perspective projection maps any $3$D straight line (not passing through the camera center) to a $2$D straight line on the image plane.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+A $3$D line not passing through the origin (pinhole) together with the origin uniquely spans a plane through the origin in $\mathbb{R}^3$. The intersection of this plane with the image plane $z = f$ is a $2$D line; every projection ray from the origin to a point on the $3$D line lies in this plane, so all projected points lie on that $2$D line.
+
+</details>
+
+**Exercise 10 (advanced).** In stereo vision with baseline $B$, focal length $f$ (pixels), and disparity $d$ (pixels), depth is $z = fB/d$. Differentiate to show $\lvert dz / dd \rvert = z^2/(fB)$, and compute the depth uncertainty $\Delta z$ when $f = 800$ px, $B = 0.1$ m, $z = 10$ m, and disparity error is $\Delta d = 0.5$ px.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Differentiating $z(d) = fB d^{-1}$ gives $\frac{dz}{dd} = -\frac{fB}{d^2} = -\frac{z^2}{fB}$, so $\left\lvert \frac{dz}{dd} \right\rvert = \frac{z^2}{fB}$ (error grows quadratically with distance). Substituting the numbers:
+$$\Delta z \approx \frac{z^2}{fB}\Delta d = \frac{10^2}{800 \cdot 0.1} \cdot 0.5 = \frac{100}{80} \cdot 0.5 = 0.625\text{ m}.$$
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

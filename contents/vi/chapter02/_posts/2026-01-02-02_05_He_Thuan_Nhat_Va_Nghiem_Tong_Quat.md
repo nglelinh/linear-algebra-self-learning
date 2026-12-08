@@ -179,6 +179,70 @@ SymPy trả về đúng $(-2, 1, 0, 0)$ và $(1, 0, -2, 1)$. SciPy trả về ha
 
 </details>
 
+**Bài tập 6 (cơ bản).** Tìm tập nghiệm của hệ thuần nhất $Ax = 0$ dưới dạng $\operatorname{span}$ với:
+$$A = \begin{bmatrix} 1 & 2 & -1 & 3 \\ 2 & 4 & -2 & 6 \end{bmatrix}.$$
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+RREF của $A$ là $\begin{bmatrix} 1 & 2 & -1 & 3 \\ 0 & 0 & 0 & 0 \end{bmatrix}$. Biến chốt $x_1$, biến tự do $x_2, x_3, x_4$. Ta có $x_1 = -2x_2 + x_3 - 3x_4$. Vậy:
+$$\operatorname{Nul} A = \operatorname{span}\{(-2, 1, 0, 0),\ (1, 0, 1, 0),\ (-3, 0, 0, 1)\}.$$
+
+</details>
+
+**Bài tập 7 (cơ bản).** Cho $x_1 = (1, 2, 0)$ và $x_2 = (3, 1, -1)$ là hai nghiệm của hệ $Ax = b$. Hãy tìm một nghiệm khác $0$ của hệ thuần nhất $Ax = 0$ và tìm thêm một nghiệm của $Ax = b$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+- Hiệu hai nghiệm là nghiệm của hệ thuần nhất: $x_h = x_2 - x_1 = (2, -1, -1) \ne 0$ thoả $Ax_h = 0$.
+- Một nghiệm khác của $Ax = b$ là $x_1 + 2x_h = (5, 0, -2)$ (hoặc $\tfrac12(x_1 + x_2) = (2, \tfrac32, -\tfrac12)$).
+
+</details>
+
+**Bài tập 8 (vận dụng).** Biết $x_p = (2, -1, 3)$ là một nghiệm riêng của $Ax = b$ và $\operatorname{Nul} A = \operatorname{span}\{(1, 1, 0), (0, -2, 1)\}$. Kiểm tra xem $y = (4, -3, 5)$ có phải là nghiệm của $Ax = b$ không?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+$y$ là nghiệm khi và chỉ khi $y - x_p \in \operatorname{Nul} A$. Ta có $y - x_p = (2, -2, 2)$. Thử viết:
+$$c_1(1, 1, 0) + c_2(0, -2, 1) = (2, -2, 2) \implies c_1 = 2,\ c_2 = 2.$$
+Kiểm tra thành phần thứ hai: $c_1 - 2c_2 = 2 - 4 = -2$, khớp! Vậy $y$ **là** nghiệm của $Ax = b$.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Giải hệ không thuần nhất sau và viết nghiệm tổng quát dưới dạng $x_p + x_h$:
+$$\begin{cases} x_1 - 2x_2 + x_3 = 3, \\ 2x_1 - 4x_2 + 5x_3 = 9. \end{cases}$$
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Khử trên ma trận mở rộng $\left[\begin{array}{ccc|c} 1 & -2 & 1 & 3 \\ 2 & -4 & 5 & 9 \end{array}\right] \to \left[\begin{array}{ccc|c} 1 & -2 & 1 & 3 \\ 0 & 0 & 3 & 3 \end{array}\right] \to \left[\begin{array}{ccc|c} 1 & -2 & 0 & 2 \\ 0 & 0 & 1 & 1 \end{array}\right]$.
+Biến tự do $x_2 = t$, ta được $x_3 = 1$, $x_1 = 2 + 2t$. Vậy:
+$$x = (2, 0, 1) + t(2, 1, 0),\quad t \in \mathbb{R}.$$
+
+</details>
+
+**Bài tập 10 (vận dụng).** So sánh cấu trúc nghiệm của phương trình vi phân $y'' - y = 2$ với hệ $Ax = b$: cho biết một nghiệm riêng $y_p$ và nghiệm tổng quát của phương trình thuần nhất $y'' - y = 0$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Một nghiệm riêng hằng số là $y_p(t) = -2$. Phương trình thuần nhất $y'' - y = 0$ có nghiệm tổng quát $y_h(t) = c_1 e^t + c_2 e^{-t}$. Do tính tuyến tính của đạo hàm, nghiệm tổng quát của $y'' - y = 2$ là $y(t) = -2 + c_1 e^t + c_2 e^{-t}$, hoàn toàn tương tự cấu trúc $x = x_p + x_h$.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Chứng minh rằng một hệ có nghiệm $Ax = b$ có **nghiệm duy nhất** khi và chỉ khi hệ thuần nhất liên kết $Ax = 0$ chỉ có nghiệm tầm thường $x = 0$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Gọi $x_p$ là một nghiệm của $Ax = b$. Mọi nghiệm của $Ax = b$ đều có dạng $x_p + x_h$ với $x_h \in \operatorname{Nul} A$.
+- Nếu $\operatorname{Nul} A = \{0\}$, thì $x_p + x_h = x_p$ là nghiệm duy nhất.
+- Ngược lại, nếu $Ax = b$ có nghiệm duy nhất $x_p$, thì với mọi $x_h \in \operatorname{Nul} A$, $x_p + x_h$ cũng là nghiệm nên $x_p + x_h = x_p \implies x_h = 0$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

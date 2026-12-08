@@ -222,6 +222,65 @@ $N^2$ has a single 1 at position $(1, 3)$; $N^3 = 0$. Since $I$ commutes with $N
 
 </details>
 
+**Exercise 6 (basic).** Let $A = \begin{bmatrix} 1 & -2 & 3 \\ 0 & 4 & -1 \end{bmatrix}$ and $B = \begin{bmatrix} 2 & 1 \\ -1 & 0 \\ 3 & 2 \end{bmatrix}$. Compute $AB$ and $BA$ (if defined).
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+- $AB$ is $2 \times 2$: $AB = \begin{bmatrix} 13 & 7 \\ -7 & -2 \end{bmatrix}$.
+- $BA$ is $3 \times 3$: $BA = \begin{bmatrix} 2 & 0 & 5 \\ -1 & 2 & -3 \\ 3 & 2 & 7 \end{bmatrix}$.
+
+</details>
+
+**Exercise 7 (basic).** Compute the matrix-vector product $Ax$ for $A = \begin{bmatrix} 2 & 0 & -1 \\ 1 & 3 & 2 \\ -1 & 1 & 4 \end{bmatrix}$ and $x = \begin{bmatrix} 1 \\ -2 \\ 3 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+$Ax = 1\begin{bmatrix} 2 \\ 1 \\ -1 \end{bmatrix} - 2\begin{bmatrix} 0 \\ 3 \\ 1 \end{bmatrix} + 3\begin{bmatrix} -1 \\ 2 \\ 4 \end{bmatrix} = \begin{bmatrix} -1 \\ 1 \\ 9 \end{bmatrix}$.
+
+</details>
+
+**Exercise 8 (applied).** Let $A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$ and $B = \begin{bmatrix} 2 & -4 \\ -1 & 2 \end{bmatrix}$. Compute $AB$ and $BA$. What two properties of real numbers fail for matrix multiplication?
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+$AB = \begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix}$, whereas $BA = \begin{bmatrix} -6 & -12 \\ 3 & 6 \end{bmatrix} \ne 0$.
+(1) $AB = 0$ does not imply $A = 0$ or $B = 0$; (2) multiplication is not commutative ($AB \ne BA$).
+
+</details>
+
+**Exercise 9 (applied).** A square matrix $A$ with $A^2 = A$ is called idempotent. Check if $P = \begin{bmatrix} 1/2 & 1/2 \\ 1/2 & 1/2 \end{bmatrix}$ is idempotent, and find a $2 \times 2$ diagonal idempotent matrix other than $0$ and $I$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+- $P^2 = \begin{bmatrix} 1/2 & 1/2 \\ 1/2 & 1/2 \end{bmatrix} = P$, so $P$ is idempotent.
+- Diagonal example: $D = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$ (or $\begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix}$).
+
+</details>
+
+**Exercise 10 (applied).** The trace of an $n \times n$ matrix $A$ is $\operatorname{tr}(A) = \sum_{i=1}^n a_{ii}$. Prove that $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ for any $m \times n$ matrix $A$ and $n \times m$ matrix $B$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+$$\operatorname{tr}(AB) = \sum_{i=1}^m (AB)_{ii} = \sum_{i=1}^m \sum_{j=1}^n a_{ij} b_{ji} = \sum_{j=1}^n \sum_{i=1}^m b_{ji} a_{ij} = \sum_{j=1}^n (BA)_{jj} = \operatorname{tr}(BA).$$
+
+</details>
+
+**Exercise 11 (advanced).** For $A = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$, compute $A^2, A^3$, conjecture a formula for $A^k$ ($k \ge 1$), and prove it by induction.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+$A^2 = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}$, $A^3 = \begin{bmatrix} 1 & 3 \\ 0 & 1 \end{bmatrix}$; conjecture $A^k = \begin{bmatrix} 1 & k \\ 0 & 1 \end{bmatrix}$.
+Base case $k = 1$ holds. Assuming it holds for $k$:
+$$A^{k+1} = A^k A = \begin{bmatrix} 1 & k \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 1 & k + 1 \\ 0 & 1 \end{bmatrix}.$$
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

@@ -174,6 +174,65 @@ Khai triển (hoặc trừ hàng 1 khỏi hai hàng còn lại) cho định th�
 
 </details>
 
+**Bài tập 6 (cơ bản).** Tính định thức $\begin{vmatrix} 3 & 5 \\ -2 & 4 \end{vmatrix}$ và $\begin{vmatrix} 2 & 1 & 0 \\ -1 & 3 & 2 \\ 4 & 0 & 1 \end{vmatrix}$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+- $\begin{vmatrix} 3 & 5 \\ -2 & 4 \end{vmatrix} = 3(4) - 5(-2) = 22$.
+- $\begin{vmatrix} 2 & 1 & 0 \\ -1 & 3 & 2 \\ 4 & 0 & 1 \end{vmatrix} = 2(3 - 0) - 1(-1 - 8) + 0 = 6 + 9 = 15$.
+
+</details>
+
+**Bài tập 7 (cơ bản).** Tính diện tích hình bình hành tạo bởi hai vectơ $u = (3, 1)$ và $v = (-1, 4)$ trong $\mathbb{R}^2$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Diện tích bằng $\lvert \det([u\ v]) \rvert = \left\lvert \begin{vmatrix} 3 & -1 \\ 1 & 4 \end{vmatrix} \right\rvert = \lvert 12 - (-1) \rvert = 13$.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Tính thể tích hình hộp tạo bởi ba vectơ $u = (1, 2, 0)$, $v = (0, 1, 3)$, $w = (2, 0, 1)$ trong $\mathbb{R}^3$. Bộ $(u, v, w)$ mang định hướng thuận (bàn tay phải) hay nghịch?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+$$\det \begin{bmatrix} 1 & 0 & 2 \\ 2 & 1 & 0 \\ 0 & 3 & 1 \end{bmatrix} = 1(1 - 0) - 0 + 2(6 - 0) = 13.$$
+Thể tích là $13$, và vì $\det > 0$ nên $(u, v, w)$ mang định hướng thuận.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Tính diện tích tứ giác $ABCD$ trong mặt phẳng có các đỉnh theo thứ tự ngược chiều kim đồng hồ: $A(0, 0)$, $B(4, 0)$, $C(3, 3)$, $D(1, 2)$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Chia tứ giác thành hai tam giác $ABC$ và $ACD$ (hoặc dùng công thức dây giày):
+- $S_{\triangle ABC} = \tfrac12 \left\lvert \begin{vmatrix} 4 & 3 \\ 0 & 3 \end{vmatrix} \right\rvert = 6$.
+- $S_{\triangle ACD} = \tfrac12 \left\lvert \begin{vmatrix} 3 & 1 \\ 3 & 2 \end{vmatrix} \right\rvert = \tfrac12 \lvert 6 - 3 \rvert = 1.5$.
+Tổng diện tích là $6 + 1.5 = 7.5$.
+
+</details>
+
+**Bài tập 10 (vận dụng).** Trong đồ hoạ máy tính 2D, để kiểm tra điểm $P = (x, y)$ nằm bên trái hay bên phải tia có hướng từ $A(1, 1)$ đến $B(4, 3)$, ta xét dấu của $\det([B - A\ \ P - A])$. Điểm $P = (2, 3)$ nằm bên nào?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+$B - A = (3, 2)$ và $P - A = (1, 2)$. Định thức là $\begin{vmatrix} 3 & 1 \\ 2 & 2 \end{vmatrix} = 6 - 2 = 4 > 0$. Vì định thức dương (góc quay ngược chiều kim đồng hồ từ $\vec{AB}$ đến $\vec{AP}$), điểm $P$ nằm **bên trái** tia $AB$.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Cho ma trận biến đổi tuyến tính $A$ cỡ $2 \times 2$ có $\det A = -3$. Một đa giác phẳng có diện tích $10$ qua phép biến đổi $x \mapsto Ax$ sẽ có diện tích mới là bao nhiêu, và hướng (chiều kim đồng hồ / ngược chiều kim đồng hồ) của các đỉnh thay đổi thế nào?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Diện tích được nhân với $\lvert \det A \rvert = 3$, nên diện tích mới là $10 \times 3 = 30$. Vì $\det A < 0$, phép biến đổi đảo ngược định hướng (đỉnh đi ngược chiều kim đồng hồ sẽ chuyển thành thuận chiều kim đồng hồ).
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

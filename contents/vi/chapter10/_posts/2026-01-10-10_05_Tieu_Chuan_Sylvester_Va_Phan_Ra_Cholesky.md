@@ -150,6 +150,64 @@ Với $L$ của Bài tập 3: `x = mu[:, None] + L @ z`, `z` là mảng chuẩn 
 
 </details>
 
+**Bài tập 6.** Dùng tiêu chuẩn Sylvester kiểm tra ma trận $A = \begin{bmatrix} 3 & 1 & 0 \\ 1 & 3 & 1 \\ 0 & 1 & 3 \end{bmatrix}$ có xác định dương không.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Các định thức con chính đầu: $D_1 = 3 > 0$, $D_2 = 9 - 1 = 8 > 0$, $D_3 = 3 \cdot 8 - 1 \cdot 3 = 21 > 0$. Cả ba đều dương nên $A$ xác định dương.
+
+</details>
+
+**Bài tập 7.** Tính phân rã Cholesky $A = LL^T$ của $A = \begin{bmatrix} 9 & 6 & -3 \\ 6 & 5 & -4 \\ -3 & -4 & 14 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+- Cột 1: $l_{11} = \sqrt{9} = 3$, $l_{21} = 6/3 = 2$, $l_{31} = -3/3 = -1$.
+- Cột 2: $l_{22} = \sqrt{5 - 2^2} = 1$, $l_{32} = (-4 - 2(-1))/1 = -2$.
+- Cột 3: $l_{33} = \sqrt{14 - (-1)^2 - (-2)^2} = \sqrt{9} = 3$.
+Vậy $L = \begin{bmatrix} 3 & 0 & 0 \\ 2 & 1 & 0 \\ -1 & -2 & 3 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 8.** Dùng phân rã Cholesky ở Bài tập 7 để giải hệ phương trình $Ax = \begin{bmatrix} 18 \\ 12 \\ 3 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Giải $Ly = (18, 12, 3)^T$ bằng thế xuôi: $3y_1 = 18 \implies y_1 = 6$; $2(6) + y_2 = 12 \implies y_2 = 0$; $-6 - 2(0) + 3y_3 = 3 \implies y_3 = 3$.
+Giải $L^T x = (6, 0, 3)^T$ bằng thế ngược: $3x_3 = 3 \implies x_3 = 1$; $x_2 - 2(1) = 0 \implies x_2 = 2$; $3x_1 + 2(2) - 1 = 6 \implies x_1 = 1$. Vậy $x = (1, 2, 1)^T$.
+
+</details>
+
+**Bài tập 9.** Dùng tiêu chuẩn Sylvester tìm tất cả giá trị thực của $a$ để ma trận $A = \begin{bmatrix} 1 & 2 & 0 \\ 2 & a & 1 \\ 0 & 1 & 1 \end{bmatrix}$ xác định dương.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$D_1 = 1 > 0$; $D_2 = a - 4 > 0 \iff a > 4$; $D_3 = \det A = 1(a - 1) - 2(2) = a - 5 > 0 \iff a > 5$. Kết hợp lại: $a > 5$.
+
+</details>
+
+**Bài tập 10.** Cho một ví dụ ma trận đối xứng $2 \times 2$ có $D_1 \ge 0$ và $D_2 \ge 0$ (thậm chí $D_1 = D_2 = 0$), nhưng **không** nửa xác định dương. Giải thích vì sao tiêu chuẩn Sylvester đòi hỏi bất đẳng thức ngặt $> 0$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Xét $A = \begin{bmatrix} 0 & 0 \\ 0 & -1 \end{bmatrix}$. Ta có $D_1 = 0 \ge 0$ và $D_2 = \det A = 0 \ge 0$, nhưng $e_2^T A e_2 = -1 < 0$ nên $A$ không nửa xác định dương. Khi $D_1 = 0$, ta không thể khử biến đầu theo phép chia Cholesky, nên các định thức con chính đầu không còn kiểm soát được dấu ở các góc dưới phải (cần kiểm tra *mọi* định thức con chính, không chỉ các con chính đầu).
+
+</details>
+
+**Bài tập 11 (nâng cao).** Cho $A = LL^T$ là phân rã Cholesky của ma trận đối xứng xác định dương $A$. Chứng minh $\det A = \prod_{i=1}^n l_{ii}^2$ và $\operatorname{tr} A = \sum_{i \ge j} l_{ij}^2$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vì $L$ tam giác dưới, $\det L = \prod_{i=1}^n l_{ii}$, nên $\det A = (\det L)(\det L^T) = \prod_{i=1}^n l_{ii}^2$. Mặt khác phần tử đường chéo thứ $i$ của $A = LL^T$ là $(LL^T)_{ii} = \sum_{j=1}^i l_{ij}^2$, suy ra $\operatorname{tr} A = \sum_{i=1}^n \sum_{j=1}^i l_{ij}^2 = \sum_{i \ge j} l_{ij}^2$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

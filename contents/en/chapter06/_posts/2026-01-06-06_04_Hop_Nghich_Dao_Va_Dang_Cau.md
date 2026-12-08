@@ -143,6 +143,60 @@ $S \circ T = \operatorname{id}$ makes $T$ one-to-one, so (equal dimensions) $T$ 
 
 </details>
 
+**Exercise 6 (basic).** Let $T(x, y) = (3x - 2y,\; 4x - 3y)$. Determine whether $T$ is invertible, and if so, find $T^{-1}(u, v)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The matrix $A = \begin{bmatrix} 3 & -2 \\ 4 & -3 \end{bmatrix}$ has $\det A = -9 + 8 = -1 \ne 0$, so $T$ is invertible. Moreover, $A^{-1} = \begin{bmatrix} 3 & -2 \\ 4 & -3 \end{bmatrix} = A$, so $T^{-1}(u, v) = (3u - 2v,\ 4u - 3v)$.
+
+</details>
+
+**Exercise 7 (basic).** Let $T(x, y) = (2x, x + y)$ and $S(x, y) = (x - y, 3y)$. Compute $(S \circ T)(x, y)$ and $(T \circ S)(x, y)$ to verify that composition is not commutative.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$(S \circ T)(x, y) = S(2x, x + y) = (x - y,\ 3x + 3y)$, whereas $(T \circ S)(x, y) = T(x - y, 3y) = (2x - 2y,\ x + 2y)$. The two maps differ.
+
+</details>
+
+**Exercise 8 (applied).** Is $T : P_2 \to \mathbb{R}^3$ given by $T(p) = (p(-1),\, p(0),\, p(1))$ an isomorphism? If so, find $T^{-1}(2, 1, 4)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+If $T(p) = (0, 0, 0)$, then $p$ has degree $\le 2$ with $3$ distinct roots $-1, 0, 1$, forcing $p = 0$. Since $\dim P_2 = \dim \mathbb{R}^3 = 3$, injectivity implies $T$ is an isomorphism. Writing $p(x) = a + bx + cx^2$, $p(0) = 1 \implies a = 1$, and $a - b + c = 2$, $a + b + c = 4$ give $b = 1, c = 2$. Thus $T^{-1}(2, 1, 4) = 1 + x + 2x^2$.
+
+</details>
+
+**Exercise 9 (applied).** In an undoable graphics editor, an object undergoes a horizontal shear $H(x, y) = (x + 2y, y)$ followed by a scaling $S(x, y) = (3x, \tfrac{1}{2}y)$. Find the matrix of the undo operation $(S \circ H)^{-1}$ and verify it equals $H^{-1} S^{-1}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$S H = \begin{bmatrix} 3 & 0 \\ 0 & 1/2 \end{bmatrix} \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 3 & 6 \\ 0 & 1/2 \end{bmatrix}$, whose inverse is $\begin{bmatrix} 1/3 & -4 \\ 0 & 2 \end{bmatrix}$. Also $H^{-1}S^{-1} = \begin{bmatrix} 1 & -2 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 1/3 & 0 \\ 0 & 2 \end{bmatrix} = \begin{bmatrix} 1/3 & -4 \\ 0 & 2 \end{bmatrix}$.
+
+</details>
+
+**Exercise 10 (applied).** Prove that $M_{2 \times 3}$ is isomorphic to $P_5$ by constructing an explicit isomorphism $T : M_{2 \times 3} \to P_5$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Define $T\left(\begin{bmatrix} a_0 & a_1 & a_2 \\ a_3 & a_4 & a_5 \end{bmatrix}\right) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 + a_4 x^4 + a_5 x^5$. This map is linear and bijective (every polynomial of degree $\le 5$ uniquely determines the $6$ matrix entries), hence an isomorphism.
+
+</details>
+
+**Exercise 11 (advanced).** Let $T : V \to W$ be an isomorphism of vector spaces. Prove that $T$ maps any basis $\{v_1, \dots, v_n\}$ of $V$ to a basis $\{T(v_1), \dots, T(v_n)\}$ of $W$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+If $\sum c_i T(v_i) = \mathbf{0}$, then $T(\sum c_i v_i) = \mathbf{0}$; injectivity gives $\sum c_i v_i = \mathbf{0}$, so every $c_i = 0$ (linear independence). For any $w \in W$, surjectivity gives $v = \sum d_i v_i \in V$ with $T(v) = w$, so $w = \sum d_i T(v_i)$ (spanning). Thus the image is a basis of $W$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

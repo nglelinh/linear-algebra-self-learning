@@ -127,6 +127,65 @@ Ma trận suy biến có hạng $\le n - 1$. Theo Định lý 1 với $k = n - 1
 
 </details>
 
+**Bài tập 5.** Cho $A = U\Sigma V^T$ với $U = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$, $\Sigma = \begin{bmatrix} 5 & 0 & 0 \\ 0 & 2 & 0 \end{bmatrix}$, $V^T = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}$. Tính xấp xỉ hạng $1$ tốt nhất $A_1$, cùng sai số $\|A - A_1\|_2$ và $\|A - A_1\|_F$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$A_1 = \sigma_1 u_1 v_1^T = 5 \cdot \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ 1 \end{bmatrix}\begin{bmatrix} 1 & 0 & 0 \end{bmatrix} = \frac{5}{\sqrt{2}}\begin{bmatrix} 1 & 0 & 0 \\ 1 & 0 & 0 \end{bmatrix}$. Theo định lý Eckart–Young, $\|A - A_1\|_2 = \sigma_2 = 2$ và $\|A - A_1\|_F = \sigma_2 = 2$.
+
+</details>
+
+**Bài tập 6.** Một ảnh xám cỡ $2000 \times 1500$ được xấp xỉ bằng $A_k$. Tìm giá trị $k$ nguyên lớn nhất sao cho số lượng phần tử cần lưu $k(m + n + 1)$ nhỏ hơn nghiêm ngặt $20\%$ số phần tử của ảnh gốc.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Tổng số phần tử gốc là $2000 \times 1500 = 3\,000\,000$, nên $20\%$ là $600\,000$. Mỗi hạng $1$ cần $2000 + 1500 + 1 = 3501$ số. Ta cần $3501 k < 600\,000 \implies k < 171{,}38$. Vậy $k$ lớn nhất là $k = 171$.
+
+</details>
+
+**Bài tập 7.** Một ma trận $A$ có các giá trị kỳ dị $8, 4, 2, 1$. Tính sai số tương đối theo chuẩn phổ $\|A - A_k\|_2 / \|A\|_2$ và theo chuẩn Frobenius $\|A - A_k\|_F / \|A\|_F$ với $k = 1, 2, 3$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Ta có $\|A\|_2 = 8$ và $\|A\|_F^2 = 64 + 16 + 4 + 1 = 85$.
+- $k = 1$: chuẩn phổ $4/8 = 0{,}50$; chuẩn Frobenius $\sqrt{21/85} \approx 0{,}497$.
+- $k = 2$: chuẩn phổ $2/8 = 0{,}25$; chuẩn Frobenius $\sqrt{5/85} = \frac{1}{\sqrt{17}} \approx 0{,}243$.
+- $k = 3$: chuẩn phổ $1/8 = 0{,}125$; chuẩn Frobenius $\sqrt{1/85} \approx 0{,}108$.
+
+</details>
+
+**Bài tập 8.** Trong một hệ gợi ý, ma trận đánh giá người dùng–sản phẩm cỡ $5000 \times 1000$ được xấp xỉ bằng mô hình hạng $k = 20$ dạng $UV^T$ ($U$ cỡ $5000 \times 20$, $V$ cỡ $1000 \times 20$). So sánh số tham số cần lưu với ma trận đầy đủ.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Ma trận đầy đủ có $5000 \times 1000 = 5\,000\,000$ phần tử. Mô hình hạng $20$ chỉ lưu $20(5000 + 1000) = 120\,000$ tham số, tức chỉ bằng $120\,000 / 5\,000\,000 = 2{,}4\%$ (nén hơn $41$ lần).
+
+</details>
+
+**Bài tập 9.** Giải thích vì sao với mọi $k \ge 1$, xấp xỉ $A_k = \sum_{i=1}^k \sigma_i u_i v_i^T$ có cùng chuẩn phổ $\|A_k\|_2 = \sigma_1$ như $A$, và trên không gian hàng của nó thì tỷ số $\sigma_1 / \sigma_k$ đo độ ổn định số (số điều kiện cắt cụt).
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vì $A_k$ có các giá trị kỳ dị khác $0$ là $\sigma_1 \ge \dots \ge \sigma_k > 0$, nên $\|A_k\|_2 = \sigma_1 = \|A\|_2$. Trên không gian hàng $\operatorname{span}\{v_1, \dots, v_k\}$, phép biến đổi $A_k$ co giãn tối đa $\sigma_1$ và tối thiểu $\sigma_k$, nên số điều kiện hiệu dụng là $\sigma_1 / \sigma_k$ (nhỏ hơn nhiều so với $\sigma_1 / \sigma_r$ khi bỏ đi các giá trị kỳ dị nhiễu rất nhỏ).
+
+</details>
+
+**Bài tập 10 (nâng cao).** Cho $B$ là một ma trận cỡ $m \times n$ bất kỳ có $\operatorname{rank}(B) \le k < r$. Trình bày chứng minh cho bất đẳng thức Eckart–Young theo chuẩn phổ: $\|A - B\|_2 \ge \sigma_{k+1}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vì $\operatorname{rank}(B) \le k$, không gian nghiệm $\operatorname{Null}(B) \subset \mathbb{R}^n$ có số chiều $\dim \operatorname{Null}(B) \ge n - k$. Xét không gian con $W = \operatorname{span}\{v_1, \dots, v_{k+1}\}$ có số chiều $k + 1$. Vì $(n - k) + (k + 1) = n + 1 > n$, giao $\operatorname{Null}(B) \cap W$ chứa ít nhất một vectơ đơn vị $x$ ($\|x\|_2 = 1$). Khi đó $Bx = 0$ và $x = \sum_{i=1}^{k+1} c_i v_i$ với $\sum c_i^2 = 1$, nên
+$$\|(A - B)x\|_2^2 = \|Ax\|_2^2 = \sum_{i=1}^{k+1} \sigma_i^2 c_i^2 \ge \sigma_{k+1}^2 \sum_{i=1}^{k+1} c_i^2 = \sigma_{k+1}^2.$$
+Do đó $\|A - B\|_2 \ge \|(A - B)x\|_2 \ge \sigma_{k+1}$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

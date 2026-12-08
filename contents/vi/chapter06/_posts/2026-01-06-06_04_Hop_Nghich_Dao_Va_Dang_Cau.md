@@ -143,6 +143,60 @@ $S \circ T = \operatorname{id}$ cho $T$ đơn ánh, nên (cùng số chiều) $T
 
 </details>
 
+**Bài tập 6 (cơ bản).** Cho $T(x, y) = (3x - 2y,\; 4x - 3y)$. Kiểm tra $T$ có khả nghịch không và tìm $T^{-1}(u, v)$ nếu có.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Ma trận $A = \begin{bmatrix} 3 & -2 \\ 4 & -3 \end{bmatrix}$ có $\det A = -9 + 8 = -1 \ne 0$, nên khả nghịch. $A^{-1} = -\begin{bmatrix} -3 & 2 \\ -4 & 3 \end{bmatrix} = \begin{bmatrix} 3 & -2 \\ 4 & -3 \end{bmatrix} = A$. Vậy $T^{-1}(u, v) = (3u - 2v,\ 4u - 3v)$ (chính là $T$).
+
+</details>
+
+**Bài tập 7 (cơ bản).** Cho $T(x, y) = (2x, x + y)$ và $S(x, y) = (x - y, 3y)$. Tính $(S \circ T)(x, y)$ và $(T \circ S)(x, y)$ để kiểm chứng phép hợp không giao hoán.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$(S \circ T)(x, y) = S(2x, x + y) = (x - y,\ 3x + 3y)$. $(T \circ S)(x, y) = T(x - y, 3y) = (2x - 2y,\ x + 2y)$. Hai ánh xạ khác nhau.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Ánh xạ $T : P_2 \to \mathbb{R}^3$ cho bởi $T(p) = (p(-1),\, p(0),\, p(1))$ có phải là đẳng cấu không? Nếu có, hãy tìm $T^{-1}(2, 1, 4)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Nếu $T(p) = (0, 0, 0)$ thì đa thức bậc $\le 2$ có $3$ nghiệm phân biệt $-1, 0, 1$, suy ra $p = 0$. Vì $\dim P_2 = \dim \mathbb{R}^3 = 3$, đơn ánh suy ra đẳng cấu. Giải $p(x) = a + bx + cx^2$ với $p(0) = 1 \implies a = 1$; $a - b + c = 2$ và $a + b + c = 4$ cho $b = 1, c = 2$. Vậy $T^{-1}(2, 1, 4) = 1 + x + 2x^2$.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Trong trình chỉnh sửa đồ hoạ có tính năng hoàn tác (undo), một đối tượng chịu phép trượt ngang $H(x, y) = (x + 2y, y)$ rồi co giãn $S(x, y) = (3x, \tfrac{1}{2}y)$. Tìm ma trận của thao tác hoàn tác $(S \circ H)^{-1}$ và kiểm tra nó bằng $H^{-1} S^{-1}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$S H = \begin{bmatrix} 3 & 0 \\ 0 & 1/2 \end{bmatrix} \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 3 & 6 \\ 0 & 1/2 \end{bmatrix}$, nghịch đảo là $\begin{bmatrix} 1/3 & -4 \\ 0 & 2 \end{bmatrix}$. Kiểm tra: $H^{-1}S^{-1} = \begin{bmatrix} 1 & -2 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 1/3 & 0 \\ 0 & 2 \end{bmatrix} = \begin{bmatrix} 1/3 & -4 \\ 0 & 2 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 10 (vận dụng).** Chứng minh $M_{2 \times 3}$ đẳng cấu với $P_5$ bằng cách chỉ ra một đẳng cấu tường minh $T : M_{2 \times 3} \to P_5$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Đặt $T\left(\begin{bmatrix} a_0 & a_1 & a_2 \\ a_3 & a_4 & a_5 \end{bmatrix}\right) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 + a_4 x^4 + a_5 x^5$. Đây là ánh xạ tuyến tính song ánh (mỗi đa thức bậc $\le 5$ xác định duy nhất $6$ hệ số của ma trận), nên là đẳng cấu.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Cho $T : V \to W$ là một đẳng cấu giữa hai không gian vectơ. Chứng minh $T$ biến mọi cơ sở $\{v_1, \dots, v_n\}$ của $V$ thành một cơ sở $\{T(v_1), \dots, T(v_n)\}$ của $W$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Nếu $\sum c_i T(v_i) = \mathbf{0}$ thì $T(\sum c_i v_i) = \mathbf{0}$; vì $T$ đơn ánh nên $\sum c_i v_i = \mathbf{0}$, suy ra mọi $c_i = 0$ (độc lập tuyến tính). Với mọi $w \in W$, vì $T$ toàn ánh nên có $v = \sum d_i v_i \in V$ sao cho $T(v) = w$, tức $w = \sum d_i T(v_i)$ (tập sinh). Vậy ảnh là cơ sở của $W$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

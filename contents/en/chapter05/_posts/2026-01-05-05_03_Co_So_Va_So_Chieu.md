@@ -169,6 +169,60 @@ Take a basis $z_1, \dots, z_k$ of $U \cap W$, extend it to bases $z, u_1, \dots,
 
 </details>
 
+**Exercise 6 (basic).** Do $v_1 = (1, 2, -1)$, $v_2 = (2, 5, 0)$, and $v_3 = (0, 1, 2)$ form a basis of $\mathbb{R}^3$?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+No. Row-reducing $[v_1\ v_2\ v_3] = \begin{bmatrix} 1 & 2 & 0 \\ 2 & 5 & 1 \\ -1 & 0 & 2 \end{bmatrix}$ produces proportional rows $(0, 1, 1)$ and $(0, 2, 2)$, so the determinant is $0$ and the vectors are linearly dependent ($2v_1 - v_2 + v_3 = 0$).
+
+</details>
+
+**Exercise 7 (basic).** Find a basis and the dimension of $W = \operatorname{span}\{(1, 1, 0, 1), (2, 0, 1, -1), (0, 2, -1, 3), (1, -1, 1, -2)\}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Note that $v_3 = 2v_1 - v_2$ and $v_4 = v_2 - v_1$, while $v_1, v_2$ are clearly not proportional. Thus $\dim W = 2$, and $\{(1, 1, 0, 1), (2, 0, 1, -1)\}$ is a basis.
+
+</details>
+
+**Exercise 8 (applied).** Extend the linearly independent set $\{(1, 1, 0, 0), (0, 1, 1, 0)\}$ to a basis of $\mathbb{R}^4$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Adjoin $e_3 = (0, 0, 1, 0)$ and $e_4 = (0, 0, 0, 1)$. The matrix $\begin{bmatrix} 1 & 0 & 0 & 0 \\ 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}$ is lower triangular with $1$'s on the diagonal, so the four vectors are linearly independent and form a basis of $\mathbb{R}^4$.
+
+</details>
+
+**Exercise 9 (applied).** Find the dimension and a basis of the subspace $W = \{A \in M_{2 \times 2} : \operatorname{tr}(A) = 0 \text{ and } A = A^T\}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Writing $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$, symmetry gives $b = c$ and $\operatorname{tr}(A) = 0$ gives $d = -a$. Thus $A = a\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix} + b\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$, so $\dim W = 2$ with basis $\left\{\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}, \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}\right\}$.
+
+</details>
+
+**Exercise 10 (applied).** A 4-joint robot arm has small joint displacements $(\Delta\theta_1, \Delta\theta_2, \Delta\theta_3, \Delta\theta_4) \in \mathbb{R}^4$. Requiring the end-effector to stay on a fixed line imposes $2$ independent linear constraints on the $\Delta\theta_i$. How many degrees of freedom remain? Explain using dimension.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The admissible displacements form the null space of a $2 \times 4$ matrix of rank $2$, which has dimension $4 - 2 = 2$. Hence the robot retains $2$ degrees of freedom.
+
+</details>
+
+**Exercise 11 (advanced).** Let $\dim V = n$ and let $U, W$ be subspaces of $V$ with $\dim U + \dim W > n$. Prove that $U \cap W \ne \{\mathbf{0}\}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Since $U + W \subseteq V$, $\dim(U + W) \le n$. By Exercise 4, $\dim(U \cap W) = \dim U + \dim W - \dim(U + W) \ge \dim U + \dim W - n > 0$. Because its dimension is positive, $U \cap W$ contains a nonzero vector.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

@@ -144,6 +144,60 @@ $P_{D \leftarrow C} P_{C \leftarrow B} [v]_B = P_{D \leftarrow C} [v]_C = [v]_D$
 
 </details>
 
+**Exercise 6 (basic).** In $\mathbb{R}^2$, let $B = \{(1, 2), (3, 5)\}$. Find the coordinate vector $[v]_B$ of $v = (4, 7)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Solving $c_1(1, 2) + c_2(3, 5) = (4, 7)$ gives $c_1 + 3c_2 = 4$ and $2c_1 + 5c_2 = 7$, so $c_2 = 1$ and $c_1 = 1$. Hence $[v]_B = (1, 1)$.
+
+</details>
+
+**Exercise 7 (basic).** Let $B = \{(1, 0, 1), (0, 1, 1), (1, 1, 0)\}$ in $\mathbb{R}^3$, and let $E$ be the standard basis. Write $P_{E \leftarrow B}$ and $P_{B \leftarrow E}$, then compute $[(2, 4, 2)]_B$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$P_{E \leftarrow B} = \begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 1 & 1 & 0 \end{bmatrix}$ and its inverse is $P_{B \leftarrow E} = \frac{1}{2}\begin{bmatrix} 1 & -1 & 1 \\ -1 & 1 & 1 \\ 1 & 1 & -1 \end{bmatrix}$. Multiplying by $(2, 4, 2)$ gives $[(2, 4, 2)]_B = (0, 2, 2)$.
+
+</details>
+
+**Exercise 8 (applied).** In $P_2$, let $B = \{1, 1 + t, 1 + t + t^2\}$ and $C = \{1, t, t^2\}$. Find $P_{C \leftarrow B}$, $P_{B \leftarrow C}$, and $[3 - t + 2t^2]_B$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$P_{C \leftarrow B} = \begin{bmatrix} 1 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{bmatrix}$, so $P_{B \leftarrow C} = \begin{bmatrix} 1 & -1 & 0 \\ 0 & 1 & -1 \\ 0 & 0 & 1 \end{bmatrix}$. Since $[p]_C = (3, -1, 2)$, we get $[p]_B = P_{B \leftarrow C}[p]_C = (4, -3, 2)$. Check: $4(1) - 3(1 + t) + 2(1 + t + t^2) = 3 - t + 2t^2$.
+
+</details>
+
+**Exercise 9 (applied).** A planar robot's body frame $B$ has forward axis $b_1 = (\tfrac{3}{5}, \tfrac{4}{5})$ and left axis $b_2 = (-\tfrac{4}{5}, \tfrac{3}{5})$. An obstacle sits at world coordinates $p = (5, 5)$. Find $[p]_B$ to determine how far ahead and to the left the obstacle is from the robot's viewpoint.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$P_{E \leftarrow B} = \begin{bmatrix} 3/5 & -4/5 \\ 4/5 & 3/5 \end{bmatrix}$ is orthogonal, so $P_{B \leftarrow E} = P_{E \leftarrow B}^T = \begin{bmatrix} 3/5 & 4/5 \\ -4/5 & 3/5 \end{bmatrix}$. Hence $[p]_B = (7, -1)$: the obstacle is $7$ units ahead and $1$ unit to the right.
+
+</details>
+
+**Exercise 10 (applied).** Suppose the change-of-basis matrix between $B = \{b_1, b_2\}$ and $C = \{c_1, c_2\}$ is $P_{C \leftarrow B} = \begin{bmatrix} 2 & 1 \\ -1 & 3 \end{bmatrix}$. Express $b_1, b_2$ in terms of $c_1, c_2$, and find $[v]_B$ given $[v]_C = (1, 5)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The columns of $P_{C \leftarrow B}$ are $[b_1]_C$ and $[b_2]_C$, so $b_1 = 2c_1 - c_2$ and $b_2 = c_1 + 3c_2$. Inverting gives $P_{B \leftarrow C} = \frac{1}{7}\begin{bmatrix} 3 & -1 \\ 1 & 2 \end{bmatrix}$, so $[v]_B = (-\tfrac{2}{7}, \tfrac{11}{7})$.
+
+</details>
+
+**Exercise 11 (advanced).** Prove that for any two bases $B, C$ of an $n$-dimensional vector space $V$, the change-of-basis matrix $P_{C \leftarrow B}$ is invertible and $(P_{C \leftarrow B})^{-1} = P_{B \leftarrow C}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+For every $v \in V$, $[v]_B = P_{B \leftarrow C} [v]_C = P_{B \leftarrow C} P_{C \leftarrow B} [v]_B$. Since $[v]_B$ ranges over all of $\mathbb{R}^n$, we must have $P_{B \leftarrow C} P_{C \leftarrow B} = I_n$. Similarly $P_{C \leftarrow B} P_{B \leftarrow C} = I_n$, so $(P_{C \leftarrow B})^{-1} = P_{B \leftarrow C}$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

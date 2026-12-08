@@ -142,6 +142,67 @@ Hint: `U, s, Vt = np.linalg.svd(R_filled, full_matrices=False)`; `Rk = U[:, :k] 
 
 </details>
 
+**Exercise 5.** Given the user matrix $U = \begin{bmatrix} 2 & 1 \\ 0 & 3 \\ 1 & 2 \end{bmatrix}$ and item matrix $V = \begin{bmatrix} 1 & 0 \\ 2 & 1 \\ 0 & 2 \end{bmatrix}$, compute the predicted rating matrix $\hat{R} = UV^T$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$$\hat{R} = \begin{bmatrix} 2 & 1 \\ 0 & 3 \\ 1 & 2 \end{bmatrix}\begin{bmatrix} 1 & 2 & 0 \\ 0 & 1 & 2 \end{bmatrix} = \begin{bmatrix} 2 & 5 & 2 \\ 0 & 3 & 6 \\ 1 & 4 & 4 \end{bmatrix}.$$
+
+</details>
+
+**Exercise 6.** In a $10{,}000 \times 2{,}000$ rating matrix, only $1\%$ of entries are observed ($200{,}000$ ratings). If we fit a rank-$k = 15$ factorization $\hat{R} = UV^T$, how many total parameters are in $U$ and $V$, and what is the ratio of observed ratings per parameter?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$U$ has $10{,}000 \times 15 = 150{,}000$ parameters and $V$ has $2{,}000 \times 15 = 30{,}000$ parameters, totaling $180{,}000$ parameters. The ratio is $200{,}000 / 180{,}000 \approx 1.11$ observations per parameter (close to overfitting, which is why $\lambda > 0$ regularization is essential).
+
+</details>
+
+**Exercise 7.** Suppose user $i$ rated only items $1$ and $2$ with item feature matrix $V_i = \begin{bmatrix} 2 & 0 \\ 0 & 1 \end{bmatrix}$, ratings $r_i = \begin{bmatrix} 4 \\ 3 \end{bmatrix}$, and regularization $\lambda = 1$. Solve the ALS normal equation $(V_i^T V_i + \lambda I)u_i = V_i^T r_i$ for $u_i$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$V_i^T V_i + I = \begin{bmatrix} 4 & 0 \\ 0 & 1 \end{bmatrix} + \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 5 & 0 \\ 0 & 2 \end{bmatrix}$, and $V_i^T r_i = \begin{bmatrix} 8 \\ 3 \end{bmatrix}$. Hence $u_i = \left(\frac{8}{5},\, \frac{3}{2}\right)^T = (1.6,\, 1.5)^T$.
+
+</details>
+
+**Exercise 8.** Compare $u_i$ from Exercise 7 ($\lambda = 1$) with the unregularized solution ($\lambda = 0$). Which coordinate shrinks proportionally more, and why?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+With $\lambda = 0$, $(V_i^T V_i)u_i = V_i^T r_i$ gives $u_i = (2, 3)^T$. With $\lambda = 1$:
+- The first coordinate shrinks from $2$ to $1.6$ (retaining $80\% = \frac{4}{4+1}$).
+- The second coordinate shrinks from $3$ to $1.5$ (retaining $50\% = \frac{1}{1+1}$).
+The second coordinate shrinks more because the evidence along that axis is weaker ($1$ vs. $4$ in $V_i^T V_i$), so regularization pulls under-observed directions toward $0$ more strongly.
+
+</details>
+
+**Exercise 9.** Suppose a brand-new item $j$ is added to the catalog with zero ratings (the *cold-start* problem). What does the regularized ALS update $(U_j^T U_j + \lambda I)v_j = U_j^T r_{\cdot j}$ produce for $v_j$ when $\lambda > 0$?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+With no ratings, $U_j$ and $r_{\cdot j}$ are empty, so $U_j^T U_j = 0$ and $U_j^T r_{\cdot j} = 0$. The equation becomes $\lambda I v_j = 0 \implies v_j = 0$, so predictions default to $0$ (or to the global baseline bias if bias terms are included).
+
+</details>
+
+**Exercise 10 (advanced).** Compute the gradient with respect to $u_i$ of the regularized objective
+$$J(u_i) = \frac{1}{2}\|V_i u_i - r_i\|_2^2 + \frac{\lambda}{2}\|u_i\|_2^2,$$
+set $\nabla_{u_i} J = 0$ to derive $(V_i^T V_i + \lambda I)u_i = V_i^T r_i$, and explain why the system matrix is always positive definite for any $\lambda > 0$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Expanding $J(u_i) = \frac{1}{2}(u_i^T V_i^T V_i u_i - 2 r_i^T V_i u_i + r_i^T r_i) + \frac{\lambda}{2}u_i^T u_i$ and differentiating gives
+$$\nabla_{u_i} J = V_i^T V_i u_i - V_i^T r_i + \lambda u_i = (V_i^T V_i + \lambda I)u_i - V_i^T r_i = 0.$$
+For any $x \ne 0$ and $\lambda > 0$, $x^T(V_i^T V_i + \lambda I)x = \|V_i x\|_2^2 + \lambda \|x\|_2^2 > 0$, so the matrix is always symmetric positive definite and the solution is unique.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

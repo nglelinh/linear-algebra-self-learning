@@ -126,6 +126,66 @@ $\lVert x - y \rVert^2 = \lVert x \rVert^2 - 2x^Ty + \lVert y \rVert^2 = 2 - 2x^
 
 </details>
 
+**Bài tập 5.** Cho ma trận dữ liệu $X = \begin{bmatrix} 1 & 2 & 0 \\ 2 & 4 & 0 \\ 0 & 1 & 1 \end{bmatrix}$. Tính ma trận Gram $K = XX^T$ và ma trận tương đồng cosin $S = \hat{X}\hat{X}^T$. Cặp mẫu nào giống nhau nhất theo cosin?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$$K = XX^T = \begin{bmatrix} 5 & 10 & 2 \\ 10 & 20 & 4 \\ 2 & 4 & 2 \end{bmatrix}.$$
+Chuẩn các hàng lần lượt là $\sqrt{5}, 2\sqrt{5}, \sqrt{2}$, nên
+$$S = \begin{bmatrix} 1 & 1 & 2/\sqrt{10} \\ 1 & 1 & 2/\sqrt{10} \\ 2/\sqrt{10} & 2/\sqrt{10} & 1 \end{bmatrix}.$$
+Hai mẫu $1$ và $2$ giống nhau hoàn toàn theo hướng ($S_{12} = 1$) vì hàng $2$ gấp đôi hàng $1$.
+
+</details>
+
+**Bài tập 6.** Tính độ tương đồng cosin và khoảng cách Euclid giữa $x = (3, 4)$ và $y = (6, 8)$, rồi so sánh với $z = (4, -3)$. Giải thích vì sao $\cos(x, y) = 1$ dù $\|x - y\|_2 = 5$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+- $\cos(x, y) = \frac{18 + 32}{5 \cdot 10} = 1$, còn $\|x - y\|_2 = \|(3, 4)\|_2 = 5$.
+- $\cos(x, z) = \frac{12 - 12}{5 \cdot 5} = 0$, còn $\|x - z\|_2 = \|(-1, 7)\|_2 = \sqrt{50} = 5\sqrt{2}$.
+Độ tương đồng cosin chỉ đo góc giữa hai vectơ nên không đổi khi nhân vectơ với hằng số dương, còn khoảng cách Euclid phụ thuộc cả vào độ dài.
+
+</details>
+
+**Bài tập 7.** Dùng ma trận Gram $K = XX^T$ ở Bài tập 5 để tính $\|x_1 - x_3\|_2^2$ và $\|x_2 - x_3\|_2^2$ theo công thức $K_{ii} - 2K_{ij} + K_{jj}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+- $\|x_1 - x_3\|_2^2 = K_{11} - 2K_{13} + K_{33} = 5 - 2(2) + 2 = 3$.
+- $\|x_2 - x_3\|_2^2 = K_{22} - 2K_{23} + K_{33} = 20 - 2(4) + 2 = 14$.
+
+</details>
+
+**Bài tập 8.** Có ba tài liệu đã chuẩn hoá trong cơ sở dữ liệu: $\hat{e}_1 = (1, 0, 0)$, $\hat{e}_2 = (\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}, 0)$, $\hat{e}_3 = (0, 0, 1)$. Với truy vấn $q = (3, 1, 2)$, hãy xếp hạng mức độ giống từ cao đến thấp mà không cần chuẩn hoá $q$, và giải thích vì sao vẫn đúng.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Tính tích vô hướng $\hat{E}q$: $\hat{e}_1^T q = 3$, $\hat{e}_2^T q = \frac{4}{\sqrt{2}} = 2\sqrt{2} \approx 2{,}828$, $\hat{e}_3^T q = 2$. Vì mọi $\hat{e}_i$ đã có chuẩn $1$ và $\|q\|_2 > 0$ là hằng số chung cho cả ba phép so sánh, nên thứ tự $\hat{e}_i^T q$ trùng với thứ tự $\cos(\hat{e}_i, q)$: xếp hạng là $1 > 2 > 3$.
+
+</details>
+
+**Bài tập 9.** Chứng minh rằng với mọi $x, y \in \mathbb{R}^d \setminus \{0\}$, ta có $-1 \le \cos(x, y) \le 1$, và $\cos(x, y) = 1$ khi và chỉ khi $y = tx$ với $t > 0$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Theo bất đẳng thức Cauchy–Schwarz (Bài 07-02), $\lvert x^T y \rvert \le \|x\|_2 \|y\|_2$, chia hai vế cho $\|x\|_2 \|y\|_2 > 0$ được $-1 \le \cos(x, y) \le 1$. Dấu bằng $\cos(x, y) = 1$ xảy ra khi và chỉ khi $x^T y = \|x\|_2 \|y\|_2 > 0$, tức $x$ và $y$ cùng hướng ($y = tx$ với $t = \|y\|_2 / \|x\|_2 > 0$).
+
+</details>
+
+**Bài tập 10 (nâng cao).** Cho $X \in \mathbb{R}^{n \times d}$, ma trận Gram $K = XX^T$ và ma trận $C = X^T X$. Chứng minh $K$ và $C$ đều đối xứng nửa xác định dương và có cùng tập các trị riêng khác $0$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Với mọi $u \in \mathbb{R}^n$, $u^T K u = \|X^T u\|_2^2 \ge 0$; với mọi $v \in \mathbb{R}^d$, $v^T C v = \|Xv\|_2^2 \ge 0$, nên cả hai đều đối xứng nửa xác định dương. Nếu $Cv = \lambda v$ với $\lambda \ne 0$ và $v \ne 0$, đặt $u = Xv$. Khi đó $u \ne 0$ (nếu $Xv = 0$ thì $\lambda v = X^T Xv = 0$, vô lý) và $Ku = X(X^T X v) = X(\lambda v) = \lambda u$. Ngược lại, từ $Ku = \lambda u$ suy ra $C(X^T u) = \lambda (X^T u)$. Do đó $K$ và $C$ có cùng các trị riêng dương.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

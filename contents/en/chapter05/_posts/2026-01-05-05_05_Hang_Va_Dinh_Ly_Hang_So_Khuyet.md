@@ -140,6 +140,60 @@ If $A^T A x = 0$ then $x^T A^T A x = \lVert Ax \rVert^2 = 0$, so $Ax = 0$. Thus 
 
 </details>
 
+**Exercise 6 (basic).** Let $A = \begin{bmatrix} 1 & 2 & -1 & 3 \\ 2 & 4 & -2 & 6 \\ -1 & -2 & 2 & -1 \end{bmatrix}$. Find $\operatorname{rank} A$, $\dim \operatorname{Nul} A$, $\dim \operatorname{Row} A$, and $\dim \operatorname{Nul} A^T$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Row reduction turns row 2 into $(0, 0, 0, 0)$ and row 3 into $(0, 0, 1, 2)$. There are $2$ pivots, so $\operatorname{rank} A = 2$. Hence $\dim \operatorname{Row} A = 2$, $\dim \operatorname{Nul} A = 4 - 2 = 2$, and $\dim \operatorname{Nul} A^T = 3 - 2 = 1$.
+
+</details>
+
+**Exercise 7 (basic).** Can a $5 \times 3$ matrix have $\dim \operatorname{Nul} A = 0$? Can it have $\dim \operatorname{Nul} A^T = 1$? Explain.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Yes to $\dim \operatorname{Nul} A = 0$ (when $\operatorname{rank} A = 3$, i.e., its $3$ columns are linearly independent). No to $\dim \operatorname{Nul} A^T = 1$, because $\operatorname{rank} A \le 3$ forces $\dim \operatorname{Nul} A^T = 5 - \operatorname{rank} A \ge 2$.
+
+</details>
+
+**Exercise 8 (applied).** A connected graph has $6$ vertices and $10$ edges. Its $6 \times 10$ node-edge incidence matrix $A$ has $\operatorname{rank} A = 5$. Find the number of independent cycles ($\dim \operatorname{Nul} A$).
+
+<details markdown="1">
+<summary>Answer</summary>
+
+By the rank–nullity theorem, $\dim \operatorname{Nul} A = 10 - \operatorname{rank} A = 10 - 5 = 5$ independent cycles (matching $E - V + 1 = 10 - 6 + 1 = 5$).
+
+</details>
+
+**Exercise 9 (applied).** Let $A$ be $m \times n$ and $B$ be $n \times p$. Prove that $\operatorname{rank}(AB) \le \min(\operatorname{rank} A, \operatorname{rank} B)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Every column of $AB$ is a linear combination of columns of $A$, so $\operatorname{Col}(AB) \subseteq \operatorname{Col} A$ and $\operatorname{rank}(AB) \le \operatorname{rank} A$. Similarly, every row of $AB$ is a linear combination of rows of $B$, so $\operatorname{Row}(AB) \subseteq \operatorname{Row} B$ and $\operatorname{rank}(AB) \le \operatorname{rank} B$.
+
+</details>
+
+**Exercise 10 (applied).** Let $A$ be an $n \times n$ matrix satisfying $A^2 = 0$. Prove that $\operatorname{rank} A \le \frac{n}{2}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Since $A(Ax) = 0$ for all $x$, $\operatorname{Col} A \subseteq \operatorname{Nul} A$, so $\operatorname{rank} A \le \dim \operatorname{Nul} A = n - \operatorname{rank} A$. Rearranging gives $2 \operatorname{rank} A \le n$, or $\operatorname{rank} A \le \frac{n}{2}$.
+
+</details>
+
+**Exercise 11 (advanced).** Prove Sylvester's rank inequality for $n \times n$ matrices $A, B$: $\operatorname{rank}(AB) \ge \operatorname{rank} A + \operatorname{rank} B - n$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Consider the linear map $T : \operatorname{Col} B \to \mathbb{R}^n$ defined by $T(y) = Ay$. Its image is $\operatorname{Col}(AB)$ and its kernel is $\operatorname{Col} B \cap \operatorname{Nul} A$. By rank–nullity on $T$, $\operatorname{rank} B = \operatorname{rank}(AB) + \dim(\operatorname{Col} B \cap \operatorname{Nul} A) \le \operatorname{rank}(AB) + \dim \operatorname{Nul} A = \operatorname{rank}(AB) + (n - \operatorname{rank} A)$, which yields the inequality.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

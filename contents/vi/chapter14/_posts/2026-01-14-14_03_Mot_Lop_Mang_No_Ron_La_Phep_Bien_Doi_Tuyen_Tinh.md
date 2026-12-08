@@ -134,6 +134,68 @@ Bảng ở Ví dụ 1 cho $0, 1, 1, 0$. Với $\sigma$ đồng nhất, theo Đ�
 
 </details>
 
+**Bài tập 5.** Tính đầu ra $y = \operatorname{ReLU}(Wx + b)$ với $W = \begin{bmatrix} 1 & -2 \\ -1 & 1 \\ 2 & 1 \end{bmatrix}$, $b = \begin{bmatrix} 1 \\ 0 \\ -3 \end{bmatrix}$ và $x = \begin{bmatrix} 2 \\ 1 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$Wx + b = \begin{bmatrix} 2 - 2 + 1 \\ -2 + 1 + 0 \\ 4 + 1 - 3 \end{bmatrix} = \begin{bmatrix} 1 \\ -1 \\ 2 \end{bmatrix}$. Áp dụng $\operatorname{ReLU}(t) = \max(0, t)$ theo từng thành phần được $y = (1, 0, 2)^T$.
+
+</details>
+
+**Bài tập 6.** Gộp ba lớp tuyến tính (không hệ số tự do, không hàm kích hoạt) $W_1 = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$, $W_2 = \begin{bmatrix} 2 & -1 \\ 1 & 2 \end{bmatrix}$, $W_3 = \begin{bmatrix} 1 & 0 \end{bmatrix}$ thành một ma trận trọng số duy nhất $W_{\text{eff}} = W_3 W_2 W_1$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$W_2 W_1 = \begin{bmatrix} 2 & 1 \\ 1 & 3 \end{bmatrix}$, nên $W_{\text{eff}} = W_3(W_2 W_1) = \begin{bmatrix} 2 & 1 \end{bmatrix}$. Mạng $3$ lớp này tương đương với hàm tuyến tính $x \mapsto 2x_1 + x_2$.
+
+</details>
+
+**Bài tập 7.** Một mạng $2$ lớp xử lý theo lô kích thước $B = 32$, chiều đầu vào $d = 128$, lớp ẩn $h = 64$, đầu ra $m = 10$ theo công thức $H = \operatorname{ReLU}(XW_1^T + \mathbf{1}b_1^T)$ và $Y = HW_2^T + \mathbf{1}b_2^T$. Nêu kích thước của từng ma trận/vectơ $X, W_1, b_1, H, W_2, b_2, Y$ và tổng số tham số học được.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+- Kích thước: $X: 32 \times 128$; $W_1: 64 \times 128$; $b_1: 64$; $H: 32 \times 64$; $W_2: 10 \times 64$; $b_2: 10$; $Y: 32 \times 10$.
+- Tổng số tham số: $(64 \cdot 128 + 64) + (10 \cdot 64 + 10) = 8256 + 650 = 8906$.
+
+</details>
+
+**Bài tập 8.** Với một lớp tuyến tính $z = Wx + b$ và hàm mất mát $L(z)$, lan truyền ngược cho $\frac{\partial L}{\partial W} = \delta x^T$, $\frac{\partial L}{\partial b} = \delta$, $\frac{\partial L}{\partial x} = W^T \delta$, trong đó $\delta = \frac{\partial L}{\partial z}$. Kiểm tra sự tương thích kích thước của cả ba biểu thức khi $W \in \mathbb{R}^{m \times d}$, $x \in \mathbb{R}^d$, $\delta \in \mathbb{R}^m$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+- $\delta x^T$: $(m \times 1)(1 \times d) = m \times d$, khớp đúng kích thước của $W$.
+- $\delta$: $m \times 1$, khớp kích thước của $b$.
+- $W^T \delta$: $(d \times m)(m \times 1) = d \times 1$, khớp kích thước của $x$.
+
+</details>
+
+**Bài tập 9.** Xét hàm $1$ chiều tạo bởi mạng ReLU $1$ lớp ẩn gồm $2$ nơ-ron: $f(x) = \operatorname{ReLU}(x) - 2\operatorname{ReLU}(x - 1)$. Viết biểu thức của $f(x)$ trên từng khoảng $x < 0$, $0 \le x < 1$, và $x \ge 1$; chỉ ra các điểm "gấp khúc" của không gian.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+- $x < 0$: $f(x) = 0$.
+- $0 \le x < 1$: $f(x) = x$.
+- $x \ge 1$: $f(x) = x - 2(x - 1) = 2 - x$.
+Hai điểm gấp khúc là $x = 0$ và $x = 1$ (nơi đầu vào của từng nơ-ron ReLU bằng $0$), giúp mạng $1$ lớp ẩn tạo được hình tam giác không đơn điệu.
+
+</details>
+
+**Bài tập 10 (nâng cao).** Trong lan truyền ngược qua một lớp có $W \in \mathbb{R}^{m \times d}$ ($m \ge d$) với các giá trị kỳ dị $\sigma_1 \ge \dots \ge \sigma_d > 0$, gradient truyền về lớp trước là $\nabla_x L = W^T \delta$. Chứng minh rằng nếu $\delta \in \operatorname{Col}(W)$ thì $\sigma_d \|\delta\|_2 \le \|W^T \delta\|_2 \le \sigma_1 \|\delta\|_2$, và giải thích vì sao qua $L$ lớp sâu, $\sigma_1 \ll 1$ hoặc $\sigma_1 \gg 1$ gây ra triệt tiêu hoặc bùng nổ gradient.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Viết SVD $W = U\Sigma V^T$, nên $W^T = V\Sigma^T U^T$. Với $\delta \in \operatorname{Col}(W) = \operatorname{span}\{u_1, \dots, u_d\}$, đặt $c = U^T \delta$ thì $\|c\|_2 = \|\delta\|_2$ và chỉ $d$ thành phần đầu của $c$ khác $0$, do đó
+$$\sigma_d^2 \|\delta\|_2^2 = \sigma_d^2 \sum_{i=1}^d c_i^2 \le \sum_{i=1}^d \sigma_i^2 c_i^2 = \|W^T \delta\|_2^2 \le \sigma_1^2 \sum_{i=1}^d c_i^2 = \sigma_1^2 \|\delta\|_2^2.$$
+Qua $L$ lớp, chuẩn gradient nhân theo luỹ thừa $\sigma^L$: nếu $\sigma_1 < 1$ thì $\sigma_1^L \to 0$ (triệt tiêu gradient), còn nếu $\sigma_1 > 1$ thì theo các hướng lớn $\sigma_1^L \to \infty$ (bùng nổ gradient).
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

@@ -146,6 +146,69 @@ $y' = (1 - t)e^{-t}$, $y'' = (t - 2)e^{-t}$. Tổng $y'' + 2y' + y = (t - 2 + 2 
 
 </details>
 
+**Bài tập 6.** Giải hệ $x' = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix} x$ với $x(0) = \begin{bmatrix} 3 \\ 0 \end{bmatrix}$, và phân loại điểm cân bằng $x = 0$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Trị riêng $\lambda_1 = 5$ với $v_1 = (1, 1)$ và $\lambda_2 = 2$ với $v_2 = (1, -2)$. Phân tích $x(0) = 2v_1 + v_2$, suy ra
+$$x(t) = 2e^{5t}\begin{bmatrix} 1 \\ 1 \end{bmatrix} + e^{2t}\begin{bmatrix} 1 \\ -2 \end{bmatrix} = \begin{bmatrix} 2e^{5t} + e^{2t} \\ 2e^{5t} - 2e^{2t} \end{bmatrix}.$$
+Vì cả hai trị riêng đều thực và dương, $x = 0$ là nút không ổn định.
+
+</details>
+
+**Bài tập 7.** Phân loại điểm cân bằng tại gốc toạ độ của hệ $x' = Ax$ trong các trường hợp:
+(a) $A = \begin{bmatrix} -3 & 1 \\ 0 & -2 \end{bmatrix}$; (b) $A = \begin{bmatrix} 2 & -1 \\ 1 & 2 \end{bmatrix}$; (c) $A = \begin{bmatrix} 1 & 4 \\ 2 & -1 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+(a) $\lambda = -3, -2$ (thực, cùng âm): nút ổn định.
+(b) $\lambda = 2 \pm i$ (phức, phần thực dương): xoáy không ổn định.
+(c) $\lambda = \pm 3$ (thực, trái dấu): điểm yên ngựa (không ổn định).
+
+</details>
+
+**Bài tập 8.** Tính $e^{At}$ với $A = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ và kiểm tra trực tiếp $\frac{d}{dt}(e^{At}) = A e^{At}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vì $A^2 = -I$, $A^3 = -A$, $A^4 = I$, khai triển Taylor của $e^{At}$ tách thành phần $\cos t$ và $\sin t$:
+$$e^{At} = I\cos t + A\sin t = \begin{bmatrix} \cos t & -\sin t \\ \sin t & \cos t \end{bmatrix}.$$
+Lấy đạo hàm theo $t$: $\frac{d}{dt}(e^{At}) = \begin{bmatrix} -\sin t & -\cos t \\ \cos t & -\sin t \end{bmatrix} = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}\begin{bmatrix} \cos t & -\sin t \\ \sin t & \cos t \end{bmatrix} = A e^{At}$.
+
+</details>
+
+**Bài tập 9.** Đưa phương trình vi phân bậc hai $y'' - 5y' + 6y = 0$ về hệ bậc nhất $x' = Ax$ với $x = (y, y')^T$, rồi giải bằng trị riêng và vectơ riêng.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Ta có $x' = \begin{bmatrix} 0 & 1 \\ -6 & 5 \end{bmatrix}x$. Đa thức đặc trưng $\lambda^2 - 5\lambda + 6 = (\lambda - 2)(\lambda - 3)$, cho $\lambda_1 = 2$ với $v_1 = (1, 2)$ và $\lambda_2 = 3$ với $v_2 = (1, 3)$. Nghiệm tổng quát là $x(t) = c_1 e^{2t}(1, 2) + c_2 e^{3t}(1, 3)$, tức $y(t) = c_1 e^{2t} + c_2 e^{3t}$.
+
+</details>
+
+**Bài tập 10.** Tìm tất cả các giá trị thực của $k$ sao cho gốc toạ độ của hệ $x' = \begin{bmatrix} -2 & k \\ 1 & -3 \end{bmatrix}x$ ổn định tiệm cận (mọi nghiệm đều tiến về $0$ khi $t \to \infty$).
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Theo tiêu chuẩn ổn định cho ma trận $2 \times 2$, cần $\operatorname{tr} A < 0$ và $\det A > 0$. Ở đây $\operatorname{tr} A = -5 < 0$ luôn thoả, còn $\det A = 6 - k > 0 \iff k < 6$. Vậy điều kiện là $k < 6$.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Với $A$ chéo hoá được, chứng minh $e^{A(t+s)} = e^{At}e^{As}$ với mọi $t, s \in \mathbb{R}$, và suy ra $e^{At}$ luôn khả nghịch với nghịch đảo là $e^{-At}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Viết $A = PDP^{-1}$ với $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$. Khi đó $e^{At} = Pe^{Dt}P^{-1}$ và
+$$e^{At}e^{As} = Pe^{Dt}P^{-1}Pe^{Ds}P^{-1} = Pe^{Dt}e^{Ds}P^{-1} = Pe^{D(t+s)}P^{-1} = e^{A(t+s)}$$
+vì $e^{\lambda_i t}e^{\lambda_i s} = e^{\lambda_i(t+s)}$. Thay $s = -t$ được $e^{At}e^{-At} = e^{A \cdot 0} = I$, nên $(e^{At})^{-1} = e^{-At}$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

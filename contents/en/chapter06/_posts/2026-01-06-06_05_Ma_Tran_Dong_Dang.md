@@ -162,6 +162,60 @@ $\operatorname{diag}(1, 0)^2 = \operatorname{diag}(1, 0)$ and $\operatorname{dia
 
 </details>
 
+**Exercise 6 (basic).** Let $A = \begin{bmatrix} 1 & 3 \\ 0 & 2 \end{bmatrix}$ and $P = \begin{bmatrix} 1 & 3 \\ 0 & 1 \end{bmatrix}$. Compute $B = P^{-1} A P$ and verify that $\operatorname{tr}(B) = \operatorname{tr}(A)$ and $\det(B) = \det(A)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$P^{-1} = \begin{bmatrix} 1 & -3 \\ 0 & 1 \end{bmatrix}$, so $P^{-1} A P = \begin{bmatrix} 1 & -3 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 1 & 6 \\ 0 & 2 \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix}$. Both $A$ and $B$ have trace $3$ and determinant $2$.
+
+</details>
+
+**Exercise 7 (basic).** Are $A = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$ and $B = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$ similar? What does this show about trace and determinant?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+No: for every invertible matrix $P$, $P^{-1} I P = I \ne A$. Even though $A$ and $B$ share trace $2$ and determinant $1$, they are not similar; equal trace and determinant are necessary but not sufficient.
+
+</details>
+
+**Exercise 8 (applied).** Let $T : \mathbb{R}^2 \to \mathbb{R}^2$ be reflection across the line $y = 2x$. Use the adapted basis $B = \{(1, 2), (-2, 1)\}$ to write $[T]_B$, then compute the standard matrix $[T]_E = P [T]_B P^{-1}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$T(1, 2) = (1, 2)$ and $T(-2, 1) = (2, -1) = -(-2, 1)$, so $[T]_B = \begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}$. With $P = \begin{bmatrix} 1 & -2 \\ 2 & 1 \end{bmatrix}$ and $P^{-1} = \frac{1}{5}\begin{bmatrix} 1 & 2 \\ -2 & 1 \end{bmatrix}$, we obtain $[T]_E = \frac{1}{5}\begin{bmatrix} -3 & 4 \\ 4 & 3 \end{bmatrix}$.
+
+</details>
+
+**Exercise 9 (applied).** Suppose $A = P D P^{-1}$ with $D = \begin{bmatrix} 3 & 0 \\ 0 & -1 \end{bmatrix}$ and $P = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$. Compute $A$ and $A^4$ without multiplying $A$ four times.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$P^{-1} = \frac{1}{2}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$, so $A = P D P^{-1} = \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$. Since $D^4 = \operatorname{diag}(81, 1)$, we get $A^4 = P D^4 P^{-1} = \begin{bmatrix} 41 & 40 \\ 40 & 41 \end{bmatrix}$.
+
+</details>
+
+**Exercise 10 (applied).** Prove that if $A$ and $B$ are similar ($B = P^{-1} A P$), then $A^T$ and $B^T$ are also similar.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Taking transposes of $B = P^{-1} A P$ yields $B^T = P^T A^T (P^{-1})^T = (P^T) A^T (P^T)^{-1}$. Setting $Q = (P^T)^{-1}$ (which is invertible) gives $B^T = Q^{-1} A^T Q$, so $A^T$ and $B^T$ are similar.
+
+</details>
+
+**Exercise 11 (advanced).** Prove that matrix similarity is an equivalence relation on $M_{n \times n}$ (reflexive, symmetric, transitive), and that similar matrices have the same rank.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Reflexive: $A = I^{-1} A I$. Symmetric: $B = P^{-1} A P \implies A = (P^{-1})^{-1} B P^{-1}$. Transitive: $B = P^{-1} A P$ and $C = Q^{-1} B Q \implies C = (PQ)^{-1} A (PQ)$. If $B = P^{-1} A P$, multiplying by invertible matrices preserves rank, so $\operatorname{rank} B = \operatorname{rank} A$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

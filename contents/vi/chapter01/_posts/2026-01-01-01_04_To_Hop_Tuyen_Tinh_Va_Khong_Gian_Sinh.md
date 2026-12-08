@@ -179,6 +179,65 @@ Với $b = (2,3,5)$ phần dư bằng 0 và nghiệm là $(2, 3)$: $b$ thuộc s
 
 </details>
 
+**Bài tập 6 (cơ bản).** Viết vectơ $b = (5, 1)$ thành tổ hợp tuyến tính của $v_1 = (2, -1)$ và $v_2 = (1, 2)$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Giải $c_1(2, -1) + c_2(1, 2) = (5, 1)$: ta có $2c_1 + c_2 = 5$ và $-c_1 + 2c_2 = 1$. Nhân phương trình thứ hai với $2$ rồi cộng vào phương trình đầu được $5c_2 = 7 \implies c_2 = \tfrac75$, suy ra $c_1 = \tfrac95$. Vậy $b = \tfrac95 v_1 + \tfrac75 v_2$.
+
+</details>
+
+**Bài tập 7 (cơ bản).** Cho $v_1 = (1, 0, 1)$, $v_2 = (0, 1, 1)$, $v_3 = (1, 1, 2)$. Tập $\operatorname{span}\{v_1, v_2, v_3\}$ là một đường thẳng, một mặt phẳng, hay toàn bộ $\mathbb{R}^3$?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Để ý $v_3 = v_1 + v_2$, nên $v_3$ là tổ hợp tuyến tính của $v_1, v_2$. Do đó $\operatorname{span}\{v_1, v_2, v_3\} = \operatorname{span}\{v_1, v_2\}$. Vì $v_1, v_2$ không cùng phương, tập sinh là một **mặt phẳng** qua gốc toạ độ (có phương trình $x + y - z = 0$).
+
+</details>
+
+**Bài tập 8 (vận dụng).** Hai loại thức ăn $F_1, F_2$ chứa (đạm, tinh bột) mỗi khẩu phần lần lượt là $(3, 2)$ và $(1, 4)$ gam. Có thể phối hợp $F_1, F_2$ với lượng không âm để đạt chính xác $(7, 14)$ gam không?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Giải $x_1(3, 2) + x_2(1, 4) = (7, 14)$:
+$3x_1 + x_2 = 7$ và $2x_1 + 4x_2 = 14 \iff x_1 + 2x_2 = 7$.
+Trừ hai phương trình cho $2x_1 - x_2 = 0 \implies x_2 = 2x_1 \implies 5x_1 = 7 \implies x_1 = 1.4 \ge 0$, $x_2 = 2.8 \ge 0$. Có thể phối hợp được với $1.4$ khẩu phần $F_1$ và $2.8$ khẩu phần $F_2$.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Tìm điều kiện trên $b_1, b_2, b_3$ để vectơ $b = (b_1, b_2, b_3)$ nằm trong $\operatorname{span}\{(1, 2, -1), (2, 1, 1)\}$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Cả hai vectơ sinh đều vuông góc với $n = (1, 2, -1) \times (2, 1, 1) = (3, -3, -3)$, tức cùng hướng với $(1, -1, -1)$. Do đó $b$ thuộc span khi và chỉ khi $b \cdot (1, -1, -1) = 0$, tức $b_1 - b_2 - b_3 = 0$.
+
+</details>
+
+**Bài tập 10 (vận dụng).** Chứng minh rằng với mọi tập vectơ $S = \{v_1, \dots, v_k\} \subseteq \mathbb{R}^n$, $\operatorname{span}(S)$ luôn chứa vectơ $0$, đóng với phép cộng và đóng với phép nhân vô hướng.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+- Chọn mọi hệ số bằng $0$ cho thấy $0 = 0v_1 + \dots + 0v_k \in \operatorname{span}(S)$.
+- Nếu $u = \sum c_i v_i$ và $w = \sum d_i v_i$, thì $u + w = \sum (c_i + d_i) v_i \in \operatorname{span}(S)$.
+- Với mọi $\alpha \in \mathbb{R}$, $\alpha u = \sum (\alpha c_i) v_i \in \operatorname{span}(S)$.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Cho $u, v, w \in \mathbb{R}^n$. Nếu $w \notin \operatorname{span}\{u, v\}$ nhưng $w \in \operatorname{span}\{u, v, z\}$, chứng minh rằng $z \in \operatorname{span}\{u, v, w\}$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Vì $w \in \operatorname{span}\{u, v, z\}$, tồn tại $a, b, c \in \mathbb{R}$ sao cho $w = au + bv + cz$. Nếu $c = 0$ thì $w = au + bv \in \operatorname{span}\{u, v\}$, trái giả thiết. Vậy $c \ne 0$, suy ra:
+$$z = \frac{1}{c}w - \frac{a}{c}u - \frac{b}{c}v \in \operatorname{span}\{u, v, w\}.$$
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

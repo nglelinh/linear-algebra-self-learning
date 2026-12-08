@@ -136,6 +136,65 @@ $\det A = \det U\det\Sigma\det V^T$, với $\det U, \det V = \pm1$ (ma trận tr
 
 </details>
 
+**Bài tập 5.** Viết phân rã SVD đầy đủ $A = U\Sigma V^T$ của $A = \begin{bmatrix} 0 & 4 \\ -3 & 0 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Ta có $Ae_2 = 4e_1$ và $Ae_1 = -3e_2$. Do đó $\sigma_1 = 4$, $\sigma_2 = 3$, các vectơ kỳ dị phải $v_1 = e_2 = (0, 1)$, $v_2 = e_1 = (1, 0)$ và các vectơ kỳ dị trái $u_1 = e_1 = (1, 0)$, $u_2 = -e_2 = (0, -1)$. Vậy
+$$U = \begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}, \quad \Sigma = \begin{bmatrix} 4 & 0 \\ 0 & 3 \end{bmatrix}, \quad V = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}.$$
+
+</details>
+
+**Bài tập 6.** Viết SVD của ma trận hạng $1$ là $A = \begin{bmatrix} 3 & 4 \\ 6 & 8 \end{bmatrix}$ dưới dạng $\sigma_1 u_1 v_1^T$, và mô tả ảnh của đường tròn đơn vị qua $A$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Viết $A = \begin{bmatrix} 1 \\ 2 \end{bmatrix}\begin{bmatrix} 3 & 4 \end{bmatrix}$, suy ra $\sigma_1 = \sqrt{1^2+2^2}\,\sqrt{3^2+4^2} = 5\sqrt{5}$, $u_1 = \frac{1}{\sqrt{5}}(1, 2)^T$, $v_1 = \frac{1}{5}(3, 4)^T$, và $\sigma_2 = 0$. Ảnh của đường tròn đơn vị là đoạn thẳng nối $-5\sqrt{5}\,u_1$ đến $5\sqrt{5}\,u_1$, tức từ $(-5, -10)$ đến $(5, 10)$.
+
+</details>
+
+**Bài tập 7.** Một ma trận $A$ cỡ $3 \times 3$ có các giá trị kỳ dị là $\sigma_1 = 6$, $\sigma_2 = 2$, $\sigma_3 = 0$. Hãy tìm $\operatorname{rank}(A)$, chuẩn phổ $\|A\|_2$, chuẩn Frobenius $\|A\|_F$, và cho biết $A$ có khả nghịch không.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+- $\operatorname{rank}(A) = 2$ (số giá trị kỳ dị dương).
+- $\|A\|_2 = \sigma_1 = 6$.
+- $\|A\|_F = \sqrt{\sigma_1^2 + \sigma_2^2 + \sigma_3^2} = \sqrt{36 + 4 + 0} = \sqrt{40} = 2\sqrt{10}$.
+- Vì $\sigma_3 = 0$, $\lvert\det A\rvert = \sigma_1\sigma_2\sigma_3 = 0$, nên $A$ không khả nghịch (suy biến).
+
+</details>
+
+**Bài tập 8.** Chứng minh rằng nếu $A = U\Sigma V^T$ là một SVD của $A$, thì $V\Sigma^T U^T$ là một SVD của $A^T$. Suy ra $A$ và $A^T$ có cùng các giá trị kỳ dị khác $0$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Lấy chuyển vị hai vế: $A^T = (U\Sigma V^T)^T = (V^T)^T \Sigma^T U^T = V \Sigma^T U^T$. Vì $V$ và $U$ là các ma trận trực giao, còn $\Sigma^T$ chỉ có các phần tử không âm trên đường chéo chính sắp giảm dần (chính là các $\sigma_i$ của $\Sigma$), đây chính là SVD của $A^T$.
+
+</details>
+
+**Bài tập 9.** Cho $Q_1 \in \mathbb{R}^{m \times m}$ và $Q_2 \in \mathbb{R}^{n \times n}$ là hai ma trận trực giao. Chứng minh $Q_1 A Q_2$ có cùng các giá trị kỳ dị với $A$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Nếu $A = U\Sigma V^T$ là SVD của $A$ thì $Q_1 A Q_2 = (Q_1 U)\Sigma(Q_2^T V)^T$. Vì tích hai ma trận trực giao là một ma trận trực giao, $Q_1 U$ và $Q_2^T V$ đều trực giao, nên đây là SVD của $Q_1 A Q_2$ với cùng ma trận $\Sigma$ (và cùng các giá trị kỳ dị).
+
+</details>
+
+**Bài tập 10 (nâng cao).** Dùng SVD $A = U\Sigma V^T$ để chứng minh $\|A\|_F^2 = \operatorname{tr}(A^T A) = \sum_{i=1}^r \sigma_i^2$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Ta có $A^T A = (V\Sigma^T U^T)(U\Sigma V^T) = V(\Sigma^T \Sigma)V^T$. Vì vết bất biến dưới phép đồng dạng trực giao,
+$$\|A\|_F^2 = \sum_{i,j} a_{ij}^2 = \operatorname{tr}(A^T A) = \operatorname{tr}(V(\Sigma^T \Sigma)V^T) = \operatorname{tr}(\Sigma^T \Sigma) = \sum_{i=1}^r \sigma_i^2.$$
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

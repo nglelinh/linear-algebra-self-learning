@@ -134,6 +134,68 @@ Here $z = Wx$ and $\delta = \partial L/\partial z = Wx - t$, so $\partial L/\par
 
 </details>
 
+**Exercise 5.** Compute the output $y = \operatorname{ReLU}(Wx + b)$ for $W = \begin{bmatrix} 1 & -2 \\ -1 & 1 \\ 2 & 1 \end{bmatrix}$, $b = \begin{bmatrix} 1 \\ 0 \\ -3 \end{bmatrix}$, and $x = \begin{bmatrix} 2 \\ 1 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$Wx + b = \begin{bmatrix} 2 - 2 + 1 \\ -2 + 1 + 0 \\ 4 + 1 - 3 \end{bmatrix} = \begin{bmatrix} 1 \\ -1 \\ 2 \end{bmatrix}$. Applying $\operatorname{ReLU}(t) = \max(0, t)$ entrywise yields $y = (1, 0, 2)^T$.
+
+</details>
+
+**Exercise 6.** Collapse three linear layers (no bias, no activation) $W_1 = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$, $W_2 = \begin{bmatrix} 2 & -1 \\ 1 & 2 \end{bmatrix}$, $W_3 = \begin{bmatrix} 1 & 0 \end{bmatrix}$ into a single $1 \times 2$ weight matrix $W_{\text{eff}} = W_3 W_2 W_1$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$W_2 W_1 = \begin{bmatrix} 2 & 1 \\ 1 & 3 \end{bmatrix}$, so $W_{\text{eff}} = W_3(W_2 W_1) = \begin{bmatrix} 2 & 1 \end{bmatrix}$. The $3$-layer stack reduces to the linear map $x \mapsto 2x_1 + x_2$.
+
+</details>
+
+**Exercise 7.** A $2$-layer network with batch size $B = 32$, input dimension $d = 128$, hidden dimension $h = 64$, and output dimension $m = 10$ computes $H = \operatorname{ReLU}(XW_1^T + \mathbf{1}b_1^T)$ and $Y = HW_2^T + \mathbf{1}b_2^T$. State the shapes of $X, W_1, b_1, H, W_2, b_2, Y$ and the total number of trainable parameters.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+- Shapes: $X: 32 \times 128$; $W_1: 64 \times 128$; $b_1: 64$; $H: 32 \times 64$; $W_2: 10 \times 64$; $b_2: 10$; $Y: 32 \times 10$.
+- Total parameters: $(64 \cdot 128 + 64) + (10 \cdot 64 + 10) = 8256 + 650 = 8906$.
+
+</details>
+
+**Exercise 8.** For a linear layer $z = Wx + b$ with loss $L(z)$, backpropagation gives $\frac{\partial L}{\partial W} = \delta x^T$, $\frac{\partial L}{\partial b} = \delta$, and $\frac{\partial L}{\partial x} = W^T \delta$, where $\delta = \frac{\partial L}{\partial z}$. Verify that all matrix dimensions match when $W \in \mathbb{R}^{m \times d}$, $x \in \mathbb{R}^d$, and $\delta \in \mathbb{R}^m$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+- $\delta x^T$: $(m \times 1)(1 \times d) = m \times d$, matching $W$.
+- $\delta$: $m \times 1$, matching $b$.
+- $W^T \delta$: $(d \times m)(m \times 1) = d \times 1$, matching $x$.
+
+</details>
+
+**Exercise 9.** Consider the $1$D ReLU network with $2$ hidden neurons: $f(x) = \operatorname{ReLU}(x) - 2\operatorname{ReLU}(x - 1)$. Write explicit formulas for $f(x)$ on $x < 0$, $0 \le x < 1$, and $x \ge 1$, and identify the fold points.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+- $x < 0$: $f(x) = 0$.
+- $0 \le x < 1$: $f(x) = x$.
+- $x \ge 1$: $f(x) = x - 2(x - 1) = 2 - x$.
+The fold points are $x = 0$ and $x = 1$ (where each ReLU neuron's pre-activation crosses $0$), producing a non-monotonic tent shape.
+
+</details>
+
+**Exercise 10 (advanced).** During backpropagation through a layer $W \in \mathbb{R}^{m \times d}$ ($m \ge d$) with singular values $\sigma_1 \ge \dots \ge \sigma_d > 0$, the gradient passed backward is $\nabla_x L = W^T \delta$. Prove that for $\delta \in \operatorname{Col}(W)$, $\sigma_d \|\delta\|_2 \le \|W^T \delta\|_2 \le \sigma_1 \|\delta\|_2$, and explain how $\sigma_1 \ll 1$ or $\sigma_1 \gg 1$ across $L$ layers leads to vanishing or exploding gradients.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Write the SVD $W = U\Sigma V^T$, so $W^T = V\Sigma^T U^T$. For $\delta \in \operatorname{Col}(W) = \operatorname{span}\{u_1, \dots, u_d\}$, let $c = U^T \delta$; then $\|c\|_2 = \|\delta\|_2$ with only the first $d$ entries nonzero, giving
+$$\sigma_d^2 \|\delta\|_2^2 = \sigma_d^2 \sum_{i=1}^d c_i^2 \le \sum_{i=1}^d \sigma_i^2 c_i^2 = \|W^T \delta\|_2^2 \le \sigma_1^2 \sum_{i=1}^d c_i^2 = \sigma_1^2 \|\delta\|_2^2.$$
+Across $L$ layers, gradient norms scale roughly as $\sigma^L$: if $\sigma_1 < 1$, $\sigma_1^L \to 0$ (vanishing gradients); if $\sigma_1 > 1$, components along top singular vectors grow as $\sigma_1^L \to \infty$ (exploding gradients).
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

@@ -116,6 +116,67 @@ Nhân khối: $\begin{bmatrix} M_1M_2 & M_1t_2 + t_1 \\ 0^T & 1 \end{bmatrix}$. 
 
 </details>
 
+**Bài tập 5.** Viết ma trận thuần nhất $3 \times 3$ cho phép tịnh tiến theo $(3, -2)$ rồi quay $90^\circ$ ngược chiều kim đồng hồ quanh gốc toạ độ. Tính ảnh của điểm $(1, 4)$ dưới phép hợp này.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Phép tịnh tiến đứng bên phải, phép quay đứng bên trái:
+$$M = R(90^\circ)T(3, -2) = \begin{bmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & 0 & 3 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{bmatrix} = \begin{bmatrix} 0 & -1 & 2 \\ 1 & 0 & 3 \\ 0 & 0 & 1 \end{bmatrix}.$$
+Áp dụng lên $(1, 4, 1)^T$ được $(-2, 4, 1)^T$, tức điểm $(-2, 4)$.
+
+</details>
+
+**Bài tập 6.** Viết ma trận thuần nhất $3 \times 3$ của phép phản xạ qua đường thẳng $y = x + 1$ (bằng cách tịnh tiến $(0, -1)$, phản xạ qua $y = x$, rồi tịnh tiến lại $(0, 1)$), và kiểm tra trên các điểm $(0, 1)$ và $(1, 0)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$$M = T(0, 1)\begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}T(0, -1) = \begin{bmatrix} 0 & 1 & -1 \\ 1 & 0 & 1 \\ 0 & 0 & 1 \end{bmatrix}.$$
+Kiểm tra: $(0, 1) \mapsto (0, 1)$ (nằm trên trục phản xạ nên bất động), và $(1, 0) \mapsto (-1, 2)$.
+
+</details>
+
+**Bài tập 7.** Tìm ma trận afin $3 \times 3$ biến hình vuông đơn vị $[0, 1]^2$ (các đỉnh $(0, 0), (1, 0), (0, 1), (1, 1)$) thành hình bình hành có bốn đỉnh $(1, 2)$, $(3, 2)$, $(2, 5)$, $(4, 5)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$(0, 0) \mapsto (1, 2)$ cho $t = (1, 2)^T$. Hai cạnh xuất phát từ $(1, 2)$ là $(3, 2) - (1, 2) = (2, 0)^T$ và $(2, 5) - (1, 2) = (1, 3)^T$, chính là hai cột của $M$. Vậy ma trận là
+$$\begin{bmatrix} 2 & 1 & 1 \\ 0 & 3 & 2 \\ 0 & 0 & 1 \end{bmatrix}.$$
+Kiểm tra $(1, 1) \mapsto (2+1+1,\, 0+3+2) = (4, 5)$.
+
+</details>
+
+**Bài tập 8.** Xét phép trượt $S_k = \begin{bmatrix} 1 & k & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$ và phép tịnh tiến $T(a, b)$. Khi nào $S_k T(a, b) = T(a, b) S_k$?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$S_k T(a, b) = \begin{bmatrix} 1 & k & a + kb \\ 0 & 1 & b \\ 0 & 0 & 1 \end{bmatrix}$, còn $T(a, b) S_k = \begin{bmatrix} 1 & k & a \\ 0 & 1 & b \\ 0 & 0 & 1 \end{bmatrix}$. Hai ma trận bằng nhau khi và chỉ khi $kb = 0$, tức $k = 0$ (không trượt) hoặc $b = 0$ (tịnh tiến song song với phương trượt).
+
+</details>
+
+**Bài tập 9.** Trong toạ độ thuần nhất, phân biệt tác động của ma trận afin $\begin{bmatrix} M & t \\ 0^T & 1 \end{bmatrix}$ lên một **điểm** $p = (x, y, 1)^T$ và một **vectơ hướng** $v = (dx, dy, 0)^T$. Chứng minh hiệu hai điểm $p_2 - p_1$ biến đổi như một vectơ hướng.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Điểm $p$ biến thành $(Mx + t, 1)^T$ (có cộng $t$), còn vectơ hướng $v$ biến thành $(Mv, 0)^T$ (không bị tịnh tiến). Với hai điểm $p_1, p_2$, ta có $p_2 - p_1 = (x_2 - x_1, y_2 - y_1, 0)^T$ có thành phần thứ ba bằng $0$, và ảnh của hiệu bằng $(Mx_2 + t) - (Mx_1 + t) = M(x_2 - x_1)$: độc lập với $t$.
+
+</details>
+
+**Bài tập 10 (nâng cao).** Tìm điểm bất động $c$ của phép biến đổi afin $y = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}x + \begin{bmatrix} 2 \\ 4 \end{bmatrix}$, rồi viết lại phép biến đổi này dưới dạng một phép quay quanh $c$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Giải $c = Mc + t \iff (I - M)c = t$:
+$$\begin{bmatrix} 1 & 1 \\ -1 & 1 \end{bmatrix}c = \begin{bmatrix} 2 \\ 4 \end{bmatrix} \implies c = \begin{bmatrix} -1 \\ 3 \end{bmatrix}.$$
+Do đó $y - c = M(x - c)$, tức phép biến đổi chính là phép quay $90^\circ$ ngược chiều kim đồng hồ quanh tâm $c = (-1, 3)$, hay $T(-1, 3)R(90^\circ)T(1, -3)$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

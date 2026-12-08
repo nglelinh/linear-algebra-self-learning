@@ -159,6 +159,69 @@ With rows $u, v$: $R_1 \to R_1 + R_2$ gives $(u + v, v)$; $R_2 \to R_2 - R_1$ gi
 
 </details>
 
+**Exercise 6 (basic).** Given $\begin{bmatrix} 2 & 4 & -2 \\ 1 & 3 & 5 \end{bmatrix}$, perform $R_1 \to \tfrac12 R_1$ followed by $R_2 \to R_2 - R_1$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+After $R_1 \to \tfrac12 R_1$: $\begin{bmatrix} 1 & 2 & -1 \\ 1 & 3 & 5 \end{bmatrix}$.
+After $R_2 \to R_2 - R_1$: $\begin{bmatrix} 1 & 2 & -1 \\ 0 & 1 & 6 \end{bmatrix}$.
+
+</details>
+
+**Exercise 7 (basic).** Find the elementary row operation turning $A = \begin{bmatrix} 1 & 3 \\ 4 & 10 \end{bmatrix}$ into $B = \begin{bmatrix} 1 & 3 \\ 0 & -2 \end{bmatrix}$, and the inverse operation turning $B$ back into $A$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+- $A \to B$: $R_2 \to R_2 - 4R_1$.
+- $B \to A$: $R_2 \to R_2 + 4R_1$.
+
+</details>
+
+**Exercise 8 (applied).** Are $\begin{bmatrix} 1 & 2 & 3 \\ 2 & 5 & 7 \end{bmatrix}$ and $\begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \end{bmatrix}$ row equivalent? Prove your answer.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Yes. Starting from the first matrix, $R_2 \to R_2 - 2R_1$ gives $\begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & 1 \end{bmatrix}$, and $R_1 \to R_1 - 2R_2$ gives $\begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \end{bmatrix}$.
+
+</details>
+
+**Exercise 9 (applied).** Explain why $R_2 \to 0 \cdot R_2$ is **not** an elementary row operation. Give an example where allowing it changes the solution set of a system.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Scaling requires a nonzero constant $c \ne 0$ so the operation is reversible. Multiplying by $0$ destroys the second equation. For example, $x = 1, y = 2$ has unique solution $(1, 2)$, whereas $x = 1, 0 = 0$ has infinitely many solutions $(1, t)$.
+
+</details>
+
+**Exercise 10 (applied).** Use elementary row operations to solve:
+$$\begin{cases} x + y + z = 6, \\ 2y + 5z = -4, \\ 2x + 5y - z = 27. \end{cases}$$
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Augmented matrix $\left[\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & 2 & 5 & -4 \\ 2 & 5 & -1 & 27 \end{array}\right]$.
+- $R_3 \to R_3 - 2R_1$: $\left[\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & 2 & 5 & -4 \\ 0 & 3 & -3 & 15 \end{array}\right]$.
+- $R_3 \to \tfrac13 R_3$ then $R_2 \leftrightarrow R_3$: $\left[\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & 1 & -1 & 5 \\ 0 & 2 & 5 & -4 \end{array}\right]$.
+- $R_3 \to R_3 - 2R_2$: $\left[\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & 1 & -1 & 5 \\ 0 & 0 & 7 & -14 \end{array}\right]$.
+Back-substitution gives $z = -2$, $y = 3$, $x = 5$. Solution: $(5, 3, -2)$.
+
+</details>
+
+**Exercise 11 (advanced).** Prove that row equivalence ($A \sim B$ if $A$ can be transformed into $B$ by finitely many elementary row operations) is an equivalence relation on $m \times n$ matrices.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+- **Reflexive:** $A \sim A$ via $0$ operations (or $R_1 \to 1 \cdot R_1$).
+- **Symmetric:** Every elementary row operation has an inverse that is also an elementary row operation; reversing the sequence and inverting each step turns $B$ back into $A$.
+- **Transitive:** Concatenating a sequence from $A$ to $B$ with one from $B$ to $C$ gives a sequence from $A$ to $C$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

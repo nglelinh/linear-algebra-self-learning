@@ -120,6 +120,64 @@ $A(Bv) = B(Av) = B(\lambda v) = \lambda (Bv)$. This is the key step in simultane
 
 </details>
 
+**Exercise 5.** Find the eigenvalues, algebraic multiplicities, geometric multiplicities, and bases of the eigenspaces of $A = \begin{bmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+- $\lambda = 2$: algebraic multiplicity $2$. $A - 2I = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}$ has rank $2$, so geometric multiplicity is $3 - 2 = 1$, with basis $\{(1, 0, 0)\}$.
+- $\lambda = 3$: algebraic multiplicity $1$, geometric multiplicity $1$, with basis $\{(0, 0, 1)\}$.
+
+</details>
+
+**Exercise 6.** For $A = \begin{bmatrix} 4 & 1 & 0 \\ 0 & 4 & 1 \\ 0 & 0 & 4 \end{bmatrix}$, find the algebraic multiplicity, geometric multiplicity, and a basis of the eigenspace $E_4$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$p_A(\lambda) = (4 - \lambda)^3$, so $\lambda = 4$ has algebraic multiplicity $3$. Since $A - 4I = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix}$ has rank $2$, the geometric multiplicity is $3 - 2 = 1$, and $E_4 = \operatorname{span}\{(1, 0, 0)\}$.
+
+</details>
+
+**Exercise 7.** For which values of $a, b \in \mathbb{R}$ does $A = \begin{bmatrix} 2 & a & b \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{bmatrix}$ have geometric multiplicity $3$ for $\lambda = 2$? When is the geometric multiplicity $2$?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$A - 2I = \begin{bmatrix} 0 & a & b \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}$, so $\dim E_2 = 3 - \operatorname{rank}(A - 2I)$.
+- $\dim E_2 = 3 \iff \operatorname{rank}(A - 2I) = 0 \iff a = b = 0$.
+- $\dim E_2 = 2 \iff \operatorname{rank}(A - 2I) = 1 \iff (a, b) \ne (0, 0)$.
+
+</details>
+
+**Exercise 8.** Suppose a $3 \times 3$ matrix has eigenvalues $\lambda_1 = 1$ (algebraic multiplicity $2$) and $\lambda_2 = 4$ (algebraic multiplicity $1$). What pairs $(\dim E_1, \dim E_4)$ are possible?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Since $1 \le \text{geometric multiplicity} \le \text{algebraic multiplicity}$, we must have $\dim E_4 = 1$ and $\dim E_1 \in \{1, 2\}$. The possible pairs are $(1, 1)$ (deficient) and $(2, 1)$ (enough independent eigenvectors).
+
+</details>
+
+**Exercise 9.** Prove that $E_\lambda(A)$ is always a subspace of $\mathbb{R}^n$. Moreover, if $A$ is invertible and $\lambda$ is an eigenvalue of $A$, prove that $E_\lambda(A) = E_{\lambda^{-1}}(A^{-1})$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$E_\lambda(A) = \operatorname{Null}(A - \lambda I)$ is the null space of a matrix, hence a subspace. If $A$ is invertible then $\lambda \ne 0$, and for every $v$:
+$$Av = \lambda v \iff \lambda^{-1} v = A^{-1} v \iff v \in E_{\lambda^{-1}}(A^{-1}).$$
+
+</details>
+
+**Exercise 10 (advanced).** Let $A = \begin{bmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{bmatrix}$. Without expanding $\det(A - \lambda I)$, find all eigenvalues, their algebraic and geometric multiplicities, and bases for each eigenspace.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$A$ has rank $1$, so $\dim E_0 = \dim \operatorname{Null}(A) = 3 - 1 = 2$, with basis $\{(1, -1, 0), (1, 0, -1)\}$. Also $A(1, 1, 1) = 3(1, 1, 1)$, so $\lambda = 3$ is an eigenvalue with $(1, 1, 1) \in E_3$. Since the geometric multiplicities already sum to $2 + 1 = 3$, there are no other eigenvalues, and each eigenvalue has geometric multiplicity equal to its algebraic multiplicity ($2$ for $\lambda = 0$, $1$ for $\lambda = 3$).
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

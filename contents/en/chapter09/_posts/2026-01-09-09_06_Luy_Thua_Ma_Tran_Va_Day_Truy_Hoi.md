@@ -158,6 +158,63 @@ By induction, $F^k = \begin{bmatrix} F_{k+1} & F_k \\ F_k & F_{k-1} \end{bmatrix
 
 </details>
 
+**Exercise 6.** Compute $A^k$ for $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$ using diagonalization.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+From Exercise 6 of Lesson 09-02: $\lambda_1 = 5$ with $v_1 = (1, 1)$ and $\lambda_2 = 2$ with $v_2 = (1, -2)$. With $P = \begin{bmatrix} 1 & 1 \\ 1 & -2 \end{bmatrix}$ and $P^{-1} = \frac{1}{3}\begin{bmatrix} 2 & 1 \\ 1 & -1 \end{bmatrix}$,
+$$A^k = P\begin{bmatrix} 5^k & 0 \\ 0 & 2^k \end{bmatrix}P^{-1} = \frac{1}{3}\begin{bmatrix} 2\cdot 5^k + 2^k & 5^k - 2^k \\ 2\cdot 5^k - 2\cdot 2^k & 5^k + 2\cdot 2^k \end{bmatrix}.$$
+
+</details>
+
+**Exercise 7.** Find a closed-form formula for the recurrence $x_0 = 2$, $x_1 = 5$, $x_{k+2} = 3x_{k+1} - 2x_k$ using a matrix.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The transition matrix is $A = \begin{bmatrix} 3 & -2 \\ 1 & 0 \end{bmatrix}$ with $p_A(\lambda) = \lambda^2 - 3\lambda + 2 = (\lambda - 2)(\lambda - 1)$. Hence $x_k = \alpha 2^k + \beta 1^k$. Solving $x_0 = \alpha + \beta = 2$ and $x_1 = 2\alpha + \beta = 5$ gives $\alpha = 3, \beta = -1$, so $x_k = 3 \cdot 2^k - 1$.
+
+</details>
+
+**Exercise 8.** Let $M = \begin{bmatrix} 0.8 & 0.3 \\ 0.2 & 0.7 \end{bmatrix}$ and $x_0 = \begin{bmatrix} 100 \\ 0 \end{bmatrix}$. Find $x_k = M^k x_0$ and $\lim_{k \to \infty} x_k$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$\operatorname{tr} M = 1.5$ and $\det M = 0.5$, giving eigenvalues $\lambda_1 = 1$ with $v_1 = (3, 2)$ and $\lambda_2 = 0.5$ with $v_2 = (1, -1)$. Writing $x_0 = 20 v_1 + 40 v_2$, we obtain
+$$x_k = 20\begin{bmatrix} 3 \\ 2 \end{bmatrix} + 40(0.5)^k\begin{bmatrix} 1 \\ -1 \end{bmatrix} \xrightarrow{k \to \infty} \begin{bmatrix} 60 \\ 40 \end{bmatrix}.$$
+
+</details>
+
+**Exercise 9.** For $A = \begin{bmatrix} 5 & 2 \\ 2 & 5 \end{bmatrix}$, find the dominant eigenvalue and the convergence rate $\lvert \lambda_2 / \lambda_1 \rvert$ of power iteration. What happens if you start at $x_0 = (1, -1)$?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The eigenvalues are $\lambda_1 = 7$ with $v_1 = (1, 1)$ and $\lambda_2 = 3$ with $v_2 = (1, -1)$. The dominant eigenvalue is $7$ and the convergence rate is $\lvert\lambda_2/\lambda_1\rvert = 3/7$. Starting at $x_0 = (1, -1) = v_2$ (zero component along $v_1$), $A^k x_0 = 3^k(1, -1)$ stays along $v_2$ and does not converge to $v_1$ (in exact arithmetic).
+
+</details>
+
+**Exercise 10.** Write $x_{k+1} = 2x_k + 3y_k$, $y_{k+1} = x_k + 4y_k$ in matrix form $v_{k+1} = Av_k$, and find $\lim_{k \to \infty} x_k / y_k$ when $v_0 = (1, 0)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$A = \begin{bmatrix} 2 & 3 \\ 1 & 4 \end{bmatrix}$ has $\operatorname{tr} A = 6$ and $\det A = 5$, so $\lambda_1 = 5$ with $v_1 = (1, 1)$ and $\lambda_2 = 1$ with $v_2 = (-3, 1)$. Since $v_0 = \frac{1}{4}v_1 - \frac{1}{4}v_2$ has a nonzero $v_1$-component, $v_k \approx \frac{1}{4} 5^k (1, 1)$ for large $k$, so $\lim_{k \to \infty} x_k / y_k = 1$.
+
+</details>
+
+**Exercise 11 (advanced).** Suppose $A$ is diagonalizable with all eigenvalues satisfying $\lvert \lambda_i \rvert < 1$. Prove that $\lim_{k \to \infty} A^k = 0$ and $\sum_{k=0}^\infty A^k = (I - A)^{-1}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Write $A = PDP^{-1}$ with $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$. Then $A^k = PD^kP^{-1} \to 0$ because $\lambda_i^k \to 0$ for each $i$. Moreover, $I - A = P(I - D)P^{-1}$ is invertible (since $1 - \lambda_i \ne 0$), and
+$$\sum_{k=0}^{m-1} A^k = P\left(\sum_{k=0}^{m-1} D^k\right)P^{-1} \xrightarrow{m \to \infty} P(I - D)^{-1}P^{-1} = (I - A)^{-1}.$$
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

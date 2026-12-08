@@ -128,6 +128,60 @@ Bậc 1 quá đơn giản (thiếu khớp). Bậc 9 đi qua cả 10 điểm, ph�
 
 </details>
 
+**Bài tập 6 (cơ bản).** Khớp đường thẳng $y = a + bt$ theo bình phương tối thiểu vào bốn điểm $(-1, 0)$, $(0, 1)$, $(1, 3)$, $(2, 4)$, rồi tính giá trị khớp $\hat{y}$ và phần dư $r = y - \hat{y}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$A = \begin{bmatrix} 1 & -1 \\ 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{bmatrix}$, $A^T A = \begin{bmatrix} 4 & 2 \\ 2 & 6 \end{bmatrix}$, $A^T y = \begin{bmatrix} 8 \\ 11 \end{bmatrix}$. Giải ra $a = 1{,}3$, $b = 1{,}4$ (đường thẳng $y = 1{,}3 + 1{,}4t$). Khi đó $\hat{y} = (-0{,}1;\ 1{,}3;\ 2{,}7;\ 4{,}1)$ và $r = (0{,}1;\ -0{,}3;\ 0{,}3;\ -0{,}1)$.
+
+</details>
+
+**Bài tập 7 (cơ bản).** Tính hệ số xác định $R^2 = 1 - \frac{\lVert y - \hat{y} \rVert^2}{\lVert y - \bar{y}\mathbf{1} \rVert^2}$ cho mô hình ở Bài tập 6.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$\lVert y - \hat{y} \rVert^2 = 0{,}1^2 + (-0{,}3)^2 + 0{,}3^2 + (-0{,}1)^2 = 0{,}2$. Với $\bar{y} = 2$, $\lVert y - \bar{y}\mathbf{1} \rVert^2 = (-2)^2 + (-1)^2 + 1^2 + 2^2 = 10$. Vậy $R^2 = 1 - \frac{0{,}2}{10} = 0{,}98$.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Trong thí nghiệm định luật Hooke, độ giãn lò xo $x = (1, 2, 3, 4)\text{ cm}$ ứng với lực $F = (2{,}1;\ 3{,}9;\ 6{,}2;\ 7{,}8)\text{ N}$. Khớp mô hình đi qua gốc $F = kx$ theo bình phương tối thiểu để ước lượng độ cứng $k$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$\hat{k} = \frac{x \cdot F}{x \cdot x} = \frac{1(2{,}1) + 2(3{,}9) + 3(6{,}2) + 4(7{,}8)}{1 + 4 + 9 + 16} = \frac{59{,}7}{30} = 1{,}99\text{ N/cm}$.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Viết ma trận thiết kế $4 \times 3$ cho mô hình hồi quy hai biến $y = \beta_0 + \beta_1 x_1 + \beta_2 x_2$ trên dữ liệu $(x_1, x_2, y)$: $(1, 0, 3)$, $(0, 1, 2)$, $(1, 1, 5)$, $(2, 1, 7)$, và lập hệ phương trình chuẩn $A^T A \hat{\beta} = A^T y$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$A = \begin{bmatrix} 1 & 1 & 0 \\ 1 & 0 & 1 \\ 1 & 1 & 1 \\ 1 & 2 & 1 \end{bmatrix}$, $y = \begin{bmatrix} 3 \\ 2 \\ 5 \\ 7 \end{bmatrix}$. Khi đó $A^T A = \begin{bmatrix} 4 & 4 & 3 \\ 4 & 6 & 3 \\ 3 & 3 & 3 \end{bmatrix}$ và $A^T y = \begin{bmatrix} 17 \\ 22 \\ 14 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 10 (vận dụng).** Giải thích vì sao việc quy tâm biến dự báo $t$ quanh trung bình $\bar{t}$ (dùng $t - \bar{t}$ thay cho $t$) làm hai cột của ma trận thiết kế hồi quy đơn trở nên trực giao, và điều đó giúp đơn giản hoá việc tính hệ số góc và tung độ gốc như thế nào.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Cột đầu là $\mathbf{1} = (1, \dots, 1)^T$, cột thứ hai là $t - \bar{t}\mathbf{1}$. Tích vô hướng của chúng bằng $\sum_{i=1}^m (t_i - \bar{t}) = 0$, nên $A^T A$ trở thành ma trận đường chéo: hệ số tung độ gốc tách rời thành $\bar{y}$ và hệ số góc chỉ là phép chiếu một chiều $\hat{b} = \frac{(t - \bar{t}\mathbf{1}) \cdot y}{\lVert t - \bar{t}\mathbf{1} \rVert^2}$.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Chứng minh rằng trong mọi mô hình hồi quy tuyến tính có cột hệ số tự do $\mathbf{1}$, tổng các phần dư luôn bằng $0$ ($\sum_{i=1}^m r_i = 0$) và điểm $(\bar{t}, \bar{y})$ luôn nằm trên đường thẳng khớp (với hồi quy đơn $y = a + bt$).
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vì $\mathbf{1}$ là cột đầu của $A$ và $r = y - \hat{y} \perp \operatorname{Col} A$, ta có $\mathbf{1} \cdot r = \sum_{i=1}^m r_i = 0$. Do đó $\sum \hat{y}_i = \sum y_i$, chia cho $m$ được $\bar{y} = \frac{1}{m}\sum (\hat{a} + \hat{b} t_i) = \hat{a} + \hat{b}\bar{t}$, tức $(\bar{t}, \bar{y})$ nằm trên đường thẳng khớp.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

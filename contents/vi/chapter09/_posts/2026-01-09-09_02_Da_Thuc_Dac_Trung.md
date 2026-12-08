@@ -132,6 +132,64 @@ $B - \lambda I = P^{-1}(A - \lambda I)P$, nên $\det(B - \lambda I) = \det(P^{-1
 
 </details>
 
+**Bài tập 6.** Tìm đa thức đặc trưng, trị riêng và vectơ riêng của $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$p_A(\lambda) = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2)$, nên trị riêng là $5$ và $2$. Vectơ riêng: $\lambda = 5$: $(1, 1)$; $\lambda = 2$: $(1, -2)$.
+
+</details>
+
+**Bài tập 7.** Tìm trị riêng và vectơ riêng của ma trận tam giác trên $A = \begin{bmatrix} 2 & 1 & 1 \\ 0 & 3 & 2 \\ 0 & 0 & -1 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Ma trận tam giác trên nên trị riêng nằm trên đường chéo: $\lambda = 2, 3, -1$.
+- $\lambda = 2$: $(1, 0, 0)$.
+- $\lambda = 3$: $(1, 1, 0)$.
+- $\lambda = -1$: $(1, 3, -6)$.
+
+</details>
+
+**Bài tập 8.** Cho ma trận $A$ cỡ $2 \times 2$ có hai trị riêng là $3$ và $-5$. Tính $\operatorname{tr}(A^2)$, $\det(A^2)$ và $\det(A + 2I)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Các trị riêng của $A^2$ là $3^2 = 9$ và $(-5)^2 = 25$, nên $\operatorname{tr}(A^2) = 9 + 25 = 34$ và $\det(A^2) = 9 \cdot 25 = 225$. Các trị riêng của $A + 2I$ là $3 + 2 = 5$ và $-5 + 2 = -3$, nên $\det(A + 2I) = 5 \cdot (-3) = -15$.
+
+</details>
+
+**Bài tập 9.** Với những giá trị thực nào của $k$ thì ma trận $A = \begin{bmatrix} 1 & k \\ 4 & 1 \end{bmatrix}$ có: (a) hai trị riêng thực phân biệt; (b) một trị riêng thực kép; (c) không có trị riêng thực?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$p_A(\lambda) = (1 - \lambda)^2 - 4k = \lambda^2 - 2\lambda + (1 - 4k)$, có biệt thức $\Delta = 4 - 4(1 - 4k) = 16k$.
+(a) $k > 0$; (b) $k = 0$; (c) $k < 0$.
+
+</details>
+
+**Bài tập 10.** Chứng minh rằng với ma trận $A$ cỡ $n \times n$, số hạng tự do của $p_A(\lambda) = \det(A - \lambda I)$ bằng $\det A$, và nếu $A$ có cỡ $3 \times 3$ thì hệ số của $\lambda^2$ bằng $-\operatorname{tr} A$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Thay $\lambda = 0$ vào $p_A(\lambda)$ ta được $p_A(0) = \det(A - 0\cdot I) = \det A$, chính là số hạng tự do. Với $A$ cỡ $3 \times 3$, trong khai triển $\det(A - \lambda I)$, chỉ tích các phần tử trên đường chéo $(a_{11} - \lambda)(a_{22} - \lambda)(a_{33} - \lambda)$ chứa $\lambda^3$ và $\lambda^2$; các số hạng khác chứa tối đa một phần tử đường chéo nên bậc theo $\lambda$ không quá $1$. Do đó hệ số của $\lambda^2$ là $-(a_{11} + a_{22} + a_{33}) = -\operatorname{tr} A$.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Cho ma trận hạng $1$ dạng $A = uv^T \in \mathbb{R}^{n \times n}$ với $u, v \ne 0$. Tìm tất cả trị riêng của $A$ và số chiều không gian riêng tương ứng.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vì $\operatorname{rank}(A) = 1$, không gian nghiệm $\operatorname{Null}(A)$ có số chiều $n - 1$, nên $\lambda = 0$ là trị riêng với $\dim E_0 \ge n - 1$. Ngoài ra $Au = (uv^T)u = (v^T u)u$, nên $\lambda = v^T u$ là trị riêng ứng với vectơ riêng $u$. Nếu $v^T u \ne 0$ thì $A$ có trị riêng $v^T u$ (bội $1$) và $0$ (bội $n - 1$); nếu $v^T u = 0$ thì mọi trị riêng của $A$ đều bằng $0$ và $\dim E_0 = n - 1$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

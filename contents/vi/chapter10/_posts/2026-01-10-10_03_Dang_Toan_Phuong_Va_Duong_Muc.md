@@ -121,6 +121,62 @@ $A = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ có trị riêng $2$ và $0$.
 
 </details>
 
+**Bài tập 5.** Viết ma trận đối xứng của dạng toàn phương $q(x_1, x_2, x_3) = 2x_1^2 - x_2^2 + 4x_3^2 - 2x_1x_2 + 8x_1x_3$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$A = \begin{bmatrix} 2 & -1 & 4 \\ -1 & -1 & 0 \\ 4 & 0 & 4 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 6.** Nhận dạng đường bậc hai $5x^2 - 4xy + 8y^2 = 36$, tìm các trục chính và độ dài hai nửa trục.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$A = \begin{bmatrix} 5 & -2 \\ -2 & 8 \end{bmatrix}$ có $\operatorname{tr} A = 13$, $\det A = 36$, nên trị riêng $\lambda_1 = 9$ (hướng $(1, -2)$) và $\lambda_2 = 4$ (hướng $(2, 1)$). Dạng chính tắc: $9y_1^2 + 4y_2^2 = 36 \iff \frac{y_1^2}{4} + \frac{y_2^2}{9} = 1$. Đây là một elip có nửa trục $2$ theo hướng $(1, -2)$ và nửa trục $3$ theo hướng $(2, 1)$.
+
+</details>
+
+**Bài tập 7.** Nhận dạng đường mức $2x^2 + 4xy - y^2 = 1$ bằng định lý trục chính.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$A = \begin{bmatrix} 2 & 2 \\ 2 & -1 \end{bmatrix}$ có $\operatorname{tr} A = 1$, $\det A = -6$, nên trị riêng $\lambda_1 = 3$ (hướng $(2, 1)$) và $\lambda_2 = -2$ (hướng $(-1, 2)$). Dạng chính tắc là $3y_1^2 - 2y_2^2 = 1$: hyperbol có trục thực nằm theo phương $(2, 1)$.
+
+</details>
+
+**Bài tập 8.** Tìm giá trị lớn nhất và nhỏ nhất của $q(x, y) = 5x^2 + 4xy + 2y^2$ trên đường tròn đơn vị $x^2 + y^2 = 1$, và chỉ ra các điểm đạt cực trị.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$A = \begin{bmatrix} 5 & 2 \\ 2 & 2 \end{bmatrix}$ có trị riêng $\lambda_{\max} = 6$ (ứng với $\pm \frac{1}{\sqrt{5}}(2, 1)$) và $\lambda_{\min} = 1$ (ứng với $\pm \frac{1}{\sqrt{5}}(1, -2)$). Trên đường tròn đơn vị $y_1^2 + y_2^2 = 1$, $q = 6y_1^2 + y_2^2$, nên $\max q = 6$ đạt tại $\pm \frac{1}{\sqrt{5}}(2, 1)$ và $\min q = 1$ đạt tại $\pm \frac{1}{\sqrt{5}}(1, -2)$.
+
+</details>
+
+**Bài tập 9.** Nhận dạng mặt bậc hai $x_1^2 + x_2^2 + x_3^2 + 2x_1x_2 = 1$ trong $\mathbb{R}^3$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$A = \begin{bmatrix} 1 & 1 & 0 \\ 1 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$ có trị riêng $2, 1, 0$. Dạng chính tắc là $2y_1^2 + y_2^2 = 1$ (không phụ thuộc $y_3$, tức phương $(1, -1, 0)$). Đây là một mặt trụ elip có trục song song với đường $x_1 + x_2 = 0, x_3 = 0$.
+
+</details>
+
+**Bài tập 10 (nâng cao).** Cho hàm $f(x, y) = x^2 + 4xy + 5y^2 - 2x - 6y + 3$. Tìm điểm dừng $(x_0, y_0)$ và viết $f(x, y)$ theo biến dịch $u = x - x_0$, $v = y - y_0$ để chứng tỏ các đường mức $f(x, y) = c$ ($c > 1$) là các elip đồng tâm.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Giải $\nabla f = (2x + 4y - 2,\, 4x + 10y - 6) = (0, 0)$ được điểm dừng $(x_0, y_0) = (-1, 1)$, với $f(-1, 1) = 1$. Khai triển Taylor quanh $(-1, 1)$ cho
+$$f(x, y) = 1 + u^2 + 4uv + 5v^2 = 1 + \begin{bmatrix} u & v \end{bmatrix}\begin{bmatrix} 1 & 2 \\ 2 & 5 \end{bmatrix}\begin{bmatrix} u \\ v \end{bmatrix}.$$
+Ma trận Hessian $\begin{bmatrix} 1 & 2 \\ 2 & 5 \end{bmatrix}$ có $\operatorname{tr} = 6 > 0$ và $\det = 1 > 0$ nên có hai trị riêng dương. Vậy với $c > 1$, đường mức $f(x, y) = c$ là elip có tâm tại $(-1, 1)$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

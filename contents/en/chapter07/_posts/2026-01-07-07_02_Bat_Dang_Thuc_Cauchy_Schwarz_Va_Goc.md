@@ -167,6 +167,60 @@ The triangle inequality for $u = (u - v) + v$ gives $\lVert u \rVert - \lVert v 
 
 </details>
 
+**Exercise 6 (basic).** Find the angle $\theta$ between $u = (1, -2, 2)$ and $v = (2, 2, -1)$ in $\mathbb{R}^3$ with the standard dot product.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$u \cdot v = 2 - 4 - 2 = -4$, $\lVert u \rVert = 3$, and $\lVert v \rVert = 3$. Hence $\cos\theta = -\frac{4}{9}$, so $\theta = \arccos(-4/9) \approx 116.4^\circ$.
+
+</details>
+
+**Exercise 7 (basic).** In $C[0, 1]$ with $\langle f, g \rangle = \int_0^1 f(x)g(x)\,dx$, find $\cos\theta$ between $f(x) = 1$ and $g(x) = x$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$\langle 1, x \rangle = \int_0^1 x\,dx = \frac{1}{2}$, $\lVert 1 \rVert = 1$, and $\lVert x \rVert = \sqrt{\int_0^1 x^2\,dx} = \frac{1}{\sqrt{3}}$. Thus $\cos\theta = \frac{1/2}{1 \cdot 1/\sqrt{3}} = \frac{\sqrt{3}}{2}$, giving an angle of $30^\circ$.
+
+</details>
+
+**Exercise 8 (applied).** Two documents have term-frequency vectors $d_1 = (3, 1, 0, 2)$ and $d_2 = (6, 2, 0, 4)$, while a third has $d_3 = (0, 1, 4, 0)$. Compute the cosine similarity between $(d_1, d_2)$ and between $(d_1, d_3)$, and explain why document length does not affect cosine similarity.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Since $d_2 = 2d_1$, $\cos(d_1, d_2) = 1$ (identical word proportions). For $d_1$ and $d_3$: $d_1 \cdot d_3 = 1$, $\lVert d_1 \rVert = \sqrt{14}$, $\lVert d_3 \rVert = \sqrt{17}$, so $\cos(d_1, d_3) = \frac{1}{\sqrt{238}} \approx 0.065$. Dividing by $\lVert d_i \rVert \lVert d_j \rVert$ cancels any positive scaling of a document vector.
+
+</details>
+
+**Exercise 9 (applied).** Using Cauchy–Schwarz, prove that for any real numbers $x_1, \dots, x_n$, $\left(\sum_{i=1}^n x_i\right)^2 \le n \sum_{i=1}^n x_i^2$. When does equality hold?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Apply Cauchy–Schwarz to $u = (x_1, \dots, x_n)$ and $v = (1, \dots, 1)$ in $\mathbb{R}^n$: $(u \cdot v)^2 \le \lVert u \rVert^2 \lVert v \rVert^2$, which is $\left(\sum x_i\right)^2 \le n \sum x_i^2$. Equality holds when $u$ is a scalar multiple of $v$, i.e., $x_1 = x_2 = \dots = x_n$.
+
+</details>
+
+**Exercise 10 (applied).** Verify the triangle inequality $\lVert u + v \rVert \le \lVert u \rVert + \lVert v \rVert$ for $u = (3, 4)$ and $v = (5, -12)$. In general, when does equality hold?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$u + v = (8, -8)$ has $\lVert u + v \rVert = 8\sqrt{2} \approx 11.31$, while $\lVert u \rVert + \lVert v \rVert = 5 + 13 = 18$, so $8\sqrt{2} < 18$. Equality holds in general when $u = 0$, $v = 0$, or $u = cv$ with $c > 0$ (same direction).
+
+</details>
+
+**Exercise 11 (advanced).** Let $u, v$ be vectors in an inner product space $V$. Prove the Pythagorean theorem: $\lVert u + v \rVert^2 = \lVert u \rVert^2 + \lVert v \rVert^2$ if and only if $u \perp v$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Expanding gives $\lVert u + v \rVert^2 = \langle u + v, u + v \rangle = \lVert u \rVert^2 + 2\langle u, v \rangle + \lVert v \rVert^2$. Thus $\lVert u + v \rVert^2 = \lVert u \rVert^2 + \lVert v \rVert^2 \iff 2\langle u, v \rangle = 0 \iff u \perp v$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

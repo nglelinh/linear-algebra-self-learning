@@ -158,6 +158,63 @@ Bằng quy nạp, $F^k = \begin{bmatrix} F_{k+1} & F_k \\ F_k & F_{k-1} \end{bma
 
 </details>
 
+**Bài tập 6.** Tính $A^k$ với $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$ bằng cách chéo hoá.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Từ Bài tập 6 Bài 09-02: $\lambda_1 = 5$ với $v_1 = (1, 1)$ và $\lambda_2 = 2$ với $v_2 = (1, -2)$. Đặt $P = \begin{bmatrix} 1 & 1 \\ 1 & -2 \end{bmatrix}$, $P^{-1} = \frac{1}{3}\begin{bmatrix} 2 & 1 \\ 1 & -1 \end{bmatrix}$, ta được
+$$A^k = P\begin{bmatrix} 5^k & 0 \\ 0 & 2^k \end{bmatrix}P^{-1} = \frac{1}{3}\begin{bmatrix} 2\cdot 5^k + 2^k & 5^k - 2^k \\ 2\cdot 5^k - 2\cdot 2^k & 5^k + 2\cdot 2^k \end{bmatrix}.$$
+
+</details>
+
+**Bài tập 7.** Tìm công thức tường minh cho dãy truy hồi $x_0 = 2$, $x_1 = 5$, $x_{k+2} = 3x_{k+1} - 2x_k$ bằng phương pháp ma trận.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Ma trận chuyển là $A = \begin{bmatrix} 3 & -2 \\ 1 & 0 \end{bmatrix}$ với $p_A(\lambda) = \lambda^2 - 3\lambda + 2 = (\lambda - 2)(\lambda - 1)$. Do đó $x_k = \alpha 2^k + \beta 1^k$. Từ $x_0 = \alpha + \beta = 2$ và $x_1 = 2\alpha + \beta = 5$ suy ra $\alpha = 3, \beta = -1$, tức $x_k = 3 \cdot 2^k - 1$.
+
+</details>
+
+**Bài tập 8.** Cho $M = \begin{bmatrix} 0{,}8 & 0{,}3 \\ 0{,}2 & 0{,}7 \end{bmatrix}$ và $x_0 = \begin{bmatrix} 100 \\ 0 \end{bmatrix}$. Tìm $x_k = M^k x_0$ và $\lim_{k \to \infty} x_k$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$\operatorname{tr} M = 1{,}5$, $\det M = 0{,}5$, nên trị riêng là $\lambda_1 = 1$ với $v_1 = (3, 2)$ và $\lambda_2 = 0{,}5$ với $v_2 = (1, -1)$. Phân tích $x_0 = 20 v_1 + 40 v_2$, suy ra
+$$x_k = 20\begin{bmatrix} 3 \\ 2 \end{bmatrix} + 40(0{,}5)^k\begin{bmatrix} 1 \\ -1 \end{bmatrix} \xrightarrow{k \to \infty} \begin{bmatrix} 60 \\ 40 \end{bmatrix}.$$
+
+</details>
+
+**Bài tập 9.** Cho $A = \begin{bmatrix} 5 & 2 \\ 2 & 5 \end{bmatrix}$. Tìm trị riêng trội và tốc độ hội tụ $\lvert \lambda_2 / \lambda_1 \rvert$ của phép lặp luỹ thừa. Điều gì xảy ra nếu ta khởi tạo đúng vectơ $x_0 = (1, -1)$?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Trị riêng là $\lambda_1 = 7$ với $v_1 = (1, 1)$ và $\lambda_2 = 3$ với $v_2 = (1, -1)$. Trị riêng trội là $7$ và tốc độ hội tụ theo $\lvert\lambda_2/\lambda_1\rvert = 3/7$. Nếu $x_0 = (1, -1) = v_2$ (thành phần theo $v_1$ bằng $0$), thì $A^k x_0 = 3^k(1, -1)$ luôn giữ hướng $v_2$ và phép lặp không hội tụ về $v_1$ (trừ khi sai số làm tròn đưa vào thành phần $v_1$).
+
+</details>
+
+**Bài tập 10.** Viết hệ $x_{k+1} = 2x_k + 3y_k$, $y_{k+1} = x_k + 4y_k$ dưới dạng ma trận $v_{k+1} = Av_k$ và tìm giới hạn tỷ số $x_k / y_k$ khi $k \to \infty$ với $v_0 = (1, 0)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$A = \begin{bmatrix} 2 & 3 \\ 1 & 4 \end{bmatrix}$ có $\operatorname{tr} A = 6$, $\det A = 5$, nên trị riêng là $\lambda_1 = 5$ với $v_1 = (1, 1)$ và $\lambda_2 = 1$ với $v_2 = (-3, 1)$. Vì $v_0 = \frac{1}{4}v_1 - \frac{1}{4}v_2$ có thành phần khác $0$ theo $v_1$, khi $k \to \infty$ thì $v_k \approx \frac{1}{4} 5^k (1, 1)$, nên $\lim_{k \to \infty} x_k / y_k = 1$.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Giả sử $A$ chéo hoá được và mọi trị riêng $\lambda_i$ đều thoả $\lvert \lambda_i \rvert < 1$. Chứng minh $\lim_{k \to \infty} A^k = 0$ và chuỗi ma trận $\sum_{k=0}^\infty A^k$ hội tụ về $(I - A)^{-1}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Viết $A = PDP^{-1}$ với $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$. Khi đó $A^k = PD^kP^{-1} \to 0$ vì $\lambda_i^k \to 0$ với mọi $i$. Hơn nữa, $I - A = P(I - D)P^{-1}$ khả nghịch (vì $1 - \lambda_i \ne 0$), và
+$$\sum_{k=0}^{m-1} A^k = P\left(\sum_{k=0}^{m-1} D^k\right)P^{-1} \xrightarrow{m \to \infty} P(I - D)^{-1}P^{-1} = (I - A)^{-1}.$$
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

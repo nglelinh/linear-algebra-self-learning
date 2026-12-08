@@ -163,6 +163,60 @@ With $u = e_1$, $v = e_2$: $\lVert u + v \rVert_1^2 + \lVert u - v \rVert_1^2 = 
 
 </details>
 
+**Exercise 6 (basic).** On $\mathbb{R}^2$, consider the inner product $\langle u, v \rangle = 3u_1 v_1 + 2u_2 v_2$. Compute $\langle (2, -1), (1, 3) \rangle$, $\lVert (2, -1) \rVert$, and the distance $d((2, -1), (1, 3))$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$\langle (2, -1), (1, 3) \rangle = 3(2)(1) + 2(-1)(3) = 0$ (orthogonal). $\lVert (2, -1) \rVert = \sqrt{3(4) + 2(1)} = \sqrt{14}$. The difference is $(1, -4)$, so $d = \sqrt{3(1) + 2(16)} = \sqrt{35}$.
+
+</details>
+
+**Exercise 7 (basic).** For which values of $c \in \mathbb{R}$ does $M = \begin{bmatrix} 2 & c \\ c & 5 \end{bmatrix}$ define a valid inner product $\langle u, v \rangle = u^T M v$ on $\mathbb{R}^2$?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$M$ is already symmetric. For $u^T M u = 2u_1^2 + 2c u_1 u_2 + 5u_2^2 > 0$ for all $u \ne 0$, we need $\det M = 10 - c^2 > 0$, i.e., $-\sqrt{10} < c < \sqrt{10}$.
+
+</details>
+
+**Exercise 8 (applied).** On $P_2$, define $\langle p, q \rangle = p(-1)q(-1) + p(0)q(0) + p(1)q(1)$. Verify positive-definiteness and compute $\lVert x^2 \rVert$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Clearly $\langle p, p \rangle = p(-1)^2 + p(0)^2 + p(1)^2 \ge 0$. If $\langle p, p \rangle = 0$, then $p(-1) = p(0) = p(1) = 0$; since $p$ has degree $\le 2$ with $3$ distinct roots, $p \equiv 0$. For $p(x) = x^2$, $\lVert x^2 \rVert^2 = (-1)^4 + 0^4 + 1^4 = 2$, so $\lVert x^2 \rVert = \sqrt{2}$.
+
+</details>
+
+**Exercise 9 (applied).** In a Mahalanobis distance setting with $\Sigma^{-1} = \begin{bmatrix} 4 & 0 \\ 0 & 1 \end{bmatrix}$, compare $x = (1, 0)$ and $y = (0, 2)$ relative to the origin $(0, 0)$. Which has larger Euclidean norm, and how do their Mahalanobis norms $\sqrt{z^T \Sigma^{-1} z}$ compare?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Euclidean norms: $\lVert x \rVert_2 = 1 < \lVert y \rVert_2 = 2$. Mahalanobis norms: $\sqrt{x^T \Sigma^{-1} x} = \sqrt{4 \cdot 1^2} = 2$ and $\sqrt{y^T \Sigma^{-1} y} = \sqrt{1 \cdot 2^2} = 2$: they are equal, because the second direction has $4$ times the variance, making a deviation of $2$ along it equivalent to $1$ along the first.
+
+</details>
+
+**Exercise 10 (applied).** On $C[0, 1]$, use the weighted inner product $\langle f, g \rangle = \int_0^1 (1 + x) f(x) g(x)\,dx$ to compute $\langle 1, x \rangle$ and $\lVert 1 \rVert$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$\langle 1, x \rangle = \int_0^1 (x + x^2)\,dx = \frac{1}{2} + \frac{1}{3} = \frac{5}{6}$. Also $\lVert 1 \rVert^2 = \int_0^1 (1 + x)\,dx = \frac{3}{2}$, so $\lVert 1 \rVert = \sqrt{\frac{3}{2}}$.
+
+</details>
+
+**Exercise 11 (advanced).** Prove the polarization identity in any real inner product space: $\langle u, v \rangle = \frac{1}{4}\left(\lVert u + v \rVert^2 - \lVert u - v \rVert^2\right)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Expand $\lVert u + v \rVert^2 = \lVert u \rVert^2 + 2\langle u, v \rangle + \lVert v \rVert^2$ and $\lVert u - v \rVert^2 = \lVert u \rVert^2 - 2\langle u, v \rangle + \lVert v \rVert^2$. Subtracting gives $4\langle u, v \rangle$, and dividing by $4$ yields the identity.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

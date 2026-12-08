@@ -175,6 +175,67 @@ SymPy returns exactly $(-2, 1, 0, 0)$ and $(1, 0, -2, 1)$. SciPy returns two dif
 
 </details>
 
+**Exercise 6 (basic).** Write the solution set of $Ax = 0$ as a $\operatorname{span}$ for:
+$$A = \begin{bmatrix} 1 & 2 & -1 & 3 \\ 2 & 4 & -2 & 6 \end{bmatrix}.$$
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+The RREF is $\begin{bmatrix} 1 & 2 & -1 & 3 \\ 0 & 0 & 0 & 0 \end{bmatrix}$. Pivot $x_1$, free variables $x_2, x_3, x_4$, and $x_1 = -2x_2 + x_3 - 3x_4$. Thus:
+$$\operatorname{Nul} A = \operatorname{span}\{(-2, 1, 0, 0),\ (1, 0, 1, 0),\ (-3, 0, 0, 1)\}.$$
+
+</details>
+
+**Exercise 7 (basic).** Suppose $x_1 = (1, 2, 0)$ and $x_2 = (3, 1, -1)$ are two solutions to $Ax = b$. Find a nonzero solution to $Ax = 0$ and another solution to $Ax = b$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+- Their difference solves the homogeneous system: $x_h = x_2 - x_1 = (2, -1, -1) \ne 0$ satisfies $Ax_h = 0$.
+- Another solution to $Ax = b$ is $x_1 + 2x_h = (5, 0, -2)$ (or $\tfrac12(x_1 + x_2) = (2, \tfrac32, -\tfrac12)$).
+
+</details>
+
+**Exercise 8 (applied).** Given that $x_p = (2, -1, 3)$ solves $Ax = b$ and $\operatorname{Nul} A = \operatorname{span}\{(1, 1, 0), (0, -2, 1)\}$, check whether $y = (4, -3, 5)$ is also a solution to $Ax = b$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+$y$ is a solution iff $y - x_p \in \operatorname{Nul} A$. Here $y - x_p = (2, -2, 2)$. Solving $c_1(1, 1, 0) + c_2(0, -2, 1) = (2, -2, 2)$ gives $c_1 = 2, c_2 = 2$, and the middle component is $2 - 4 = -2$, which matches! So $y$ **is** a solution.
+
+</details>
+
+**Exercise 9 (applied).** Solve the nonhomogeneous system and write the general solution in the form $x_p + x_h$:
+$$\begin{cases} x_1 - 2x_2 + x_3 = 3, \\ 2x_1 - 4x_2 + 5x_3 = 9. \end{cases}$$
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Row reduction gives $\left[\begin{array}{ccc|c} 1 & -2 & 0 & 2 \\ 0 & 0 & 1 & 1 \end{array}\right]$. With free variable $x_2 = t$, we have $x_3 = 1$ and $x_1 = 2 + 2t$:
+$$x = (2, 0, 1) + t(2, 1, 0),\quad t \in \mathbb{R}.$$
+
+</details>
+
+**Exercise 10 (applied).** Compare the solution structure of the differential equation $y'' - y = 2$ with $Ax = b$: give a particular solution $y_p$ and the general solution of the homogeneous equation $y'' - y = 0$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+A constant particular solution is $y_p(t) = -2$. The homogeneous equation $y'' - y = 0$ has general solution $y_h(t) = c_1 e^t + c_2 e^{-t}$. By linearity, the general solution of $y'' - y = 2$ is $y(t) = -2 + c_1 e^t + c_2 e^{-t}$, mirroring $x = x_p + x_h$.
+
+</details>
+
+**Exercise 11 (advanced).** Prove that a consistent system $Ax = b$ has a **unique** solution if and only if the associated homogeneous system $Ax = 0$ has only the trivial solution $x = 0$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Let $x_p$ be one solution to $Ax = b$. Every solution has the form $x_p + x_h$ with $x_h \in \operatorname{Nul} A$.
+- If $\operatorname{Nul} A = \{0\}$, then $x_p + x_h = x_p$ is unique.
+- Conversely, if $x_p$ is unique, then for every $x_h \in \operatorname{Nul} A$, $x_p + x_h$ also solves $Ax = b$, so $x_p + x_h = x_p \implies x_h = 0$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

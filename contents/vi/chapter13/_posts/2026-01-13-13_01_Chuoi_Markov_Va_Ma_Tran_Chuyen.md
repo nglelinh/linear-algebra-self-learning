@@ -126,6 +126,65 @@ $P = \tfrac12\begin{bmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{bmatrix}$,
 
 </details>
 
+**Bài tập 5.** Cho chuỗi Markov $3$ trạng thái có ma trận chuyển $P = \begin{bmatrix} 0{,}5 & 0{,}2 & 0 \\ 0{,}5 & 0{,}5 & 0{,}4 \\ 0 & 0{,}3 & 0{,}6 \end{bmatrix}$. Kiểm tra $P$ ngẫu nhiên theo cột và tính phân phối $x_1, x_2$ khi xuất phát từ $x_0 = (1, 0, 0)^T$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Mọi phần tử không âm và tổng các cột đều bằng $1$: $0{,}5+0{,}5+0 = 1$, $0{,}2+0{,}5+0{,}3 = 1$, $0+0{,}4+0{,}6 = 1$. Từ $x_0 = (1, 0, 0)^T$:
+- $x_1 = P x_0 = (0{,}5;\ 0{,}5;\ 0)^T$.
+- $x_2 = P x_1 = (0{,}35;\ 0{,}5;\ 0{,}15)^T$.
+
+</details>
+
+**Bài tập 6.** Lập ma trận chuyển $P$ cho bước ngẫu nhiên trên chu trình $4$ đỉnh $1 - 2 - 3 - 4 - 1$ (mỗi bước đi sang một trong hai đỉnh kề với xác suất bằng nhau), và tính $P^2$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$$P = \frac{1}{2}\begin{bmatrix} 0 & 1 & 0 & 1 \\ 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \\ 1 & 0 & 1 & 0 \end{bmatrix}, \quad P^2 = \frac{1}{2}\begin{bmatrix} 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \\ 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \end{bmatrix}.$$
+Sau $2$ bước, từ đỉnh $1$ chỉ có thể ở đỉnh $1$ hoặc $3$ (mỗi nơi xác suất $1/2$).
+
+</details>
+
+**Bài tập 7.** Phần tử $(P^3)_{ij}$ biểu diễn xác suất gì? Dùng $P$ của Bài tập 6 để tìm xác suất quay về đúng đỉnh $1$ sau đúng $3$ bước khi xuất phát từ đỉnh $1$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$(P^3)_{ij}$ là xác suất chuyển từ trạng thái $j$ sang trạng thái $i$ sau đúng $3$ bước. Với chu trình $4$ đỉnh ở Bài tập 6, tính $P^3 = P^2 P = P$, nên $(P^3)_{11} = P_{11} = 0$ (đồ thị hai phía nên sau số bước lẻ không thể quay về đỉnh cũ).
+
+</details>
+
+**Bài tập 8.** Một ma trận chuyển ngẫu nhiên kép (doubly stochastic) vừa ngẫu nhiên theo cột vừa đối xứng ($P^T = P$). Chứng minh tổng các hàng của $P$ cũng bằng $1$, và phân phối đều $\pi = (\frac{1}{n}, \dots, \frac{1}{n})^T$ luôn thoả mãn $P\pi = \pi$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vì $\mathbf{1}^T P = \mathbf{1}^T$ và $P^T = P$, lấy chuyển vị hai vế ta được $P\mathbf{1} = \mathbf{1}$, tức tổng mỗi hàng của $P$ bằng $1$. Chia hai vế cho $n$ với $\pi = \frac{1}{n}\mathbf{1}$ ta có $P\pi = \frac{1}{n}P\mathbf{1} = \frac{1}{n}\mathbf{1} = \pi$.
+
+</details>
+
+**Bài tập 9.** Giả sử chuỗi Markov có một trạng thái hấp thụ $s$ (một khi vào $s$ thì ở lại mãi mãi: $p_{ss} = 1$ và $p_{is} = 0$ với $i \ne s$). Cột thứ $s$ của $P^k$ có dạng như thế nào với mọi $k \ge 1$? Cho một ví dụ $2 \times 2$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Cột $s$ của $P$ chính là $e_s$, nên $P e_s = e_s$, suy ra $P^k e_s = e_s$ với mọi $k \ge 1$: cột $s$ của $P^k$ luôn là $e_s$. Ví dụ: $P = \begin{bmatrix} 1 & 0{,}3 \\ 0 & 0{,}7 \end{bmatrix}$ có trạng thái $1$ là trạng thái hấp thụ.
+
+</details>
+
+**Bài tập 10 (nâng cao).** Chứng minh rằng với mọi ma trận ngẫu nhiên theo cột $P$, $\lambda = 1$ luôn là một trị riêng của $P$, và mọi trị riêng $\lambda$ của $P$ đều thoả mãn $\lvert\lambda\rvert \le 1$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vì $\mathbf{1}^T P = \mathbf{1}^T \iff P^T \mathbf{1} = \mathbf{1}$, nên $1$ là trị riêng của $P^T$, do đó cũng là trị riêng của $P$. Giả sử $Pv = \lambda v$ với $v \ne 0$ (có thể phức). Chọn chỉ số $i$ sao cho $\lvert v_i \rvert = \max_j \lvert v_j \rvert > 0$. Xét theo chuẩn $\ell_1$:
+$$\lvert\lambda\rvert \sum_i \lvert v_i \rvert = \sum_i \left\lvert \sum_j p_{ij} v_j \right\rvert \le \sum_i \sum_j p_{ij} \lvert v_j \rvert = \sum_j \left(\sum_i p_{ij}\right)\lvert v_j \rvert = \sum_j \lvert v_j \rvert.$$
+Chia hai vế cho $\sum_j \lvert v_j \rvert > 0$ ta được $\lvert\lambda\rvert \le 1$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

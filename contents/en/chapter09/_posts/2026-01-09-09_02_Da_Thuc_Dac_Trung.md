@@ -132,6 +132,64 @@ $B - \lambda I = P^{-1}(A - \lambda I)P$, so $\det(B - \lambda I) = \det(P^{-1})
 
 </details>
 
+**Exercise 6.** Find the characteristic polynomial, eigenvalues, and eigenvectors of $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$p_A(\lambda) = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2)$, so the eigenvalues are $5$ and $2$. Eigenvectors: $\lambda = 5$: $(1, 1)$; $\lambda = 2$: $(1, -2)$.
+
+</details>
+
+**Exercise 7.** Find the eigenvalues and eigenvectors of the upper triangular matrix $A = \begin{bmatrix} 2 & 1 & 1 \\ 0 & 3 & 2 \\ 0 & 0 & -1 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Since $A$ is upper triangular, its eigenvalues lie on the diagonal: $\lambda = 2, 3, -1$.
+- $\lambda = 2$: $(1, 0, 0)$.
+- $\lambda = 3$: $(1, 1, 0)$.
+- $\lambda = -1$: $(1, 3, -6)$.
+
+</details>
+
+**Exercise 8.** A $2 \times 2$ matrix $A$ has eigenvalues $3$ and $-5$. Find $\operatorname{tr}(A^2)$, $\det(A^2)$, and $\det(A + 2I)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The eigenvalues of $A^2$ are $3^2 = 9$ and $(-5)^2 = 25$, so $\operatorname{tr}(A^2) = 9 + 25 = 34$ and $\det(A^2) = 9 \cdot 25 = 225$. The eigenvalues of $A + 2I$ are $3 + 2 = 5$ and $-5 + 2 = -3$, so $\det(A + 2I) = 5 \cdot (-3) = -15$.
+
+</details>
+
+**Exercise 9.** For which real values of $k$ does $A = \begin{bmatrix} 1 & k \\ 4 & 1 \end{bmatrix}$ have: (a) two distinct real eigenvalues; (b) a repeated real eigenvalue; (c) no real eigenvalues?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$p_A(\lambda) = (1 - \lambda)^2 - 4k = \lambda^2 - 2\lambda + (1 - 4k)$, with discriminant $\Delta = 4 - 4(1 - 4k) = 16k$.
+(a) $k > 0$; (b) $k = 0$; (c) $k < 0$.
+
+</details>
+
+**Exercise 10.** Prove that for any $n \times n$ matrix $A$, the constant term of $p_A(\lambda) = \det(A - \lambda I)$ is $\det A$, and for a $3 \times 3$ matrix $A$, the coefficient of $\lambda^2$ is $-\operatorname{tr} A$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Setting $\lambda = 0$ gives $p_A(0) = \det A$, which is the constant term. For $3 \times 3$, in the expansion of $\det(A - \lambda I)$, only the diagonal product $(a_{11} - \lambda)(a_{22} - \lambda)(a_{33} - \lambda)$ contains $\lambda^3$ and $\lambda^2$ (every other term uses at most one diagonal entry, so its degree in $\lambda$ is at most $1$). Thus the $\lambda^2$ coefficient is $-(a_{11} + a_{22} + a_{33}) = -\operatorname{tr} A$.
+
+</details>
+
+**Exercise 11 (advanced).** Let $A = uv^T \in \mathbb{R}^{n \times n}$ be a rank-$1$ matrix with $u, v \ne 0$. Find all eigenvalues of $A$ and the dimensions of their eigenspaces.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Since $\operatorname{rank}(A) = 1$, $\dim \operatorname{Null}(A) = n - 1$, so $\lambda = 0$ is an eigenvalue with $\dim E_0 \ge n - 1$. Also $Au = (uv^T)u = (v^T u)u$, so $\lambda = v^T u$ is an eigenvalue with eigenvector $u$. If $v^T u \ne 0$, the eigenvalues are $v^T u$ (multiplicity $1$) and $0$ (multiplicity $n - 1$); if $v^T u = 0$, every eigenvalue is $0$ and $\dim E_0 = n - 1$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

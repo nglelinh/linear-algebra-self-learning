@@ -176,6 +176,64 @@ $M^{-1} = \begin{bmatrix} A^{-1} & -A^{-1} B D^{-1} \\ 0 & D^{-1} \end{bmatrix}$
 
 </details>
 
+**Exercise 6 (basic).** Let $A = \begin{bmatrix} 1 & 2 \\ -1 & 3 \\ 0 & 4 \end{bmatrix}$. Compute $A^T A$ and $A A^T$, and verify that both are symmetric.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+$$A^T A = \begin{bmatrix} 2 & -1 \\ -1 & 29 \end{bmatrix},\quad A A^T = \begin{bmatrix} 5 & 5 & 8 \\ 5 & 10 & 12 \\ 8 & 12 & 16 \end{bmatrix}.$$
+Both satisfy $M^T = M$.
+
+</details>
+
+**Exercise 7 (basic).** A square matrix $K$ is skew-symmetric if $K^T = -K$. Give a nonzero $3 \times 3$ example and prove that all diagonal entries of $K$ must be $0$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Example: $K = \begin{bmatrix} 0 & 2 & -1 \\ -2 & 0 & 5 \\ 1 & -5 & 0 \end{bmatrix}$.
+Proof: $(K^T)_{ii} = k_{ii} = -k_{ii} \implies 2k_{ii} = 0 \implies k_{ii} = 0$.
+
+</details>
+
+**Exercise 8 (applied).** Use block multiplication to compute $\begin{bmatrix} I_2 & A \\ 0 & I_2 \end{bmatrix} \begin{bmatrix} I_2 & B \\ 0 & I_2 \end{bmatrix}$ where $A, B$ are $2 \times 2$ matrices.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+$$\begin{bmatrix} I_2 & A \\ 0 & I_2 \end{bmatrix} \begin{bmatrix} I_2 & B \\ 0 & I_2 \end{bmatrix} = \begin{bmatrix} I_2 & A + B \\ 0 & I_2 \end{bmatrix}.$$
+
+</details>
+
+**Exercise 9 (applied).** Prove that if $A$ is invertible, then $A^T$ is invertible and $(A^T)^{-1} = (A^{-1})^T$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Taking transposes of $AA^{-1} = I$ and $A^{-1}A = I$ gives $(A^{-1})^T A^T = I$ and $A^T (A^{-1})^T = I$. Hence $(A^T)^{-1} = (A^{-1})^T$.
+
+</details>
+
+**Exercise 10 (applied).** Prove that every square matrix $A$ can be written uniquely as $A = S + K$, where $S$ is symmetric ($S^T = S$) and $K$ is skew-symmetric ($K^T = -K$).
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Set $S = \tfrac12(A + A^T)$ and $K = \tfrac12(A - A^T)$. Clearly $S^T = S$, $K^T = -K$, and $S + K = A$. For uniqueness, $A = S_1 + K_1 \implies A^T = S_1 - K_1$, forcing $S_1 = \tfrac12(A + A^T) = S$ and $K_1 = \tfrac12(A - A^T) = K$.
+
+</details>
+
+**Exercise 11 (advanced).** Consider the block matrix $M = \begin{bmatrix} A & B \\ C & D \end{bmatrix}$ with $A$ square and invertible. In the block elimination:
+$$\begin{bmatrix} I & 0 \\ -CA^{-1} & I \end{bmatrix} \begin{bmatrix} A & B \\ C & D \end{bmatrix} = \begin{bmatrix} A & B \\ 0 & S \end{bmatrix},$$
+find the block $S$ (called the Schur complement of $A$ in $M$).
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Multiplying the blocks gives $-CA^{-1}A + C = 0$ in the $(2,1)$ block and $S = D - C A^{-1} B$ in the $(2,2)$ block.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

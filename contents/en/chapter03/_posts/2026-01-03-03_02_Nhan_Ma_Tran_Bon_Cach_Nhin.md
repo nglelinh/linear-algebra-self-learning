@@ -180,6 +180,65 @@ Columns: column $j$ of $AB$ is $A b_j = A\,0 = 0$. Rows: row $i$ of $AB$ is (row
 
 </details>
 
+**Exercise 6 (basic).** Let $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ and $B = \begin{bmatrix} 2 & -1 \\ 1 & 3 \end{bmatrix}$. Express $AB$ as a sum of $2$ rank-1 outer products (View 4).
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+$$AB = \begin{bmatrix} 1 \\ 3 \end{bmatrix}\begin{bmatrix} 2 & -1 \end{bmatrix} + \begin{bmatrix} 2 \\ 4 \end{bmatrix}\begin{bmatrix} 1 & 3 \end{bmatrix} = \begin{bmatrix} 2 & -1 \\ 6 & -3 \end{bmatrix} + \begin{bmatrix} 2 & 6 \\ 4 & 12 \end{bmatrix} = \begin{bmatrix} 4 & 5 \\ 10 & 9 \end{bmatrix}.$$
+
+</details>
+
+**Exercise 7 (basic).** Use the row picture (View 3) to compute the first row of $AB$ for $A = \begin{bmatrix} 2 & -1 & 3 \\ 0 & 4 & 1 \end{bmatrix}$ and $B = \begin{bmatrix} 1 & 0 \\ -2 & 5 \\ 3 & 1 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Row 1 of $AB$ is a linear combination of the rows of $B$ with coefficients from row 1 of $A$:
+$$2\begin{bmatrix} 1 & 0 \end{bmatrix} - 1\begin{bmatrix} -2 & 5 \end{bmatrix} + 3\begin{bmatrix} 3 & 1 \end{bmatrix} = \begin{bmatrix} 13 & -2 \end{bmatrix}.$$
+
+</details>
+
+**Exercise 8 (applied).** Let $E = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ -3 & 0 & 1 \end{bmatrix}$ and let $A$ be any $3 \times 4$ matrix with rows $r_1, r_2, r_3$. Use the row view to describe the rows of $EA$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+The rows of $EA$ are $r_1$, $r_2$, and $r_3 - 3r_1$. Left-multiplication by $E$ performs the row operation $R_3 \to R_3 - 3R_1$.
+
+</details>
+
+**Exercise 9 (applied).** Let $A$ be an $n \times n$ matrix and $D = \operatorname{diag}(d_1, \dots, d_n)$. Using the column and row views, describe the difference between $AD$ and $DA$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+- In $AD$, column $j$ of $A$ is scaled by $d_j$.
+- In $DA$, row $i$ of $A$ is scaled by $d_i$.
+
+</details>
+
+**Exercise 10 (applied).** Use View 2 (columns) to explain why every column of $AB$ is a linear combination of the columns of $A$, and deduce that $\operatorname{rank}(AB) \le \operatorname{rank}(A)$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Column $j$ of $AB$ is $Ab_j = \sum_k b_{kj} a_k$, a linear combination of the columns of $A$. Thus the column space of $AB$ is contained in the column space of $A$, so $\operatorname{rank}(AB) \le \operatorname{rank}(A)$.
+
+</details>
+
+**Exercise 11 (advanced).** Let $u, v \in \mathbb{R}^n$ be nonzero column vectors and $M = uv^T$. Prove that $M^2 = (v^T u) M$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+By associativity of matrix multiplication:
+$$M^2 = (u v^T)(u v^T) = u (v^T u) v^T.$$
+Since $v^T u$ is a $1 \times 1$ scalar, it factors out:
+$$M^2 = (v^T u)(u v^T) = (v^T u) M.$$
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

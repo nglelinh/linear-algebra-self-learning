@@ -126,6 +126,65 @@ At each step, use `rng.random() < P[0, s]` to decide whether tomorrow is sunny (
 
 </details>
 
+**Exercise 5.** Consider the $3$-state Markov chain with transition matrix $P = \begin{bmatrix} 0.5 & 0.2 & 0 \\ 0.5 & 0.5 & 0.4 \\ 0 & 0.3 & 0.6 \end{bmatrix}$. Verify that $P$ is column-stochastic and compute $x_1, x_2$ starting from $x_0 = (1, 0, 0)^T$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+All entries are nonnegative and every column sums to $1$: $0.5+0.5+0 = 1$, $0.2+0.5+0.3 = 1$, $0+0.4+0.6 = 1$. From $x_0 = (1, 0, 0)^T$:
+- $x_1 = P x_0 = (0.5,\, 0.5,\, 0)^T$.
+- $x_2 = P x_1 = (0.35,\, 0.5,\, 0.15)^T$.
+
+</details>
+
+**Exercise 6.** Write the transition matrix $P$ for a random walk on the $4$-cycle graph $1 - 2 - 3 - 4 - 1$ (moving to either neighbor with equal probability), and compute $P^2$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$$P = \frac{1}{2}\begin{bmatrix} 0 & 1 & 0 & 1 \\ 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \\ 1 & 0 & 1 & 0 \end{bmatrix}, \quad P^2 = \frac{1}{2}\begin{bmatrix} 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \\ 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \end{bmatrix}.$$
+After $2$ steps from vertex $1$, the walk can only be at vertex $1$ or $3$ (each with probability $1/2$).
+
+</details>
+
+**Exercise 7.** What probability does the entry $(P^3)_{ij}$ represent? Use $P$ from Exercise 6 to find the probability of returning to vertex $1$ after exactly $3$ steps starting at vertex $1$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$(P^3)_{ij}$ is the probability of moving from state $j$ to state $i$ in exactly $3$ steps. For the $4$-cycle in Exercise 6, $P^3 = P^2 P = P$, so $(P^3)_{11} = P_{11} = 0$ (the graph is bipartite, so an odd number of steps can never return to the starting vertex).
+
+</details>
+
+**Exercise 8.** Suppose a column-stochastic matrix $P$ is symmetric ($P^T = P$). Show that its row sums are also $1$, and that the uniform distribution $\pi = (\frac{1}{n}, \dots, \frac{1}{n})^T$ satisfies $P\pi = \pi$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Since $\mathbf{1}^T P = \mathbf{1}^T$ and $P^T = P$, transposing gives $P\mathbf{1} = \mathbf{1}$, so every row sums to $1$. Dividing by $n$ with $\pi = \frac{1}{n}\mathbf{1}$ gives $P\pi = \frac{1}{n}P\mathbf{1} = \frac{1}{n}\mathbf{1} = \pi$.
+
+</details>
+
+**Exercise 9.** Suppose a Markov chain has an absorbing state $s$ ($p_{ss} = 1$ and $p_{is} = 0$ for $i \ne s$). What is column $s$ of $P^k$ for all $k \ge 1$? Give a $2 \times 2$ example.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Column $s$ of $P$ is $e_s$, so $Pe_s = e_s$ and by induction $P^k e_s = e_s$ for all $k \ge 1$: column $s$ of $P^k$ is always $e_s$. For example, $P = \begin{bmatrix} 1 & 0.3 \\ 0 & 0.7 \end{bmatrix}$ has state $1$ as an absorbing state.
+
+</details>
+
+**Exercise 10 (advanced).** Prove that for any column-stochastic matrix $P$, $\lambda = 1$ is always an eigenvalue of $P$, and every eigenvalue $\lambda$ of $P$ satisfies $\lvert\lambda\rvert \le 1$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Since $\mathbf{1}^T P = \mathbf{1}^T \iff P^T \mathbf{1} = \mathbf{1}$, $1$ is an eigenvalue of $P^T$, hence also an eigenvalue of $P$. Now let $Pv = \lambda v$ with $v \ne 0$ (possibly complex). Taking the $\ell_1$ norm:
+$$\lvert\lambda\rvert \sum_i \lvert v_i \rvert = \sum_i \left\lvert \sum_j p_{ij} v_j \right\rvert \le \sum_i \sum_j p_{ij} \lvert v_j \rvert = \sum_j \left(\sum_i p_{ij}\right)\lvert v_j \rvert = \sum_j \lvert v_j \rvert.$$
+Dividing by $\sum_j \lvert v_j \rvert > 0$ yields $\lvert\lambda\rvert \le 1$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

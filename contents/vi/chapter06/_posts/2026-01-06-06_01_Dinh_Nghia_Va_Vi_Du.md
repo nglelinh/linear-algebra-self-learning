@@ -154,6 +154,60 @@ Không: phải có $T(2, 2) = 2T(1, 1) = (2, 0)$. Định lý 2 cần các vect�
 
 </details>
 
+**Bài tập 6 (cơ bản).** Ánh xạ nào sau đây là tuyến tính? (a) $T(x, y) = (x + 2y,\ 3x - y)$; (b) $S(x, y) = (xy,\ x + y)$; (c) $R : M_{2 \times 2} \to M_{2 \times 2}$ cho bởi $R(A) = A + A^T$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+(a) Tuyến tính. (b) Không: $S(2, 2) = (4, 4) \ne 2S(1, 1) = (2, 4)$. (c) Tuyến tính: $(cA + B) + (cA + B)^T = c(A + A^T) + (B + B^T)$.
+
+</details>
+
+**Bài tập 7 (cơ bản).** Xét ánh xạ $T : P_2 \to P_2$ cho bởi $T(p)(x) = p(x + 1) - p(x)$. Chứng minh $T$ tuyến tính và tính $T(1)$, $T(x)$, $T(x^2)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$T(ap + bq)(x) = (ap + bq)(x + 1) - (ap + bq)(x) = aT(p)(x) + bT(q)(x)$, nên $T$ tuyến tính. Ta có $T(1) = 0$, $T(x) = (x + 1) - x = 1$, $T(x^2) = (x + 1)^2 - x^2 = 2x + 1$.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Cho $T : \mathbb{R}^3 \to \mathbb{R}^2$ là ánh xạ tuyến tính thoả $T(1, 0, 1) = (2, -1)$, $T(0, 1, 1) = (1, 3)$, $T(0, 0, 1) = (0, 2)$. Tìm công thức của $T(x, y, z)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Ta có $e_3 = (0, 0, 1)$, $e_1 = (1, 0, 1) - e_3$, $e_2 = (0, 1, 1) - e_3$. Do đó $T(e_3) = (0, 2)$, $T(e_1) = (2, -3)$, $T(e_2) = (1, 1)$. Suy ra $T(x, y, z) = x(2, -3) + y(1, 1) + z(0, 2) = (2x + y,\ -3x + y + 2z)$.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Trong một mạch điện tuyến tính (nguyên lý chồng chất), tín hiệu vào $u_1$ cho đầu ra $y_1 = (2, 4, -2)$ và $u_2$ cho đầu ra $y_2 = (-1, 3, 5)$. Đầu vào $3u_1 - 2u_2$ cho đầu ra nào? Vì sao mạch chỉnh lưu $y = \max(u, 0)$ không thoả nguyên lý chồng chất?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Theo tính tuyến tính, đầu ra là $3y_1 - 2y_2 = (6 + 2,\ 12 - 6,\ -6 - 10) = (8, 6, -16)$. Mạch chỉnh lưu không thoả tính đồng nhất với số âm: với $u = 1$, $\max(-u, 0) = 0 \ne -\max(u, 0) = -1$.
+
+</details>
+
+**Bài tập 10 (vận dụng).** Cho $T : \mathbb{R}^n \to \mathbb{R}$ là một phiếm hàm tuyến tính. Chứng minh tồn tại duy nhất vectơ $a \in \mathbb{R}^n$ sao cho $T(x) = a \cdot x$ với mọi $x \in \mathbb{R}^n$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Đặt $a_i = T(e_i)$ và $a = (a_1, \dots, a_n)$. Với mọi $x = \sum_{i=1}^n x_i e_i$, tính tuyến tính cho $T(x) = \sum_{i=1}^n x_i T(e_i) = \sum_{i=1}^n a_i x_i = a \cdot x$. Nếu $a \cdot x = a' \cdot x$ với mọi $x$, chọn $x = e_i$ suy ra $a_i = a'_i$, nên $a$ duy nhất.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Chứng minh ánh xạ $T : V \to W$ là tuyến tính khi và chỉ khi $T(cu + v) = cT(u) + T(v)$ với mọi $u, v \in V$ và mọi vô hướng $c \in \mathbb{R}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Chiều thuận hiển nhiên vì $T(cu + v) = T(cu) + T(v) = cT(u) + T(v)$. Chiều đảo: chọn $c = 1$ được $T(u + v) = T(u) + T(v)$; chọn $v = \mathbf{0}$ (trước hết với $c = 0, u = v = \mathbf{0}$ suy ra $T(\mathbf{0}) = T(\mathbf{0}) + T(\mathbf{0}) \implies T(\mathbf{0}) = \mathbf{0}$) được $T(cu) = cT(u)$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

@@ -169,6 +169,60 @@ Lấy cơ sở $z_1, \dots, z_k$ của $U \cap W$, bổ sung thành cơ sở $z,
 
 </details>
 
+**Bài tập 6 (cơ bản).** Ba vectơ $v_1 = (1, 2, -1)$, $v_2 = (2, 5, 0)$, $v_3 = (0, 1, 2)$ có lập thành một cơ sở của $\mathbb{R}^3$ không?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Không. Lập ma trận $[v_1\ v_2\ v_3] = \begin{bmatrix} 1 & 2 & 0 \\ 2 & 5 & 1 \\ -1 & 0 & 2 \end{bmatrix}$ và khử Gauss: hàng 2 trừ $2$ lần hàng 1 được $(0, 1, 1)$, hàng 3 cộng hàng 1 được $(0, 2, 2)$, tỉ lệ nhau. Định thức bằng $0$ nên ba vectơ phụ thuộc tuyến tính ($2v_1 - v_2 + v_3 = 0$).
+
+</details>
+
+**Bài tập 7 (cơ bản).** Tìm một cơ sở và số chiều của $W = \operatorname{span}\{(1, 1, 0, 1), (2, 0, 1, -1), (0, 2, -1, 3), (1, -1, 1, -2)\}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Xếp 4 vectơ thành các cột của $A$ và khử Gauss: cột 1 và cột 2 có chốt, cột 3 bằng cột 1 trừ cột 2 (cũng đúng với toạ độ: $(1,1,0,1) - (2,0,1,-1) = (-1, 1, -1, 2)$? Kiểm tra lại: $2v_1 - v_2 = (0, 2, -1, 3) = v_3$, và $v_2 - v_1 = (1, -1, 1, -2) = v_4$). Vậy $\dim W = 2$, một cơ sở là $\{(1, 1, 0, 1), (2, 0, 1, -1)\}$.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Bổ sung họ độc lập tuyến tính $\{(1, 1, 0, 0), (0, 1, 1, 0)\}$ thành một cơ sở của $\mathbb{R}^4$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Thêm $e_3 = (0, 0, 1, 0)$ và $e_4 = (0, 0, 0, 1)$ (hoặc $e_1, e_4$). Kiểm tra ma trận $\begin{bmatrix} 1 & 0 & 0 & 0 \\ 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}$ là tam giác dưới có đường chéo toàn $1$, nên 4 vectơ độc lập tuyến tính và lập thành cơ sở của $\mathbb{R}^4$.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Tìm số chiều và chỉ ra một cơ sở của không gian con $W = \{A \in M_{2 \times 2} : \operatorname{tr}(A) = 0 \text{ và } A = A^T\}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Ma trận $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$ thoả $A = A^T$ cho $b = c$, và $\operatorname{tr}(A) = 0$ cho $d = -a$. Vậy $A = a\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix} + b\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$. Số chiều là $2$, cơ sở gồm $\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}$ và $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 10 (vận dụng).** Một cánh tay robot có 4 khớp quay với dịch chuyển góc nhỏ $(\Delta\theta_1, \Delta\theta_2, \Delta\theta_3, \Delta\theta_4) \in \mathbb{R}^4$. Yêu cầu đầu kẹp di chuyển trên một đường thẳng cố định áp đặt $2$ ràng buộc tuyến tính độc lập lên các $\Delta\theta_i$. Robot còn bao nhiêu bậc tự do? Giải thích bằng khái niệm số chiều.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Không gian các dịch chuyển thoả mãn $2$ ràng buộc tuyến tính độc lập là hạt nhân của một ma trận $2 \times 4$ có hạng $2$, nên có số chiều $4 - 2 = 2$. Vậy robot còn $2$ bậc tự do.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Cho $\dim V = n$ và $U, W$ là hai không gian con của $V$ sao cho $\dim U + \dim W > n$. Chứng minh $U \cap W \ne \{\mathbf{0}\}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vì $U + W \subseteq V$ nên $\dim(U + W) \le n$. Theo công thức chiều ở Bài tập 4: $\dim(U \cap W) = \dim U + \dim W - \dim(U + W) \ge \dim U + \dim W - n > 0$. Vì số chiều lớn hơn $0$, $U \cap W$ phải chứa ít nhất một vectơ khác $\mathbf{0}$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

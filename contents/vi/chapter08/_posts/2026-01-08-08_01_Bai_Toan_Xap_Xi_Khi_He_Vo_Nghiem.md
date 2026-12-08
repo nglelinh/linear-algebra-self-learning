@@ -137,6 +137,60 @@ $A\hat{x} \in \operatorname{Col} A$ và $b - A\hat{x} \perp \operatorname{Col} A
 
 </details>
 
+**Bài tập 6 (cơ bản).** Tìm nghiệm bình phương tối thiểu $\hat{x}$ của hệ vô nghiệm $x_1 = 2$, $x_1 = 4$, $x_1 = 9$ (tức $A = [1, 1, 1]^T$, $b = (2, 4, 9)^T$), rồi tính vectơ phần dư $r = b - A\hat{x}$ và $\lVert r \rVert^2$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$\hat{x} = \frac{2 + 4 + 9}{3} = 5$. Phần dư $r = (2, 4, 9) - (5, 5, 5) = (-3, -1, 4)$, và $\lVert r \rVert^2 = 9 + 1 + 16 = 26$.
+
+</details>
+
+**Bài tập 7 (cơ bản).** Lập hệ $Ax = b$ cho bài toán khớp đường thẳng $y = C + Dt$ qua bốn điểm $(0, 1)$, $(1, 3)$, $(2, 4)$, $(3, 4)$, và kiểm tra $b \notin \operatorname{Col} A$ (hệ vô nghiệm).
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$A = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{bmatrix}$, $b = (1, 3, 4, 4)^T$. Hai phương trình đầu cho $C = 1$, $D = 2$, nhưng phương trình thứ ba cho $1 + 2(2) = 5 \ne 4$, nên hệ vô nghiệm và $b \notin \operatorname{Col} A$.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Cho $A = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{bmatrix}$ và $b = (1, 1, 4)^T$. Kiểm tra trực tiếp rằng với $\hat{x} = (\tfrac{1}{2}, \tfrac{3}{2})^T$, phần dư $b - A\hat{x}$ vuông góc với $\operatorname{Col} A$, từ đó kết luận $\hat{x}$ là nghiệm bình phương tối thiểu.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$A\hat{x} = (\tfrac{1}{2}, 2, \tfrac{7}{2})^T$, nên phần dư $r = b - A\hat{x} = (\tfrac{1}{2}, -1, \tfrac{1}{2})^T$. Tích vô hướng với cột 1 của $A$ là $\tfrac{1}{2} - 1 + \tfrac{1}{2} = 0$, với cột 2 là $0 - 1 + 2(\tfrac{1}{2}) = 0$. Do $r \perp \operatorname{Col} A$, $\hat{x}$ chính là nghiệm bình phương tối thiểu.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Trong bài toán định vị 1D, ba trạm phát tại $x_1 = 0$, $x_2 = 10$, $x_3 = 20$ đo được khoảng cách tới máy thu ở vị trí $p \in (0, 20)$ lần lượt là $4$, $5$ và $15$ (cho các phương trình $p \approx 4$, $10 - p \approx 5$, $20 - p \approx 15$). Viết dưới dạng $Ap = b$ và tìm ước lượng bình phương tối thiểu $\hat{p}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Viết lại thành $p = 4$, $-p = -5$, $-p = -5$, tức $A = [1, -1, -1]^T$ và $b = (4, -5, -5)^T$. Khi đó $\hat{p} = \frac{A^T b}{A^T A} = \frac{4 + 5 + 5}{3} = \frac{14}{3} \approx 4{,}67$.
+
+</details>
+
+**Bài tập 10 (vận dụng).** Giả sử $A$ cỡ $m \times n$ có $\operatorname{rank} A < n$ (các cột phụ thuộc tuyến tính). Giải thích vì sao nghiệm bình phương tối thiểu $\hat{x}$ không duy nhất, dù hình chiếu $\hat{b} = A\hat{x}$ lên $\operatorname{Col} A$ vẫn duy nhất.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Hình chiếu vuông góc $\hat{b}$ của $b$ lên không gian con $\operatorname{Col} A$ luôn duy nhất. Tuy nhiên, vì $\operatorname{Nul} A \ne \{0\}$, nếu $\hat{x}$ thoả $A\hat{x} = \hat{b}$ thì với mọi $z \in \operatorname{Nul} A$, $\hat{x} + z$ cũng cho $A(\hat{x} + z) = \hat{b}$, nên có vô số nghiệm bình phương tối thiểu.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Chứng minh rằng nếu $\hat{x}$ thoả $A^T(b - A\hat{x}) = 0$ thì với mọi $x \in \mathbb{R}^n$, $\lVert b - Ax \rVert^2 = \lVert b - A\hat{x} \rVert^2 + \lVert A(\hat{x} - x) \rVert^2$, và suy ra $\hat{x}$ cực tiểu hoá $\lVert b - Ax \rVert$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Viết $b - Ax = (b - A\hat{x}) + A(\hat{x} - x)$. Tích vô hướng hai số hạng là $(b - A\hat{x})^T A(\hat{x} - x) = (A^T(b - A\hat{x}))^T (\hat{x} - x) = 0$. Theo định lý Pythagore, $\lVert b - Ax \rVert^2 = \lVert b - A\hat{x} \rVert^2 + \lVert A(\hat{x} - x) \rVert^2 \ge \lVert b - A\hat{x} \rVert^2$ với mọi $x$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

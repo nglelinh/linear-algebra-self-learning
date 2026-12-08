@@ -141,6 +141,68 @@ $f' = \lambda f$ has solutions $f(x) = ce^{\lambda x}$. Every number $\lambda$ i
 
 </details>
 
+**Exercise 6.** Check which of the vectors $(1, 1, 1)$, $(1, 0, 1)$, and $(2, 1, 0)$ are eigenvectors of $A = \begin{bmatrix} 3 & -2 & 0 \\ 0 & 1 & 0 \\ 1 & -2 & 2 \end{bmatrix}$, and find the corresponding eigenvalues.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+- $A(1, 1, 1) = (1, 1, 1) = 1 \cdot (1, 1, 1)$: eigenvector with $\lambda = 1$.
+- $A(1, 0, 1) = (3, 0, 3) = 3 \cdot (1, 0, 1)$: eigenvector with $\lambda = 3$.
+- $A(2, 1, 0) = (4, 1, 0)$ is not parallel to $(2, 1, 0)$, so it is not an eigenvector.
+
+</details>
+
+**Exercise 7.** Without computing determinants, find all eigenvalues and corresponding eigenspaces of the orthogonal projection $P$ onto the line $y = 2x$ in $\mathbb{R}^2$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Every vector on the line $y = 2x$ stays fixed: $\lambda = 1$ with eigenspace $\operatorname{span}\{(1, 2)\}$. Every vector perpendicular to the line projects to $0$: $\lambda = 0$ with eigenspace $\operatorname{span}\{(2, -1)\}$.
+
+</details>
+
+**Exercise 8.** Prove that if $v$ is an eigenvector of $A$ with eigenvalue $\lambda$, then for any polynomial $p(t) = c_0 + c_1 t + \dots + c_m t^m$, $v$ is also an eigenvector of $p(A)$ with eigenvalue $p(\lambda)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+By induction, $A^k v = \lambda^k v$ for all $k \ge 0$ (with $A^0 = I$). Hence
+$$p(A)v = (c_0 I + c_1 A + \dots + c_m A^m)v = c_0 v + c_1 \lambda v + \dots + c_m \lambda^m v = p(\lambda)v.$$
+Since $v \ne 0$, $v$ is an eigenvector of $p(A)$ with eigenvalue $p(\lambda)$.
+
+</details>
+
+**Exercise 9.** Prove that if a matrix $A$ has a zero row or a zero column, then $\lambda = 0$ is an eigenvalue of $A$. Give an example of a $2 \times 2$ matrix with no zero entries that still has $\lambda = 0$ as an eigenvalue.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+If $A$ has a zero row or column, then $\det(A) = 0$, so $A$ is singular and there exists $v \ne 0$ with $Av = 0 = 0 \cdot v$. For example, $A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$ has no zero entries, yet $A(2, -1) = (0, 0)$, so $\lambda = 0$ is an eigenvalue.
+
+</details>
+
+**Exercise 10.** Give a direct proof (without general induction) that two eigenvectors $v_1, v_2$ corresponding to distinct eigenvalues $\lambda_1 \ne \lambda_2$ are linearly independent.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Suppose $c_1 v_1 + c_2 v_2 = 0$. Multiply by $A$: $c_1 \lambda_1 v_1 + c_2 \lambda_2 v_2 = 0$. Multiply the first equation by $\lambda_2$ and subtract: $c_1(\lambda_1 - \lambda_2)v_1 = 0$. Since $\lambda_1 \ne \lambda_2$ and $v_1 \ne 0$, we get $c_1 = 0$, and then $c_2 v_2 = 0 \implies c_2 = 0$.
+
+</details>
+
+**Exercise 11 (advanced).** On the space $\mathcal{P}_2$ of polynomials of degree $\le 2$, consider the linear operator $T(p)(x) = x p'(x)$. Find all eigenvalues and corresponding eigenpolynomials of $T$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+For $p(x) = a_0 + a_1 x + a_2 x^2$, $T(p)(x) = a_1 x + 2a_2 x^2$. Solving $T(p) = \lambda p$:
+- $\lambda = 0$: $a_1 = a_2 = 0$, eigenpolynomials $\operatorname{span}\{1\}$.
+- $\lambda = 1$: $a_0 = a_2 = 0$, eigenpolynomials $\operatorname{span}\{x\}$.
+- $\lambda = 2$: $a_0 = a_1 = 0$, eigenpolynomials $\operatorname{span}\{x^2\}$.
+(There are no other eigenvalues since $\dim \mathcal{P}_2 = 3$.)
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

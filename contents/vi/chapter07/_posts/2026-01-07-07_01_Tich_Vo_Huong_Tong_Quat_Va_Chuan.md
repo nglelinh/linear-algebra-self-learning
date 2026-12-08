@@ -163,6 +163,60 @@ Với $u = e_1$, $v = e_2$: $\lVert u + v \rVert_1^2 + \lVert u - v \rVert_1^2 =
 
 </details>
 
+**Bài tập 6 (cơ bản).** Trên $\mathbb{R}^2$, xét tích vô hướng $\langle u, v \rangle = 3u_1 v_1 + 2u_2 v_2$. Tính $\langle (2, -1), (1, 3) \rangle$, $\lVert (2, -1) \rVert$ và khoảng cách $d((2, -1), (1, 3))$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$\langle (2, -1), (1, 3) \rangle = 3(2)(1) + 2(-1)(3) = 0$ (trực giao). $\lVert (2, -1) \rVert = \sqrt{3(4) + 2(1)} = \sqrt{14}$. Hiệu hai vectơ là $(1, -4)$, nên $d = \sqrt{3(1) + 2(16)} = \sqrt{35}$.
+
+</details>
+
+**Bài tập 7 (cơ bản).** Với những giá trị nào của $c \in \mathbb{R}$ thì ma trận $M = \begin{bmatrix} 2 & c \\ c & 5 \end{bmatrix}$ xác định một tích vô hướng $\langle u, v \rangle = u^T M v$ trên $\mathbb{R}^2$?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$M$ đã đối xứng. Để $u^T M u = 2u_1^2 + 2c u_1 u_2 + 5u_2^2 > 0$ với mọi $u \ne 0$, ta cần định thức $2 \cdot 5 - c^2 > 0$, tức $-\sqrt{10} < c < \sqrt{10}$.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Trên $P_2$, định nghĩa $\langle p, q \rangle = p(-1)q(-1) + p(0)q(0) + p(1)q(1)$. Kiểm tra tính xác định dương của tích vô hướng này và tính $\lVert x^2 \rVert$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Rõ ràng $\langle p, p \rangle = p(-1)^2 + p(0)^2 + p(1)^2 \ge 0$. Nếu $\langle p, p \rangle = 0$ thì $p(-1) = p(0) = p(1) = 0$; vì $p$ là đa thức bậc $\le 2$ có $3$ nghiệm phân biệt nên $p \equiv 0$. Với $p(x) = x^2$: $\lVert x^2 \rVert^2 = (-1)^4 + 0^4 + 1^4 = 2$, suy ra $\lVert x^2 \rVert = \sqrt{2}$.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Trong ứng dụng khoảng cách Mahalanobis với $\Sigma^{-1} = \begin{bmatrix} 4 & 0 \\ 0 & 1 \end{bmatrix}$, xét hai điểm $x = (1, 0)$ và $y = (0, 2)$ so với gốc $(0, 0)$. Điểm nào có chuẩn Euclid lớn hơn, nhưng hai điểm có chuẩn Mahalanobis $\sqrt{z^T \Sigma^{-1} z}$ như thế nào?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Chuẩn Euclid: $\lVert x \rVert_2 = 1 < \lVert y \rVert_2 = 2$. Chuẩn Mahalanobis: $\sqrt{x^T \Sigma^{-1} x} = \sqrt{4 \cdot 1^2} = 2$ và $\sqrt{y^T \Sigma^{-1} y} = \sqrt{1 \cdot 2^2} = 2$: bằng nhau, vì hướng thứ hai có phương sai gấp $4$ lần nên độ lệch $2$ theo hướng đó tương đương độ lệch $1$ theo hướng thứ nhất.
+
+</details>
+
+**Bài tập 10 (vận dụng).** Trên $C[0, 1]$, xét tích vô hướng có trọng số $\langle f, g \rangle = \int_0^1 (1 + x) f(x) g(x)\,dx$. Tính $\langle 1, x \rangle$ và $\lVert 1 \rVert$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$\langle 1, x \rangle = \int_0^1 (x + x^2)\,dx = \frac{1}{2} + \frac{1}{3} = \frac{5}{6}$. $\lVert 1 \rVert^2 = \int_0^1 (1 + x)\,dx = \frac{3}{2}$, nên $\lVert 1 \rVert = \sqrt{\frac{3}{2}}$.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Chứng minh đồng nhất thức phân cực trong mọi không gian tích vô hướng thực: $\langle u, v \rangle = \frac{1}{4}\left(\lVert u + v \rVert^2 - \lVert u - v \rVert^2\right)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Khai triển $\lVert u + v \rVert^2 = \lVert u \rVert^2 + 2\langle u, v \rangle + \lVert v \rVert^2$ và $\lVert u - v \rVert^2 = \lVert u \rVert^2 - 2\langle u, v \rangle + \lVert v \rVert^2$. Trừ hai đẳng thức theo vế được $4\langle u, v \rangle$, chia $4$ có điều phải chứng minh.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

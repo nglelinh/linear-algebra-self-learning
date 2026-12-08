@@ -172,6 +172,68 @@ If $A = LU$ then $a_{11} = l_{11} u_{11} = 0$, so $l_{11} = 0$ or $u_{11} = 0$. 
 
 </details>
 
+**Exercise 6 (basic).** Write the $3 \times 3$ elementary matrix $E$ for each operation and find $E^{-1}$:
+(a) $R_2 \to -4R_2$,
+(b) $R_1 \leftrightarrow R_3$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+(a) $E = \begin{bmatrix} 1 & 0 & 0 \\ 0 & -4 & 0 \\ 0 & 0 & 1 \end{bmatrix}$, $E^{-1} = \begin{bmatrix} 1 & 0 & 0 \\ 0 & -1/4 & 0 \\ 0 & 0 & 1 \end{bmatrix}$.
+(b) $E = \begin{bmatrix} 0 & 0 & 1 \\ 0 & 1 & 0 \\ 1 & 0 & 0 \end{bmatrix}$, $E^{-1} = E$.
+
+</details>
+
+**Exercise 7 (basic).** Given $L = \begin{bmatrix} 1 & 0 \\ 3 & 1 \end{bmatrix}$ and $U = \begin{bmatrix} 2 & -1 \\ 0 & 5 \end{bmatrix}$, solve $LUx = \begin{bmatrix} 4 \\ 17 \end{bmatrix}$ via forward substitution $Ly = b$ and back-substitution $Ux = y$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+- Forward $Ly = b$: $y_1 = 4$, $3y_1 + y_2 = 17 \implies y_2 = 5$.
+- Backward $Ux = y$: $5x_2 = 5 \implies x_2 = 1$, $2x_1 - x_2 = 4 \implies x_1 = \tfrac52$.
+Solution: $x = (5/2, 1)^T$.
+
+</details>
+
+**Exercise 8 (applied).** Find the $A = LU$ factorization of $A = \begin{bmatrix} 2 & 4 & -2 \\ 4 & 9 & -3 \\ -2 & -3 & 7 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Eliminating $R_2 \to R_2 - 2R_1$ ($l_{21} = 2$), $R_3 \to R_3 + R_1$ ($l_{31} = -1$), and $R_3 \to R_3 - R_2$ ($l_{32} = 1$) gives:
+$$L = \begin{bmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ -1 & 1 & 1 \end{bmatrix},\quad U = \begin{bmatrix} 2 & 4 & -2 \\ 0 & 1 & 1 \\ 0 & 0 & 4 \end{bmatrix}.$$
+
+</details>
+
+**Exercise 9 (applied).** Find a $PA = LU$ factorization for $A = \begin{bmatrix} 0 & 2 & 1 \\ 1 & -1 & 3 \\ 2 & 0 & 1 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Swap $R_1 \leftrightarrow R_2$ ($P = \begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}$) so $PA = \begin{bmatrix} 1 & -1 & 3 \\ 0 & 2 & 1 \\ 2 & 0 & 1 \end{bmatrix}$.
+Then $R_3 \to R_3 - 2R_1$ ($l_{31} = 2$) and $R_3 \to R_3 - R_2$ ($l_{32} = 1$) give:
+$$L = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 2 & 1 & 1 \end{bmatrix},\quad U = \begin{bmatrix} 1 & -1 & 3 \\ 0 & 2 & 1 \\ 0 & 0 & -6 \end{bmatrix}.$$
+
+</details>
+
+**Exercise 10 (applied).** Explain why solving $Ax = b_k$ for $k = 1, \dots, 100$ with a fixed $n \times n$ matrix $A$ is much faster via one $LU$ factorization ($O(n^3)$) plus $100$ triangular solves ($O(n^2)$ each) than running Gaussian elimination $100$ times.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Independent elimination takes $100 \times \tfrac23 n^3$ flops. Factoring $A = LU$ once takes $\tfrac23 n^3$ flops, and each right-hand side takes only $2n^2$ flops for forward and back-substitution—total $\tfrac23 n^3 + 200n^2$, nearly $100\times$ faster for large $n$.
+
+</details>
+
+**Exercise 11 (advanced).** Prove that if $A$ is invertible and admits a factorization $A = LU$ ($L$ unit lower triangular, $U$ upper triangular), then the factorization is **unique**.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Suppose $A = L_1 U_1 = L_2 U_2$. Since $A$ is invertible, all four factors are invertible, giving $L_2^{-1} L_1 = U_2 U_1^{-1}$. The left-hand side is unit lower triangular and the right-hand side is upper triangular, so both must equal $I$. Hence $L_1 = L_2$ and $U_1 = U_2$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

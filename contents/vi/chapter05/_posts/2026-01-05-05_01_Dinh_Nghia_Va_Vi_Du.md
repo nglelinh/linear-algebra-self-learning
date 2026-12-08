@@ -153,6 +153,60 @@ Nếu $c \ne 0$, nhân hai vế với $1/c$: $v = 1 \cdot v = (\tfrac1c c) v = \
 
 </details>
 
+**Bài tập 6 (cơ bản).** Tập nào sau đây là không gian vectơ với phép toán thông thường? (a) $\{(x, y) \in \mathbb{R}^2 : x + 2y = 0\}$; (b) $\{p \in P_3 : p(1) = 0\}$; (c) $\{p \in P_3 : p(1) = 1\}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+(a) Có: đóng với cộng và nhân vô hướng, chứa $(0, 0)$. (b) Có: nếu $p(1) = q(1) = 0$ thì $(p + q)(1) = 0$ và $(cp)(1) = 0$. (c) Không: không chứa đa thức $0$ (vì $0(1) = 0 \ne 1$).
+
+</details>
+
+**Bài tập 7 (cơ bản).** Trong $M_{2 \times 2}$, cho $A = \begin{bmatrix} 1 & -2 \\ 3 & 0 \end{bmatrix}$ và $B = \begin{bmatrix} 0 & 4 \\ -1 & 2 \end{bmatrix}$. Tính $2A - 3B$ và tìm ma trận $X \in M_{2 \times 2}$ sao cho $2A + X = B$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$2A - 3B = \begin{bmatrix} 2 & -4 \\ 6 & 0 \end{bmatrix} - \begin{bmatrix} 0 & 12 \\ -3 & 6 \end{bmatrix} = \begin{bmatrix} 2 & -16 \\ 9 & -6 \end{bmatrix}$. Với $X = B - 2A = \begin{bmatrix} -2 & 8 \\ -7 & 2 \end{bmatrix}$.
+
+</details>
+
+**Bài tập 8 (vận dụng).** Trên $\mathbb{R}^2$, định nghĩa phép cộng $(x_1, y_1) \oplus (x_2, y_2) = (x_1 + x_2 + 1,\ y_1 + y_2 - 2)$ và phép nhân $c \odot (x, y) = (cx + c - 1,\ cy - 2c + 2)$. Tìm vectơ không $\mathbf{0}_\oplus$, phần tử đối của $(3, -1)$, và kiểm tra $0 \odot (3, -1) = \mathbf{0}_\oplus$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Từ $(x, y) \oplus (e_1, e_2) = (x, y)$ suy ra $e_1 + 1 = 0$ và $e_2 - 2 = 0$, nên $\mathbf{0}_\oplus = (-1, 2)$. Phần tử đối của $(3, -1)$ thoả $(3 + x' + 1,\ -1 + y' - 2) = (-1, 2)$, suy ra $(-5, 5)$. Kiểm tra: $0 \odot (3, -1) = (-1, 2) = \mathbf{0}_\oplus$.
+
+</details>
+
+**Bài tập 9 (vận dụng).** Hai ảnh xám $2 \times 2$ là $I_1 = \begin{bmatrix} 40 & 100 \\ 60 & 180 \end{bmatrix}$ và $I_2 = \begin{bmatrix} 120 & 80 \\ 200 & 60 \end{bmatrix}$ được trộn theo công thức $I = 0{,}25 I_1 + 0{,}75 I_2$ trong $\mathbb{R}^{2 \times 2}$. Tính $I$ và giải thích vì sao tập các ma trận có phần tử thuộc $[0, 255]$ không là không gian vectơ, còn $\mathbb{R}^{2 \times 2}$ thì có.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$I = \begin{bmatrix} 10 & 25 \\ 15 & 45 \end{bmatrix} + \begin{bmatrix} 90 & 60 \\ 150 & 45 \end{bmatrix} = \begin{bmatrix} 100 & 85 \\ 165 & 90 \end{bmatrix}$. Tập ảnh có giá trị trong $[0, 255]$ không đóng với nhân vô hướng âm hoặc vô hướng lớn (ví dụ $2I_1$ vượt quá $255$, $-I_1$ âm), nên ta nhúng ảnh vào không gian vectơ $\mathbb{R}^{2 \times 2}$ rồi mới cắt ngưỡng sau cùng.
+
+</details>
+
+**Bài tập 10 (nâng cao).** Chỉ dùng tám tiên đề của không gian vectơ (và tính chất số thực $1 + (-1) = 0$), hãy chứng minh $(-1)v = -v$ với mọi $v \in V$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Ta có $v + (-1)v = 1 \cdot v + (-1)v = (1 + (-1))v = 0 \cdot v = \mathbf{0}$ (dùng tiên đề 5, 8 và hệ quả $0 \cdot v = \mathbf{0}$). Vì phần tử đối của $v$ là duy nhất, suy ra $(-1)v = -v$.
+
+</details>
+
+**Bài tập 11 (nâng cao).** Giả sử $V$ là một không gian vectơ trên $\mathbb{R}$ và tồn tại vectơ $v \ne \mathbf{0}$ trong $V$. Chứng minh $V$ phải chứa vô hạn vectơ phân biệt.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Xét tập $\{cv : c \in \mathbb{R}\} \subseteq V$. Nếu $c_1 v = c_2 v$ với $c_1 \ne c_2$ thì $(c_1 - c_2)v = \mathbf{0}$. Nhân hai vế với $(c_1 - c_2)^{-1}$ cho $v = \mathbf{0}$, mâu thuẫn. Do đó các vectơ $cv$ đều phân biệt khi $c$ chạy khắp $\mathbb{R}$, nên $V$ vô hạn.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

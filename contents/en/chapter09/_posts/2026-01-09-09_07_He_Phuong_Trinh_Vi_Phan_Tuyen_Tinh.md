@@ -146,6 +146,69 @@ $y' = (1 - t)e^{-t}$, $y'' = (t - 2)e^{-t}$. Then $y'' + 2y' + y = (t - 2 + 2 - 
 
 </details>
 
+**Exercise 6.** Solve $x' = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix} x$ with $x(0) = \begin{bmatrix} 3 \\ 0 \end{bmatrix}$, and classify the equilibrium at $x = 0$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Eigenvalues $\lambda_1 = 5$ with $v_1 = (1, 1)$ and $\lambda_2 = 2$ with $v_2 = (1, -2)$. Since $x(0) = 2v_1 + v_2$,
+$$x(t) = 2e^{5t}\begin{bmatrix} 1 \\ 1 \end{bmatrix} + e^{2t}\begin{bmatrix} 1 \\ -2 \end{bmatrix} = \begin{bmatrix} 2e^{5t} + e^{2t} \\ 2e^{5t} - 2e^{2t} \end{bmatrix}.$$
+Both eigenvalues are real and positive, so $x = 0$ is an unstable node.
+
+</details>
+
+**Exercise 7.** Classify the equilibrium at the origin for $x' = Ax$:
+(a) $A = \begin{bmatrix} -3 & 1 \\ 0 & -2 \end{bmatrix}$; (b) $A = \begin{bmatrix} 2 & -1 \\ 1 & 2 \end{bmatrix}$; (c) $A = \begin{bmatrix} 1 & 4 \\ 2 & -1 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+(a) $\lambda = -3, -2$ (real, both negative): stable node.
+(b) $\lambda = 2 \pm i$ (complex, positive real part): unstable spiral.
+(c) $\lambda = \pm 3$ (real, opposite signs): saddle point (unstable).
+
+</details>
+
+**Exercise 8.** Compute $e^{At}$ for $A = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ and directly verify that $\frac{d}{dt}(e^{At}) = A e^{At}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Since $A^2 = -I$, $A^3 = -A$, $A^4 = I$, the Taylor series of $e^{At}$ groups into $\cos t$ and $\sin t$:
+$$e^{At} = I\cos t + A\sin t = \begin{bmatrix} \cos t & -\sin t \\ \sin t & \cos t \end{bmatrix}.$$
+Differentiating: $\frac{d}{dt}(e^{At}) = \begin{bmatrix} -\sin t & -\cos t \\ \cos t & -\sin t \end{bmatrix} = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}\begin{bmatrix} \cos t & -\sin t \\ \sin t & \cos t \end{bmatrix} = A e^{At}$.
+
+</details>
+
+**Exercise 9.** Rewrite the second-order ODE $y'' - 5y' + 6y = 0$ as a first-order system $x' = Ax$ with $x = (y, y')^T$, and solve it using eigenvalues and eigenvectors.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$x' = \begin{bmatrix} 0 & 1 \\ -6 & 5 \end{bmatrix}x$. Characteristic polynomial $\lambda^2 - 5\lambda + 6 = (\lambda - 2)(\lambda - 3)$ gives $\lambda_1 = 2$ with $v_1 = (1, 2)$ and $\lambda_2 = 3$ with $v_2 = (1, 3)$. The general solution is $x(t) = c_1 e^{2t}(1, 2) + c_2 e^{3t}(1, 3)$, so $y(t) = c_1 e^{2t} + c_2 e^{3t}$.
+
+</details>
+
+**Exercise 10.** Find all real values of $k$ for which the origin of $x' = \begin{bmatrix} -2 & k \\ 1 & -3 \end{bmatrix}x$ is asymptotically stable (all solutions approach $0$ as $t \to \infty$).
+
+<details markdown="1">
+<summary>Answer</summary>
+
+For a $2 \times 2$ system, asymptotic stability holds if and only if $\operatorname{tr} A < 0$ and $\det A > 0$. Here $\operatorname{tr} A = -5 < 0$ always holds, while $\det A = 6 - k > 0 \iff k < 6$. Thus $k < 6$.
+
+</details>
+
+**Exercise 11 (advanced).** For a diagonalizable matrix $A$, prove that $e^{A(t+s)} = e^{At}e^{As}$ for all $t, s \in \mathbb{R}$, and deduce that $e^{At}$ is always invertible with inverse $e^{-At}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Write $A = PDP^{-1}$ with $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$. Then $e^{At} = Pe^{Dt}P^{-1}$ and
+$$e^{At}e^{As} = Pe^{Dt}P^{-1}Pe^{Ds}P^{-1} = Pe^{Dt}e^{Ds}P^{-1} = Pe^{D(t+s)}P^{-1} = e^{A(t+s)}$$
+since $e^{\lambda_i t}e^{\lambda_i s} = e^{\lambda_i(t+s)}$. Setting $s = -t$ gives $e^{At}e^{-At} = e^{A \cdot 0} = I$, so $(e^{At})^{-1} = e^{-At}$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">
