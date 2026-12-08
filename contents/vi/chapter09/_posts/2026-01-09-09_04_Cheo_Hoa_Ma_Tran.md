@@ -146,6 +146,35 @@ $D = \lambda I$, nên $A = P(\lambda I)P^{-1} = \lambda PP^{-1} = \lambda I$. H�
 
 </details>
 
+## Bài tập rèn luyện thêm: Chéo hóa ma trận (10 bài)
+
+1. Tìm đa thức đặc trưng và trị riêng của $A = \begin{pmatrix} 5 & -2 \\ 2 & 1 \end{pmatrix}$.
+2. Ma trận ở bài 1 có chéo hóa được không? Vì sao?
+3. Chéo hóa $A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ và tính $A^{2025}$.
+4. Chéo hóa $A = \begin{pmatrix} 2 & 0 & 0 \\ 1 & 3 & 0 \\ 0 & 1 & 4 \end{pmatrix}$.
+5. Cho $A$ có 3 trị riêng phân biệt $1, -2, 3$. Tính $\det(A)$, $\text{tr}(A)$ và $\det(A + I)$.
+6. Tìm $a$ để ma trận $\begin{pmatrix} 1 & a \\ 0 & 1 \end{pmatrix}$ chéo hóa được.
+7. Nếu $A$ khả nghịch và $Av = \lambda v$ ($v \ne 0$), chứng minh $v$ cũng là vectơ riêng của $A^{-1}$ ứng với $\lambda^{-1}$.
+8. Chứng minh $A$ và $A^T$ có cùng đa thức đặc trưng.
+9. Nếu $P^2 = P$ (ma trận chiếu), các trị riêng có thể có của $P$ là những số nào?
+10. Chéo hóa $A = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{pmatrix}$ và tìm $\sqrt{A}$ (ma trận $B$ thoả $B^2 = A$).
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+1. $(\lambda - 3)^2 = 0 \implies \lambda = 3$ (bội đại số $2$).
+2. Không, vì $\dim N(A - 3I) = 1 < 2$.
+3. $A^{2025} = A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ (vì $A^2 = I$).
+4. Ba trị riêng phân biệt $2, 3, 4$ nên chéo hóa được.
+5. $\det(A) = -6$, $\text{tr}(A) = 2$, $\det(A + I) = (2)(-1)(4) = -8$.
+6. Chỉ khi $a = 0$.
+7. Nhân $A^{-1}$ vào $Av = \lambda v$.
+8. $\det(\lambda I - A^T) = \det((\lambda I - A)^T) = \det(\lambda I - A)$.
+9. $\lambda^2 = \lambda \implies \lambda \in \{0, 1\}$.
+10. $B = P\,\text{diag}(1, \sqrt{2}, \sqrt{3})\,P^{-1}$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

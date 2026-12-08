@@ -115,6 +115,35 @@ $A^2$ has eigenvalues $\lambda_i^2$, so $\operatorname{tr}(A^2) = \sum\lambda_i^
 
 </details>
 
+## Extra Practice: Spectral Theorem for Symmetric Matrices (10 Problems)
+
+1. Find the eigenvalues and orthonormal eigenvectors of $A = \begin{pmatrix} 4 & 2 \\ 2 & 1 \end{pmatrix}$.
+2. Write the spectral decomposition $A = \lambda_1 q_1 q_1^T + \lambda_2 q_2 q_2^T$ for Problem 1.
+3. Orthogonally diagonalize $\begin{pmatrix} 1 & 0 & 0 \\ 0 & 3 & 1 \\ 0 & 1 & 3 \end{pmatrix}$.
+4. Classify $q(x, y, z) = x^2 + 2y^2 + 5z^2$.
+5. Classify $q(x, y) = 2x^2 + 6xy + 2y^2$.
+6. Prove $B^T B$ is symmetric positive semidefinite for any matrix $B$.
+7. Prove all diagonal entries of a positive definite matrix are strictly positive.
+8. Find $k$ such that $x^2 + 2kxy + 9y^2$ is positive definite.
+9. If a symmetric matrix $A$ has eigenvalues $2$ and $8$, what is its spectral norm $\lVert A\rVert_2$?
+10. Show $e^A$ is always positive definite for any real symmetric $A$.
+
+<details markdown="1">
+<summary>Answers & Hints</summary>
+
+1. $5, 0$ with $\tfrac{1}{\sqrt{5}}(2,1)^T$ and $\tfrac{1}{\sqrt{5}}(-1,2)^T$.
+2. $5 q_1 q_1^T$.
+3. Eigenvalues $1, 4, 2$.
+4. Positive definite.
+5. Indefinite ($\det = -5 < 0$).
+6. $x^T B^T B x = \lVert Bx\rVert^2 \ge 0$.
+7. Evaluate $e_i^T A e_i = a_{ii} > 0$.
+8. $-3 < k < 3$.
+9. $8$.
+10. Eigenvalues $e^{\lambda_i} > 0$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

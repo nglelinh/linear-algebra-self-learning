@@ -155,6 +155,35 @@ Sai lệch của bản cổ điển tăng rất nhanh theo $n$ (đến cỡ $1$ 
 
 </details>
 
+## Bài tập rèn luyện thêm: Trực chuẩn hóa Gram–Schmidt (10 bài)
+
+1. Trực chuẩn hóa tập $\{(3, 4), (1, 0)\}$ trong $\mathbb{R}^2$.
+2. Trực chuẩn hóa tập $\{(1, 1, 1), (0, 1, 1), (0, 0, 1)\}$ trong $\mathbb{R}^3$.
+3. Tìm hình chiếu vuông góc của $(2, 1, 3)$ lên không gian con $W = \text{span}\{(1, 1, 0), (1, -1, 0)\}$.
+4. Kiểm chứng hệ $\{q_1, q_2\}$ thu được từ Gram–Schmidt thỏa $q_1 \cdot q_2 = 0$ và $\lVert q_i\rVert = 1$.
+5. Tìm một cơ sở trực chuẩn cho mặt phẳng $x + y + z = 0$ trong $\mathbb{R}^3$.
+6. Cho cơ sở trực chuẩn $\{q_1, q_2, q_3\}$ của $\mathbb{R}^3$. Viết công thức tọa độ của $v$ theo $\{q_i\}$.
+7. Áp dụng Gram–Schmidt cho $\{(1, 0, 1, 0), (1, 1, 0, 0), (0, 1, 1, 0)\}$ trong $\mathbb{R}^4$.
+8. Tại sao thứ tự các vectơ đầu vào trong Gram–Schmidt làm thay đổi các vectơ trực chuẩn đầu ra nhưng không đổi không gian sinh?
+9. Trong Gram–Schmidt cổ điển (CGS) và Gram–Schmidt sửa đổi (MGS), cách nào ổn định hơn về mặt số học?
+10. Chứng minh mọi tập trực giao gồm các vectơ khác $0$ đều độc lập tuyến tính.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+1. $q_1 = (3/5, 4/5)$, $q_2 = (4/5, -3/5)$.
+2. $q_1 = \tfrac{1}{\sqrt{3}}(1,1,1)$, $q_2 = \tfrac{1}{\sqrt{6}}(-2,1,1)$, $q_3 = \tfrac{1}{\sqrt{2}}(0,-1,1)$.
+3. $(2, 1, 0)$ (vì $W$ chính là mặt phẳng $Oxy$).
+4. Kiểm tra bằng tích vô hướng trực tiếp.
+5. Lấy $\{(1, -1, 0), (1, 0, -1)\}$ rồi Gram–Schmidt: $\tfrac{1}{\sqrt{2}}(1,-1,0)$, $\tfrac{1}{\sqrt{6}}(1,1,-2)$.
+6. $v = (v\cdot q_1)q_1 + (v\cdot q_2)q_2 + (v\cdot q_3)q_3$.
+7. $q_1 = \tfrac{1}{\sqrt{2}}(1,0,1,0)$, $q_2 = \tfrac{1}{\sqrt{6}}(1,2,-1,0)$, $q_3 = \tfrac{1}{\sqrt{3}}(-1,1,1,0)$.
+8. Tại bước $k$, $\text{span}\{q_1, \dots, q_k\} = \text{span}\{v_1, \dots, v_k\}$.
+9. MGS ổn định hơn vì trừ hình chiếu tuần tự lên các vectơ vừa trực chuẩn hóa.
+10. Lấy tích vô hướng của $\sum c_i v_i = 0$ với $v_j$ được $c_j \lVert v_j\rVert^2 = 0 \implies c_j = 0$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

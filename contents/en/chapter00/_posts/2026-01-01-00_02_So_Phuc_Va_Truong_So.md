@@ -208,6 +208,35 @@ $\mathbb{Z}_4$ is not a field: $2 \cdot 2 = 0$, so $2$ has no inverse (if $2a = 
 
 </details>
 
+## Extra Practice: Complex Numbers & Fields (10 Problems)
+
+1. Express $\dfrac{3 + 4i}{1 - 2i}$ in the form $a + bi$.
+2. Solve $z^2 + 2z + 5 = 0$ in $\mathbb{C}$.
+3. Find $\lvert z\rvert$ and $\arg(z)$ for $z = -\sqrt{3} + i$.
+4. Prove $\overline{z_1 z_2} = \overline{z_1}\,\overline{z_2}$ and $\lvert z_1 z_2\rvert = \lvert z_1\rvert\,\lvert z_2\rvert$.
+5. Solve $z^4 + 16 = 0$ in $\mathbb{C}$.
+6. Evaluate $1 + \omega + \dots + \omega^{n-1}$ where $\omega = e^{2\pi i/n}$ ($n \ge 2$).
+7. Describe the locus $\lvert z - 1\rvert = \lvert z + i\rvert$ in the complex plane.
+8. In the finite field $\mathbb{F}_5$, find $3^{-1}$ and solve $3x \equiv 2 \pmod 5$.
+9. Show $\text{Re}(z) = \dfrac{z + \bar{z}}{2}$ and $\text{Im}(z) = \dfrac{z - \bar{z}}{2i}$.
+10. Compute $(1 - i\sqrt{3})^6$.
+
+<details markdown="1">
+<summary>Answers & Hints</summary>
+
+1. $-1 + 2i$.
+2. $-1 \pm 2i$.
+3. $2$, $5\pi/6$.
+4. Expand in Cartesian or polar form.
+5. $\pm\sqrt{2}(1 \pm i)$.
+6. $0$.
+7. Perpendicular bisector of $1$ and $-i$: $y = -x$.
+8. $3^{-1} = 2$, $x = 4$.
+9. Substitute $z = a + bi$.
+10. $64$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

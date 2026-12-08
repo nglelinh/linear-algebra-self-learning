@@ -133,6 +133,35 @@ Not regular: $P^3 = I$, so the powers of $P$ always contain zeros. The eigenvalu
 
 </details>
 
+## Extra Practice: Stationary Distributions (10 Problems)
+
+1. Find the stationary distribution of $P = \begin{pmatrix} 0.5 & 0.2 \\ 0.5 & 0.8 \end{pmatrix}$.
+2. Find $\pi$ for the doubly-stochastic matrix $P = \begin{pmatrix} 0.5 & 0.5 & 0 \\ 0.5 & 0 & 0.5 \\ 0 & 0.5 & 0.5 \end{pmatrix}$.
+3. Prove the uniform vector $\tfrac{1}{n}\mathbf{1}$ is stationary for any doubly-stochastic matrix.
+4. Each year $30\%$ of bus riders switch to train, and $10\%$ of train riders switch to bus. Find the long-run train share.
+5. Prove $\lvert\lambda\rvert \le 1$ for every eigenvalue of a stochastic matrix.
+6. Give an example of a stochastic matrix with infinitely many stationary distributions.
+7. Find $\pi$ for $P = \begin{pmatrix} 1 & 0.4 \\ 0 & 0.6 \end{pmatrix}$ and identify the absorbing state.
+8. Find $\pi$ and $\lambda_2$ for $P = \begin{pmatrix} 0.9 & 0.1 \\ 0.1 & 0.9 \end{pmatrix}$.
+9. Find the 2-step return probability to state $1$ in Problem 1.
+10. Prove $\mathbf{1}^T p_k = 1$ for all $k \ge 0$.
+
+<details markdown="1">
+<summary>Answers & Hints</summary>
+
+1. $(2/7, 5/7)^T$.
+2. $(1/3, 1/3, 1/3)^T$.
+3. $P\mathbf{1} = \mathbf{1}$.
+4. $75\%$.
+5. $\lVert P^T\rVert_\infty = 1$.
+6. $I_2$.
+7. $(1, 0)^T$; state $1$ is absorbing.
+8. $(0.5, 0.5)^T$, $\lambda_2 = 0.8$.
+9. $0.35$.
+10. $\mathbf{1}^T P = \mathbf{1}^T$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

@@ -130,6 +130,35 @@ $\nabla L_\lambda = \tfrac2n X^T(Xw - y) + 2\lambda w$. Cho bằng $0$: $(X^TX +
 
 </details>
 
+## Bài tập rèn luyện thêm: Hồi quy tuyến tính dạng ma trận (10 bài)
+
+1. Viết mô hình $y_i = w_0 + w_1 x_i + \varepsilon_i$ ($i = 1, \dots, n$) dưới dạng ma trận $y = Xw + \varepsilon$.
+2. Cho 3 điểm $(1, 3), (2, 5), (3, 7)$. Viết $X, y$ và giải $w = (X^T X)^{-1} X^T y$.
+3. Chứng minh ma trận mũ (hat matrix) $H = X(X^T X)^{-1} X^T$ thoả $\text{tr}(H) = p$ (với $p$ là số cột độc lập tuyến tính của $X$).
+4. Viết công thức nghiệm hồi quy đa thức bậc $2$ bằng cách mở rộng các cột của $X$.
+5. Tại sao thêm hệ số điều chuẩn $\lambda \lVert w\rVert^2$ (Ridge) lại giúp giảm overfitting khi dữ liệu có đa cộng tuyến?
+6. Tính đạo hàm theo $w$ của hàm mất mát có trọng số $\tfrac{1}{2}(Xw - y)^T W (Xw - y)$ (với $W$ đối xứng).
+7. Suy ra nghiệm đóng cho hồi quy có trọng số ở bài 6.
+8. Trong hồi quy với $n = 1000$ mẫu và $d = 50\,000$ đặc trưng ($d \gg n$), công thức $(X^T X)^{-1}X^T y$ có giải trực tiếp được không? Vì sao?
+9. Chứng minh $R^2 = 1 - \dfrac{\lVert y - \hat{y}\rVert^2}{\lVert y - \bar{y}\rVert^2} \in [0, 1]$ khi mô hình có hệ số chặn $w_0$.
+10. Viết phương trình cập nhật Stochastic Gradient Descent (SGD) cho 1 mẫu dữ liệu $(x_i, y_i)$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+1. $X$ cỡ $n\times 2$ có cột đầu toàn số $1$, cột hai là $x$.
+2. $w_0 = 1, w_1 = 2$ (khớp chính xác $y = 2x + 1$).
+3. $\text{tr}(X(X^TX)^{-1}X^T) = \text{tr}((X^TX)^{-1}X^T X) = \text{tr}(I_p) = p$.
+4. Thêm cột $x_i^2$ vào $X$.
+5. Tránh $X^T X$ suy biến và co nhỏ các trọng số lớn bất thường.
+6. $X^T W (Xw - y)$.
+7. $\hat{w} = (X^T W X)^{-1} X^T W y$.
+8. Không, vì $X^T X$ có hạng tối đa $n < d$ nên suy biến; dùng Ridge hoặc nghiệm chuẩn tối thiểu $X^T(XX^T)^{-1}y$.
+9. Theo định lý Pythagoras trong không gian vectơ đã quy tâm.
+10. $w \leftarrow w - \eta (x_i^T w - y_i) x_i$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

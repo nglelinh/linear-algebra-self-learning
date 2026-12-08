@@ -133,6 +133,35 @@ $\operatorname{Col} A = \operatorname{span}\{(1,1,1)\}$, hình chiếu của $b$
 
 </details>
 
+## Bài tập rèn luyện thêm: Phương trình chuẩn (10 bài)
+
+1. Lập phương trình chuẩn $A^T A \hat{x} = A^T b$ và giải với $A = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{pmatrix}$, $b = \begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix}$.
+2. Tính sai số bình phương nhỏ nhất $\lVert b - A\hat{x}\rVert^2$ ở bài 1.
+3. Tìm giá trị gần đúng tốt nhất cho $x$ trong hệ vô nghiệm $x = 2$, $2x = 5$, $3x = 6$.
+4. Khớp đường thẳng $y = mx$ đi qua gốc $O$ gần nhất với $(1, 2), (2, 3), (3, 7)$.
+5. Chứng minh nghiệm $\hat{x}$ của phương trình chuẩn là duy nhất khi và chỉ khi các cột của $A$ độc lập tuyến tính.
+6. Tìm hình chiếu của $b = (1, 0, 0)^T$ lên mặt phẳng sinh bởi $(1, 1, 0)^T$ và $(0, 1, 1)^T$.
+7. Kiểm tra xem $\hat{x} = (A^T A)^{-1} A^T b$ có đúng bằng nghiệm của hệ $Ax = b$ khi $A$ vuông khả nghịch không.
+8. Cho $A$ có hai cột trực giao $a_1, a_2$. Chứng minh $A^T A$ là ma trận đường chéo và viết ngay $\hat{x}_1, \hat{x}_2$.
+9. Tìm khoảng cách từ điểm $b = (1, 2, 3)^T$ đến không gian cột của $A = (1, 1, 1)^T$.
+10. Nếu $b$ nằm sẵn trong $C(A)$, giá trị $\lVert b - A\hat{x}\rVert$ bằng bao nhiêu?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+1. $\hat{x} = (7/6, 1/2)^T$.
+2. $e = (-1/6, 1/3, -1/6)^T \implies \lVert e\rVert^2 = 1/6$.
+3. $14\hat{x} = 30 \implies \hat{x} = 15/7$.
+4. $m = \dfrac{2 + 6 + 21}{1 + 4 + 9} = \dfrac{29}{14}$.
+5. $A^T A$ khả nghịch $\iff \text{rank}(A^T A) = \text{rank}(A) = n$.
+6. $\tfrac{1}{3}(2, 1, -1)^T$.
+7. Có: $(A^T A)^{-1}A^T b = A^{-1}(A^T)^{-1}A^T b = A^{-1}b$.
+8. $\hat{x}_i = \dfrac{a_i^T b}{a_i^T a_i}$.
+9. Hình chiếu $(2, 2, 2)^T$; khoảng cách $\sqrt{1 + 0 + 1} = \sqrt{2}$.
+10. Bằng $0$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

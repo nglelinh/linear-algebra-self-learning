@@ -208,6 +208,35 @@ $\mathbb{Z}_4$ không phải trường: $2 \cdot 2 = 0$, nên $2$ không có ngh
 
 </details>
 
+## Bài tập rèn luyện thêm: Số phức & Trường số (10 bài)
+
+1. Tính $\dfrac{3 + 4i}{1 - 2i}$ dưới dạng $a + bi$.
+2. Tìm tất cả các nghiệm phức của phương trình $z^2 + 2z + 5 = 0$.
+3. Tìm $\lvert z\rvert$ và $\arg(z)$ của $z = -\sqrt{3} + i$.
+4. Chứng minh $\overline{z_1 z_2} = \overline{z_1}\,\overline{z_2}$ và $\lvert z_1 z_2\rvert = \lvert z_1\rvert\,\lvert z_2\rvert$.
+5. Giải phương trình $z^4 + 16 = 0$ trên $\mathbb{C}$.
+6. Tính tổng $1 + \omega + \omega^2 + \dots + \omega^{n-1}$ với $\omega = e^{2\pi i / n}$ ($n \ge 2$).
+7. Tìm quỹ tích các điểm $z \in \mathbb{C}$ thoả $\lvert z - 1\rvert = \lvert z + i\rvert$.
+8. Trong trường $\mathbb{F}_5 = \{0, 1, 2, 3, 4\}$ (cộng và nhân modulo $5$), tìm $3^{-1}$ và giải $3x \equiv 2 \pmod 5$.
+9. Chứng minh với mọi $z \in \mathbb{C}$, $\text{Re}(z) = \dfrac{z + \bar{z}}{2}$ và $\text{Im}(z) = \dfrac{z - \bar{z}}{2i}$.
+10. Tính $(1 - i\sqrt{3})^6$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+1. $\dfrac{(3+4i)(1+2i)}{5} = -1 + 2i$.
+2. $z = -1 \pm 2i$.
+3. $\lvert z\rvert = 2$, $\arg(z) = \dfrac{5\pi}{6}$.
+4. Đặt $z_k = r_k e^{i\theta_k}$ hoặc viết $a_k + b_k i$ rồi khai triển.
+5. $z_k = 2 e^{i(\pi + 2k\pi)/4}$ ($k=0,1,2,3$): $\pm\sqrt{2}(1\pm i)$.
+6. $\dfrac{1 - \omega^n}{1 - \omega} = 0$.
+7. Đường trung trực của đoạn nối $1$ và $-i$, tức đường thẳng $y = -x$.
+8. $3\cdot 2 = 6 \equiv 1 \implies 3^{-1} = 2$; $x \equiv 2\cdot 2 = 4 \pmod 5$.
+9. Thay $z = a + bi, \bar{z} = a - bi$.
+10. $(2e^{-i\pi/3})^6 = 64 e^{-2\pi i} = 64$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

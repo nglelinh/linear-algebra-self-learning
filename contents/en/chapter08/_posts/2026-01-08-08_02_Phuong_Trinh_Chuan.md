@@ -133,6 +133,35 @@ Substitute $s_i = t_i - \bar{t}$: the model becomes $y = C' + Ds$, with columns 
 
 </details>
 
+## Extra Practice: Normal Equations (10 Problems)
+
+1. Set up and solve $A^T A \hat{x} = A^T b$ for $A = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{pmatrix}$, $b = \begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix}$.
+2. Compute the minimum squared error $\lVert b - A\hat{x}\rVert^2$ in Problem 1.
+3. Find the least-squares solution to $x = 2, \; 2x = 5, \; 3x = 6$.
+4. Fit $y = mx$ through the origin to $(1, 2), (2, 3), (3, 7)$.
+5. Prove $\hat{x}$ is unique iff $A$ has linearly independent columns.
+6. Project $b = (1, 0, 0)^T$ onto $\text{span}\{(1, 1, 0)^T, (0, 1, 1)^T\}$.
+7. Show $(A^T A)^{-1}A^T b = A^{-1}b$ when $A$ is square invertible.
+8. If $A$ has orthogonal columns $a_1, a_2$, show $A^T A$ is diagonal and write $\hat{x}_i$.
+9. Find the distance from $b = (1, 2, 3)^T$ to $\text{span}\{(1, 1, 1)^T\}$.
+10. What is $\lVert b - A\hat{x}\rVert$ when $b \in C(A)$?
+
+<details markdown="1">
+<summary>Answers & Hints</summary>
+
+1. $(7/6, 1/2)^T$.
+2. $1/6$.
+3. $15/7$.
+4. $29/14$.
+5. $A^T A$ invertible $\iff \text{rank}(A) = n$.
+6. $\tfrac{1}{3}(2, 1, -1)^T$.
+7. $A^{-1}(A^T)^{-1}A^T b = A^{-1}b$.
+8. $\hat{x}_i = (a_i^T b)/(a_i^T a_i)$.
+9. $\sqrt{2}$.
+10. $0$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

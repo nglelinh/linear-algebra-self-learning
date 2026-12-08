@@ -198,6 +198,35 @@ Mỗi lần đổi hàng thì đổi dấu một biến `sign`; kết quả là 
 
 </details>
 
+## Bài tập rèn luyện thêm: Tính chất của Định thức (10 bài)
+
+1. Tính $\det\begin{pmatrix} 101 & 102 & 103 \\ 104 & 105 & 106 \\ 107 & 108 & 109 \end{pmatrix}$ bằng phép trừ hàng.
+2. Tính $\det\begin{pmatrix} a & b & c \\ a+x & b+x & c+x \\ a+y & b+y & c+y \end{pmatrix}$.
+3. Tính định thức ma trận tam giác khối $\det\begin{pmatrix} 2 & 1 & 5 & 7 \\ 3 & 4 & -1 & 2 \\ 0 & 0 & 1 & 3 \\ 0 & 0 & 2 & 8 \end{pmatrix}$.
+4. Cho $A$ cỡ $4\times 4$ với $\det(A) = -2$. Tính $\det(-3A)$ và $\det(A^{-1})$.
+5. Tìm $x$ để $\det\begin{pmatrix} x & 1 & 1 \\ 1 & x & 1 \\ 1 & 1 & x \end{pmatrix} = 0$.
+6. Tính $\det\begin{pmatrix} 0 & 1 & 1 & 1 \\ 1 & 0 & 1 & 1 \\ 1 & 1 & 0 & 1 \\ 1 & 1 & 1 & 0 \end{pmatrix}$.
+7. Chứng minh nếu $A^2 = I$ thì $\det(A) = \pm 1$.
+8. Chứng minh nếu $A$ lũy linh ($A^k = 0$) thì $\det(A) = 0$.
+9. Tính định thức của ma trận hoán vị đổi chỗ hàng $1$ và hàng $3$ của $I_4$.
+10. Biết $\det(AB) = 12$ và $\det(A) = 3$. Tính $\det(B^T A)$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+1. Trừ hàng 1 khỏi hàng 2 và 3 thu được hai hàng tỷ lệ $\implies 0$.
+2. Hàng 2 trừ hàng 1 cho $(x, x, x)$, hàng 3 trừ hàng 1 cho $(y, y, y) \implies 0$.
+3. $(2\cdot 4 - 3)(1\cdot 8 - 6) = 5 \cdot 2 = 10$.
+4. $(-3)^4(-2) = -162$ và $-\tfrac{1}{2}$.
+5. $(x + 2)(x - 1)^2 = 0 \implies x \in \{-2, 1\}$.
+6. Cộng các hàng vào hàng 1 rút $3$, rồi khử: $-3$.
+7. $(\det A)^2 = \det(I) = 1$.
+8. $(\det A)^k = \det(0) = 0 \implies \det A = 0$.
+9. $-1$ (1 phép đổi chỗ).
+10. $\det(B) = 4 \implies \det(B^T A) = 4 \cdot 3 = 12$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

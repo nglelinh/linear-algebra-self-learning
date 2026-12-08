@@ -222,6 +222,35 @@ Entry $(i, j)$ of `D.T @ D` is the dot product of columns $i$ and $j$. After nor
 
 </details>
 
+## Extra Practice: Dot Products, Norms & Angles (10 Problems)
+
+1. Find $\lVert u\rVert$ and the unit vector in the direction of $u = (2, -3, 6)$.
+2. Compute $u\cdot v$ and $\cos\theta$ for $u = (1, 2, -1)$ and $v = (2, -1, 0)$.
+3. Find $t$ so that $(t, 2, -1) \perp (1, t, 3)$.
+4. Find the scalar projection of $a = (3, -4, 0)$ onto $c = (1, 2, 2)$.
+5. If $\lVert u\rVert = 3, \lVert v\rVert = 4$ with angle $60^\circ$, find $\lVert u + v\rVert$ and $\lVert u - v\rVert$.
+6. Prove the parallelogram law: $\lVert u + v\rVert^2 + \lVert u - v\rVert^2 = 2\lVert u\rVert^2 + 2\lVert v\rVert^2$.
+7. Show that $\lVert u + v\rVert = \lVert u - v\rVert \implies u \perp v$.
+8. Find a unit vector orthogonal to both $(1, 1, 0)$ and $(0, 1, 1)$.
+9. State and apply Cauchy–Schwarz to prove $(\sum a_i)^2 \le n \sum a_i^2$.
+10. Decompose $v = (5, 3)$ into $v_\parallel + v_\perp$ relative to $(2, 1)$.
+
+<details markdown="1">
+<summary>Answers & Hints</summary>
+
+1. $7$; $\tfrac{1}{7}(2, -3, 6)$.
+2. $0$; $\cos\theta = 0$.
+3. $t = 1$.
+4. $-5/3$.
+5. $\sqrt{37}$ and $\sqrt{13}$.
+6. Expand $(u \pm v)\cdot(u \pm v)$.
+7. $4u\cdot v = 0$.
+8. $\pm\tfrac{1}{\sqrt{3}}(1, -1, 1)$.
+9. Take $b = (1, 1, \dots, 1)$.
+10. $v_\parallel = (26/5, 13/5)$, $v_\perp = (-1/5, 2/5)$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

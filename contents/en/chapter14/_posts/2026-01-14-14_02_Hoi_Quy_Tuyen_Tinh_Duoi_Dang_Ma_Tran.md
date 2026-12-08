@@ -130,6 +130,35 @@ $\nabla L_\lambda = \tfrac2n X^T(Xw - y) + 2\lambda w$. Setting it to $0$: $(X^T
 
 </details>
 
+## Extra Practice: Matrix Linear Regression (10 Problems)
+
+1. Write $y_i = w_0 + w_1 x_i + \varepsilon_i$ ($i=1,\dots,n$) in matrix form $y = Xw + \varepsilon$.
+2. Fit $y = w_0 + w_1 x$ to $(1, 3), (2, 5), (3, 7)$ via $(X^T X)^{-1} X^T y$.
+3. Prove $\text{tr}(H) = p$ for the hat matrix $H = X(X^T X)^{-1} X^T$ ($p$ independent columns).
+4. How do you extend $X$ to fit a degree-$2$ polynomial?
+5. Why does Ridge penalty $\lambda\lVert w\rVert^2$ mitigate multicollinearity?
+6. Differentiate $\tfrac{1}{2}(Xw - y)^T W (Xw - y)$ with respect to $w$ ($W = W^T$).
+7. Write the closed-form weighted least squares estimator.
+8. Why is $(X^T X)$ singular when $d \gg n$? What is the minimum-norm solution?
+9. Why does $R^2 \in [0, 1]$ hold when an intercept column is included?
+10. Write the single-sample SGD update rule for $(x_i, y_i)$.
+
+<details markdown="1">
+<summary>Answers & Hints</summary>
+
+1. $X = [\mathbf{1}, x]$.
+2. $w_0 = 1, w_1 = 2$.
+3. Cyclic property of trace gives $\text{tr}(I_p) = p$.
+4. Append column $x^2$.
+5. Shifts eigenvalues of $X^T X$ by $+\lambda$ and shrinks unstable weights.
+6. $X^T W (Xw - y)$.
+7. $(X^T W X)^{-1} X^T W y$.
+8. $\text{rank}(X^T X) \le n < d$; minimum-norm solution is $X^T(XX^T)^{-1}y$.
+9. Orthogonal decomposition of centered $y$.
+10. $w \leftarrow w - \eta(x_i^T w - y_i)x_i$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

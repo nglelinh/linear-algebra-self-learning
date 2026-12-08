@@ -201,6 +201,35 @@ $A(3I - A) = 2I$, nên $A \cdot \tfrac12(3I - A) = I$. Theo Định lý 3 (đi�
 
 </details>
 
+## Bài tập rèn luyện thêm: Ma trận nghịch đảo (10 bài)
+
+1. Tìm nghịch đảo của $A = \begin{pmatrix} 3 & 7 \\ 2 & 5 \end{pmatrix}$.
+2. Giải hệ $Ax = b$ bằng $x = A^{-1}b$ với $A$ ở bài 1 và $b = (1, 1)^T$.
+3. Tìm điều kiện của $a, b$ để $\begin{pmatrix} a & b \\ -b & a \end{pmatrix}$ khả nghịch và viết công thức nghịch đảo.
+4. Tìm nghịch đảo của $A = \begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 5 & 6 & 0 \end{pmatrix}$.
+5. Cho $A = \begin{pmatrix} 1 & 0 & 0 \\ -3 & 1 & 0 \\ 2 & 0 & 1 \end{pmatrix}$. Tìm $A^{-1}$ mà không cần khử Gauss đầy đủ.
+6. Chứng minh nếu $A^2 - 3A + 2I = 0$ thì $A$ khả nghịch và biểu diễn $A^{-1}$ theo $A, I$.
+7. Chứng minh $(A^T)^{-1} = (A^{-1})^T$.
+8. Cho $A, B$ khả nghịch. Rút gọn $(A B^{-1} C)^{-1}$ (với $C$ khả nghịch).
+9. Tìm ma trận $X$ thoả $\begin{pmatrix} 1 & 2 \\ 1 & 3 \end{pmatrix} X = \begin{pmatrix} 3 & 1 \\ 4 & 2 \end{pmatrix}$.
+10. Nếu $A$ cỡ $n\times n$ có một cột toàn số $0$, giải thích vì sao $A$ không thể có nghịch đảo.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+1. $\begin{pmatrix} 5 & -7 \\ -2 & 3 \end{pmatrix}$.
+2. $(-2, 1)^T$.
+3. $a^2 + b^2 \ne 0$; $\dfrac{1}{a^2+b^2}\begin{pmatrix} a & -b \\ b & a \end{pmatrix}$.
+4. $\begin{pmatrix} -24 & 18 & 5 \\ 20 & -15 & -4 \\ -5 & 4 & 1 \end{pmatrix}$.
+5. Đổi dấu phần tử dưới đường chéo: $\begin{pmatrix} 1 & 0 & 0 \\ 3 & 1 & 0 \\ -2 & 0 & 1 \end{pmatrix}$.
+6. $A(3I - A) = 2I \implies A^{-1} = \tfrac{1}{2}(3I - A)$.
+7. Lấy chuyển vị của $A A^{-1} = I$.
+8. $C^{-1} B A^{-1}$.
+9. $X = A^{-1} B = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}$.
+10. Với $e_j$ là vectơ đơn vị ứng với cột $0$, $A e_j = 0$ nên không đơn ánh.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

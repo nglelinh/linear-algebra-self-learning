@@ -222,6 +222,35 @@ Phần tử $(i, j)$ của `D.T @ D` là tích vô hướng của cột $i$ và 
 
 </details>
 
+## Bài tập rèn luyện thêm: Tích vô hướng, Độ dài & Góc (10 bài)
+
+1. Tính $\lVert u\rVert$ và vectơ đơn vị cùng hướng với $u = (2, -3, 6)$.
+2. Cho $u = (1, 2, -1)$ và $v = (2, -1, 0)$. Tính $u\cdot v$ và $\cos(u, v)$.
+3. Tìm tất cả các giá trị của $t$ để $(t, 2, -1)$ và $(1, t, 3)$ trực giao.
+4. Tính hình chiếu vô hướng của $a = (3, -4, 0)$ lên $b = (1, 0, 0)$ và lên $c = (1, 2, 2)$.
+5. Cho $\lVert u\rVert = 3$, $\lVert v\rVert = 4$ và góc giữa $u, v$ là $60^\circ$. Tính $\lVert u + v\rVert$ và $\lVert u - v\rVert$.
+6. Chứng minh định lý đường trung bình / hình bình hành: $\lVert u + v\rVert^2 + \lVert u - v\rVert^2 = 2\lVert u\rVert^2 + 2\lVert v\rVert^2$.
+7. Chứng minh nếu $\lVert u + v\rVert = \lVert u - v\rVert$ thì $u \perp v$.
+8. Tìm một vectơ đơn vị trong $\mathbb{R}^3$ vuông góc với cả $(1, 1, 0)$ và $(0, 1, 1)$.
+9. Chứng minh với mọi $a_i, b_i \in \mathbb{R}$, $\left(\sum_{i=1}^n a_i b_i\right)^2 \le \left(\sum_{i=1}^n a_i^2\right)\left(\sum_{i=1}^n b_i^2\right)$.
+10. Phân tích $v = (5, 3)$ thành tổng $v_\parallel + v_\perp$ với $v_\parallel$ song song $(2, 1)$ và $v_\perp \perp (2, 1)$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+1. $\lVert u\rVert = 7$; $\hat{u} = \tfrac{1}{7}(2, -3, 6)$.
+2. $u\cdot v = 0 \implies \cos = 0$ (vuông góc).
+3. $3t - 3 = 0 \implies t = 1$.
+4. Lên $b$: $3$; lên $c$: $\dfrac{3 - 8}{3} = -\dfrac{5}{3}$.
+5. $\lVert u+v\rVert = \sqrt{9 + 16 + 12} = \sqrt{37}$; $\lVert u-v\rVert = \sqrt{13}$.
+6. Khai triển $(u\pm v)\cdot(u\pm v)$.
+7. Bình phương hai vế thu được $4 u\cdot v = 0$.
+8. $\pm\tfrac{1}{\sqrt{3}}(1, -1, 1)$.
+9. Bất đẳng thức Cauchy–Schwarz cho $a, b \in \mathbb{R}^n$.
+10. $v_\parallel = \tfrac{13}{5}(2, 1) = (\tfrac{26}{5}, \tfrac{13}{5})$, $v_\perp = (-\tfrac{1}{5}, \tfrac{2}{5})$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

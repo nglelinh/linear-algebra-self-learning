@@ -146,6 +146,35 @@ $D = \lambda I$, so $A = P(\lambda I)P^{-1} = \lambda PP^{-1} = \lambda I$. Cons
 
 </details>
 
+## Extra Practice: Diagonalization (10 Problems)
+
+1. Find the characteristic polynomial and eigenvalues of $A = \begin{pmatrix} 5 & -2 \\ 2 & 1 \end{pmatrix}$.
+2. Is $A$ in Problem 1 diagonalizable? Explain.
+3. Diagonalize $A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and compute $A^{2025}$.
+4. Explain why $\begin{pmatrix} 2 & 0 & 0 \\ 1 & 3 & 0 \\ 0 & 1 & 4 \end{pmatrix}$ is diagonalizable.
+5. If $A$ has eigenvalues $1, -2, 3$, find $\det(A)$, $\text{tr}(A)$, and $\det(A + I)$.
+6. For which $a$ is $\begin{pmatrix} 1 & a \\ 0 & 1 \end{pmatrix}$ diagonalizable?
+7. Prove $Av = \lambda v \implies A^{-1}v = \lambda^{-1}v$ when $A$ is invertible.
+8. Prove $A$ and $A^T$ have the same eigenvalues.
+9. What are the possible eigenvalues of a projection matrix ($P^2 = P$)?
+10. Find a matrix square root $B$ ($B^2 = A$) for $A = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{pmatrix}$.
+
+<details markdown="1">
+<summary>Answers & Hints</summary>
+
+1. $(\lambda - 3)^2 = 0$, $\lambda = 3$.
+2. No: geometric multiplicity is $1 < 2$.
+3. $A^{2025} = A$.
+4. Three distinct eigenvalues $2, 3, 4$.
+5. $-6$, $2$, $-8$.
+6. $a = 0$.
+7. Multiply $Av = \lambda v$ by $A^{-1}/\lambda$.
+8. $\det(\lambda I - A^T) = \det(\lambda I - A)$.
+9. $0$ or $1$.
+10. $P\,\text{diag}(1, \sqrt{2}, \sqrt{3})\,P^{-1}$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

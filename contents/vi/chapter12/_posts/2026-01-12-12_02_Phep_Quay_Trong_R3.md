@@ -126,6 +126,35 @@ Lập mảng $8 \times 3$ các đỉnh $(\pm1, \pm1, \pm1)$; cạnh nối hai đ
 
 </details>
 
+## Bài tập rèn luyện thêm: Phép quay trong $\mathbb{R}^3$ (10 bài)
+
+1. Viết ma trận quay góc $90^\circ$ quanh trục $Ox$ và tác động lên $(0, 1, 0)^T$.
+2. Viết ma trận quay góc $90^\circ$ quanh trục $Oy$ và tác động lên $(1, 0, 0)^T$.
+3. Kiểm tra $R_x(\pi/2) R_y(\pi/2) \ne R_y(\pi/2) R_x(\pi/2)$ bằng cách tác động lên $(1, 0, 0)^T$.
+4. Chứng minh $\det(R) = 1$ với mọi ma trận quay chuẩn trong $SO(3)$.
+5. Cho $R \in SO(3)$ quay một góc $\theta$ quanh trục đơn vị $u$. Nhắc lại công thức liên hệ giữa $\text{tr}(R)$ và $\theta$.
+6. Dùng công thức ở bài 5 tìm góc quay $\theta$ của $R = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}$.
+7. Tìm trục quay của ma trận $R$ ở bài 6 (vectơ riêng ứng với $\lambda = 1$).
+8. Chứng minh mọi phép quay $3\times 3$ đều có ít nhất một trị riêng bằng $1$ (Định lý Euler về phép quay).
+9. Viết công thức Rodrigues rút gọn cho phép quay quanh trục $u = (0, 0, 1)^T$ góc $\theta$.
+10. Tại sao trong đồ họa và hàng không, góc Euler có thể gặp hiện tượng **gimbal lock** (khóa vạn năng)?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+1. $(0, 0, 1)^T$.
+2. $(0, 0, -1)^T$.
+3. $(1,0,0) \xrightarrow{R_y} (0,0,-1) \xrightarrow{R_x} (0,1,0)$; ngược lại $(1,0,0) \xrightarrow{R_x} (1,0,0) \xrightarrow{R_y} (0,0,-1)$.
+4. Đường đi liên tục từ $I$ ($\det = 1$) trong $O(3)$ nên $\det = +1$.
+5. $\text{tr}(R) = 1 + 2\cos\theta$.
+6. $\text{tr}(R) = 0 \implies \cos\theta = -\tfrac{1}{2} \implies \theta = 120^\circ$.
+7. $u = \tfrac{1}{\sqrt{3}}(1, 1, 1)^T$.
+8. Đa thức đặc trưng bậc $3$ có ít nhất $1$ nghiệm thực; tích trị riêng bằng $1$, cặp phức có tích $\lvert\lambda\rvert^2 = 1$, nên nghiệm thực còn lại là $+1$.
+9. Cho ma trận quay $R_z(\theta)$.
+10. Khi góc pitch đạt $\pm 90^\circ$, hai trục quay roll và yaw trùng phương nhau, mất $1$ bậc tự do.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

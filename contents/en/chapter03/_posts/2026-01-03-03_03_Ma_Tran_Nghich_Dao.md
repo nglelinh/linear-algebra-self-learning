@@ -201,6 +201,35 @@ $A(3I - A) = 2I$, so $A \cdot \tfrac12(3I - A) = I$. By Theorem 3 (condition 8, 
 
 </details>
 
+## Extra Practice: Matrix Inverses (10 Problems)
+
+1. Invert $A = \begin{pmatrix} 3 & 7 \\ 2 & 5 \end{pmatrix}$.
+2. Solve $Ax = (1, 1)^T$ using $A^{-1}$ from Problem 1.
+3. When is $\begin{pmatrix} a & b \\ -b & a \end{pmatrix}$ invertible, and what is its inverse?
+4. Invert $A = \begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 5 & 6 & 0 \end{pmatrix}$.
+5. Invert the lower-triangular matrix $\begin{pmatrix} 1 & 0 & 0 \\ -3 & 1 & 0 \\ 2 & 0 & 1 \end{pmatrix}$ by inspection.
+6. If $A^2 - 3A + 2I = 0$, prove $A$ is invertible and express $A^{-1}$.
+7. Prove $(A^T)^{-1} = (A^{-1})^T$.
+8. Simplify $(A B^{-1} C)^{-1}$ for invertible $A, B, C$.
+9. Solve $\begin{pmatrix} 1 & 2 \\ 1 & 3 \end{pmatrix} X = \begin{pmatrix} 3 & 1 \\ 4 & 2 \end{pmatrix}$.
+10. Why can a matrix with an all-zero column never be invertible?
+
+<details markdown="1">
+<summary>Answers & Hints</summary>
+
+1. $\begin{pmatrix} 5 & -7 \\ -2 & 3 \end{pmatrix}$.
+2. $(-2, 1)^T$.
+3. $a^2 + b^2 \ne 0$; $\tfrac{1}{a^2+b^2}\begin{pmatrix} a & -b \\ b & a \end{pmatrix}$.
+4. $\begin{pmatrix} -24 & 18 & 5 \\ 20 & -15 & -4 \\ -5 & 4 & 1 \end{pmatrix}$.
+5. Negate off-diagonals: $\begin{pmatrix} 1 & 0 & 0 \\ 3 & 1 & 0 \\ -2 & 0 & 1 \end{pmatrix}$.
+6. $\tfrac{1}{2}(3I - A)$.
+7. Transpose $A A^{-1} = I$.
+8. $C^{-1} B A^{-1}$.
+9. $\begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}$.
+10. $A e_j = 0$ with $e_j \ne 0$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

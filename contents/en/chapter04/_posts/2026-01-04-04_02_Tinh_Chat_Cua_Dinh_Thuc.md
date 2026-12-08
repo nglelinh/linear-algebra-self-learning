@@ -198,6 +198,35 @@ Flip a `sign` variable at each row swap; the result is `sign * prod(diag(U))`. T
 
 </details>
 
+## Extra Practice: Determinant Properties (10 Problems)
+
+1. Compute $\det\begin{pmatrix} 101 & 102 & 103 \\ 104 & 105 & 106 \\ 107 & 108 & 109 \end{pmatrix}$ by row operations.
+2. Evaluate $\det\begin{pmatrix} a & b & c \\ a+x & b+x & c+x \\ a+y & b+y & c+y \end{pmatrix}$.
+3. Compute the block-triangular determinant $\det\begin{pmatrix} 2 & 1 & 5 & 7 \\ 3 & 4 & -1 & 2 \\ 0 & 0 & 1 & 3 \\ 0 & 0 & 2 & 8 \end{pmatrix}$.
+4. If $A$ is $4\times 4$ with $\det(A) = -2$, find $\det(-3A)$ and $\det(A^{-1})$.
+5. Solve $\det\begin{pmatrix} x & 1 & 1 \\ 1 & x & 1 \\ 1 & 1 & x \end{pmatrix} = 0$.
+6. Compute $\det\begin{pmatrix} 0 & 1 & 1 & 1 \\ 1 & 0 & 1 & 1 \\ 1 & 1 & 0 & 1 \\ 1 & 1 & 1 & 0 \end{pmatrix}$.
+7. Prove $A^2 = I \implies \det(A) = \pm 1$.
+8. Prove $A^k = 0 \implies \det(A) = 0$.
+9. Find the determinant of the permutation swapping rows $1$ and $3$ of $I_4$.
+10. Given $\det(AB) = 12$ and $\det(A) = 3$, find $\det(B^T A)$.
+
+<details markdown="1">
+<summary>Answers & Hints</summary>
+
+1. $0$.
+2. $0$.
+3. $5 \times 2 = 10$.
+4. $-162$ and $-1/2$.
+5. $x \in \{-2, 1\}$.
+6. $-3$.
+7. $(\det A)^2 = 1$.
+8. $(\det A)^k = 0$.
+9. $-1$.
+10. $12$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

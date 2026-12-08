@@ -203,6 +203,35 @@ Hàm duyệt từng cột, tìm hàng chốt từ dòng hiện tại trở xuố
 
 </details>
 
+## Bài tập rèn luyện thêm: Khử Gauss & Gauss–Jordan (10 bài)
+
+1. Giải hệ $\begin{cases} x + y + z = 6 \\ 2x - y + z = 3 \\ x + 2y - z = 2 \end{cases}$ bằng khử Gauss.
+2. Giải hệ $\begin{cases} x + 2y - z = 1 \\ 2x + 4y - 2z = 3 \end{cases}$.
+3. Tìm nghiệm tổng quát của $\begin{cases} x_1 + 2x_2 - x_3 + x_4 = 2 \\ 2x_1 + 4x_2 - x_3 + 3x_4 = 5 \end{cases}$.
+4. Tìm điều kiện giữa $b_1, b_2, b_3$ để $\begin{cases} x + 2y = b_1 \\ 2x + 4y = b_2 \\ 3x + 6y = b_3 \end{cases}$ có nghiệm.
+5. Giải hệ thuần nhất $\begin{cases} x - 2y + 3z = 0 \\ 2x - 4y + 6z = 0 \end{cases}$.
+6. Tìm $k$ để hệ $\begin{cases} x + ky = 1 \\ kx + y = 1 \end{cases}$ vô nghiệm.
+7. Tìm $k$ để hệ ở bài 6 có vô số nghiệm.
+8. Cho dòng điện tại hai nút thỏa $\begin{cases} I_1 - I_2 - I_3 = 0 \\ 2I_1 + 4I_2 = 10 \\ 4I_2 - 3I_3 = 0 \end{cases}$. Giải tìm $I_1, I_2, I_3$.
+9. Đếm số biến trụ (pivot) và biến tự do của ma trận $\begin{pmatrix} 1 & 3 & 0 & 2 & 1 \\ 0 & 0 & 1 & -1 & 4 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}$.
+10. Chứng minh nếu ma trận mở rộng $[A \mid b]$ có cột chốt nằm ở cột cuối $b$, thì hệ vô nghiệm.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+1. $(1, 2, 3)$.
+2. Vô nghiệm (hàng 2 cho $0 = 1$).
+3. $(1 - 2x_2 - 2x_4, x_2, -1 + x_4, x_4)^T$.
+4. $b_2 = 2b_1$ và $b_3 = 3b_1$.
+5. $y(2, 1, 0)^T + z(-3, 0, 1)^T$.
+6. $k = -1$.
+7. $k = 1$.
+8. $I_1 = 3{,}4\text{ A}, I_2 = 0{,}8\text{ A}$? Kiểm tra: $I_3 = \tfrac{4}{3}I_2$, $I_1 = \tfrac{7}{3}I_2 \implies \tfrac{14}{3}I_2 + 4I_2 = 10 \implies I_2 = \tfrac{30}{26} = \tfrac{15}{13}$, $I_3 = \tfrac{20}{13}$, $I_1 = \tfrac{35}{13}$.
+9. $2$ biến trụ ($x_1, x_3$), $3$ biến tự do ($x_2, x_4, x_5$).
+10. Hàng tương ứng đọc là $0x_1 + \dots + 0x_n = 1$ (mâu thuẫn).
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

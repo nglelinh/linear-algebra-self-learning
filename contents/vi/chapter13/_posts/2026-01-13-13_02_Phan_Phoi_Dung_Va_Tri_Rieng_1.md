@@ -133,6 +133,35 @@ Không chính quy: $P^3 = I$, các luỹ thừa của $P$ luôn có số $0$. Tr
 
 </details>
 
+## Bài tập rèn luyện thêm: Phân phối dừng & Trị riêng 1 (10 bài)
+
+1. Tìm phân phối dừng của $P = \begin{pmatrix} 0{,}5 & 0{,}2 \\ 0{,}5 & 0{,}8 \end{pmatrix}$.
+2. Tìm phân phối dừng của chuỗi 3 trạng thái $P = \begin{pmatrix} 0{,}5 & 0{,}5 & 0 \\ 0{,}5 & 0 & 0{,}5 \\ 0 & 0{,}5 & 0{,}5 \end{pmatrix}$.
+3. Nếu $P$ đối xứng và là ma trận Markov ($P^T = P$, tổng mỗi cột $= 1$), chứng minh phân phối đều $\pi = (\tfrac{1}{n}, \dots, \tfrac{1}{n})^T$ luôn là phân phối dừng.
+4. Một thành phố có tỉ lệ người đi xe buýt chuyển sang tàu là $30\%$ mỗi năm, còn người đi tàu chuyển sang xe buýt là $10\%$. Về lâu dài, tỉ lệ người đi tàu là bao nhiêu?
+5. Chứng minh mọi trị riêng $\lambda$ của ma trận Markov $P$ đều thỏa $\lvert\lambda\rvert \le 1$.
+6. Tìm một ma trận Markov có hai phân phối dừng khác nhau (không liên thông).
+7. Với $P = \begin{pmatrix} 1 & 0{,}4 \\ 0 & 0{,}6 \end{pmatrix}$, tìm phân phối dừng và giải thích trạng thái $1$ gọi là trạng thái gì.
+8. Kiểm chứng định lý Perron–Frobenius trên $P = \begin{pmatrix} 0{,}9 & 0{,}1 \\ 0{,}1 & 0{,}9 \end{pmatrix}$: tìm $\pi$ và $\lambda_2$.
+9. Tính xác suất đứng ở trạng thái $1$ sau $2$ bước nếu bắt đầu từ trạng thái $1$ với $P$ ở bài 1.
+10. Giải thích vì sao tổng các thành phần của $p_k = P^k p_0$ luôn bảo toàn bằng $1$ qua mọi bước $k$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+1. $\pi = (2/7, 5/7)^T$.
+2. Ma trận đối xứng kép $\implies \pi = (1/3, 1/3, 1/3)^T$.
+3. $P \mathbf{1} = \mathbf{1} \implies P(\tfrac{1}{n}\mathbf{1}) = \tfrac{1}{n}\mathbf{1}$.
+4. $0{,}3 b = 0{,}1 t$ và $b + t = 1 \implies t = 75\%$.
+5. Xét chuẩn $\lVert P^T\rVert_\infty = 1$.
+6. $I_2 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$.
+7. $\pi = (1, 0)^T$; trạng thái $1$ là trạng thái hấp thụ (absorbing).
+8. $\pi = (0{,}5; 0{,}5)^T$; $\lambda_2 = 0{,}8$.
+9. $0{,}5\cdot 0{,}5 + 0{,}2\cdot 0{,}5 = 0{,}35$.
+10. $\mathbf{1}^T p_{k+1} = (\mathbf{1}^T P) p_k = \mathbf{1}^T p_k = 1$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

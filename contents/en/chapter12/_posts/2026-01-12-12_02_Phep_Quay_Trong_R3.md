@@ -126,6 +126,35 @@ Build the $8 \times 3$ array of vertices $(\pm1, \pm1, \pm1)$; an edge joins two
 
 </details>
 
+## Extra Practice: 3D Rotations (10 Problems)
+
+1. Rotate $(0, 1, 0)^T$ by $90^\circ$ around the $x$-axis.
+2. Rotate $(1, 0, 0)^T$ by $90^\circ$ around the $y$-axis.
+3. Show $R_x(\pi/2) R_y(\pi/2) \ne R_y(\pi/2) R_x(\pi/2)$ on $(1, 0, 0)^T$.
+4. Explain why every proper rotation in $SO(3)$ satisfies $\det(R) = +1$.
+5. Relate $\text{tr}(R)$ to the rotation angle $\theta$ for $R \in SO(3)$.
+6. Find the rotation angle of $R = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}$.
+7. Find the rotation axis of $R$ in Problem 6.
+8. Prove Euler's rotation theorem: every $R \in SO(3)$ has eigenvalue $\lambda = 1$.
+9. Verify Rodrigues' formula around $u = (0, 0, 1)^T$ gives $R_z(\theta)$.
+10. What causes gimbal lock in Euler angles?
+
+<details markdown="1">
+<summary>Answers & Hints</summary>
+
+1. $(0, 0, 1)^T$.
+2. $(0, 0, -1)^T$.
+3. Outputs $(0, 1, 0)^T$ vs. $(0, 0, -1)^T$.
+4. Continuous path from $I$ in $O(3)$.
+5. $\text{tr}(R) = 1 + 2\cos\theta$.
+6. $120^\circ$.
+7. $\tfrac{1}{\sqrt{3}}(1, 1, 1)^T$.
+8. Odd degree + conjugate pair product $1$ leaves real eigenvalue $+1$.
+9. $I + \sin\theta [u]_\times + (1-\cos\theta)[u]_\times^2$ reduces to $R_z(\theta)$.
+10. At $\pm 90^\circ$ pitch, two rotation axes align and lose a degree of freedom.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

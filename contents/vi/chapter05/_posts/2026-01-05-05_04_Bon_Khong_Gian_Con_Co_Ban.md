@@ -157,6 +157,35 @@ SymPy trả về $(1, 2, 3)$, $(0, 1, 1)$; $(1, 2, 0, 1)$, $(0, 0, 1, 1)$; $(-2,
 
 </details>
 
+## Bài tập rèn luyện thêm: Bốn không gian con cơ bản (10 bài)
+
+1. Tìm cơ sở cho cả $4$ không gian con $C(A), N(A), C(A^T), N(A^T)$ của $A = \begin{pmatrix} 1 & 2 \\ 3 & 6 \end{pmatrix}$.
+2. Thực hiện yêu cầu tương tự cho $A = \begin{pmatrix} 1 & 0 & 2 \\ 0 & 1 & -1 \\ 1 & 1 & 1 \end{pmatrix}$.
+3. Kiểm chứng $N(A) \perp C(A^T)$ trên ma trận ở bài 1.
+4. Một ma trận $A$ cỡ $4\times 6$ có $\dim N(A) = 4$. Tìm hạng $r$ và $\dim N(A^T)$.
+5. Tìm ma trận $A$ sao cho $C(A)$ sinh bởi $(1, 2, 1)^T$ và $N(A)$ sinh bởi $(1, -1)^T$.
+6. Giải thích vì sao một hệ $Ax = b$ có nghiệm khi và chỉ khi $b \perp N(A^T)$.
+7. Cho $A = u v^T$ với $u \in \mathbb{R}^m \setminus \{0\}$, $v \in \mathbb{R}^n \setminus \{0\}$. Tìm số chiều của $4$ không gian con của $A$.
+8. Chứng minh $\text{rank}(A^T A) = \text{rank}(A)$.
+9. Nếu $C(A) = \mathbb{R}^3$ với $A$ cỡ $3\times 5$, hỏi $N(A^T)$ có những vectơ nào?
+10. Với $A$ cỡ $m\times n$, chứng minh $\dim C(A) + \dim N(A) = n$ và $\dim C(A^T) + \dim N(A^T) = m$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+1. $C(A)$: $(1, 3)^T$; $N(A)$: $(-2, 1)^T$; $C(A^T)$: $(1, 2)^T$; $N(A^T)$: $(-3, 1)^T$.
+2. $r = 2$: $C(A)$ từ 2 cột đầu; $N(A)$: $(-2, 1, 1)^T$; $C(A^T)$ từ 2 hàng đầu; $N(A^T)$: $(-1, -1, 1)^T$.
+3. $(-2, 1)\cdot(1, 2) = 0$.
+4. $r = 2$, $\dim N(A^T) = 4 - 2 = 2$.
+5. $A = \begin{pmatrix} 1 & 1 \\ 2 & 2 \\ 1 & 1 \end{pmatrix}$.
+6. Định lý Fredholm: $C(A) = (N(A^T))^\perp$.
+7. $r = 1 \implies \dim C(A) = \dim C(A^T) = 1$, $\dim N(A) = n-1$, $\dim N(A^T) = m-1$.
+8. $A^T A x = 0 \iff \lVert Ax\rVert^2 = 0 \iff Ax = 0$, nên $N(A^T A) = N(A)$.
+9. Chỉ có vectơ $\vec{0}$.
+10. Đếm số cột có pivot và cột tự do của $A$ và $A^T$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

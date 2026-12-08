@@ -199,6 +199,35 @@ The function scans the columns, finds a pivot row from the current row down, swa
 
 </details>
 
+## Extra Practice: Gauss & Gauss–Jordan Elimination (10 Problems)
+
+1. Solve $\begin{cases} x + y + z = 6 \\ 2x - y + z = 3 \\ x + 2y - z = 2 \end{cases}$ by Gaussian elimination.
+2. Solve $\begin{cases} x + 2y - z = 1 \\ 2x + 4y - 2z = 3 \end{cases}$.
+3. Find the general solution of $\begin{cases} x_1 + 2x_2 - x_3 + x_4 = 2 \\ 2x_1 + 4x_2 - x_3 + 3x_4 = 5 \end{cases}$.
+4. Find the consistency condition on $(b_1, b_2, b_3)$ for $\begin{cases} x + 2y = b_1 \\ 2x + 4y = b_2 \\ 3x + 6y = b_3 \end{cases}$.
+5. Solve the homogeneous system $x - 2y + 3z = 0, \; 2x - 4y + 6z = 0$.
+6. Find $k$ so that $\begin{cases} x + ky = 1 \\ kx + y = 1 \end{cases}$ is inconsistent.
+7. Find $k$ so that the system in Problem 6 has infinitely many solutions.
+8. Solve the circuit equations $I_1 - I_2 - I_3 = 0$, $2I_1 + 4I_2 = 10$, $4I_2 - 3I_3 = 0$.
+9. Count pivots and free variables in $\begin{pmatrix} 1 & 3 & 0 & 2 & 1 \\ 0 & 0 & 1 & -1 & 4 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}$.
+10. Why does a pivot in the augmented column $b$ imply no solution?
+
+<details markdown="1">
+<summary>Answers & Hints</summary>
+
+1. $(1, 2, 3)$.
+2. Inconsistent.
+3. $(1 - 2x_2 - 2x_4, x_2, -1 + x_4, x_4)^T$.
+4. $b_2 = 2b_1, b_3 = 3b_1$.
+5. $y(2, 1, 0)^T + z(-3, 0, 1)^T$.
+6. $k = -1$.
+7. $k = 1$.
+8. $(35/13, 15/13, 20/13)$.
+9. $2$ pivots, $3$ free variables.
+10. The equation reads $0 = 1$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

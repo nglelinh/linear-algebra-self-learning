@@ -115,6 +115,35 @@ $A^2$ có trị riêng $\lambda_i^2$, nên $\operatorname{tr}(A^2) = \sum\lambda
 
 </details>
 
+## Bài tập rèn luyện thêm: Ma trận đối xứng & Định lý Phổ (10 bài)
+
+1. Tìm trị riêng và các vectơ riêng trực chuẩn của $A = \begin{pmatrix} 4 & 2 \\ 2 & 1 \end{pmatrix}$.
+2. Viết khai triển phổ $A = \lambda_1 q_1 q_1^T + \lambda_2 q_2 q_2^T$ cho ma trận ở bài 1.
+3. Chéo hóa trực giao $A = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 3 & 1 \\ 0 & 1 & 3 \end{pmatrix}$.
+4. Kiểm tra tính xác định của $q(x, y, z) = x^2 + 2y^2 + 5z^2$.
+5. Dạng toàn phương $q(x, y) = 2x^2 + 6xy + 2y^2$ xác định dương, xác định âm hay không xác định?
+6. Chứng minh với mọi ma trận $B$ bất kỳ, $B^T B$ luôn là ma trận đối xứng nửa xác định dương.
+7. Chứng minh đường chéo chính của một ma trận xác định dương luôn dương.
+8. Tìm $k$ để $q(x, y) = x^2 + 2kxy + 9y^2$ xác định dương.
+9. Cho $A$ đối xứng thực có các trị riêng $2$ và $8$. Tìm $\lVert A\rVert_2$ (chuẩn phổ).
+10. Cho $A$ đối xứng thực. Chứng minh $e^A = Q\,\text{diag}(e^{\lambda_1}, \dots, e^{\lambda_n})\,Q^T$ luôn xác định dương.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+1. $\lambda_1 = 5, q_1 = \tfrac{1}{\sqrt{5}}(2, 1)^T$; $\lambda_2 = 0, q_2 = \tfrac{1}{\sqrt{5}}(-1, 2)^T$.
+2. $A = 5 q_1 q_1^T + 0\cdot q_2 q_2^T$.
+3. $\lambda = 1, 4, 2$; ghép cơ sở trực chuẩn tương ứng.
+4. Xác định dương (các hệ số bình phương đều $> 0$).
+5. $\Delta_1 = 2 > 0$, $\Delta_2 = 4 - 9 = -5 < 0 \implies$ không xác định (yên ngựa).
+6. $x^T B^T B x = \lVert Bx\rVert^2 \ge 0$.
+7. Chọn $x = e_i \implies a_{ii} = e_i^T A e_i > 0$.
+8. $9 - k^2 > 0 \iff -3 < k < 3$.
+9. $\max\lvert\lambda_i\rvert = 8$.
+10. Mọi trị riêng $e^{\lambda_i} > 0$.
+
+</details>
+
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">

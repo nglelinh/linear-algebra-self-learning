@@ -157,6 +157,35 @@ SymPy returns $(1, 2, 3)$, $(0, 1, 1)$; $(1, 2, 0, 1)$, $(0, 0, 1, 1)$; $(-2, 1,
 
 </details>
 
+## Extra Practice: The Four Fundamental Subspaces (10 Problems)
+
+1. Find bases for $C(A), N(A), C(A^T), N(A^T)$ of $A = \begin{pmatrix} 1 & 2 \\ 3 & 6 \end{pmatrix}$.
+2. Repeat Problem 1 for $A = \begin{pmatrix} 1 & 0 & 2 \\ 0 & 1 & -1 \\ 1 & 1 & 1 \end{pmatrix}$.
+3. Verify $N(A) \perp C(A^T)$ for Problem 1.
+4. A $4\times 6$ matrix has $\dim N(A) = 4$. Find $\text{rank}(A)$ and $\dim N(A^T)$.
+5. Construct a matrix $A$ with $C(A) = \text{span}\{(1, 2, 1)^T\}$ and $N(A) = \text{span}\{(1, -1)^T\}$.
+6. Explain why $Ax = b$ is solvable iff $b \perp N(A^T)$.
+7. Find the dimensions of all four subspaces for $A = u v^T$ ($u \in \mathbb{R}^m\setminus\{0\}, v \in \mathbb{R}^n\setminus\{0\}$).
+8. Prove $\text{rank}(A^T A) = \text{rank}(A)$.
+9. If $A$ is $3\times 5$ with $C(A) = \mathbb{R}^3$, what is $N(A^T)$?
+10. State the two dimension identities linking the four subspaces of an $m\times n$ matrix.
+
+<details markdown="1">
+<summary>Answers & Hints</summary>
+
+1. $(1,3)^T$; $(-2,1)^T$; $(1,2)^T$; $(-3,1)^T$.
+2. Rank $2$: $N(A) = \text{span}\{(-2,1,1)^T\}$, $N(A^T) = \text{span}\{(-1,-1,1)^T\}$.
+3. $(-2,1)\cdot(1,2) = 0$.
+4. $2$ and $2$.
+5. $\begin{pmatrix} 1 & 1 \\ 2 & 2 \\ 1 & 1 \end{pmatrix}$.
+6. $C(A) = N(A^T)^\perp$.
+7. $1, 1, n-1, m-1$.
+8. $N(A^T A) = N(A)$ since $x^T A^T A x = \lVert Ax\rVert^2$.
+9. $\{0\}$.
+10. $r + (n-r) = n$ and $r + (m-r) = m$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">

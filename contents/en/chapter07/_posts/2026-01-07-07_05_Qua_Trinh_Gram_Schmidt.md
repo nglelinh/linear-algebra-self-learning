@@ -155,6 +155,35 @@ The classical deviation grows very fast with $n$ (up to about $1$ at $n = 10$), 
 
 </details>
 
+## Extra Practice: Gram–Schmidt Process (10 Problems)
+
+1. Orthonormalize $\{(3, 4), (1, 0)\}$ in $\mathbb{R}^2$.
+2. Orthonormalize $\{(1, 1, 1), (0, 1, 1), (0, 0, 1)\}$ in $\mathbb{R}^3$.
+3. Project $(2, 1, 3)$ orthogonally onto $\text{span}\{(1, 1, 0), (1, -1, 0)\}$.
+4. Verify $q_1 \cdot q_2 = 0$ and $\lVert q_i\rVert = 1$ in Problem 1.
+5. Find an orthonormal basis for the plane $x + y + z = 0$.
+6. Express $v$ in an orthonormal basis $\{q_1, q_2, q_3\}$ using dot products.
+7. Orthonormalize $\{(1, 0, 1, 0), (1, 1, 0, 0), (0, 1, 1, 0)\}$.
+8. Does changing input order change the span at step $k$?
+9. Why is Modified Gram–Schmidt (MGS) preferred over Classical GS in floating point?
+10. Prove every orthogonal set of nonzero vectors is linearly independent.
+
+<details markdown="1">
+<summary>Answers & Hints</summary>
+
+1. $(3/5, 4/5)$, $(4/5, -3/5)$.
+2. $\tfrac{1}{\sqrt{3}}(1,1,1)$, $\tfrac{1}{\sqrt{6}}(-2,1,1)$, $\tfrac{1}{\sqrt{2}}(0,-1,1)$.
+3. $(2, 1, 0)$.
+4. Direct dot-product check.
+5. $\tfrac{1}{\sqrt{2}}(1,-1,0)$, $\tfrac{1}{\sqrt{6}}(1,1,-2)$.
+6. $\sum (v\cdot q_i)q_i$.
+7. $\tfrac{1}{\sqrt{2}}(1,0,1,0)$, $\tfrac{1}{\sqrt{6}}(1,2,-1,0)$, $\tfrac{1}{\sqrt{3}}(-1,1,1,0)$.
+8. Step-$k$ span is unchanged only when reordering among the first $k$; full span is always unchanged.
+9. MGS preserves orthogonality much better against rounding error.
+10. Dot $\sum c_i v_i = 0$ with $v_j$.
+
+</details>
+
 ## Summary
 
 <div class="content-box summary-box textbook-block" markdown="1">
