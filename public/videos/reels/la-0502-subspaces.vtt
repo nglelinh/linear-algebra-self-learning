@@ -1,0 +1,94 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:05.401
+Khi nào một tập con bên trong không gian véc tơ tự nó tạo thành một không gian véc tơ mà không cần kiểm tra lại cả tám tiên đề?
+
+2
+00:00:05.481 --> 00:00:08.154
+Phần một: tiêu chuẩn ba điều kiện gọn nhẹ cho không gian con.
+
+3
+00:00:12.300 --> 00:00:18.374
+Điều kiện một: tập W phải chứa véc tơ không. Đây là phép thử nhanh nhất, nếu không đi qua gốc toạ độ thì loại ngay lập tức.
+
+4
+00:00:21.400 --> 00:00:28.703
+Điều kiện hai: đóng với phép cộng. Chẳng hạn trên mặt phẳng x cộng y cộng z bằng không, tổng của hai điểm trên mặt phẳng vẫn có tổng toạ độ bằng không.
+
+5
+00:00:30.500 --> 00:00:38.012
+Điều kiện ba: đóng với phép nhân vô hướng, tự động kéo theo phần tử đối âm v. Hai điều kiện sau gộp gọn thành đóng với mọi tổ hợp tuyến tính a u cộng b v.
+
+6
+00:00:40.200 --> 00:00:43.067
+Phần hai: kiểm chứng trực quan bằng hoạt ảnh trong mặt phẳng hai chiều.
+
+7
+00:00:47.000 --> 00:00:52.340
+Trường hợp đầu tiên: một đường thẳng đi qua gốc toạ độ. Ta lấy hai véc tơ u và v nằm dọc theo đường thẳng này.
+
+8
+00:00:52.500 --> 00:00:59.008
+Tổng u cộng v và mọi phép co giãn c nhân u đều trượt gọn ngay trên đường thẳng. Vì vậy đường thẳng qua gốc là một không gian con.
+
+9
+00:00:59.400 --> 00:01:04.410
+Trường hợp hai: đường thẳng x cộng y bằng một bị dịch lệch khỏi gốc. Ngay cả gốc toạ độ không, không cũng không thuộc đường thẳng.
+
+10
+00:01:04.500 --> 00:01:10.472
+Hơn nữa, cộng hai điểm một, không và không, một trên đường thẳng cho ra một, một, bị văng hẳn ra ngoài! Nó không phải không gian con.
+
+11
+00:01:11.200 --> 00:01:16.713
+Trường hợp ba là một bẫy kinh điển: xét hợp của trục hoành O x và trục tung O y. Mỗi trục riêng lẻ đều là không gian con.
+
+12
+00:01:16.800 --> 00:01:25.207
+Nhưng khi cộng một, không trên trục hoành với không, một trên trục tung, ta được điểm một, một nằm lơ lửng ở giữa, không thuộc trục nào cả! Hợp hai không gian con thường không phải không gian con.
+
+13
+00:01:25.300 --> 00:01:28.950
+Phần ba: bốn hình dạng trong không gian ba chiều và ba nguồn tạo không gian con.
+
+14
+00:01:32.700 --> 00:01:39.337
+Trong R mũ ba chỉ có đúng bốn loại không gian con: điểm gốc không, đường thẳng qua gốc, mặt phẳng qua gốc, hoặc toàn bộ R mũ ba.
+
+15
+00:01:41.800 --> 00:01:48.258
+Hai nguồn quan trọng nhất là không gian hạt nhân Nul A của hệ thuần nhất A x bằng không, và không gian sinh Span của một họ véc tơ bất kỳ.
+
+16
+00:01:50.900 --> 00:01:58.231
+Nguồn thứ ba là giao của hai không gian con U giao W, luôn tự khép kín. Ví dụ giao hai mặt phẳng qua gốc là đường thẳng giao tuyến qua gốc.
+
+17
+00:02:00.600 --> 00:02:04.578
+Phần bốn: ba ví dụ thực chiến từ ma trận, đa thức đến kỹ thuật giao thông.
+
+18
+00:02:08.000 --> 00:02:15.952
+Tập ma trận đối xứng hai nhân hai là không gian con vì ma trận không đối xứng, tổng và bội của ma trận đối xứng vẫn đối xứng, và nó sinh bởi ba ma trận cơ bản.
+
+19
+00:02:17.100 --> 00:02:24.131
+Trong không gian đa thức bậc không quá ba, tập các đa thức có p tại một bằng không là không gian con. Đổi thành p tại một bằng hai thì hỏng ngay.
+
+20
+00:02:26.200 --> 00:02:34.934
+Trong mạng lưới giao thông, bảo toàn lưu lượng xe vào bằng xe ra tại mọi nút tạo thành hệ thuần nhất A x bằng không. Mọi phương án phân luồng hợp lệ lập thành không gian con Nul A.
+
+21
+00:02:35.900 --> 00:02:37.571
+Phần năm: câu hỏi tự kiểm nhanh.
+
+22
+00:02:42.800 --> 00:02:49.984
+Cho ma trận A cỡ m nhân n và véc tơ vế phải b. Tập nghiệm S của hệ phương trình A x bằng b là không gian con của R mũ n khi và chỉ khi nào?
+
+23
+00:02:54.200 --> 00:03:03.084
+Khi và chỉ khi b bằng véc tơ không! Vì muốn S là không gian con thì véc tơ không phải là một nghiệm, thay x bằng không vào phương trình buộc ta phải có b bằng không.
+

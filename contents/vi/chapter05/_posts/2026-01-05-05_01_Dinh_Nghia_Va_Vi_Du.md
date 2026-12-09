@@ -46,6 +46,10 @@ Nhìn sâu hơn, mọi lập luận ở các chương trước về tổ hợp t
 
 {% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=add" title="Minh hoạ: hai phép toán của không gian vectơ ℝ²" description="Phép cộng và phép nhân với số luôn cho kết quả nằm lại trong ℝ²; thử các thẻ u + v và k·u." height="620px" %}
 
+### Video ngắn: Không gian vector — Vượt khỏi mũi tên
+
+{% include reel.html src="la-0501-vector-spaces.mp4" caption="Từ đa thức đến bộ số, 4 không gian quen thuộc, hai điều kiện đóng và 8 tiên đề, hoạt ảnh 3 phản ví dụ trong 2D và không gian số dương (0, +∞) (3 phút 12 giây, có thuyết minh và phụ đề tiếng Việt)." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">

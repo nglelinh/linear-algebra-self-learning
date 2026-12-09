@@ -44,6 +44,10 @@ Hãy chọn hàng hoặc cột trong khung tương tác dưới đây để quan
 
 {% include interactive-frame.html path="interactives/chapter04/laplace.html" title="Minh hoạ: khai triển Laplace từng số hạng" description="Chọn hàng hoặc cột, xem bảng dấu, các định thức con và tổng." height="640px" %}
 
+### Video ngắn: Khai triển Laplace và ma trận phụ hợp
+
+{% include reel.html src="la-0403-laplace-adjugate.mp4" caption="Bảng dấu bàn cờ, hoạt ảnh khai triển theo hàng 2 có số 0, công thức nghịch đảo C⁻¹ = (1/det C)·adj(C), định thức Vandermonde và ứng dụng mật mã Hill (3 phút 06 giây, có thuyết minh và phụ đề tiếng Việt)." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">

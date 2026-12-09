@@ -56,3 +56,7 @@ Khoá API ở `~/.config/gemini/tts.env` trên máy dựng: không in, không co
 | `la_0301_matrix_operations.py` | `MatrixOperations` | `la-0301-matrix-operations` | 03-01 |
 | `la_0305_transpose_symmetric_block.py` | `TransposeSymmetricBlock` | `la-0305-transpose-symmetric-block` | 03-05 |
 | `la_0306_strassen_fast_matmul.py` | `StrassenFastMatmul` | `la-0306-strassen-fast-matmul` | 03-06 |
+| `la_0403_laplace_adjugate.py` | `LaplaceAdjugate` | `la-0403-laplace-adjugate` | 04-03 |
+| `la_0404_cramers_rule.py` | `CramersRule` | `la-0404-cramers-rule` | 04-04 |
+| `la_0501_vector_spaces.py` | `VectorSpaces` | `la-0501-vector-spaces` | 05-01 |
+| `la_0502_subspaces.py` | `Subspaces` | `la-0502-subspaces` | 05-02 |
