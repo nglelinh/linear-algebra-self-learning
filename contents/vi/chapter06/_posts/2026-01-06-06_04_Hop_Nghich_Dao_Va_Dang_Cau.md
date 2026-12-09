@@ -41,6 +41,10 @@ Nếu một phép biến đổi $T$ có thể "hoàn tác" hoàn toàn mà khôn
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=inverse" title="Minh hoạ: ánh xạ ngược" description="Kéo t để A⁻¹ đưa lưới về chỗ cũ; với det A = 0 thì không có ánh xạ ngược." height="660px" %}
 
+### Video ngắn: Hợp, nghịch đảo và đẳng cấu
+
+{% include reel.html src="la-0604-composition-inverse-isomorphism.mp4" caption="Hợp hai phép quay tương ứng phép nhân ma trận, lưới biến dạng tua ngược hoàn hảo bằng A⁻¹, phép chiếu mất thông tin khi det = 0 và đẳng cấu giữa P₃, M₂ₓ₂, ℝ⁴ cùng số chiều (3 phút 04 giây, có thuyết minh và phụ đề tiếng Việt)." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">

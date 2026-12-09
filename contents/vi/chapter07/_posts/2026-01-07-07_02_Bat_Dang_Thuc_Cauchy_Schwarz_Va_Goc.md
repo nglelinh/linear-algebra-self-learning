@@ -36,6 +36,10 @@ Khi đã có Cauchy–Schwarz, tỉ số $\dfrac{\langle u, v \rangle}{\lVert u 
 
 {% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=cs" title="Minh hoạ: bất đẳng thức Cauchy–Schwarz" description="Tỉ số ∣u·v∣ / (‖u‖‖v‖) không bao giờ vượt quá 1, và bằng 1 khi u, v cùng phương." height="620px" %}
 
+### Video ngắn: Bất đẳng thức Cauchy–Schwarz và khái niệm góc
+
+{% include reel.html src="la-0702-cauchy-schwarz-and-angle.mp4" caption="Chứng minh hình học từ parabol ‖u − tv‖² ≥ 0, thanh đo góc cos θ ∈ [−1, 1] và bất đẳng thức tam giác, trực giao giữa sin(x) và cos(x), độ tương tự cosin trong AI và tối ưu hoá trên mặt cầu (3 phút 05 giây, có thuyết minh và phụ đề tiếng Việt)." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">

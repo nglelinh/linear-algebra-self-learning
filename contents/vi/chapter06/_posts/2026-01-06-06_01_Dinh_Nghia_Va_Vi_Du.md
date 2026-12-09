@@ -37,6 +37,10 @@ Ngược lại, nếu $T$ làm dịch chuyển gốc toạ độ ($T(0) \ne 0$) 
 
 {% include interactive-frame.html path="interactives/chapter06/tuyen_tinh_hay_khong.html" title="Minh hoạ: ánh xạ tuyến tính và phi tuyến" description="Chọn T, kéo u, v để kiểm tra T(u + v) = T(u) + T(v); xem ma trận Jacobi của ánh xạ phi tuyến." height="660px" %}
 
+### Video ngắn: Ánh xạ tuyến tính — Giữ nguyên lưới không gian
+
+{% include reel.html src="la-0601-linear-maps-intro.mp4" caption="Phép quay 90° bảo toàn lưới và hình bình hành, phép tịnh tiến và bẻ cong phi tuyến (x², y), xác định toàn bộ ánh xạ từ ảnh của cơ sở, nguyên lý chồng chất sóng và kiểm chứng phép gập T(x, y) = (x, |y|) (3 phút 04 giây, có thuyết minh và phụ đề tiếng Việt)." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
