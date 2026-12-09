@@ -38,6 +38,10 @@ Về mặt hình học, điều kiện $1 = \det(Q^T Q) = (\det Q)^2$ ép $\det 
 
 {% include interactive-frame.html path="interactives/chapter07/quay_phan_xa.html" title="Minh hoạ: phép quay và phản xạ Householder" description="Kéo x, u: độ dài và tích vô hướng giữ nguyên; nút Householder đưa x về (‖x‖, 0)." height="640px" %}
 
+### Video ngắn: Ma trận trực giao, Phép quay & Phản xạ Householder
+
+{% include reel.html src="la-0707-orthogonal-matrices-rotations-reflections.mp4" caption="Phép đẳng cự bảo toàn độ dài và góc, phân biệt phép quay (det = +1) với phép phản xạ (det = −1), gương Householder H = I − 2uuᵀ và tính ổn định số." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
