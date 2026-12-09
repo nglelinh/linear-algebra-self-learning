@@ -60,3 +60,6 @@ Khoá API ở `~/.config/gemini/tts.env` trên máy dựng: không in, không co
 | `la_0404_cramers_rule.py` | `CramersRule` | `la-0404-cramers-rule` | 04-04 |
 | `la_0501_vector_spaces.py` | `VectorSpaces` | `la-0501-vector-spaces` | 05-01 |
 | `la_0502_subspaces.py` | `Subspaces` | `la-0502-subspaces` | 05-02 |
+| `la_0503_basis_and_dimension.py` | `BasisAndDimension` | `la-0503-basis-and-dimension` | 05-03 |
+| `la_0505_rank_nullity_theorem.py` | `RankNullityTheorem` | `la-0505-rank-nullity-theorem` | 05-05 |
+| `la_0507_polynomial_function_spaces.py` | `PolynomialFunctionSpaces` | `la-0507-polynomial-function-spaces` | 05-07 |
