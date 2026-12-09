@@ -38,6 +38,12 @@ Về mặt hình học, $QQ^T b$ là hình chiếu của $b$ lên $\operatorname
 
 {% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=qr" title="Minh hoạ: phương trình chuẩn hay QR" description="Làm tròn ít chữ số và tăng bậc: phương trình chuẩn mất chính xác nhanh hơn QR vì cond(AᵀA) = cond(A)²." height="680px" %}
 
+### Video ngắn: Bình phương tối thiểu bằng phân rã QR
+
+{% include reel.html
+   src="la-0804-qr-least-squares.mp4"
+   caption="Vì sao phương trình chuẩn bình phương chỉ số điều kiện κ(A) làm mất chữ số chính xác, cách phân rã QR rút gọn bài toán về Rx̂ = Qᵀb cùng sai số Pythagoras và mẹo dịch tâm dữ liệu." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">
