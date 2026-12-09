@@ -20,7 +20,7 @@ excerpt: "Complex numbers in algebraic and polar form; fields through the exampl
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
 The matrix of the $90^\circ$ rotation of the plane is
 
@@ -28,9 +28,39 @@ $$
 A = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}.
 $$
 
-No nonzero real vector keeps its direction under $A$: every vector is rotated away. In Chapter 09 this means $A$ has no real eigenvalues; its characteristic equation is $\lambda^2 + 1 = 0$. Over the complex numbers this equation has two roots $\lambda = \pm i$. Complex numbers let us talk about the "eigenvalues" of a rotation, and multiplying by $i$ is exactly a $90^\circ$ rotation.
+No nonzero real vector keeps its direction under $A$: every vector is rotated away. In Chapter 09 this means $A$ has no real eigenvalues; its characteristic equation is $\lambda^2 + 1 = 0$.
 
-## Complex numbers in algebraic form
+**Question:** Why does $\lambda^2 + 1 = 0$ have no solution in $\mathbb{R}$, and how does extending our number system to $\mathbb{C}$ help us understand rotations and general linear algebra?
+
+Over the complex numbers, $\lambda^2 + 1 = 0$ has two roots $\lambda = \pm i$. Complex numbers let us talk about the "eigenvalues" of a rotation, and multiplying by $i$ is exactly a $90^\circ$ rotation.
+
+## 2. Intuition and Exploration
+
+### The Complex Plane and Geometric Meaning
+
+The complex number $a + bi$ corresponds to the point $(a, b)$ in the *complex plane* (Argand plane). Complex addition is vector addition in $\mathbb{R}^2$; $\bar z = a - bi$ is the reflection of $z$ in the real axis; $|z| = \sqrt{a^2 + b^2}$ is the length of the vector.
+
+In polar form $z = r(\cos\theta + i\sin\theta) = r e^{i\theta}$, multiplying by $w = s e^{i\beta}$ *rotates* the complex plane by $\beta$ and *scales* it by $s$. Multiplying by $i = e^{i\pi/2}$ is a $90^\circ$ rotation, matching the opening problem.
+
+### Interactive: Complex Numbers in the Plane
+
+{% include interactive-frame.html path="interactives/chapter00/so_phuc.html?lang=en" title="Interactive: complex numbers in the plane" description="Drag z₁, z₂ to see addition, multiplication (moduli multiply, angles add), division, conjugate and powers." height="640px" %}
+
+### Short Video: Multiplying by a Complex Number Rotates and Scales the Plane
+
+{% include reel.html src="complex-rotation.mp4" caption="Multiplying by i turns the plane 90°, by 1 + i turns it 45° and stretches it by √2; lengths multiply, angles add. Silent version; on-screen text in Vietnamese." %}
+
+### Complex Numbers as Matrices
+
+Multiplication by $z = a + bi$ is the map $\mathbb{R}^2 \to \mathbb{R}^2$ sending $(x, y)$ to $(ax - by,\ bx + ay)$. This map is linear, with matrix
+
+$$
+M_z = \begin{bmatrix} a & -b \\ b & a \end{bmatrix} = r \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}.
+$$
+
+We have $M_{zw} = M_z M_w$ and $M_{z + w} = M_z + M_w$: complex numbers "are" rotation–scaling matrices. For $z = i$ we get exactly the matrix $A$ from the opening problem.
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-definition" markdown="1">
 **Definition 1 (Complex number).** A *complex number* is an expression $z = a + bi$ with $a, b \in \mathbb{R}$ and $i^2 = -1$. The number $a = \operatorname{Re} z$ is the *real part* and $b = \operatorname{Im} z$ the *imaginary part*. The set of complex numbers is $\mathbb{C}$. Addition and multiplication:
@@ -47,18 +77,6 @@ No need to memorize the product formula: expand as a polynomial in $i$ and repla
 $$
 \frac{1}{z} = \frac{\bar z}{|z|^2}.
 $$
-
-<div class="textbook-example" markdown="1">
-**Example 1.** With $z = 2 + 3i$, $w = 1 - i$:
-
-- $z + w = 3 + 2i$;
-- $zw = 2 - 2i + 3i - 3i^2 = 5 + i$;
-- $\dfrac{z}{w} = \dfrac{(2 + 3i)(1 + i)}{(1 - i)(1 + i)} = \dfrac{2 + 2i + 3i - 3}{2} = -\dfrac{1}{2} + \dfrac{5}{2} i$.
-</div>
-
-The complex number $a + bi$ corresponds to the point $(a, b)$ in the *complex plane* (Argand plane). Complex addition is vector addition in $\mathbb{R}^2$; $\bar z$ is the reflection of $z$ in the real axis; $|z|$ is the length of the vector.
-
-## Polar form and de Moivre's formula
 
 Every $z \ne 0$ can be written as
 
@@ -78,7 +96,33 @@ $(\cos\alpha + i\sin\alpha)(\cos\beta + i\sin\beta) = (\cos\alpha\cos\beta - \si
 and by the angle-addition formulas the right side equals $\cos(\alpha + \beta) + i\sin(\alpha + \beta)$. De Moivre's formula follows by induction on $n$.
 </div>
 
-Geometrically, multiplying by $w = s e^{i\beta}$ *rotates* the complex plane by $\beta$ and *scales* it by $s$. Multiplying by $i = e^{i\pi/2}$ is a $90^\circ$ rotation, matching the motivating example.
+<div class="textbook-theorem" markdown="1">
+**Theorem 2 (Fundamental theorem of algebra).** Every polynomial of degree $n \ge 1$ with complex coefficients has exactly $n$ complex roots, counted with multiplicity.
+</div>
+
+We accept this theorem without proof (it needs complex analysis). It guarantees that every $n \times n$ matrix has exactly $n$ complex eigenvalues counted with multiplicity (Chapter 09).
+
+When solving systems by Gaussian elimination (Chapter 02) we only use addition, subtraction, multiplication and division by nonzero numbers. Any number system with these four operations and the familiar rules will do.
+
+<div class="textbook-definition" markdown="1">
+**Definition 2 (Field).** A *field* is a set $\mathbb{F}$ with two operations $+$ and $\cdot$ such that, for all $a, b, c \in \mathbb{F}$:
+
+1. $+$ and $\cdot$ are commutative and associative, and $a(b + c) = ab + ac$;
+2. there is an element $0$ with $a + 0 = a$, and each $a$ has a negative $-a$ with $a + (-a) = 0$;
+3. there is an element $1 \ne 0$ with $a \cdot 1 = a$, and each $a \ne 0$ has an inverse $a^{-1}$ with $a a^{-1} = 1$.
+</div>
+
+In this course, numbers are real unless stated otherwise. Most theorems in Chapters 01 to 06 hold word for word over any field; we will say so when we need $\mathbb{C}$ (complex eigenvalues, Chapter 09) or the order and square roots of $\mathbb{R}$ (lengths and angles, Chapter 07).
+
+## 4. Worked Examples and Computation
+
+<div class="textbook-example" markdown="1">
+**Example 1.** With $z = 2 + 3i$, $w = 1 - i$:
+
+- $z + w = 3 + 2i$;
+- $zw = 2 - 2i + 3i - 3i^2 = 5 + i$;
+- $\dfrac{z}{w} = \dfrac{(2 + 3i)(1 + i)}{(1 - i)(1 + i)} = \dfrac{2 + 2i + 3i - 3}{2} = -\dfrac{1}{2} + \dfrac{5}{2} i$.
+</div>
 
 <div class="textbook-example" markdown="1">
 **Example 2 (powers).** Compute $(1 + i)^{10}$. Since $1 + i = \sqrt{2}\, e^{i\pi/4}$,
@@ -96,34 +140,6 @@ z_0 = 2e^{i\pi/6} = \sqrt{3} + i, \qquad z_1 = 2e^{i5\pi/6} = -\sqrt{3} + i, \qq
 $$
 
 They are the vertices of an equilateral triangle inscribed in the circle of radius 2.
-</div>
-
-<div class="textbook-theorem" markdown="1">
-**Theorem 2 (Fundamental theorem of algebra).** Every polynomial of degree $n \ge 1$ with complex coefficients has exactly $n$ complex roots, counted with multiplicity.
-</div>
-
-We accept this theorem without proof (it needs complex analysis). It guarantees that every $n \times n$ matrix has exactly $n$ complex eigenvalues counted with multiplicity (Chapter 09).
-
-## Complex numbers as matrices
-
-Multiplication by $z = a + bi$ is the map $\mathbb{R}^2 \to \mathbb{R}^2$ sending $(x, y)$ to $(ax - by,\ bx + ay)$. This map is linear, with matrix
-
-$$
-M_z = \begin{bmatrix} a & -b \\ b & a \end{bmatrix} = r \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}.
-$$
-
-We have $M_{zw} = M_z M_w$ and $M_{z + w} = M_z + M_w$: complex numbers "are" rotation–scaling matrices. For $z = i$ we get exactly the matrix $A$ from the motivating example.
-
-## Fields
-
-When solving systems by Gaussian elimination (Chapter 02) we only use addition, subtraction, multiplication and division by nonzero numbers. Any number system with these four operations and the familiar rules will do.
-
-<div class="textbook-definition" markdown="1">
-**Definition 2 (Field).** A *field* is a set $\mathbb{F}$ with two operations $+$ and $\cdot$ such that, for all $a, b, c \in \mathbb{F}$:
-
-1. $+$ and $\cdot$ are commutative and associative, and $a(b + c) = ab + ac$;
-2. there is an element $0$ with $a + 0 = a$, and each $a$ has a negative $-a$ with $a + (-a) = 0$;
-3. there is an element $1 \ne 0$ with $a \cdot 1 = a$, and each $a \ne 0$ has an inverse $a^{-1}$ with $a a^{-1} = 1$.
 </div>
 
 <div class="textbook-example" markdown="1">
@@ -146,21 +162,69 @@ $$
 Over $\mathbb{R}$, adding the three equations gives $2(x + y + z) = 3$, and the system has the unique solution $x = y = z = 1/2$. Over $\mathbb{F}_2$, adding the three equations gives $2(x + y + z) = 0$ on the left and $1 + 1 + 1 = 1$ on the right, so $0 = 1$: the system is inconsistent. The answer depends on the field.
 </div>
 
-In this course, numbers are real unless stated otherwise. Most theorems in Chapters 01 to 06 hold word for word over any field; we will say so when we need $\mathbb{C}$ (complex eigenvalues, Chapter 09) or the order and square roots of $\mathbb{R}$ (lengths and angles, Chapter 07).
+## 5. Applications
 
-## Application: error-correcting codes over $\mathbb{F}_2$
+Digital data is a string of bits, that is, a vector over $\mathbb{F}_2$. The Hamming $(7, 4)$ code sends 4 data bits with 3 check bits, so that every codeword $c$ satisfies $Hc = 0$ for a $3 \times 7$ matrix $H$ over $\mathbb{F}_2$. If the channel flips one bit, the receiver computes $Hc'$, and the result tells which bit was flipped. The whole computation is linear algebra over the finite field $\mathbb{F}_2$.
 
-Digital data is a string of bits, that is, a vector over $\mathbb{F}_2$. The Hamming $(7, 4)$ code sends 4 data bits with 3 check bits, so that every codeword $c$ satisfies $Hc = 0$ for a $3 \times 7$ matrix $H$ over $\mathbb{F}_2$. If the channel flips one bit, the receiver computes $Hc'$, and the result tells which bit was flipped. The whole computation is linear algebra over the field $\mathbb{F}_2$.
+In signal processing and 2D graphics, complex numbers (and their corresponding rotation–scaling matrices $M_z$) provide a compact way to represent rotations, scalings, and harmonic oscillations.
 
-## Interactive (Minh hoạ)
+## 6. Exercises and Extensions
 
-{% include interactive-frame.html path="interactives/chapter00/so_phuc.html?lang=en" title="Interactive: complex numbers in the plane" description="Drag z₁, z₂ to see addition, multiplication (moduli multiply, angles add), division, conjugate and powers." height="640px" %}
+**Tier 1: Computational.**
 
-### Short video: Multiplying by a complex number rotates and scales the plane
+1. Let $z = 4 - 3i$ and $w = -1 + 2i$. Compute $z + w$, $zw$, $|z|$, and $\dfrac{z}{w}$.
+2. Write $z = 1 + i$ in polar form $r e^{i\theta}$, then compute $z^8$.
 
-{% include reel.html src="complex-rotation.mp4" caption="Multiplying by i turns the plane 90°, by 1 + i turns it 45° and stretches it by √2; lengths multiply, angles add. Silent version; on-screen text in Vietnamese." %}
+<details markdown="1">
+<summary>Answers & Hints (Tier 1)</summary>
 
-## Exercises
+1. $z + w = 3 - i$; $zw = -4 + 8i + 3i - 6i^2 = 2 + 11i$; $|z| = \sqrt{4^2 + (-3)^2} = 5$; $\dfrac{z}{w} = \dfrac{(4 - 3i)(-1 - 2i)}{1 + 4} = \dfrac{-10 - 5i}{5} = -2 - i$.
+2. $z = \sqrt{2} e^{i\pi/4}$, so $z^8 = (\sqrt{2})^8 e^{i 8\pi/4} = 16 e^{2\pi i} = 16$.
+
+</details>
+
+**Tier 2: Conceptual.**
+
+3. Describe geometrically on the complex plane the transformation $z \mapsto i\bar{z}$. Is it a rotation, a reflection, or a combination of both?
+4. In the field $\mathbb{F}_3 = \{0, 1, 2\}$ (addition and multiplication modulo $3$), find the negatives $-1$, $-2$ and the multiplicative inverses $1^{-1}$, $2^{-1}$.
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 2)</summary>
+
+3. Taking the conjugate $\bar{z}$ reflects across the real axis, and multiplying by $i$ rotates counterclockwise by $90^\circ$. For $z = x + iy$, $i\bar{z} = i(x - iy) = y + ix$, swapping $(x, y) \mapsto (y, x)$: this is a reflection across the line $y = x$.
+4. In $\mathbb{F}_3$: $-1 = 2$, $-2 = 1$ (since $1 + 2 \equiv 0 \pmod 3$). Multiplicative inverses: $1^{-1} = 1$, $2^{-1} = 2$ (since $2 \cdot 2 = 4 \equiv 1 \pmod 3$).
+
+</details>
+
+**Tier 3: Analytical & Proofs.**
+
+5. Prove that for all $z, w \in \mathbb{C}$, $|z + w|^2 + |z - w|^2 = 2(|z|^2 + |w|^2)$ (the parallelogram law).
+6. Prove that if $z_0 \in \mathbb{C}$ is a root of a polynomial with real coefficients $P(z) = a_n z^n + \dots + a_1 z + a_0$, then its complex conjugate $\overline{z_0}$ is also a root of $P(z)$.
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 3)</summary>
+
+5. Use $|u|^2 = u\bar{u}$: $|z+w|^2 + |z-w|^2 = (z+w)(\bar{z}+\bar{w}) + (z-w)(\bar{z}-\bar{w}) = 2z\bar{z} + 2w\bar{w} = 2(|z|^2 + |w|^2)$.
+6. Take conjugates of both sides of $P(z_0) = 0$ using $\overline{u+v} = \bar{u}+\bar{v}$, $\overline{uv} = \bar{u}\bar{v}$, and $\overline{a_k} = a_k$ (since $a_k \in \mathbb{R}$): $P(\overline{z_0}) = \overline{P(z_0)} = 0$.
+
+</details>
+
+**Tier 4: Comparative & Critical Thinking.**
+
+7. Can we define an ordering $\le$ on $\mathbb{C}$ satisfying all the familiar inequality rules of $\mathbb{R}$ (if $a \le b$ then $a + c \le b + c$; if $0 \le a, b$ then $0 \le ab$; and for every $z \in \mathbb{C}$ either $0 \le z$ or $0 \le -z$)? Explain why or why not.
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 4)</summary>
+
+**No.** If such an ordering existed, then for any $z \ne 0$, either $0 < z$ or $0 < -z$, so $z^2 > 0$ in either case. This would give $1 = 1^2 > 0$ and $-1 = i^2 > 0$, implying $0 = 1 + (-1) > 0$, a contradiction. Hence $\mathbb{C}$ is a field, but cannot be made into an ordered field.
+
+</details>
+
+**Tier 5: Exploratory.**
+
+8. The matrix $M_z = \begin{bmatrix} a & -b \\ b & a \end{bmatrix}$ represents the complex number $z = a + bi$. Check which complex number corresponds to the transpose $M_z^T$, and how the determinant $\det(M_z)$ relates to the modulus $|z|$. From this, predict the formula for $M_z^{-1}$ when $z \ne 0$.
+
+**Additional Practice.**
 
 **Exercise 1.** Compute $(3 - 2i)(1 + 4i)$ and $\dfrac{3 - 2i}{1 + 4i}$.
 
@@ -208,7 +272,7 @@ $\mathbb{Z}_4$ is not a field: $2 \cdot 2 = 0$, so $2$ has no inverse (if $2a = 
 
 </details>
 
-## Extra Practice: Complex Numbers & Fields (10 Problems)
+**Extra Practice: Complex Numbers & Fields (10 Problems)**
 
 1. Express $\dfrac{3 + 4i}{1 - 2i}$ in the form $a + bi$.
 2. Solve $z^2 + 2z + 5 = 0$ in $\mathbb{C}$.
@@ -218,7 +282,7 @@ $\mathbb{Z}_4$ is not a field: $2 \cdot 2 = 0$, so $2$ has no inverse (if $2a = 
 6. Evaluate $1 + \omega + \dots + \omega^{n-1}$ where $\omega = e^{2\pi i/n}$ ($n \ge 2$).
 7. Describe the locus $\lvert z - 1\rvert = \lvert z + i\rvert$ in the complex plane.
 8. In the finite field $\mathbb{F}_5$, find $3^{-1}$ and solve $3x \equiv 2 \pmod 5$.
-9. Show $\text{Re}(z) = \dfrac{z + \bar{z}}{2}$ and $\text{Im}(z) = \dfrac{z - \bar{z}}{2i}$.
+9. Show $\operatorname{Re}(z) = \dfrac{z + \bar{z}}{2}$ and $\operatorname{Im}(z) = \dfrac{z - \bar{z}}{2i}$.
 10. Compute $(1 - i\sqrt{3})^6$.
 
 <details markdown="1">

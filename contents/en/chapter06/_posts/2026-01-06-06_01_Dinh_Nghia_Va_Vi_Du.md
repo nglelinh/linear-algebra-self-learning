@@ -21,13 +21,23 @@ excerpt: "Maps that preserve addition and scaling; linear and nonlinear examples
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
 Rotating the plane by $90^\circ$ about the origin sends $(x, y)$ to $(-y, x)$. Rotating a sum of two vectors is the same as rotating each and adding: the parallelogram spanned by $u, v$ rotates as a whole, so its diagonal $u + v$ goes with it. Doubling a vector and then rotating is the same as rotating and then doubling. After the rotation the coordinate grid is still a grid: parallel, evenly spaced lines stay parallel and evenly spaced.
 
-By contrast, $f(x, y) = (x^2, y)$ bends the grid: the vertical lines $x = 1$ and $x = 2$ go to $x = 1$ and $x = 4$, no longer evenly spaced. This lesson turns the "keeps the grid" property into a definition.
+By contrast, $f(x, y) = (x^2, y)$ bends the grid: the vertical lines $x = 1$ and $x = 2$ go to $x = 1$ and $x = 4$, no longer evenly spaced.
 
-## Definition
+**Question:** What algebraic conditions capture this "keeps the grid straight, parallel, and evenly spaced" property so that we can immediately distinguish linear maps from nonlinear ones and determine an entire map from just a few sample vectors?
+
+## 2. Intuition and Exploration
+
+For a transformation $T$ to preserve the grid structure of a vector space, it must respect the two operations that build the grid: vector addition (the parallelogram law) and scalar multiplication (proportional scaling). When $T(u + v) = T(u) + T(v)$ and $T(cv) = c\,T(v)$, every line through the origin maps to a line (or collapses to the origin), every parallelogram maps to a parallelogram, and evenly spaced ticks along any axis remain evenly spaced after the transformation.
+
+Conversely, if $T$ shifts the origin ($T(0) \ne 0$) or warps scale (like $x \mapsto x^2$), additivity or homogeneity breaks immediately. Test this directly on the coordinate grid below:
+
+{% include interactive-frame.html path="interactives/chapter06/tuyen_tinh_hay_khong.html?lang=en" title="Interactive: linear and nonlinear maps" description="Pick T, drag u and v to test T(u + v) = T(u) + T(v); see the Jacobian of a nonlinear map." height="660px" %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-definition" markdown="1">
 **Definition 1 (Linear map).** Let $V, W$ be vector spaces. A map $T : V \to W$ is *linear* if for all $u, v \in V$ and all $c \in \mathbb{R}$:
@@ -54,7 +64,15 @@ Conversely, if $T(au + bv) = aT(u) + bT(v)$ for all $a, b, u, v$, then $T$ is li
 
 "A linear map sends linear combinations to linear combinations with the same coefficients" is the shortest way to remember it.
 
-## Examples
+<div class="textbook-theorem" markdown="1">
+**Theorem 2 (Determined by the images of a basis).** Let $\{b_1, \dots, b_n\}$ be a basis of $V$ and $w_1, \dots, w_n$ any vectors of $W$. There is exactly one linear map $T : V \to W$ with $T(b_i) = w_i$ for all $i$.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Proof.** *Uniqueness:* each $v = \sum c_i b_i$, so by Theorem 1 we must have $T(v) = \sum c_i w_i$. *Existence:* define $T(v) = \sum c_i w_i$ with $(c_i) = [v]_B$. Since $[u + v]_B = [u]_B + [v]_B$ and $[cv]_B = c[v]_B$ (Lesson 5.6), $T$ is linear, and $T(b_i) = w_i$ because $[b_i]_B = e_i$.
+</div>
+
+## 4. Worked Examples and Computation
 
 <div class="textbook-example" markdown="1">
 **Example 1 (linear).**
@@ -77,18 +95,8 @@ Conversely, if $T(au + bv) = aT(u) + bT(v)$ for all $a, b, u, v$, then $T$ is li
 The condition $T(0) = 0$ is necessary but not sufficient: $f$ and $g$ both fix the origin.
 </div>
 
-## Determined by the images of a basis
-
-<div class="textbook-theorem" markdown="1">
-**Theorem 2.** Let $\{b_1, \dots, b_n\}$ be a basis of $V$ and $w_1, \dots, w_n$ any vectors of $W$. There is exactly one linear map $T : V \to W$ with $T(b_i) = w_i$ for all $i$.
-</div>
-
-<div class="textbook-proof" markdown="1">
-**Proof.** *Uniqueness:* each $v = \sum c_i b_i$, so by Theorem 1 we must have $T(v) = \sum c_i w_i$. *Existence:* define $T(v) = \sum c_i w_i$ with $(c_i) = [v]_B$. Since $[u + v]_B = [u]_B + [v]_B$ and $[cv]_B = c[v]_B$ (Lesson 5.6), $T$ is linear, and $T(b_i) = w_i$ because $[b_i]_B = e_i$.
-</div>
-
 <div class="textbook-example" markdown="1">
-**Example 3.** A linear map $T : \mathbb{R}^2 \to \mathbb{R}^3$ has $T(1, 1) = (2, 0, 1)$ and $T(1, -1) = (0, 2, 1)$. Find $T(5, 1)$.
+**Example 3 (computing $T(v)$ from basis images).** A linear map $T : \mathbb{R}^2 \to \mathbb{R}^3$ has $T(1, 1) = (2, 0, 1)$ and $T(1, -1) = (0, 2, 1)$. Find $T(5, 1)$.
 
 By Lesson 5.6, $(5, 1) = 3(1, 1) + 2(1, -1)$. So
 
@@ -99,15 +107,63 @@ $$
 Just two image vectors determine $T$ on the whole plane.
 </div>
 
-## Application: the superposition principle
+## 5. Applications
 
 A linear physical system (an RLC circuit, an elastic beam under small deflections, an audio filter) is a linear map from "input" to "output". Linearity is exactly the *superposition principle*: the response to a sum of two signals is the sum of the responses; doubling the load doubles the deflection. So an engineer only needs to measure the response to a few basic signals (a basis, such as sine waves or unit impulses) to know the response to every signal, just as in Theorem 2. When the system is pushed too far (a beam bends a lot, a speaker distorts), linearity is lost; one then approximates the system near an operating point by its Jacobian matrix (Calculus course).
 
-## Interactive (Minh hoạ)
+## 6. Exercises and Extensions
 
-{% include interactive-frame.html path="interactives/chapter06/tuyen_tinh_hay_khong.html?lang=en" title="Interactive: linear and nonlinear maps" description="Pick T, drag u and v to test T(u + v) = T(u) + T(v); see the Jacobian of a nonlinear map." height="660px" %}
+**Tier 1 — Recognition & Direct Computation**
 
-## Exercises
+1. Check whether $T : \mathbb{R}^3 \to \mathbb{R}^2$ defined by $T(x, y, z) = (3x - y, 2z + x)$ is linear, and compute $T(2, -1, 4)$.
+2. Suppose $T : \mathbb{R}^2 \to \mathbb{R}^2$ is linear with $T(1, 0) = (2, -3)$ and $T(0, 1) = (1, 4)$. Compute $T(-3, 2)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+1. $T$ is linear since $T(x, y, z) = \begin{bmatrix} 3 & -1 & 0 \\ 1 & 0 & 2 \end{bmatrix} \begin{bmatrix} x \\ y \\ z \end{bmatrix}$. $T(2, -1, 4) = (7, 10)$.
+2. $T(-3, 2) = -3T(1, 0) + 2T(0, 1) = (-6 + 2,\, 9 + 8) = (-4, 17)$.
+
+</details>
+
+**Tier 2 — Conceptual Understanding & Explanation**
+
+3. Explain why $T(x, y) = (x, |y|)$ satisfies $T(0, 0) = (0, 0)$ and $T(c(x, y)) = c\,T(x, y)$ for all $c \ge 0$, yet is not a linear map.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+For $c = -1$ and $v = (0, 1)$, $T(-v) = T(0, -1) = (0, 1) \ne -T(0, 1) = (0, -1)$. Moreover, $T((0, 1) + (0, -1)) = (0, 0) \ne T(0, 1) + T(0, -1) = (0, 2)$.
+
+</details>
+
+**Tier 3 — Application & Connection**
+
+4. Let $T : P_2 \to \mathbb{R}^2$ be linear with $T(1) = (1, 2)$, $T(x) = (0, -1)$, and $T(x^2) = (3, 1)$. Compute $T(4 - 2x + x^2)$ and find a nonzero polynomial $p \in P_2$ such that $T(p) = (0, 0)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$T(4 - 2x + x^2) = 4(1, 2) - 2(0, -1) + (3, 1) = (7, 11)$. Setting $p = a + bx + cx^2$, $T(p) = (a + 3c, 2a - b + c) = (0, 0)$. Taking $c = 1$ gives $a = -3, b = -5$, so $p(x) = -3 - 5x + x^2$.
+
+</details>
+
+**Tier 4 — Proof & Analysis**
+
+5. Let $T : V \to W$ be a linear map. Prove that if $S \subseteq V$ is a subspace of $V$, then the image $T(S) = \{T(s) : s \in S\}$ is a subspace of $W$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+$0_V \in S \implies 0_W = T(0_V) \in T(S)$. For any $w_1, w_2 \in T(S)$ and $a, b \in \mathbb{R}$, there exist $s_1, s_2 \in S$ with $w_1 = T(s_1)$, $w_2 = T(s_2)$. Then $aw_1 + bw_2 = aT(s_1) + bT(s_2) = T(as_1 + bs_2) \in T(S)$ because $as_1 + bs_2 \in S$.
+
+</details>
+
+**Tier 5 — Challenge & Extension**
+
+6. Does the set $\mathcal{L}(\mathbb{R}^2, \mathbb{R}^3)$ of all linear maps from $\mathbb{R}^2$ to $\mathbb{R}^3$ form a vector space under pointwise addition $(T + S)(v) = T(v) + S(v)$ and scalar multiplication $(cT)(v) = c\,T(v)$? If so, conjecture its dimension and construct a basis.
+
+**Additional Practice.**
 
 **Exercise 1 (basic).** Which maps are linear? (a) $T(x, y) = (2x - y, 3y)$; (b) $T(x, y) = (x, y + 2)$; (c) $T(x, y) = (\lvert x \rvert, y)$; (d) $T(x, y, z) = x + y + z$.
 

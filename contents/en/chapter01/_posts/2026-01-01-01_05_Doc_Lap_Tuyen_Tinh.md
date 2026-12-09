@@ -21,7 +21,7 @@ excerpt: "Linearly independent and dependent sets, how to test them, their geome
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
 The three vectors $v_1 = (1, 2, 3)$, $v_2 = (4, 5, 6)$, $v_3 = (7, 8, 9)$ look "different". But
 
@@ -29,9 +29,30 @@ $$
 v_1 - 2v_2 + v_3 = (1 - 8 + 7,\ 2 - 10 + 8,\ 3 - 12 + 9) = (0, 0, 0).
 $$
 
-So $v_3 = 2v_2 - v_1$: the third vector adds no new direction. The three vectors lie in one plane through the origin, and their span is that plane rather than all of $\mathbb{R}^3$. We say the set is *linearly dependent*. This lesson gives a systematic way to detect this.
+**Question:** Why do these three distinct vectors fail to span all of $\mathbb{R}^3$, and how can we systematically detect when one vector in a set is "redundant" given the others?
 
-## Definition
+From the equation above, $v_3 = 2v_2 - v_1$: the third vector adds no new direction. The three vectors lie in one plane through the origin, and their span is that plane rather than all of $\mathbb{R}^3$. We say the set is *linearly dependent*.
+
+## 2. Intuition and Exploration
+
+### The Trivial Combination and Simple Cases
+
+The combination with all coefficients 0 always gives $0$; we call it the *trivial* combination. Linear independence means: the trivial combination is the only way back to the origin.
+
+- One vector $v$ is independent if and only if $v \ne 0$.
+- Any set containing $0$ is dependent: $1 \cdot 0 = 0$ is a dependence relation.
+- Two vectors are dependent if and only if one is a multiple of the other, i.e. they are parallel.
+- Three vectors in $\mathbb{R}^3$ are dependent if and only if they lie in one plane through the origin.
+
+### Interactive: Linear Independence and Dependence
+
+{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=span&lang=en" title="Interactive: linear independence and dependence" description="Drag b onto the line of a: the grid collapses to a line and det[a b] = 0." height="640px" %}
+
+### Short Video: When b Lines Up with a (Last Part of the Linear-Combination Reel)
+
+{% include reel.html src="linear-combination-span.mp4" caption="From 1:18: as b is pulled onto the direction of a, the cell area drops to 0 and the span shrinks to a line. Silent version; on-screen text in Vietnamese." %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-definition" markdown="1">
 **Definition 1 (Linear independence and dependence).** Vectors $v_1, \dots, v_k \in \mathbb{R}^n$ are *linearly independent* if the equation
@@ -42,17 +63,6 @@ $$
 
 holds only when $c_1 = c_2 = \cdots = c_k = 0$. Otherwise, if some coefficients, not all zero, make the combination equal to $0$, the set is *linearly dependent* and that equation is a *dependence relation*.
 </div>
-
-The combination with all coefficients 0 always gives $0$; we call it the *trivial* combination. Linear independence means: the trivial combination is the only way back to the origin.
-
-### Simple cases
-
-- One vector $v$ is independent if and only if $v \ne 0$.
-- Any set containing $0$ is dependent: $1 \cdot 0 = 0$ is a dependence relation.
-- Two vectors are dependent if and only if one is a multiple of the other, i.e. they are parallel.
-- Three vectors in $\mathbb{R}^3$ are dependent if and only if they lie in one plane through the origin.
-
-## Theorems
 
 <div class="textbook-theorem" markdown="1">
 **Theorem 1 (Dependent means some vector is redundant).** For $k \ge 2$, the vectors $v_1, \dots, v_k$ are linearly dependent if and only if at least one $v_j$ is a linear combination of the others.
@@ -90,7 +100,7 @@ Theorem 2 is why we want independent sets: the coefficients $c_i$ then act as "c
 **Proof (for $n = 2$).** Let $u, v, w \in \mathbb{R}^2$. If $u, v$ are parallel the set is already dependent. Otherwise, as in Example 2 of Lesson 1.4, $u, v$ span $\mathbb{R}^2$, so $w$ is a combination of $u, v$ and by Theorem 1 the set is dependent. For general $n$, the equation $\sum c_i v_i = 0$ is a homogeneous system of $n$ equations in $k > n$ unknowns; Lesson 2.5 proves such a system always has a nonzero solution.
 </div>
 
-## How to test
+## 4. Worked Examples and Computation
 
 To test $v_1, \dots, v_k$: write the system $c_1 v_1 + \cdots + c_k v_k = 0$ component by component and solve it. If the only solution is $c = 0$ the set is independent; a nonzero solution is a dependence relation.
 
@@ -116,21 +126,69 @@ The first two give $c_1 = c_2 = -c_3$. Substituting in the third: $-2c_3 - c_3 +
 System: $c_1 + c_2 = 0$, $c_1 + c_3 = 0$, $c_2 + t c_3 = 0$. The first two give $c_2 = c_3 = -c_1$. The third: $-c_1 - t c_1 = -(1 + t) c_1 = 0$. A solution with $c_1 \ne 0$ exists if and only if $t = -1$. Then $(1, 1, 0) - (1, 0, 1) - (0, 1, -1) = 0$.
 </div>
 
-## Application: redundant features in data
+## 5. Applications
 
 A housing data table has columns: area in m², area in square feet, number of rooms, price. The second column is $10.764$ times the first. These two columns are vectors in $\mathbb{R}^m$ ($m$ houses) and are linearly dependent.
 
 If a linear regression model uses both columns, by Theorem 2 their coefficients are no longer unique: raising the m² coefficient by $10.764$ and lowering the square-feet coefficient by $1$ gives exactly the same predictions. Software reports a "singular" matrix, or returns huge coefficients of opposite signs that mean nothing. This is called *multicollinearity*. The simplest fix is to drop the redundant column, just as Theorem 1 suggests.
 
-## Interactive (Minh hoạ)
+## 6. Exercises and Extensions
 
-{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=span&lang=en" title="Interactive: linear independence and dependence" description="Drag b onto the line of a: the grid collapses to a line and det[a b] = 0." height="640px" %}
+**Tier 1: Computational.**
 
-### Short video: When b lines up with a (last part of the linear-combination reel)
+1. Determine whether $v_1 = (1, 2, -1)$, $v_2 = (2, 1, 3)$, $v_3 = (4, 5, 1)$ are linearly independent or dependent. If dependent, give an explicit dependence relation.
+2. Find the value of $k$ for which $(3, k)$ and $(-6, 4)$ are linearly dependent in $\mathbb{R}^2$.
 
-{% include reel.html src="linear-combination-span.mp4" caption="From 1:18: as b is pulled onto the direction of a, the cell area drops to 0 and the span shrinks to a line. Silent version; on-screen text in Vietnamese." %}
+<details markdown="1">
+<summary>Answers & Hints (Tier 1)</summary>
 
-## Exercises
+1. Solving $c_1(1, 2, -1) + c_2(2, 1, 3) + c_3(4, 5, 1) = (0, 0, 0)$ shows $v_3 = 2v_1 + v_2$, so $2v_1 + v_2 - v_3 = 0$. The set is **linearly dependent**.
+2. For the two vectors to be parallel, $(-6, 4) = -2(3, k) \implies 4 = -2k \implies k = -2$.
+
+</details>
+
+**Tier 2: Conceptual.**
+
+3. Suppose $\{v_1, v_2, v_3\}$ is linearly independent in $\mathbb{R}^4$. Are $\{v_1, v_2\}$ and $\{v_1, v_2, v_3, 0\}$ linearly independent? Briefly explain.
+4. Why can a set of $5$ vectors in $\mathbb{R}^4$ *never* be linearly independent, no matter how cleverly the vectors are chosen?
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 2)</summary>
+
+3. $\{v_1, v_2\}$ is **linearly independent** (any subset of an independent set is independent: $c_1 v_1 + c_2 v_2 = 0 \implies c_1 v_1 + c_2 v_2 + 0 v_3 = 0 \implies c_1 = c_2 = 0$). On the other hand, $\{v_1, v_2, v_3, 0\}$ is **linearly dependent** because it contains $0$ ($0\cdot v_1 + 0\cdot v_2 + 0\cdot v_3 + 1\cdot 0 = 0$).
+4. By Theorem 3, any set of more than $n$ vectors in $\mathbb{R}^n$ is linearly dependent (here $5 > 4$). The homogeneous system $c_1 v_1 + \dots + c_5 v_5 = 0$ has $4$ equations in $5$ unknowns, so it always has at least one free variable and a nonzero solution.
+
+</details>
+
+**Tier 3: Analytical & Proofs.**
+
+5. Prove that if $\{u, v\}$ is linearly independent in $\mathbb{R}^n$ and $w \notin \operatorname{span}\{u, v\}$, then $\{u, v, w\}$ is also linearly independent.
+6. Let $v_1, v_2, v_3 \in \mathbb{R}^n$ be nonzero vectors that are pairwise orthogonal ($v_i \cdot v_j = 0$ for $i \ne j$). Prove that $\{v_1, v_2, v_3\}$ is linearly independent. *(Hint: take the dot product of $c_1 v_1 + c_2 v_2 + c_3 v_3 = 0$ with each $v_i$.)*
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 3)</summary>
+
+5. Suppose $a u + b v + c w = 0$. If $c \ne 0$, then $w = -\tfrac{a}{c}u - \tfrac{b}{c}v \in \operatorname{span}\{u, v\}$, contradicting the hypothesis. Hence $c = 0$, leaving $au + bv = 0$; by independence of $\{u, v\}$, $a = b = 0$.
+6. Taking the dot product of $c_1 v_1 + c_2 v_2 + c_3 v_3 = 0$ with $v_1$ gives $c_1(v_1 \cdot v_1) = 0 \implies c_1 \lVert v_1 \rVert^2 = 0$ (since $v_2 \cdot v_1 = v_3 \cdot v_1 = 0$). As $v_1 \ne 0$, $c_1 = 0$. Similarly $c_2 = c_3 = 0$.
+
+</details>
+
+**Tier 4: Comparative & Critical Thinking.**
+
+7. A student claims: *"If $v_1, v_2, v_3$ are pairwise non-parallel (meaning no one is a scalar multiple of another), then $\{v_1, v_2, v_3\}$ must be linearly independent."* Is this claim true or false? Explain geometrically in $\mathbb{R}^3$ and give a counterexample.
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 4)</summary>
+
+**False.** Pairwise independence does not guarantee joint independence! In $\mathbb{R}^3$, any three pairwise non-parallel vectors lying in a single plane through the origin are dependent—for example, $v_1 = (1, 0, 0)$, $v_2 = (0, 1, 0)$, $v_3 = (1, 1, 0)$. No two are scalar multiples of each other, yet $v_1 + v_2 - v_3 = 0$.
+
+</details>
+
+**Tier 5: Exploratory.**
+
+8. Consider the three functions $f_1(x) = 1$, $f_2(x) = \cos^2 x$, $f_3(x) = \sin^2 x$ on $\mathbb{R}$. Applying the same definition $c_1 f_1(x) + c_2 f_2(x) + c_3 f_3(x) = 0$ for all $x \in \mathbb{R}$, test whether these three functions are linearly independent or dependent. What about $1, \sin x, \cos x$? (This idea leads directly to *function spaces* in Chapter 05.)
+
+**Additional Practice.**
 
 **Exercise 1 (basic).** Are $(2, -1)$, $(-6, 3)$ independent? What about $(1, 2, 0)$, $(0, 0, 0)$, $(3, 1, 1)$?
 
@@ -177,14 +235,14 @@ The rank is 2 the first time (dependent) and 3 the second time (independent). A 
 
 </details>
 
-## Chapter 1 Problem Set (10 Problems)
+**Chapter 1 Problem Set (10 Problems)**
 
 1. For $u = (1, -2, 3)$ and $v = (2, 1, -1)$, compute $3u - 2v$ and $u\cdot v$.
 2. Find the angle between $u = (1, 1, 0)$ and $v = (0, 1, 1)$.
 3. Find $k$ so that $u = (1, k, -2)$ is orthogonal to $v = (3, 2, 1)$.
 4. Write the parametric line through $A(1, 0, -1)$ with direction $d = (2, -3, 4)$.
 5. Find the plane through $M(1, 2, 1)$ with normal $n = (2, -1, 3)$.
-6. Determine whether $w = (5, 1, 7)$ lies in $\text{span}\{(1, 2, 1), (2, -1, 3)\}$.
+6. Determine whether $w = (5, 1, 7)$ lies in $\operatorname{span}\{(1, 2, 1), (2, -1, 3)\}$.
 7. Test $\{(1, 1, 0), (0, 1, 1), (1, 0, 1)\}$ for linear independence in $\mathbb{R}^3$.
 8. Find $m$ so that $(1, 2, 1)$, $(2, 1, 3)$, $(1, -1, m)$ are linearly dependent.
 9. Explain why any $4$ vectors in $\mathbb{R}^3$ must be linearly dependent.

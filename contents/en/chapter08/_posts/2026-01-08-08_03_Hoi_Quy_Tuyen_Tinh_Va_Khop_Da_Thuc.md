@@ -15,16 +15,34 @@ excerpt: "Design matrices for multiple regression, polynomial and periodic fits;
 **Learning objectives.** After this lesson, you should be able to:
 
 - build the design matrix for any model that is *linear in its parameters*: lines, polynomials, periodic functions, several variables;
-- fit the model with the normal equations and read the residuals;
+- fit the model with the normal equations and read residuals to spot missing components;
 - compute the coefficient of determination $R^2$ and recognize overfitting when the polynomial degree is too high.
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
-A coffee shop's monthly revenue grows but curves upward; a city's electricity use rises and falls on a 24-hour cycle. A line cannot describe such data. But $y = a + bt + ct^2$ and $y = a + b\cos t + c\sin t$ are both *linear in the parameters* $a, b, c$, even though they are not linear in $t$. That is all least squares needs: every such model reduces to $A\hat{x} \approx b$ for a suitable matrix $A$.
+A coffee shop's monthly revenue grows over time but curves upward; a city's electricity use rises and falls on a 24-hour cycle. A straight line cannot describe such data. Yet $y = a + bt + ct^2$ and $y = a + b\cos t + c\sin t$ are both *linear in the parameters* $a, b, c$, even though they are nonlinear in $t$.
 
-## The design matrix
+**Question:** How do we use the exact same linear algebra machinery $A\hat{x} \approx y$ to fit curves (polynomials, trigonometric functions, exponentials) or multivariable data, and how do we tell when a model fits well without overfitting?
+
+## 2. Intuition and Exploration
+
+Least squares only requires one thing: the model must be **linear in the unknown parameters** $x_1, \dots, x_n$, while the basis functions $f_1(t), \dots, f_n(t)$ can be any nonlinear functions of the input $t$ (such as $t^2$, $\cos t$, $\sin t$, $\ln t$). Plugging in the data points $t_i$ turns each basis function $f_j$ into a fixed column of numbers in the **design matrix** $A$.
+
+Some common models:
+- a line $y = x_1 + x_2 t$: columns $1$ and $t_i$;
+- a polynomial of degree $d$: columns $1, t_i, t_i^2, \dots, t_i^d$ (a Vandermonde matrix);
+- a periodic function: columns $1, \cos t_i, \sin t_i, \cos 2t_i, \dots$;
+- multiple regression $y = x_0 + x_1 u + x_2 v$: columns $1$, $u_i$, $v_i$, where $u, v$ are two measured features.
+
+The model $y = ae^{bt}$ is not linear in $b$, but taking logarithms gives $\ln y = \ln a + bt$, which is linear in $\ln a$ and $b$.
+
+After fitting, **reading the residuals** reveals what the model captured and what it missed: if residuals look random with no pattern, the model fits well; if they curve or oscillate, a basis function is missing. However, raising the polynomial degree too high ($d = m - 1$ for $m$ distinct points) forces the curve through every point with zero residual and $R^2 = 1$, yet causes wild oscillations between points and poor predictions on new data—this is **overfitting**.
+
+{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=fit&deg=2&lang=en" title="Interactive: linear regression and polynomial fitting" description="Change the polynomial degree to see the error drop and overfitting appear." height="640px" %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-definition" markdown="1">
 **Definition 1 (Linear model, design matrix).** A *linear model* (in the parameters) has the form
@@ -33,55 +51,109 @@ $$
 y = x_1 f_1(t) + x_2 f_2(t) + \dots + x_n f_n(t),
 $$
 
-with given basis functions $f_1, \dots, f_n$ and unknown parameters $x_1, \dots, x_n$. For data $(t_1, y_1), \dots, (t_m, y_m)$, the *design matrix* is the $m \times n$ matrix with entries $a_{ij} = f_j(t_i)$. Fitting the model means solving the least-squares problem $Ax \approx y$.
+with given basis functions $f_1, \dots, f_n$ and unknown parameters $x_1, \dots, x_n$. For data $(t_1, y_1), \dots, (t_m, y_m)$, the *design matrix* is the $m \times n$ matrix $A$ with entries $a_{ij} = f_j(t_i)$. Fitting the model means solving the least-squares problem $Ax \approx y$.
 </div>
-
-Some common models:
-
-- a line $y = x_1 + x_2 t$: columns $1$ and $t_i$;
-- a polynomial of degree $d$: columns $1, t_i, t_i^2, \dots, t_i^d$ (a Vandermonde matrix);
-- a periodic function: columns $1, \cos t_i, \sin t_i, \cos 2t_i, \dots$;
-- multiple regression $y = x_0 + x_1 u + x_2 v$: columns $1$, $u_i$, $v_i$, where $u$, $v$ are two measured features.
-
-The model $y = ae^{bt}$ is not linear in $b$, but taking logarithms gives $\ln y = \ln a + bt$, which is linear in $\ln a$ and $b$.
-
-<div class="textbook-example" markdown="1">
-**Example 1 (fitting a parabola).** Fit $y = x_1 + x_2 t + x_3 t^2$ to the points $(-1, 3)$, $(0, 1)$, $(1, 2)$, $(2, 5)$.
-
-$$
-A = \begin{bmatrix} 1 & -1 & 1 \\ 1 & 0 & 0 \\ 1 & 1 & 1 \\ 1 & 2 & 4 \end{bmatrix}, \quad A^TA = \begin{bmatrix} 4 & 2 & 6 \\ 2 & 6 & 8 \\ 6 & 8 & 18 \end{bmatrix}, \quad A^Tb = \begin{bmatrix} 11 \\ 9 \\ 25 \end{bmatrix}.
-$$
-
-Solving gives $\hat{x} = \left(\tfrac{23}{20}, -\tfrac{11}{20}, \tfrac{5}{4}\right)$, i.e. $y = 1.15 - 0.55t + 1.25t^2$. The residual is $r = \left(\tfrac{1}{20}, -\tfrac{3}{20}, \tfrac{3}{20}, -\tfrac{1}{20}\right)$, with sum of squares $\tfrac{1}{20} = 0.05$: the parabola passes very close to all four points.
-</div>
-
-## Reading residuals and $R^2$
-
-Residuals show what the model captured and what it missed. If they look random, with no pattern, the model fits. If they curve or oscillate, the model is missing a basis function.
 
 <div class="textbook-definition" markdown="1">
-**Definition 2 (Coefficient of determination).** For a model with an intercept, let $\bar{y}$ be the mean of the $y_i$. The *coefficient of determination* is
+**Definition 2 (Coefficient of determination $R^2$).** For a model with an intercept, let $\bar{y}$ be the mean of the $y_i$. The *coefficient of determination* is
 
 $$
 R^2 = 1 - \frac{\lVert y - A\hat{x} \rVert^2}{\lVert y - \bar{y}\mathbf{1} \rVert^2}.
 $$
 </div>
 
-The denominator is the error of fitting just the constant $\bar{y}$ (Exercise 2, Lesson 08-01). So $R^2$ measures the share of "variation in $y$" explained by the model: $R^2 = 1$ is a perfect fit, $R^2 = 0$ is no better than the mean. For Example 1 of Lesson 08-02: $\lVert y - \bar{y}\mathbf{1} \rVert^2 = 2.6^2 + 0.6^2 + 0.4^2 + 0.4^2 + 2.4^2 = 13.2$ and $\lVert r \rVert^2 = 1.1$, so $R^2 = 1 - 1.1/13.2 \approx 0.917$.
+The denominator is the squared error of fitting just the constant $\bar{y}$ (Exercise 2, Lesson 08-01). Thus $R^2$ measures the fraction of "variation in $y$" explained by the model: $R^2 = 1$ is a perfect fit, and $R^2 = 0$ is no better than predicting the mean.
 
-## Overfitting
+<div class="textbook-theorem" markdown="1">
+**Theorem 1 (Monotonicity of error and $R^2$ when adding features).** If we append a new column $f_{n+1}(t)$ to the design matrix $A$ to form $\tilde{A} = [A \;\; f_{n+1}]$, the minimum sum of squared residuals never increases ($\min \lVert \tilde{A}\tilde{x} - y \rVert^2 \le \min \lVert Ax - y \rVert^2$) and $R^2$ never decreases.
+</div>
 
-With $m$ points at distinct $t_i$, a polynomial of degree $m - 1$ always passes through every point (the square Vandermonde matrix is invertible): the residual is $0$ and $R^2 = 1$. But such a polynomial usually oscillates wildly between the points and predicts new data badly. This is *overfitting*: the model has learned the noise. Adding parameters always increases $R^2$ (a new column only enlarges $\operatorname{Col} A$), so a high $R^2$ does not by itself mean a good model. A standard check: hold back part of the data from the fit and measure the error on it.
+<div class="textbook-proof" markdown="1">
+**Proof.** Because $\operatorname{Col} A \subseteq \operatorname{Col} \tilde{A}$, the projection of $y$ onto the larger subspace $\operatorname{Col} \tilde{A}$ is at least as close to $y$ as the projection onto $\operatorname{Col} A$ (setting the new coefficient to $0$ recovers the old fit). Hence $\lVert y - \tilde{A}\hat{\tilde{x}} \rVert^2 \le \lVert y - A\hat{x} \rVert^2$, so $R^2$ cannot decrease.
+</div>
 
-## Application: Hooke's law and multiple regression
+<div class="content-box insight-box textbook-block" markdown="1">
+**Practical warning:** Because adding parameters always increases $R^2$ on the training data, a high $R^2$ alone does not guarantee a good model. A standard check is *hold-out validation*: keep part of the data out of the fit and measure prediction error on it.
+</div>
 
-An engineer measures a spring's extension under different masses, fits a line, and reads off the slope to get the stiffness. In economics, house prices are modeled by $y = x_0 + x_1 \cdot \text{area} + x_2 \cdot \text{rooms} + x_3 \cdot \text{distance to center}$: the design matrix has four columns, one row per house. Every statistics package (R, `statsmodels`, `scikit-learn`) solves exactly this least-squares problem, usually by QR (Lesson 08-04).
+## 4. Worked Examples and Computation
 
-## Interactive (Minh hoạ)
+<div class="textbook-example" markdown="1">
+**Example 1 (Fitting a parabola).** Fit $y = x_1 + x_2 t + x_3 t^2$ to the points $(-1, 3)$, $(0, 1)$, $(1, 2)$, $(2, 5)$. The design matrix and normal equations are
 
-{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=fit&deg=2&lang=en" title="Interactive: linear regression and polynomial fitting" description="Change the polynomial degree to see the error drop and overfitting appear." height="640px" %}
+$$
+A = \begin{bmatrix} 1 & -1 & 1 \\ 1 & 0 & 0 \\ 1 & 1 & 1 \\ 1 & 2 & 4 \end{bmatrix}, \quad A^T A = \begin{bmatrix} 4 & 2 & 6 \\ 2 & 6 & 8 \\ 6 & 8 & 18 \end{bmatrix}, \quad A^T b = \begin{bmatrix} 11 \\ 9 \\ 25 \end{bmatrix}.
+$$
 
-## Exercises
+Solving gives $\hat{x} = \left(\tfrac{23}{20}, -\tfrac{11}{20}, \tfrac{5}{4}\right)^T$, i.e.,
+
+$$
+y = 1.15 - 0.55t + 1.25t^2.
+$$
+
+The residual is $r = \left(\tfrac{1}{20}, -\tfrac{3}{20}, \tfrac{3}{20}, -\tfrac{1}{20}\right)^T$, with sum of squares $\lVert r \rVert^2 = \tfrac{1}{20} = 0.05$: the parabola passes very close to all four points. With $\bar{y} = \tfrac{11}{4} = 2.75$, we have $\lVert y - \bar{y}\mathbf{1} \rVert^2 = 0.25^2 + (-1.75)^2 + (-0.75)^2 + 2.25^2 = 8.75$, so $R^2 = 1 - \tfrac{0.05}{8.75} \approx 0.994$.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Example 2 (Computing $R^2$ for the line fit in Lesson 08-02).** In Example 1 of Lesson 08-02, the data $y = (1, 3, 4, 4, 6)^T$ has mean $\bar{y} = 3.6$. The total sum of squares around the mean is
+
+$$
+\lVert y - \bar{y}\mathbf{1} \rVert^2 = (-2.6)^2 + (-0.6)^2 + 0.4^2 + 0.4^2 + 2.4^2 = 13.2.
+$$
+
+The fitted line $y = 1.4 + 1.1t$ had $\lVert r \rVert^2 = 1.1$. Thus $R^2 = 1 - \dfrac{1.1}{13.2} \approx 0.917$: the linear model explains $91.7\%$ of the variation in $y$.
+</div>
+
+## 5. Applications
+
+- **Hooke's law in physics:** An engineer measures a spring's extension under different masses, fits a line $F = kx$ or $F = F_0 + kx$, and reads off the slope to obtain the spring stiffness $k$.
+- **Multiple regression in economics:** House prices are modeled by $y = x_0 + x_1 \cdot \text{area} + x_2 \cdot \text{rooms} + x_3 \cdot \text{distance to center}$. The design matrix has four columns, one row per house. Every statistics package (R, `statsmodels`, `scikit-learn`) solves exactly this least-squares problem, usually by QR factorization (Lesson 08-04).
+
+## 6. Exercises and Extensions
+
+**Tier 1 (Concept Check).** Which of the following models is *linear in the parameters* $a, b, c$? (i) $y = a + b\ln t + c\sqrt{t}$; (ii) $y = a \sin(bt + c)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Model (i) is linear in $a, b, c$ with basis functions $1, \ln t, \sqrt{t}$. Model (ii) is **not** linear in $b$ and $c$ because they appear inside the $\sin$ function.
+
+</details>
+
+**Tier 2 (Basic Computation).** Write the design matrix $A$ for fitting the periodic model $y = a + b\cos t + c\sin t$ at the four times $t = 0, \frac{\pi}{2}, \pi, \frac{3\pi}{2}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$$
+A = \begin{bmatrix} 1 & 1 & 0 \\ 1 & 0 & 1 \\ 1 & -1 & 0 \\ 1 & 0 & -1 \end{bmatrix}.
+$$
+
+</details>
+
+**Tier 3 (Applied).** A linear fit to 4 data points yields a residual sum of squares $\lVert y - \hat{y} \rVert^2 = 2.4$. Given $y = (2, 4, 6, 8)^T$, compute the coefficient of determination $R^2$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The mean is $\bar{y} = 5$, so $\lVert y - \bar{y}\mathbf{1} \rVert^2 = (-3)^2 + (-1)^2 + 1^2 + 3^2 = 20$. Therefore $R^2 = 1 - \frac{2.4}{20} = 0.88$.
+
+</details>
+
+**Tier 4 (Proof and Analysis).** Prove that for any linear regression model with an intercept column $\mathbf{1}$, the variance decomposition $\lVert y - \bar{y}\mathbf{1} \rVert^2 = \lVert \hat{y} - \bar{y}\mathbf{1} \rVert^2 + \lVert y - \hat{y} \rVert^2$ holds, and deduce that $0 \le R^2 \le 1$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Write $y - \bar{y}\mathbf{1} = (\hat{y} - \bar{y}\mathbf{1}) + (y - \hat{y})$. Since $\mathbf{1} \in \operatorname{Col} A$ and $\hat{y} \in \operatorname{Col} A$, the vector $\hat{y} - \bar{y}\mathbf{1}$ lies in $\operatorname{Col} A$, while the residual $y - \hat{y} \perp \operatorname{Col} A$. By Pythagoras, $\lVert y - \bar{y}\mathbf{1} \rVert^2 = \lVert \hat{y} - \bar{y}\mathbf{1} \rVert^2 + \lVert y - \hat{y} \rVert^2$. Since both terms are nonnegative, $0 \le \lVert y - \hat{y} \rVert^2 \le \lVert y - \bar{y}\mathbf{1} \rVert^2$, giving $0 \le R^2 \le 1$.
+
+</details>
+
+**Tier 5 (Extension and Challenge).** To guard against overfitting while keeping models flexible, practitioners use $k$-fold cross-validation or *adjusted $R^2$*, defined as $R^2_{\text{adj}} = 1 - \frac{\lVert r \rVert^2 / (m - n)}{\lVert y - \bar{y}\mathbf{1} \rVert^2 / (m - 1)}$. Explain why $R^2_{\text{adj}}$ can *decrease* when an unhelpful predictor is added, unlike ordinary $R^2$.
+
+---
+
+**Additional Practice.**
 
 **Exercise 1.** Write the design matrix for fitting $y = a + bt + ct^2$ to 5 points with $t = -2, -1, 0, 1, 2$.
 

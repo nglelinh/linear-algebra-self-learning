@@ -17,79 +17,23 @@ excerpt: "Toạ độ của một vectơ trong một cơ sở, ma trận chuyể
 - tính toạ độ $[v]_B$ của một vectơ trong cơ sở $B$;
 - lập ma trận chuyển cơ sở $P_{C \leftarrow B}$ và dùng nó để đổi toạ độ;
 - giải thích vì sao $P_{B \leftarrow C} = (P_{C \leftarrow B})^{-1}$;
-- áp dụng toạ độ cho không gian đa thức.
+- áp dụng toạ độ cho không gian đa thức và bài toán chuyển hệ quy chiếu.
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
-Điểm $v = (5, 1)$ trên mặt phẳng. Trong lưới chuẩn, ta đi 5 bước theo $e_1$ và 1 bước theo $e_2$. Giờ vẽ một lưới khác, với hai vectơ $b_1 = (1, 1)$ và $b_2 = (1, -1)$ (lưới xoay $45^\circ$ và giãn ra). Để tới cùng điểm $v$ theo lưới mới, ta giải $c_1 (1, 1) + c_2 (1, -1) = (5, 1)$: $c_1 + c_2 = 5$, $c_1 - c_2 = 1$, nên $c_1 = 3$, $c_2 = 2$. Điểm không đổi, chỉ có cách ghi địa chỉ thay đổi: $(5, 1)$ trong lưới chuẩn, $(3, 2)$ trong lưới mới.
+Xét điểm $v = (5, 1)$ trên mặt phẳng. Trong lưới chuẩn $\{e_1, e_2\}$, ta đi $5$ bước theo $e_1$ và $1$ bước theo $e_2$. Giờ vẽ một lưới mới tạo bởi hai vectơ $b_1 = (1, 1)$ và $b_2 = (1, -1)$ (xoay $45^\circ$ và giãn ra). Để tới đúng điểm $v$ trên lưới mới, ta giải $c_1 (1, 1) + c_2 (1, -1) = (5, 1)$: hệ $c_1 + c_2 = 5$, $c_1 - c_2 = 1$ cho $c_1 = 3$, $c_2 = 2$. Điểm $v$ hoàn toàn đứng yên; chỉ có "địa chỉ" của nó thay đổi từ $(5, 1)$ sang $(3, 2)$.
 
-## Toạ độ
+**Câu hỏi:** Làm thế nào biểu diễn phép chuyển đổi giữa hai hệ toạ độ bất kỳ $B$ và $C$ của một không gian $n$ chiều $V$ bằng một phép nhân ma trận duy nhất, và phép ánh xạ $v \mapsto [v]_B$ có giúp đưa mọi không gian $n$ chiều trừu tượng về $\mathbb{R}^n$ hay không?
 
-<div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Toạ độ).** Cho $B = \{b_1, \dots, b_n\}$ là một cơ sở có thứ tự của $V$. Với $v = c_1 b_1 + \dots + c_n b_n$ (biểu diễn duy nhất, Bài 5.3), vectơ
+## 2. Trực giác và Khám phá
 
-$$
-[v]_B = (c_1, \dots, c_n) \in \mathbb{R}^n
-$$
+Khi chọn một cơ sở có thứ tự $B = \{b_1, \dots, b_n\}$ cho $V$, mỗi vectơ $v \in V$ chỉ có duy nhất một bộ hệ số $(c_1, \dots, c_n) \in \mathbb{R}^n$ sao cho $v = c_1 b_1 + \dots + c_n b_n$. Bộ hệ số đó — gọi là **toạ độ** $[v]_B$ — biến mọi bài toán cộng, nhân số hay kiểm tra độc lập tuyến tính trong $V$ (dù $V$ là không gian đa thức hay ma trận) thành bài toán tương ứng trên các cột số trong $\mathbb{R}^n$.
 
-gọi là *toạ độ* của $v$ trong cơ sở $B$.
-</div>
+Khi đổi từ cơ sở $B$ sang cơ sở $C$, ta chỉ cần biết mỗi vectơ cơ sở cũ $b_j$ có toạ độ $[b_j]_C$ là gì trong cơ sở mới. Nhờ tính tuyến tính, toạ độ mới $[v]_C$ của mọi vectơ $v$ đơn giản là tổ hợp tuyến tính của các cột $[b_j]_C$ với trọng số $[v]_B$ — tức phép nhân ma trận $[v]_C = P_{C \leftarrow B} [v]_B$.
 
-Trong $\mathbb{R}^n$, gọi $B$ cũng là ma trận có các cột $b_1, \dots, b_n$. Khi đó $v = B[v]_B$, nên $[v]_B = B^{-1} v$. Ma trận $B$ khả nghịch vì các cột là cơ sở.
-
-<div class="textbook-theorem" markdown="1">
-**Định lý 1.** Ánh xạ $v \mapsto [v]_B$ bảo toàn phép toán: $[u + v]_B = [u]_B + [v]_B$ và $[cv]_B = c[v]_B$. Họ $v_1, \dots, v_k$ độc lập trong $V$ khi và chỉ khi $[v_1]_B, \dots, [v_k]_B$ độc lập trong $\mathbb{R}^n$.
-</div>
-
-<div class="textbook-proof" markdown="1">
-**Chứng minh.** Nếu $u = \sum a_i b_i$, $v = \sum c_i b_i$ thì $u + v = \sum (a_i + c_i) b_i$ và $cv = \sum (c c_i) b_i$; theo tính duy nhất, đó là toạ độ của $u + v$ và $cv$. Từ đó $\sum x_j v_j = 0 \iff \sum x_j [v_j]_B = [0]_B = 0$, nên hai họ có cùng các quan hệ tuyến tính.
-</div>
-
-Định lý 1 cho phép chuyển mọi câu hỏi về không gian $n$ chiều bất kỳ (đa thức, ma trận) về $\mathbb{R}^n$ và khử Gauss.
-
-## Ma trận chuyển cơ sở
-
-<div class="textbook-theorem" markdown="1">
-**Định lý 2 (Đổi cơ sở).** Cho hai cơ sở $B = \{b_1, \dots, b_n\}$ và $C$ của $V$. Đặt
-
-$$
-P_{C \leftarrow B} = \big[\, [b_1]_C \ \ [b_2]_C \ \ \cdots \ \ [b_n]_C \,\big] .
-$$
-
-Khi đó $[v]_C = P_{C \leftarrow B}\, [v]_B$ với mọi $v$. Ma trận $P_{C \leftarrow B}$ khả nghịch và $(P_{C \leftarrow B})^{-1} = P_{B \leftarrow C}$.
-</div>
-
-<div class="textbook-proof" markdown="1">
-**Chứng minh.** Nếu $[v]_B = (c_1, \dots, c_n)$ thì $v = \sum c_i b_i$, nên theo Định lý 1, $[v]_C = \sum c_i [b_i]_C = P_{C \leftarrow B} [v]_B$. Áp dụng hai lần: $[v]_B = P_{B \leftarrow C} P_{C \leftarrow B} [v]_B$ với mọi $v$, và $[v]_B$ chạy khắp $\mathbb{R}^n$, nên $P_{B \leftarrow C} P_{C \leftarrow B} = I$.
-</div>
-
-Trong $\mathbb{R}^n$: $v = B[v]_B = C[v]_C$, nên $P_{C \leftarrow B} = C^{-1} B$. Cách nhớ: cột của ma trận chuyển là *vectơ cơ sở cũ viết trong cơ sở mới*.
-
-<div class="textbook-example" markdown="1">
-**Ví dụ 1.** $B = \{(1, 1), (1, -1)\}$, $C = \{(1, 0), (1, 1)\}$. Viết các vectơ của $B$ theo $C$: $(1, 1) = 0 \cdot (1, 0) + 1 \cdot (1, 1)$ và $(1, -1) = 2(1, 0) - 1(1, 1)$. Vậy
-
-$$
-P_{C \leftarrow B} = \begin{bmatrix} 0 & 2 \\ 1 & -1 \end{bmatrix} .
-$$
-
-Với $v = (5, 1)$, $[v]_B = (3, 2)$ nên $[v]_C = (0 \cdot 3 + 2 \cdot 2,\ 3 - 2) = (4, 1)$. Kiểm tra: $4(1, 0) + 1(1, 1) = (5, 1)$. Chiều ngược lại: $P_{B \leftarrow C} = \begin{bmatrix} 1/2 & 1 \\ 1/2 & 0 \end{bmatrix}$, và nhân với $(4, 1)$ cho lại $(3, 2)$.
-</div>
-
-<div class="textbook-example" markdown="1">
-**Ví dụ 2 (cơ sở trực chuẩn).** $u_1 = \tfrac{1}{\sqrt2}(1, 1)$, $u_2 = \tfrac{1}{\sqrt2}(-1, 1)$ là cơ sở chuẩn xoay $45^\circ$. Ma trận $Q = [u_1\ u_2]$ có $Q^{-1} = Q^T$ (Bài 4.5, Ví dụ 2), nên $[v]_U = Q^T v = (u_1 \cdot v, u_2 \cdot v)$: toạ độ chỉ là các tích vô hướng. Với $v = (2, 0)$: $[v]_U = (\sqrt2, -\sqrt2)$.
-</div>
-
-<div class="textbook-example" markdown="1">
-**Ví dụ 3 (đa thức).** Trong $P_2$, tìm toạ độ của $p(x) = 3 + 2x + x^2$ theo cơ sở $\{1,\ x - 1,\ (x - 1)^2\}$. Khai triển Taylor tại $x = 1$: $p(1) = 6$, $p'(1) = 4$, $p''(1)/2 = 1$, nên $p = 6 + 4(x - 1) + (x - 1)^2$ và toạ độ là $(6, 4, 1)$. Kiểm tra: $6 + 4x - 4 + x^2 - 2x + 1 = 3 + 2x + x^2$.
-</div>
-
-## Ứng dụng: hệ toạ độ trong robot và đồ hoạ
-
-Một cánh tay robot có nhiều khớp, mỗi khớp mang một hệ toạ độ riêng. Camera thấy vật ở toạ độ $[v]_{\text{camera}}$; để điều khiển tay gắp, bộ điều khiển cần $[v]_{\text{đế}}$ và nhân với ma trận chuyển cơ sở (kèm một phép tịnh tiến). Trong đồ hoạ 3D, mỗi vật có "toạ độ địa phương"; các ma trận model, view chuyển chúng lần lượt sang toạ độ thế giới và toạ độ camera. Trong xử lý ảnh, đổi từ RGB sang YCbCr (độ sáng và hai thành phần màu) là một phép đổi cơ sở trong $\mathbb{R}^3$, giúp nén ảnh JPEG bỏ bớt thông tin màu mà mắt ít nhận ra.
-
-## Minh hoạ
+### Minh hoạ tương tác
 
 {% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=coords" title="Minh hoạ: toạ độ và đổi cơ sở trong ℝ²" description="Kéo b₁ = a, b₂ = b và điểm w; đọc toạ độ chính tắc và toạ độ theo cơ sở mới." height="640px" %}
 
@@ -97,7 +41,127 @@ Một cánh tay robot có nhiều khớp, mỗi khớp mang một hệ toạ đ�
 
 {% include reel.html src="change-of-basis.mp4" caption="Điểm x đứng yên; theo e₁, e₂ nó là (3; 3), theo b₁, b₂ nó là (2; 1). Kéo vectơ cơ sở thì toạ độ đổi theo, còn x = B [x]_B và [x]_B = B⁻¹ x. Bản im lặng." %}
 
-## Bài tập
+## 3. Định nghĩa và Kết quả chính
+
+<div class="textbook-definition" markdown="1">
+**Định nghĩa 1 (Toạ độ).** Cho $B = \{b_1, \dots, b_n\}$ là một cơ sở có thứ tự của $V$. Với $v = c_1 b_1 + \dots + c_n b_n$ (biểu diễn duy nhất theo Bài 5.3), vectơ
+
+$$
+[v]_B = (c_1, \dots, c_n) \in \mathbb{R}^n
+$$
+
+gọi là *vectơ toạ độ* của $v$ trong cơ sở $B$.
+</div>
+
+Trong $\mathbb{R}^n$, gọi $B$ cũng là ma trận có các cột $b_1, \dots, b_n$. Khi đó $v = B[v]_B$, nên $[v]_B = B^{-1} v$. Ma trận $B$ khả nghịch vì các cột của nó lập thành một cơ sở.
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 1 (Bảo toàn cấu trúc tuyến tính).** Ánh xạ $v \mapsto [v]_B$ bảo toàn các phép toán vectơ:
+
+$$
+[u + v]_B = [u]_B + [v]_B, \qquad [cv]_B = c[v]_B.
+$$
+
+Họ $v_1, \dots, v_k$ độc lập tuyến tính trong $V$ khi và chỉ khi $[v_1]_B, \dots, [v_k]_B$ độc lập tuyến tính trong $\mathbb{R}^n$.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Nếu $u = \sum a_i b_i$ và $v = \sum c_i b_i$ thì $u + v = \sum (a_i + c_i) b_i$ và $cv = \sum (c c_i) b_i$; theo tính duy nhất của biểu diễn, đó chính là $[u + v]_B$ và $[cv]_B$. Từ đó $\sum x_j v_j = 0 \iff \sum x_j [v_j]_B = [0]_B = 0$, nên hai họ có cùng các quan hệ tuyến tính.
+</div>
+
+Định lý 1 cho phép chuyển mọi câu hỏi về không gian $n$ chiều bất kỳ (đa thức, ma trận) về $\mathbb{R}^n$ và dùng khử Gauss.
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 2 (Ma trận chuyển cơ sở).** Cho hai cơ sở $B = \{b_1, \dots, b_n\}$ và $C$ của $V$. Đặt
+
+$$
+P_{C \leftarrow B} = \big[\, [b_1]_C \ \ [b_2]_C \ \ \cdots \ \ [b_n]_C \,\big] .
+$$
+
+Khi đó $[v]_C = P_{C \leftarrow B}\, [v]_B$ với mọi $v \in V$. Ma trận $P_{C \leftarrow B}$ khả nghịch và $(P_{C \leftarrow B})^{-1} = P_{B \leftarrow C}$.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Nếu $[v]_B = (c_1, \dots, c_n)$ thì $v = \sum c_i b_i$, nên theo Định lý 1, $[v]_C = \sum c_i [b_i]_C = P_{C \leftarrow B} [v]_B$. Áp dụng công thức này hai lần liên tiếp: $[v]_B = P_{B \leftarrow C} P_{C \leftarrow B} [v]_B$ với mọi $v \in V$. Vì $[v]_B$ chạy khắp $\mathbb{R}^n$, ta có $P_{B \leftarrow C} P_{C \leftarrow B} = I_n$ (và tương tự theo chiều ngược lại).
+</div>
+
+Trong $\mathbb{R}^n$: $v = B[v]_B = C[v]_C$, nên $P_{C \leftarrow B} = C^{-1} B$. Quy tắc dễ nhớ: các cột của $P_{C \leftarrow B}$ là *vectơ cơ sở cũ $B$ viết theo cơ sở mới $C$*.
+
+## 4. Ví dụ minh họa và Tính toán
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 1 (Đổi cơ sở trong $\mathbb{R}^2$).** Cho $B = \{(1, 1), (1, -1)\}$ và $C = \{(1, 0), (1, 1)\}$. Viết các vectơ của $B$ theo $C$: $(1, 1) = 0 \cdot (1, 0) + 1 \cdot (1, 1)$ và $(1, -1) = 2(1, 0) - 1(1, 1)$. Vậy
+
+$$
+P_{C \leftarrow B} = \begin{bmatrix} 0 & 2 \\ 1 & -1 \end{bmatrix} .
+$$
+
+Với $v = (5, 1)$, ta biết $[v]_B = (3, 2)$ nên $[v]_C = (0 \cdot 3 + 2 \cdot 2,\ 3 - 2) = (4, 1)$. Kiểm tra: $4(1, 0) + 1(1, 1) = (5, 1)$. Chiều ngược lại: $P_{B \leftarrow C} = \begin{bmatrix} 1/2 & 1 \\ 1/2 & 0 \end{bmatrix}$, nhân với $(4, 1)$ cho lại $(3, 2)$.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 2 (Cơ sở trực chuẩn).** Hai vectơ $u_1 = \tfrac{1}{\sqrt2}(1, 1)$, $u_2 = \tfrac{1}{\sqrt2}(-1, 1)$ lập thành cơ sở chuẩn xoay $45^\circ$. Ma trận $Q = [u_1\ u_2]$ có $Q^{-1} = Q^T$ (Bài 4.5, Ví dụ 2), nên $[v]_U = Q^T v = (u_1 \cdot v, u_2 \cdot v)$: toạ độ lúc này chỉ là các tích vô hướng. Với $v = (2, 0)$ ta được $[v]_U = (\sqrt2, -\sqrt2)$.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 3 (Toạ độ trong không gian đa thức).** Trong $P_2$, tìm toạ độ của $p(x) = 3 + 2x + x^2$ theo cơ sở $\{1,\ x - 1,\ (x - 1)^2\}$. Khai triển Taylor tại $x = 1$: $p(1) = 6$, $p'(1) = 4$, $p''(1)/2 = 1$, nên $p = 6 + 4(x - 1) + (x - 1)^2$ và toạ độ là $(6, 4, 1)$. Kiểm tra: $6 + 4x - 4 + x^2 - 2x + 1 = 3 + 2x + x^2$.
+</div>
+
+## 5. Ứng dụng
+
+Trong kỹ thuật robot và đồ hoạ máy tính, phép đổi cơ sở xuất hiện liên tục:
+
+- **Cánh tay robot:** Mỗi khớp của robot mang một hệ toạ độ riêng. Camera phát hiện vật thể ở toạ độ $[v]_{\text{camera}}$; để điều khiển tay gắp, bộ điều khiển phải nhân với ma trận chuyển cơ sở (kèm một phép tịnh tiến) để đổi sang $[v]_{\text{đế}}$.
+- **Đồ hoạ 3D và xử lý ảnh:** Trong đồ hoạ 3D, mỗi vật có "toạ độ địa phương"; các ma trận `model` và `view` chuyển chúng lần lượt sang toạ độ thế giới và toạ độ camera. Trong nén ảnh JPEG, chuyển đổi không gian màu từ RGB sang YCbCr (độ sáng và hai thành phần màu) thực chất là một phép đổi cơ sở trong $\mathbb{R}^3$, giúp tách riêng thông tin màu mà mắt người ít nhạy cảm để nén mạnh hơn.
+
+## 6. Bài tập và mở rộng
+
+### Hệ thống bài tập 5 tầng
+
+**Tầng 1 — Nhận diện & Kiểm tra nhanh.** Nếu $E$ là cơ sở chính tắc của $\mathbb{R}^n$ và $B = \{b_1, \dots, b_n\}$ là một cơ sở khác, các cột của ma trận chuyển $P_{E \leftarrow B}$ là gì?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vì toạ độ của mỗi vectơ $b_j$ trong cơ sở chính tắc $E$ chính là bản thân vectơ cột $b_j$, nên các cột của $P_{E \leftarrow B}$ chính là $b_1, \dots, b_n$ (tức $P_{E \leftarrow B} = B$).
+
+</details>
+
+**Tầng 2 — Tính toán & Kỹ thuật cơ bản.** Trong $\mathbb{R}^2$, cho $B = \{(1, 2), (2, 3)\}$ và $C = \{(1, 0), (1, 1)\}$. Tìm ma trận chuyển cơ sở $P_{C \leftarrow B}$ và tính $[v]_C$ biết $[v]_B = (2, -1)$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Viết $B$ theo $C$:
+- $(1, 2) = -1(1, 0) + 2(1, 1) \implies [(1, 2)]_C = (-1, 2)$.
+- $(2, 3) = -1(1, 0) + 3(1, 1) \implies [(2, 3)]_C = (-1, 3)$.
+Vậy $P_{C \leftarrow B} = \begin{bmatrix} -1 & -1 \\ 2 & 3 \end{bmatrix}$. Khi $[v]_B = (2, -1)$, ta có $[v]_C = P_{C \leftarrow B} \begin{bmatrix} 2 \\ -1 \end{bmatrix} = \begin{bmatrix} -1 \\ 1 \end{bmatrix}$.
+
+</details>
+
+**Tầng 3 — Phân tích & Liên kết khái niệm.** Trong $P_2$, xét ba đa thức $p_1(x) = 1 + x$, $p_2(x) = x + x^2$, $p_3(x) = 1 + 2x + x^2$. Dùng Định lý 1 để chuyển bài toán về $\mathbb{R}^3$ và kiểm tra xem $\{p_1, p_2, p_3\}$ có lập thành một cơ sở của $P_2$ hay không.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Trong cơ sở chuẩn $E = \{1, x, x^2\}$ của $P_2$, ba đa thức có vectơ toạ độ lần lượt là $[p_1]_E = (1, 1, 0)$, $[p_2]_E = (0, 1, 1)$, $[p_3]_E = (1, 2, 1)$. Nhận thấy $[p_1]_E + [p_2]_E = (1, 2, 1) = [p_3]_E$, nên ba vectơ toạ độ phụ thuộc tuyến tính trong $\mathbb{R}^3$. Theo Định lý 1, $\{p_1, p_2, p_3\}$ phụ thuộc tuyến tính trong $P_2$ và không phải là cơ sở.
+
+</details>
+
+**Tầng 4 — Chứng minh & Lập luận chặt chẽ.** Cho $B$ là một cơ sở của không gian vectơ $n$ chiều $V$, và $W$ là một không gian con của $V$. Chứng minh rằng ảnh của $W$ qua ánh xạ toạ độ, tức $[W]_B = \{[w]_B : w \in W\}$, là một không gian con của $\mathbb{R}^n$ có cùng số chiều với $W$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Do $[0]_B = 0 \in [W]_B$ và theo Định lý 1, $a[u]_B + b[v]_B = [au + bv]_B \in [W]_B$ với mọi $u, v \in W$, nên $[W]_B$ là không gian con của $\mathbb{R}^n$. Hơn nữa, nếu $\{w_1, \dots, w_k\}$ là một cơ sở của $W$ thì theo Định lý 1, $\{[w_1]_B, \dots, [w_k]_B\}$ độc lập tuyến tính trong $\mathbb{R}^n$ và sinh ra $[W]_B$ (vì mọi $w = \sum c_i w_i$ có $[w]_B = \sum c_i [w_i]_B$). Do đó $\dim [W]_B = k = \dim W$.
+
+</details>
+
+**Tầng 5 — Khám phá & Mở rộng (Tự nghiên cứu).** Trong $\mathbb{R}^3$, xét phép biến đổi tuyến tính $T$ quay mọi vectơ quanh trục $z$ một góc $\theta$. Nếu ta đổi từ cơ sở chính tắc $E$ sang một cơ sở trực chuẩn mới $B = \{b_1, b_2, b_3\}$ trong đó $b_1, b_2$ nằm trên mặt phẳng $xy$ và $b_3 = e_3$, ma trận biểu diễn của $T$ thay đổi như thế nào theo công thức $P_{B \leftarrow E} A P_{E \leftarrow B}$? Điều gì xảy ra nếu $b_3$ không còn trùng $e_3$?
+
+---
+
+**Luyện tập thêm.**
 
 **Bài tập 1 (cơ bản).** Tìm $[v]_B$ với $v = (7, 4)$, $B = \{(2, 1), (1, 1)\}$.
 
@@ -202,7 +266,7 @@ Với mọi $v \in V$, $[v]_B = P_{B \leftarrow C} [v]_C = P_{B \leftarrow C} P_
 
 <div class="content-box summary-box textbook-block" markdown="1">
 - $[v]_B$: các hệ số khi viết $v$ theo cơ sở $B$; trong $\mathbb{R}^n$, $[v]_B = B^{-1} v$.
-- $P_{C \leftarrow B}$ có cột là $[b_i]_C$; $[v]_C = P_{C \leftarrow B} [v]_B$; trong $\mathbb{R}^n$, $P_{C \leftarrow B} = C^{-1} B$.
-- $P_{B \leftarrow C} = (P_{C \leftarrow B})^{-1}$; ma trận chuyển ghép được theo chuỗi.
-- Toạ độ đưa mọi không gian $n$ chiều về $\mathbb{R}^n$.
+- $P_{C \leftarrow B}$ có cột là $[b_i]_C$, thoả $[v]_C = P_{C \leftarrow B} [v]_B$; trong $\mathbb{R}^n$, $P_{C \leftarrow B} = C^{-1} B$.
+- $P_{B \leftarrow C} = (P_{C \leftarrow B})^{-1}$ và ma trận chuyển ghép được theo chuỗi: $P_{D \leftarrow B} = P_{D \leftarrow C} P_{C \leftarrow B}$.
+- Ánh xạ toạ độ bảo toàn phép cộng, nhân số và độc lập tuyến tính, đưa mọi không gian $n$ chiều về $\mathbb{R}^n$.
 </div>

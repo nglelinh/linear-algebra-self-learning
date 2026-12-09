@@ -20,17 +20,33 @@ excerpt: "Eigenvalues are the roots of det(A − λI) = 0; their sum is the trac
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
-In Lesson 09-01 we were *given* eigenvectors and checked them. But for $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$, how do we *find* them? Theorem 1 of Lesson 09-01 turns the geometric question into an equation: $\lambda$ is an eigenvalue exactly when $\det(A - \lambda I) = 0$. Here
+In Lesson 09-01 we were *given* eigenvectors and checked them. For a general matrix like $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$, we cannot guess directions in $\mathbb{R}^2$ by trial and error.
+
+**Question:** How do we turn the geometric problem of "finding unrotated directions" into a systematic algebraic equation?
+
+Theorem 1 of Lesson 09-01 gives the key: $\lambda$ is an eigenvalue exactly when $\det(A - \lambda I) = 0$. Here
 
 $$
 \det\begin{bmatrix} 4 - \lambda & 1 \\ 2 & 3 - \lambda \end{bmatrix} = (4 - \lambda)(3 - \lambda) - 2 = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2).
 $$
 
-The eigenvalues are $5$ and $2$. One quadratic equation replaces searching through every direction in the plane.
+The eigenvalues immediately appear as $5$ and $2$. A single quadratic equation replaces searching through every direction in the plane.
 
-## The characteristic polynomial
+## 2. Intuition and Exploration
+
+### From singularity to a degree-$n$ polynomial
+
+As the parameter $\lambda$ varies, the matrix $A - \lambda I$ varies continuously, and $\det(A - \lambda I)$ is a degree-$n$ polynomial in $\lambda$. For almost all values of $\lambda$, $\det(A - \lambda I) \ne 0$, so $(A - \lambda I)v = 0$ has only the trivial solution $v = 0$. Precisely at the zeros of this polynomial ($\det(A - \lambda I) = 0$), the null space $\operatorname{Null}(A - \lambda I)$ suddenly jumps from $\{0\}$ to at least a line—those are the eigendirections.
+
+For a $2 \times 2$ matrix, the characteristic polynomial depends only on two familiar invariants: the **trace** ($\operatorname{tr} A$, sum of diagonal entries) and the **determinant** ($\det A$).
+
+### Interactive: The characteristic polynomial
+
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=gen&lang=en" title="Interactive: the characteristic polynomial" description="Pick sample matrices; the trace and determinant give the characteristic polynomial and the eigenvalues." height="660px" %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-definition" markdown="1">
 **Definition 1 (Characteristic polynomial).** The *characteristic polynomial* of an $n \times n$ matrix $A$ is
@@ -49,16 +65,12 @@ Expanding the determinant, each term is a product of $n$ entries, each of the fo
 1. Compute $p_A(\lambda) = \det(A - \lambda I)$ and solve $p_A(\lambda) = 0$.
 2. For each eigenvalue $\lambda$, solve the homogeneous system $(A - \lambda I)v = 0$ by elimination.
 
-<div class="textbook-example" markdown="1">
-**Example 1 (continuing the motivating example).** For $\lambda = 5$: $A - 5I = \begin{bmatrix} -1 & 1 \\ 2 & -2 \end{bmatrix}$, the second row is $-2$ times the first, and the solutions satisfy $v_1 = v_2$: eigenvector $(1, 1)$. For $\lambda = 2$: $A - 2I = \begin{bmatrix} 2 & 1 \\ 2 & 1 \end{bmatrix}$, solutions $2v_1 + v_2 = 0$: eigenvector $(1, -2)$. Check: $A(1, -2) = (2, -4) = 2(1, -2)$.
+<div class="content-box insight-box textbook-block" markdown="1">
+**Sanity check.** In step 2, the matrix $A - \lambda I$ *must* be singular. If elimination gives only $v = 0$, the eigenvalue in step 1 was computed wrongly.
 </div>
 
-Remark: in step 2, the matrix $A - \lambda I$ *must* be singular. If elimination gives only $v = 0$, the eigenvalue was computed wrongly.
-
-## Trace and determinant
-
 <div class="textbook-theorem" markdown="1">
-**Theorem 1.** If $\lambda_1, \dots, \lambda_n$ are the (complex, with multiplicity) eigenvalues of $A$, then
+**Theorem 1 (Trace and determinant).** If $\lambda_1, \dots, \lambda_n$ are the (complex, with multiplicity) eigenvalues of $A$, then
 
 $$
 \lambda_1 + \dots + \lambda_n = \operatorname{tr} A = a_{11} + \dots + a_{nn}, \qquad \lambda_1 \lambda_2 \cdots \lambda_n = \det A.
@@ -71,21 +83,83 @@ For a $2 \times 2$ matrix: $p_A(\lambda) = \lambda^2 - (\operatorname{tr} A)\lam
 **Proof (sketch).** Write $p_A(\lambda) = (\lambda_1 - \lambda)\cdots(\lambda_n - \lambda)$. Setting $\lambda = 0$: $\det A = p_A(0) = \lambda_1 \cdots \lambda_n$. The coefficient of $\lambda^{n-1}$ on the right is $(-1)^{n-1}\sum \lambda_i$. In the expansion of $\det(A - \lambda I)$, only the diagonal product $\prod(a_{ii} - \lambda)$ contributes to $\lambda^{n-1}$ (every other term misses at least two diagonal entries), with coefficient $(-1)^{n-1}\sum a_{ii}$.
 </div>
 
-Check on Example 1: $5 + 2 = 7 = 4 + 3$ and $5 \cdot 2 = 10 = 12 - 2$. Consequence: $A$ is invertible exactly when $0$ is not an eigenvalue.
+Immediate consequence: $A$ is invertible if and only if $0$ is not an eigenvalue of $A$.
+
+## 4. Worked Examples and Computation
 
 <div class="textbook-example" markdown="1">
-**Example 2 (a $3 \times 3$ matrix).** Let $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$. Instead of expanding, observe that $A = I + J$ where $J$ is the all-ones matrix. Then $J(1,1,1) = 3(1,1,1)$, and $J$ has rank 1, so $Jv = 0$ for every $v$ in the plane $v_1 + v_2 + v_3 = 0$. So the eigenvalues of $A$ are $1 + 3 = 4$ (vector $(1,1,1)$) and $1 + 0 = 1$ (the two-dimensional plane $v_1 + v_2 + v_3 = 0$). The characteristic polynomial is $p_A(\lambda) = -(\lambda - 4)(\lambda - 1)^2$. Check: $4 + 1 + 1 = 6 = \operatorname{tr} A$ and $4 \cdot 1 \cdot 1 = 4 = \det A$.
+**Example 1 (Continuing the opening problem).** For $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$, we found $\lambda = 5$ and $\lambda = 2$.
+- For $\lambda = 5$: $A - 5I = \begin{bmatrix} -1 & 1 \\ 2 & -2 \end{bmatrix}$, the second row is $-2$ times the first, and the solutions satisfy $v_1 = v_2$: eigenvector $(1, 1)$.
+- For $\lambda = 2$: $A - 2I = \begin{bmatrix} 2 & 1 \\ 2 & 1 \end{bmatrix}$, solutions $2v_1 + v_2 = 0$: eigenvector $(1, -2)$. Check: $A(1, -2) = (2, -4) = 2(1, -2)$.
+
+Trace and determinant check: $5 + 2 = 7 = 4 + 3 = \operatorname{tr} A$ and $5 \cdot 2 = 10 = 12 - 2 = \det A$.
 </div>
 
-## Application: vibration frequencies
+<div class="textbook-example" markdown="1">
+**Example 2 (A structured $3 \times 3$ matrix).** Let $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$. Instead of expanding the $3 \times 3$ determinant, observe that $A = I + J$ where $J$ is the all-ones matrix. Then $J(1,1,1) = 3(1,1,1)$, and $J$ has rank 1, so $Jv = 0$ for every $v$ in the plane $v_1 + v_2 + v_3 = 0$. Hence the eigenvalues of $A$ are $1 + 3 = 4$ (eigenvector $(1,1,1)$) and $1 + 0 = 1$ (the two-dimensional plane $v_1 + v_2 + v_3 = 0$). The characteristic polynomial is $p_A(\lambda) = -(\lambda - 4)(\lambda - 1)^2$. Check: $4 + 1 + 1 = 6 = \operatorname{tr} A$ and $4 \cdot 1 \cdot 1 = 4 = \det A$.
+</div>
 
-Two masses connected to each other and to two walls by three identical springs vibrate according to $x'' = -Kx$ with $K = \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}$ (in suitable units). Looking for solutions $x = v\cos(\omega t)$ leads to $Kv = \omega^2 v$: squared frequencies are eigenvalues of $K$. The characteristic polynomial $\lambda^2 - 4\lambda + 3$ gives $\lambda = 1$ and $3$: two *normal modes*, one with the masses moving together ($v = (1, 1)$, $\omega = 1$) and one with them moving opposite ($v = (1, -1)$, $\omega = \sqrt{3}$). Engineers compute such eigenvalues so that bridges and buildings do not resonate with wind or earthquakes.
+## 5. Applications
 
-## Interactive (Minh hoạ)
+**Vibration frequencies.** Two masses connected to each other and to two walls by three identical springs vibrate according to $x'' = -Kx$ with $K = \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}$ (in suitable units). Looking for solutions $x = v\cos(\omega t)$ leads to $Kv = \omega^2 v$: squared frequencies are eigenvalues of $K$. The characteristic polynomial $\lambda^2 - 4\lambda + 3$ gives $\lambda = 1$ and $3$: two *normal modes*, one with the masses moving together ($v = (1, 1)$, $\omega = 1$) and one with them moving opposite ($v = (1, -1)$, $\omega = \sqrt{3}$). Engineers compute such eigenvalues so that bridges and buildings do not resonate with wind or earthquakes.
 
-{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=gen&lang=en" title="Interactive: the characteristic polynomial" description="Pick sample matrices; the trace and determinant give the characteristic polynomial and the eigenvalues." height="660px" %}
+## 6. Exercises and Extensions
 
-## Exercises
+### Tier 1: Computational
+
+1. Form the characteristic polynomial, find the eigenvalues, and find one eigenvector per eigenvalue for $A = \begin{bmatrix} 5 & -2 \\ -2 & 2 \end{bmatrix}$.
+2. A $2 \times 2$ matrix $B$ has $\operatorname{tr}(B) = -1$ and $\det(B) = -6$. Write down its characteristic polynomial and find both eigenvalues.
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 1)</summary>
+
+1. $p_A(\lambda) = \lambda^2 - 7\lambda + 6 = (\lambda - 6)(\lambda - 1)$, so $\lambda_1 = 6, \lambda_2 = 1$. For $\lambda = 6$: $A - 6I = \begin{bmatrix} -1 & -2 \\ -2 & -4 \end{bmatrix}$, eigenvector $(2, -1)$. For $\lambda = 1$: $A - I = \begin{bmatrix} 4 & -2 \\ -2 & 1 \end{bmatrix}$, eigenvector $(1, 2)$.
+2. $p_B(\lambda) = \lambda^2 + \lambda - 6 = (\lambda + 3)(\lambda - 2)$, so the eigenvalues are $-3$ and $2$.
+
+</details>
+
+### Tier 2: Conceptual
+
+3. Why must every $3 \times 3$ matrix with real entries have at least one real eigenvalue?
+4. If you know that a $3 \times 3$ matrix $A$ satisfies $\det A = 0$, which value is guaranteed to be an eigenvalue of $A$?
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 2)</summary>
+
+3. The characteristic polynomial $p_A(\lambda)$ has degree $3$ with real coefficients. Every odd-degree real polynomial has at least one real root because $\lim_{\lambda \to -\infty} p_A(\lambda)$ and $\lim_{\lambda \to +\infty} p_A(\lambda)$ have opposite signs.
+4. Since $\det A = \lambda_1 \lambda_2 \lambda_3 = 0$, at least one eigenvalue must be $0$ (equivalently, $A - 0I = A$ is singular).
+
+</details>
+
+### Tier 3: Analytical & Proofs
+
+5. Prove that for any square matrix $A$ and any real number $c$, the characteristic polynomial of $A + cI$ satisfies $p_{A + cI}(\lambda) = p_A(\lambda - c)$, and deduce that the eigenvalues of $A + cI$ are $\lambda_i + c$.
+6. Let $A$ be a $2 \times 2$ matrix with trace $0$ and determinant $-1$. Prove that $A^2 = I$.
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 3)</summary>
+
+5. $p_{A + cI}(\lambda) = \det((A + cI) - \lambda I) = \det(A - (\lambda - c)I) = p_A(\lambda - c)$. Hence $\lambda$ is a root of $p_{A + cI}$ if and only if $\lambda - c$ is an eigenvalue of $A$.
+6. By Theorem 1, $p_A(\lambda) = \lambda^2 - 0 \cdot \lambda - 1 = \lambda^2 - 1 = (\lambda - 1)(\lambda + 1)$, so $A$ has two distinct eigenvalues $1$ and $-1$ with linearly independent eigenvectors $v_1, v_2$. Since $A^2 v_1 = 1^2 v_1 = v_1$ and $A^2 v_2 = (-1)^2 v_2 = v_2$ on a basis of $\mathbb{R}^2$, we conclude $A^2 = I$.
+
+</details>
+
+### Tier 4: Comparative & Critical Thinking
+
+7. A student attempts to find the eigenvalues of $A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ by mistakenly solving $\det(A + \lambda I) = 0$ instead of $\det(A - \lambda I) = 0$, obtaining $\lambda = -3, -1$. How is this mistake related to the true eigenvalues of $A$, and how does a quick trace check immediately catch the sign error?
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 4)</summary>
+
+Solving $\det(A + \lambda I) = \det(A - (-\lambda)I) = 0$ actually finds the **negatives** of the eigenvalues (the eigenvalues of $-A$). Checking the trace catches the error immediately: $\operatorname{tr} A = 2 + 2 = 4$, whereas the sum of the mistaken roots is $(-3) + (-1) = -4 \ne 4$.
+
+</details>
+
+### Tier 5: Exploratory
+
+8. Consider the family of matrices $A_t = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ t & 0 & 0 \end{bmatrix}$ depending on a parameter $t \in \mathbb{R}$. Compute $p_{A_t}(\lambda)$ and investigate for which values of $t$ the matrix $A_t$ has three distinct real eigenvalues, one real and two complex conjugate eigenvalues, or only $0$ as an eigenvalue.
+
+**Additional Practice.**
 
 **Exercise 1.** Find the eigenvalues and eigenvectors of $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$.
 

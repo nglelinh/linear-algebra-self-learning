@@ -21,11 +21,33 @@ excerpt: "Each elementary row operation is left multiplication by an elementary 
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
 A structural engineer must compute the deflection of the same steel frame under 50 different load cases. Each case is a system $Ax = b_k$ with the same matrix $A$ (the stiffness of the frame) and different right-hand sides $b_k$. Running Gaussian elimination 50 times is wasteful: the expensive part ($\approx n^3/3$ multiplications) depends only on $A$. We want to eliminate $A$ once, *record* the steps, and then apply them to each $b_k$ at a cost of only about $n^2$. That record is the factorization $A = LU$.
 
-## Elementary matrices
+**Question:** How can each elementary row operation be represented as matrix multiplication, why does the entire Gaussian elimination process condense into $A = LU$ (or $PA = LU$), and why is solving via $L$ and $U$ dramatically faster than re-eliminating from scratch?
+
+## 2. Intuition and Exploration
+
+By the row view from Lesson 3.2, row $i$ of $EA$ is a linear combination of the rows of $A$ with coefficients from row $i$ of $E$. Therefore, to perform an elementary row operation on $A$, we simply apply that operation to the identity matrix $I$ to obtain an *elementary matrix* $E$, and multiply $A$ on the left by $E$.
+
+When Gaussian elimination needs no row swaps, each elimination step multiplies on the left by $E_{ij}(-\ell_{ij})$ (subtracting $\ell_{ij}$ times row $j$ from row $i$ below it). Chaining these operations turns $A$ into an upper triangular echelon matrix $U$:
+
+$$
+E_k \cdots E_1 A = U \implies A = (E_1^{-1} \cdots E_k^{-1}) U = L U.
+$$
+
+Remarkably, when we multiply the inverses $E_{ij}(+\ell_{ij})$ in the exact column-by-column elimination order, the multipliers $\ell_{ij}$ do not mix with one another—they drop cleanly into position $(i, j)$ below the diagonal of $L$. Thus $L$ is literally a "logbook" of the elimination!
+
+### Interactive Exploration
+
+{% include interactive-frame.html path="interactives/chapter03/phan_ra_lu.html?lang=en" title="Interactive: LU factorization step by step" description="Each elimination step writes its multiplier into L; at the end L·U = A is checked." height="560px" %}
+
+### Short Video: LU factorization: eliminate once, reuse many times
+
+{% include reel.html src="lu-factorization.mp4" caption="Gaussian elimination stores its multipliers in L, A·x = b is solved by two substitutions, and why LU is about 43 times faster than re-eliminating for 50 right-hand sides." %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-definition" markdown="1">
 **Definition 1 (Elementary matrix).** An *elementary matrix* is a matrix obtained from $I_n$ by exactly one elementary row operation.
@@ -39,7 +61,7 @@ P_{23} = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix} \ (R_
 $$
 
 <div class="textbook-theorem" markdown="1">
-**Theorem 1.** If $E$ is obtained from $I$ by an elementary row operation, then for every matrix $A$ with $n$ rows, $EA$ is obtained from $A$ by that same operation. Every elementary matrix is invertible, and its inverse is the elementary matrix of the inverse operation.
+**Theorem 1 (Action and invertibility of elementary matrices).** If $E$ is obtained from $I$ by an elementary row operation, then for every matrix $A$ with $n$ rows, $EA$ is obtained from $A$ by that same operation. Every elementary matrix is invertible, and its inverse is the elementary matrix of the inverse operation.
 </div>
 
 <div class="textbook-proof" markdown="1">
@@ -48,26 +70,35 @@ $$
 
 For example, $E_{21}(-2)^{-1} = E_{21}(2)$: after subtracting twice row 1, undo by adding twice row 1 back.
 
-## The LU factorization
-
-When Gaussian elimination *needs no row swaps*, it uses only operations $R_i \to R_i - \ell_{ij} R_j$ with $i > j$. Each is left multiplication by $E_{ij}(-\ell_{ij})$, a lower triangular matrix. The result is
-
-$$
-E_k \cdots E_2 E_1 A = U ,
-$$
-
-where $U$ is *upper triangular* (the echelon form). Hence $A = (E_1^{-1} E_2^{-1} \cdots E_k^{-1})\, U = LU$.
+When Gaussian elimination *needs no row swaps*, it uses only operations $R_i \to R_i - \ell_{ij} R_j$ with $i > j$. Each is left multiplication by $E_{ij}(-\ell_{ij})$, a lower triangular matrix. The result is $E_k \cdots E_2 E_1 A = U$, where $U$ is *upper triangular* (the echelon form), hence $A = (E_1^{-1} E_2^{-1} \cdots E_k^{-1})\, U = LU$.
 
 <div class="textbook-theorem" markdown="1">
 **Theorem 2 (LU factorization).** If Gaussian elimination on a square matrix $A$ of order $n$ needs no row swaps, then $A = LU$, where $U$ is the upper triangular matrix produced by elimination and $L$ is lower triangular with ones on the diagonal and entry $(i, j)$, $i > j$, equal to the multiplier $\ell_{ij}$ used.
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Proof (main idea).** We saw $L = E_1^{-1} \cdots E_k^{-1}$ with each $E^{-1} = E_{ij}(+\ell_{ij})$. The eliminations are done column by column, $1, 2, \dots$; multiplying the matrices $E_{ij}(\ell_{ij})$ in this order puts each $\ell_{ij}$ at position $(i, j)$ without mixing: multiplying on the right by $E_{ij}(\ell)$ only adds $\ell$ times column $i$ to column $j$, and column $i$ of the running product is still $e_i$ at that moment (columns beyond $j$ have not been touched). Check it on the example below.
+**Proof (main idea).** We saw $L = E_1^{-1} \cdots E_k^{-1}$ with each $E^{-1} = E_{ij}(+\ell_{ij})$. The eliminations are done column by column, $1, 2, \dots$; multiplying the matrices $E_{ij}(\ell_{ij})$ in this order puts each $\ell_{ij}$ at position $(i, j)$ without mixing: multiplying on the right by $E_{ij}(\ell)$ only adds $\ell$ times column $i$ to column $j$, and column $i$ of the running product is still $e_i$ at that moment (columns beyond $j$ have not been touched). Check it on Example 1 below.
 </div>
 
+To solve $Ax = b$ once $A = LU$ is known, write $L(Ux) = b$ and put $y = Ux$:
+
+1. Solve $Ly = b$ by *forward substitution* (top to bottom), since $L$ is lower triangular.
+2. Solve $Ux = y$ by *back substitution*.
+
+Each step costs about $n^2/2$ multiplications.
+
+If at some point the pivot position holds 0 (or we pivot as in Lesson 2.6), rows must be swapped. Collect all swaps in a *permutation matrix* $P$ (a reordering of the rows of $I$) and do them first.
+
+<div class="textbook-theorem" markdown="1">
+**Theorem 3 ($PA = LU$ factorization).** For every invertible square matrix $A$ there is a permutation matrix $P$ with $PA = LU$, where $L$ is lower triangular with unit diagonal and $U$ is upper triangular with nonzero diagonal.
+</div>
+
+We accept this theorem; its proof checks that all row swaps can be moved to the front if the recorded multipliers in $L$ are permuted accordingly.
+
+## 4. Worked Examples and Computation
+
 <div class="textbook-example" markdown="1">
-**Example 1.** $A = \begin{bmatrix} 2 & 1 & 1 \\ 4 & -6 & 0 \\ -2 & 7 & 2 \end{bmatrix}$.
+**Example 1 (LU factorization).** $A = \begin{bmatrix} 2 & 1 & 1 \\ 4 & -6 & 0 \\ -2 & 7 & 2 \end{bmatrix}$.
 
 - $\ell_{21} = 4/2 = 2$: $R_2 \to R_2 - 2R_1$ gives $(0, -8, -2)$.
 - $\ell_{31} = -2/2 = -1$: $R_3 \to R_3 + R_1$ gives $(0, 8, 3)$.
@@ -82,50 +113,73 @@ $$
 Multiplying back gives $A$: for instance row 3 of $LU$ is $-1 \cdot (2, 1, 1) - 1 \cdot (0, -8, -2) + (0, 0, 1) = (-2, 7, 2)$.
 </div>
 
-### Solving with LU
-
-$Ax = b$ becomes $L(Ux) = b$. Put $y = Ux$:
-
-1. Solve $Ly = b$ by *forward substitution* (top to bottom), since $L$ is lower triangular.
-2. Solve $Ux = y$ by *back substitution*.
-
-Each step costs about $n^2/2$ multiplications.
-
 <div class="textbook-example" markdown="1">
-**Example 2.** With $A$ from Example 1 and $b = (5, -2, 9)$. Forward: $y_1 = 5$; $2y_1 + y_2 = -2$ so $y_2 = -12$; $-y_1 - y_2 + y_3 = 9$ so $y_3 = 2$. Back with $U$: $x_3 = 2$; $-8x_2 - 2x_3 = -12$ so $x_2 = 1$; $2x_1 + x_2 + x_3 = 5$ so $x_1 = 1$. Solution $x = (1, 1, 2)$.
+**Example 2 (solving with LU).** With $A$ from Example 1 and $b = (5, -2, 9)$. Forward: $y_1 = 5$; $2y_1 + y_2 = -2$ so $y_2 = -12$; $-y_1 - y_2 + y_3 = 9$ so $y_3 = 2$. Back with $U$: $x_3 = 2$; $-8x_2 - 2x_3 = -12$ so $x_2 = 1$; $2x_1 + x_2 + x_3 = 5$ so $x_1 = 1$. Solution $x = (1, 1, 2)$.
 </div>
 
-## When rows must be swapped: $PA = LU$
-
-If at some point the pivot position holds 0 (or we pivot as in Lesson 2.6), rows must be swapped. Collect all swaps in a *permutation matrix* $P$ (a reordering of the rows of $I$) and do them first.
-
-<div class="textbook-theorem" markdown="1">
-**Theorem 3.** For every invertible square matrix $A$ there is a permutation matrix $P$ with $PA = LU$, where $L$ is lower triangular with unit diagonal and $U$ is upper triangular with nonzero diagonal.
-</div>
-
-We accept this theorem; its proof checks that all row swaps can be moved to the front if the recorded multipliers in $L$ are permuted accordingly.
-
 <div class="textbook-example" markdown="1">
-**Example 3.** $A = \begin{bmatrix} 1 & 2 & 1 \\ 2 & 4 & 3 \\ 1 & 3 & 2 \end{bmatrix}$. Eliminating column 1 turns row 2 into $(0, 0, 1)$ and row 3 into $(0, 1, 1)$. The pivot position $(2, 2)$ is 0, so rows 2 and 3 must be swapped. Do that swap first with $P = P_{23}$:
+**Example 3 (when rows must be swapped: $PA = LU$).** $A = \begin{bmatrix} 1 & 2 & 1 \\ 2 & 4 & 3 \\ 1 & 3 & 2 \end{bmatrix}$. Eliminating column 1 turns row 2 into $(0, 0, 1)$ and row 3 into $(0, 1, 1)$. The pivot position $(2, 2)$ is 0, so rows 2 and 3 must be swapped. Do that swap first with $P = P_{23}$:
 
 $$
 PA = \begin{bmatrix} 1 & 2 & 1 \\ 1 & 3 & 2 \\ 2 & 4 & 3 \end{bmatrix} = \begin{bmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 2 & 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & 2 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{bmatrix}.
 $$
 </div>
 
-## Application: many right-hand sides
+## 5. Applications
 
-Back to the opening example with $n = 1000$ and 50 load cases. Separate elimination for each case: $50 \times 3.3 \times 10^8 \approx 1.7 \times 10^{10}$ multiplications. One LU factorization ($3.3 \times 10^8$) plus 50 forward and back substitutions ($50 \times 10^6$): about $3.8 \times 10^8$ in total, roughly 40 times faster. In SciPy: `lu, piv = scipy.linalg.lu_factor(A)` once, then `scipy.linalg.lu_solve((lu, piv), b)` for each $b$. This is also why numerical libraries do not compute $A^{-1}$ to solve systems: LU is cheaper and more accurate.
+Back to the opening example with $n = 1000$ and 50 load cases:
 
-## Interactive (Minh hoạ)
+- Separate elimination for each case: $50 \times 3.3 \times 10^8 \approx 1.7 \times 10^{10}$ multiplications.
+- One LU factorization ($3.3 \times 10^8$) plus 50 forward and back substitutions ($50 \times 10^6$): about $3.8 \times 10^8$ in total, roughly 43 times faster.
 
-{% include interactive-frame.html path="interactives/chapter03/phan_ra_lu.html?lang=en" title="Interactive: LU factorization step by step" description="Each elimination step writes its multiplier into L; at the end L·U = A is checked." height="560px" %}
+In SciPy: call `lu, piv = scipy.linalg.lu_factor(A)` once, then `scipy.linalg.lu_solve((lu, piv), b)` for each $b$. This is also why numerical libraries do not compute $A^{-1}$ to solve systems: LU is cheaper and far more numerically accurate.
 
-### Short video: LU factorization: eliminate once, reuse many times
+## 6. Exercises and Extensions
 
-{% include reel.html src="lu-factorization.mp4" caption="Gaussian elimination stores its multipliers in L, A·x = b is solved by two substitutions, and why LU is about 43 times faster than re-eliminating for 50 right-hand sides." %}
+**Tier 1 — Recognition & Basic Computation.** Write the $3 \times 3$ elementary matrix $E$ corresponding to $R_3 \to R_3 - 4R_2$, find $E^{-1}$, and verify directly that $E \cdot E^{-1} = I_3$.
 
-## Exercises
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+$E = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & -4 & 1 \end{bmatrix}$, $E^{-1} = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 4 & 1 \end{bmatrix}$. Multiplying directly gives $I_3$.
+
+</details>
+
+**Tier 2 — Conceptual Understanding & Explanation.** Suppose Gaussian elimination without row swaps on a $4 \times 4$ matrix $A$ used the multipliers $\ell_{21} = -2, \ell_{31} = 1, \ell_{41} = 3, \ell_{32} = 0, \ell_{42} = -1, \ell_{43} = 2$. Without knowing $A$ or $U$, write down $L$ immediately and explain why the subdiagonal entries of $L$ do not interfere with each other when multiplying the elementary matrices.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+$$L = \begin{bmatrix} 1 & 0 & 0 & 0 \\ -2 & 1 & 0 & 0 \\ 1 & 0 & 1 & 0 \\ 3 & -1 & 2 & 1 \end{bmatrix}.$$
+Because at column $j$, multiplying on the right by $E_{ij}(\ell_{ij})$ only adds $\ell_{ij}$ times column $i$ ($i > j$) to column $j$, and all columns after $j$ are still untouched standard basis vectors $e_i$.
+
+</details>
+
+**Tier 3 — Applied & Multi-Step Problem Solving.** Find the $A = LU$ factorization of $A = \begin{bmatrix} 1 & -1 & 2 \\ 2 & -1 & 3 \\ -1 & 3 & -1 \end{bmatrix}$, then use $L$ and $U$ to solve $Ax = \begin{bmatrix} 2 \\ 5 \\ 1 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+- Eliminate: $R_2 \to R_2 - 2R_1$ ($\ell_{21} = 2$), $R_3 \to R_3 + R_1$ ($\ell_{31} = -1$) gives $\begin{bmatrix} 1 & -1 & 2 \\ 0 & 1 & -1 \\ 0 & 2 & 1 \end{bmatrix}$; then $R_3 \to R_3 - 2R_2$ ($\ell_{32} = 2$) gives $U = \begin{bmatrix} 1 & -1 & 2 \\ 0 & 1 & -1 \\ 0 & 0 & 3 \end{bmatrix}$ and $L = \begin{bmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ -1 & 2 & 1 \end{bmatrix}$.
+- Forward $Ly = (2, 5, 1)^T$: $y_1 = 2$, $y_2 = 5 - 4 = 1$, $y_3 = 1 + 2 - 2 = 1$.
+- Back $Ux = (2, 1, 1)^T$: $x_3 = 1/3$, $x_2 = 1 + 1/3 = 4/3$, $x_1 = 2 + 4/3 - 2/3 = 8/3$.
+
+</details>
+
+**Tier 4 — Proof & Rigorous Reasoning.** Let $P$ be an $n \times n$ permutation matrix (obtained by permuting the rows of $I_n$). Prove that $P$ is always invertible and that $P^{-1} = P^T$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Each row of $P$ is a distinct standard basis row vector $e_{\pi(i)}^T$. Hence column $i$ of $P^T$ is $e_{\pi(i)}$, and entry $(j, i)$ of $P P^T$ is $e_{\pi(j)} \cdot e_{\pi(i)}$, which equals $1$ if $i = j$ and $0$ if $i \ne j$. Thus $P P^T = I_n$, so $P^{-1} = P^T$.
+
+</details>
+
+**Tier 5 — Extension & Exploration (Open-Ended).** For a *symmetric positive definite* matrix (such as $X^T X$ in Lesson 3.5), the $LU$ factorization specializes to the *Cholesky factorization* $A = L L^T$, cutting memory and arithmetic in half. Implement a Python function for the Cholesky factorization of a $3 \times 3$ matrix, and benchmark `scipy.linalg.lu_solve` against `numpy.linalg.solve` when solving 100 systems with the same $500 \times 500$ matrix $A$.
+
+---
+
+**Additional Practice.**
 
 **Exercise 1 (basic).** Write the $3 \times 3$ elementary matrix of $R_3 \to R_3 + 5R_1$ and its inverse.
 

@@ -20,19 +20,39 @@ excerpt: "Every matrix is a rotation, a stretch along the axes, and another rota
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
-The matrix $A = \begin{bmatrix} 3 & 0 \\ 4 & 5 \end{bmatrix}$ is not symmetric, so it has no orthonormal eigenbasis. But look at the image of the unit circle: it is an ellipse. An ellipse has two perpendicular axes. Question: which unit vectors on the circle are sent to the ends of the ellipse's axes?
+The matrix $A = \begin{bmatrix} 3 & 0 \\ 4 & 5 \end{bmatrix}$ is not symmetric, so it has no orthonormal eigenbasis. Yet if we apply $A$ to the entire unit circle $\lVert x \rVert = 1$ in $\mathbb{R}^2$, the image is an ellipse—and every ellipse has two perpendicular axes.
 
-Answer: $v_1 = \tfrac{1}{\sqrt2}(1, 1)$ and $v_2 = \tfrac{1}{\sqrt2}(1, -1)$, two **perpendicular** vectors, are sent to
+**Question:** Which perpendicular unit vectors on the unit circle are sent to the ends of the ellipse's perpendicular axes, and more generally, can every $m \times n$ matrix $A$ be decomposed into rotations and axis-aligned stretches?
+
+## 2. Intuition and Exploration
+
+For $A = \begin{bmatrix} 3 & 0 \\ 4 & 5 \end{bmatrix}$, the two **perpendicular** unit vectors $v_1 = \tfrac{1}{\sqrt2}(1, 1)$ and $v_2 = \tfrac{1}{\sqrt2}(1, -1)$ are sent to:
 
 $$
 Av_1 = \tfrac{1}{\sqrt2}(3, 9) = 3\sqrt5\cdot\tfrac{1}{\sqrt{10}}(1, 3), \qquad Av_2 = \tfrac{1}{\sqrt2}(3, -1) = \sqrt5\cdot\tfrac{1}{\sqrt{10}}(3, -1),
 $$
 
-which are also **perpendicular**. So $A$ maps one pair of perpendicular directions to another pair of perpendicular directions, stretching by $\sigma_1 = 3\sqrt5 \approx 6.71$ and $\sigma_2 = \sqrt5 \approx 2.24$.
+which are also **perpendicular**! So $A$ maps one pair of perpendicular directions to another pair of perpendicular directions, stretching by $\sigma_1 = 3\sqrt5 \approx 6.71$ and $\sigma_2 = \sqrt5 \approx 2.24$.
 
-## Statement of the SVD
+Reading $Ax = U(\Sigma(V^Tx))$ from right to left reveals the geometry of any linear map:
+
+1. **$V^Tx$ (rotate/reflect in the domain):** rotate so that the special input directions $v_1, \dots, v_n$ line up with the standard coordinate axes $e_1, \dots, e_n$.
+2. **$\Sigma$ (stretch along axes):** stretch along the $i$-th axis by $\sigma_i$ (and delete the axes $i > r$, changing dimension from $n$ to $m$).
+3. **$U$ (rotate/reflect in the codomain):** rotate the coordinate axes $e_i$ to the output directions $u_i$.
+
+So the image of the unit sphere under $A$ is always an **ellipse** (ellipsoid) with semi-axes $\sigma_1u_1, \dots, \sigma_ru_r$. For a rank-1 matrix, the ellipse collapses to a line segment.
+
+Compare with diagonalization: $A = PDP^{-1}$ uses **one** basis (usually not orthogonal) for both input and output, and does not always exist. The SVD uses **two** different orthonormal bases, and always exists, even for rectangular matrices.
+
+{% include interactive-frame.html path="interactives/chapter11/svd.html?mode=geo&t=0&lang=en" title="Interactive: SVD as rotate, stretch, rotate" description="Drag the step slider to watch Vᵀ, Σ and U turn the circle into an ellipse." height="640px" %}
+
+### Short video: SVD: from a circle to an ellipse in three steps
+
+{% include reel.html src="svd-three-steps.mp4" caption="A = [3 0; 4 5] = U Σ Vᵀ. Step 1: Vᵀ rotates by −45°, bringing v₁, v₂ onto the coordinate axes. Step 2: Σ stretches along the two axes by 3√5 and √5. Step 3: U rotates by about 71.6°, bringing the ellipse axes to the directions u₁, u₂. The semi-axes of the ellipse are the singular values. Silent version; on-screen text in Vietnamese." %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-theorem" markdown="1">
 **Theorem 1 (SVD).** Every real $m \times n$ matrix $A$ of rank $r$ can be written as
@@ -56,17 +76,15 @@ $$
 A = \sigma_1u_1v_1^T + \sigma_2u_2v_2^T + \dots + \sigma_ru_rv_r^T.
 $$
 
-## Three steps: rotate, stretch, rotate
+From the SVD, you can read off key matrix invariants at once:
 
-Read $Ax = U(\Sigma(V^Tx))$ from right to left:
+- **Rank**: $r$ = the number of nonzero singular values.
+- **Norm**: $\max_{\lVert x \rVert = 1}\lVert Ax \rVert = \sigma_1$, attained at $x = v_1$ (Exercise 4, Lesson 10-06). The smallest stretch (for a square matrix) is $\sigma_n$.
+- **The four subspaces**: $u_1, \dots, u_r$ is an orthonormal basis of $\operatorname{Col}(A)$; $v_{r+1}, \dots, v_n$ of $\operatorname{Null}(A)$; likewise $v_1, \dots, v_r$ for $\operatorname{Row}(A)$ and $u_{r+1}, \dots, u_m$ for $\operatorname{Null}(A^T)$.
+- **Determinant** (square matrices): $\lvert\det A\rvert = \sigma_1\sigma_2\cdots\sigma_n$, the area (volume) of the image ellipse divided by that of the unit circle.
+- **Condition number**: $\kappa(A) = \sigma_1/\sigma_n$ (Lesson 08-05).
 
-1. $V^Tx$: **rotate** (or reflect) so that the directions $v_1, \dots, v_n$ line up with the coordinate axes $e_1, \dots, e_n$.
-2. $\Sigma$: **stretch** along the $i$-th axis by $\sigma_i$ (and delete the axes $i > r$, changing dimension from $n$ to $m$).
-3. $U$: **rotate** the coordinate axes $e_i$ to the directions $u_i$.
-
-So the image of the unit sphere under $A$ is an **ellipse** (ellipsoid) with semi-axes $\sigma_1u_1, \dots, \sigma_ru_r$. For a rank-1 matrix, the ellipse collapses to a line segment.
-
-Compare with diagonalization: $A = PDP^{-1}$ uses **one** basis (usually not orthogonal) for both input and output, and does not always exist. The SVD uses **two** different orthonormal bases, and always exists, even for rectangular matrices.
+## 4. Worked Examples and Computation
 
 <div class="textbook-example" markdown="1">
 **Example 1 (the motivating example).** For $A = \begin{bmatrix} 3 & 0 \\ 4 & 5 \end{bmatrix}$:
@@ -78,27 +96,63 @@ $$
 Check: $\det A = 15 = \sigma_1\sigma_2 \cdot \det U \cdot \det V = 15 \cdot (-1)(-1)$. The image ellipse has long semi-axis $3\sqrt5$ along $(1, 3)$ and short semi-axis $\sqrt5$ along $(3, -1)$.
 </div>
 
-## What the SVD tells you at once
+## 5. Applications
 
-- **Rank**: $r$ = the number of nonzero singular values.
-- **Norm**: $\max_{\lVert x \rVert = 1}\lVert Ax \rVert = \sigma_1$, attained at $x = v_1$ (Exercise 4, Lesson 10-06). The smallest stretch (for a square matrix) is $\sigma_n$.
-- **The four subspaces**: $u_1, \dots, u_r$ is an orthonormal basis of $\operatorname{Col}(A)$; $v_{r+1}, \dots, v_n$ of $\operatorname{Null}(A)$; likewise $v_1, \dots, v_r$ for $\operatorname{Row}(A)$ and $u_{r+1}, \dots, u_m$ for $\operatorname{Null}(A^T)$.
-- **Determinant** (square matrices): $\lvert\det A\rvert = \sigma_1\sigma_2\cdots\sigma_n$, the area (volume) of the image ellipse divided by that of the unit circle.
-- **Condition number**: $\kappa(A) = \sigma_1/\sigma_n$ (Lesson 08-05).
+In **continuum mechanics**, the deformation gradient $F$ at a point tells what a tiny ball of material is turned into. The SVD $F = U\Sigma V^T$ separates the deformation into rotations (which do not change the material) and a stretch along the **principal directions** by the factors $\sigma_i$; only the stretch creates stress. Soft-body simulators in **computer graphics** (cloth, character bodies) compute an SVD per element every frame to isolate rigid rotation from elastic strain.
 
-## Application: deformation in mechanics and graphics
+## 6. Exercises and Extensions
 
-In continuum mechanics, the deformation gradient $F$ at a point tells what a tiny ball of material is turned into. The SVD $F = U\Sigma V^T$ separates the deformation into rotations (which do not change the material) and a stretch along the **principal directions** by the factors $\sigma_i$; only the stretch creates stress. Soft-body simulators in graphics (cloth, character bodies) compute an SVD per element every frame to do this.
+### Tier 1: Computational
 
-## Interactive (Minh hoạ)
+1. Find the singular values $\sigma_1, \sigma_2$ and spectral norm $\lVert A \rVert_2$ of the diagonal matrix $A = \begin{bmatrix} -5 & 0 \\ 0 & 2 \end{bmatrix}$.
 
-{% include interactive-frame.html path="interactives/chapter11/svd.html?mode=geo&t=0&lang=en" title="Interactive: SVD as rotate, stretch, rotate" description="Drag the step slider to watch Vᵀ, Σ and U turn the circle into an ellipse." height="640px" %}
+<details markdown="1">
+<summary>Answer</summary>
 
-### Short video: SVD: from a circle to an ellipse in three steps
+The singular values are the absolute values of the diagonal entries in decreasing order: $\sigma_1 = 5$, $\sigma_2 = 2$. The spectral norm is $\lVert A \rVert_2 = \sigma_1 = 5$.
 
-{% include reel.html src="svd-three-steps.mp4" caption="A = [3 0; 4 5] = U Σ Vᵀ. Step 1: Vᵀ rotates by −45°, bringing v₁, v₂ onto the coordinate axes. Step 2: Σ stretches along the two axes by 3√5 and √5. Step 3: U rotates by about 71.6°, bringing the ellipse axes to the directions u₁, u₂. The semi-axes of the ellipse are the singular values. Silent version; on-screen text in Vietnamese." %}
+</details>
 
-## Exercises
+### Tier 2: Conceptual
+
+2. If a $4 \times 3$ matrix $A$ has exactly two nonzero singular values ($\sigma_1 = 7, \sigma_2 = 3, \sigma_3 = 0$), what are the dimensions of the four fundamental subspaces $\operatorname{Col}(A)$, $\operatorname{Row}(A)$, $\operatorname{Null}(A)$, and $\operatorname{Null}(A^T)$?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The rank of $A$ is $r = 2$. Therefore $\dim \operatorname{Col}(A) = \dim \operatorname{Row}(A) = 2$, $\dim \operatorname{Null}(A) = n - r = 3 - 2 = 1$, and $\dim \operatorname{Null}(A^T) = m - r = 4 - 2 = 2$.
+
+</details>
+
+### Tier 3: Analytical & Proofs
+
+3. Prove that for every $n \times n$ orthogonal matrix $Q$, all singular values of $Q$ equal $1$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+We can write $Q = Q \cdot I_n \cdot I_n^T$ directly. Since $Q$ and $I_n$ are orthogonal and $\Sigma = I_n$ has non-negative decreasing diagonal entries all equal to $1$, this is an SVD of $Q$, so $\sigma_1 = \dots = \sigma_n = 1$.
+
+</details>
+
+### Tier 4: Comparative & Critical Thinking
+
+4. Compare eigendecomposition $A = PDP^{-1}$ and the singular value decomposition $A = U\Sigma V^T$ in terms of: existence conditions, applicable matrix shapes, orthogonality of bases, and geometric interpretation.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Diagonalization applies only to square matrices with $n$ linearly independent eigenvectors (and $P$ is usually not orthogonal), using the same basis for both input and output. The SVD exists for **every** real $m \times n$ matrix, always uses **two** orthonormal bases ($V$ in the domain and $U$ in the codomain), and always decomposes the map into rotate–stretch–rotate.
+
+</details>
+
+### Tier 5: Exploratory
+
+5. When a matrix $A$ is scaled by a nonzero scalar $c \ne 0$, how do its singular values and its left and right singular vectors change (especially when $c < 0$)? Explain the geometric effect on the image ellipse.
+
+---
+
+**Additional Practice.**
 
 **Exercise 1.** Write the SVD of $\begin{bmatrix} 3 & 0 \\ 0 & -2 \end{bmatrix}$.
 

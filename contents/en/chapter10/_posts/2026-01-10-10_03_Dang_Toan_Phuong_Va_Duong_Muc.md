@@ -20,24 +20,42 @@ excerpt: "Write a quadratic form q(x) = xᵀAx with a symmetric matrix; rotate t
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
-What is the curve $5x^2 + 4xy + 2y^2 = 1$? Without the $xy$ term it would be easy: $5x^2 + 2y^2 = 1$ is an ellipse with axes along the coordinate axes. The cross term $4xy$ **rotates** the ellipse. This lesson shows that the axes of the ellipse are eigenvectors of a symmetric matrix, and the semi-axis lengths can be read off the eigenvalues.
+What kind of curve is $5x^2 + 4xy + 2y^2 = 1$? Without the $xy$ term it would be easy: $5x^2 + 2y^2 = 1$ is an ellipse aligned with the coordinate axes. The cross term $4xy$ **rotates** the ellipse, hiding its symmetry axes and semi-axis lengths.
 
-## Quadratic forms
+**Question:** How can we rotate the coordinate axes to eliminate the cross term $4xy$ completely, identify the exact shape of $q(x, y) = 1$, and read off its principal axes and semi-axis lengths?
+
+This lesson shows that every homogeneous quadratic polynomial can be written as $q(x) = x^TAx$ with $A$ symmetric. Orthogonally diagonalizing $A = Q\Lambda Q^T$ reveals that the axes of the level curve are the eigenvectors of $A$, and the semi-axis lengths come straight from the eigenvalues.
+
+## 2. Intuition and Exploration
+
+### Rotating the axes to remove cross terms
+
+The change of variables $x = Qy$ (with $Q$ orthogonal) simply **rotates the paper** (possibly with a reflection) so the new coordinate axes $y_1, y_2$ align with the natural symmetry axes of the curve. The curve itself does not change shape or size, yet in $y$-coordinates every cross term $y_i y_j$ ($i \neq j$) vanishes, leaving a pure sum of squares $\lambda_1 y_1^2 + \dots + \lambda_n y_n^2$.
+
+In 3D, the surface $z = q(x)$ is a **bowl** (elliptic paraboloid) when both eigenvalues are positive, and a **saddle** (hyperbolic paraboloid) when they have opposite signs. The level curve $q(x) = 1$ is simply the horizontal slice of this surface at height $z = 1$.
+
+### Short video: Ellipses, hyperbolas and the principal directions of a quadratic form
+
+{% include reel.html src="quadratic-form-ellipse.mp4" caption="5x² + 2y² = 1 is an ellipse aligned with the axes; adding 4xy tilts it. The axes of the ellipse are eigenvectors of A = [5 2; 2 2]: eigenvalue 6 (direction (2; 1), semi-axis 1/√6) and 1 (direction (1; −2), semi-axis 1). Rotating the axes: q = 6y₁² + y₂². Changing the sign of one eigenvalue turns the ellipse into a hyperbola. Silent version; on-screen text in Vietnamese." %}
+
+### Interactive: Quadratic forms and level curves
+
+{% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=level&lang=en" title="Interactive: Quadratic forms and level curves" description="Drag a, b, c to see level curves and principal axes." height="640px" %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-definition" markdown="1">
-**Definition.** A **quadratic form** on $\mathbb{R}^n$ is a function $q(x) = x^TAx = \sum_{i,j}a_{ij}x_ix_j$, where $A$ is a symmetric $n \times n$ matrix (the matrix of $q$).
+**Definition 1 (Quadratic form).** A **quadratic form** on $\mathbb{R}^n$ is a function $q(x) = x^TAx = \sum_{i,j}a_{ij}x_ix_j$, where $A$ is a symmetric $n \times n$ matrix (the matrix of $q$).
 </div>
 
-For $n = 2$: $q(x, y) = ax^2 + 2bxy + cy^2$ corresponds to $A = \begin{bmatrix} a & b \\ b & c \end{bmatrix}$. Note that the coefficient of $xy$ is **split in half** between the two off-diagonal positions. The motivating example $5x^2 + 4xy + 2y^2$ has $A = \begin{bmatrix} 5 & 2 \\ 2 & 2 \end{bmatrix}$.
+For $n = 2$: $q(x, y) = ax^2 + 2bxy + cy^2$ corresponds to $A = \begin{bmatrix} a & b \\ b & c \end{bmatrix}$. Note that the coefficient of $xy$ is **split in half** between the two off-diagonal positions. The opening example $5x^2 + 4xy + 2y^2$ has $A = \begin{bmatrix} 5 & 2 \\ 2 & 2 \end{bmatrix}$.
 
 Any square matrix $M$ gives a quadratic form $x^TMx$, but $x^TMx = x^T\tfrac{M + M^T}{2}x$, so we can always assume the matrix is symmetric; it is then unique.
 
-## The principal axes theorem
-
 <div class="textbook-theorem" markdown="1">
-**Theorem 1 (Principal axes).** Let $A = Q\Lambda Q^T$ be an orthogonal diagonalization of symmetric $A$. With the change of variables $x = Qy$ (i.e. $y = Q^Tx$),
+**Theorem 1 (Principal axes theorem).** Let $A = Q\Lambda Q^T$ be an orthogonal diagonalization of symmetric $A$. With the change of variables $x = Qy$ (i.e. $y = Q^Tx$),
 
 $$
 q(x) = x^TAx = y^T\Lambda y = \lambda_1y_1^2 + \dots + \lambda_ny_n^2.
@@ -50,40 +68,94 @@ The columns $q_1, \dots, q_n$ of $Q$ are called the **principal axes** of $q$.
 **Proof.** $x^TAx = (Qy)^TQ\Lambda Q^T(Qy) = y^T(Q^TQ)\Lambda(Q^TQ)y = y^T\Lambda y$.
 </div>
 
-Since $Q$ is orthogonal, $y = Q^Tx$ is just a **rotation** (possibly with a reflection) of the axes: the shape of the level curve does not change, we only view it in new coordinates.
-
-## Recognizing level curves for $n = 2$
-
-In $y$-coordinates, the level curve $q = 1$ is $\lambda_1y_1^2 + \lambda_2y_2^2 = 1$:
+In $y$-coordinates for $n = 2$, the level curve $q = 1$ is $\lambda_1y_1^2 + \lambda_2y_2^2 = 1$:
 
 - $\lambda_1, \lambda_2 > 0$: an **ellipse** with semi-axis $1/\sqrt{\lambda_1}$ along $q_1$ and $1/\sqrt{\lambda_2}$ along $q_2$. A larger eigenvalue gives a shorter axis.
 - $\lambda_1 > 0 > \lambda_2$: a **hyperbola**, crossing the $q_1$ axis at $\pm 1/\sqrt{\lambda_1}$.
 - $\lambda_1 > 0 = \lambda_2$: a **pair of parallel lines** $y_1 = \pm1/\sqrt{\lambda_1}$.
 - $\lambda_1, \lambda_2 \le 0$: the empty set.
 
+## 4. Worked Examples and Computation
+
 <div class="textbook-example" markdown="1">
-**Example 1 (the motivating example).** $A = \begin{bmatrix} 5 & 2 \\ 2 & 2 \end{bmatrix}$ has $\lambda_1 = 6$ with $q_1 = \tfrac{1}{\sqrt5}(2, 1)$ and $\lambda_2 = 1$ with $q_2 = \tfrac{1}{\sqrt5}(1, -2)$ (Exercise 1, Lesson 10-01). So $5x^2 + 4xy + 2y^2 = 6y_1^2 + y_2^2$, and the curve $q = 1$ is an ellipse with short semi-axis $1/\sqrt6 \approx 0.41$ along $(2, 1)$ and long semi-axis $1$ along $(1, -2)$.
+**Example 1 (opening problem).** Consider $5x^2 + 4xy + 2y^2 = 1$. Its symmetric matrix is $A = \begin{bmatrix} 5 & 2 \\ 2 & 2 \end{bmatrix}$, which has $\lambda_1 = 6$ with $q_1 = \tfrac{1}{\sqrt5}(2, 1)$ and $\lambda_2 = 1$ with $q_2 = \tfrac{1}{\sqrt5}(1, -2)$ (Exercise 1, Lesson 10-01).
+
+So $5x^2 + 4xy + 2y^2 = 6y_1^2 + y_2^2$, and the level curve $q = 1$ is an **ellipse** with short semi-axis $1/\sqrt6 \approx 0.41$ along $(2, 1)$ and long semi-axis $1$ along $(1, -2)$.
 </div>
 
 <div class="textbook-example" markdown="1">
-**Example 2.** $x^2 + 4xy - 2y^2 = 1$: $A = \begin{bmatrix} 1 & 2 \\ 2 & -2 \end{bmatrix}$ has eigenvalues $2$ (direction $(2, 1)$) and $-3$ (direction $(1, -2)$) (Example 1, Lesson 10-01). Canonical form $2y_1^2 - 3y_2^2 = 1$: a hyperbola with vertices at $y_1 = \pm 1/\sqrt2$ on the $(2, 1)$ axis.
+**Example 2.** Identify the level curve $x^2 + 4xy - 2y^2 = 1$. The matrix $A = \begin{bmatrix} 1 & 2 \\ 2 & -2 \end{bmatrix}$ has eigenvalues $2$ (direction $(2, 1)$) and $-3$ (direction $(1, -2)$) (Example 1, Lesson 10-01).
+
+Canonical form: $2y_1^2 - 3y_2^2 = 1$, a **hyperbola** with vertices at $y_1 = \pm 1/\sqrt2$ along the $(2, 1)$ axis.
 </div>
 
-The 3D picture: the surface $z = q(x)$ is a **bowl** (elliptic paraboloid) when both eigenvalues are positive, and a **saddle** (hyperbolic paraboloid) when they have opposite signs. Level curves are horizontal slices of this surface.
+## 5. Applications
 
-## Application: quadratic approximation and loss functions
+Near a minimum $x^\ast$ of a smooth function $f$, the second-order Taylor expansion gives
 
-Near a minimum $x^\ast$ of a smooth function $f$, the second-order Taylor expansion gives $f(x) \approx f(x^\ast) + \tfrac12(x - x^\ast)^TH(x - x^\ast)$, where $H$ is the (symmetric) Hessian. So the level curves of a loss function near a minimum are ellipses whose principal axes are the eigenvectors of $H$. When $\lambda_{\max}/\lambda_{\min}$ is large, the ellipses are very flat and gradient descent zig-zags across the narrow valley; this is why preconditioning and Adam try to "round out" these ellipses.
+$$
+f(x) \approx f(x^\ast) + \frac{1}{2}(x - x^\ast)^T H(x - x^\ast),
+$$
 
-## Interactive (Minh hoạ)
+where $H$ is the (symmetric) Hessian. Thus the level curves of a loss function near a minimum are **ellipses** (or ellipsoids in $\mathbb{R}^n$) whose principal axes are the eigenvectors of $H$. When the condition number $\lambda_{\max}/\lambda_{\min}$ is large, the ellipses are very flat and gradient descent zig-zags slowly across the narrow valley; this is why preconditioning and Adam try to "round out" these level curves.
 
-{% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=level&lang=en" title="Interactive: Quadratic forms and level curves" description="Drag a, b, c to see level curves and principal axes." height="640px" %}
+## 6. Exercises and Extensions
 
-### Short video: Ellipses, hyperbolas and the principal directions of a quadratic form
+### Tier 1: Computational
 
-{% include reel.html src="quadratic-form-ellipse.mp4" caption="5x² + 2y² = 1 is an ellipse aligned with the axes; adding 4xy tilts it. The axes of the ellipse are eigenvectors of A = [5 2; 2 2]: eigenvalue 6 (direction (2; 1), semi-axis 1/√6) and 1 (direction (1; −2), semi-axis 1). Rotating the axes: q = 6y₁² + y₂². Changing the sign of one eigenvalue turns the ellipse into a hyperbola. Silent version; on-screen text in Vietnamese." %}
+1. Write the symmetric matrix $A$ of the quadratic form $q(x, y) = 4x^2 - 6xy + 4y^2$, and reduce $q(x, y)$ to canonical form $\lambda_1 y_1^2 + \lambda_2 y_2^2$.
+2. Write the symmetric matrix of $q(x_1, x_2, x_3) = 3x_1^2 + 2x_2^2 + x_3^2 - 4x_1x_2 + 2x_1x_3 + 8x_2x_3$.
 
-## Exercises
+<details markdown="1">
+<summary>Answers & Hints (Tier 1)</summary>
+
+1. $A = \begin{bmatrix} 4 & -3 \\ -3 & 4 \end{bmatrix}$. Eigenvalues: $\operatorname{tr} A = 8$ and $\det A = 7 \implies \lambda_1 = 7$ (direction $(1, -1)$) and $\lambda_2 = 1$ (direction $(1, 1)$). Canonical form: $q = 7y_1^2 + y_2^2$.
+2. Split off-diagonal coefficients in half: $A = \begin{bmatrix} 3 & -2 & 1 \\ -2 & 2 & 4 \\ 1 & 4 & 1 \end{bmatrix}$.
+
+</details>
+
+### Tier 2: Conceptual
+
+3. Why do we insist on a **symmetric** matrix $A$ in $q(x) = x^T A x$ instead of using any matrix $M$? What goes wrong if we represent $5x^2 + 4xy + 2y^2$ by $M = \begin{bmatrix} 5 & 4 \\ 0 & 2 \end{bmatrix}$?
+4. In the ellipse $\lambda_1 y_1^2 + \lambda_2 y_2^2 = 1$ with $\lambda_1 > \lambda_2 > 0$, why does the **larger** eigenvalue correspond to the **shorter** semi-axis?
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 2)</summary>
+
+3. Although $x^T M x = 5x^2 + 4xy + 2y^2$ gives the same function values, $M$ is not symmetric, so it cannot be orthogonally diagonalized and its eigenvectors do not give perpendicular axes of the ellipse. Symmetrizing to $A = \tfrac{M + M^T}{2} = \begin{bmatrix} 5 & 2 \\ 2 & 2 \end{bmatrix}$ is required for the principal axes theorem.
+4. On $q = 1$, the intercept along $q_i$ satisfies $\lambda_i y_i^2 = 1 \implies \lvert y_i \rvert = 1/\sqrt{\lambda_i}$. Because $\lambda_i$ is in the denominator, a larger $\lambda_i$ means $q$ grows faster in direction $q_i$, reaching $1$ sooner (a shorter semi-axis).
+
+</details>
+
+### Tier 3: Analytical & Proofs
+
+5. Let $q(x) = x^T A x$ with $A$ symmetric. Prove that $\nabla q(x) = 2Ax$, and explain why at the vertices of the ellipse $q(x) = 1$, the normal vector is parallel to the position vector $x$ (i.e. $Ax = \lambda x$).
+6. Let $A = \begin{bmatrix} a & b \\ b & c \end{bmatrix}$ be a $2 \times 2$ symmetric matrix. Prove using $\det A$ that the level curve $q(x, y) = 1$ is an ellipse if and only if $ac - b^2 > 0$ and $a > 0$, and a hyperbola if and only if $ac - b^2 < 0$.
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 3)</summary>
+
+5. Write $q(x) = \sum_{i,j} a_{ij}x_i x_j$. Differentiating with respect to $x_k$ gives $\frac{\partial q}{\partial x_k} = \sum_j a_{kj}x_j + \sum_i a_{ik}x_i = 2\sum_j a_{kj}x_j$ (since $a_{ik} = a_{ki}$), so $\nabla q(x) = 2Ax$. Vertices of the ellipse $q(x) = 1$ are points of minimum or maximum distance from the origin ($\lVert x \rVert^2$ subject to $q(x) = 1$). By Lagrange multipliers, $\nabla(\lVert x \rVert^2) = 2x$ is parallel to $\nabla q(x) = 2Ax$, hence $Ax = \lambda x$.
+6. We have $\det A = ac - b^2 = \lambda_1 \lambda_2$. If $ac - b^2 < 0$, the eigenvalues have opposite signs, giving a hyperbola. If $ac - b^2 > 0$, both eigenvalues share the same sign; $a = e_1^T A e_1 > 0$ (which together with $ac > b^2 \ge 0$ forces $c > 0$ and $\operatorname{tr} A = a + c > 0$) forces both eigenvalues to be positive, giving an ellipse.
+
+</details>
+
+### Tier 4: Comparative & Critical Thinking
+
+7. Consider two loss functions near a minimum with Hessians $H_1 = \begin{bmatrix} 1 & 0 \\ 0 & 100 \end{bmatrix}$ and $H_2 = \begin{bmatrix} 50.5 & 49.5 \\ 49.5 & 50.5 \end{bmatrix}$. Compare their eigenvalues and level curves: why does plain gradient descent struggle equally on both, even though $H_1$ has no cross term while $H_2$ has a large cross term?
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 4)</summary>
+
+We have $\operatorname{tr} H_2 = 101$ and $\det H_2 = 50.5^2 - 49.5^2 = 100$, so $H_2$ has the exact same eigenvalues $\lambda_1 = 100$ and $\lambda_2 = 1$ as $H_1$. Geometrically, the level ellipses of $H_2$ are simply those of $H_1$ rotated by $45^\circ$. Both have the same condition number $\lambda_{\max}/\lambda_{\min} = 100$ and the same narrow valley geometry, so gradient descent zig-zags identically—the cross term reflects only the orientation of the axes, not the intrinsic conditioning.
+
+</details>
+
+### Tier 5: Exploratory
+
+8. In $\mathbb{R}^3$, what quadric surfaces can a quadratic form $q(x_1, x_2, x_3) = \lambda_1 y_1^2 + \lambda_2 y_2^2 + \lambda_3 y_3^2 = 1$ produce depending on the signs of $(\lambda_1, \lambda_2, \lambda_3)$? Classify the cases (ellipsoid, one-sheet hyperboloid, two-sheet hyperboloid, cylinder) and test an example with $\lambda_1 > 0 > \lambda_2 \ge \lambda_3$.
+
+**Additional Practice.**
 
 **Exercise 1.** Write the matrix of $q(x_1, x_2, x_3) = x_1^2 + 3x_2^2 - x_3^2 + 4x_1x_2 - 6x_2x_3$.
 

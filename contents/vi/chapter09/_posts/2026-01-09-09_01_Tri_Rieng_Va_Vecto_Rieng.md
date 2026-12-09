@@ -20,17 +20,38 @@ excerpt: "Vectơ riêng là hướng được ánh xạ giữ nguyên, trị ri�
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
-Xét $A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ tác động lên các vectơ của mặt phẳng. Hầu hết vectơ bị xoay đi: $Ae_1 = (2, 1)$ không cùng phương với $e_1 = (1, 0)$. Nhưng có hai hướng đặc biệt:
+Xét ma trận $A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ tác động lên các vectơ của mặt phẳng $\mathbb{R}^2$. Hầu hết các vectơ đều bị xoay lệch khỏi phương ban đầu: chẳng hạn $Ae_1 = (2, 1)$ không cùng phương với $e_1 = (1, 0)$. Tuy nhiên, có hai hướng đặc biệt:
 
 $$
 A\begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 3 \\ 3 \end{bmatrix} = 3\begin{bmatrix} 1 \\ 1 \end{bmatrix}, \qquad A\begin{bmatrix} 1 \\ -1 \end{bmatrix} = \begin{bmatrix} 1 \\ -1 \end{bmatrix} = 1 \cdot \begin{bmatrix} 1 \\ -1 \end{bmatrix}.
 $$
 
-Trên đường chéo $y = x$, $A$ chỉ kéo giãn gấp 3; trên đường $y = -x$, $A$ giữ nguyên. Biết hai hướng này là biết toàn bộ $A$: mọi vectơ là tổ hợp $c_1(1,1) + c_2(1,-1)$, và $A$ biến nó thành $3c_1(1,1) + c_2(1,-1)$. Chương này là về việc tìm những hướng như vậy.
+**Câu hỏi:** Tại sao hai hướng $(1, 1)$ và $(1, -1)$ lại đặc biệt như vậy, và biết được hai hướng không bị xoay này giúp ta hiểu tác động của $A$ lên *mọi* vectơ trong mặt phẳng như thế nào?
 
-## Định nghĩa
+Trên đường chéo $y = x$, $A$ chỉ kéo giãn gấp $3$; trên đường $y = -x$, $A$ giữ nguyên hoàn toàn. Biết hai hướng này là biết toàn bộ $A$: mọi vectơ $x \in \mathbb{R}^2$ đều viết được thành tổ hợp $c_1(1, 1) + c_2(1, -1)$, và $A$ biến nó thành $3c_1(1, 1) + c_2(1, -1)$ mà không cần nhân ma trận từng bước. Chương này nghiên cứu cách tìm và khai thác những hướng bất biến như vậy.
+
+## 2. Trực giác và Khám phá
+
+### Hướng không bị xoay dưới tác động của ma trận
+
+Khi một ma trận $A$ biến đổi không gian, thông thường một vectơ $x$ vừa bị **đổi hướng** (quay đi một góc) vừa bị **đổi độ dài**. Một vectơ khác $0$ gọi là *vectơ riêng* nếu $Ax$ vẫn nằm trên đúng đường thẳng đi qua gốc toạ độ và $x$: phép biến đổi không làm xoay hướng đó, mà chỉ nhân nó với một hằng số $\lambda$:
+
+- $\lambda > 1$: kéo dài ra trên cùng hướng;
+- $0 < \lambda < 1$: co ngắn lại trên cùng hướng;
+- $\lambda < 0$: lật ngược hướng và co giãn theo $|\lambda|$;
+- $\lambda = 0$: ép vectơ đó về gốc toạ độ (thuộc không gian hạch $\operatorname{Null} A$).
+
+### Tương tác: Trực quan hoá trị riêng và vectơ riêng
+
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig" title="Minh hoạ: trị riêng và vectơ riêng" description="Kéo x quanh đường tròn đơn vị: khi Ax cùng phương với x, đó là vectơ riêng." height="660px" %}
+
+### Video ngắn: Hướng nào không bị xoay?
+
+{% include reel.html src="eigen-directions.mp4" caption="24 vectơ đơn vị dưới tác động của A = [2 1; 1 2]: hầu hết bị xoay, chỉ hai hướng (1; 1) và (1; −1) giữ nguyên hướng, giãn 3 lần và 1 lần. Tìm trị riêng bằng det(A − λ I) = λ² − 4λ + 3 = 0. Phép trượt chỉ có một hướng riêng; phép quay 60° không có hướng riêng thực. Bản im lặng." %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 1 (Trị riêng, vectơ riêng).** Cho $A$ là ma trận vuông $n \times n$. Số $\lambda$ là một *trị riêng* của $A$ nếu tồn tại vectơ $v \ne 0$ sao cho
@@ -44,7 +65,7 @@ Khi đó $v$ là một *vectơ riêng* ứng với $\lambda$. Tổng quát hơn,
 
 Điều kiện $v \ne 0$ là bắt buộc: $A0 = \lambda 0$ đúng với mọi $\lambda$. Nhưng $\lambda = 0$ được phép: $Av = 0v = 0$ với $v \ne 0$ nghĩa là $v \in \operatorname{Null} A$.
 
-Nếu $v$ là vectơ riêng thì mọi $cv$ ($c \ne 0$) cũng là vectơ riêng với cùng $\lambda$: vectơ riêng là một *hướng* (đường thẳng qua gốc) chứ không phải một vectơ.
+Nếu $v$ là vectơ riêng thì mọi $cv$ ($c \ne 0$) cũng là vectơ riêng với cùng $\lambda$: vectơ riêng là một *hướng* (đường thẳng qua gốc) chứ không phải một vectơ duy nhất.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 1.** $\lambda$ là trị riêng của $A$ khi và chỉ khi $A - \lambda I$ suy biến, khi và chỉ khi $\det(A - \lambda I) = 0$. Các vectơ riêng ứng với $\lambda$ là các vectơ khác $0$ của $\operatorname{Null}(A - \lambda I)$.
@@ -52,18 +73,6 @@ Nếu $v$ là vectơ riêng thì mọi $cv$ ($c \ne 0$) cũng là vectơ riêng 
 
 <div class="textbook-proof" markdown="1">
 **Chứng minh.** $Av = \lambda v \iff (A - \lambda I)v = 0$. Có $v \ne 0$ như vậy khi và chỉ khi $\operatorname{Null}(A - \lambda I) \ne \{0\}$, khi và chỉ khi $A - \lambda I$ không khả nghịch, khi và chỉ khi định thức bằng $0$ (Chương 04).
-</div>
-
-## Trị riêng của các phép biến đổi hình học
-
-<div class="textbook-example" markdown="1">
-**Ví dụ 1.**
-
-- *Phép chiếu* $P$ lên đường thẳng $L$ trong $\mathbb{R}^2$: vectơ trên $L$ giữ nguyên ($\lambda = 1$), vectơ vuông góc với $L$ bị biến thành $0$ ($\lambda = 0$).
-- *Phép phản xạ* qua $L$: vectơ trên $L$ giữ nguyên ($\lambda = 1$), vectơ vuông góc với $L$ đổi chiều ($\lambda = -1$).
-- *Phép co giãn* $\begin{bmatrix} 3 & 0 \\ 0 & 1/2 \end{bmatrix}$: $e_1$ với $\lambda = 3$, $e_2$ với $\lambda = \tfrac{1}{2}$.
-- *Phép quay* $90^\circ$: mọi vectơ khác $0$ đều bị quay, không có trị riêng thực (sẽ có trị riêng phức $\pm i$, Bài 09-05).
-- *Phép trượt* $\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$: chỉ có trục $x$ giữ nguyên ($\lambda = 1$); mọi hướng khác bị nghiêng đi.
 </div>
 
 <div class="textbook-theorem" markdown="1">
@@ -82,19 +91,101 @@ Nếu $v$ là vectơ riêng thì mọi $cv$ ($c \ne 0$) cũng là vectơ riêng 
 **Chứng minh.** Giả sử ngược lại và gọi $j$ là chỉ số nhỏ nhất sao cho $v_j$ là tổ hợp của $v_1, \dots, v_{j-1}$ (độc lập): $v_j = \sum_{i<j} c_i v_i$. Nhân với $A$: $\lambda_j v_j = \sum_{i<j} c_i \lambda_i v_i$. Trừ đi $\lambda_j$ lần đẳng thức đầu: $0 = \sum_{i<j} c_i(\lambda_i - \lambda_j)v_i$. Vì $v_1, \dots, v_{j-1}$ độc lập và $\lambda_i \ne \lambda_j$, mọi $c_i = 0$, nên $v_j = 0$, mâu thuẫn.
 </div>
 
-## Ứng dụng: PageRank
+<div class="content-box insight-box textbook-block" markdown="1">
+**Nhận xét.** Định lý 3 cho thấy một ma trận $n \times n$ có tối đa $n$ trị riêng phân biệt, vì không thể có hơn $n$ vectơ độc lập tuyến tính trong $\mathbb{R}^n$.
+</div>
 
-Google xếp hạng trang web bằng cách coi mạng là một ma trận $M$: phần tử $m_{ij}$ là xác suất một người lướt web đi từ trang $j$ sang trang $i$. Vectơ "độ quan trọng" $r$ của các trang thoả $Mr = r$: nó là vectơ riêng ứng với trị riêng $1$. Ma trận có hàng tỷ hàng, nhưng chỉ cần một vectơ riêng, tìm bằng phép lặp luỹ thừa (Bài 09-06). Chương 13 trình bày chi tiết.
+## 4. Ví dụ minh họa và Tính toán
 
-## Minh hoạ
+<div class="textbook-example" markdown="1">
+**Ví dụ 1 (Trị riêng của các phép biến đổi hình học).**
 
-{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig" title="Minh hoạ: trị riêng và vectơ riêng" description="Kéo x quanh đường tròn đơn vị: khi Ax cùng phương với x, đó là vectơ riêng." height="660px" %}
+- *Phép chiếu* $P$ lên đường thẳng $L$ trong $\mathbb{R}^2$: vectơ trên $L$ giữ nguyên ($\lambda = 1$), vectơ vuông góc với $L$ bị biến thành $0$ ($\lambda = 0$).
+- *Phép phản xạ* qua $L$: vectơ trên $L$ giữ nguyên ($\lambda = 1$), vectơ vuông góc với $L$ đổi chiều ($\lambda = -1$).
+- *Phép co giãn* $\begin{bmatrix} 3 & 0 \\ 0 & 1/2 \end{bmatrix}$: $e_1$ với $\lambda = 3$, $e_2$ với $\lambda = \tfrac{1}{2}$.
+- *Phép quay* $90^\circ$: mọi vectơ khác $0$ đều bị quay, không có trị riêng thực (sẽ có trị riêng phức $\pm i$, Bài 09-05).
+- *Phép trượt* $\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$: chỉ có trục $x$ giữ nguyên ($\lambda = 1$); mọi hướng khác bị nghiêng đi.
+</div>
 
-### Video ngắn: Hướng nào không bị xoay?
+<div class="textbook-example" markdown="1">
+**Ví dụ 2 (Kiểm tra và tính trị riêng từ ma trận tam giác).** Cho ma trận tam giác trên
 
-{% include reel.html src="eigen-directions.mp4" caption="24 vectơ đơn vị dưới tác động của A = [2 1; 1 2]: hầu hết bị xoay, chỉ hai hướng (1; 1) và (1; −1) giữ nguyên hướng, giãn 3 lần và 1 lần. Tìm trị riêng bằng det(A − λ I) = λ² − 4λ + 3 = 0. Phép trượt chỉ có một hướng riêng; phép quay 60° không có hướng riêng thực. Bản im lặng." %}
+$$
+U = \begin{bmatrix} 4 & -2 & 5 \\ 0 & -1 & 3 \\ 0 & 0 & 2 \end{bmatrix}.
+$$
 
-## Bài tập
+Theo Định lý 2, các trị riêng của $U$ là $4, -1, 2$. Để kiểm tra vectơ $v = (2, 5, 0)$ có phải vectơ riêng của $U$ không, ta tính
+
+$$
+Uv = \begin{bmatrix} 4(2) - 2(5) + 5(0) \\ -1(5) + 3(0) \\ 0 \end{bmatrix} = \begin{bmatrix} -2 \\ -5 \\ 0 \end{bmatrix} = (-1)\begin{bmatrix} 2 \\ 5 \\ 0 \end{bmatrix},
+$$
+
+nên $v$ là vectơ riêng ứng với $\lambda = -1$.
+</div>
+
+## 5. Ứng dụng
+
+**PageRank của Google.** Google xếp hạng trang web bằng cách coi mạng là một ma trận $M$: phần tử $m_{ij}$ là xác suất một người lướt web đi từ trang $j$ sang trang $i$. Vectơ "độ quan trọng" $r$ của các trang thoả $Mr = r$: nó là vectơ riêng ứng với trị riêng $1$. Ma trận có hàng tỷ hàng, nhưng chỉ cần một vectơ riêng, tìm bằng phép lặp luỹ thừa (Bài 09-06). Chương 13 trình bày chi tiết.
+
+**Dao động cơ học và trục chính.** Trong kỹ thuật cơ khí và kết cấu, các vectơ riêng của ma trận độ cứng mô tả những *mode dao động riêng* (hướng mà toàn bộ hệ dao động điều hoà cùng tần số mà không bị xoắn lệch pha), còn trị riêng cho biết bình phương tần số dao động riêng — yếu tố quyết định để tránh cộng hưởng phá huỷ công trình.
+
+## 6. Bài tập và mở rộng
+
+### Bậc 1: Tính toán cơ bản
+
+1. Kiểm tra xem vectơ nào trong các vectơ $u = (1, 1)$, $v = (2, -1)$, $w = (-3, 2)$ là vectơ riêng của ma trận $A = \begin{bmatrix} 4 & 2 \\ 1 & 3 \end{bmatrix}$, và tìm trị riêng tương ứng.
+2. Tìm tất cả trị riêng của ma trận tam giác dưới $L = \begin{bmatrix} -3 & 0 & 0 \\ 7 & 5 & 0 \\ 1 & -4 & 2 \end{bmatrix}$ và xác định một vectơ riêng ứng với $\lambda = 2$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 1)</summary>
+
+1. $Au = (6, 4)$ không cùng phương với $(1, 1)$ nên $u$ không phải vectơ riêng. $Av = (6, -1)$ không cùng phương với $(2, -1)$ nên $v$ không phải vectơ riêng. $Aw = (-6, 4) = 2(-3, 2)$ nên $w$ là vectơ riêng ứng với $\lambda = 2$.
+2. Theo Định lý 2, các trị riêng là $-3, 5, 2$. Với $\lambda = 2$, giải $(L - 2I)x = 0$: hàng thứ ba cho $0 = 0$, ta chọn $x_3 = 1$, thay vào các hàng trên được $-5x_1 = 0 \implies x_1 = 0$ và $3x_2 = 0 \implies x_2 = 0$, nên $e_3 = (0, 0, 1)$ là một vectơ riêng.
+
+</details>
+
+### Bậc 2: Hiểu khái niệm
+
+3. Tại sao trong Định nghĩa 1 ta bắt buộc $v \ne 0$, nhưng lại cho phép $\lambda = 0$?
+4. Một phép biến đổi tuyến tính $T : \mathbb{R}^2 \to \mathbb{R}^2$ phản xạ mọi vectơ qua đường thẳng $y = x$. Không cần viết ma trận, hãy nêu hai hướng riêng độc lập tuyến tính và các trị riêng tương ứng của $T$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 2)</summary>
+
+3. Nếu cho phép $v = 0$ thì $A \cdot 0 = \lambda \cdot 0$ đúng với mọi số $\lambda$, khiến khái niệm trị riêng mất hết ý nghĩa phân biệt các ma trận. Ngược lại, $\lambda = 0$ có ý nghĩa hình học rõ ràng: tồn tại vectơ $v \ne 0$ bị $A$ nén về $0$ ($Av = 0$), tức $A$ suy biến.
+4. Đường thẳng $y = x$ là trục phản xạ nên mọi vectơ trên đó giữ nguyên: $v_1 = (1, 1)$ ứng với $\lambda_1 = 1$. Đường thẳng vuông góc $y = -x$ bị lật ngược chiều: $v_2 = (1, -1)$ ứng với $\lambda_2 = -1$.
+
+</details>
+
+### Bậc 3: Phân tích và Chứng minh
+
+5. Chứng minh rằng nếu $\lambda$ là một trị riêng của $A$ và $A$ luỹ linh bậc $k$ (tức $A^k = 0$), thì bắt buộc $\lambda = 0$.
+6. Cho $A$ là ma trận vuông $n \times n$ có tổng các phần tử trên mỗi hàng đều bằng $s$. Chứng minh rằng $s$ là một trị riêng của $A$ và tìm một vectơ riêng tương ứng.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 3)</summary>
+
+5. Giả sử $Av = \lambda v$ với $v \ne 0$. Áp dụng $A$ liên tiếp $k$ lần được $A^k v = \lambda^k v$. Vì $A^k = 0$, ta có $\lambda^k v = 0$. Do $v \ne 0$, suy ra $\lambda^k = 0$, tức $\lambda = 0$.
+6. Xét vectơ toàn số $1$: $\mathbf{1} = (1, 1, \dots, 1)^T \ne 0$. Phần tử thứ $i$ của $A\mathbf{1}$ là $\sum_{j=1}^n a_{ij} = s$, nên $A\mathbf{1} = s\mathbf{1}$. Vậy $s$ là trị riêng và $\mathbf{1}$ là vectơ riêng tương ứng.
+
+</details>
+
+### Bậc 4: So sánh và Tư duy phản biện
+
+7. Bạn An nói: *"Nếu $v_1$ là vectơ riêng của $A$ ứng với $\lambda_1 = 2$ và $v_2$ là vectơ riêng của $A$ ứng với $\lambda_2 = 3$, thì $v_1 + v_2$ cũng là vectơ riêng của $A$ ứng với trị riêng $2 + 3 = 5$."* Nhận định này đúng hay sai? Hãy chứng minh hoặc đưa ra phản ví dụ.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 4)</summary>
+
+Nhận định của An **sai**. Ta có $A(v_1 + v_2) = Av_1 + Av_2 = 2v_1 + 3v_2$. Nếu $v_1 + v_2$ là vectơ riêng ứng với trị riêng $\mu$ nào đó thì $2v_1 + 3v_2 = \mu(v_1 + v_2) \implies (2 - \mu)v_1 + (3 - \mu)v_2 = 0$. Theo Định lý 3, $v_1, v_2$ độc lập tuyến tính (vì $2 \ne 3$), nên $2 - \mu = 0$ và $3 - \mu = 0$, vô lý! Tổng hai vectơ riêng chỉ là vectơ riêng khi chúng ứng với **cùng một** trị riêng.
+
+</details>
+
+### Bậc 5: Khám phá mở rộng
+
+8. Xét ma trận $A = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$ và một phép quay $R_\theta = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}$ với $\theta \in (0, \pi)$. Hãy tự khám phá xem: tích $R_\theta A$ có phải là một phép phản xạ không, và nó luôn có hai trị riêng thực $\pm 1$ bất kể góc $\theta$ bằng bao nhiêu không?
+
+**Luyện tập thêm.**
 
 **Bài tập 1.** Kiểm tra $(1, 2)$ và $(1, -1)$ là vectơ riêng của $A = \begin{bmatrix} 1 & 2 \\ 4 & 3 \end{bmatrix}$ và tìm trị riêng tương ứng. Vectơ $(1, 0)$ có phải vectơ riêng không?
 

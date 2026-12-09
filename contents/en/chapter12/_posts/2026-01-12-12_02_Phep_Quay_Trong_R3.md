@@ -20,13 +20,23 @@ excerpt: "Rotation matrices about the coordinate axes, Rodrigues' formula for an
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
-Lay a book face up on a table. Rotate it $90^\circ$ about the axis pointing toward you, then $90^\circ$ about the vertical axis. Take a second book and do the same two steps in the opposite order. The two books end up in different poses. In 2D, all rotations about the origin commute ($R(\alpha)R(\beta) = R(\alpha + \beta)$); in 3D they do not. Matrices explain exactly why.
+Lay a book face up on a table. Rotate it $90^\circ$ about the axis pointing toward you, then $90^\circ$ about the vertical axis. Take a second book and do the same two steps in the opposite order. The two books end up in completely different poses. In 2D, all rotations about the origin commute ($R(\alpha)R(\beta) = R(\alpha + \beta)$); in 3D they do not.
 
-## Rotations about the coordinate axes
+**Question:** How do we write 3D rotation matrices about the coordinate axes and about an arbitrary axis, and how can we recover the axis and angle from a given rotation matrix?
 
-A rotation by $\theta$ about a coordinate axis fixes that axis and rotates the perpendicular plane as in 2D (by the right-hand rule: thumb along the positive axis, fingers show the direction of rotation):
+## 2. Intuition and Exploration
+
+Every rotation in $\mathbb{R}^3$ fixes a line (the rotation axis) and rotates the plane perpendicular to it just like a 2D rotation. By the right-hand rule, when your thumb points along the positive axis, your curled fingers indicate the positive direction of rotation.
+
+Because there are three independent coordinate axes ($x, y, z$), rotations about different axes mix different spatial coordinates, so the product of two rotation matrices depends on their order. Moreover, even when you compose several rotations in a row, the net effect is always equivalent to a **single** rotation about some new axis (Euler's rotation theorem).
+
+{% include interactive-frame.html path="interactives/chapter12/khoi_lap_phuong_3d.html?mode=rot&lang=en" title="Interactive: rotating a cube in R³" description="Drag α, β, γ, see the rotation matrix R and compare two multiplication orders." height="660px" %}
+
+## 3. Formal Definitions and Main Results
+
+A rotation by $\theta$ about a coordinate axis fixes that axis and rotates the perpendicular plane as in 2D:
 
 $$
 R_x(\theta) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{bmatrix}, \quad R_y(\theta) = \begin{bmatrix} \cos\theta & 0 & \sin\theta \\ 0 & 1 & 0 \\ -\sin\theta & 0 & \cos\theta \end{bmatrix}, \quad R_z(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}.
@@ -35,27 +45,13 @@ $$
 Note the signs in $R_y$: following the cycle $x \to y \to z \to x$, the plane perpendicular to the $y$ axis is ordered $(z, x)$, so the positive $\sin\theta$ sits in the upper right.
 
 <div class="textbook-definition" markdown="1">
-**Definition.** A $3 \times 3$ matrix $R$ is a **rotation matrix** if $R^TR = I$ and $\det R = 1$. The set of rotation matrices is denoted $SO(3)$.
+**Definition (Rotation matrix and $SO(3)$).** A $3 \times 3$ matrix $R$ is a **rotation matrix** if $R^TR = I$ and $\det R = 1$. The set of rotation matrices is denoted $SO(3)$.
 </div>
 
-An orthogonal matrix with $\det = -1$ is a rotation combined with a reflection (Lesson 07-07). A product of rotations is a rotation.
-
-## Non-commutativity
-
-<div class="textbook-example" markdown="1">
-**Example 1.** With $A = R_x(90^\circ) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & -1 \\ 0 & 1 & 0 \end{bmatrix}$ and $B = R_z(90^\circ) = \begin{bmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}$:
-
-$$
-AB = \begin{bmatrix} 0 & -1 & 0 \\ 0 & 0 & -1 \\ 1 & 0 & 0 \end{bmatrix}, \qquad BA = \begin{bmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix}.
-$$
-
-Look at $e_1$: $ABe_1 = Ae_2 = e_3$, while $BAe_1 = Be_1 = e_2$. Different orders give different results.
-</div>
-
-## Rotation about an arbitrary axis: Rodrigues' formula
+An orthogonal matrix with $\det = -1$ is a rotation combined with a reflection (Lesson 07-07). A product of rotations is always a rotation.
 
 <div class="textbook-theorem" markdown="1">
-**Theorem 1 (Rodrigues).** The rotation by $\theta$ about the axis with unit vector $k = (k_1, k_2, k_3)$ has matrix
+**Theorem 1 (Rodrigues' formula).** The rotation by $\theta$ about the axis with unit vector $k = (k_1, k_2, k_3)$ has matrix
 
 $$
 R = I + \sin\theta\,K + (1 - \cos\theta)\,K^2, \qquad K = \begin{bmatrix} 0 & -k_3 & k_2 \\ k_3 & 0 & -k_1 \\ -k_2 & k_1 & 0 \end{bmatrix},
@@ -68,27 +64,82 @@ where $Kv = k \times v$ (the cross product).
 **Proof sketch.** Split $v = (k \cdot v)k + v_\perp$. The component along the axis stays fixed. In the plane perpendicular to $k$, the perpendicular vectors $v_\perp$ and $k \times v$ have the same length, and the rotation gives $v_\perp \mapsto \cos\theta\,v_\perp + \sin\theta\,(k \times v)$. Since $K^2v = k \times (k \times v) = -v_\perp$, we get $Rv = v + \sin\theta\,Kv + (1 - \cos\theta)K^2v$, which is the formula.
 </div>
 
+**Reading the axis and angle from a matrix.** Every $R \in SO(3)$ is a rotation about some axis (Euler's theorem): the axis is the eigenvector for eigenvalue $1$, and the angle $\theta \in [0, \pi]$ satisfies $\operatorname{tr} R = 1 + 2\cos\theta$. The remaining eigenvalues are $e^{\pm i\theta}$ (Lesson 09-05).
+
+## 4. Worked Examples and Computation
+
 <div class="textbook-example" markdown="1">
-**Example 2.** Rotate by $120^\circ$ about $k = \tfrac{1}{\sqrt3}(1, 1, 1)$. Here $\sin\theta = \tfrac{\sqrt3}{2}$, $1 - \cos\theta = \tfrac32$, and $K^2 = kk^T - I$. Substituting gives
+**Example 1 (Non-commutativity).** With $A = R_x(90^\circ) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & -1 \\ 0 & 1 & 0 \end{bmatrix}$ and $B = R_z(90^\circ) = \begin{bmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}$:
+
+$$
+AB = \begin{bmatrix} 0 & -1 & 0 \\ 0 & 0 & -1 \\ 1 & 0 & 0 \end{bmatrix}, \qquad BA = \begin{bmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix}.
+$$
+
+Look at $e_1$: $ABe_1 = Ae_2 = e_3$, while $BAe_1 = Be_1 = e_2$. Different orders give different results.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Example 2 (Rodrigues' formula and recovering axis and angle).** Rotate by $120^\circ$ about $k = \tfrac{1}{\sqrt3}(1, 1, 1)$. Here $\sin\theta = \tfrac{\sqrt3}{2}$, $1 - \cos\theta = \tfrac32$, and $K^2 = kk^T - I$. Substituting gives
 
 $$
 R = \begin{bmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix},
 $$
 
-the permutation $e_1 \to e_2 \to e_3 \to e_1$. This is exactly $BA$ from Example 1: the product of two $90^\circ$ rotations about coordinate axes is a $120^\circ$ rotation about the diagonal.
+the permutation $e_1 \to e_2 \to e_3 \to e_1$. This is exactly $BA$ from Example 1: the product of two $90^\circ$ rotations about coordinate axes is a $120^\circ$ rotation about the diagonal. Checking in reverse: $\operatorname{tr} R = 0$, so $1 + 2\cos\theta = 0 \implies \cos\theta = -\tfrac12 \implies \theta = 120^\circ$.
 </div>
 
-**Reading the axis and angle from a matrix.** Every $R \in SO(3)$ is a rotation about some axis (Euler's theorem): the axis is the eigenvector for eigenvalue $1$, and the angle satisfies $\operatorname{tr} R = 1 + 2\cos\theta$. For $R$ in Example 2: $\operatorname{tr} R = 0$, so $\cos\theta = -\tfrac12$, $\theta = 120^\circ$. The other eigenvalues are $e^{\pm i\theta}$ (Lesson 09-05).
+## 5. Applications
 
-## Application: Euler angles, gimbal lock and quaternions
+**Euler angles, gimbal lock, and quaternions.** Aircraft and cameras often describe orientation with three **yaw–pitch–roll** angles: $R = R_z(\psi)R_y(\vartheta)R_x(\varphi)$. This is intuitive but has a singularity: at $\vartheta = \pm 90^\circ$, the other two rotation axes coincide and one degree of freedom is lost (**gimbal lock**, a situation Apollo astronauts had to actively avoid). That is why graphics engines and control systems store and interpolate rotations as unit **quaternions** $q = (\cos\tfrac\theta2, \sin\tfrac\theta2\,k)$, converting to the Rodrigues matrix when points must be multiplied.
 
-Aircraft and cameras often describe orientation with three **yaw–pitch–roll** angles: $R = R_z(\psi)R_y(\vartheta)R_x(\varphi)$. This is intuitive but has a singularity: at $\vartheta = 90^\circ$, the other two rotation axes coincide and one degree of freedom is lost (**gimbal lock**, a situation Apollo astronauts had to actively avoid). That is why graphics engines and control systems store and interpolate rotations as unit **quaternions** $q = (\cos\tfrac\theta2, \sin\tfrac\theta2\,k)$, converting to the Rodrigues matrix when points must be multiplied.
+## 6. Exercises and Extensions
 
-## Interactive (Minh hoạ)
+### Tier 1: Computational
+**Problem 1.1.** Compute the image of $v = (1, 2, 0)^T$ under $R_x(90^\circ)$ and under $R_z(-90^\circ)$.
 
-{% include interactive-frame.html path="interactives/chapter12/khoi_lap_phuong_3d.html?mode=rot&lang=en" title="Interactive: rotating a cube in R³" description="Drag α, β, γ, see the rotation matrix R and compare two multiplication orders." height="660px" %}
+<details markdown="1">
+<summary>Answer</summary>
 
-## Exercises
+$R_x(90^\circ)(1, 2, 0)^T = (1, 0, 2)^T$; $R_z(-90^\circ)(1, 2, 0)^T = (2, -1, 0)^T$.
+
+</details>
+
+### Tier 2: Conceptual
+**Problem 2.1.** Does $A = \operatorname{diag}(1, -1, -1)$ belong to $SO(3)$? If so, what is its rotation axis and angle?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Yes: $A^T A = I$ and $\det A = 1 \cdot (-1) \cdot (-1) = 1$. It is a $180^\circ$ rotation about the $x$-axis ($R_x(180^\circ)$).
+
+</details>
+
+### Tier 3: Analytical & Proofs
+**Problem 3.1.** For the skew-symmetric matrix $K$ ($K^T = -K$) corresponding to a unit vector $k$, prove that $K^3 = -K$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+For any $v$, $Kv = k \times v$ is perpendicular to $k$, so $K^2 v = k \times (k \times v) = (k \cdot v)k - v = -v_\perp$. Applying $K$ again gives $K^3 v = K(-v_\perp) = -k \times v_\perp = -k \times v = -Kv$ (since $k \times k = 0$). Hence $K^3 = -K$.
+
+</details>
+
+### Tier 4: Comparative & Critical Thinking
+**Problem 4.1.** A student claims that "since $R_x(\alpha)$ commutes with $R_x(\beta)$, all 3D rotations commute once you add the angles properly." Where does this reasoning fail?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Rotations about the **same fixed axis** commute (reducing to 2D rotation in the perpendicular plane), but rotations about **different axes** do not commute in general, as shown by $R_x(90^\circ)$ and $R_z(90^\circ)$.
+
+</details>
+
+### Tier 5: Exploratory
+**Problem 5.1.** Find the set of fixed points of the orthogonal matrix $Q = \operatorname{diag}(-1, 1, 1)$ ($\det Q = -1$). Compare the geometry of $Q$ with a proper rotation in $SO(3)$.
+
+---
+
+**Additional Practice.** The exercises below reinforce computing rotation matrices, applying Rodrigues' formula, and using Euler's theorem.
 
 **Exercise 1.** Check that $R_y(\theta)$ is a rotation matrix ($R^TR = I$, $\det R = 1$) and compute $R_y(90^\circ)e_3$.
 
@@ -126,7 +177,7 @@ Build the $8 \times 3$ array of vertices $(\pm1, \pm1, \pm1)$; an edge joins two
 
 </details>
 
-## Extra Practice: 3D Rotations (10 Problems)
+### Extra Practice: 3D Rotations (10 Problems)
 
 1. Rotate $(0, 1, 0)^T$ by $90^\circ$ around the $x$-axis.
 2. Rotate $(1, 0, 0)^T$ by $90^\circ$ around the $y$-axis.

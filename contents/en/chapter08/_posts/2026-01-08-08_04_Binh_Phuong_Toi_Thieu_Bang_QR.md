@@ -14,69 +14,139 @@ excerpt: "Solve least squares through Rx = Qᵀb without forming AᵀA; compare 
 
 **Learning objectives.** After this lesson, you should be able to:
 
-- solve a least-squares problem with $A = QR$ via the triangular system $R\hat{x} = Q^Tb$;
-- explain why forming $A^TA$ squares the condition number and loses accurate digits;
-- choose a suitable method (normal equations, QR, `lstsq`) for a practical problem.
+- solve a least-squares problem with $A = QR$ via the upper triangular system $R\hat{x} = Q^Tb$;
+- explain why forming $A^TA$ squares the condition number and loses twice as many accurate digits;
+- choose a suitable method (normal equations, QR, SVD/`lstsq`) for a practical problem.
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
-Fit a degree-14 polynomial to 30 equally spaced points on $[0, 1]$, with data generated exactly by the polynomial whose coefficients are all $1$. In theory the least-squares solution is exactly those coefficients. On a computer, solving the normal equations with NumPy gives coefficients wrong by about $5$, which is useless; solving with QR gives errors of about $10^{-6}$. Same problem, same machine, very different results. This lesson explains why.
+Fit a degree-14 polynomial to 30 equally spaced points on $[0, 1]$, with data generated exactly by the polynomial whose coefficients are all $1$. In theory, the least-squares solution is exactly those coefficients. Yet on a computer, solving the normal equations $A^T A \hat{x} = A^T b$ with NumPy gives coefficients wrong by about $5$ (completely useless), whereas solving with QR gives errors of about $10^{-6}$.
 
-## Least squares via QR
+**Question:** Same problem, same machine—why do the normal equations suffer catastrophic loss of accuracy, and how does the $A = QR$ factorization avoid it?
+
+## 2. Intuition and Exploration
+
+The sensitivity of a system to rounding errors is measured by its *condition number* $\kappa(A)$ (defined precisely via singular values in Chapter 11). Rule of thumb in 64-bit IEEE floating point (about 16 digits of precision): solving a system with condition number $\kappa$ loses roughly $\log_{10} \kappa$ accurate digits.
+
+Forming $A^T A$ **squares the condition number**: $\kappa(A^T A) = \kappa(A)^2$. In the degree-14 polynomial example, $\kappa(A) \approx 3 \times 10^{10}$:
+- QR works directly with $A$ and only multiplies by the orthogonal matrix $Q^T$ (which preserves lengths and never amplifies errors, Lesson 07-07), so it loses about $\log_{10}(3 \times 10^{10}) \approx 10$ digits and keeps about 6 accurate digits (error $\approx 10^{-6}$).
+- The normal equations face $\kappa(A^T A) \approx 10^{17}$, exceeding the 16 digits the machine has: they lose *all* accurate digits!
+
+Geometrically, $QQ^T b$ is the projection of $b$ onto $\operatorname{Col} A$, and $Q^T b$ gives its coordinates in the orthonormal basis $q_1, \dots, q_n$. The upper triangular system $R\hat{x} = Q^T b$ simply converts coordinates from the $Q$ basis to the basis of columns of $A$.
+
+{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=qr&lang=en" title="Interactive: normal equations versus QR" description="Round to few digits and raise the degree: the normal equations lose accuracy faster than QR because cond(AᵀA) = cond(A)²." height="680px" %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-theorem" markdown="1">
-**Theorem 1.** Let $A$ be $m \times n$ with linearly independent columns and $A = QR$ its QR factorization (Lesson 07-06). The unique least-squares solution of $Ax = b$ solves the upper triangular system
+**Theorem 1 (Least squares via QR factorization).** Let $A$ be $m \times n$ with linearly independent columns and $A = QR$ its QR factorization (Lesson 07-06), where $Q$ has orthonormal columns and $R$ is invertible upper triangular. The unique least-squares solution of $Ax = b$ solves the upper triangular system
 
 $$
-R\hat{x} = Q^Tb.
+R\hat{x} = Q^T b.
 $$
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Proof.** Substitute $A = QR$ into the normal equations: $A^TA = R^TQ^TQR = R^TR$ and $A^Tb = R^TQ^Tb$. The normal equations become $R^TR\hat{x} = R^TQ^Tb$. Since $R$ is invertible (positive diagonal), multiplying on the left by $(R^T)^{-1}$ gives $R\hat{x} = Q^Tb$.
+**Proof.** Substitute $A = QR$ into the normal equations $A^T A \hat{x} = A^T b$: since $Q^T Q = I_n$, we have $A^T A = R^T Q^T Q R = R^T R$ and $A^T b = R^T Q^T b$. The normal equations become $R^T R \hat{x} = R^T Q^T b$. Since $A$ has linearly independent columns, $R$ is invertible (positive diagonal), so $R^T$ is also invertible. Multiplying on the left by $(R^T)^{-1}$ gives $R\hat{x} = Q^T b$.
 </div>
-
-Geometric meaning: $QQ^Tb$ is the projection of $b$ onto $\operatorname{Col} A$, and $Q^Tb$ gives its coordinates in the orthonormal basis $q_1, \dots, q_n$. The system $R\hat{x} = Q^Tb$ just converts coordinates from the $q$ basis to the basis of columns of $A$.
-
-<div class="textbook-example" markdown="1">
-**Example 1.** Solve the least-squares problem $Ax = b$ with $A = \begin{bmatrix} 1 & 1 \\ 1 & 0 \\ 0 & 1 \end{bmatrix}$, $b = (1, 0, 0)$. From Exercise 1 of Lesson 07-06: $q_1 = \tfrac{1}{\sqrt{2}}(1, 1, 0)$, $q_2 = \tfrac{1}{\sqrt{6}}(1, -1, 2)$, $R = \begin{bmatrix} \sqrt{2} & 1/\sqrt{2} \\ 0 & \sqrt{3/2} \end{bmatrix}$. Then $Q^Tb = \left(\tfrac{1}{\sqrt{2}}, \tfrac{1}{\sqrt{6}}\right)$. Back substitution:
-
-$$
-\sqrt{\tfrac{3}{2}}\, x_2 = \tfrac{1}{\sqrt{6}} \Rightarrow x_2 = \tfrac{1}{3}, \qquad \sqrt{2}\, x_1 + \tfrac{1}{\sqrt{2}} \cdot \tfrac{1}{3} = \tfrac{1}{\sqrt{2}} \Rightarrow x_1 = \tfrac{1}{3}.
-$$
-
-Check with the normal equations: $A^TA = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, $A^Tb = (1, 1)$, solution $(\tfrac13, \tfrac13)$. The projection is $A\hat{x} = \tfrac{1}{3}(2, 1, 1)$, matching Exercise 2 of Lesson 07-06.
-</div>
-
-## Why the normal equations are less stable
-
-The sensitivity of a system to errors is measured by its *condition number* $\kappa(A)$ (defined precisely via singular values in Chapter 11). Rule of thumb: solving a system with condition number $\kappa$ in floating point (about 16 digits) loses about $\log_{10}\kappa$ accurate digits.
 
 <div class="textbook-theorem" markdown="1">
-**Theorem 2 (stated here, proved in Chapter 11).** If $A$ has linearly independent columns, then $\kappa(A^TA) = \kappa(A)^2$.
+**Theorem 2 (Condition number of $A^T A$, stated here; proved in Chapter 11).** For any matrix $A$ with linearly independent columns,
+
+$$
+\kappa_2(A^T A) = \kappa_2(A)^2.
+$$
 </div>
 
-Forming $A^TA$ *squares* the condition number. In the motivating example, $\kappa(A) \approx 3 \times 10^{10}$: QR loses about 10 digits and keeps about 6, matching the $10^{-6}$ error. But $\kappa(A^TA) \approx 10^{17}$, beyond the 16 digits the machine has: the normal equations lose *all* accurate digits. QR works directly with $A$ and only multiplies by orthogonal matrices, which do not amplify errors (Lesson 07-07).
+**Which method to choose in practice?**
+- **Normal equations:** Fastest (forming $A^T A$ costs about $mn^2$ operations, then only an $n \times n$ solve), good enough when the columns of $A$ are well-conditioned ($\kappa(A)$ small, say below $10^4$). Suited to very large $m$ and small $n$.
+- **QR (Householder):** About twice as slow, but numerically stable; the default in statistics libraries.
+- **SVD (`numpy.linalg.lstsq`):** Slowest, but handles nearly dependent or rank-deficient columns (returning the minimum-norm solution, Chapter 11).
 
-## Which method to choose
+<div class="content-box insight-box textbook-block" markdown="1">
+**A simple tip that helps every method:** Standardize the data (subtract the mean and divide by the standard deviation of each column) before fitting. For polynomials on $[a, b]$, rescale to $[-1, 1]$ (e.g., $s = 2t - 1$ for $t \in [0, 1]$) or use orthogonal polynomials (Legendre, Chebyshev) to reduce $\kappa(A)$ dramatically.
+</div>
 
-- **Normal equations**: fastest (forming $A^TA$ costs about $mn^2$ operations, then only an $n \times n$ solve), good enough when the columns of $A$ are "quite independent" ($\kappa(A)$ small, say below $10^4$). Suited to very large $m$ and small $n$.
-- **QR (Householder)**: about twice as slow, but stable; the default in statistics libraries.
-- **SVD** (`numpy.linalg.lstsq`): slowest, but handles nearly dependent or dependent columns (returning the minimum-norm solution, Chapter 11).
+## 4. Worked Examples and Computation
 
-One simple measure helps every method: standardize the data (subtract the mean and divide by the standard deviation of each column) before fitting. For polynomials, replacing $t \in [0, 1]$ by $s = 2t - 1 \in [-1, 1]$, or using orthogonal polynomials (Legendre, Chebyshev), reduces $\kappa(A)$ dramatically.
+<div class="textbook-example" markdown="1">
+**Example 1 (Solving via QR and back substitution).** Solve the least-squares problem $Ax = b$ with $A = \begin{bmatrix} 1 & 1 \\ 1 & 0 \\ 0 & 1 \end{bmatrix}$ and $b = (1, 0, 0)^T$. From Exercise 1 of Lesson 07-06,
 
-## Application: Kalman filters and recursive least squares
+$$
+q_1 = \frac{1}{\sqrt{2}}(1, 1, 0)^T, \quad q_2 = \frac{1}{\sqrt{6}}(1, -1, 2)^T, \quad R = \begin{bmatrix} \sqrt{2} & 1/\sqrt{2} \\ 0 & \sqrt{3/2} \end{bmatrix}.
+$$
 
-In navigation for self-driving cars or aircraft, data arrives continuously and the least-squares solution must be updated hundreds of times per second. "Square-root" Kalman filters update the factor $R$ of a QR factorization directly instead of the matrix $A^TA$, precisely for the stability reason above: running for hours, rounding errors in $A^TA$ can destroy its positive definiteness and make the filter diverge.
+Compute $Q^T b = \begin{bmatrix} q_1 \cdot b \\ q_2 \cdot b \end{bmatrix} = \begin{bmatrix} 1/\sqrt{2} \\ 1/\sqrt{6} \end{bmatrix}$. Back substitution in $R\hat{x} = Q^T b$:
 
-## Interactive (Minh hoạ)
+$$
+\sqrt{\tfrac{3}{2}}\, \hat{x}_2 = \tfrac{1}{\sqrt{6}} \implies \hat{x}_2 = \tfrac{1}{3}, \qquad \sqrt{2}\, \hat{x}_1 + \tfrac{1}{\sqrt{2}} \cdot \tfrac{1}{3} = \tfrac{1}{\sqrt{2}} \implies \hat{x}_1 = \tfrac{1}{3}.
+$$
 
-{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=qr&lang=en" title="Interactive: normal equations versus QR" description="Round to few digits and raise the degree: the normal equations lose accuracy faster than QR because cond(AᵀA) = cond(A)²." height="680px" %}
+Check with the normal equations: $A^T A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, $A^T b = (1, 1)^T$, giving the same solution $\hat{x} = (\tfrac{1}{3}, \tfrac{1}{3})^T$. The projection is $A\hat{x} = \tfrac{1}{3}(2, 1, 1)^T$, matching Exercise 2 of Lesson 07-06.
+</div>
 
-## Exercises
+<div class="textbook-example" markdown="1">
+**Example 2 (Computing the least-squares error directly from $Q^T b$).** For Example 1, instead of computing $A\hat{x}$ and subtracting from $b$, we can use Pythagoras: since $\lVert A\hat{x} \rVert^2 = \lVert Q(Q^T b) \rVert^2 = \lVert Q^T b \rVert^2$,
+
+$$
+\lVert b - A\hat{x} \rVert^2 = \lVert b \rVert^2 - \lVert Q^T b \rVert^2 = 1 - \left(\frac{1}{2} + \frac{1}{6}\right) = \frac{1}{3}.
+$$
+</div>
+
+## 5. Applications
+
+- **Square-root Kalman filters and recursive least squares:** In navigation for self-driving cars or aircraft, sensor data arrives continuously and the least-squares solution must be updated hundreds of times per second. "Square-root" Kalman filters update the triangular factor $R$ of a QR factorization directly instead of the matrix $A^T A$, precisely for numerical stability: running for hours, rounding errors in $A^T A$ can destroy positive definiteness and cause the filter to diverge.
+- **Statistical software libraries:** R's `lm()` and many scientific computing packages use QR factorization (or SVD) as their default least-squares solver rather than the normal equations.
+
+## 6. Exercises and Extensions
+
+**Tier 1 (Concept Check).** If a matrix $A$ has condition number $\kappa(A) = 10^6$, estimate how many accurate digits are lost when solving least squares via QR versus via the normal equations in 64-bit floating point (about 16 digits).
+
+<details markdown="1">
+<summary>Answer</summary>
+
+With QR, roughly $\log_{10}(10^6) = 6$ digits are lost (leaving about $10$ accurate digits). With the normal equations, $\kappa(A^T A) = 10^{12}$, so roughly $12$ digits are lost (leaving only about $4$ accurate digits).
+
+</details>
+
+**Tier 2 (Basic Computation).** Given the factorization $A = QR$ with $Q = \begin{bmatrix} 0 & 1 \\ 1 & 0 \\ 0 & 0 \end{bmatrix}$ and $R = \begin{bmatrix} 2 & 4 \\ 0 & 3 \end{bmatrix}$, solve the least-squares problem $Ax \approx (5, 2, 7)^T$ via $R\hat{x} = Q^T b$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+We have $Q^T b = \begin{bmatrix} 2 \\ 5 \end{bmatrix}$. Back substitution gives $3\hat{x}_2 = 5 \implies \hat{x}_2 = \tfrac{5}{3}$, and $2\hat{x}_1 + 4\left(\tfrac{5}{3}\right) = 2 \implies 2\hat{x}_1 = -\tfrac{14}{3} \implies \hat{x}_1 = -\tfrac{7}{3}$. Thus $\hat{x} = \left(-\tfrac{7}{3}, \tfrac{5}{3}\right)^T$.
+
+</details>
+
+**Tier 3 (Applied).** Fit a line $y = a + bt$ at $t = 500, 501, 502$ with $y = 2, 4, 5$. Compare the orthogonality of the two columns in the original design matrix $A$ with the centered matrix $A'$ obtained using $s = t - 501$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The original matrix $A = \begin{bmatrix} 1 & 500 \\ 1 & 501 \\ 1 & 502 \end{bmatrix}$ has nearly parallel columns (very large condition number). After centering $s = t - 501$, the new matrix $A' = \begin{bmatrix} 1 & -1 \\ 1 & 0 \\ 1 & 1 \end{bmatrix}$ has orthogonal columns! Solving is trivial and stable: $a' = \frac{2+4+5}{3} = \frac{11}{3}$, $b = \frac{-2 + 5}{2} = \frac{3}{2}$, giving $y = \frac{11}{3} + \frac{3}{2}(t - 501)$.
+
+</details>
+
+**Tier 4 (Proof and Analysis).** Let $A = QR$ where $Q$ is $m \times n$ with orthonormal columns and $R$ is invertible. Prove that the orthogonal projection matrix onto $\operatorname{Col} A$ satisfies $P = A(A^T A)^{-1} A^T = Q Q^T$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+We have $A^T A = (QR)^T (QR) = R^T Q^T Q R = R^T R$, so $(A^T A)^{-1} = R^{-1} (R^T)^{-1}$. Therefore:
+
+$$
+P = QR \left(R^{-1} (R^T)^{-1}\right) R^T Q^T = Q (R R^{-1}) ((R^T)^{-1} R^T) Q^T = Q Q^T.
+$$
+
+</details>
+
+**Tier 5 (Extension and Challenge).** In the *full* QR factorization, $Q_{\text{full}} = [Q \;\; Q_\perp]$ is an $m \times m$ square orthogonal matrix and $\begin{bmatrix} R \\ 0 \end{bmatrix}$ is $m \times n$. Prove that $\lVert Ax - b \rVert^2 = \lVert Q_{\text{full}}^T (Ax - b) \rVert^2 = \lVert Rx - Q^T b \rVert^2 + \lVert Q_\perp^T b \rVert^2$, which shows directly why $R\hat{x} = Q^T b$ minimizes the error without ever forming the normal equations!
+
+---
+
+**Additional Practice.**
 
 **Exercise 1.** Use the QR factorization of $A = \begin{bmatrix} 3 & 0 \\ 4 & 5 \\ 0 & 0 \end{bmatrix}$ to solve the least-squares problem $Ax = (3, 9, 2)$.
 

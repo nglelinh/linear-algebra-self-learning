@@ -21,7 +21,7 @@ excerpt: "Composition corresponds to the matrix product, invertible maps to inve
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
 Rotating the plane by $\alpha$ and then by $\beta$ is rotating by $\alpha + \beta$. In matrices:
 
@@ -31,10 +31,20 @@ $$
 
 Comparing the top-left entries: $\cos(\alpha + \beta) = \cos\beta\cos\alpha - \sin\beta\sin\alpha$. The trigonometric addition formula is just a product of two rotation matrices. And rotating by $-\alpha$ undoes rotating by $\alpha$: $R_{-\alpha} = R_\alpha^{-1}$.
 
-## Composition
+**Question:** How do composition and inversion of linear maps correspond to matrix multiplication and matrix inversion, and when are two vector spaces of different appearance ($P_3$, $M_{2 \times 2}$, $\mathbb{R}^4$) algebraically "the same space"?
+
+## 2. Intuition and Exploration
+
+When we compose two linear maps $T : U \to V$ followed by $S : V \to W$, we take two steps in sequence: $u \mapsto T(u) \mapsto S(T(u))$. In coordinates, each step is a matrix multiplication, so taking two steps in sequence is multiplying the two matrices (with the first map on the right). This makes associativity of matrix multiplication completely natural: composing three maps does not depend on whether we group the first two or the last two.
+
+If a transformation $T$ can be completely "undone" without losing information (like a rotation or reflection), the reverse process $T^{-1}$ is also linear and corresponds to the inverse matrix $A^{-1}$. By contrast, when $\det A = 0$, part of the space collapses to $0$ and cannot be recovered. Drag the slider $t$ in the interactive below to watch the inverse matrix undo a warp:
+
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=inverse&lang=en" title="Interactive: the inverse map" description="Drag t to let A⁻¹ undo the warp; when det A = 0 there is no inverse." height="660px" %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-theorem" markdown="1">
-**Theorem 1.** If $T : U \to V$ and $S : V \to W$ are linear, then $S \circ T$ is linear, and for bases $B, C, D$ of $U, V, W$:
+**Theorem 1 (Composition).** If $T : U \to V$ and $S : V \to W$ are linear, then $S \circ T$ is linear, and for bases $B, C, D$ of $U, V, W$:
 
 $$
 [S \circ T]_{D \leftarrow B} = [S]_{D \leftarrow C}\, [T]_{C \leftarrow B} .
@@ -47,10 +57,8 @@ $$
 
 This is why matrix multiplication was defined as in Lesson 3.1: it encodes composition of maps. Associativity $(AB)C = A(BC)$ also becomes obvious when viewed as composition.
 
-## Invertible maps and isomorphisms
-
 <div class="textbook-definition" markdown="1">
-**Definition 1.** A linear map $T : V \to W$ is *invertible* if there is a map $T^{-1} : W \to V$ with $T^{-1} \circ T = \operatorname{id}_V$ and $T \circ T^{-1} = \operatorname{id}_W$. An invertible linear map is an *isomorphism*. If there is an isomorphism from $V$ to $W$, we say $V$ and $W$ are *isomorphic* and write $V \cong W$.
+**Definition 1 (Invertible maps and isomorphisms).** A linear map $T : V \to W$ is *invertible* if there is a map $T^{-1} : W \to V$ with $T^{-1} \circ T = \operatorname{id}_V$ and $T \circ T^{-1} = \operatorname{id}_W$. An invertible linear map is an *isomorphism*. If there is an isomorphism from $V$ to $W$, we say $V$ and $W$ are *isomorphic* and write $V \cong W$.
 </div>
 
 <div class="textbook-theorem" markdown="1">
@@ -74,7 +82,7 @@ This is why matrix multiplication was defined as in Lesson 3.1: it encodes compo
 
 Meaning: as far as linear algebra is concerned, $P_3$, $M_{2 \times 2}$ and $\mathbb{R}^4$ are "the same space" under three names. Every question about independence, span or bases in $P_3$ can be solved with matrices in $\mathbb{R}^4$, as we did in Lessons 5.6 and 5.7.
 
-## Examples
+## 4. Worked Examples and Computation
 
 <div class="textbook-example" markdown="1">
 **Example 1.** $T(x, y) = (x + y,\ x - y)$ with matrix $A = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$, $\det A = -2 \ne 0$. The inverse is $A^{-1} = \tfrac12 \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$, i.e. $T^{-1}(u, v) = \big(\tfrac{u + v}{2}, \tfrac{u - v}{2}\big)$. Check: $T^{-1}(T(3, 1)) = T^{-1}(4, 2) = (3, 1)$.
@@ -88,15 +96,63 @@ Meaning: as far as linear algebra is concerned, $P_3$, $M_{2 \times 2}$ and $\ma
 **Example 3 (not invertible).** The projection $P(x, y) = (x, 0)$ is not invertible: $\det = 0$, and geometrically we cannot tell which point of the vertical line through a point of the $x$-axis it came from. The composition $P \circ P = P$: projecting twice is the same as projecting once.
 </div>
 
-## Application: undo and encryption
+## 5. Applications
 
 In image editing software, rotations, flips and scalings are isomorphisms, so they can be undone exactly with the inverse matrix. "Flattening" an image onto a line (a projection) cannot: the information is gone into the kernel. In the Hill cipher (Lessons 3.3, 4.3) the key $K$ must be an isomorphism of $(\mathbb{Z}_{26})^n$ for the receiver to decrypt; a key whose $\det K$ is not invertible modulo 26 sends two different plaintexts to the same ciphertext.
 
-## Interactive (Minh hoạ)
+## 6. Exercises and Extensions
 
-{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=inverse&lang=en" title="Interactive: the inverse map" description="Drag t to let A⁻¹ undo the warp; when det A = 0 there is no inverse." height="660px" %}
+**Tier 1 — Recognition & Direct Computation**
 
-## Exercises
+1. Let $T(x, y) = (x - 2y, 3x + y)$ and $S(x, y) = (2x, x - y)$. Find the matrix of $S \circ T$ and check by computing $S(T(x, y))$ directly.
+2. Determine whether $T : \mathbb{R}^2 \to \mathbb{R}^2$ given by $T(x, y) = (5x - 2y, -2x + y)$ is invertible, and write the formula for $T^{-1}(u, v)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+1. $[S \circ T] = \begin{bmatrix} 2 & 0 \\ 1 & -1 \end{bmatrix} \begin{bmatrix} 1 & -2 \\ 3 & 1 \end{bmatrix} = \begin{bmatrix} 2 & -4 \\ -2 & -3 \end{bmatrix}$. Directly: $S(x - 2y, 3x + y) = (2x - 4y, -2x - 3y)$.
+2. $\det A = 5 - 4 = 1 \ne 0$, so $T$ is invertible; $A^{-1} = \begin{bmatrix} 1 & 2 \\ 2 & 5 \end{bmatrix}$, hence $T^{-1}(u, v) = (u + 2v, 2u + 5v)$.
+
+</details>
+
+**Tier 2 — Conceptual Understanding & Explanation**
+
+3. Are the space of $2 \times 2$ symmetric matrices and the polynomial space $P_2$ isomorphic? Explain why, and write down an explicit isomorphism if they are.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Yes, because both have dimension $3$. One explicit isomorphism is $T\begin{pmatrix} a & b \\ b & c \end{pmatrix} = a + bx + cx^2$.
+
+</details>
+
+**Tier 3 — Application & Connection**
+
+4. Let $T : P_1 \to \mathbb{R}^2$ be defined by $T(p) = (p(0) + p(1),\; p(1) - p(0))$. Prove that $T$ is an isomorphism and find $T^{-1}(6, 2)$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+For $p(x) = a + bx$, $T(p) = (2a + b,\ b)$. Its matrix relative to $\{1, x\}$ and the standard basis is $\begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}$ with $\det = 2 \ne 0$, so $T$ is an isomorphism. Solving $(2a + b, b) = (6, 2)$ yields $b = 2, a = 2$, so $T^{-1}(6, 2) = 2 + 2x$.
+
+</details>
+
+**Tier 4 — Proof & Analysis**
+
+5. Let $T : V \to W$ and $S : W \to U$ be isomorphisms of vector spaces. Prove that $S \circ T : V \to U$ is also an isomorphism and that $(S \circ T)^{-1} = T^{-1} \circ S^{-1}$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+$S \circ T$ is linear by Theorem 1. Check directly: $(T^{-1} \circ S^{-1}) \circ (S \circ T) = T^{-1} \circ (S^{-1} \circ S) \circ T = T^{-1} \circ \operatorname{id}_W \circ T = \operatorname{id}_V$, and similarly $(S \circ T) \circ (T^{-1} \circ S^{-1}) = \operatorname{id}_U$.
+
+</details>
+
+**Tier 5 — Challenge & Extension**
+
+6. On the infinite-dimensional space $P$ of all polynomials of arbitrary degree, consider the right-shift operator $R(p)(x) = x\,p(x)$ and the left-shift operator $L(a_0 + a_1 x + \dots + a_n x^n) = a_1 + a_2 x + \dots + a_n x^{n-1}$. Verify that $L \circ R = \operatorname{id}_P$ while $R \circ L \ne \operatorname{id}_P$. Why does this not contradict Exercise 5 below?
+
+**Additional Practice.**
 
 **Exercise 1 (basic).** Let $T(x, y) = (2x + y,\ x + y)$. Find $T^{-1}$.
 

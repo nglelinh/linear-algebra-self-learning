@@ -20,14 +20,34 @@ excerpt: "A symmetric matrix is positive definite when xᵀAx > 0 for all x ≠ 
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
-The function $f(x, y) = 2x^2 - 2xy + 2y^2$ has a critical point at $(0, 0)$. Is it a minimum, a maximum or a saddle point? In one variable we look at the sign of $f''$. In several variables the question becomes: is the quadratic form $x^TAx$ **always positive** for $x \neq 0$? Here $A = \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}$.
+The function $f(x, y) = 2x^2 - 2xy + 2y^2$ has a critical point at $(0, 0)$ (since $\nabla f(0, 0) = (0, 0)$). Is $(0, 0)$ a minimum, a maximum, or a saddle point? In one variable, we simply check the sign of the second derivative $f''(0)$. In several variables, the local shape is governed by the quadratic form $q(x) = x^TAx$ with $A = \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}$.
 
-## Definitions
+**Question:** What algebraic condition on a symmetric matrix $A$ guarantees that $x^TAx$ is strictly positive in every nonzero direction $x \neq 0$, and how can we test it without checking infinitely many vectors?
+
+In the principal-axis coordinates (Lesson 10-03), $x^TAx = \sum \lambda_i y_i^2$. This weighted sum of squares shows that the sign of $q(x)$ is completely determined by the signs of the eigenvalues of $A$.
+
+## 2. Intuition and Exploration
+
+### Bowls, saddles, and troughs
+
+For $n = 2$, the graph $z = x^TAx$ gives an immediate geometric picture of definiteness:
+
+- **Upward bowl (positive definite):** moving away from $(0, 0)$ in any direction increases $z$ strictly ($x^TAx > 0$). Both principal axes curve upward ($\lambda_1, \lambda_2 > 0$).
+- **Flat trough (positive semidefinite):** $z$ never goes negative ($x^TAx \ge 0$), yet there is a completely flat line along the bottom ($\lambda_2 = 0$).
+- **Saddle (indefinite):** walking along one axis goes uphill ($\lambda_1 > 0$), while walking along the perpendicular axis goes downhill ($\lambda_2 < 0$).
+
+Thanks to the principal axes theorem, we never have to test $x^TAx$ in every direction—checking the signs of the eigenvalues (or just $a_{11}$ and $\det A$ for $2 \times 2$ matrices) tells the whole story.
+
+### Interactive: Classifying quadratic forms
+
+{% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=def&preset=saddle&lang=en" title="Interactive: Classifying quadratic forms" description="Bowl, saddle or trough: eigenvalue signs and the 3D surface." height="900px" %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-definition" markdown="1">
-**Definition.** A symmetric matrix $A$ (or the quadratic form $q(x) = x^TAx$) is
+**Definition 1 (Definiteness).** A symmetric matrix $A$ (or the quadratic form $q(x) = x^TAx$) is
 
 - **positive definite** if $x^TAx > 0$ for all $x \neq 0$;
 - **positive semidefinite** if $x^TAx \ge 0$ for all $x$;
@@ -35,30 +55,20 @@ The function $f(x, y) = 2x^2 - 2xy + 2y^2$ has a critical point at $(0, 0)$. Is 
 - **indefinite** if $x^TAx$ takes both positive and negative values.
 </div>
 
-## The eigenvalue test
-
 <div class="textbook-theorem" markdown="1">
-**Theorem 1.** A symmetric matrix $A$ is positive definite if and only if all its eigenvalues are positive; positive semidefinite if and only if all its eigenvalues are nonnegative; indefinite if and only if it has both a positive and a negative eigenvalue.
+**Theorem 1 (The eigenvalue test).** A symmetric matrix $A$ is positive definite if and only if all its eigenvalues are positive; positive semidefinite if and only if all its eigenvalues are nonnegative; indefinite if and only if it has both a positive and a negative eigenvalue.
 </div>
 
 <div class="textbook-proof" markdown="1">
 **Proof.** By the principal axes theorem (Lesson 10-03), with $y = Q^Tx$: $x^TAx = \sum\lambda_iy_i^2$, and $x \neq 0 \iff y \neq 0$. If every $\lambda_i > 0$, the sum is positive for $y \neq 0$. Conversely, taking $x = q_i$ (i.e. $y = e_i$) gives $q_i^TAq_i = \lambda_i$, so positive definiteness forces $\lambda_i > 0$. The other cases are similar.
 </div>
 
-<div class="textbook-example" markdown="1">
-**Example 1 (the motivating example).** $A = \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}$ has eigenvalues $1$ and $3$: positive definite, so $(0, 0)$ is a strict minimum of $f$. Alternatively, by completing the square: $2x^2 - 2xy + 2y^2 = 2\big(x - \tfrac{y}{2}\big)^2 + \tfrac32y^2 > 0$ for $(x, y) \neq 0$.
-</div>
-
-<div class="textbook-example" markdown="1">
-**Example 2.** $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$ has eigenvalues $3$ and $-1$: indefinite (for instance $q(1, -1) = -2 < 0 < q(1, 1) = 6$). $\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ has eigenvalues $2$ and $0$: positive semidefinite, since $q = (x + y)^2 \ge 0$ but $q(1, -1) = 0$.
-</div>
-
 For $2 \times 2$ matrices, use $\operatorname{tr} A = \lambda_1 + \lambda_2$ and $\det A = \lambda_1\lambda_2$: $A$ is positive definite if and only if $\det A > 0$ and $a_{11} > 0$ (together these force the eigenvalues to have the same sign and a positive sum, since $\operatorname{tr}A > 0$ when $a_{11} > 0$ and $a_{11}a_{22} > b^2 \ge 0$).
 
-## The Gram matrix $A^TA$
+The most important source of positive (semi)definite matrices in linear algebra is the Gram matrix $A^TA$:
 
 <div class="textbook-theorem" markdown="1">
-**Theorem 2.** For every $m \times n$ matrix $A$, $A^TA$ is positive semidefinite. It is positive definite if and only if the columns of $A$ are linearly independent.
+**Theorem 2 (The Gram matrix $A^TA$).** For every $m \times n$ matrix $A$, $A^TA$ is positive semidefinite. It is positive definite if and only if the columns of $A$ are linearly independent.
 </div>
 
 <div class="textbook-proof" markdown="1">
@@ -67,21 +77,96 @@ For $2 \times 2$ matrices, use $\operatorname{tr} A = \lambda_1 + \lambda_2$ and
 
 This explains why the normal equations $A^TA\hat x = A^Tb$ (Lesson 08-02) have a unique solution when the columns of $A$ are independent: $A^TA$ is positive definite, hence invertible. Conversely, every positive definite matrix has the form $R^TR$ (Lesson 10-05, the Cholesky factorization).
 
-## Application: the Hessian test for extrema
+## 4. Worked Examples and Computation
+
+<div class="textbook-example" markdown="1">
+**Example 1 (opening problem).** Consider $A = \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}$. Since $\operatorname{tr} A = 4$ and $\det A = 3$, its eigenvalues are $1$ and $3$: both positive, so $A$ is positive definite and $(0, 0)$ is a strict minimum of $f$.
+
+Alternatively, by completing the square:
+
+$$
+2x^2 - 2xy + 2y^2 = 2\left(x - \frac{y}{2}\right)^2 + \frac{3}{2}y^2 > 0 \quad \text{for } (x, y) \neq (0, 0).
+$$
+</div>
+
+<div class="textbook-example" markdown="1">
+**Example 2 (Indefinite and positive semidefinite).**
+
+- $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$ has eigenvalues $3$ and $-1$: **indefinite** (for instance, $q(1, -1) = -2 < 0 < q(1, 1) = 6$).
+- $\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ has eigenvalues $2$ and $0$: **positive semidefinite**, since $q(x, y) = (x + y)^2 \ge 0$ everywhere, yet $q(1, -1) = 0$.
+</div>
+
+## 5. Applications
 
 At a critical point $x^\ast$ ($\nabla f(x^\ast) = 0$) of a smooth function $f$, let $H$ be the Hessian:
 
 - $H$ positive definite $\Rightarrow$ strict minimum; $H$ negative definite $\Rightarrow$ strict maximum;
 - $H$ indefinite $\Rightarrow$ saddle point;
-- $H$ only semidefinite: inconclusive.
+- $H$ only semidefinite: inconclusive from second derivatives alone.
 
-In optimization, a function whose Hessian is positive definite everywhere is **strictly convex** and has at most one minimum; this is the basis of the Optimization course (Chapters 02–03). In probability, a covariance matrix $\operatorname{Cov}(X) = \mathbb{E}[(X - \mu)(X - \mu)^T]$ is always positive semidefinite, since $v^T\operatorname{Cov}(X)v = \operatorname{Var}(v^TX) \ge 0$.
+In optimization, a function whose Hessian is positive definite everywhere is **strictly convex** and has at most one global minimum; this is the basis of the Optimization course. In probability, a covariance matrix $\operatorname{Cov}(X) = \mathbb{E}[(X - \mu)(X - \mu)^T]$ is always positive semidefinite, because for every vector $v$,
 
-## Interactive (Minh hoạ)
+$$
+v^T\operatorname{Cov}(X)v = \operatorname{Var}(v^TX) \ge 0.
+$$
 
-{% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=def&preset=saddle&lang=en" title="Interactive: Classifying quadratic forms" description="Bowl, saddle or trough: eigenvalue signs and the 3D surface." height="900px" %}
+## 6. Exercises and Extensions
 
-## Exercises
+### Tier 1: Computational
+
+1. Classify $A = \begin{bmatrix} 4 & 2 \\ 2 & 3 \end{bmatrix}$ (positive definite, positive semidefinite, or indefinite) using both the $2 \times 2$ test ($a_{11}, \det A$) and completing the square.
+2. Let $B = \begin{bmatrix} 1 & -1 \\ 2 & 0 \\ 0 & 2 \end{bmatrix}$. Compute $A = B^T B$ and determine whether $A$ is positive definite.
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 1)</summary>
+
+1. $a_{11} = 4 > 0$ and $\det A = 12 - 4 = 8 > 0$, so $A$ is **positive definite**. Completing the square: $q(x, y) = 4x^2 + 4xy + 3y^2 = 4(x + \tfrac{1}{2}y)^2 + 2y^2 > 0$ for all $(x, y) \neq (0, 0)$.
+2. $A = B^T B = \begin{bmatrix} 5 & -1 \\ -1 & 5 \end{bmatrix}$. Because the two columns of $B$ are linearly independent ($\operatorname{rank} B = 2$), Theorem 2 guarantees $A$ is positive definite (check: $a_{11} = 5 > 0$, $\det A = 24 > 0$).
+
+</details>
+
+### Tier 2: Conceptual
+
+3. If every entry of a symmetric matrix $A$ is strictly positive ($a_{ij} > 0$), must $A$ be positive definite? Give an example to illustrate.
+4. A $3 \times 3$ symmetric matrix $A$ satisfies $\det A > 0$. Is that enough to conclude $A$ is positive definite?
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 2)</summary>
+
+3. No! For instance, $A = \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$ has all positive entries, yet $\det A = -3 < 0$, so it has eigenvalue $-1 < 0$ (indefinite).
+4. Not enough: $\det A = \lambda_1 \lambda_2 \lambda_3 > 0$ also holds if $A$ has **two negative** eigenvalues and **one positive** eigenvalue (e.g. $\operatorname{diag}(2, -1, -1)$ has $\det = 2 > 0$ but is indefinite).
+
+</details>
+
+### Tier 3: Analytical & Proofs
+
+5. Prove that if $A$ is positive definite and $M$ is an $n \times k$ matrix with linearly independent columns, then the $k \times k$ matrix $M^T A M$ is also positive definite.
+6. Prove that every symmetric positive definite matrix $A$ satisfies $\operatorname{tr}(A) > 0$ and $\det(A) > 0$.
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 3)</summary>
+
+5. First, $(M^T A M)^T = M^T A^T M = M^T A M$, so $M^T A M$ is symmetric. For any $y \in \mathbb{R}^k \setminus \{0\}$, linear independence of the columns of $M$ implies $My \neq 0$. Since $A$ is positive definite, $y^T(M^T A M)y = (My)^T A (My) > 0$. Hence $M^T A M$ is positive definite.
+6. By Theorem 1, every eigenvalue $\lambda_1, \dots, \lambda_n$ of $A$ is strictly positive ($\lambda_i > 0$). Therefore $\operatorname{tr}(A) = \sum_{i=1}^n \lambda_i > 0$ and $\det(A) = \prod_{i=1}^n \lambda_i > 0$.
+
+</details>
+
+### Tier 4: Comparative & Critical Thinking
+
+7. In Ridge regression, the normal equations $X^T X \hat{\beta} = X^T y$ are replaced by $(X^T X + \lambda I)\hat{\beta} = X^T y$ with $\lambda > 0$. Explain through positive definiteness why $X^T X$ may fail to be invertible (especially when the number of features $p > n$), whereas $X^T X + \lambda I$ is always positive definite and invertible.
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 4)</summary>
+
+By Theorem 2, $X^T X$ is always positive semidefinite ($\lambda_i \ge 0$), but when the columns of $X$ are linearly dependent (for example when $p > n$), $X^T X$ has a zero eigenvalue and is singular. Adding $\lambda I$ ($\lambda > 0$) gives $v^T(X^T X + \lambda I)v = \lVert Xv \rVert^2 + \lambda \lVert v \rVert^2 \ge \lambda \lVert v \rVert^2 > 0$ for all $v \neq 0$ (shifting every eigenvalue to $\lambda_i + \lambda \ge \lambda > 0$). Thus $X^T X + \lambda I$ is strictly positive definite and uniquely invertible.
+
+</details>
+
+### Tier 5: Exploratory
+
+8. Suppose $A$ and $B$ are two $n \times n$ symmetric positive definite matrices. We know $A + B$ is positive definite, while $AB$ is not necessarily symmetric. Are the eigenvalues of the product $AB$ still always real and positive? Try to prove it by considering the similar matrix $A^{1/2} B A^{1/2}$.
+
+**Additional Practice.**
 
 **Exercise 1.** Determine the sign of the quadratic form $q = 2x^2 + 2xy + 2y^2$ in two ways: eigenvalues and completing the square.
 

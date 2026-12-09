@@ -20,9 +20,11 @@ excerpt: "Tổ hợp tuyến tính, span của một họ vectơ, và cách ki�
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
-Một trại chăn nuôi có hai loại thức ăn. Mỗi kg loại A chứa 20 g đạm và 5 g chất béo; mỗi kg loại B chứa 10 g đạm và 10 g chất béo. Muốn cho đàn vật nuôi đúng 50 g đạm và 25 g chất béo thì trộn bao nhiêu kg mỗi loại?
+Một trại chăn nuôi có hai loại thức ăn. Mỗi kg loại A chứa 20 g đạm và 5 g chất béo; mỗi kg loại B chứa 10 g đạm và 10 g chất béo.
+
+**Câu hỏi:** Muốn cho đàn vật nuôi đúng 50 g đạm và 25 g chất béo thì trộn bao nhiêu kg mỗi loại, và nói chung có thể tạo ra được tập hợp những khẩu phần nào từ hai loại thức ăn này?
 
 Gọi số kg là $a$ và $b$. Ta cần
 
@@ -32,7 +34,27 @@ $$
 
 Từ $20a + 10b = 50$ và $5a + 10b = 25$, trừ hai phương trình được $15a = 25$, nên $a = b = 5/3$. Vế trái gọi là một *tổ hợp tuyến tính* của hai vectơ thức ăn. Câu hỏi "trộn được những khẩu phần nào" là câu hỏi về *không gian sinh* của chúng.
 
-## Tổ hợp tuyến tính
+## 2. Trực giác và Khám phá
+
+### Hình ảnh bước đi và không gian sinh trong $\mathbb{R}^2$, $\mathbb{R}^3$
+
+Ta có thể hình dung mỗi $v_i$ là một loại bước đi. Một tổ hợp tuyến tính là một lộ trình: đi $c_1$ bước loại 1, $c_2$ bước loại 2, ... Hệ số âm nghĩa là đi lùi, hệ số không nguyên nghĩa là đi một phần bước.
+
+- Span của một vectơ $v \ne 0$ là đường thẳng qua gốc chứa $v$. Span của vectơ $0$ chỉ là $\{0\}$.
+- Span của hai vectơ không cùng phương trong $\mathbb{R}^3$ là mặt phẳng qua gốc chứa chúng. Nếu hai vectơ cùng phương, span chỉ là một đường thẳng.
+- Span của ba vectơ trong $\mathbb{R}^3$ là cả $\mathbb{R}^3$ nếu chúng không cùng nằm trên một mặt phẳng qua gốc.
+
+Span luôn chứa gốc $0$ (lấy mọi hệ số bằng 0). Vì vậy đường thẳng $x = (1, 0) + t(0, 1)$ không phải là span của vectơ nào: nó không đi qua gốc.
+
+### Tương tác: Tổ hợp tuyến tính và không gian sinh
+
+{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=span" title="Minh hoạ: tổ hợp tuyến tính và không gian sinh" description="Kéo a, b và các hệ số c₁, c₂; bấm “Quét mọi tổ hợp” để thấy span{a, b}." height="640px" %}
+
+### Video ngắn: Tổ hợp tuyến tính phủ kín mặt phẳng
+
+{% include reel.html src="linear-combination-span.mp4" caption="Co giãn a, nối thêm d · b, lưới do a và b dựng nên phủ kín mặt phẳng; kéo b về cùng phương với a thì lưới sụp thành một đường thẳng. Bản im lặng." %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 1 (Tổ hợp tuyến tính).** Cho các vectơ $v_1, \dots, v_k \in \mathbb{R}^n$. Một *tổ hợp tuyến tính* của chúng là vectơ dạng
@@ -44,10 +66,6 @@ $$
 Các số $c_i$ gọi là *hệ số* của tổ hợp.
 </div>
 
-Hình dung: mỗi $v_i$ là một loại bước đi. Một tổ hợp tuyến tính là một lộ trình: đi $c_1$ bước loại 1, $c_2$ bước loại 2, ... Hệ số âm nghĩa là đi lùi, hệ số không nguyên nghĩa là đi một phần bước.
-
-## Không gian sinh
-
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 2 (Span).** *Không gian sinh* (span) của $v_1, \dots, v_k$ là tập mọi tổ hợp tuyến tính của chúng:
 
@@ -57,14 +75,6 @@ $$
 
 Quy ước $\operatorname{span}\varnothing = \{0\}$. Nếu $\operatorname{span}\{v_1, \dots, v_k\} = \mathbb{R}^n$, ta nói họ này *sinh ra* $\mathbb{R}^n$.
 </div>
-
-### Hình ảnh trong $\mathbb{R}^2$ và $\mathbb{R}^3$
-
-- Span của một vectơ $v \ne 0$ là đường thẳng qua gốc chứa $v$. Span của vectơ $0$ chỉ là $\{0\}$.
-- Span của hai vectơ không cùng phương trong $\mathbb{R}^3$ là mặt phẳng qua gốc chứa chúng. Nếu hai vectơ cùng phương, span chỉ là một đường thẳng.
-- Span của ba vectơ trong $\mathbb{R}^3$ là cả $\mathbb{R}^3$ nếu chúng không cùng nằm trên một mặt phẳng qua gốc.
-
-Span luôn chứa gốc $0$ (lấy mọi hệ số bằng 0). Vì vậy đường thẳng $x = (1, 0) + t(0, 1)$ không phải là span của vectơ nào: nó không đi qua gốc.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 1 (Span đóng với hai phép toán).** Cho $S = \operatorname{span}\{v_1, \dots, v_k\}$. Nếu $x, y \in S$ và $c \in \mathbb{R}$ thì $x + y \in S$ và $c\,x \in S$.
@@ -88,7 +98,7 @@ $$
 **Chứng minh.** Tập bên phải nằm trong tập bên trái: lấy hệ số của $w$ bằng 0. Ngược lại, viết $w = \sum a_i v_i$. Một tổ hợp $\sum c_i v_i + c\,w = \sum (c_i + c\,a_i) v_i$ thuộc tập bên phải.
 </div>
 
-## Kiểm tra một vectơ có thuộc span hay không
+## 4. Ví dụ minh họa và Tính toán
 
 Câu hỏi "$b \in \operatorname{span}\{v_1, \dots, v_k\}$?" tương đương với câu hỏi: hệ phương trình $c_1 v_1 + \cdots + c_k v_k = b$ (ẩn là $c_1, \dots, c_k$) có nghiệm không? Chương 02 cho một thuật toán tổng quát; với các ví dụ nhỏ ta giải trực tiếp.
 
@@ -118,21 +128,69 @@ Hệ luôn có nghiệm, nên mọi $b$ đều thuộc span. Với $b = (7, 4)$ 
 **Ví dụ 3.** Span của $(1, 2)$ và $(2, 4)$ là gì? Vì $(2, 4) = 2(1, 2)$, theo Định lý 2 span chỉ là đường thẳng $\{t(1, 2)\}$, tức đường $y = 2x$. Điểm $(1, 0)$ không tới được.
 </div>
 
-## Ứng dụng: khẩu phần và hỗn hợp
+## 5. Ứng dụng
 
-Quay lại ví dụ mở đầu. Hai vectơ $(20, 5)$ và $(10, 10)$ không cùng phương, nên span của chúng là cả $\mathbb{R}^2$: mọi cặp (đạm, chất béo) đều đạt được *nếu cho phép hệ số âm*. Trong thực tế số kg không thể âm, nên chỉ đạt được các khẩu phần nằm trong góc giữa hai vectơ, tức các tổ hợp với $a, b \ge 0$. Ví dụ khẩu phần $(10, 20)$ đòi hỏi $a = -2/3 < 0$, không trộn được. Tập các tổ hợp với hệ số không âm gọi là *nón*; nó là đối tượng chính của quy hoạch tuyến tính trong khoá Tối ưu.
+Quay lại bài toán mở đầu. Hai vectơ $(20, 5)$ và $(10, 10)$ không cùng phương, nên span của chúng là cả $\mathbb{R}^2$: mọi cặp (đạm, chất béo) đều đạt được *nếu cho phép hệ số âm*. Trong thực tế số kg không thể âm, nên chỉ đạt được các khẩu phần nằm trong góc giữa hai vectơ, tức các tổ hợp với $a, b \ge 0$. Ví dụ khẩu phần $(10, 20)$ đòi hỏi $a = -2/3 < 0$, không trộn được. Tập các tổ hợp với hệ số không âm gọi là *nón*; nó là đối tượng chính của quy hoạch tuyến tính trong khoá Tối ưu.
 
 Cùng ý đó xuất hiện trong pha màu (màn hình trộn đỏ, lục, lam với cường độ không âm), trong hoá học (cân bằng phương trình phản ứng), và trong học máy (lớp tuyến tính của mạng nơ-ron tính tổ hợp tuyến tính của các đặc trưng).
 
-## Minh hoạ
+## 6. Bài tập và mở rộng
 
-{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=span" title="Minh hoạ: tổ hợp tuyến tính và không gian sinh" description="Kéo a, b và các hệ số c₁, c₂; bấm “Quét mọi tổ hợp” để thấy span{a, b}." height="640px" %}
+**Bậc 1: Tính toán cơ bản.**
 
-### Video ngắn: Tổ hợp tuyến tính phủ kín mặt phẳng
+1. Vectơ $b = (4, -1, 7)$ có phải là tổ hợp tuyến tính của $v_1 = (1, 0, 2)$ và $v_2 = (2, -1, 3)$ không? Nếu có, hãy tìm các hệ số.
+2. Cho $u = (1, 3)$ và $v = (-2, 1)$. Tìm các hệ số $c_1, c_2$ để $c_1 u + c_2 v = (5, 8)$.
 
-{% include reel.html src="linear-combination-span.mp4" caption="Co giãn a, nối thêm d · b, lưới do a và b dựng nên phủ kín mặt phẳng; kéo b về cùng phương với a thì lưới sụp thành một đường thẳng. Bản im lặng." %}
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 1)</summary>
 
-## Bài tập
+1. Giải $c_1(1, 0, 2) + c_2(2, -1, 3) = (4, -1, 7)$: thành phần thứ hai cho $-c_2 = -1 \implies c_2 = 1$; thành phần đầu cho $c_1 + 2(1) = 4 \implies c_1 = 2$. Kiểm tra thành phần ba: $2(2) + 1(3) = 7$ (đúng). Vậy $b = 2v_1 + v_2$.
+2. Hệ $c_1 - 2c_2 = 5$ và $3c_1 + c_2 = 8 \implies c_2 = 8 - 3c_1$. Thế vào phương trình đầu: $c_1 - 2(8 - 3c_1) = 5 \implies 7c_1 = 21 \implies c_1 = 3$, suy ra $c_2 = -1$.
+
+</details>
+
+**Bậc 2: Hiểu khái niệm.**
+
+3. Tập $L = \{(1, 2) + t(3, -1) : t \in \mathbb{R}\}$ có thể là $\operatorname{span}(S)$ của một tập $S$ nào đó không? Vì sao?
+4. Nếu $v_1, v_2 \in \mathbb{R}^3$ thoả mãn $\operatorname{span}\{v_1, v_2\}$ chỉ là một đường thẳng đi qua gốc toạ độ, thì mối quan hệ giữa $v_1$ và $v_2$ là gì?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 2)</summary>
+
+3. **Không.** Mọi $\operatorname{span}(S)$ đều phải chứa vectơ không $(0, 0)$. Đường thẳng $L$ không đi qua $(0, 0)$ (vì $1 + 3t = 0 \implies t = -1/3$, khi đó $2 - t = 7/3 \ne 0$).
+4. Một trong hai vectơ là bội của vectơ kia (chúng cùng phương, hoặc có ít nhất một vectơ bằng $0$).
+
+</details>
+
+**Bậc 3: Phân tích và Chứng minh.**
+
+5. Cho $u, v, w \in \mathbb{R}^n$. Chứng minh rằng $\operatorname{span}\{u, v, w\} = \operatorname{span}\{u, u + v, u + v + w\}$.
+6. Giả sử $S_1 \subseteq S_2 \subseteq \mathbb{R}^n$. Chứng minh rằng $\operatorname{span}(S_1) \subseteq \operatorname{span}(S_2)$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 3)</summary>
+
+5. Mỗi vectơ $u$, $u+v$, $u+v+w$ đều là tổ hợp tuyến tính của $\{u, v, w\}$, nên $\operatorname{span}\{u, u+v, u+v+w\} \subseteq \operatorname{span}\{u, v, w\}$. Ngược lại, $u = u$, $v = (u+v) - u$, $w = (u+v+w) - (u+v)$, nên cả $u, v, w$ đều thuộc $\operatorname{span}\{u, u+v, u+v+w\}$, suy ra chiều bao hàm ngược lại.
+6. Mọi phần tử $x \in \operatorname{span}(S_1)$ là tổ hợp tuyến tính của hữu hạn phần tử thuộc $S_1$. Vì $S_1 \subseteq S_2$, các phần tử này cũng thuộc $S_2$, nên $x \in \operatorname{span}(S_2)$.
+
+</details>
+
+**Bậc 4: So sánh và Tư duy phản biện.**
+
+7. Một sinh viên nói: *"Nếu hai vectơ $u, v \in \mathbb{R}^3$ đều khác $0$ và không cùng phương, đồng thời $w \in \mathbb{R}^3$ cũng khác $0$, thì $\operatorname{span}\{u, v, w\}$ chắc chắn bằng cả $\mathbb{R}^3$."* Nhận định này đúng hay sai? Nếu sai, hãy đưa ra phản ví dụ và điều kiện đúng.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 4)</summary>
+
+**Sai.** Nếu $w$ nằm ngay trong mặt phẳng $\operatorname{span}\{u, v\}$ (ví dụ $u = (1, 0, 0)$, $v = (0, 1, 0)$, $w = (1, 1, 0)$), thì theo Định lý 2, $\operatorname{span}\{u, v, w\} = \operatorname{span}\{u, v\}$ vẫn chỉ là mặt phẳng $z = 0$, không bằng $\mathbb{R}^3$. Điều kiện đúng là $w \notin \operatorname{span}\{u, v\}$.
+
+</details>
+
+**Bậc 5: Khám phá mở rộng.**
+
+8. Trong đồ hoạ máy tính, một tam giác có ba đỉnh $A, B, C \in \mathbb{R}^3$. Tập hợp các tổ hợp $c_1 A + c_2 B + c_3 C$ với $c_1, c_2, c_3 \ge 0$ và $c_1 + c_2 + c_3 = 1$ (gọi là *toạ độ trọng tâm* hay *tổ hợp lồi*) tạo thành hình gì? Tại sao điều kiện $c_1 + c_2 + c_3 = 1$ lại xuất hiện khi ta chuyển từ không gian sinh (gắn với gốc $O$) sang hình học của các điểm?
+
+**Luyện tập thêm.**
 
 **Bài tập 1 (cơ bản).** Vectơ $(1, 2, 3)$ có thuộc $\operatorname{span}\{(1, 1, 0), (0, 1, 1)\}$ không?
 

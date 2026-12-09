@@ -20,11 +20,13 @@ excerpt: "Keeping the k largest terms of the SVD gives the best rank-k approxima
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
-A ratings table of $1000$ users $\times$ $500$ movies has $500{,}000$ numbers. If users' tastes depend on only about $20$ "factors" (action, romance, comedy...), the table is nearly a rank-$20$ matrix, and $20 \cdot (1000 + 500) = 30{,}000$ numbers suffice to store it. Question: among all rank-$k$ matrices, which one is **closest** to $A$? The SVD answers this completely.
+A ratings table of $1000$ users $\times$ $500$ movies has $500{,}000$ numbers. If users' tastes depend on only about $20$ "factors" (action, romance, comedy...), the table is nearly a rank-$20$ matrix, and $20 \cdot (1000 + 500) = 30{,}000$ numbers suffice to store it.
 
-## The rank-$k$ approximation
+**Question:** Among all matrices $B$ of rank at most $k$, which one is **closest** to $A$, and what is the exact minimum approximation error?
+
+## 2. Intuition and Exploration
 
 The SVD writes $A$ as a sum of rank-1 layers in decreasing order of importance:
 
@@ -32,13 +34,19 @@ $$
 A = \sigma_1u_1v_1^T + \sigma_2u_2v_2^T + \dots + \sigma_ru_rv_r^T.
 $$
 
-Keep the first $k$ layers:
+Keep the first $k$ layers and discard the tail of small singular values:
 
 $$
 A_k = \sigma_1u_1v_1^T + \dots + \sigma_ku_kv_k^T = U_k\Sigma_kV_k^T,
 $$
 
 where $U_k$, $V_k$ are the first $k$ columns of $U$, $V$ and $\Sigma_k = \operatorname{diag}(\sigma_1, \dots, \sigma_k)$. The matrix $A_k$ has rank $k$, and storing it takes $k(m + n + 1)$ numbers instead of $mn$.
+
+In practice, plot the $\sigma_i$ (often on a log scale) and pick $k$ at the "elbow", where the plot changes from falling fast to flat; or pick the smallest $k$ that keeps, say, $95\%$ of the energy. Real data usually has fast-decaying singular values, so a small $k$ is enough.
+
+{% include interactive-frame.html path="interactives/chapter11/svd.html?mode=low&lang=en" title="Interactive: rank-1 approximation" description="Keep σ₁u₁v₁ᵀ: the ellipse flattens to a segment and the error is σ₂." height="640px" %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-theorem" markdown="1">
 **Theorem 1 (Eckart–Young–Mirsky).** For every matrix $B$ of rank at most $k$:
@@ -60,6 +68,14 @@ $$
 So $\lVert A - B \rVert_2 \ge \sigma_{k+1}$. The Frobenius case uses a similar idea for each singular value; we omit it.
 </div>
 
+By Theorem 1, the relative Frobenius error is:
+
+$$
+\frac{\lVert A - A_k \rVert_F}{\lVert A \rVert_F} = \sqrt{\frac{\sigma_{k+1}^2 + \dots + \sigma_r^2}{\sigma_1^2 + \dots + \sigma_r^2}}.
+$$
+
+## 4. Worked Examples and Computation
+
 <div class="textbook-example" markdown="1">
 **Example 1.** For $A = \begin{bmatrix} 3 & 0 \\ 4 & 5 \end{bmatrix}$ (Lesson 11-01), $\sigma_1 = 3\sqrt5$, $u_1 = \tfrac{1}{\sqrt{10}}(1, 3)$, $v_1 = \tfrac{1}{\sqrt2}(1, 1)$:
 
@@ -70,26 +86,64 @@ $$
 The error is $\lVert A - A_1 \rVert_F = \tfrac12\sqrt{9 + 9 + 1 + 1} = \sqrt5 = \sigma_2$. The share of "energy" kept: $\sigma_1^2/(\sigma_1^2 + \sigma_2^2) = 45/50 = 90\%$.
 </div>
 
-## Choosing $k$
-
-By Theorem 1, the relative Frobenius error is
-
-$$
-\frac{\lVert A - A_k \rVert_F}{\lVert A \rVert_F} = \sqrt{\frac{\sigma_{k+1}^2 + \dots + \sigma_r^2}{\sigma_1^2 + \dots + \sigma_r^2}}.
-$$
-
-In practice, plot the $\sigma_i$ (often on a log scale) and pick $k$ at the "elbow", where the plot changes from falling fast to flat; or pick the smallest $k$ that keeps, say, $95\%$ of the energy. Real data usually has fast-decaying singular values, so a small $k$ is enough.
-
-## Application: recommender systems and LoRA
+## 5. Applications
 
 - **Recommender systems.** A user $\times$ item ratings table is approximated by a low-rank matrix $A_k = (U_k\Sigma_k^{1/2})(\Sigma_k^{1/2}V_k^T)$: each user and each item gets a $k$-dimensional vector, and the predicted rating is their dot product. The Netflix Prize (2006–2009) popularized this approach (Chapter 14).
 - **Fine-tuning large language models (LoRA).** Instead of updating a whole $d \times d$ weight matrix $W$, we learn only a low-rank update $\Delta W = BA$ with $B$ of size $d \times k$, $A$ of size $k \times d$, $k \ll d$. The idea rests on the observation that useful updates have fast-decaying singular values.
 
-## Interactive (Minh hoạ)
+## 6. Exercises and Extensions
 
-{% include interactive-frame.html path="interactives/chapter11/svd.html?mode=low&lang=en" title="Interactive: rank-1 approximation" description="Keep σ₁u₁v₁ᵀ: the ellipse flattens to a segment and the error is σ₂." height="640px" %}
+### Tier 1: Computational
 
-## Exercises
+1. A $5 \times 4$ matrix $A$ has singular values $\sigma_1 = 6, \sigma_2 = 3, \sigma_3 = 1, \sigma_4 = 0$. Compute the absolute errors $\lVert A - A_2 \rVert_2$ and $\lVert A - A_2 \rVert_F$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+By the Eckart–Young theorem, $\lVert A - A_2 \rVert_2 = \sigma_3 = 1$ and $\lVert A - A_2 \rVert_F = \sqrt{\sigma_3^2 + \sigma_4^2} = \sqrt{1^2 + 0^2} = 1$.
+
+</details>
+
+### Tier 2: Conceptual
+
+2. Why does the rank-$k$ approximation $A_k = U_k \Sigma_k V_k^T$ of an $m \times n$ matrix $A$ require storing only $k(m + n + 1)$ numbers instead of $mn$?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Because we do not multiply out the full $m \times n$ matrix. We store only the $k$ singular values $\sigma_1, \dots, \sigma_k$ ($k$ numbers), the $k$ vectors $u_i \in \mathbb{R}^m$ ($km$ numbers), and the $k$ vectors $v_i \in \mathbb{R}^n$ ($kn$ numbers), totaling $k + km + kn = k(m + n + 1)$ numbers.
+
+</details>
+
+### Tier 3: Analytical & Proofs
+
+3. Prove that $\lVert A_k \rVert_F^2 = \sum_{i=1}^k \sigma_i^2$ and $\lVert A - A_k \rVert_F^2 = \lVert A \rVert_F^2 - \lVert A_k \rVert_F^2$ (Pythagoras for the Frobenius norm).
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Since $A_k$ has nonzero singular values $\sigma_1, \dots, \sigma_k$, Theorem 2 (Lesson 11-02) gives $\lVert A_k \rVert_F^2 = \sum_{i=1}^k \sigma_i^2$. Similarly, $A - A_k = \sum_{i=k+1}^r \sigma_i u_i v_i^T$ has singular values $\sigma_{k+1}, \dots, \sigma_r$, so $\lVert A - A_k \rVert_F^2 = \sum_{i=k+1}^r \sigma_i^2 = \sum_{i=1}^r \sigma_i^2 - \sum_{i=1}^k \sigma_i^2 = \lVert A \rVert_F^2 - \lVert A_k \rVert_F^2$.
+
+</details>
+
+### Tier 4: Comparative & Critical Thinking
+
+4. When approximating $A$ by $A_k$, how can the spectral error $\lVert A - A_k \rVert_2 = \sigma_{k+1}$ and the Frobenius error $\lVert A - A_k \rVert_F = \sqrt{\sum_{i>k}\sigma_i^2}$ tell very different stories if $A$ has a long flat tail of small singular values (white noise)?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Suppose a $1000 \times 1000$ matrix $A$ has $\sigma_1 = 10$ and $999$ remaining singular values all equal to $0.1$. In the spectral norm, truncating at $k = 1$ looks tiny ($\sigma_2 = 0.1$, just $1\%$). Yet in the Frobenius norm, the tail energy is $\sqrt{999 \times 0.01} \approx 3.16$, over $30\%$ of the total norm! The spectral norm measures worst-case error in a single direction, whereas the Frobenius norm sums the discarded energy across all directions.
+
+</details>
+
+### Tier 5: Exploratory
+
+5. In LoRA fine-tuning of large language models, if a weight matrix $W$ has size $4096 \times 4096$, by what factor does choosing rank $k = 8$ or $k = 16$ reduce the number of trainable parameters, and why do weight updates tend to have low effective rank?
+
+---
+
+**Additional Practice.**
 
 **Exercise 1.** Find the best rank-1 approximation of $A = \begin{bmatrix} 1 & 1 \\ 0 & 1 \\ 1 & 0 \end{bmatrix}$ (Example 1, Lesson 11-02) and its Frobenius error.
 

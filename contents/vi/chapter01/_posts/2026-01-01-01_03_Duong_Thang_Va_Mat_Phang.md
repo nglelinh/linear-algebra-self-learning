@@ -21,13 +21,30 @@ excerpt: "Phương trình tham số và phương trình tổng quát của đư�
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
-Trong một trò chơi 3D, camera ở gốc toạ độ nhìn theo hướng $d = (1, 1, 1)$. Phía trước có một bức tường phẳng đi qua ba điểm $(1, 0, 0)$, $(0, 2, 0)$, $(0, 0, 3)$. Tia nhìn chạm tường ở đâu?
+Trong một trò chơi 3D, camera ở gốc toạ độ nhìn theo hướng $d = (1, 1, 1)$. Phía trước có một bức tường phẳng đi qua ba điểm $(1, 0, 0)$, $(0, 2, 0)$, $(0, 0, 3)$.
+
+**Câu hỏi:** Làm thế nào để mô tả tia nhìn và bức tường bằng vectơ để xác định chính xác điểm tia nhìn chạm vào tường, cũng như tính khoảng cách từ một điểm bất kỳ tới bức tường đó?
 
 Để trả lời, ta cần hai thứ: mô tả tia nhìn bằng một tham số $t$ (đi $t$ bước theo $d$), và mô tả bức tường bằng một phương trình. Bài này dựng cả hai bằng vectơ, rồi giải bài toán ở Ví dụ 3.
 
-## Đường thẳng
+## 2. Trực giác và Khám phá
+
+### Hình dung tham số và pháp tuyến
+
+- **Đường thẳng:** đứng ở điểm $p$, đi $t$ bước theo hướng $d$: $x = p + t\,d$. Với $t > 0$ đi về phía trước, $t < 0$ đi lùi, $t = 0$ đứng yên ở $p$. Một đường thẳng có nhiều phương trình tham số: đổi $p$ thành một điểm khác trên đường thẳng, hoặc đổi $d$ thành một bội khác không của $d$, vẫn được cùng đường thẳng. Đường thẳng qua hai điểm $p, q$ có vectơ chỉ phương $q - p$: $x = p + t(q - p)$; khi $t$ chạy từ 0 đến 1, điểm $x$ đi hết đoạn $pq$.
+- **Mặt phẳng:** cắm một cây kim pháp tuyến $n$ thẳng đứng tại $p$. Mặt phẳng là tất cả các hướng đi từ $p$ mà vuông góc với cây kim ($n \cdot (x - p) = 0$).
+
+### Video ngắn: Đường thẳng tham số x(t) = p₀ + tv & Mặt phẳng pháp tuyến n·(x − p₀) = 0
+
+{% include reel.html src="la-0103-lines-and-planes.mp4" caption="Video dài 3 phút 04 giây: Trực quan hoá đường thẳng tham số, kiểm chứng tích vô hướng pháp tuyến n·(x − p₀) = 0, tính tay khoảng cách điểm đến mặt phẳng và cầu nối sang hệ Ax = b (có nhạc nền nhẹ)." %}
+
+### Tương tác: Đường thẳng và mặt phẳng trong ℝ³
+
+{% include interactive-frame.html path="interactives/chapter01/duong_mat_3d.html" title="Minh hoạ: đường thẳng và mặt phẳng trong ℝ³" description="Đổi p, d, n, c; kéo chuột để xoay; xem giao điểm." height="700px" %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 1 (Đường thẳng).** Cho điểm $p \in \mathbb{R}^n$ và vectơ $d \ne 0$. *Đường thẳng* qua $p$ với vectơ chỉ phương $d$ là tập
@@ -39,24 +56,6 @@ $$
 Đẳng thức $x = p + t\,d$ gọi là *phương trình tham số* của $L$.
 </div>
 
-Hình dung: đứng ở $p$, đi $t$ bước theo hướng $d$. Với $t > 0$ đi về phía trước, $t < 0$ đi lùi, $t = 0$ đứng yên ở $p$. Một đường thẳng có nhiều phương trình tham số: đổi $p$ thành một điểm khác trên $L$, hoặc đổi $d$ thành một bội khác không của $d$, vẫn được cùng đường thẳng.
-
-Đường thẳng qua hai điểm $p, q$ có vectơ chỉ phương $q - p$: $x = p + t(q - p)$. Khi $t$ chạy từ 0 đến 1, điểm $x$ đi hết đoạn $pq$.
-
-<div class="textbook-example" markdown="1">
-**Ví dụ 1.** Đường thẳng trong $\mathbb{R}^2$ có phương trình $2x + 3y = 6$. Cho $x = 0$ được điểm $(0, 2)$; cho $y = 0$ được $(3, 0)$. Vectơ chỉ phương là $(3, 0) - (0, 2) = (3, -2)$, nên
-
-$$
-(x, y) = (0, 2) + t\,(3, -2).
-$$
-
-Chú ý $(2, 3) \cdot (3, -2) = 0$: vectơ hệ số $(2, 3)$ vuông góc với đường thẳng. Đây là ý của vectơ pháp tuyến ở mục sau.
-</div>
-
-## Mặt phẳng
-
-### Phương trình tổng quát
-
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 2 (Mặt phẳng qua một điểm, với pháp tuyến cho trước).** Cho điểm $p \in \mathbb{R}^3$ và vectơ $n = (a, b, c) \ne 0$. Mặt phẳng qua $p$ có *vectơ pháp tuyến* $n$ là tập các điểm $x$ sao cho $x - p$ vuông góc với $n$:
 
@@ -64,10 +63,6 @@ $$
 n \cdot (x - p) = 0 \quad\Longleftrightarrow\quad a x_1 + b x_2 + c x_3 = d, \ \text{ với } d = n \cdot p.
 $$
 </div>
-
-Hình dung: cắm một cây kim $n$ thẳng đứng tại $p$. Mặt phẳng là tất cả các hướng đi từ $p$ mà vuông góc với cây kim.
-
-### Phương trình tham số
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 3 (Mặt phẳng tham số).** Cho điểm $p$ và hai vectơ $u, v$ không cùng phương. Tập
@@ -78,8 +73,6 @@ $$
 
 là mặt phẳng qua $p$ chứa hai hướng $u, v$.
 </div>
-
-### Tích có hướng
 
 Để chuyển từ dạng tham số sang dạng tổng quát, ta cần một vectơ vuông góc với cả $u$ và $v$.
 
@@ -107,6 +100,30 @@ vì sáu số hạng triệt tiêu từng cặp. Tương tự với $v \cdot (u 
 
 Ở Chương 04 ta sẽ thấy độ dài của $u \times v$ là diện tích hình bình hành dựng trên $u, v$, và $u \times v = 0$ khi và chỉ khi $u, v$ cùng phương.
 
+<div class="textbook-theorem" markdown="1">
+**Định lý 2 (Khoảng cách từ điểm đến mặt phẳng).** Khoảng cách từ điểm $q$ đến mặt phẳng $n \cdot x = d$ là
+
+$$
+\operatorname{dist} = \frac{\lvert n \cdot q - d \rvert}{\lVert n \rVert}.
+$$
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Đường thẳng qua $q$ theo hướng $n$ là $x = q + t\,n$. Nó cắt mặt phẳng khi $n \cdot q + t \lVert n \rVert^2 = d$, tức $t_0 = (d - n\cdot q)/\lVert n \rVert^2$. Điểm cắt $h = q + t_0 n$ là chân đường vuông góc. Với mọi điểm $x$ khác trên mặt phẳng, $x - h$ vuông góc với $n$, nên theo Pythagore $\lVert x - q \rVert^2 = \lVert x - h \rVert^2 + \lVert h - q \rVert^2 \ge \lVert h - q \rVert^2$. Vậy khoảng cách là $\lVert h - q \rVert = \lvert t_0 \rvert\, \lVert n \rVert = \lvert n\cdot q - d \rvert / \lVert n \rVert$.
+</div>
+
+## 4. Ví dụ minh họa và Tính toán
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 1.** Đường thẳng trong $\mathbb{R}^2$ có phương trình $2x + 3y = 6$. Cho $x = 0$ được điểm $(0, 2)$; cho $y = 0$ được $(3, 0)$. Vectơ chỉ phương là $(3, 0) - (0, 2) = (3, -2)$, nên
+
+$$
+(x, y) = (0, 2) + t\,(3, -2).
+$$
+
+Chú ý $(2, 3) \cdot (3, -2) = 0$: vectơ hệ số $(2, 3)$ vuông góc với đường thẳng.
+</div>
+
 <div class="textbook-example" markdown="1">
 **Ví dụ 2 (mặt phẳng qua ba điểm).** Lấy $A = (1, 0, 0)$, $B = (0, 2, 0)$, $C = (0, 0, 3)$. Hai vectơ trong mặt phẳng là $B - A = (-1, 2, 0)$ và $C - A = (-1, 0, 3)$. Pháp tuyến:
 
@@ -127,29 +144,15 @@ $$
 
 Kiểm tra: hai vectơ chỉ phương đều vuông góc với pháp tuyến $(2, -1, 1)$. Cách "chọn ẩn tự do làm tham số" này chính là cách ta viết nghiệm tổng quát của hệ phương trình ở Chương 02.
 
-## Giao điểm và khoảng cách
-
 <div class="textbook-example" markdown="1">
-**Ví dụ 3 (tia nhìn chạm tường).** Quay lại ví dụ mở đầu. Tia nhìn là $x = t\,(1, 1, 1)$ với $t \ge 0$. Thế vào $6x + 3y + 2z = 6$: $11 t = 6$, nên $t = 6/11$ và điểm chạm là $\left(\tfrac{6}{11}, \tfrac{6}{11}, \tfrac{6}{11}\right)$. Vì $t > 0$, bức tường nằm phía trước camera.
-</div>
-
-<div class="textbook-theorem" markdown="1">
-**Định lý 2 (Khoảng cách từ điểm đến mặt phẳng).** Khoảng cách từ điểm $q$ đến mặt phẳng $n \cdot x = d$ là
-
-$$
-\operatorname{dist} = \frac{\lvert n \cdot q - d \rvert}{\lVert n \rVert}.
-$$
-</div>
-
-<div class="textbook-proof" markdown="1">
-**Chứng minh.** Đường thẳng qua $q$ theo hướng $n$ là $x = q + t\,n$. Nó cắt mặt phẳng khi $n \cdot q + t \lVert n \rVert^2 = d$, tức $t_0 = (d - n\cdot q)/\lVert n \rVert^2$. Điểm cắt $h = q + t_0 n$ là chân đường vuông góc. Với mọi điểm $x$ khác trên mặt phẳng, $x - h$ vuông góc với $n$, nên theo Pythagore $\lVert x - q \rVert^2 = \lVert x - h \rVert^2 + \lVert h - q \rVert^2 \ge \lVert h - q \rVert^2$. Vậy khoảng cách là $\lVert h - q \rVert = \lvert t_0 \rvert\, \lVert n \rVert = \lvert n\cdot q - d \rvert / \lVert n \rVert$.
+**Ví dụ 3 (tia nhìn chạm tường).** Quay lại bài toán mở đầu. Tia nhìn là $x = t\,(1, 1, 1)$ với $t \ge 0$. Thế vào $6x + 3y + 2z = 6$: $11 t = 6$, nên $t = 6/11$ và điểm chạm là $\left(\tfrac{6}{11}, \tfrac{6}{11}, \tfrac{6}{11}\right)$. Vì $t > 0$, bức tường nằm phía trước camera.
 </div>
 
 <div class="textbook-example" markdown="1">
 **Ví dụ 4.** Khoảng cách từ $q = (1, 1, 1)$ đến $6x + 3y + 2z = 6$ bằng $\dfrac{\lvert 6 + 3 + 2 - 6 \rvert}{\sqrt{36 + 9 + 4}} = \dfrac57$.
 </div>
 
-## Ứng dụng: dò tia trong đồ hoạ máy tính
+## 5. Ứng dụng
 
 Phần mềm dựng ảnh bằng phương pháp *dò tia* (ray tracing) bắn một tia $x = c + t\,d$ từ camera qua mỗi điểm ảnh. Với mỗi mặt phẳng $n \cdot x = k$ trong cảnh, nó giải
 
@@ -159,15 +162,63 @@ $$
 
 Nếu $n \cdot d = 0$, tia song song với mặt phẳng và không chạm. Nếu $t < 0$, mặt phẳng ở sau camera. Trong các $t > 0$ còn lại, giá trị nhỏ nhất cho vật gần nhất, tức vật mà ta nhìn thấy. Một ảnh Full HD cần khoảng hai triệu phép tính như vậy cho mỗi mặt phẳng, và mỗi phép chỉ gồm vài tích vô hướng. Chương 12 sẽ quay lại chủ đề đồ hoạ.
 
-## Minh hoạ
+## 6. Bài tập và mở rộng
 
-### Video ngắn: Đường thẳng tham số x(t) = p₀ + tv & Mặt phẳng pháp tuyến n·(x − p₀) = 0
+**Bậc 1: Tính toán cơ bản.**
 
-{% include reel.html src="la-0103-lines-and-planes.mp4" caption="Video dài 3 phút 04 giây: Trực quan hoá đường thẳng tham số, kiểm chứng tích vô hướng pháp tuyến n·(x − p₀) = 0, tính tay khoảng cách điểm đến mặt phẳng và cầu nối sang hệ Ax = b (có nhạc nền nhẹ)." %}
+1. Viết phương trình tham số của đường thẳng đi qua $P = (2, -1, 4)$ và $Q = (5, 1, -2)$, rồi tìm giao điểm của nó với mặt phẳng $z = 0$.
+2. Tính khoảng cách từ điểm $A = (1, -2, 3)$ đến mặt phẳng $x - 2y + 2z = 5$.
 
-{% include interactive-frame.html path="interactives/chapter01/duong_mat_3d.html" title="Minh hoạ: đường thẳng và mặt phẳng trong ℝ³" description="Đổi p, d, n, c; kéo chuột để xoay; xem giao điểm." height="700px" %}
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 1)</summary>
 
-## Bài tập
+1. Vectơ chỉ phương $Q - P = (3, 2, -6)$, nên đường thẳng là $x(t) = (2, -1, 4) + t(3, 2, -6)$. Cho $z = 4 - 6t = 0 \implies t = \tfrac23$, giao điểm là $\left(4, \tfrac13, 0\right)$.
+2. $d = \dfrac{\lvert 1(1) - 2(-2) + 2(3) - 5 \rvert}{\sqrt{1^2 + (-2)^2 + 2^2}} = \dfrac{\lvert 1 + 4 + 6 - 5 \rvert}{3} = \dfrac{6}{3} = 2$.
+
+</details>
+
+**Bậc 2: Hiểu khái niệm.**
+
+3. Hai phương trình tham số $x = (1, 2, 3) + t(2, -4, 6)$ và $x = (3, -2, 9) + s(-1, 2, -3)$ có biểu diễn cùng một đường thẳng trong $\mathbb{R}^3$ không? Giải thích.
+4. Một mặt phẳng đi qua gốc toạ độ $(0, 0, 0)$ có phương trình tổng quát đặc biệt ở điểm nào? Khi đó hệ số $d$ bằng bao nhiêu?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 2)</summary>
+
+3. **Có.** Hai vectơ chỉ phương $(2, -4, 6) = -2(-1, 2, -3)$ cùng phương, và điểm $(3, -2, 9)$ nằm trên đường thẳng thứ nhất (ứng với $t = 1$).
+4. Hệ số tự do $d = n \cdot 0 = 0$, tức phương trình có dạng thuần nhất $ax + by + cz = 0$.
+
+</details>
+
+**Bậc 3: Phân tích và Chứng minh.**
+
+5. Chứng minh tính phản giao hoán của tích có hướng: với mọi $u, v \in \mathbb{R}^3$, $u \times v = -(v \times u)$, và suy ra $u \times u = 0$.
+6. Cho đường thẳng $L : x = p + t\,d$ và mặt phẳng $\Pi : n \cdot x = k$. Chứng minh rằng $L$ song song hoặc nằm trọn trong $\Pi$ khi và chỉ khi $n \cdot d = 0$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 3)</summary>
+
+5. Khi đổi chỗ $u$ và $v$ trong công thức $u \times v = (u_2 v_3 - u_3 v_2, u_3 v_1 - u_1 v_3, u_1 v_2 - u_2 v_1)$, mỗi thành phần đổi dấu, nên $v \times u = -(u \times v)$. Đặt $v = u$ suy ra $u \times u = -(u \times u) \implies u \times u = 0$.
+6. Thế $x = p + t\,d$ vào $n \cdot x = k$: $n \cdot p + t(n \cdot d) = k \iff t(n \cdot d) = k - n \cdot p$. Phương trình này không có nghiệm duy nhất (vô nghiệm khi $n \cdot p \ne k$, vô số nghiệm khi $n \cdot p = k$) khi và chỉ khi $n \cdot d = 0$.
+
+</details>
+
+**Bậc 4: So sánh và Tư duy phản biện.**
+
+7. Một sinh viên giải bài toán tìm khoảng cách từ điểm $q$ đến một đường thẳng $L : x = p + t\,d$ trong $\mathbb{R}^3$ bằng cách cố gắng tìm "vectơ pháp tuyến $n$ của đường thẳng $L$" để áp dụng công thức $\lvert n \cdot q - k \rvert / \lVert n \rVert$. Cách làm này gặp vấn đề gì trong $\mathbb{R}^3$ so với trong $\mathbb{R}^2$?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 4)</summary>
+
+Trong $\mathbb{R}^2$, đường thẳng có duy nhất một phương vuông góc (một vectơ pháp tuyến $n$ sai khác hệ số tỉ lệ). Nhưng trong $\mathbb{R}^3$, có cả một *mặt phẳng* các hướng vuông góc với đường thẳng $L$, nên không có "một phương trình pháp tuyến" duy nhất cho $L$. Thay vào đó, trong $\mathbb{R}^3$ ta tính khoảng cách từ $q$ đến $L$ bằng cách chiếu $q - p$ lên $d$ (hoặc dùng $\lVert (q - p) \times d \rVert / \lVert d \rVert$).
+
+</details>
+
+**Bậc 5: Khám phá mở rộng.**
+
+8. Khái niệm *siêu phẳng* (hyperplane) trong $\mathbb{R}^n$ được định nghĩa tổng quát bằng phương trình $n \cdot x = d$ với $n \in \mathbb{R}^n \setminus \{0\}$. Trong $\mathbb{R}^4$, một siêu phẳng có bao nhiêu tham số tự do (bậc tự do)? Công thức khoảng cách từ điểm $q \in \mathbb{R}^n$ đến siêu phẳng $n \cdot x = d$ có giữ nguyên dạng $\lvert n \cdot q - d \rvert / \lVert n \rVert$ không? Hãy kiểm chứng bằng chứng minh của Định lý 2.
+
+**Luyện tập thêm.**
 
 **Bài tập 1 (cơ bản).** Viết phương trình mặt phẳng qua ba điểm $(1, 1, 1)$, $(2, 0, 1)$, $(0, 1, 3)$.
 

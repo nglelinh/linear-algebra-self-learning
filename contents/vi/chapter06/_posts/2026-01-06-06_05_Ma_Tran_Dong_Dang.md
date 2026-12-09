@@ -21,7 +21,7 @@ excerpt: "Cùng một ánh xạ có các ma trận khác nhau trong các cơ s�
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
 Ma trận $A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ làm gì với mặt phẳng? Nhìn các cột thì khó nói. Nhưng thử với hai vectơ đặc biệt: $A(1, 1) = (3, 3) = 3(1, 1)$ và $A(1, -1) = (1, -1)$. Vậy $A$ kéo giãn gấp 3 theo đường chéo $y = x$ và giữ nguyên đường chéo $y = -x$. Trong cơ sở $B = \{(1, 1), (1, -1)\}$, ánh xạ này chỉ là
 
@@ -31,10 +31,28 @@ $$
 
 Cùng một phép biến đổi, nhưng chọn đúng hệ trục thì ma trận gần như không còn gì để tính.
 
-## Công thức đổi cơ sở cho toán tử
+**Câu hỏi:** Hai ma trận biểu diễn *cùng một* toán tử tuyến tính trong hai cơ sở khác nhau liên hệ với nhau bằng công thức nào, và những đại lượng nào của ma trận giữ nguyên bất chấp việc đổi cơ sở?
+
+## 2. Trực giác và Khám phá
+
+Hãy hình dung bạn đang mô tả một phép biến đổi $T$ trên mặt phẳng. Trong hệ trục mới $B = \{b_1, b_2\}$, một vectơ được cho bởi toạ độ $[v]_B$. Để biết $T$ tác động lên toạ độ đó như thế nào bằng ma trận chuẩn $A$, ta đi một vòng ba bước:
+
+1. Nhân với $P = [b_1\ \ b_2]$ để đổi toạ độ $B$ về toạ độ chuẩn.
+2. Nhân với $A$ để thực hiện phép biến đổi trong toạ độ chuẩn.
+3. Nhân với $P^{-1}$ để đổi kết quả từ toạ độ chuẩn về lại toạ độ $B$.
+
+Tích $P^{-1} A P$ chính là ma trận $[T]_B$ viết trong hệ trục mới. Vì đây vẫn là *cùng một* phép biến đổi hình học, hệ số co giãn diện tích ($\det$), vết ($\operatorname{tr}$) và số chiều ảnh ($\operatorname{rank}$) không thể thay đổi theo hệ trục! Hãy quan sát hai khung đồng bộ trong minh hoạ tương tác và video dưới đây:
+
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=similar" title="Minh hoạ: ma trận đồng dạng P⁻¹AP" description="Cùng một phép biến đổi viết trong cơ sở {p₁, p₂}; vết và định thức không đổi." height="660px" %}
+
+### Video ngắn: Một phép biến đổi, hai hệ toạ độ: ma trận đồng dạng
+
+{% include reel.html src="similar-matrices.mp4" caption="Hai khung đồng bộ: toạ độ chuẩn và toạ độ theo cơ sở B, công thức P⁻¹AP, chiếu, phản xạ, luỹ thừa A¹⁰, vết bằng nhau và trục chính của ứng suất." %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1.** Cho $T : \mathbb{R}^n \to \mathbb{R}^n$ có ma trận chính tắc $A$, và $B = \{b_1, \dots, b_n\}$ là một cơ sở. Đặt $P = [b_1\ \cdots\ b_n]$. Khi đó
+**Định lý 1 (Công thức đổi cơ sở cho toán tử).** Cho $T : \mathbb{R}^n \to \mathbb{R}^n$ có ma trận chính tắc $A$, và $B = \{b_1, \dots, b_n\}$ là một cơ sở. Đặt $P = [b_1\ \cdots\ b_n]$. Khi đó
 
 $$
 [T]_B = P^{-1} A P, \qquad A = P\, [T]_B\, P^{-1} .
@@ -62,7 +80,7 @@ vì $P_{B \leftarrow C} = (P_{C \leftarrow B})^{-1}$ (Bài 5.6). Với $C$ là c
 Theo Định lý 1, hai ma trận đồng dạng là hai ma trận của *cùng một* toán tử trong hai cơ sở.
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 2.** Nếu $A$ và $A'$ đồng dạng thì $\det A' = \det A$, $\operatorname{tr} A' = \operatorname{tr} A$ và $\operatorname{rank} A' = \operatorname{rank} A$.
+**Định lý 2 (Các bất biến đồng dạng).** Nếu $A$ và $A'$ đồng dạng thì $\det A' = \det A$, $\operatorname{tr} A' = \operatorname{tr} A$ và $\operatorname{rank} A' = \operatorname{rank} A$.
 </div>
 
 <div class="textbook-proof" markdown="1">
@@ -71,7 +89,7 @@ Theo Định lý 1, hai ma trận đồng dạng là hai ma trận của *cùng 
 
 Những đại lượng không đổi khi đổi cơ sở là thuộc tính của *phép biến đổi*, không phải của cách ghi toạ độ. Định thức là hệ số co giãn thể tích, nên đương nhiên không phụ thuộc hệ trục.
 
-## Ví dụ
+## 4. Ví dụ minh họa và Tính toán
 
 <div class="textbook-example" markdown="1">
 **Ví dụ 1.** Với $A$ ở ví dụ mở đầu và $P = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$, $P^{-1} = \tfrac12 \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$:
@@ -103,19 +121,63 @@ $$
 $\det A = -1$ (lật định hướng), $\operatorname{tr} A = 0$, đúng với $\operatorname{diag}(1, -1)$.
 </div>
 
-## Ứng dụng: chọn hệ trục phù hợp với bài toán
+## 5. Ứng dụng
 
 Kỹ sư phân tích ứng suất trong một tấm thép không dùng trục $x, y$ cố định, mà tìm các *trục chính*, nơi ma trận ứng suất có dạng đường chéo: theo các hướng đó vật liệu chỉ bị kéo hoặc nén, không bị cắt. Trong thống kê, PCA (Chương 11) chọn hệ trục theo các hướng dữ liệu biến thiên nhiều nhất. Cả hai đều là bài toán tìm cơ sở $B$ sao cho $P^{-1}AP$ là ma trận đường chéo, như ví dụ mở đầu. Các vectơ $(1, 1)$ và $(1, -1)$ ở đó gọi là *vectơ riêng*, các số 3 và 1 là *trị riêng*; Chương 9 dạy cách tìm chúng một cách hệ thống.
 
-## Minh hoạ
+## 6. Bài tập và mở rộng
 
-{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=similar" title="Minh hoạ: ma trận đồng dạng P⁻¹AP" description="Cùng một phép biến đổi viết trong cơ sở {p₁, p₂}; vết và định thức không đổi." height="660px" %}
+**Bậc 1 — Nhận biết & Tính toán trực tiếp**
 
-### Video ngắn: Một phép biến đổi, hai hệ toạ độ: ma trận đồng dạng
+1. Cho $A = \begin{bmatrix} 3 & -1 \\ 0 & 5 \end{bmatrix}$ và $P = \begin{bmatrix} 1 & 1 \\ 0 & -2 \end{bmatrix}$. Tính $B = P^{-1} A P$ và kiểm tra vết, định thức của $A$ và $B$.
+2. Cho hai ma trận $A = \begin{bmatrix} 2 & 4 \\ 1 & 2 \end{bmatrix}$ và $B = \begin{bmatrix} 1 & 0 \\ 0 & 3 \end{bmatrix}$. Không tìm $P$, hãy giải thích ngay vì sao $A$ và $B$ không đồng dạng.
 
-{% include reel.html src="similar-matrices.mp4" caption="Hai khung đồng bộ: toạ độ chuẩn và toạ độ theo cơ sở B, công thức P⁻¹AP, chiếu, phản xạ, luỹ thừa A¹⁰, vết bằng nhau và trục chính của ứng suất." %}
+<details markdown="1">
+<summary>Đáp án</summary>
 
-## Bài tập
+1. $P^{-1} = \begin{bmatrix} 1 & 1/2 \\ 0 & -1/2 \end{bmatrix}$, $P^{-1} A P = \begin{bmatrix} 3 & 0 \\ 0 & 5 \end{bmatrix}$. Cả hai có $\operatorname{tr} = 8$, $\det = 15$.
+2. $\det A = 0 \ne \det B = 3$ (hơn nữa $\operatorname{rank} A = 1 \ne \operatorname{rank} B = 2$), nên không thể đồng dạng.
+
+</details>
+
+**Bậc 2 — Hiểu bản chất & Giải thích**
+
+3. Giải thích vì sao hai ma trận đồng dạng luôn có cùng hạng $\operatorname{rank} A' = \operatorname{rank} A$, cả theo góc nhìn nhân ma trận khả nghịch lẫn theo góc nhìn ánh xạ tuyến tính.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Theo góc nhìn ánh xạ tuyến tính, $A$ và $A'$ là ma trận của cùng một toán tử $T$ trong hai cơ sở khác nhau, nên hạng của cả hai đều bằng $\dim \operatorname{im} T$. Theo góc nhìn ma trận, nhân trái hoặc phải với ma trận khả nghịch ($P^{-1}$ và $P$) là các phép biến đổi sơ cấp theo hàng và cột, không làm thay đổi hạng.
+
+</details>
+
+**Bậc 3 — Vận dụng & Kết nối**
+
+4. Cho $T : \mathbb{R}^2 \to \mathbb{R}^2$ là phép biến đổi đưa $b_1 = (1, 1)$ thành $2b_1$ và $b_2 = (1, 0)$ thành $-b_2$. Viết ma trận $[T]_B$ theo cơ sở $B = \{b_1, b_2\}$, từ đó tìm ma trận chính tắc $A$ và tính $A^{10}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$[T]_B = \begin{bmatrix} 2 & 0 \\ 0 & -1 \end{bmatrix}$ và $P = \begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix}$, $P^{-1} = \begin{bmatrix} 0 & 1 \\ 1 & -1 \end{bmatrix}$. Do đó $A = P [T]_B P^{-1} = \begin{bmatrix} -1 & 3 \\ 0 & 2 \end{bmatrix}$. Vì $[T]_B^{10} = \operatorname{diag}(2^{10}, (-1)^{10}) = \operatorname{diag}(1024, 1)$, ta có $A^{10} = P \operatorname{diag}(1024, 1) P^{-1} = \begin{bmatrix} 1 & 1023 \\ 0 & 1024 \end{bmatrix}$.
+
+</details>
+
+**Bậc 4 — Chứng minh & Phân tích**
+
+5. Chứng minh rằng nếu $A$ và $B$ đồng dạng và $A$ khả nghịch thì $B$ cũng khả nghịch, đồng thời $A^{-1}$ và $B^{-1}$ cũng đồng dạng với nhau.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Từ $B = P^{-1} A P$, ta có $\det B = \det A \ne 0$ nên $B$ khả nghịch. Lấy nghịch đảo hai vế: $B^{-1} = (P^{-1} A P)^{-1} = P^{-1} A^{-1} (P^{-1})^{-1} = P^{-1} A^{-1} P$. Vậy $A^{-1}$ và $B^{-1}$ đồng dạng (với cùng ma trận chuyển $P$).
+
+</details>
+
+**Bậc 5 — Thử thách & Mở rộng**
+
+6. Cho $A = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$ và $B = \begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix}$. Cả $A$ và $B$ đều có $\det = 0$ và $\operatorname{tr} = 0$, nhưng chúng có đồng dạng không? Tổng quát hơn: có bao nhiêu lớp đồng dạng khác nhau trong tập các ma trận $2 \times 2$ có vết $0$ và định thức $0$?
+
+**Luyện tập thêm.**
 
 **Bài tập 1 (cơ bản).** Cho $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$ và $B = \{(1, 1), (1, -2)\}$. Tính $[T]_B = P^{-1}AP$.
 

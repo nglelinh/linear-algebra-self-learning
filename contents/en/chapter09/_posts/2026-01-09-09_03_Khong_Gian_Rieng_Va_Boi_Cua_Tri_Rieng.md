@@ -20,17 +20,33 @@ excerpt: "The eigenspace Null(A − λI); algebraic and geometric multiplicity, 
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
-The two matrices
+Consider the two matrices
 
 $$
-A = \begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix}, \qquad B = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}
+A = \begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix}, \qquad B = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}.
 $$
 
-have the same characteristic polynomial $(\lambda - 2)^2$ and the same double eigenvalue $\lambda = 2$. But $A = 2I$ doubles *every* vector: every direction is an eigendirection. $B$ is a shear combined with scaling and keeps only the $x$-axis: $B - 2I = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$ has a one-dimensional null space. Same "repetition count" in the characteristic polynomial, different numbers of eigendirections. This lesson names the two quantities.
+Both have the same characteristic polynomial $(\lambda - 2)^2$ and the same double eigenvalue $\lambda = 2$. Yet $A = 2I$ doubles *every* vector: every direction in the plane is an eigendirection. Meanwhile, $B$ is a shear combined with scaling and keeps only the $x$-axis: $B - 2I = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$ has only a one-dimensional null space.
 
-## Eigenspaces
+**Question:** Why do two matrices with the exact same root repetition count for $\lambda = 2$ in their characteristic polynomial have different numbers of independent eigendirections, and how do we measure these two kinds of "multiplicity"?
+
+The repetition count in the characteristic polynomial is the *algebraic multiplicity*, while the dimension of the space of eigenvectors for $\lambda$ is the *geometric multiplicity*. The geometric multiplicity can fall short of the algebraic multiplicity—and that shortfall determines whether a matrix has enough eigenvectors to form a basis.
+
+## 2. Intuition and Exploration
+
+### Subspaces of invariant directions
+
+Instead of looking at eigenvectors one by one, we gather all eigenvectors for the same eigenvalue $\lambda$ (together with $0$) into a set $E_\lambda$. If $u, v \in E_\lambda$, then $A(c_1 u + c_2 v) = \lambda(c_1 u + c_2 v)$, so $E_\lambda$ is a genuine **subspace**: it may be a line ($\dim E_\lambda = 1$), a plane ($\dim E_\lambda = 2$), or larger.
+
+When $\lambda$ appears $m$ times as a root of $p_A(\lambda)$, we might hope for $m$ independent eigendirections; however, a shear such as $B = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$ tilts other directions off-axis, causing the geometric multiplicity to drop below $m$.
+
+### Interactive: Eigenspaces and multiplicity
+
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=shear&lang=en" title="Interactive: eigenspaces and multiplicity" description="Compare 2I (every vector is an eigenvector) with a shear (double λ but only one eigen-direction)." height="660px" %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-definition" markdown="1">
 **Definition 1 (Eigenspace).** For an eigenvalue $\lambda$ of $A$, the *eigenspace* is
@@ -46,10 +62,10 @@ It consists of all eigenvectors for $\lambda$ together with $0$, and it is a sub
 **Definition 2 (Algebraic and geometric multiplicity).** For an eigenvalue $\lambda$ of $A$:
 
 - the *algebraic multiplicity* is the number of times $\lambda$ is a root of the characteristic polynomial (the exponent of $(\lambda - \lambda_0)$ in the factorization of $p_A$);
-- the *geometric multiplicity* is $\dim E_\lambda$, the maximum number of independent eigenvectors for $\lambda$.
+- the *geometric multiplicity* is $\dim E_\lambda = n - \operatorname{rank}(A - \lambda I)$, the maximum number of independent eigenvectors for $\lambda$.
 </div>
 
-In the motivating example, $\lambda = 2$ has algebraic multiplicity $2$ for both matrices; its geometric multiplicity is $2$ for $A$ and $1$ for $B$.
+In the opening problem, $\lambda = 2$ has algebraic multiplicity $2$ for both matrices; its geometric multiplicity is $2$ for $A$ and $1$ for $B$.
 
 <div class="textbook-theorem" markdown="1">
 **Theorem 1.** For every eigenvalue $\lambda$: $1 \le \text{geometric multiplicity} \le \text{algebraic multiplicity}$.
@@ -59,30 +75,90 @@ In the motivating example, $\lambda = 2$ has algebraic multiplicity $2$ for both
 **Proof.** The geometric multiplicity is $\ge 1$ because $\lambda$ has at least one eigenvector. Let $g = \dim E_\lambda$, choose a basis $v_1, \dots, v_g$ of $E_\lambda$, extend it to a basis of $\mathbb{R}^n$, and put these vectors as the columns of $P$. Then $P^{-1}AP = \begin{bmatrix} \lambda I_g & * \\ 0 & C \end{bmatrix}$, since $A$ sends the first $g$ columns to $\lambda v_i$. Similar matrices share the characteristic polynomial, which here is $(\lambda_0 - \lambda)^g \det(C - \lambda I)$ (with $\lambda_0$ the eigenvalue in question), so $(\lambda - \lambda_0)^g$ divides $p_A$: the algebraic multiplicity is at least $g$.
 </div>
 
-<div class="textbook-example" markdown="1">
-**Example 1.** For $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$ (Example 2, Lesson 09-02), $p_A(\lambda) = -(\lambda - 4)(\lambda - 1)^2$.
+<div class="content-box insight-box textbook-block" markdown="1">
+**Practical corollary.** If an eigenvalue is a simple root (algebraic multiplicity $1$), its geometric multiplicity is *automatically* $1$. A gap between the two multiplicities can only occur for repeated eigenvalues (algebraic multiplicity $\ge 2$).
+</div>
 
-- $\lambda = 1$, algebraic multiplicity $2$. $A - I$ is the all-ones matrix, of rank 1, so $\dim E_1 = 3 - 1 = 2$. Basis: $(1, -1, 0)$, $(1, 0, -1)$. Geometric multiplicity $2$.
+## 4. Worked Examples and Computation
+
+<div class="textbook-example" markdown="1">
+**Example 1 (Full set of 3 independent eigenvectors).** For $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$ (Example 2, Lesson 09-02), $p_A(\lambda) = -(\lambda - 4)(\lambda - 1)^2$.
+
+- $\lambda = 1$, algebraic multiplicity $2$. $A - I$ is the all-ones matrix, of rank $1$, so $\dim E_1 = 3 - 1 = 2$. Basis: $(1, -1, 0)$, $(1, 0, -1)$. Geometric multiplicity $2$.
 - $\lambda = 4$, algebraic multiplicity $1$, so the geometric multiplicity is also $1$: $E_4 = \operatorname{span}\{(1, 1, 1)\}$.
 
 The geometric multiplicities add up to $3$: $A$ has three independent eigenvectors, enough for a basis of $\mathbb{R}^3$.
 </div>
 
 <div class="textbook-example" markdown="1">
-**Example 2.** For $C = \begin{bmatrix} 3 & 1 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 5 \end{bmatrix}$ (upper triangular): eigenvalues $3$ (algebraic multiplicity $2$) and $5$ (algebraic multiplicity $1$). $C - 3I = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 2 \end{bmatrix}$ has rank 2, so $\dim E_3 = 1$, $E_3 = \operatorname{span}\{e_1\}$. The geometric multiplicities add up to only $2 < 3$: $C$ does not have three independent eigenvectors.
+**Example 2 (Deficient eigenvectors).** For $C = \begin{bmatrix} 3 & 1 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 5 \end{bmatrix}$ (upper triangular): eigenvalues $3$ (algebraic multiplicity $2$) and $5$ (algebraic multiplicity $1$). $C - 3I = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 2 \end{bmatrix}$ has rank $2$, so $\dim E_3 = 3 - 2 = 1$, $E_3 = \operatorname{span}\{e_1\}$. The geometric multiplicities add up to only $1 + 1 = 2 < 3$: $C$ does not have three independent eigenvectors.
 </div>
 
-These two examples point to a criterion used in Lesson 09-04: a matrix has a basis of eigenvectors exactly when, for every eigenvalue, the geometric multiplicity equals the algebraic multiplicity (and the characteristic polynomial factors completely).
+These two examples point to the criterion used in Lesson 09-04: a matrix has a basis of eigenvectors exactly when, for every eigenvalue, the geometric multiplicity equals the algebraic multiplicity (and the characteristic polynomial factors completely).
 
-## Application: degenerate states in quantum mechanics
+## 5. Applications
 
-In quantum mechanics, the energy levels of a system are the eigenvalues of a symmetric operator (matrix) called the Hamiltonian, and the states are its eigenvectors. An energy level with geometric multiplicity greater than 1 is called *degenerate*: several independent states share one energy, usually because of a symmetry of the system (like $A$ in Example 1, which is symmetric under permuting the three coordinates). In a magnetic field the symmetry breaks and the degenerate level splits into several nearby levels (the Zeeman effect), visible in a spectrometer.
+**Degenerate states in quantum mechanics.** In quantum mechanics, the energy levels of a system are the eigenvalues of a symmetric operator (matrix) called the Hamiltonian, and the states are its eigenvectors. An energy level with geometric multiplicity greater than $1$ is called *degenerate*: several independent states share one energy, usually because of a symmetry of the system (like $A$ in Example 1, which is symmetric under permuting the three coordinates). In a magnetic field the symmetry breaks and the degenerate level splits into several nearby levels (the Zeeman effect), visible in a spectrometer.
 
-## Interactive (Minh hoạ)
+## 6. Exercises and Extensions
 
-{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=shear&lang=en" title="Interactive: eigenspaces and multiplicity" description="Compare 2I (every vector is an eigenvector) with a shear (double λ but only one eigen-direction)." height="660px" %}
+### Tier 1: Computational
 
-## Exercises
+1. Find the eigenvalues, algebraic and geometric multiplicities, and a basis for each eigenspace of $A = \begin{bmatrix} 3 & 0 & 0 \\ 2 & 3 & 0 \\ 0 & 0 & -1 \end{bmatrix}$.
+2. Let $B = \begin{bmatrix} 1 & 2 & 1 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$. Compute $\operatorname{rank}(B - I)$ and deduce the geometric multiplicity and a basis of $E_1$.
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 1)</summary>
+
+1. Lower triangular, so the eigenvalues are $3$ (algebraic multiplicity $2$) and $-1$ (algebraic multiplicity $1$).
+   - For $\lambda = 3$: $A - 3I = \begin{bmatrix} 0 & 0 & 0 \\ 2 & 0 & 0 \\ 0 & 0 & -4 \end{bmatrix}$ has rank $2$, so $\dim E_3 = 3 - 2 = 1$, basis $\{(0, 1, 0)\}$.
+   - For $\lambda = -1$: $A + I = \begin{bmatrix} 4 & 0 & 0 \\ 2 & 4 & 0 \\ 0 & 0 & 0 \end{bmatrix}$ has rank $2$, so $\dim E_{-1} = 1$, basis $\{(0, 0, 1)\}$.
+2. $B - I = \begin{bmatrix} 0 & 2 & 1 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}$ has rank $1$, so the geometric multiplicity is $3 - 1 = 2$. Solving $2x_2 + x_3 = 0$ gives basis $E_1 = \operatorname{span}\{(1, 0, 0), (0, 1, -2)\}$.
+
+</details>
+
+### Tier 2: Conceptual
+
+3. Why do the geometric multiplicities of a $3 \times 3$ matrix with three distinct real eigenvalues always sum to $3$?
+4. Two matrices with the same characteristic polynomial necessarily have the same algebraic multiplicities for all eigenvalues. Does that guarantee they have the same geometric multiplicities? Explain briefly.
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 2)</summary>
+
+3. Since $p_A(\lambda)$ has degree $3$ and $3$ distinct roots, each eigenvalue has algebraic multiplicity $1$. By Theorem 1, $1 \le \text{geometric multiplicity} \le 1$, so every geometric multiplicity equals $1$; their sum is $1 + 1 + 1 = 3$.
+4. No. For example, $A = \begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix}$ and $B = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$ share $p(\lambda) = (\lambda - 2)^2$ (algebraic multiplicity $2$), yet $\dim E_2(A) = 2$ while $\dim E_2(B) = 1$.
+
+</details>
+
+### Tier 3: Analytical & Proofs
+
+5. Prove that if $\lambda_1 \ne \lambda_2$, then $E_{\lambda_1} \cap E_{\lambda_2} = \{0\}$.
+6. Let $A$ be an $n \times n$ matrix and $P$ be invertible, and set $B = P^{-1}AP$. Prove that $v \in E_\lambda(B)$ if and only if $Pv \in E_\lambda(A)$, and deduce that $\dim E_\lambda(B) = \dim E_\lambda(A)$.
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 3)</summary>
+
+5. If $v \in E_{\lambda_1} \cap E_{\lambda_2}$, then $Av = \lambda_1 v$ and $Av = \lambda_2 v$. Subtracting gives $(\lambda_1 - \lambda_2)v = 0$. Since $\lambda_1 \ne \lambda_2$, we must have $v = 0$.
+6. $Bv = \lambda v \iff P^{-1}APv = \lambda v \iff A(Pv) = \lambda(Pv)$. Since $P$ is an invertible linear map (a bijection), it maps a basis of $E_\lambda(B)$ to a basis of $E_\lambda(A)$, so the two eigenspaces have the same dimension.
+
+</details>
+
+### Tier 4: Comparative & Critical Thinking
+
+7. A student sees that the characteristic polynomial of a $3 \times 3$ matrix $M$ is $-(\lambda - 2)^3$, and concludes: *"Since $\lambda = 2$ has algebraic multiplicity $3$, the eigenspace $E_2$ must be a line ($\dim E_2 = 1$)."* What is wrong with this reasoning, and which values of $\dim E_2$ are actually possible?
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 4)</summary>
+
+The reasoning mistakenly assumes that geometric multiplicity is always minimal or uniquely determined by algebraic multiplicity. By Theorem 1, $1 \le \dim E_2 \le 3$, so $\dim E_2$ can be $1$, $2$, or $3$ (realized by non-similar matrices such as $\begin{bmatrix} 2 & 1 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 2 \end{bmatrix}$, $\begin{bmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{bmatrix}$, and $2I_3$).
+
+</details>
+
+### Tier 5: Exploratory
+
+8. Let $N$ be a nonzero nilpotent $4 \times 4$ matrix ($N^k = 0$ for some $k \ge 2$). Every eigenvalue of $N$ is $0$, so $p_N(\lambda) = \lambda^4$. Construct examples of such matrices $N$ whose geometric multiplicity $\dim E_0$ equals $1$, $2$, and $3$, and explain why $\dim E_0$ can never equal $4$ when $N \ne 0$.
+
+**Additional Practice.**
 
 **Exercise 1.** Find the eigenvalues, algebraic and geometric multiplicities, and bases of the eigenspaces of $\begin{bmatrix} 5 & 0 & 0 \\ 0 & 5 & 0 \\ 1 & 0 & 5 \end{bmatrix}$.
 

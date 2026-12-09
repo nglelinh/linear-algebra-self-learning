@@ -21,13 +21,23 @@ excerpt: "Ánh xạ bảo toàn phép cộng và phép nhân số; ví dụ tuy�
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
 Phép quay mặt phẳng $90^\circ$ quanh gốc biến $(x, y)$ thành $(-y, x)$. Quay tổng hai vectơ cũng như quay từng vectơ rồi cộng: hình bình hành tạo bởi $u, v$ quay nguyên khối, nên đường chéo $u + v$ quay theo. Kéo dài một vectơ gấp đôi rồi quay cũng như quay rồi kéo dài. Lưới toạ độ sau khi quay vẫn là lưới: các đường thẳng song song và cách đều vẫn song song và cách đều.
 
-Ngược lại, phép $f(x, y) = (x^2, y)$ bẻ cong lưới: đường thẳng đứng $x = 1$ và $x = 2$ đi tới $x = 1$ và $x = 4$, không còn cách đều. Bài này tách tính chất "giữ lưới" ra thành định nghĩa.
+Ngược lại, phép $f(x, y) = (x^2, y)$ bẻ cong lưới: đường thẳng đứng $x = 1$ và $x = 2$ đi tới $x = 1$ và $x = 4$, không còn cách đều.
 
-## Định nghĩa
+**Câu hỏi:** Điều kiện đại số nào nắm bắt chính xác tính chất "giữ lưới thẳng, song song và cách đều" này, để ta có thể phân biệt ngay một ánh xạ tuyến tính với một ánh xạ phi tuyến và xác định toàn bộ ánh xạ chỉ từ vài vectơ mẫu?
+
+## 2. Trực giác và Khám phá
+
+Để một phép biến đổi $T$ giữ nguyên cấu trúc lưới của không gian vectơ, nó phải tôn trọng hai phép toán tạo nên lưới: phép cộng (quy tắc hình bình hành) và phép nhân vô hướng (kéo giãn theo tỉ lệ). Khi $T(u + v) = T(u) + T(v)$ và $T(cv) = c\,T(v)$, mọi đường thẳng đi qua gốc được biến thành đường thẳng (hoặc co về gốc), mọi hình bình hành biến thành hình bình hành, và các vạch chia cách đều trên trục vẫn cách đều nhau sau phép biến đổi.
+
+Ngược lại, nếu $T$ làm dịch chuyển gốc toạ độ ($T(0) \ne 0$) hoặc làm cong tỉ lệ (như $x \mapsto x^2$), quy tắc hình bình hành hoặc tính đồng nhất sẽ bị phá vỡ ngay. Hãy thử nghiệm trực tiếp trên lưới toạ độ dưới đây:
+
+{% include interactive-frame.html path="interactives/chapter06/tuyen_tinh_hay_khong.html" title="Minh hoạ: ánh xạ tuyến tính và phi tuyến" description="Chọn T, kéo u, v để kiểm tra T(u + v) = T(u) + T(v); xem ma trận Jacobi của ánh xạ phi tuyến." height="660px" %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 1 (Ánh xạ tuyến tính).** Cho $V, W$ là các không gian vectơ. Ánh xạ $T : V \to W$ gọi là *tuyến tính* nếu với mọi $u, v \in V$ và mọi $c \in \mathbb{R}$:
@@ -54,7 +64,15 @@ Ngược lại, nếu $T(au + bv) = aT(u) + bT(v)$ với mọi $a, b, u, v$ thì
 
 "Ánh xạ tuyến tính biến tổ hợp tuyến tính thành tổ hợp tuyến tính với cùng hệ số" là cách nhớ ngắn nhất.
 
-## Ví dụ
+<div class="textbook-theorem" markdown="1">
+**Định lý 2 (Xác định bởi ảnh của cơ sở).** Cho $\{b_1, \dots, b_n\}$ là cơ sở của $V$ và $w_1, \dots, w_n$ là các vectơ bất kỳ của $W$. Có đúng một ánh xạ tuyến tính $T : V \to W$ với $T(b_i) = w_i$ với mọi $i$.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** *Duy nhất:* mỗi $v = \sum c_i b_i$, nên theo Định lý 1 buộc phải có $T(v) = \sum c_i w_i$. *Tồn tại:* định nghĩa $T(v) = \sum c_i w_i$ với $(c_i) = [v]_B$. Vì $[u + v]_B = [u]_B + [v]_B$ và $[cv]_B = c[v]_B$ (Bài 5.6), $T$ tuyến tính, và $T(b_i) = w_i$ vì $[b_i]_B = e_i$.
+</div>
+
+## 4. Ví dụ minh họa và Tính toán
 
 <div class="textbook-example" markdown="1">
 **Ví dụ 1 (tuyến tính).**
@@ -77,18 +95,8 @@ Ngược lại, nếu $T(au + bv) = aT(u) + bT(v)$ với mọi $a, b, u, v$ thì
 Điều kiện $T(0) = 0$ là cần nhưng không đủ: $f$ và $g$ đều giữ gốc.
 </div>
 
-## Xác định bởi ảnh của cơ sở
-
-<div class="textbook-theorem" markdown="1">
-**Định lý 2.** Cho $\{b_1, \dots, b_n\}$ là cơ sở của $V$ và $w_1, \dots, w_n$ là các vectơ bất kỳ của $W$. Có đúng một ánh xạ tuyến tính $T : V \to W$ với $T(b_i) = w_i$ với mọi $i$.
-</div>
-
-<div class="textbook-proof" markdown="1">
-**Chứng minh.** *Duy nhất:* mỗi $v = \sum c_i b_i$, nên theo Định lý 1 buộc phải có $T(v) = \sum c_i w_i$. *Tồn tại:* định nghĩa $T(v) = \sum c_i w_i$ với $(c_i) = [v]_B$. Vì $[u + v]_B = [u]_B + [v]_B$ và $[cv]_B = c[v]_B$ (Bài 5.6), $T$ tuyến tính, và $T(b_i) = w_i$ vì $[b_i]_B = e_i$.
-</div>
-
 <div class="textbook-example" markdown="1">
-**Ví dụ 3.** Ánh xạ tuyến tính $T : \mathbb{R}^2 \to \mathbb{R}^3$ có $T(1, 1) = (2, 0, 1)$ và $T(1, -1) = (0, 2, 1)$. Tính $T(5, 1)$.
+**Ví dụ 3 (tính $T(v)$ từ ảnh của cơ sở).** Ánh xạ tuyến tính $T : \mathbb{R}^2 \to \mathbb{R}^3$ có $T(1, 1) = (2, 0, 1)$ và $T(1, -1) = (0, 2, 1)$. Tính $T(5, 1)$.
 
 Theo Bài 5.6, $(5, 1) = 3(1, 1) + 2(1, -1)$. Vậy
 
@@ -99,15 +107,63 @@ $$
 Chỉ hai vectơ ảnh đã quyết định toàn bộ $T$ trên cả mặt phẳng.
 </div>
 
-## Ứng dụng: nguyên lý chồng chất
+## 5. Ứng dụng
 
 Một hệ vật lý tuyến tính (mạch RLC, dầm đàn hồi biến dạng nhỏ, bộ lọc âm thanh) là một ánh xạ tuyến tính từ "đầu vào" sang "đầu ra". Tính tuyến tính chính là *nguyên lý chồng chất*: đáp ứng với tổng hai tín hiệu bằng tổng hai đáp ứng; tăng gấp đôi lực thì độ võng tăng gấp đôi. Nhờ đó kỹ sư chỉ cần đo đáp ứng với vài tín hiệu cơ bản (một cơ sở, như các sóng sin hoặc xung đơn vị) rồi suy ra đáp ứng với mọi tín hiệu, đúng như Định lý 2. Khi hệ bị đẩy quá xa (dầm võng lớn, loa bị méo tiếng), tính tuyến tính mất đi; khi đó người ta xấp xỉ hệ gần một điểm làm việc bằng ma trận Jacobi (khoá Giải tích).
 
-## Minh hoạ
+## 6. Bài tập và mở rộng
 
-{% include interactive-frame.html path="interactives/chapter06/tuyen_tinh_hay_khong.html" title="Minh hoạ: ánh xạ tuyến tính và phi tuyến" description="Chọn T, kéo u, v để kiểm tra T(u + v) = T(u) + T(v); xem ma trận Jacobi của ánh xạ phi tuyến." height="660px" %}
+**Bậc 1 — Nhận biết & Tính toán trực tiếp**
 
-## Bài tập
+1. Kiểm tra ánh xạ $T : \mathbb{R}^3 \to \mathbb{R}^2$ cho bởi $T(x, y, z) = (3x - y, 2z + x)$ có tuyến tính không, và tính $T(2, -1, 4)$.
+2. Biết $T : \mathbb{R}^2 \to \mathbb{R}^2$ tuyến tính thoả $T(1, 0) = (2, -3)$ và $T(0, 1) = (1, 4)$. Tính $T(-3, 2)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+1. $T$ tuyến tính vì $T(x, y, z) = \begin{bmatrix} 3 & -1 & 0 \\ 1 & 0 & 2 \end{bmatrix} \begin{bmatrix} x \\ y \\ z \end{bmatrix}$. $T(2, -1, 4) = (7, 10)$.
+2. $T(-3, 2) = -3T(1, 0) + 2T(0, 1) = (-6 + 2,\, 9 + 8) = (-4, 17)$.
+
+</details>
+
+**Bậc 2 — Hiểu bản chất & Giải thích**
+
+3. Giải thích vì sao phép chiếu $T(x, y) = (x, |y|)$ thoả mãn $T(0, 0) = (0, 0)$ và $T(c(x, y)) = c\,T(x, y)$ với mọi $c \ge 0$, nhưng vẫn không phải là ánh xạ tuyến tính.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Với $c = -1$ và $v = (0, 1)$, $T(-v) = T(0, -1) = (0, 1) \ne -T(0, 1) = (0, -1)$. Hơn nữa, $T((0, 1) + (0, -1)) = (0, 0) \ne T(0, 1) + T(0, -1) = (0, 2)$.
+
+</details>
+
+**Bậc 3 — Vận dụng & Kết nối**
+
+4. Cho $T : P_2 \to \mathbb{R}^2$ tuyến tính với $T(1) = (1, 2)$, $T(x) = (0, -1)$, $T(x^2) = (3, 1)$. Tính $T(4 - 2x + x^2)$ và tìm một đa thức $p \in P_2$ sao cho $T(p) = (0, 0)$ với $p \ne 0$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$T(4 - 2x + x^2) = 4(1, 2) - 2(0, -1) + (3, 1) = (7, 11)$. Đặt $p = a + bx + cx^2$, $T(p) = (a + 3c, 2a - b + c) = (0, 0)$. Chọn $c = 1 \implies a = -3, b = -5$, tức $p(x) = -3 - 5x + x^2$.
+
+</details>
+
+**Bậc 4 — Chứng minh & Phân tích**
+
+5. Cho $T : V \to W$ là ánh xạ tuyến tính. Chứng minh rằng nếu $S \subseteq V$ là một không gian con của $V$ thì ảnh $T(S) = \{T(s) : s \in S\}$ là một không gian con của $W$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+$0_V \in S \implies 0_W = T(0_V) \in T(S)$. Với mọi $w_1, w_2 \in T(S)$ và $a, b \in \mathbb{R}$, tồn tại $s_1, s_2 \in S$ sao cho $w_1 = T(s_1)$, $w_2 = T(s_2)$. Khi đó $aw_1 + bw_2 = aT(s_1) + bT(s_2) = T(as_1 + bs_2) \in T(S)$ vì $as_1 + bs_2 \in S$.
+
+</details>
+
+**Bậc 5 — Thử thách & Mở rộng**
+
+6. Tập hợp tất cả các ánh xạ tuyến tính từ $\mathbb{R}^2$ vào $\mathbb{R}^3$, ký hiệu $\mathcal{L}(\mathbb{R}^2, \mathbb{R}^3)$, có lập thành một không gian vectơ với phép cộng từng điểm $(T + S)(v) = T(v) + S(v)$ và phép nhân vô hướng $(cT)(v) = c\,T(v)$ không? Nếu có, hãy dự đoán số chiều và tìm một cơ sở của nó.
+
+**Luyện tập thêm.**
 
 **Bài tập 1 (cơ bản).** Ánh xạ nào tuyến tính? (a) $T(x, y) = (2x - y, 3y)$; (b) $T(x, y) = (x, y + 2)$; (c) $T(x, y) = (\lvert x \rvert, y)$; (d) $T(x, y, z) = x + y + z$.
 

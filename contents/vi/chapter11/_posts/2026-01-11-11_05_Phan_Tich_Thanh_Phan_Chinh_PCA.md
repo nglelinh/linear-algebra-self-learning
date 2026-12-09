@@ -20,18 +20,36 @@ excerpt: "Trừ trung bình, lấy SVD của ma trận dữ liệu: các vectơ 
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
-Bốn điểm dữ liệu trong mặt phẳng: $(3, 2)$, $(2, 3)$, $(0, -1)$, $(-1, 0)$. Chúng nằm gần đường thẳng hướng $(1, 1)$ qua tâm $(1, 1)$. Nếu chỉ được giữ **một** số cho mỗi điểm, nên giữ toạ độ theo hướng nào để mất ít thông tin nhất? Bài 10-06 đã trả lời: hướng có phương sai lớn nhất, là vectơ riêng lớn nhất của ma trận hiệp phương sai. PCA là quy trình đầy đủ dựa trên ý đó, và SVD là cách tính nó.
+Cho bốn điểm dữ liệu trong mặt phẳng: $(3, 2)$, $(2, 3)$, $(0, -1)$, $(-1, 0)$. Chúng nằm gần đường thẳng hướng $(1, 1)$ đi qua tâm $(1, 1)$.
 
-## Quy trình PCA
+**Câu hỏi:** Nếu chỉ được giữ **một** con số cho mỗi điểm, ta nên giữ toạ độ theo hướng nào để mất ít thông tin nhất, và thuật toán SVD giúp tính hướng đó như thế nào?
 
-Cho $n$ điểm dữ liệu $x_1, \dots, x_n \in \mathbb{R}^d$.
+## 2. Trực giác và Khám phá
+
+Bài 10-06 đã trả lời: hướng giữ lại nhiều thông tin nhất là hướng có phương sai lớn nhất, chính là vectơ riêng ứng với trị riêng lớn nhất của ma trận hiệp phương sai. **PCA** (Principal Component Analysis) là quy trình đầy đủ dựa trên ý tưởng đó, và SVD là cách tính trực tiếp không cần lập ma trận hiệp phương sai.
+
+**Quy trình PCA** cho $n$ điểm dữ liệu $x_1, \dots, x_n \in \mathbb{R}^d$:
 
 1. **Trừ trung bình**: $\mu = \tfrac1n\sum x_j$; lập ma trận $X$ cỡ $n \times d$ có hàng thứ $j$ là $(x_j - \mu)^T$.
 2. **Hiệp phương sai**: $C = \dfrac{1}{n - 1}X^TX$ (đối xứng, nửa xác định dương).
 3. **SVD**: $X = U\Sigma V^T$. Khi đó $C = V\dfrac{\Sigma^T\Sigma}{n - 1}V^T$: các cột $v_1, \dots, v_d$ của $V$ là **thành phần chính**, và phương sai dọc $v_i$ là $\lambda_i = \dfrac{\sigma_i^2}{n - 1}$.
 4. **Chiếu**: toạ độ mới (điểm số) là $Z_k = XV_k = U_k\Sigma_k$, cỡ $n \times k$.
+
+**Chuẩn hoá:** PCA nhạy với đơn vị đo: một đặc trưng đo bằng mét và một đặc trưng đo bằng milimét sẽ cho kết quả rất khác. Khi các đặc trưng có đơn vị khác nhau, chia mỗi cột của $X$ cho độ lệch chuẩn của nó trước khi làm PCA (tương đương làm PCA trên ma trận tương quan).
+
+{% include interactive-frame.html path="interactives/chapter11/pca.html" title="Minh hoạ: PCA với đám mây điểm" description="Kéo các điểm, xem trục chính PC1, PC2 và phần trăm phương sai giữ lại." height="660px" %}
+
+### Video ngắn: PCA: hướng có phương sai lớn nhất
+
+{% include reel.html src="pca-rotating-axis.mp4" caption="Bốn điểm (3; 2), (2; 3), (0; −1), (−1; 0), tâm μ = (1; 1). Quay một trục thử và đo phương sai của hình chiếu: lớn nhất bằng 6 ở 45°, theo v₁ = (1; 1)/√2; nhỏ nhất 2/3 ở 135°. v₁ giải thích 90% phương sai. Điểm số theo v₁: (3; 3; −3; −3)/√2. Bản im lặng." %}
+
+### Video ngắn: PCA là vectơ riêng của ma trận hiệp phương sai
+
+{% include reel.html src="pca-covariance-eigen.mp4" caption="200 điểm có ma trận hiệp phương sai Σ = [10 6; 6 5]. Quay trục thử: phương sai hình chiếu uᵀΣu lớn nhất bằng 14 ở 33,7° và nhỏ nhất bằng 1 ở hướng vuông góc. Σ biến đường tròn đơn vị thành elip; chỉ hai hướng (3; 2) và (2; −3) không bị lệch: đó là vectơ riêng. λ² − 15λ + 14 = 0 cho λ = 14 và 1, trục chính giữ 14/15 ≈ 93,3% phương sai. So sánh hồi quy y theo x (hệ số góc 0,6), x theo y (5/6) và trục chính (2/3). Đổi đơn vị y × 10 làm trục chính quay tới 83° (giữ 99,5%), nên cần chuẩn hoá. Bản im lặng." %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 1.** Hướng đơn vị $u$ làm cực đại phương sai của các hình chiếu $\tfrac{1}{n-1}\sum_j((x_j - \mu)^Tu)^2 = u^TCu$ là $v_1$; trong các hướng vuông góc với $v_1, \dots, v_{k-1}$, hướng làm cực đại là $v_k$. Không gian $k$ chiều $\operatorname{span}(v_1, \dots, v_k)$ làm cực tiểu tổng bình phương khoảng cách từ các điểm (đã trừ trung bình) tới nó.
@@ -42,18 +60,6 @@ Cho $n$ điểm dữ liệu $x_1, \dots, x_n \in \mathbb{R}^d$.
 </div>
 
 Vì vậy PCA vừa là "hướng phương sai lớn nhất" vừa là "mặt phẳng khớp tốt nhất theo khoảng cách vuông góc", khác với hồi quy (Chương 08) chỉ đo khoảng cách theo phương thẳng đứng.
-
-<div class="textbook-example" markdown="1">
-**Ví dụ 1 (ví dụ mở đầu).** $\mu = (1, 1)$, và
-
-$$
-X = \begin{bmatrix} 2 & 1 \\ 1 & 2 \\ -1 & -2 \\ -2 & -1 \end{bmatrix}, \qquad X^TX = \begin{bmatrix} 10 & 8 \\ 8 & 10 \end{bmatrix}, \qquad C = \frac13\begin{bmatrix} 10 & 8 \\ 8 & 10 \end{bmatrix}.
-$$
-
-$X^TX$ có trị riêng $18$ (hướng $(1, 1)$) và $2$ (hướng $(1, -1)$), nên $\sigma_1 = 3\sqrt2$, $\sigma_2 = \sqrt2$, phương sai $\lambda_1 = 6$, $\lambda_2 = \tfrac23$. Thành phần chính thứ nhất $v_1 = \tfrac{1}{\sqrt2}(1, 1)$ giải thích $18/20 = 90\%$ phương sai. Điểm số theo $v_1$: $Xv_1 = \tfrac{1}{\sqrt2}(3, 3, -3, -3)$.
-</div>
-
-## Tỷ lệ phương sai giải thích và chọn $k$
 
 Tỷ lệ phương sai giải thích bởi $k$ thành phần đầu là $\dfrac{\sigma_1^2 + \dots + \sigma_k^2}{\sigma_1^2 + \dots + \sigma_d^2}$, đúng bằng tỷ lệ "năng lượng" của Bài 11-03. Chọn $k$ nhỏ nhất đạt ngưỡng (chẳng hạn $90\%$ hoặc $95\%$), hoặc theo khuỷu của đồ thị (scree plot).
 
@@ -67,9 +73,19 @@ $$
 Ví dụ: $C = \begin{bmatrix} 10 & 6 \\ 6 & 5 \end{bmatrix}$ có $\lambda_1 = 14$, $\lambda_2 = 1$ (vết $15$, định thức $14$), nên $v_1 \parallel (3, 2)$ giữ $14/15 \approx 93{,}3\%$ phương sai.
 </div>
 
-**Chuẩn hoá.** PCA nhạy với đơn vị đo: một đặc trưng đo bằng mét và một đặc trưng đo bằng milimét sẽ cho kết quả rất khác. Khi các đặc trưng có đơn vị khác nhau, chia mỗi cột của $X$ cho độ lệch chuẩn của nó trước khi làm PCA (tương đương làm PCA trên ma trận tương quan).
+## 4. Ví dụ minh họa và Tính toán
 
-## Ứng dụng: giảm chiều và trực quan hoá
+<div class="textbook-example" markdown="1">
+**Ví dụ 1 (ví dụ mở đầu).** $\mu = (1, 1)$, và
+
+$$
+X = \begin{bmatrix} 2 & 1 \\ 1 & 2 \\ -1 & -2 \\ -2 & -1 \end{bmatrix}, \qquad X^TX = \begin{bmatrix} 10 & 8 \\ 8 & 10 \end{bmatrix}, \qquad C = \frac13\begin{bmatrix} 10 & 8 \\ 8 & 10 \end{bmatrix}.
+$$
+
+$X^TX$ có trị riêng $18$ (hướng $(1, 1)$) và $2$ (hướng $(1, -1)$), nên $\sigma_1 = 3\sqrt2$, $\sigma_2 = \sqrt2$, phương sai $\lambda_1 = 6$, $\lambda_2 = \tfrac23$. Thành phần chính thứ nhất $v_1 = \tfrac{1}{\sqrt2}(1, 1)$ giải thích $18/20 = 90\%$ phương sai. Điểm số theo $v_1$: $Xv_1 = \tfrac{1}{\sqrt2}(3, 3, -3, -3)$.
+</div>
+
+## 5. Ứng dụng
 
 - **Trực quan hoá.** Chiếu dữ liệu nhiều chiều (ảnh, biểu hiện gen, embedding) lên hai thành phần chính đầu để vẽ trên mặt phẳng.
 - **Khuôn mặt riêng (eigenfaces).** Mỗi ảnh khuôn mặt $64 \times 64$ là một vectơ trong $\mathbb{R}^{4096}$; vài chục thành phần chính đã đủ để nhận dạng và tái tạo khá tốt.
@@ -83,19 +99,59 @@ U, s, Vt = np.linalg.svd(Xc, full_matrices=False)
 print(Vt[0], s**2 / (s**2).sum())      # ±[0.707, 0.707], [0.9, 0.1]
 ```
 
-## Minh hoạ
+## 6. Bài tập và mở rộng
 
-{% include interactive-frame.html path="interactives/chapter11/pca.html" title="Minh hoạ: PCA với đám mây điểm" description="Kéo các điểm, xem trục chính PC1, PC2 và phần trăm phương sai giữ lại." height="660px" %}
+### Bậc 1: Tính toán cơ bản
 
-### Video ngắn: PCA: hướng có phương sai lớn nhất
+1. Tìm trung bình mẫu $\mu$ và ma trận đã quy tâm $X$ cho ba điểm $(2, 4)$, $(4, 2)$, $(6, 6)$.
 
-{% include reel.html src="pca-rotating-axis.mp4" caption="Bốn điểm (3; 2), (2; 3), (0; −1), (−1; 0), tâm μ = (1; 1). Quay một trục thử và đo phương sai của hình chiếu: lớn nhất bằng 6 ở 45°, theo v₁ = (1; 1)/√2; nhỏ nhất 2/3 ở 135°. v₁ giải thích 90% phương sai. Điểm số theo v₁: (3; 3; −3; −3)/√2. Bản im lặng." %}
+<details markdown="1">
+<summary>Đáp án</summary>
 
-### Video ngắn: PCA là vectơ riêng của ma trận hiệp phương sai
+Trung bình $\mu = \left(\frac{2+4+6}{3}, \frac{4+2+6}{3}\right) = (4, 4)$. Trừ $\mu$ khỏi từng điểm thu được ma trận quy tâm $X = \begin{bmatrix} -2 & 0 \\ 0 & -2 \\ 2 & 2 \end{bmatrix}$.
 
-{% include reel.html src="pca-covariance-eigen.mp4" caption="200 điểm có ma trận hiệp phương sai Σ = [10 6; 6 5]. Quay trục thử: phương sai hình chiếu uᵀΣu lớn nhất bằng 14 ở 33,7° và nhỏ nhất bằng 1 ở hướng vuông góc. Σ biến đường tròn đơn vị thành elip; chỉ hai hướng (3; 2) và (2; −3) không bị lệch: đó là vectơ riêng. λ² − 15λ + 14 = 0 cho λ = 14 và 1, trục chính giữ 14/15 ≈ 93,3% phương sai. So sánh hồi quy y theo x (hệ số góc 0,6), x theo y (5/6) và trục chính (2/3). Đổi đơn vị y × 10 làm trục chính quay tới 83° (giữ 99,5%), nên cần chuẩn hoá. Bản im lặng." %}
+</details>
 
-## Bài tập
+### Bậc 2: Hiểu khái niệm
+
+2. Tại sao trước khi chạy PCA ta bắt buộc phải trừ trung bình $\mu$ (quy tâm dữ liệu về gốc toạ độ)? Điều gì xảy ra nếu ta chạy SVD trực tiếp lên ma trận dữ liệu chưa trừ trung bình khi đám mây điểm nằm rất xa gốc toạ độ?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Nếu không trừ trung bình, $v_1$ của SVD sẽ cố gắng tìm đường thẳng đi qua **gốc toạ độ** $(0, 0)$ gần đám mây điểm nhất, tức là hướng từ gốc toạ độ tới tâm $\mu$ của đám mây, chứ không phải hướng trải dài (phương sai lớn nhất) bên trong đám mây dữ liệu.
+
+</details>
+
+### Bậc 3: Phân tích và Chứng minh
+
+3. Chứng minh rằng các thành phần chính $v_1, \dots, v_d$ là trực giao nhau, và các biến mới (điểm số) $z_i = X v_i$ và $z_j = X v_j$ ($i \ne j$) không tương quan nhau (tức $z_i^T z_j = 0$).
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vì $X = U \Sigma V^T$ và $V$ là ma trận trực giao, các cột $v_1, \dots, v_d$ trực chuẩn ($v_i^T v_j = 0$ khi $i \ne j$). Hơn nữa, $z_i = X v_i = \sigma_i u_i$ và $z_j = X v_j = \sigma_j u_j$. Vì $U$ trực giao nên $z_i^T z_j = \sigma_i \sigma_j u_i^T u_j = 0$ khi $i \ne j$.
+
+</details>
+
+### Bậc 4: So sánh và Tư duy phản biện
+
+4. So sánh đường thẳng hồi quy tuyến tính (tối thiểu hoá tổng bình phương sai số theo phương thẳng đứng $y$) và thành phần chính thứ nhất PC1 (tối thiểu hoá tổng bình phương khoảng cách vuông góc tới đường thẳng) trên cùng một tập điểm 2D $(x, y)$. Khi nào hai đường thẳng này khác nhau đáng kể?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Hồi quy tuyến tính tối thiểu hoá $\sum (y_i - \hat y_i)^2$ theo phương thẳng đứng, coi $x$ là biến không có nhiễu và không đối xứng giữa $x, y$. PC1 tối thiểu hoá $\sum d_\perp(x_i, y_i)^2$ vuông góc với đường thẳng, hoàn toàn đối xứng giữa các trục (nhưng phụ thuộc tỷ lệ đơn vị đo). Khi dữ liệu có độ phân tán lớn và hai trục không chuẩn hoá giống nhau (hoặc khi hệ số góc không quá nhỏ), hai đường thẳng sẽ lệch nhau rõ rệt.
+
+</details>
+
+### Bậc 5: Khám phá mở rộng
+
+5. Khi giảm chiều từ $d = 1000$ xuống $k = 50$ bằng PCA trước khi đưa dữ liệu vào một thuật toán phân loại, ta mất đi $5\%$ phương sai nhưng lại tăng tốc đáng kể và giảm hiện tượng quá khớp (overfitting). Hãy nêu một tình huống thực tế mà $5\%$ phương sai bị bỏ đi lại chính là thông tin quan trọng nhất để phân biệt hai lớp dữ liệu.
+
+---
+
+**Luyện tập thêm.**
 
 **Bài tập 1.** Làm PCA cho ba điểm $(1, 0)$, $(0, 1)$, $(2, 2)$: tìm trung bình, thành phần chính thứ nhất và tỷ lệ phương sai giải thích.
 

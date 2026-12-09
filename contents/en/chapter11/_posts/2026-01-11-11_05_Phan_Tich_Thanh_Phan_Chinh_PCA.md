@@ -20,18 +20,36 @@ excerpt: "Subtract the mean and take the SVD of the data matrix: the right singu
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
-Four data points in the plane: $(3, 2)$, $(2, 3)$, $(0, -1)$, $(-1, 0)$. They lie near the line in direction $(1, 1)$ through the center $(1, 1)$. If we may keep only **one** number per point, along which direction should we take coordinates to lose the least information? Lesson 10-06 answered: the direction of largest variance, the top eigenvector of the covariance matrix. PCA is the full procedure built on this idea, and the SVD is how to compute it.
+Consider four data points in the plane: $(3, 2)$, $(2, 3)$, $(0, -1)$, $(-1, 0)$. They lie near the line in direction $(1, 1)$ passing through the center $(1, 1)$.
 
-## The PCA procedure
+**Question:** If we may keep only **one** number per point, along which direction should we take coordinates to lose the least information, and how does the SVD compute that direction?
 
-Given $n$ data points $x_1, \dots, x_n \in \mathbb{R}^d$:
+## 2. Intuition and Exploration
+
+Lesson 10-06 answered this: the direction retaining the most information is the direction of largest variance, the top eigenvector of the covariance matrix. **PCA** (Principal Component Analysis) is the full procedure built on this idea, and the SVD computes it directly without forming the covariance matrix.
+
+**The PCA procedure** for $n$ data points $x_1, \dots, x_n \in \mathbb{R}^d$:
 
 1. **Center**: $\mu = \tfrac1n\sum x_j$; form the $n \times d$ matrix $X$ whose $j$-th row is $(x_j - \mu)^T$.
 2. **Covariance**: $C = \dfrac{1}{n - 1}X^TX$ (symmetric, positive semidefinite).
 3. **SVD**: $X = U\Sigma V^T$. Then $C = V\dfrac{\Sigma^T\Sigma}{n - 1}V^T$: the columns $v_1, \dots, v_d$ of $V$ are the **principal components**, and the variance along $v_i$ is $\lambda_i = \dfrac{\sigma_i^2}{n - 1}$.
 4. **Project**: the new coordinates (scores) are $Z_k = XV_k = U_k\Sigma_k$, of size $n \times k$.
+
+**Standardization.** PCA is sensitive to units: a feature in meters and one in millimeters give very different results. When features have different units, divide each column of $X$ by its standard deviation before PCA (equivalent to PCA on the correlation matrix).
+
+{% include interactive-frame.html path="interactives/chapter11/pca.html?lang=en" title="Interactive: PCA on a point cloud" description="Drag the points and see the principal axes PC1, PC2 and the variance kept." height="660px" %}
+
+### Short video: PCA: the direction of largest variance
+
+{% include reel.html src="pca-rotating-axis.mp4" caption="Four points (3; 2), (2; 3), (0; −1), (−1; 0), mean μ = (1; 1). Rotate a trial axis and measure the variance of the projections: largest 6 at 45°, along v₁ = (1; 1)/√2; smallest 2/3 at 135°. v₁ explains 90% of the variance. Scores along v₁: (3; 3; −3; −3)/√2. Silent version; on-screen text in Vietnamese." %}
+
+### Short video: PCA is the eigenvectors of the covariance matrix
+
+{% include reel.html src="pca-covariance-eigen.mp4" caption="200 points with covariance matrix Σ = [10 6; 6 5]. Rotate a trial axis: the projected variance uᵀΣu is largest, 14, at 33.7° and smallest, 1, in the perpendicular direction. Σ maps the unit circle to an ellipse; only the directions (3; 2) and (2; −3) are not turned: they are the eigenvectors. λ² − 15λ + 14 = 0 gives λ = 14 and 1, so the main axis keeps 14/15 ≈ 93.3% of the variance. Compare regression of y on x (slope 0.6), x on y (5/6) and the principal axis (2/3). Rescaling y × 10 turns the axis to 83° (99.5%), so standardize first. Silent version; on-screen text in Vietnamese." %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-theorem" markdown="1">
 **Theorem 1.** The unit direction $u$ maximizing the variance of the projections $\tfrac{1}{n-1}\sum_j((x_j - \mu)^Tu)^2 = u^TCu$ is $v_1$; among directions orthogonal to $v_1, \dots, v_{k-1}$, the maximizer is $v_k$. The $k$-dimensional subspace $\operatorname{span}(v_1, \dots, v_k)$ minimizes the sum of squared distances from the (centered) points to it.
@@ -42,18 +60,6 @@ Given $n$ data points $x_1, \dots, x_n \in \mathbb{R}^d$:
 </div>
 
 So PCA is both "the direction of largest variance" and "the best-fitting plane in perpendicular distance", unlike regression (Chapter 08), which measures distance only vertically.
-
-<div class="textbook-example" markdown="1">
-**Example 1 (the motivating example).** $\mu = (1, 1)$, and
-
-$$
-X = \begin{bmatrix} 2 & 1 \\ 1 & 2 \\ -1 & -2 \\ -2 & -1 \end{bmatrix}, \qquad X^TX = \begin{bmatrix} 10 & 8 \\ 8 & 10 \end{bmatrix}, \qquad C = \frac13\begin{bmatrix} 10 & 8 \\ 8 & 10 \end{bmatrix}.
-$$
-
-$X^TX$ has eigenvalues $18$ (direction $(1, 1)$) and $2$ (direction $(1, -1)$), so $\sigma_1 = 3\sqrt2$, $\sigma_2 = \sqrt2$, with variances $\lambda_1 = 6$, $\lambda_2 = \tfrac23$. The first principal component $v_1 = \tfrac{1}{\sqrt2}(1, 1)$ explains $18/20 = 90\%$ of the variance. Scores along $v_1$: $Xv_1 = \tfrac{1}{\sqrt2}(3, 3, -3, -3)$.
-</div>
-
-## Explained variance and choosing $k$
 
 The fraction of variance explained by the first $k$ components is $\dfrac{\sigma_1^2 + \dots + \sigma_k^2}{\sigma_1^2 + \dots + \sigma_d^2}$, exactly the "energy" ratio of Lesson 11-03. Pick the smallest $k$ reaching a threshold (say $90\%$ or $95\%$), or use the elbow of the scree plot.
 
@@ -67,9 +73,19 @@ $$
 of the variance. Example: $C = \begin{bmatrix} 10 & 6 \\ 6 & 5 \end{bmatrix}$ has $\lambda_1 = 14$, $\lambda_2 = 1$ (trace $15$, determinant $14$), so $v_1 \parallel (3, 2)$ keeps $14/15 \approx 93.3\%$ of the variance.
 </div>
 
-**Standardization.** PCA is sensitive to units: a feature in meters and one in millimeters give very different results. When features have different units, divide each column of $X$ by its standard deviation before PCA (equivalent to PCA on the correlation matrix).
+## 4. Worked Examples and Computation
 
-## Application: dimensionality reduction and visualization
+<div class="textbook-example" markdown="1">
+**Example 1 (the motivating example).** $\mu = (1, 1)$, and
+
+$$
+X = \begin{bmatrix} 2 & 1 \\ 1 & 2 \\ -1 & -2 \\ -2 & -1 \end{bmatrix}, \qquad X^TX = \begin{bmatrix} 10 & 8 \\ 8 & 10 \end{bmatrix}, \qquad C = \frac13\begin{bmatrix} 10 & 8 \\ 8 & 10 \end{bmatrix}.
+$$
+
+$X^TX$ has eigenvalues $18$ (direction $(1, 1)$) and $2$ (direction $(1, -1)$), so $\sigma_1 = 3\sqrt2$, $\sigma_2 = \sqrt2$, with variances $\lambda_1 = 6$, $\lambda_2 = \tfrac23$. The first principal component $v_1 = \tfrac{1}{\sqrt2}(1, 1)$ explains $18/20 = 90\%$ of the variance. Scores along $v_1$: $Xv_1 = \tfrac{1}{\sqrt2}(3, 3, -3, -3)$.
+</div>
+
+## 5. Applications
 
 - **Visualization.** Project high-dimensional data (images, gene expression, embeddings) onto the first two principal components to plot it in the plane.
 - **Eigenfaces.** Each $64 \times 64$ face image is a vector in $\mathbb{R}^{4096}$; a few dozen principal components suffice for recognition and decent reconstruction.
@@ -83,19 +99,59 @@ U, s, Vt = np.linalg.svd(Xc, full_matrices=False)
 print(Vt[0], s**2 / (s**2).sum())      # ±[0.707, 0.707], [0.9, 0.1]
 ```
 
-## Interactive (Minh hoạ)
+## 6. Exercises and Extensions
 
-{% include interactive-frame.html path="interactives/chapter11/pca.html?lang=en" title="Interactive: PCA on a point cloud" description="Drag the points and see the principal axes PC1, PC2 and the variance kept." height="660px" %}
+### Tier 1: Computational
 
-### Short video: PCA: the direction of largest variance
+1. Find the sample mean $\mu$ and the centered matrix $X$ for the three points $(2, 4)$, $(4, 2)$, $(6, 6)$.
 
-{% include reel.html src="pca-rotating-axis.mp4" caption="Four points (3; 2), (2; 3), (0; −1), (−1; 0), mean μ = (1; 1). Rotate a trial axis and measure the variance of the projections: largest 6 at 45°, along v₁ = (1; 1)/√2; smallest 2/3 at 135°. v₁ explains 90% of the variance. Scores along v₁: (3; 3; −3; −3)/√2. Silent version; on-screen text in Vietnamese." %}
+<details markdown="1">
+<summary>Answer</summary>
 
-### Short video: PCA is the eigenvectors of the covariance matrix
+The mean is $\mu = \left(\frac{2+4+6}{3}, \frac{4+2+6}{3}\right) = (4, 4)$. Subtracting $\mu$ from each point gives the centered matrix $X = \begin{bmatrix} -2 & 0 \\ 0 & -2 \\ 2 & 2 \end{bmatrix}$.
 
-{% include reel.html src="pca-covariance-eigen.mp4" caption="200 points with covariance matrix Σ = [10 6; 6 5]. Rotate a trial axis: the projected variance uᵀΣu is largest, 14, at 33.7° and smallest, 1, in the perpendicular direction. Σ maps the unit circle to an ellipse; only the directions (3; 2) and (2; −3) are not turned: they are the eigenvectors. λ² − 15λ + 14 = 0 gives λ = 14 and 1, so the main axis keeps 14/15 ≈ 93.3% of the variance. Compare regression of y on x (slope 0.6), x on y (5/6) and the principal axis (2/3). Rescaling y × 10 turns the axis to 83° (99.5%), so standardize first. Silent version; on-screen text in Vietnamese." %}
+</details>
 
-## Exercises
+### Tier 2: Conceptual
+
+2. Why must we subtract the mean $\mu$ (center the data at the origin) before running PCA? What happens if we apply SVD directly to an uncentered data matrix whose point cloud sits far from the origin?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Without centering, the first singular vector $v_1$ tries to find the line **through the origin** $(0, 0)$ closest to the cloud—meaning it points from the origin toward the mean $\mu$, rather than capturing the direction of largest spread within the data cloud itself.
+
+</details>
+
+### Tier 3: Analytical & Proofs
+
+3. Prove that the principal components $v_1, \dots, v_d$ are orthogonal, and that the projected score vectors $z_i = X v_i$ and $z_j = X v_j$ ($i \ne j$) are uncorrelated (i.e., $z_i^T z_j = 0$).
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Since $X = U \Sigma V^T$ with $V$ orthogonal, the columns $v_1, \dots, v_d$ are orthonormal ($v_i^T v_j = 0$ for $i \ne j$). Moreover, $z_i = X v_i = \sigma_i u_i$ and $z_j = X v_j = \sigma_j u_j$. Because $U$ is orthogonal, $z_i^T z_j = \sigma_i \sigma_j u_i^T u_j = 0$ whenever $i \ne j$.
+
+</details>
+
+### Tier 4: Comparative & Critical Thinking
+
+4. Compare the least-squares regression line (minimizing vertical squared residuals in $y$) with the first principal component PC1 (minimizing perpendicular squared distances to the line) on the same 2D dataset $(x, y)$. When do these two lines differ noticeably?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Linear regression minimizes $\sum (y_i - \hat y_i)^2$ vertically, treating $x$ as noiseless and breaking symmetry between $x$ and $y$. PC1 minimizes $\sum d_\perp(x_i, y_i)^2$ perpendicularly, treating both axes symmetrically (though depending on unit scales). When the scatter is wide and the axes have different scales (or the slope is not near zero), the two lines diverge substantially.
+
+</details>
+
+### Tier 5: Exploratory
+
+5. When reducing dimension from $d = 1000$ to $k = 50$ via PCA before feeding data into a classifier, you lose $5\%$ of the variance while gaining speed and reducing overfitting. Describe a realistic scenario where that discarded $5\%$ variance actually contains the most important signal for separating two classes.
+
+---
+
+**Additional Practice.**
 
 **Exercise 1.** Do PCA on the three points $(1, 0)$, $(0, 1)$, $(2, 2)$: find the mean, the first principal component and the explained variance ratio.
 

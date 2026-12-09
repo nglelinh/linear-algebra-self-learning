@@ -22,13 +22,15 @@ excerpt: "Compress a grayscale image with its k largest singular values, measure
 
 This lesson is **optional** and is mostly programming practice on the results of Lesson 11-03.
 
-## A motivating example
+## 1. Opening Problem
 
-A $512 \times 512$ grayscale image is a matrix $A$ of $262{,}144$ numbers (brightness from $0$ to $255$). Natural images have structure: smooth regions, edges, repeated patterns. So the singular values of $A$ decay very fast, and the low-rank approximation $A_k$ (Lesson 11-03) with a few dozen terms already looks close to the original.
+A $512 \times 512$ grayscale image is a matrix $A$ of $262{,}144$ numbers (brightness from $0$ to $255$). Natural images have structure: smooth regions, edges, repeated patterns. So the singular values of $A$ decay very fast, and the low-rank approximation $A_k$ (Lesson 11-03) with a few dozen terms already looks close to the original. Moreover, if the image is corrupted by random noise $\tilde A = A + E$, keeping only the $k$ largest singular values also strips away noise.
 
-## Compression with the SVD
+**Question:** How much can we compress a grayscale image while keeping acceptable quality, and why does discarding small singular values simultaneously denoise it?
 
-Storing $A_k = \sum_{i \le k}\sigma_iu_iv_i^T$ takes $k$ singular values, $k$ vectors $u_i \in \mathbb{R}^m$ and $k$ vectors $v_i \in \mathbb{R}^n$:
+## 2. Intuition and Exploration
+
+**Compression with the SVD:** Storing $A_k = \sum_{i \le k}\sigma_iu_iv_i^T$ takes $k$ singular values, $k$ vectors $u_i \in \mathbb{R}^m$ and $k$ vectors $v_i \in \mathbb{R}^n$:
 
 $$
 \text{storage ratio} = \frac{k(m + n + 1)}{mn}.
@@ -36,26 +38,22 @@ $$
 
 For $m = n = 512$, $k = 50$: $50 \cdot 1025 = 51{,}250$ numbers, about $19.6\%$ of the original. Compression only pays off when $k(m + n + 1) < mn$, i.e. $k < 255.75$ here.
 
-The relative error (Eckart–Young):
-
-$$
-\frac{\lVert A - A_k \rVert_F}{\lVert A \rVert_F} = \sqrt{\frac{\sum_{i > k}\sigma_i^2}{\sum_i\sigma_i^2}}.
-$$
-
-In practice JPEG compresses much better than the SVD (it uses the discrete cosine transform on $8 \times 8$ blocks plus entropy coding). The SVD is still the clearest way to *see* low-rank approximation, and it underlies compression in other settings (neural network weight matrices, scientific data).
-
-<div class="textbook-example" markdown="1">
-**Example 1 (reading a singular value spectrum).** Suppose an image has $\sigma_i \approx 10^4 \cdot i^{-1}$ for $i = 1, \dots, 512$. The total is $\sum\sigma_i^2 \approx 10^8 \cdot \sum i^{-2} \approx 10^8 \cdot 1.64$, and the discarded part for $k = 50$ is $\sum_{i > 50}\sigma_i^2 \approx 10^8 \cdot 0.018$ (close to $\tfrac{1}{50}$). The relative error is $\approx\sqrt{0.018/1.64} \approx 10\%$. The faster the spectrum decays (the smoother the image), the smaller the error for the same $k$.
-</div>
-
-## Denoising by truncation
-
-Suppose we observe $\tilde A = A + E$, where $A$ is the clean image (low rank or nearly so) and $E$ is independent random noise with standard deviation $s$ per pixel. Two facts:
+**Denoising by truncation:** Suppose we observe $\tilde A = A + E$, where $A$ is the clean image (low rank or nearly so) and $E$ is independent random noise with standard deviation $s$ per pixel. Two core facts:
 
 - Noise has **no structure**: the energy of $E$ is spread evenly over all directions, so all singular values of $E$ are of similar size. Random matrix theory says the largest singular value of an $m \times n$ noise matrix is about $s(\sqrt m + \sqrt n)$.
 - Signal **has structure**: the energy of $A$ is concentrated in a few large singular values.
 
 So singular values of $\tilde A$ well above $s(\sqrt m + \sqrt n)$ are mostly signal; those below are mostly noise. **Truncation**, keeping only $\tilde A_k$ with $\sigma_k$ above the threshold, removes most of the noise while keeping most of the signal.
+
+{% include interactive-frame.html path="interactives/chapter11/nen_anh.html?lang=en" title="Interactive: image compression and denoising with SVD" description="Drag k to keep the k largest singular values; add noise to see SVD denoising." height="600px" %}
+
+## 3. Formal Definitions and Main Results
+
+By the Eckart–Young theorem (Lesson 11-03), the relative error when compressing an image with $A_k$ is:
+
+$$
+\frac{\lVert A - A_k \rVert_F}{\lVert A \rVert_F} = \sqrt{\frac{\sum_{i > k}\sigma_i^2}{\sum_i\sigma_i^2}}.
+$$
 
 <div class="textbook-theorem" markdown="1">
 **Remark (error after truncation).** If $A$ has rank $k$, then $\lVert \tilde A_k - A \rVert_F \le 2\sqrt{2k}\,\lVert E \rVert_2$ (by Eckart–Young and the triangle inequality). Meanwhile $\lVert \tilde A - A \rVert_F = \lVert E \rVert_F$, which is about $s\sqrt{mn}$. For small $k$, $\sqrt{k}\,\lVert E \rVert_2 \approx s\sqrt k(\sqrt m + \sqrt n)$ is far smaller.
@@ -65,16 +63,71 @@ So singular values of $\tilde A$ well above $s(\sqrt m + \sqrt n)$ are mostly si
 **Sketch.** $\tilde A_k - A$ has rank $\le 2k$, so $\lVert \tilde A_k - A \rVert_F \le \sqrt{2k}\,\lVert \tilde A_k - A \rVert_2$. And $\lVert \tilde A_k - A \rVert_2 \le \lVert \tilde A_k - \tilde A \rVert_2 + \lVert \tilde A - A \rVert_2 = \sigma_{k+1}(\tilde A) + \lVert E \rVert_2 \le 2\lVert E \rVert_2$, since by Eckart–Young $\sigma_{k+1}(\tilde A) \le \lVert \tilde A - A \rVert_2$ ($A$ has rank $k$).
 </div>
 
-## Application: surveillance video and scientific data
+## 4. Worked Examples and Computation
 
-- **Background subtraction.** Stack each frame of a fixed camera as a column of a matrix. The static background is nearly the same in every frame, so it is a very low-rank approximation (often rank $1$ to $3$); the residual $\tilde A - \tilde A_k$ contains the moving people and cars.
+<div class="textbook-example" markdown="1">
+**Example 1 (reading a singular value spectrum).** Suppose an image has $\sigma_i \approx 10^4 \cdot i^{-1}$ for $i = 1, \dots, 512$. The total is $\sum\sigma_i^2 \approx 10^8 \cdot \sum i^{-2} \approx 10^8 \cdot 1.64$, and the discarded part for $k = 50$ is $\sum_{i > 50}\sigma_i^2 \approx 10^8 \cdot 0.018$ (close to $\tfrac{1}{50}$). The relative error is $\approx\sqrt{0.018/1.64} \approx 10\%$. The faster the spectrum decays (the smoother the image), the smaller the error for the same $k$.
+</div>
+
+## 5. Applications
+
+- **Image and neural-network compression.** In practice JPEG compresses much better than the SVD (it uses the discrete cosine transform on $8 \times 8$ blocks plus entropy coding). The SVD still underlies compression in other settings such as neural network weight matrices and scientific data.
+- **Background subtraction in surveillance video.** Stack each frame of a fixed camera as a column of a matrix. The static background is nearly the same in every frame, so it is a very low-rank approximation (often rank $1$ to $3$); the residual $\tilde A - \tilde A_k$ contains the moving people and cars.
 - **Denoising electron microscopy, MRI and spectral data.** Methods such as the optimal hard threshold of Gavish and Donoho (2014) choose the cutoff automatically from the matrix size and the estimated noise level.
 
-## Interactive (Minh hoạ)
+## 6. Exercises and Extensions
 
-{% include interactive-frame.html path="interactives/chapter11/nen_anh.html?lang=en" title="Interactive: image compression and denoising with SVD" description="Drag k to keep the k largest singular values; add noise to see SVD denoising." height="600px" %}
+### Tier 1: Computational
 
-## Exercises
+1. An $800 \times 600$ grayscale image is approximated by $A_{40}$. Compute the storage ratio $\frac{k(m+n+1)}{mn}$ relative to the original image.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+The compressed storage requires $40 \times (800 + 600 + 1) = 40 \times 1401 = 56{,}040$ numbers. The original image has $800 \times 600 = 480{,}000$ pixels. The storage ratio is $56{,}040 / 480{,}000 \approx 11.68\%$.
+
+</details>
+
+### Tier 2: Conceptual
+
+2. Why do natural images (landscapes, portraits) compress well with the SVD, whereas a pure white-noise image (TV static) hardly compresses at all?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Natural images have strong structure (smooth regions, sharp edges, repeated textures), so rows and columns are highly correlated and singular values decay rapidly—a few dozen $\sigma_i$ capture $>95\%$ of the energy. White noise has independent entries whose energy is spread evenly across all directions, so all $\sigma_i$ are roughly equal and cannot be truncated without losing massive energy.
+
+</details>
+
+### Tier 3: Analytical & Proofs
+
+3. Prove that SVD compression $A_k$ saves storage only when $k < \frac{mn}{m + n + 1}$. For a square $n \times n$ image, roughly what percentage of $n$ is this cutoff?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+Compression saves memory only when $k(m + n + 1) < mn \iff k < \frac{mn}{m + n + 1}$. For a square $n \times n$ image, the bound is $\frac{n^2}{2n + 1} \approx \frac{n}{2}$, so you must keep fewer than $50\%$ of the singular values to reduce storage.
+
+</details>
+
+### Tier 4: Comparative & Critical Thinking
+
+4. When denoising an image $\tilde A = A + E$ by SVD truncation at rank $k$, what happens if you pick $k$ **too small** compared to the noise threshold $s(\sqrt{m} + \sqrt{n})$, and what happens if you pick $k$ **too large**?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+If $k$ is too small, you discard singular values carrying real signal from $A$, blurring the image and losing sharp edge details (high bias / underfitting). If $k$ is too large, you retain singular values below $s(\sqrt{m} + \sqrt{n})$, letting random noise $E$ leak back into the reconstruction (high variance / overfitting).
+
+</details>
+
+### Tier 5: Exploratory
+
+5. In surveillance-video background subtraction (stacking each $m$-pixel frame as a column of an $m \times T$ matrix $A$), what happens if the camera vibrates slightly or outdoor lighting shifts slowly over time? Does the background still have rank $1$?
+
+---
+
+**Additional Practice.**
 
 **Exercise 1.** For a $1200 \times 800$ image, what is the largest $k$ for which compression pays off? What is the storage ratio for $k = 100$?
 
@@ -112,7 +165,7 @@ Use `U, s_, Vt = np.linalg.svd(At, full_matrices=False)` and `Ak = (U[:, :k] * s
 
 </details>
 
-## Chapter 11 Problem Set (10 Problems)
+**Chapter 11 Problem Set (10 Problems)**
 
 1. Find the singular values of $A = \begin{pmatrix} 3 & 0 \\ 0 & -2 \end{pmatrix}$.
 2. Compute an SVD of $A = \begin{pmatrix} 3 & 4 \end{pmatrix}$.

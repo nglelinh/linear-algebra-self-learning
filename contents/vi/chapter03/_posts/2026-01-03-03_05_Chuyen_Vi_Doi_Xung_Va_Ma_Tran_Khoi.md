@@ -21,7 +21,7 @@ excerpt: "Tính chất của chuyển vị, (AB)ᵀ = BᵀAᵀ, ma trận đối
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
 Bốn sinh viên được đo hai đặc trưng (đã chuẩn hoá): số giờ tự học và số bài tập đã nộp. Ghi thành ma trận dữ liệu $X$ cỡ $4 \times 2$, mỗi cột là một đặc trưng:
 
@@ -35,12 +35,30 @@ $$
 X^T X = \begin{bmatrix} 6 & 4 \\ 4 & 6 \end{bmatrix}.
 $$
 
-Ma trận này đối xứng qua đường chéo. Bài này giải thích vì sao, và vì sao $X^T X$ xuất hiện khắp nơi trong thống kê và học máy.
+Ma trận này đối xứng qua đường chéo chính.
 
-## Các tính chất của chuyển vị
+**Câu hỏi:** Tại sao $X^T X$ luôn đối xứng với mọi ma trận $X$ (không cần vuông), phép chuyển vị tương tác với phép nhân ma trận theo quy luật nào, và làm sao chia một ma trận khổng lồ thành các *khối* nhỏ để tính toán nhanh và gọn?
+
+## 2. Trực giác và Khám phá
+
+Phép chuyển vị $A \mapsto A^T$ lật ma trận qua đường chéo chính: hàng thành cột, cột thành hàng. Từ góc nhìn tích vô hướng, chuyển vị giúp "chuyển vế" một ma trận từ bên trái sang bên phải:
+
+$$
+(Ax) \cdot y = x \cdot (A^T y).
+$$
+
+Khi lấy chuyển vị của một tích $AB$, thứ tự các ma trận bị đảo ngược thành $B^T A^T$, tương tự như $(AB)^{-1} = B^{-1}A^{-1}$: hàng của $AB$ phụ thuộc vào hàng của $A$ (bên trái) và cột của $B$ (bên phải), nên cột của $(AB)^T$ phải được tạo từ hàng của $B^T$ và cột của $A^T$. Chính quy tắc đảo ngược này giải thích ngay vì sao $(A^T A)^T = A^T (A^T)^T = A^T A$ luôn đối xứng!
+
+Còn khi ma trận có cấu trúc đặc biệt (nhiều khối $0$, khối đơn vị $I$, hoặc quá lớn không vừa bộ nhớ đệm CPU), ta cắt ma trận bằng các đường kẻ ngang và dọc thành các *khối*. Miễn là cách cắt cột của $A$ khớp với cách cắt hàng của $B$, phép nhân theo khối chạy y hệt như nhân ma trận số (chỉ cần giữ nguyên thứ tự trái–phải trong từng tích khối).
+
+### Minh họa tương tác
+
+{% include interactive-frame.html path="interactives/chapter03/phep_toan_ma_tran.html?mode=T" title="Minh hoạ: chuyển vị và ma trận đối xứng" description="Bấm một ô của A để xem nó đi đâu trong Aᵀ; thẻ A + Aᵀ cho một ma trận đối xứng." height="560px" %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1.** Với các ma trận có cỡ phù hợp và số $c$:
+**Định lý 1 (Tính chất của chuyển vị).** Với các ma trận có cỡ phù hợp và số $c$:
 
 1. $(A^T)^T = A$;
 2. $(A + B)^T = A^T + B^T$ và $(cA)^T = c A^T$;
@@ -61,16 +79,14 @@ $$
 
 Đẳng thức này là cách định nghĩa chuyển vị "không cần toạ độ", và sẽ dùng nhiều ở Chương 07 và 10.
 
-## Ma trận đối xứng
-
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 1 (Ma trận đối xứng, phản đối xứng).** Ma trận vuông $A$ gọi là *đối xứng* nếu $A^T = A$, tức $a_{ij} = a_{ji}$ với mọi $i, j$. $A$ gọi là *phản đối xứng* nếu $A^T = -A$.
 </div>
 
-Ma trận đối xứng giống như ảnh soi gương qua đường chéo chính. Ví dụ ma trận khoảng cách giữa các thành phố (khoảng cách từ $i$ tới $j$ bằng từ $j$ tới $i$), ma trận kề của đồ thị vô hướng, ma trận hiệp phương sai.
+Ma trận đối xứng giống như ảnh soi gương qua đường chéo chính. Ví dụ: ma trận khoảng cách giữa các thành phố (khoảng cách từ $i$ tới $j$ bằng từ $j$ tới $i$), ma trận kề của đồ thị vô hướng, ma trận hiệp phương sai.
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 2.** Với mọi ma trận $A$ cỡ $m \times n$, các ma trận $A^T A$ (cấp $n$) và $A A^T$ (cấp $m$) đều đối xứng. Hơn nữa phần tử $(i, j)$ của $A^T A$ là tích vô hướng của cột $i$ với cột $j$ của $A$.
+**Định lý 2 (Tính đối xứng của $A^T A$ và $A A^T$).** Với mọi ma trận $A$ cỡ $m \times n$, các ma trận $A^T A$ (cấp $n$) và $A A^T$ (cấp $m$) đều đối xứng. Hơn nữa phần tử $(i, j)$ của $A^T A$ là tích vô hướng của cột $i$ với cột $j$ của $A$.
 </div>
 
 <div class="textbook-proof" markdown="1">
@@ -78,7 +94,7 @@ Ma trận đối xứng giống như ảnh soi gương qua đường chéo chín
 </div>
 
 <div class="textbook-theorem" markdown="1">
-**Mệnh đề 1.** Mọi ma trận vuông $A$ viết được duy nhất thành tổng một ma trận đối xứng và một ma trận phản đối xứng:
+**Mệnh đề 1 (Phân tách đối xứng – phản đối xứng).** Mọi ma trận vuông $A$ viết được duy nhất thành tổng một ma trận đối xứng và một ma trận phản đối xứng:
 
 $$
 A = \underbrace{\tfrac12 (A + A^T)}_{\text{đối xứng}} + \underbrace{\tfrac12 (A - A^T)}_{\text{phản đối xứng}} .
@@ -89,24 +105,28 @@ $$
 **Chứng minh.** Kiểm tra trực tiếp bằng Định lý 1 rằng hai số hạng có tính chất như ghi. Nếu $A = S + K = S' + K'$ với $S, S'$ đối xứng và $K, K'$ phản đối xứng, thì $S - S' = K' - K$ vừa đối xứng vừa phản đối xứng, nên bằng chính đối của nó, tức bằng $0$.
 </div>
 
-<div class="textbook-example" markdown="1">
-**Ví dụ 1.** $A = \begin{bmatrix} 1 & 4 \\ 2 & 3 \end{bmatrix}$ có phần đối xứng $\begin{bmatrix} 1 & 3 \\ 3 & 3 \end{bmatrix}$ và phần phản đối xứng $\begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}$. Phần phản đối xứng là phép quay $90^\circ$ theo chiều kim đồng hồ; nó không đóng góp gì vào $x^T A x$, vì $x^T K x$ là một số bằng chuyển vị của chính nó $x^T K^T x = -x^T K x$, nên bằng 0. Điều này quan trọng cho dạng toàn phương ở Chương 10.
-</div>
-
-## Ma trận khối
-
-Một ma trận lớn có thể chia thành các *khối* bằng các đường kẻ ngang và dọc. Nếu cách chia cột của $A$ khớp với cách chia hàng của $B$, thì nhân $AB$ theo khối giống hệt nhân ma trận số, chỉ cần giữ thứ tự trong mỗi tích khối:
+<div class="textbook-theorem" markdown="1">
+**Mệnh đề 2 (Nhân ma trận theo khối).** Nếu cách chia cột của $A$ khớp với cách chia hàng của $B$, thì tích $AB$ được tính theo khối giống như nhân ma trận số (giữ nguyên thứ tự trong từng tích khối):
 
 $$
 \begin{bmatrix} A_{11} & A_{12} \\ A_{21} & A_{22} \end{bmatrix}
 \begin{bmatrix} B_{11} & B_{12} \\ B_{21} & B_{22} \end{bmatrix}
 = \begin{bmatrix} A_{11}B_{11} + A_{12}B_{21} & A_{11}B_{12} + A_{12}B_{22} \\ A_{21}B_{11} + A_{22}B_{21} & A_{21}B_{12} + A_{22}B_{22} \end{bmatrix}.
 $$
+</div>
 
-Lý do: phần tử $(i, j)$ của $AB$ là $\sum_k a_{ik} b_{kj}$; tách tổng theo $k$ thành các đoạn ứng với khối cột của $A$, mỗi đoạn là một phần tử của một tích khối.
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Phần tử $(i, j)$ của $AB$ là $\sum_k a_{ik} b_{kj}$; tách tổng theo $k$ thành các đoạn ứng với các khối cột của $A$, mỗi đoạn chính là phần tử tương ứng của một tích khối.
+</div>
+
+## 4. Ví dụ minh họa và Tính toán
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2.** Cho $A = \begin{bmatrix} A_{11} & I \\ 0 & 2I \end{bmatrix}$ và $B = \begin{bmatrix} I & 0 \\ C & I \end{bmatrix}$ với các khối $2 \times 2$, $A_{11} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$, $C = \begin{bmatrix} 1 & 1 \\ 2 & 0 \end{bmatrix}$. Nhân theo khối:
+**Ví dụ 1 (phân tách đối xứng – phản đối xứng).** $A = \begin{bmatrix} 1 & 4 \\ 2 & 3 \end{bmatrix}$ có phần đối xứng $\begin{bmatrix} 1 & 3 \\ 3 & 3 \end{bmatrix}$ và phần phản đối xứng $\begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}$. Phần phản đối xứng là phép quay $90^\circ$ theo chiều kim đồng hồ; nó không đóng góp gì vào $x^T A x$, vì $x^T K x$ là một số bằng chuyển vị của chính nó $x^T K^T x = -x^T K x$, nên bằng 0. Điều này quan trọng cho dạng toàn phương ở Chương 10.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 2 (nhân theo khối).** Cho $A = \begin{bmatrix} A_{11} & I \\ 0 & 2I \end{bmatrix}$ và $B = \begin{bmatrix} I & 0 \\ C & I \end{bmatrix}$ với các khối $2 \times 2$, $A_{11} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$, $C = \begin{bmatrix} 1 & 1 \\ 2 & 0 \end{bmatrix}$. Nhân theo khối:
 
 $$
 AB = \begin{bmatrix} A_{11} + C & I \\ 2C & 2I \end{bmatrix} = \begin{bmatrix} 2 & 3 & 1 & 0 \\ 5 & 4 & 0 & 1 \\ 2 & 2 & 2 & 0 \\ 4 & 0 & 0 & 2 \end{bmatrix}.
@@ -119,17 +139,57 @@ Ta chỉ cần cộng hai ma trận $2 \times 2$ và nhân $C$ với 2, thay vì
 **Ví dụ 3 (nghịch đảo khối chéo).** Nếu $M = \begin{bmatrix} A & 0 \\ 0 & D \end{bmatrix}$ với $A, D$ vuông khả nghịch thì $M^{-1} = \begin{bmatrix} A^{-1} & 0 \\ 0 & D^{-1} \end{bmatrix}$: nhân theo khối được $I$. Ví dụ $\begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}^{-1} = \begin{bmatrix} 1 & -1 \\ -1 & 2 \end{bmatrix}$ và $\begin{bmatrix} 3 & 0 \\ 1 & 1 \end{bmatrix}^{-1} = \begin{bmatrix} 1/3 & 0 \\ -1/3 & 1 \end{bmatrix}$ cho ngay nghịch đảo của ma trận $4 \times 4$ ghép chéo từ hai khối này.
 </div>
 
-## Ứng dụng: ma trận Gram và hiệp phương sai
+## 5. Ứng dụng
 
-Trong học máy, ma trận dữ liệu $X$ có $m$ hàng (mẫu) và $n$ cột (đặc trưng). Ma trận $X^T X$ cỡ $n \times n$ gọi là *ma trận Gram* của các cột. Nếu mỗi cột đã trừ đi trung bình của nó, thì $\tfrac{1}{m-1} X^T X$ là *ma trận hiệp phương sai*: phần tử chéo là phương sai của mỗi đặc trưng, phần tử ngoài chéo là hiệp phương sai giữa hai đặc trưng. Nó đối xứng theo Định lý 2. Hồi quy tuyến tính (Chương 08) giải hệ $X^T X\, \beta = X^T y$, và PCA (Chương 11) tìm các hướng riêng của ma trận hiệp phương sai.
+- **Ma trận Gram và ma trận hiệp phương sai:** Trong học máy, ma trận dữ liệu $X$ có $m$ hàng (mẫu) và $n$ cột (đặc trưng). Ma trận $X^T X$ cỡ $n \times n$ gọi là *ma trận Gram* của các cột. Nếu mỗi cột đã trừ đi trung bình của nó, thì $\tfrac{1}{m-1} X^T X$ là *ma trận hiệp phương sai*: phần tử chéo là phương sai của mỗi đặc trưng, phần tử ngoài chéo là hiệp phương sai giữa hai đặc trưng. Nó đối xứng theo Định lý 2. Hồi quy tuyến tính (Chương 08) giải hệ $X^T X\, \beta = X^T y$, và PCA (Chương 11) tìm các hướng riêng của ma trận hiệp phương sai.
+- **Tính toán hiệu năng cao:** Ma trận khối là cách các thư viện nhân ma trận lớn (BLAS/LAPACK): chia thành khối vừa bộ nhớ đệm L1/L2 của CPU, hoặc phân phối cho nhiều máy tính/GPU, mỗi thiết bị nhân một số tích khối.
 
-Ma trận khối cũng là cách các thư viện nhân ma trận lớn: chia thành khối vừa bộ nhớ đệm của CPU, hoặc chia cho nhiều máy tính, mỗi máy nhân một số tích khối.
+## 6. Bài tập và mở rộng
 
-## Minh hoạ
+**Tầng 1 — Nhận biết & Tính toán cơ bản.** Cho $A = \begin{bmatrix} 1 & 3 \\ -2 & 4 \end{bmatrix}$. Hãy viết phân tách $A = S + K$ thành tổng một ma trận đối xứng $S$ và một ma trận phản đối xứng $K$.
 
-{% include interactive-frame.html path="interactives/chapter03/phep_toan_ma_tran.html?mode=T" title="Minh hoạ: chuyển vị và ma trận đối xứng" description="Bấm một ô của A để xem nó đi đâu trong Aᵀ; thẻ A + Aᵀ cho một ma trận đối xứng." height="560px" %}
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
 
-## Bài tập
+$$S = \tfrac12(A + A^T) = \begin{bmatrix} 1 & 1/2 \\ 1/2 & 4 \end{bmatrix}, \qquad K = \tfrac12(A - A^T) = \begin{bmatrix} 0 & 5/2 \\ -5/2 & 0 \end{bmatrix}.$$
+Kiểm tra: $S + K = A$, $S^T = S$, $K^T = -K$.
+
+</details>
+
+**Tầng 2 — Hiểu bản chất & Giải thích.** Một ma trận $A$ cỡ $m \times n$ thoả mãn $A^T A = 0$. Không tính từng phần tử bằng công thức phức tạp, hãy dùng ý nghĩa các phần tử trên đường chéo chính của $A^T A$ để giải thích vì sao $A$ bắt buộc phải là ma trận không ($A = 0$).
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Theo Định lý 2, phần tử $(j, j)$ trên đường chéo chính của $A^T A$ là tích vô hướng của cột $j$ của $A$ với chính nó, tức $\|a_j\|^2 = \sum_{i=1}^m a_{ij}^2$. Vì $A^T A = 0$, ta có $\|a_j\|^2 = 0$ với mọi $j$, suy ra mọi phần tử $a_{ij} = 0$, tức $A = 0$.
+
+</details>
+
+**Tầng 3 — Vận dụng tổng hợp.** Cho ma trận dữ liệu $3 \times 2$ (3 mẫu, 2 đặc trưng đã trừ trung bình): $X = \begin{bmatrix} 2 & -1 \\ 0 & 2 \\ -2 & -1 \end{bmatrix}$. Tính ma trận hiệp phương sai mẫu $\Sigma = \tfrac{1}{3-1} X^T X$. Hai đặc trưng này có tương quan dương, âm hay bằng $0$?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+$X^T X = \begin{bmatrix} 8 & 0 \\ 0 & 6 \end{bmatrix}$, suy ra $\Sigma = \begin{bmatrix} 4 & 0 \\ 0 & 3 \end{bmatrix}$. Phần tử ngoài chéo bằng $0$, nên hiệp phương sai (và hệ số tương quan) giữa hai đặc trưng bằng $0$ (chúng trực giao với nhau).
+
+</details>
+
+**Tầng 4 — Chứng minh & Lập luận chặt chẽ.** Giả sử $A$ là ma trận đối xứng khả nghịch ($A^T = A$). Chứng minh rằng $A^{-1}$ cũng là ma trận đối xứng.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Theo Định lý 2 (Bài 3.3), $(A^{-1})^T = (A^T)^{-1}$. Vì $A$ đối xứng nên $A^T = A$, suy ra $(A^{-1})^T = A^{-1}$. Vậy $A^{-1}$ đối xứng.
+
+</details>
+
+**Tầng 5 — Mở rộng & Khám phá (Tự nghiên cứu).** Công thức nghịch đảo theo khối với *phần bù Schur* $S = D - CA^{-1}B$ (xem Bài tập 11 bên dưới) là công cụ cốt lõi trong lọc Kalman, quá trình Gauss (Gaussian Processes) và giải hệ thưa. Hãy thử viết lại phân rã khối $L D U$ của $M = \begin{bmatrix} A & B \\ C & D \end{bmatrix}$ khi $A$ khả nghịch:
+$$M = \begin{bmatrix} I & 0 \\ CA^{-1} & I \end{bmatrix} \begin{bmatrix} A & 0 \\ 0 & S \end{bmatrix} \begin{bmatrix} I & A^{-1}B \\ 0 & I \end{bmatrix}$$
+và kiểm chứng bằng cách nhân ba ma trận khối này lại.
+
+---
+
+**Luyện tập thêm.**
 
 **Bài tập 1 (cơ bản).** Với $A = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}$, $B = \begin{bmatrix} 3 & 0 \\ 1 & 1 \end{bmatrix}$, kiểm tra $(AB)^T = B^T A^T$ và $(AB)^T \ne A^T B^T$.
 

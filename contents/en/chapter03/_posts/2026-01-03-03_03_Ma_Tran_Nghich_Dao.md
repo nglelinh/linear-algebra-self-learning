@@ -17,17 +17,36 @@ excerpt: "Invertible matrices, the 2×2 inverse formula, computing inverses by G
 - decide whether a square matrix is invertible;
 - compute the inverse of a $2 \times 2$ matrix by formula and of an $n \times n$ matrix by Gauss–Jordan on $[A \mid I]$;
 - use $(AB)^{-1} = B^{-1}A^{-1}$ and $(A^T)^{-1} = (A^{-1})^T$;
-- state the conditions equivalent to "$A$ is invertible".
+- state and apply the conditions equivalent to "$A$ is invertible".
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
-The number equation $3x = 6$ is solved by multiplying both sides by $3^{-1}$. For a system $Ax = b$ we want to do the same: find a matrix $A^{-1}$ with $A^{-1}A = I$, and then $x = A^{-1} b$.
+The number equation $3x = 6$ is solved by multiplying both sides by $3^{-1}$. For a system $Ax = b$ we want to do the same: find a matrix $A^{-1}$ with $A^{-1}A = I$, and immediately conclude $x = A^{-1} b$.
 
-Geometrically: $A$ transforms the plane, and $A^{-1}$ "plays the film backwards", sending every point back where it came from. If $A$ squashes the whole plane onto a line, many points land on the same spot and there is no way to run backwards. Then $A$ is not invertible.
+Geometrically, $A$ transforms the plane, and $A^{-1}$ "plays the film backwards", sending every point back where it came from. Yet if $A$ squashes the whole plane onto a line, many points land on the same spot and there is no way to run backwards.
 
-## Definition and uniqueness
+**Question:** What exact condition determines whether a square matrix $A$ can "run backwards" (is invertible), how do we compute $A^{-1}$ systematically for any order $n$, and how does invertibility tie together rank, linear independence, and solutions to $Ax = b$?
+
+## 2. Intuition and Exploration
+
+Picture $A$ as a transformation machine in $\mathbb{R}^n$: it takes an input $x$ and outputs $y = Ax$. We want to build an undo machine $A^{-1}$ that takes $y$ and uniquely recovers $x$. Two things can go wrong:
+
+- **Information loss (collapsing dimensions):** Two distinct inputs $x_1 \ne x_2$ map to the same output $Ax_1 = Ax_2$, meaning $A(x_1 - x_2) = 0$. Looking only at $y$, the undo machine cannot tell whether $y$ came from $x_1$ or $x_2$.
+- **Unreachable outputs:** Some targets $b$ can never be hit ($Ax = b$ has no solution).
+
+For an $n \times n$ square matrix, the rank theorem from Chapter 2 tells us these two failures are locked together: no information loss ($\operatorname{Nul} A = \{0\}$, full $n$ pivots) automatically guarantees every target is reachable ($\operatorname{rank} A = n$). When that holds, the map is completely reversible. To find $A^{-1}$, we just find each column $x_j$ satisfying $Ax_j = e_j$, which means solving $n$ systems simultaneously on the augmented matrix $[A \mid I]$.
+
+### Interactive Exploration
+
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=inverse&lang=en" title="Interactive: the inverse matrix undoes the warp" description="Drag t to watch A⁻¹ bring the warped grid back; try a singular matrix." height="640px" %}
+
+### Short Video: The inverse plays the film backwards
+
+{% include reel.html src="inverse-rewind.mp4" caption="A drags every point away and A⁻¹ rewinds each one back to where it started. When det A = 0 the plane is squashed onto a line, many points land on top of each other, and there is no way back. Silent version; on-screen text in Vietnamese." %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-definition" markdown="1">
 **Definition 1 (Invertible matrix).** A square matrix $A$ of order $n$ is *invertible* if there is a matrix $B$ of order $n$ with
@@ -61,14 +80,8 @@ $$
 
 The number $ad - bc$ is the *determinant* of $A$. Chapter 04 extends it to order $n$ and explains it as an area ratio.
 
-<div class="textbook-example" markdown="1">
-**Example 1.** $A = \begin{bmatrix} 2 & 1 \\ 5 & 3 \end{bmatrix}$ has $ad - bc = 6 - 5 = 1$, so $A^{-1} = \begin{bmatrix} 3 & -1 \\ -5 & 2 \end{bmatrix}$. Solve $Ax = (1, 2)$: $x = A^{-1}(1, 2) = (3 - 2, -5 + 4) = (1, -1)$. Check: $2 - 1 = 1$, $5 - 3 = 2$.
-</div>
-
-## Properties
-
 <div class="textbook-theorem" markdown="1">
-**Theorem 2.** Let $A, B$ be invertible of the same order. Then
+**Theorem 2 (Properties of the inverse).** Let $A, B$ be invertible of the same order. Then
 
 1. $A^{-1}$ is invertible and $(A^{-1})^{-1} = A$;
 2. $AB$ is invertible and $(AB)^{-1} = B^{-1} A^{-1}$;
@@ -79,11 +92,9 @@ The number $ad - bc$ is the *determinant* of $A$. Chapter 04 extends it to order
 **Proof.** (1) The identity $AA^{-1} = A^{-1}A = I$ also says that $A$ is the inverse of $A^{-1}$. (2) $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AA^{-1} = I$, and similarly $(B^{-1}A^{-1})(AB) = I$. (3) Using $(XY)^T = Y^T X^T$ (Lesson 3.5): $A^T (A^{-1})^T = (A^{-1}A)^T = I^T = I$, and similarly in the other order.
 </div>
 
-The reversed order in (2) has a geometric reason: you put on socks and then shoes, so to undo you take off the shoes first and then the socks.
+The reversed order in (2) has an everyday analogy: you put on socks and then shoes, so to undo you take off the shoes first and then the socks.
 
-## Computing the inverse by Gauss–Jordan
-
-Finding $A^{-1}$ means solving the $n$ systems $A x_j = e_j$ at once (column $j$ of $A^{-1}$ is $x_j$). Put all $n$ right-hand sides side by side and eliminate once:
+To compute $A^{-1}$ for general $n$, finding $A^{-1}$ means solving the $n$ systems $A x_j = e_j$ at once (column $j$ of $A^{-1}$ is $x_j$). Put all $n$ right-hand sides side by side and eliminate once:
 
 $$
 [A \mid I] \ \xrightarrow{\text{Gauss–Jordan}}\ [I \mid A^{-1}].
@@ -91,8 +102,33 @@ $$
 
 If during elimination a zero row appears on the left (i.e. $\operatorname{rank} A < n$), then $A$ is not invertible.
 
+<div class="textbook-theorem" markdown="1">
+**Theorem 3 (The invertible matrix theorem).** For a square matrix $A$ of order $n$ the following are equivalent:
+
+1. $A$ is invertible;
+2. $Ax = b$ has a unique solution for every $b$;
+3. $Ax = 0$ has only the trivial solution;
+4. $\operatorname{rank} A = n$;
+5. the reduced echelon form of $A$ is $I_n$;
+6. the columns of $A$ are linearly independent;
+7. the columns of $A$ span $\mathbb{R}^n$;
+8. there is a matrix $B$ with $BA = I$ (one side suffices).
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Proof.** (1) ⇒ (2): $x = A^{-1}b$ is a solution, and if $Ax = b$ then multiplying on the left by $A^{-1}$ gives $x = A^{-1}b$. (2) ⇒ (3): take $b = 0$. (3) ⇒ (4): by Lesson 2.4 there are no free variables, hence $n$ pivots. (4) ⇔ (5): a square matrix with $n$ pivots has reduced form $I$. (5) ⇒ (1): Gauss–Jordan on $[A \mid I]$ reaches $[I \mid X]$, so $AX = I$; the elementary operations are invertible (Lesson 3.4 writes them as matrices $E_k$ with $E_k \cdots E_1 A = I$), hence $XA = I$ with $X = E_k \cdots E_1$. (3) ⇔ (6): $Ax = 0$ is $\sum x_j a_j = 0$, exactly the definition of independence. (4) ⇔ (7): $n$ pivots means the last column of $[A \mid b]$ never has a pivot, i.e. every $b$ is in the span of the columns. (1) ⇒ (8) is clear; (8) ⇒ (3): if $Ax = 0$ then $x = BAx = 0$.
+</div>
+
+Condition (8) says that for square matrices a one-sided inverse is automatically two-sided. For non-square matrices this fails.
+
+## 4. Worked Examples and Computation
+
 <div class="textbook-example" markdown="1">
-**Example 2.** Find the inverse of $A = \begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 5 & 6 & 0 \end{bmatrix}$.
+**Example 1 ($2 \times 2$ inverse).** $A = \begin{bmatrix} 2 & 1 \\ 5 & 3 \end{bmatrix}$ has $ad - bc = 6 - 5 = 1$, so $A^{-1} = \begin{bmatrix} 3 & -1 \\ -5 & 2 \end{bmatrix}$. Solve $Ax = (1, 2)$: $x = A^{-1}(1, 2) = (3 - 2, -5 + 4) = (1, -1)$. Check: $2 - 1 = 1$, $5 - 3 = 2$.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Example 2 (computing the inverse by Gauss–Jordan).** Find the inverse of $A = \begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 5 & 6 & 0 \end{bmatrix}$.
 
 $$
 \left[\begin{array}{rrr|rrr} 1 & 2 & 3 & 1 & 0 & 0 \\ 0 & 1 & 4 & 0 & 1 & 0 \\ 5 & 6 & 0 & 0 & 0 & 1 \end{array}\right]
@@ -115,30 +151,9 @@ Check one entry: row 1 of $A$ times column 1 of $A^{-1}$ is $-24 + 40 - 15 = 1$.
 **Example 3 (singular).** $A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$ has $ad - bc = 0$. Eliminating $[A \mid I]$: $R_2 \to R_2 - 2R_1$ gives the row $(0, 0 \mid -2, 1)$. The left part has a zero row, so $A$ is not invertible. Geometrically: $A$ squashes the plane onto the line $y = 2x$; the points $(2, 0)$ and $(0, 1)$ both go to $(2, 4)$.
 </div>
 
-## The invertible matrix theorem
+## 5. Applications
 
-<div class="textbook-theorem" markdown="1">
-**Theorem 3.** For a square matrix $A$ of order $n$ the following are equivalent:
-
-1. $A$ is invertible;
-2. $Ax = b$ has a unique solution for every $b$;
-3. $Ax = 0$ has only the trivial solution;
-4. $\operatorname{rank} A = n$;
-5. the reduced echelon form of $A$ is $I_n$;
-6. the columns of $A$ are linearly independent;
-7. the columns of $A$ span $\mathbb{R}^n$;
-8. there is a matrix $B$ with $BA = I$ (one side suffices).
-</div>
-
-<div class="textbook-proof" markdown="1">
-**Proof.** (1) ⇒ (2): $x = A^{-1}b$ is a solution, and if $Ax = b$ then multiplying on the left by $A^{-1}$ gives $x = A^{-1}b$. (2) ⇒ (3): take $b = 0$. (3) ⇒ (4): by Lesson 2.4 there are no free variables, hence $n$ pivots. (4) ⇔ (5): a square matrix with $n$ pivots has reduced form $I$. (5) ⇒ (1): Gauss–Jordan on $[A \mid I]$ reaches $[I \mid X]$, so $AX = I$; the elementary operations are invertible (Lesson 3.4 writes them as matrices $E_k$ with $E_k \cdots E_1 A = I$), hence $XA = I$ with $X = E_k \cdots E_1$. (3) ⇔ (6): $Ax = 0$ is $\sum x_j a_j = 0$, exactly the definition of independence. (4) ⇔ (7): $n$ pivots means the last column of $[A \mid b]$ never has a pivot, i.e. every $b$ is in the span of the columns. (1) ⇒ (8) is clear; (8) ⇒ (3): if $Ax = 0$ then $x = BAx = 0$.
-</div>
-
-Condition (8) says that for square matrices a one-sided inverse is automatically two-sided. For non-square matrices this fails.
-
-## Application: the Hill cipher
-
-The Hill cipher (1929) encrypts pairs of letters with a matrix. Number the letters $A = 0, B = 1, \dots, Z = 25$ and compute modulo 26. Choose the key $K = \begin{bmatrix} 3 & 3 \\ 2 & 5 \end{bmatrix}$.
+The Hill cipher (1929) encrypts pairs of letters with an invertible matrix. Number the letters $A = 0, B = 1, \dots, Z = 25$ and compute modulo 26. Choose the key $K = \begin{bmatrix} 3 & 3 \\ 2 & 5 \end{bmatrix}$.
 
 - Encrypt "HI" $= (7, 8)$: $K(7, 8) = (45, 54) \equiv (19, 2)$, i.e. "TC".
 - Decryption needs $K^{-1}$ modulo 26. Here $ad - bc = 9$, and $9 \cdot 3 = 27 \equiv 1$, so $9^{-1} \equiv 3$. The formula of Theorem 1 gives $K^{-1} \equiv 3\begin{bmatrix} 5 & -3 \\ -2 & 3 \end{bmatrix} \equiv \begin{bmatrix} 15 & 17 \\ 20 & 9 \end{bmatrix}$.
@@ -146,15 +161,53 @@ The Hill cipher (1929) encrypts pairs of letters with a matrix. Number the lette
 
 A key works only if $ad - bc$ is invertible modulo 26, i.e. coprime to 26. The Hill cipher is no longer secure (a few plaintext–ciphertext pairs reveal $K$ by solving a linear system), but modern block ciphers such as AES still contain a mixing step that multiplies by an invertible matrix.
 
-## Interactive (Minh hoạ)
+## 6. Exercises and Extensions
 
-{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=inverse&lang=en" title="Interactive: the inverse matrix undoes the warp" description="Drag t to watch A⁻¹ bring the warped grid back; try a singular matrix." height="640px" %}
+**Tier 1 — Recognition & Basic Computation.** Check whether $A = \begin{bmatrix} 3 & 5 \\ 2 & 4 \end{bmatrix}$ is invertible; if so, compute $A^{-1}$ and use it to solve $Ax = \begin{bmatrix} 1 \\ 2 \end{bmatrix}$.
 
-### Short video: The inverse plays the film backwards
+<details markdown="1">
+<summary>Answer & Hint</summary>
 
-{% include reel.html src="inverse-rewind.mp4" caption="A drags every point away and A⁻¹ rewinds each one back to where it started. When det A = 0 the plane is squashed onto a line, many points land on top of each other, and there is no way back. Silent version; on-screen text in Vietnamese." %}
+- $ad - bc = 3\cdot 4 - 5\cdot 2 = 2 \ne 0$, so $A$ is invertible.
+- $A^{-1} = \dfrac{1}{2}\begin{bmatrix} 4 & -5 \\ -2 & 3 \end{bmatrix} = \begin{bmatrix} 2 & -5/2 \\ -1 & 3/2 \end{bmatrix}$.
+- $x = A^{-1}\begin{bmatrix} 1 \\ 2 \end{bmatrix} = \begin{bmatrix} -3 \\ 2 \end{bmatrix}$.
 
-## Exercises
+</details>
+
+**Tier 2 — Conceptual Understanding & Explanation.** Suppose a $3 \times 3$ matrix $A$ has the sum of entries in every row equal to $0$. Without using determinants, explain why $A$ must be singular (not invertible).
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Let $v = (1, 1, 1)^T \ne 0$. The $i$-th component of $Av$ is the sum of row $i$ of $A$, which is $0$ for every $i$. Thus $Av = 0$ has a nontrivial solution $v \ne 0$. By Theorem 3 (condition 3), $A$ is not invertible.
+
+</details>
+
+**Tier 3 — Applied & Multi-Step Problem Solving.** In the Hill cipher modulo 26, can the key $K = \begin{bmatrix} 5 & 2 \\ 3 & 3 \end{bmatrix}$ be used for encryption? If so, find $K^{-1} \pmod{26}$ and decrypt the ciphertext "BC" $= (1, 2)$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+- $ad - bc = 5\cdot 3 - 2\cdot 3 = 9$, which is coprime to $26$ ($\gcd(9, 26) = 1$, and $9 \cdot 3 = 27 \equiv 1 \pmod{26}$). So $K$ is invertible modulo 26.
+- $K^{-1} \equiv 3 \begin{bmatrix} 3 & -2 \\ -3 & 5 \end{bmatrix} = \begin{bmatrix} 9 & -6 \\ -9 & 15 \end{bmatrix} \equiv \begin{bmatrix} 9 & 20 \\ 17 & 15 \end{bmatrix} \pmod{26}$.
+- Decrypt $(1, 2)$: $K^{-1}(1, 2)^T = (49, 47)^T \equiv (23, 21)^T$, which is "XV".
+
+</details>
+
+**Tier 4 — Proof & Rigorous Reasoning.** Suppose $A$ and $B$ are $n \times n$ matrices such that their product $AB$ is invertible. Prove that both $A$ and $B$ must be invertible.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Let $C = (AB)^{-1}$. Then $(AB)C = I \implies A(BC) = I$, and $C(AB) = I \implies (CA)B = I$. By Theorem 3 (condition 8, one-sided inverses for square matrices), $(CA)B = I$ implies $B$ is invertible with $B^{-1} = CA$, and similarly $A(BC) = I$ implies $A$ is invertible with $A^{-1} = BC$.
+
+</details>
+
+**Tier 5 — Extension & Exploration (Open-Ended).** In numerical computing, two matrices can both have full rank $n$ yet differ wildly in how "nearly singular" they are. Write a short Python script using `numpy.linalg.cond` and `numpy.linalg.inv` for the Hilbert matrix $H_n$ with $n = 3, 6, 10$ (where $(H_n)_{ij} = \frac{1}{i+j-1}$), measure the error $\|H_n H_n^{-1} - I\|$, and explore the concept of a matrix's *condition number*.
+
+---
+
+**Additional Practice.**
 
 **Exercise 1 (basic).** Find the inverse of $\begin{bmatrix} 4 & 7 \\ 2 & 6 \end{bmatrix}$.
 
@@ -201,7 +254,7 @@ $A(3I - A) = 2I$, so $A \cdot \tfrac12(3I - A) = I$. By Theorem 3 (condition 8, 
 
 </details>
 
-## Extra Practice: Matrix Inverses (10 Problems)
+**Extra Practice: Matrix Inverses (10 Problems)**
 
 1. Invert $A = \begin{pmatrix} 3 & 7 \\ 2 & 5 \end{pmatrix}$.
 2. Solve $Ax = (1, 1)^T$ using $A^{-1}$ from Problem 1.

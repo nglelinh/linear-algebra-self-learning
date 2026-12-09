@@ -20,25 +20,46 @@ excerpt: "Ký hiệu tập hợp, đơn ánh, toàn ánh, song ánh và quan h�
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
-Một hệ thống cấp mã số cho sinh viên. Mỗi sinh viên nhận đúng một mã: đó là một *ánh xạ* từ tập sinh viên vào tập mã. Hai câu hỏi tự nhiên:
+Một hệ thống cấp mã số cho sinh viên. Mỗi sinh viên nhận đúng một mã: đó là một *ánh xạ* từ tập sinh viên vào tập mã. Trong đại số tuyến tính, việc giải hệ phương trình $Ax = b$ cũng giống hệt như vậy: ta gán mỗi vectơ đầu vào $x$ với một vectơ đầu ra $Ax$.
 
-- Có hai sinh viên nào trùng mã không? Nếu không, ánh xạ là *đơn ánh*.
-- Mã nào cũng có người dùng không? Nếu có, ánh xạ là *toàn ánh*.
+**Câu hỏi:** Làm thế nào để biết hai sinh viên khác nhau có bị trùng mã hay không, mọi mã đều có người dùng hay không, và khi nào ta có thể khôi phục ngược lại đúng một sinh viên từ mã số của họ?
 
-Khi cả hai đều đúng, từ mã ta tìm lại được đúng một sinh viên: ánh xạ có *nghịch đảo*. Trong đại số tuyến tính, câu hỏi "hệ $Ax = b$ có nghiệm không, có duy nhất không" chính là hai câu hỏi này cho ánh xạ $x \mapsto Ax$.
+- Nếu không có hai sinh viên nào trùng mã, ánh xạ là *đơn ánh*.
+- Nếu mã nào cũng có người dùng, ánh xạ là *toàn ánh*.
+- Khi cả hai đều đúng, từ mã ta tìm lại được đúng một sinh viên: ánh xạ có *nghịch đảo*.
 
-## Tập hợp
+Trong đại số tuyến tính, câu hỏi "hệ $Ax = b$ có nghiệm không, có duy nhất không" chính là hai câu hỏi này cho ánh xạ $x \mapsto Ax$.
 
-Một *tập hợp* là một bộ sưu tập các đối tượng, gọi là *phần tử*. Viết $x \in S$ nếu $x$ là phần tử của $S$, và $x \notin S$ nếu không.
+## 2. Trực giác và Khám phá
 
-Có hai cách mô tả tập hợp:
+Để hiểu ngôn ngữ nền tảng của đại số tuyến tính, ta bắt đầu từ hai ý tưởng trực quan: gom các đối tượng thành *tập hợp*, và nối phần tử từ tập này sang tập khác bằng *ánh xạ*.
+
+### Tập hợp và tích Descartes
+
+Một *tập hợp* là một bộ sưu tập các đối tượng, gọi là *phần tử*. Viết $x \in S$ nếu $x$ là phần tử của $S$, và $x \notin S$ nếu không. Có hai cách mô tả tập hợp:
 
 - liệt kê: $S = \{1, 2, 3\}$;
 - mô tả bằng tính chất: $S = \{x \in \mathbb{Z} : 1 \le x \le 3\}$, đọc là "tập các số nguyên $x$ sao cho $1 \le x \le 3$".
 
 Các tập số dùng trong khoá: $\mathbb{N} = \{0, 1, 2, \dots\}$, $\mathbb{Z}$ (số nguyên), $\mathbb{Q}$ (số hữu tỉ), $\mathbb{R}$ (số thực), $\mathbb{C}$ (số phức, Bài 00-02).
+
+Tích Descartes $A \times B$ là nơi $\mathbb{R}^n$ ra đời: $\mathbb{R}^2 = \mathbb{R} \times \mathbb{R}$ là tập các cặp $(x_1, x_2)$, và $\mathbb{R}^n$ là tập các bộ $n$ số thực.
+
+### Trực quan hoá ánh xạ và quan hệ tương đương
+
+Ta có thể hình dung một ánh xạ $f : X \to Y$ như một sơ đồ mũi tên xuất phát từ mỗi phần tử ở tập nguồn $X$ đến đúng một phần tử ở tập đích $Y$. Nói theo phương trình: $f$ là đơn ánh khi phương trình $f(x) = y$ có *nhiều nhất* một nghiệm với mọi $y$; toàn ánh khi nó có *ít nhất* một nghiệm với mọi $y$; song ánh khi nó có *đúng* một nghiệm.
+
+### Video ngắn: Ánh xạ (Đơn · Toàn · Song ánh) & Quan hệ tương đương
+
+{% include reel.html src="la-0001-sets-maps-equivalence.mp4" caption="Video dài 3 phút 10 giây: Minh hoạ trực quan 3 tính chất đơn ánh, toàn ánh, song ánh, kiểm chứng hàm f(x) = x² trên 3 miền, lớp tương đương và câu hỏi tự kiểm (có nhạc nền nhẹ)." %}
+
+### Tương tác: Sơ đồ mũi tên của ánh xạ
+
+{% include interactive-frame.html path="interactives/chapter00/anh_xa.html" title="Minh hoạ: sơ đồ mũi tên của ánh xạ" description="Nối các phần tử của A với B, xem ánh xạ có là đơn ánh, toàn ánh, song ánh không." height="620px" %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 1 (Các phép toán tập hợp).** Cho hai tập $A$, $B$.
@@ -52,25 +73,7 @@ Các tập số dùng trong khoá: $\mathbb{N} = \{0, 1, 2, \dots\}$, $\mathbb{Z
 Tập không có phần tử nào là *tập rỗng*, ký hiệu $\varnothing$.
 </div>
 
-Tích Descartes là nơi $\mathbb{R}^n$ ra đời: $\mathbb{R}^2 = \mathbb{R} \times \mathbb{R}$ là tập các cặp $(x_1, x_2)$, và $\mathbb{R}^n$ là tập các bộ $n$ số thực.
-
-<div class="textbook-example" markdown="1">
-**Ví dụ 1.** Tập nghiệm của bất phương trình $x^2 < 4$ trong $\mathbb{R}$ là
-
-$$
-\{x \in \mathbb{R} : x^2 < 4\} = \{x \in \mathbb{R} : -2 < x < 2\} = (-2, 2).
-$$
-
-Với $A = \{1, 2, 3\}$ và $B = \{2, 3, 4\}$: $A \cup B = \{1, 2, 3, 4\}$, $A \cap B = \{2, 3\}$, $A \setminus B = \{1\}$.
-</div>
-
 Để chứng minh $A = B$, cách chuẩn là chứng minh hai chiều $A \subseteq B$ và $B \subseteq A$: lấy $x$ tuỳ ý trong một tập rồi chỉ ra $x$ thuộc tập kia. Ta sẽ dùng cách này nhiều lần, ví dụ khi chứng minh hai không gian con bằng nhau ở Chương 05.
-
-## Ánh xạ
-
-### Video ngắn: Ánh xạ (Đơn · Toàn · Song ánh) & Quan hệ tương đương
-
-{% include reel.html src="la-0001-sets-maps-equivalence.mp4" caption="Video dài 3 phút 10 giây: Minh hoạ trực quan 3 tính chất đơn ánh, toàn ánh, song ánh, kiểm chứng hàm f(x) = x² trên 3 miền, lớp tương đương và câu hỏi tự kiểm (có nhạc nền nhẹ)." %}
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 2 (Ánh xạ).** Một *ánh xạ* $f : X \to Y$ gán cho mỗi phần tử $x \in X$ đúng một phần tử $f(x) \in Y$. Tập $X$ là *tập nguồn*, $Y$ là *tập đích*. *Ảnh* của $f$ là
@@ -90,17 +93,6 @@ Với $y \in Y$, *tạo ảnh* (hay *nghịch ảnh*) của $y$ là $f^{-1}(y) =
 - *song ánh* nếu vừa đơn ánh vừa toàn ánh.
 </div>
 
-Nói theo phương trình: $f$ là đơn ánh khi phương trình $f(x) = y$ có *nhiều nhất* một nghiệm với mọi $y$; toàn ánh khi nó có *ít nhất* một nghiệm với mọi $y$; song ánh khi nó có *đúng* một nghiệm.
-
-<div class="textbook-example" markdown="1">
-**Ví dụ 2.**
-
-- $f : \mathbb{R} \to \mathbb{R}$, $f(x) = x^2$ không đơn ánh ($f(-1) = f(1)$) và không toàn ánh (không có $x$ nào với $f(x) = -1$).
-- $g : \mathbb{R} \to [0, \infty)$, $g(x) = x^2$ là toàn ánh nhưng không đơn ánh. Cùng công thức, đổi tập đích thì tính chất đổi.
-- $h : \mathbb{R} \to \mathbb{R}$, $h(x) = 2x + 1$ là song ánh: $2x + 1 = y$ có đúng một nghiệm $x = (y - 1)/2$.
-- $p : \mathbb{R}^2 \to \mathbb{R}$, $p(x_1, x_2) = x_1$ là toàn ánh nhưng không đơn ánh: mọi điểm trên một đường thẳng đứng có cùng ảnh.
-</div>
-
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 4 (Hợp và nghịch đảo).** Với $f : X \to Y$ và $g : Y \to Z$, *ánh xạ hợp* $g \circ f : X \to Z$ là $(g \circ f)(x) = g(f(x))$. *Ánh xạ đồng nhất* trên $X$ là $\mathrm{id}_X(x) = x$. Ánh xạ $g : Y \to X$ là *nghịch đảo* của $f$ nếu $g \circ f = \mathrm{id}_X$ và $f \circ g = \mathrm{id}_Y$; khi đó viết $g = f^{-1}$.
 </div>
@@ -114,8 +106,6 @@ Nói theo phương trình: $f$ là đơn ánh khi phương trình $f(x) = y$ có
 </div>
 
 Ở Chương 03, ma trận vuông $A$ khả nghịch đúng khi ánh xạ $x \mapsto Ax$ là song ánh từ $\mathbb{R}^n$ vào $\mathbb{R}^n$; ở Chương 06, đơn ánh tương ứng với hạt nhân bằng $\{0\}$ và toàn ánh tương ứng với ảnh bằng cả tập đích.
-
-## Quan hệ tương đương
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 5 (Quan hệ tương đương).** Một *quan hệ* $\sim$ trên tập $X$ là một cách nói hai phần tử "có liên hệ" hay không. Quan hệ $\sim$ là *quan hệ tương đương* nếu với mọi $x, y, z \in X$:
@@ -135,6 +125,27 @@ Nói theo phương trình: $f$ là đơn ánh khi phương trình $f(x) = y$ có
 **Chứng minh.** Mỗi $x$ thuộc lớp $[x]$ vì $x \sim x$. Giả sử $z \in [x] \cap [y]$. Khi đó $z \sim x$ và $z \sim y$, nên $x \sim y$ (đối xứng rồi bắc cầu). Với $w \in [x]$ thì $w \sim x \sim y$, nên $w \in [y]$; vậy $[x] \subseteq [y]$, và tương tự $[y] \subseteq [x]$.
 </div>
 
+## 4. Ví dụ minh họa và Tính toán
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 1.** Tập nghiệm của bất phương trình $x^2 < 4$ trong $\mathbb{R}$ là
+
+$$
+\{x \in \mathbb{R} : x^2 < 4\} = \{x \in \mathbb{R} : -2 < x < 2\} = (-2, 2).
+$$
+
+Với $A = \{1, 2, 3\}$ và $B = \{2, 3, 4\}$: $A \cup B = \{1, 2, 3, 4\}$, $A \cap B = \{2, 3\}$, $A \setminus B = \{1\}$.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 2.**
+
+- $f : \mathbb{R} \to \mathbb{R}$, $f(x) = x^2$ không đơn ánh ($f(-1) = f(1)$) và không toàn ánh (không có $x$ nào với $f(x) = -1$).
+- $g : \mathbb{R} \to [0, \infty)$, $g(x) = x^2$ là toàn ánh nhưng không đơn ánh. Cùng công thức, đổi tập đích thì tính chất đổi.
+- $h : \mathbb{R} \to \mathbb{R}$, $h(x) = 2x + 1$ là song ánh: $2x + 1 = y$ có đúng một nghiệm $x = (y - 1)/2$.
+- $p : \mathbb{R}^2 \to \mathbb{R}$, $p(x_1, x_2) = x_1$ là toàn ánh nhưng không đơn ánh: mọi điểm trên một đường thẳng đứng có cùng ảnh.
+</div>
+
 <div class="textbook-example" markdown="1">
 **Ví dụ 3.**
 
@@ -143,15 +154,69 @@ Nói theo phương trình: $f$ là đơn ánh khi phương trình $f(x) = y$ có
 - Ở Chương 06, "đồng dạng" $B = P^{-1} A P$ là một quan hệ tương đương trên ma trận vuông.
 </div>
 
-## Ứng dụng: phân loại bằng lớp tương đương
+## 5. Ứng dụng
 
-Quan hệ tương đương là cách toán học nói "coi như giống nhau". Khi giải $Ax = b$, ta thay hệ bằng một hệ tương đương đơn giản hơn; mọi hệ trong cùng lớp có cùng tập nghiệm. Khi nghiên cứu ánh xạ tuyến tính, ta chọn trong lớp các ma trận đồng dạng một đại diện đơn giản nhất (ma trận chéo ở Chương 09). Tư duy "chọn đại diện tốt cho mỗi lớp" xuất hiện xuyên suốt khoá học.
+Quan hệ tương đương là cách toán học nói "coi như giống nhau". Khi giải hệ phương trình $Ax = b$, ta thay hệ bằng một hệ tương đương đơn giản hơn thông qua các phép biến đổi sơ cấp; mọi hệ trong cùng lớp tương đương đều có cùng tập nghiệm.
 
-## Minh hoạ
+Tương tự, khi nghiên cứu ánh xạ tuyến tính và các phép biến đổi hình học, ta phân loại các ma trận vuông theo quan hệ đồng dạng $B = P^{-1}AP$ và chọn trong mỗi lớp một đại diện đơn giản nhất (như ma trận đường chéo ở Chương 09). Tư duy "chọn đại diện tốt cho mỗi lớp" cùng với ngôn ngữ đơn ánh, toàn ánh và song ánh xuất hiện xuyên suốt khoá học.
 
-{% include interactive-frame.html path="interactives/chapter00/anh_xa.html" title="Minh hoạ: sơ đồ mũi tên của ánh xạ" description="Nối các phần tử của A với B, xem ánh xạ có là đơn ánh, toàn ánh, song ánh không." height="620px" %}
+## 6. Bài tập và mở rộng
 
-## Bài tập
+**Bậc 1: Tính toán cơ bản.**
+
+1. Cho $A = \{x \in \mathbb{Z} : -1 \le x \le 3\}$ và $B = \{0, 2, 4, 6\}$. Liệt kê các phần tử của $A$, tính $A \cup B$, $A \cap B$, và $A \setminus B$.
+2. Cho ánh xạ $f : \mathbb{R} \to \mathbb{R}$ xác định bởi $f(x) = 3x - 4$. Tìm $f(2)$, $f^{-1}(5)$, và công thức ánh xạ ngược $f^{-1}(y)$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 1)</summary>
+
+1. $A = \{-1, 0, 1, 2, 3\}$; $A \cup B = \{-1, 0, 1, 2, 3, 4, 6\}$; $A \cap B = \{0, 2\}$; $A \setminus B = \{-1, 1, 3\}$.
+2. $f(2) = 2$; giải $3x - 4 = 5$ được $f^{-1}(5) = \{3\}$ (hoặc phần tử $3$); $f^{-1}(y) = \dfrac{y + 4}{3}$.
+
+</details>
+
+**Bậc 2: Hiểu khái niệm.**
+
+3. Hãy cho một ví dụ về ánh xạ $f : \{1, 2, 3\} \to \{a, b\}$ là toàn ánh nhưng không đơn ánh. Có tồn tại ánh xạ đơn ánh từ $\{1, 2, 3\}$ vào $\{a, b\}$ không? Vì sao?
+4. Trên tập hợp tất cả các đường thẳng trong mặt phẳng $\mathbb{R}^2$, quan hệ "song song hoặc trùng nhau" có phải là một quan hệ tương đương không? Nếu thay bằng quan hệ "vuông góc" thì sao?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 2)</summary>
+
+3. Ví dụ: $f(1) = a$, $f(2) = a$, $f(3) = b$ là toàn ánh nhưng không đơn ánh. Không tồn tại đơn ánh từ tập 3 phần tử vào tập 2 phần tử (theo nguyên lý chuồng bồ câu).
+4. Quan hệ "song song hoặc trùng nhau" là quan hệ tương đương (thoả mãn phản xạ, đối xứng, bắc cầu). Quan hệ "vuông góc" **không** phải quan hệ tương đương vì không phản xạ (một đường thẳng không vuông góc với chính nó) và không bắc cầu ($d_1 \perp d_2$ và $d_2 \perp d_3$ kéo theo $d_1 \parallel d_3$).
+
+</details>
+
+**Bậc 3: Phân tích và Chứng minh.**
+
+5. Chứng minh rằng nếu $f : X \to Y$ và $g : Y \to Z$ đều là toàn ánh thì ánh xạ hợp $g \circ f : X \to Z$ cũng là toàn ánh.
+6. Cho ánh xạ $f : X \to Y$ và hai tập con $A, B \subseteq X$. Chứng minh rằng $f(A \cup B) = f(A) \cup f(B)$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 3)</summary>
+
+5. Lấy bất kỳ $z \in Z$. Vì $g$ toàn ánh nên có $y \in Y$ sao cho $g(y) = z$. Vì $f$ toàn ánh nên có $x \in X$ sao cho $f(x) = y$. Khi đó $(g \circ f)(x) = g(f(x)) = g(y) = z$, nên $g \circ f$ toàn ánh.
+6. Với mọi $y \in Y$: $y \in f(A \cup B) \iff \exists x \in A \cup B,\, f(x) = y \iff (\exists x \in A,\, f(x) = y) \text{ hoặc } (\exists x \in B,\, f(x) = y) \iff y \in f(A) \cup f(B)$.
+
+</details>
+
+**Bậc 4: So sánh và Tư duy phản biện.**
+
+7. Một sinh viên khẳng định: *"Nếu $f(A \cap B) = f(A) \cap f(B)$ đúng với mọi cặp tập con $A, B \subseteq X$, điều này luôn đúng cho mọi ánh xạ $f$."* Khẳng định này đúng hay sai? Nếu sai, hãy tìm một phản ví dụ và chỉ ra tính chất nào của $f$ đảm bảo đẳng thức luôn đúng.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 4)</summary>
+
+Khẳng định **sai**. Chẳng hạn lấy $f : \mathbb{R} \to \mathbb{R}$, $f(x) = x^2$, với $A = \{-1\}$ và $B = \{1\}$. Ta có $A \cap B = \varnothing$ nên $f(A \cap B) = \varnothing$, nhưng $f(A) \cap f(B) = \{1\} \cap \{1\} = \{1\} \ne \varnothing$. Đẳng thức $f(A \cap B) = f(A) \cap f(B)$ đúng với mọi $A, B \subseteq X$ khi và chỉ khi $f$ là **đơn ánh**.
+
+</details>
+
+**Bậc 5: Khám phá mở rộng.**
+
+8. Đặt $\sim$ là quan hệ trên $\mathbb{R}^2 \setminus \{(0, 0)\}$ xác định bởi $(x_1, y_1) \sim (x_2, y_2)$ nếu tồn tại số thực $\lambda \ne 0$ sao cho $(x_2, y_2) = (\lambda x_1, \lambda y_1)$. Hãy chứng minh $\sim$ là một quan hệ tương đương và mô tả tập hợp các lớp tương đương bằng hình học (đây chính là *mặt phẳng xạ ảnh thực* $\mathbb{RP}^1$, xuất hiện nhiều trong đồ hoạ máy tính và hình học).
+
+**Luyện tập thêm.**
 
 **Bài tập 1.** Viết tập nghiệm thực của $|x - 1| \le 3$ bằng ký hiệu tập hợp và dưới dạng khoảng.
 

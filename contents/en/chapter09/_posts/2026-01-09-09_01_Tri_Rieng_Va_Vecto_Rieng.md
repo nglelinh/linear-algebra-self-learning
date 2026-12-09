@@ -20,17 +20,38 @@ excerpt: "An eigenvector is a direction a map keeps, and the eigenvalue is the s
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
-Let $A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ act on vectors in the plane. Most vectors get turned: $Ae_1 = (2, 1)$ is not parallel to $e_1 = (1, 0)$. But two directions are special:
+Let $A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ act on vectors in the plane $\mathbb{R}^2$. Most vectors get turned away from their original direction: $Ae_1 = (2, 1)$ is not parallel to $e_1 = (1, 0)$. Yet two directions are special:
 
 $$
 A\begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 3 \\ 3 \end{bmatrix} = 3\begin{bmatrix} 1 \\ 1 \end{bmatrix}, \qquad A\begin{bmatrix} 1 \\ -1 \end{bmatrix} = \begin{bmatrix} 1 \\ -1 \end{bmatrix} = 1 \cdot \begin{bmatrix} 1 \\ -1 \end{bmatrix}.
 $$
 
-On the diagonal $y = x$, $A$ just stretches by 3; on the line $y = -x$, $A$ does nothing. Knowing these two directions is knowing all of $A$: every vector is a combination $c_1(1,1) + c_2(1,-1)$, and $A$ sends it to $3c_1(1,1) + c_2(1,-1)$. This chapter is about finding such directions.
+**Question:** Why are the directions $(1, 1)$ and $(1, -1)$ so special, and how does knowing these two unrotated directions let us understand the action of $A$ on *every* vector in the plane?
 
-## Definition
+On the diagonal $y = x$, $A$ just stretches by $3$; on the line $y = -x$, $A$ leaves vectors untouched. Knowing these two directions is knowing all of $A$: every vector $x \in \mathbb{R}^2$ is a combination $c_1(1, 1) + c_2(1, -1)$, and $A$ sends it to $3c_1(1, 1) + c_2(1, -1)$ without multiplying matrices step by step. This chapter is about finding and using such invariant directions.
+
+## 2. Intuition and Exploration
+
+### Directions that do not turn under a matrix
+
+When a matrix $A$ transforms space, a typical vector $x$ both **rotates** and **changes length**. A nonzero vector is an *eigenvector* if $Ax$ still lies on the exact same line through the origin as $x$: the transformation does not turn that direction, it only scales it by a scalar $\lambda$:
+
+- $\lambda > 1$: stretches along the same direction;
+- $0 < \lambda < 1$: shrinks along the same direction;
+- $\lambda < 0$: flips to the opposite direction and scales by $|\lambda|$;
+- $\lambda = 0$: collapses the vector to the origin (it lies in $\operatorname{Null} A$).
+
+### Interactive: Visualizing eigenvalues and eigenvectors
+
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&lang=en" title="Interactive: eigenvalues and eigenvectors" description="Drag x around the unit circle: when Ax lines up with x, x is an eigenvector." height="660px" %}
+
+### Short video: Which directions don't turn?
+
+{% include reel.html src="eigen-directions.mp4" caption="24 unit vectors under A = [2 1; 1 2]: most of them turn, only the directions (1; 1) and (1; −1) keep their direction, stretched by 3 and by 1. Eigenvalues from det(A − λ I) = λ² − 4λ + 3 = 0. A shear has only one eigendirection; a 60° rotation has no real eigendirection. Silent version; on-screen text in Vietnamese." %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-definition" markdown="1">
 **Definition 1 (Eigenvalue, eigenvector).** Let $A$ be a square $n \times n$ matrix. A number $\lambda$ is an *eigenvalue* of $A$ if there is a vector $v \ne 0$ with
@@ -44,7 +65,7 @@ Then $v$ is an *eigenvector* for $\lambda$. The same definition works for a line
 
 The condition $v \ne 0$ is essential: $A0 = \lambda 0$ holds for every $\lambda$. But $\lambda = 0$ is allowed: $Av = 0v = 0$ with $v \ne 0$ means $v \in \operatorname{Null} A$.
 
-If $v$ is an eigenvector, so is every $cv$ ($c \ne 0$), with the same $\lambda$: an eigenvector is really a *direction* (a line through the origin), not one vector.
+If $v$ is an eigenvector, so is every $cv$ ($c \ne 0$), with the same $\lambda$: an eigenvector is really a *direction* (a line through the origin), not a single vector.
 
 <div class="textbook-theorem" markdown="1">
 **Theorem 1.** $\lambda$ is an eigenvalue of $A$ if and only if $A - \lambda I$ is singular, if and only if $\det(A - \lambda I) = 0$. The eigenvectors for $\lambda$ are the nonzero vectors of $\operatorname{Null}(A - \lambda I)$.
@@ -52,18 +73,6 @@ If $v$ is an eigenvector, so is every $cv$ ($c \ne 0$), with the same $\lambda$:
 
 <div class="textbook-proof" markdown="1">
 **Proof.** $Av = \lambda v \iff (A - \lambda I)v = 0$. Such a $v \ne 0$ exists exactly when $\operatorname{Null}(A - \lambda I) \ne \{0\}$, exactly when $A - \lambda I$ is not invertible, exactly when its determinant is $0$ (Chapter 04).
-</div>
-
-## Eigenvalues of geometric transformations
-
-<div class="textbook-example" markdown="1">
-**Example 1.**
-
-- *Projection* $P$ onto a line $L$ in $\mathbb{R}^2$: vectors on $L$ stay put ($\lambda = 1$); vectors perpendicular to $L$ go to $0$ ($\lambda = 0$).
-- *Reflection* across $L$: vectors on $L$ stay put ($\lambda = 1$); vectors perpendicular to $L$ flip ($\lambda = -1$).
-- *Scaling* $\begin{bmatrix} 3 & 0 \\ 0 & 1/2 \end{bmatrix}$: $e_1$ with $\lambda = 3$, $e_2$ with $\lambda = \tfrac{1}{2}$.
-- *Rotation* by $90^\circ$: every nonzero vector is turned, so there are no real eigenvalues (there will be complex ones, $\pm i$, Lesson 09-05).
-- *Shear* $\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$: only the $x$-axis is kept ($\lambda = 1$); every other direction is tilted.
 </div>
 
 <div class="textbook-theorem" markdown="1">
@@ -82,19 +91,101 @@ If $v$ is an eigenvector, so is every $cv$ ($c \ne 0$), with the same $\lambda$:
 **Proof.** Suppose not, and let $j$ be the smallest index such that $v_j$ is a combination of the (independent) $v_1, \dots, v_{j-1}$: $v_j = \sum_{i<j} c_i v_i$. Multiply by $A$: $\lambda_j v_j = \sum_{i<j} c_i \lambda_i v_i$. Subtract $\lambda_j$ times the first identity: $0 = \sum_{i<j} c_i(\lambda_i - \lambda_j)v_i$. Since $v_1, \dots, v_{j-1}$ are independent and $\lambda_i \ne \lambda_j$, every $c_i = 0$, so $v_j = 0$, a contradiction.
 </div>
 
-## Application: PageRank
+<div class="content-box insight-box textbook-block" markdown="1">
+**Remark.** Theorem 3 implies that an $n \times n$ matrix can have at most $n$ distinct eigenvalues, since $\mathbb{R}^n$ cannot contain more than $n$ linearly independent vectors.
+</div>
 
-Google ranks web pages by viewing the web as a matrix $M$: the entry $m_{ij}$ is the probability that a surfer goes from page $j$ to page $i$. The "importance" vector $r$ of the pages satisfies $Mr = r$: it is an eigenvector for the eigenvalue $1$. The matrix has billions of rows, but only one eigenvector is needed, found by power iteration (Lesson 09-06). Chapter 13 gives the details.
+## 4. Worked Examples and Computation
 
-## Interactive (Minh hoạ)
+<div class="textbook-example" markdown="1">
+**Example 1 (Eigenvalues of geometric transformations).**
 
-{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&lang=en" title="Interactive: eigenvalues and eigenvectors" description="Drag x around the unit circle: when Ax lines up with x, x is an eigenvector." height="660px" %}
+- *Projection* $P$ onto a line $L$ in $\mathbb{R}^2$: vectors on $L$ stay put ($\lambda = 1$); vectors perpendicular to $L$ go to $0$ ($\lambda = 0$).
+- *Reflection* across $L$: vectors on $L$ stay put ($\lambda = 1$); vectors perpendicular to $L$ flip ($\lambda = -1$).
+- *Scaling* $\begin{bmatrix} 3 & 0 \\ 0 & 1/2 \end{bmatrix}$: $e_1$ with $\lambda = 3$, $e_2$ with $\lambda = \tfrac{1}{2}$.
+- *Rotation* by $90^\circ$: every nonzero vector is turned, so there are no real eigenvalues (there will be complex ones, $\pm i$, Lesson 09-05).
+- *Shear* $\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$: only the $x$-axis is kept ($\lambda = 1$); every other direction is tilted.
+</div>
 
-### Short video: Which directions don't turn?
+<div class="textbook-example" markdown="1">
+**Example 2 (Reading eigenvalues of a triangular matrix and checking a vector).** Consider the upper triangular matrix
 
-{% include reel.html src="eigen-directions.mp4" caption="24 unit vectors under A = [2 1; 1 2]: most of them turn, only the directions (1; 1) and (1; −1) keep their direction, stretched by 3 and by 1. Eigenvalues from det(A − λ I) = λ² − 4λ + 3 = 0. A shear has only one eigendirection; a 60° rotation has no real eigendirection. Silent version; on-screen text in Vietnamese." %}
+$$
+U = \begin{bmatrix} 4 & -2 & 5 \\ 0 & -1 & 3 \\ 0 & 0 & 2 \end{bmatrix}.
+$$
 
-## Exercises
+By Theorem 2, the eigenvalues of $U$ are $4, -1, 2$. To check whether $v = (2, 5, 0)$ is an eigenvector of $U$, compute
+
+$$
+Uv = \begin{bmatrix} 4(2) - 2(5) + 5(0) \\ -1(5) + 3(0) \\ 0 \end{bmatrix} = \begin{bmatrix} -2 \\ -5 \\ 0 \end{bmatrix} = (-1)\begin{bmatrix} 2 \\ 5 \\ 0 \end{bmatrix},
+$$
+
+so $v$ is an eigenvector with eigenvalue $\lambda = -1$.
+</div>
+
+## 5. Applications
+
+**Google PageRank.** Google ranks web pages by viewing the web as a matrix $M$: the entry $m_{ij}$ is the probability that a surfer goes from page $j$ to page $i$. The "importance" vector $r$ of the pages satisfies $Mr = r$: it is an eigenvector for the eigenvalue $1$. The matrix has billions of rows, but only one eigenvector is needed, found by power iteration (Lesson 09-06). Chapter 13 gives the details.
+
+**Mechanical vibrations and normal modes.** In structural and mechanical engineering, the eigenvectors of the stiffness matrix describe *normal modes* of vibration—shapes in which the entire structure oscillates harmonically at the same frequency without phase distortion—while the eigenvalues give the squared natural frequencies, which engineers compute to prevent destructive resonance.
+
+## 6. Exercises and Extensions
+
+### Tier 1: Computational
+
+1. Check which of the vectors $u = (1, 1)$, $v = (2, -1)$, $w = (-3, 2)$ is an eigenvector of $A = \begin{bmatrix} 4 & 2 \\ 1 & 3 \end{bmatrix}$, and find the corresponding eigenvalue.
+2. Find all eigenvalues of the lower triangular matrix $L = \begin{bmatrix} -3 & 0 & 0 \\ 7 & 5 & 0 \\ 1 & -4 & 2 \end{bmatrix}$ and determine an eigenvector for $\lambda = 2$.
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 1)</summary>
+
+1. $Au = (6, 4)$ is not parallel to $(1, 1)$, so $u$ is not an eigenvector. $Av = (6, -1)$ is not parallel to $(2, -1)$, so $v$ is not an eigenvector. $Aw = (-6, 4) = 2(-3, 2)$, so $w$ is an eigenvector with $\lambda = 2$.
+2. By Theorem 2, the eigenvalues are $-3, 5, 2$. For $\lambda = 2$, solving $(L - 2I)x = 0$: the third row is $0 = 0$, so choose $x_3 = 1$; back-substitution gives $-5x_1 = 0 \implies x_1 = 0$ and $3x_2 = 0 \implies x_2 = 0$, yielding the eigenvector $e_3 = (0, 0, 1)$.
+
+</details>
+
+### Tier 2: Conceptual
+
+3. Why does Definition 1 require $v \ne 0$, while allowing $\lambda = 0$?
+4. A linear transformation $T : \mathbb{R}^2 \to \mathbb{R}^2$ reflects every vector across the line $y = x$. Without writing down a matrix, state two linearly independent eigendirections and their corresponding eigenvalues.
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 2)</summary>
+
+3. Allowing $v = 0$ would make $A \cdot 0 = \lambda \cdot 0$ true for every $\lambda$, making the definition useless for distinguishing matrices. In contrast, $\lambda = 0$ has a clear geometric meaning: there is a nonzero vector $v$ collapsed to $0$ ($Av = 0$), meaning $A$ is singular.
+4. Vectors along the reflection axis $y = x$ stay fixed: $v_1 = (1, 1)$ has $\lambda_1 = 1$. Vectors along the perpendicular line $y = -x$ flip sign: $v_2 = (1, -1)$ has $\lambda_2 = -1$.
+
+</details>
+
+### Tier 3: Analytical & Proofs
+
+5. Prove that if $\lambda$ is an eigenvalue of $A$ and $A$ is nilpotent of index $k$ (meaning $A^k = 0$), then necessarily $\lambda = 0$.
+6. Let $A$ be an $n \times n$ matrix whose row sums all equal $s$. Prove that $s$ is an eigenvalue of $A$ and find a corresponding eigenvector.
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 3)</summary>
+
+5. Suppose $Av = \lambda v$ with $v \ne 0$. Applying $A$ repeatedly $k$ times gives $A^k v = \lambda^k v$. Since $A^k = 0$, we have $\lambda^k v = 0$. Because $v \ne 0$, $\lambda^k = 0$, hence $\lambda = 0$.
+6. Consider the all-ones vector $\mathbf{1} = (1, 1, \dots, 1)^T \ne 0$. The $i$-th entry of $A\mathbf{1}$ is $\sum_{j=1}^n a_{ij} = s$, so $A\mathbf{1} = s\mathbf{1}$. Thus $s$ is an eigenvalue with eigenvector $\mathbf{1}$.
+
+</details>
+
+### Tier 4: Comparative & Critical Thinking
+
+7. A student claims: *"If $v_1$ is an eigenvector of $A$ for $\lambda_1 = 2$ and $v_2$ is an eigenvector of $A$ for $\lambda_2 = 3$, then $v_1 + v_2$ is also an eigenvector of $A$ with eigenvalue $2 + 3 = 5$."* Is this claim true or false? Prove your answer or give a counterexample.
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 4)</summary>
+
+The claim is **false**. We have $A(v_1 + v_2) = Av_1 + Av_2 = 2v_1 + 3v_2$. If $v_1 + v_2$ were an eigenvector for some eigenvalue $\mu$, then $2v_1 + 3v_2 = \mu(v_1 + v_2) \implies (2 - \mu)v_1 + (3 - \mu)v_2 = 0$. By Theorem 3, $v_1$ and $v_2$ are linearly independent (since $2 \ne 3$), forcing $2 - \mu = 0$ and $3 - \mu = 0$, which is impossible. The sum of two eigenvectors is an eigenvector only when they share the **same** eigenvalue.
+
+</details>
+
+### Tier 5: Exploratory
+
+8. Consider the matrix $A = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$ and a rotation $R_\theta = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}$ with $\theta \in (0, \pi)$. Investigate whether the product $R_\theta A$ is always a reflection, and whether it always has two real eigenvalues $\pm 1$ regardless of $\theta$.
+
+**Additional Practice.**
 
 **Exercise 1.** Check that $(1, 2)$ and $(1, -1)$ are eigenvectors of $A = \begin{bmatrix} 1 & 2 \\ 4 & 3 \end{bmatrix}$ and find their eigenvalues. Is $(1, 0)$ an eigenvector?
 

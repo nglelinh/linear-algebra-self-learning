@@ -21,14 +21,28 @@ excerpt: "Một lớp mạng là y = σ(Wx + b): phép biến đổi afin rồi 
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
-Bài toán XOR: bốn điểm $(0, 0)$ và $(1, 1)$ có nhãn $0$, còn $(1, 0)$ và $(0, 1)$ có nhãn $1$. Không có đường thẳng nào tách hai nhóm này, nên mọi mô hình tuyến tính $w^Tx + c$ (với ngưỡng) đều thất bại. Ta sẽ thấy một mạng chỉ hai nơ-ron ẩn giải được nó, và rằng phần "phi tuyến" nhỏ xíu là điều kiện bắt buộc: thiếu nó, chồng bao nhiêu lớp cũng vô ích.
+Bài toán XOR: bốn điểm $(0, 0)$ và $(1, 1)$ có nhãn $0$, còn $(1, 0)$ và $(0, 1)$ có nhãn $1$. Không có đường thẳng nào tách được hai nhóm này, nên mọi mô hình tuyến tính $w^Tx + c$ (kèm ngưỡng) đều thất bại. Tuy nhiên, một mạng nơ-ron chỉ có **hai nơ-ron ẩn** lại giải được trọn vẹn bài toán này — miễn là ta giữ lại một hàm kích hoạt phi tuyến nhỏ bé.
 
-## Một lớp mạng
+**Câu hỏi:** Vì sao thiếu hàm kích hoạt phi tuyến thì dù chồng bao nhiêu lớp mạng cũng vô ích, và chính xác thì hàm kích hoạt như ReLU đã "bẻ cong" không gian như thế nào?
+
+## 2. Trực giác và Khám phá
+
+Về hình học, phần tuyến tính–afin $Wx + b$ biến lưới ô vuông thành lưới hình bình hành (Bài 06-06): nó chỉ có thể xoay, co giãn, trượt và dịch chuyển, chứ không bao giờ bẻ cong được một đường thẳng. Nếu ghép hai lớp afin liên tiếp mà không có hàm kích hoạt ở giữa, kết quả vẫn là một phép biến đổi afin duy nhất.
+
+Hàm kích hoạt $\operatorname{ReLU}(t) = \max(t, 0)$ đóng vai trò như một thao tác "gập giấy": nó giữ nguyên phần dương và ép mọi toạ độ âm về $0$. Khi xen kẽ các phép biến đổi afin với các bước gập ReLU, không gian bị gấp lại nhiều lần cho đến khi hai nhóm điểm đan xen (như XOR) trở nên tách được bằng một đường thẳng ở lớp cuối.
+
+{% include interactive-frame.html path="interactives/chapter14/lop_no_ron.html" title="Minh hoạ: một lớp mạng nơ-ron bẻ cong mặt phẳng" description="Kéo W, b và chọn hàm kích hoạt để xem lưới biến đổi ra sao." height="660px" %}
+
+### Video ngắn: Một lớp mạng nơ-ron bẻ cong lưới toạ độ
+
+{% include reel.html src="layer-warps-grid.mp4" caption="XOR: hai điểm nhãn 0 và hai điểm nhãn 1, không đường thẳng nào tách được. Bước 1, phần afin x ↦ Wx + b với W = [1 1; 1 1], b = (0; −1): lưới bị ép dẹp về một đường vì W có hạng 1. Bước 2, ReLU = max(t, 0): không gian bị gập lại. Trong không gian ẩn h, đường thẳng h₁ − 2h₂ = 1/2 tách được hai nhãn. Bỏ ReLU thì chỉ còn phép afin. Bản im lặng." %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa.** Một **lớp kết nối đầy đủ** từ $\mathbb{R}^n$ sang $\mathbb{R}^m$ là ánh xạ
+**Định nghĩa (Một lớp kết nối đầy đủ).** Một **lớp kết nối đầy đủ** (fully connected layer) từ $\mathbb{R}^n$ sang $\mathbb{R}^m$ là ánh xạ
 
 $$
 x \mapsto \sigma(Wx + b), \qquad W \in \mathbb{R}^{m \times n},\ b \in \mathbb{R}^m,
@@ -37,28 +51,38 @@ $$
 trong đó **hàm kích hoạt** $\sigma$ tác động lên từng thành phần, chẳng hạn $\operatorname{ReLU}(t) = \max(t, 0)$ hoặc $\tanh t$. Hàng $i$ của $W$ cùng với $b_i$ là trọng số của **nơ-ron** thứ $i$.
 </div>
 
-Phần $x \mapsto Wx + b$ là một phép biến đổi **afin**: phép biến đổi tuyến tính $W$ (Chương 06) rồi tịnh tiến $b$. Như Bài 12-01, có thể gộp nó thành một ma trận bằng toạ độ thuần nhất: $\begin{bmatrix} W & b \end{bmatrix}\begin{bmatrix} x \\ 1 \end{bmatrix}$. Lớp có $mn + m$ tham số; ví dụ một lớp từ ảnh $28 \times 28 = 784$ điểm ảnh sang $128$ nơ-ron có $784 \cdot 128 + 128 = 100\,480$ tham số.
+Phần $x \mapsto Wx + b$ là một phép biến đổi **afin** (tuyến tính $W$ theo Chương 06 rồi tịnh tiến $b$; có thể gộp thành $\begin{bmatrix} W & b \end{bmatrix}\begin{bmatrix} x \\ 1 \end{bmatrix}$ theo Bài 12-01). Lớp này có $mn + m$ tham số; ví dụ một lớp từ ảnh $28 \times 28 = 784$ điểm ảnh sang $128$ nơ-ron có $784 \cdot 128 + 128 = 100\,480$ tham số.
 
-**Dạng theo lô.** Với ma trận dữ liệu $X \in \mathbb{R}^{N \times n}$ (hàng là mẫu, Bài 14-01), cả lô được tính một lần: $H = \sigma(XW^T + \mathbf{1}b^T) \in \mathbb{R}^{N \times m}$. Thư viện như PyTorch lưu sẵn $W^T$ và cộng $b$ theo cơ chế broadcasting (Bài 14-05). Gần như toàn bộ thời gian chạy của mạng nơ-ron là các phép nhân ma trận như vậy.
-
-## Không có hàm kích hoạt thì chồng lớp vô ích
+**Dạng theo lô.** Với ma trận dữ liệu $X \in \mathbb{R}^{N \times n}$ (hàng là mẫu, Bài 14-01), cả lô được tính một lần: $H = \sigma(XW^T + \mathbf{1}b^T) \in \mathbb{R}^{N \times m}$. Thư viện như PyTorch lưu sẵn $W^T$ và cộng $b$ theo cơ chế broadcasting (Bài 14-05).
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1.** Hợp của các phép biến đổi afin là một phép biến đổi afin. Cụ thể, $W_2(W_1x + b_1) + b_2 = (W_2W_1)x + (W_2b_1 + b_2)$. Hơn nữa, nếu $W_1 \in \mathbb{R}^{k \times n}$ thì $\operatorname{rank}(W_2W_1) \le k$.
+**Định lý 1 (Hợp các lớp afin).** Hợp của các phép biến đổi afin là một phép biến đổi afin:
+
+$$
+W_2(W_1x + b_1) + b_2 = (W_2W_1)x + (W_2b_1 + b_2).
+$$
+
+Hơn nữa, nếu $W_1 \in \mathbb{R}^{k \times n}$ thì $\operatorname{rank}(W_2W_1) \le k$.
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Đẳng thức có được bằng cách khai triển. Ảnh của $W_2W_1$ nằm trong ảnh của $W_2$ áp lên $\operatorname{Col}(W_1) \subseteq \mathbb{R}^k$, một không gian có chiều $\le k$, nên hạng $\le k$ (Bài 05-05). $\blacksquare$
+**Chứng minh.** Đẳng thức có được bằng cách khai triển trực tiếp. Ảnh của $W_2W_1$ nằm trong ảnh của $W_2$ áp lên $\operatorname{Col}(W_1) \subseteq \mathbb{R}^k$, một không gian có chiều $\le k$, nên $\operatorname{rank}(W_2W_1) \le k$ (Bài 05-05). $\blacksquare$
 </div>
 
-Vậy mạng sâu mười lớp không có $\sigma$ vẫn chỉ biểu diễn được hàm afin, tức chỉ vẽ được biên quyết định thẳng; và một lớp ẩn hẹp $k$ nơ-ron còn ép hàm đó có hạng $\le k$ (ý tưởng của bộ tự mã hoá tuyến tính, tương đương PCA, Bài 11-05).
+Vậy một mạng sâu mười lớp không có $\sigma$ vẫn chỉ biểu diễn được hàm afin, tức chỉ vẽ được biên quyết định thẳng; và một lớp ẩn hẹp $k$ nơ-ron còn ép hàm đó có hạng $\le k$ (ý tưởng của bộ tự mã hoá tuyến tính, tương đương PCA, Bài 11-05).
 
-## Hàm kích hoạt bẻ cong không gian
+**Gradient theo ma trận trọng số.** Với $z = Wx + b$ và $\delta = \partial L/\partial z \in \mathbb{R}^m$ (truyền ngược từ các lớp sau), vì $z_i = \sum_j W_{ij}x_j + b_i$ nên:
 
-Về hình học, $Wx + b$ biến lưới ô vuông thành lưới hình bình hành (Bài 06-06); ReLU rồi "gập" mọi toạ độ âm về $0$, ép các vùng của mặt phẳng lên các cạnh của góc phần tư dương. Hai thao tác xen kẽ, lặp lại qua nhiều lớp, làm biến dạng không gian đủ để các lớp dữ liệu trở nên tách được bằng một đường thẳng ở lớp cuối.
+$$
+\frac{\partial L}{\partial W} = \delta\, x^T, \qquad \frac{\partial L}{\partial b} = \delta, \qquad \frac{\partial L}{\partial x} = W^T\delta.
+$$
+
+Gradient theo $W$ là một **tích ngoài** (ma trận hạng $\le 1$); với một lô, $\partial L/\partial W = \Delta^TX$ là tổng các tích ngoài. Lan truyền ngược qua lớp chính là nhân với **ma trận chuyển vị** $W^T$.
+
+## 4. Ví dụ minh họa và Tính toán
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 1 (XOR bằng hai nơ-ron ReLU).** Lấy
+**Ví dụ 1 (Giải bài toán XOR bằng hai nơ-ron ReLU).** Lấy
 
 $$
 W = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}, \quad b = \begin{bmatrix} 0 \\ -1 \end{bmatrix}, \quad h = \operatorname{ReLU}(Wx + b), \quad \hat y = h_1 - 2h_2.
@@ -74,29 +98,60 @@ $$
 Lớp ẩn đưa bốn điểm về ba điểm $(0, 0)$, $(1, 0)$, $(2, 1)$ trong không gian $h$, và ở đó đường thẳng $h_1 - 2h_2 = \tfrac12$ tách được hai nhãn. Bỏ ReLU thì $\hat y = (x_1 + x_2) - 2(x_1 + x_2 - 1) = 2 - x_1 - x_2$, cho $2, 1, 1, 0$: sai ở $(0, 0)$.
 </div>
 
-## Gradient theo ma trận trọng số
+## 5. Ứng dụng
 
-Huấn luyện mạng cần $\partial L/\partial W$. Với $z = Wx + b$ và $\delta = \partial L/\partial z \in \mathbb{R}^m$ (do lan truyền ngược từ các lớp sau), vì $z_i = \sum_j W_{ij}x_j + b_i$ nên $\partial L/\partial W_{ij} = \delta_i x_j$, tức
+**Lớp chiếu trong Transformer.** Trong một Transformer (khoá Học sâu, Chương 07), mỗi token là vectơ $x \in \mathbb{R}^d$ được nhân với ba ma trận học được $W_Q, W_K, W_V$ để tạo các vectơ truy vấn, khoá và giá trị. Điểm chú ý giữa hai token là tích vô hướng $q_i^Tk_j$ (Bài 14-01), và đầu ra là tổ hợp tuyến tính của các vectơ giá trị. Các mô hình ngôn ngữ lớn có hàng tỉ tham số nằm chủ yếu trong các ma trận $W$ như vậy; kỹ thuật tinh chỉnh LoRA chỉ học thêm một ma trận hạng thấp $\Delta W = BA$ (Bài 11-03) cho mỗi lớp.
 
-$$
-\frac{\partial L}{\partial W} = \delta\, x^T, \qquad \frac{\partial L}{\partial b} = \delta, \qquad \frac{\partial L}{\partial x} = W^T\delta.
-$$
+## 6. Bài tập và mở rộng
 
-Gradient theo $W$ là một **tích ngoài**, ma trận hạng $1$; với một lô, $\partial L/\partial W = \Delta^TX$ là tổng các tích ngoài. Lan truyền ngược qua lớp là nhân với **ma trận chuyển vị** $W^T$. Hai phép nhân ma trận này chiếm phần lớn chi phí huấn luyện.
+### Bậc 1: Tính toán cơ bản
+**Bài 1.1.** Cho lớp $y = \operatorname{ReLU}(Wx + b)$ với $W = \begin{bmatrix} 2 & -1 \\ 0 & 3 \end{bmatrix}$, $b = \begin{bmatrix} -1 \\ -4 \end{bmatrix}$, và $x = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$. Tính đầu ra $y$ và đếm số tham số của lớp này.
 
-## Ứng dụng: lớp chiếu trong Transformer
+<details markdown="1">
+<summary>Đáp án</summary>
 
-Trong một Transformer (khoá Học sâu, Chương 07), mỗi token là vectơ $x \in \mathbb{R}^d$ và được nhân với ba ma trận học được $W_Q, W_K, W_V$ để có các vectơ truy vấn, khoá và giá trị. Điểm chú ý giữa hai token là tích vô hướng $q_i^Tk_j$ (Bài 14-01), và đầu ra là tổ hợp tuyến tính của các vectơ giá trị. Các mô hình ngôn ngữ lớn có hàng tỉ tham số, nhưng phần lớn chúng nằm trong những ma trận $W$ như vậy; kỹ thuật tinh chỉnh LoRA chỉ học thêm một ma trận hạng thấp $\Delta W = BA$ (Bài 11-03) cho mỗi lớp.
+$Wx + b = \begin{bmatrix} 2(1) - 1(1) - 1 \\ 0(1) + 3(1) - 4 \end{bmatrix} = \begin{bmatrix} 0 \\ -1 \end{bmatrix} \implies y = \operatorname{ReLU}(0, -1)^T = (0, 0)^T$. Số tham số là $2 \cdot 2 + 2 = 6$.
 
-## Minh hoạ
+</details>
 
-{% include interactive-frame.html path="interactives/chapter14/lop_no_ron.html" title="Minh hoạ: một lớp mạng nơ-ron bẻ cong mặt phẳng" description="Kéo W, b và chọn hàm kích hoạt để xem lưới biến đổi ra sao." height="660px" %}
+### Bậc 2: Hiểu khái niệm
+**Bài 2.1.** Một mạng có kiến trúc $100 \xrightarrow{\text{tuyến tính}} 5 \xrightarrow{\text{tuyến tính}} 100$ (không có hàm kích hoạt). Biến đổi tổng hợp của mạng là một ma trận $M \in \mathbb{R}^{100 \times 100}$. Hạng tối đa của $M$ là bao nhiêu, và điều này liên hệ thế nào với phép nén dữ liệu?
 
-### Video ngắn: Một lớp mạng nơ-ron bẻ cong lưới toạ độ
+<details markdown="1">
+<summary>Đáp án</summary>
 
-{% include reel.html src="layer-warps-grid.mp4" caption="XOR: hai điểm nhãn 0 và hai điểm nhãn 1, không đường thẳng nào tách được. Bước 1, phần afin x ↦ Wx + b với W = [1 1; 1 1], b = (0; −1): lưới bị ép dẹp về một đường vì W có hạng 1. Bước 2, ReLU = max(t, 0): không gian bị gập lại. Trong không gian ẩn h, đường thẳng h₁ − 2h₂ = 1/2 tách được hai nhãn. Bỏ ReLU thì chỉ còn phép afin. Bản im lặng." %}
+Theo Định lý 1, vì lớp giữa chỉ có $5$ nơ-ron nên $\operatorname{rank}(M) \le 5$. Đầu ra của mạng bị ép phải nằm trong một không gian con tối đa $5$ chiều của $\mathbb{R}^{100}$ — tương tự phép chiếu lên không gian con $5$ chiều trong PCA.
 
-## Bài tập
+</details>
+
+### Bậc 3: Phân tích và Chứng minh
+**Bài 3.1.** Chứng minh rằng với một lô gồm $N$ mẫu xếp thành $X \in \mathbb{R}^{N \times n}$ và $Z = XW^T + \mathbf{1}b^T \in \mathbb{R}^{N \times m}$, nếu $\Delta = \frac{\partial L}{\partial Z} \in \mathbb{R}^{N \times m}$ thì gradient theo $W$ là $\frac{\partial L}{\partial W} = \Delta^T X$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Theo quy tắc dây chuyền, $\frac{\partial L}{\partial W_{ij}} = \sum_{k=1}^N \frac{\partial L}{\partial Z_{kj}} \frac{\partial Z_{kj}}{\partial W_{ij}}$. Vì $Z_{kj} = \sum_{r=1}^n X_{kr} W_{jr} + b_j$ (chú ý $W^T_{rj} = W_{jr}$), $\frac{\partial Z_{kj}}{\partial W_{ij}}$ khác $0$ chỉ khi $j = i$? Khoan: ở đây $Z_{ki} = \sum_r X_{kr} W_{ir} + b_i$, nên $\frac{\partial Z_{ki}}{\partial W_{ij}} = X_{kj}$, còn $\frac{\partial Z_{kl}}{\partial W_{ij}} = 0$ nếu $l \neq i$. Vậy
+$$\frac{\partial L}{\partial W_{ij}} = \sum_{k=1}^N \Delta_{ki} X_{kj} = (\Delta^T X)_{ij}.$$
+
+</details>
+
+### Bậc 4: So sánh và Tư duy phản biện
+**Bài 4.1.** So sánh hàm kích hoạt $\operatorname{ReLU}(t) = \max(t, 0)$ với hàm tuyến tính $\sigma(t) = t$ và hàm $\tanh(t)$ về hai mặt: (a) tính phi tuyến để giải bài toán XOR, và (b) đạo hàm khi lan truyền ngược cho $t > 0$ và $t < 0$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+- (a) $\sigma(t) = t$ là tuyến tính nên không thể giải XOR; cả $\operatorname{ReLU}$ và $\tanh$ đều phi tuyến và giải được XOR.
+- (b) Với $t > 0$, đạo hàm của $\operatorname{ReLU}$ bằng $1$ (truyền nguyên vẹn gradient, không bị suy giảm qua nhiều lớp), trong khi $\tanh'(t) \to 0$ khi $|t|$ lớn (dễ gây triệt tiêu gradient). Ngược lại, với $t < 0$, đạo hàm $\operatorname{ReLU}$ bằng $0$ (có thể làm "chết nơ-ron" nếu luôn âm).
+
+</details>
+
+### Bậc 5: Khám phá mở rộng
+**Bài 5.1.** Trong kỹ thuật tinh chỉnh LoRA (Low-Rank Adaptation), thay vì cập nhật toàn bộ ma trận trọng số lớn $W_0 \in \mathbb{R}^{4096 \times 4096}$, người ta giữ nguyên $W_0$ và chỉ học $W = W_0 + BA$ với $B \in \mathbb{R}^{4096 \times 8}$, $A \in \mathbb{R}^{8 \times 4096}$. Hãy tính tỷ lệ giảm số tham số cần huấn luyện và giải thích ý nghĩa của hạng $r = 8$.
+
+---
+
+**Luyện tập thêm.** Các bài tập dưới đây rèn luyện việc gộp lớp tuyến tính, đếm tham số, tính gradient và hiểu tác dụng của hàm kích hoạt.
 
 **Bài tập 1.** Hai lớp tuyến tính $W_1 = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}$, $b_1 = (1, 0)$ và $W_2 = \begin{bmatrix} 1 & -1 \end{bmatrix}$, $b_2 = 3$. Viết hợp của chúng thành một lớp duy nhất.
 

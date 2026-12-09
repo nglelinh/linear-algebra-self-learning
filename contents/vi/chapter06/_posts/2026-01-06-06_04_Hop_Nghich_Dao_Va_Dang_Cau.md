@@ -21,7 +21,7 @@ excerpt: "Hợp hai ánh xạ ứng với tích ma trận, ánh xạ khả ngh�
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
 Quay mặt phẳng góc $\alpha$ rồi quay tiếp góc $\beta$ thì được phép quay góc $\alpha + \beta$. Viết bằng ma trận:
 
@@ -31,10 +31,20 @@ $$
 
 So sánh phần tử góc trên trái: $\cos(\alpha + \beta) = \cos\beta\cos\alpha - \sin\beta\sin\alpha$. Công thức cộng lượng giác hoá ra chỉ là phép nhân hai ma trận quay. Và quay góc $-\alpha$ thì hoàn tác phép quay góc $\alpha$: $R_{-\alpha} = R_\alpha^{-1}$.
 
-## Hợp của hai ánh xạ
+**Câu hỏi:** Phép hợp và phép nghịch đảo các ánh xạ tuyến tính liên hệ như thế nào với tích và nghịch đảo ma trận, và khi nào hai không gian vectơ tuy khác hình thức ($P_3$, $M_{2 \times 2}$, $\mathbb{R}^4$) nhưng thực chất "giống hệt nhau" về mặt cấu trúc đại số?
+
+## 2. Trực giác và Khám phá
+
+Khi ghép hai ánh xạ tuyến tính $T : U \to V$ rồi $S : V \to W$, ta đi qua hai bước liên tiếp: $u \mapsto T(u) \mapsto S(T(u))$. Ở mức độ toạ độ, mỗi bước là một phép nhân ma trận, nên thực hiện liên tiếp hai bước chính là nhân hai ma trận với nhau (phép làm trước đặt bên phải). Vì vậy phép nhân ma trận có tính kết hợp tự nhiên: ghép ba ánh xạ không phụ thuộc vào việc nhóm hai bước đầu hay hai bước cuối.
+
+Nếu một phép biến đổi $T$ có thể "hoàn tác" hoàn toàn mà không mất thông tin (như phép quay, phép lật), thì quá trình đi ngược lại $T^{-1}$ cũng là một ánh xạ tuyến tính và tương ứng với ma trận nghịch đảo $A^{-1}$. Ngược lại, nếu $\det A = 0$, một phần không gian bị ép về $0$ nên không thể khôi phục được. Hãy kéo thanh trượt $t$ trong minh hoạ dưới đây để quan sát ma trận nghịch đảo đưa lưới biến dạng trở về ban đầu:
+
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=inverse" title="Minh hoạ: ánh xạ ngược" description="Kéo t để A⁻¹ đưa lưới về chỗ cũ; với det A = 0 thì không có ánh xạ ngược." height="660px" %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1.** Nếu $T : U \to V$ và $S : V \to W$ tuyến tính thì $S \circ T$ tuyến tính, và với các cơ sở $B, C, D$ của $U, V, W$:
+**Định lý 1 (Hợp của hai ánh xạ).** Nếu $T : U \to V$ và $S : V \to W$ tuyến tính thì $S \circ T$ tuyến tính, và với các cơ sở $B, C, D$ của $U, V, W$:
 
 $$
 [S \circ T]_{D \leftarrow B} = [S]_{D \leftarrow C}\, [T]_{C \leftarrow B} .
@@ -47,10 +57,8 @@ $$
 
 Đây là lý do phép nhân ma trận được định nghĩa như ở Bài 3.1: nó mã hoá phép hợp ánh xạ. Tính kết hợp $(AB)C = A(BC)$ cũng là hiển nhiên khi nhìn bằng hợp ánh xạ.
 
-## Ánh xạ khả nghịch và đẳng cấu
-
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1.** Ánh xạ tuyến tính $T : V \to W$ là *khả nghịch* nếu có ánh xạ $T^{-1} : W \to V$ với $T^{-1} \circ T = \operatorname{id}_V$ và $T \circ T^{-1} = \operatorname{id}_W$. Một ánh xạ tuyến tính khả nghịch gọi là một *đẳng cấu*. Nếu có đẳng cấu từ $V$ sang $W$, ta nói $V$ và $W$ *đẳng cấu*, viết $V \cong W$.
+**Định nghĩa 1 (Ánh xạ khả nghịch và đẳng cấu).** Ánh xạ tuyến tính $T : V \to W$ là *khả nghịch* nếu có ánh xạ $T^{-1} : W \to V$ với $T^{-1} \circ T = \operatorname{id}_V$ và $T \circ T^{-1} = \operatorname{id}_W$. Một ánh xạ tuyến tính khả nghịch gọi là một *đẳng cấu*. Nếu có đẳng cấu từ $V$ sang $W$, ta nói $V$ và $W$ *đẳng cấu*, viết $V \cong W$.
 </div>
 
 <div class="textbook-theorem" markdown="1">
@@ -74,7 +82,7 @@ $$
 
 Ý nghĩa: về mặt đại số tuyến tính, $P_3$, $M_{2 \times 2}$ và $\mathbb{R}^4$ là "cùng một không gian" với ba cách đặt tên khác nhau. Mọi câu hỏi về độc lập, span, cơ sở trên $P_3$ có thể giải bằng ma trận trong $\mathbb{R}^4$, như ta đã làm ở Bài 5.6 và 5.7.
 
-## Ví dụ
+## 4. Ví dụ minh họa và Tính toán
 
 <div class="textbook-example" markdown="1">
 **Ví dụ 1.** $T(x, y) = (x + y,\ x - y)$, ma trận $A = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$, $\det A = -2 \ne 0$. Nghịch đảo $A^{-1} = \tfrac12 \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$, tức $T^{-1}(u, v) = \big(\tfrac{u + v}{2}, \tfrac{u - v}{2}\big)$. Kiểm tra: $T^{-1}(T(3, 1)) = T^{-1}(4, 2) = (3, 1)$.
@@ -88,15 +96,63 @@ $$
 **Ví dụ 3 (không khả nghịch).** Phép chiếu $P(x, y) = (x, 0)$ không khả nghịch: $\det = 0$, và về hình học, ta không thể biết một điểm trên trục $x$ đến từ điểm nào trên đường thẳng đứng đi qua nó. Hợp $P \circ P = P$: chiếu hai lần cũng như chiếu một lần.
 </div>
 
-## Ứng dụng: thao tác hoàn tác (undo) và mã hoá
+## 5. Ứng dụng
 
 Trong phần mềm chỉnh ảnh, các phép quay, lật, co giãn đều là đẳng cấu, nên có thể hoàn tác chính xác bằng ma trận nghịch đảo. Phép "làm phẳng" ảnh về một đường (phép chiếu) thì không: thông tin đã mất ở hạt nhân. Trong mật mã Hill (Bài 3.3, 4.3), khoá $K$ phải là một đẳng cấu trên $(\mathbb{Z}_{26})^n$ để người nhận giải mã được; khoá có $\det K$ không khả nghịch modulo 26 sẽ biến hai bản rõ khác nhau thành cùng một bản mã.
 
-## Minh hoạ
+## 6. Bài tập và mở rộng
 
-{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=inverse" title="Minh hoạ: ánh xạ ngược" description="Kéo t để A⁻¹ đưa lưới về chỗ cũ; với det A = 0 thì không có ánh xạ ngược." height="660px" %}
+**Bậc 1 — Nhận biết & Tính toán trực tiếp**
 
-## Bài tập
+1. Cho $T(x, y) = (x - 2y, 3x + y)$ và $S(x, y) = (2x, x - y)$. Tìm ma trận của $S \circ T$ và kiểm tra bằng cách tính trực tiếp $S(T(x, y))$.
+2. Kiểm tra ánh xạ $T : \mathbb{R}^2 \to \mathbb{R}^2$ cho bởi $T(x, y) = (5x - 2y, -2x + y)$ có khả nghịch không và viết công thức $T^{-1}(u, v)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+1. $[S \circ T] = \begin{bmatrix} 2 & 0 \\ 1 & -1 \end{bmatrix} \begin{bmatrix} 1 & -2 \\ 3 & 1 \end{bmatrix} = \begin{bmatrix} 2 & -4 \\ -2 & -3 \end{bmatrix}$. Trực tiếp: $S(x - 2y, 3x + y) = (2x - 4y, -2x - 3y)$.
+2. $\det A = 5 - 4 = 1 \ne 0$, nên khả nghịch; $A^{-1} = \begin{bmatrix} 1 & 2 \\ 2 & 5 \end{bmatrix}$, vậy $T^{-1}(u, v) = (u + 2v, 2u + 5v)$.
+
+</details>
+
+**Bậc 2 — Hiểu bản chất & Giải thích**
+
+3. Không gian các ma trận đối xứng cỡ $2 \times 2$ và không gian đa thức $P_2$ có đẳng cấu với nhau không? Giải thích vì sao, đồng thời chỉ ra một đẳng cấu tường minh nếu có.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Có, vì cả hai đều có số chiều $3$. Một đẳng cấu tường minh là $T\begin{pmatrix} a & b \\ b & c \end{pmatrix} = a + bx + cx^2$.
+
+</details>
+
+**Bậc 3 — Vận dụng & Kết nối**
+
+4. Cho $T : P_1 \to \mathbb{R}^2$ xác định bởi $T(p) = (p(0) + p(1),\; p(1) - p(0))$. Chứng minh $T$ là một đẳng cấu và tìm $T^{-1}(6, 2)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Với $p(x) = a + bx$, $T(p) = (2a + b,\ b)$. Ma trận theo cơ sở $\{1, x\}$ và cơ sở chuẩn là $\begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}$ có $\det = 2 \ne 0$, nên $T$ là đẳng cấu. Giải $(2a + b, b) = (6, 2)$ cho $b = 2, a = 2$, tức $T^{-1}(6, 2) = 2 + 2x$.
+
+</details>
+
+**Bậc 4 — Chứng minh & Phân tích**
+
+5. Cho $T : V \to W$ và $S : W \to U$ là hai đẳng cấu giữa các không gian vectơ. Chứng minh $S \circ T : V \to U$ cũng là một đẳng cấu và $(S \circ T)^{-1} = T^{-1} \circ S^{-1}$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+$S \circ T$ tuyến tính theo Định lý 1. Kiểm tra trực tiếp: $(T^{-1} \circ S^{-1}) \circ (S \circ T) = T^{-1} \circ (S^{-1} \circ S) \circ T = T^{-1} \circ \operatorname{id}_W \circ T = \operatorname{id}_V$, và tương tự $(S \circ T) \circ (T^{-1} \circ S^{-1}) = \operatorname{id}_U$.
+
+</details>
+
+**Bậc 5 — Thử thách & Mở rộng**
+
+6. Trên không gian vô hạn chiều $P$ (tất cả các đa thức mọi bậc), xét toán tử dịch chuyển phải $R(p)(x) = x\,p(x)$ và toán tử chia $L(a_0 + a_1 x + \dots + a_n x^n) = a_1 + a_2 x + \dots + a_n x^{n-1}$. Kiểm tra $L \circ R = \operatorname{id}_P$ nhưng $R \circ L \ne \operatorname{id}_P$. Vì sao điều này không mâu thuẫn với Bài tập 5 bên dưới?
+
+**Luyện tập thêm.**
 
 **Bài tập 1 (cơ bản).** Cho $T(x, y) = (2x + y,\ x + y)$. Tìm $T^{-1}$.
 

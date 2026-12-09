@@ -20,14 +20,34 @@ excerpt: "Ma trận đối xứng xác định dương khi xᵀAx > 0 với mọ
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
-Hàm $f(x, y) = 2x^2 - 2xy + 2y^2$ có điểm dừng tại $(0, 0)$. Đó là cực tiểu, cực đại hay điểm yên ngựa? Với một biến, ta xét dấu của $f''$. Với nhiều biến, câu hỏi trở thành: dạng toàn phương $x^TAx$ có **luôn dương** khi $x \neq 0$ không? Ở đây $A = \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}$.
+Hàm $f(x, y) = 2x^2 - 2xy + 2y^2$ có điểm dừng tại $(0, 0)$ (vì $\nabla f(0, 0) = (0, 0)$). Điểm dừng đó là cực tiểu, cực đại hay điểm yên ngựa? Với hàm một biến, ta chỉ cần nhìn dấu của đạo hàm bậc hai $f''(0)$. Với hàm nhiều biến, giá trị của hàm quanh $(0, 0)$ được quyết định bởi dạng toàn phương $q(x) = x^T A x$ với $A = \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}$.
 
-## Định nghĩa
+**Câu hỏi:** Điều kiện đại số nào trên ma trận đối xứng $A$ bảo đảm $x^T A x$ luôn dương theo mọi hướng $x \neq 0$, và làm sao kiểm tra nhanh điều kiện đó mà không cần thử vô hạn vectơ $x$?
+
+Nếu nhìn theo hệ trục chính (Bài 10-03), $x^T A x = \sum \lambda_i y_i^2$. Dạng tổng bình phương có trọng số này cho thấy dấu của $q(x)$ hoàn toàn nằm ở dấu các trị riêng của $A$.
+
+## 2. Trực giác và Khám phá
+
+### Cái bát, cái yên ngựa và cái máng
+
+Hình dạng đồ thị $z = x^T A x$ với $n = 2$ phản ánh trực tiếp tính xác định dấu của $A$:
+
+- **Cái bát hướng lên (xác định dương):** đi theo bất kỳ hướng nào rời khỏi gốc $(0, 0)$, độ cao $z$ đều tăng chặt ($x^T A x > 0$). Cả hai trục chính đều cong lên ($\lambda_1, \lambda_2 > 0$).
+- **Cái máng nằm ngang (nửa xác định dương):** độ cao không bao giờ âm ($x^T A x \ge 0$), nhưng có một hướng phẳng hoàn toàn dọc theo đáy máng ($\lambda_2 = 0$).
+- **Cái yên ngựa (không xác định):** đi theo một hướng thì leo dốc ($\lambda_1 > 0$), đi theo hướng vuông góc lại tụt dốc ($\lambda_2 < 0$).
+
+Nhờ Định lý trục chính, ta không cần kiểm tra $x^T A x$ trên mọi hướng—chỉ cần kiểm tra dấu của các trị riêng, hoặc với $2 \times 2$ chỉ cần nhìn $a_{11}$ và $\det A$.
+
+### Tương tác: Phân loại dạng toàn phương
+
+{% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=def&preset=saddle" title="Minh hoạ: Phân loại dạng toàn phương" description="Bát, yên ngựa hay máng: xem dấu của trị riêng và mặt 3D" height="900px" %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa.** Ma trận đối xứng $A$ (hoặc dạng toàn phương $q(x) = x^TAx$) là
+**Định nghĩa 1 (Tính xác định dấu).** Ma trận đối xứng $A$ (hoặc dạng toàn phương $q(x) = x^TAx$) là
 
 - **xác định dương** nếu $x^TAx > 0$ với mọi $x \neq 0$;
 - **nửa xác định dương** nếu $x^TAx \ge 0$ với mọi $x$;
@@ -35,30 +55,20 @@ Hàm $f(x, y) = 2x^2 - 2xy + 2y^2$ có điểm dừng tại $(0, 0)$. Đó là c
 - **không xác định** nếu $x^TAx$ nhận cả giá trị dương lẫn âm.
 </div>
 
-## Kiểm tra bằng trị riêng
-
 <div class="textbook-theorem" markdown="1">
-**Định lý 1.** Ma trận đối xứng $A$ xác định dương khi và chỉ khi mọi trị riêng của $A$ dương; nửa xác định dương khi và chỉ khi mọi trị riêng không âm; không xác định khi và chỉ khi có trị riêng dương và trị riêng âm.
+**Định lý 1 (Kiểm tra bằng trị riêng).** Ma trận đối xứng $A$ xác định dương khi và chỉ khi mọi trị riêng của $A$ dương; nửa xác định dương khi và chỉ khi mọi trị riêng không âm; không xác định khi và chỉ khi có trị riêng dương và trị riêng âm.
 </div>
 
 <div class="textbook-proof" markdown="1">
 **Chứng minh.** Theo định lý trục chính (Bài 10-03), với $y = Q^Tx$: $x^TAx = \sum\lambda_iy_i^2$, và $x \neq 0 \iff y \neq 0$. Nếu mọi $\lambda_i > 0$ thì tổng dương khi $y \neq 0$. Ngược lại, chọn $x = q_i$ (tức $y = e_i$) được $q_i^TAq_i = \lambda_i$, nên $A$ xác định dương buộc $\lambda_i > 0$. Các trường hợp còn lại tương tự.
 </div>
 
-<div class="textbook-example" markdown="1">
-**Ví dụ 1 (ví dụ mở đầu).** $A = \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}$ có trị riêng $1$ và $3$: xác định dương, nên $(0, 0)$ là cực tiểu chặt của $f$. Cách khác, bằng phương pháp bù bình phương: $2x^2 - 2xy + 2y^2 = 2\big(x - \tfrac{y}{2}\big)^2 + \tfrac32y^2 > 0$ khi $(x, y) \neq 0$.
-</div>
-
-<div class="textbook-example" markdown="1">
-**Ví dụ 2.** $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$ có trị riêng $3$ và $-1$: không xác định (chẳng hạn $q(1, -1) = -2 < 0 < q(1, 1) = 6$). $\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ có trị riêng $2$ và $0$: nửa xác định dương, vì $q = (x + y)^2 \ge 0$ nhưng $q(1, -1) = 0$.
-</div>
-
 Với ma trận $2 \times 2$, dùng $\operatorname{tr} A = \lambda_1 + \lambda_2$ và $\det A = \lambda_1\lambda_2$: $A$ xác định dương khi và chỉ khi $\det A > 0$ và $a_{11} > 0$ (hai điều kiện này buộc cả hai trị riêng cùng dấu và tổng dương, vì $\operatorname{tr}A > 0$ khi $a_{11} > 0$ và $a_{11}a_{22} > b^2 \ge 0$).
 
-## Ma trận Gram $A^TA$
+Một họ ma trận xác định dương (hoặc nửa xác định dương) quan trọng nhất trong đại số tuyến tính là ma trận Gram $A^TA$:
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 2.** Với mọi ma trận $A$ cỡ $m \times n$, $A^TA$ là nửa xác định dương. Nó xác định dương khi và chỉ khi các cột của $A$ độc lập tuyến tính.
+**Định lý 2 (Ma trận Gram $A^TA$).** Với mọi ma trận $A$ cỡ $m \times n$, $A^TA$ là nửa xác định dương. Nó xác định dương khi và chỉ khi các cột của $A$ độc lập tuyến tính.
 </div>
 
 <div class="textbook-proof" markdown="1">
@@ -67,21 +77,96 @@ Với ma trận $2 \times 2$, dùng $\operatorname{tr} A = \lambda_1 + \lambda_2
 
 Định lý này giải thích tại sao phương trình chuẩn $A^TA\hat x = A^Tb$ (Bài 08-02) có nghiệm duy nhất khi các cột của $A$ độc lập: $A^TA$ xác định dương nên khả nghịch. Ngược lại, mọi ma trận xác định dương đều có dạng $R^TR$ (Bài 10-05, phân rã Cholesky).
 
-## Ứng dụng: kiểm tra cực trị bằng Hessian
+## 4. Ví dụ minh họa và Tính toán
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 1 (ví dụ mở đầu).** Xét $A = \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}$. Ma trận có $\operatorname{tr} A = 4$ và $\det A = 3$, nên trị riêng là $1$ và $3$: đều dương, do đó $A$ xác định dương và $(0, 0)$ là cực tiểu chặt của $f$.
+
+Cách khác, bằng phương pháp bù bình phương:
+
+$$
+2x^2 - 2xy + 2y^2 = 2\left(x - \frac{y}{2}\right)^2 + \frac{3}{2}y^2 > 0 \quad \text{khi } (x, y) \neq (0, 0).
+$$
+</div>
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 2 (Không xác định và nửa xác định dương).**
+
+- Ma trận $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$ có trị riêng $3$ và $-1$: **không xác định**, chẳng hạn $q(1, -1) = -2 < 0 < q(1, 1) = 6$.
+- Ma trận $\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ có trị riêng $2$ và $0$: **nửa xác định dương**, vì $q(x, y) = (x + y)^2 \ge 0$ với mọi $(x, y)$ nhưng $q(1, -1) = 0$.
+</div>
+
+## 5. Ứng dụng
 
 Tại điểm dừng $x^\ast$ ($\nabla f(x^\ast) = 0$) của hàm trơn $f$, gọi $H$ là ma trận Hessian:
 
 - $H$ xác định dương $\Rightarrow$ cực tiểu chặt; $H$ xác định âm $\Rightarrow$ cực đại chặt;
 - $H$ không xác định $\Rightarrow$ điểm yên ngựa;
-- $H$ chỉ nửa xác định: chưa kết luận được.
+- $H$ chỉ nửa xác định: chưa kết luận được từ bậc hai.
 
-Trong tối ưu, một hàm có Hessian xác định dương ở mọi nơi là **lồi chặt**, và có tối đa một cực tiểu; đây là nền tảng của khoá Tối ưu (Chương 02–03). Trong xác suất, ma trận hiệp phương sai $\operatorname{Cov}(X) = \mathbb{E}[(X - \mu)(X - \mu)^T]$ luôn nửa xác định dương, vì $v^T\operatorname{Cov}(X)v = \operatorname{Var}(v^TX) \ge 0$.
+Trong tối ưu hoá, một hàm có Hessian xác định dương ở mọi nơi là **lồi chặt**, và có tối đa một cực tiểu toàn cục; đây là nền tảng của khoá Tối ưu. Trong xác suất thống kê, ma trận hiệp phương sai $\operatorname{Cov}(X) = \mathbb{E}[(X - \mu)(X - \mu)^T]$ luôn nửa xác định dương, vì với mọi vectơ $v$,
 
-## Minh hoạ
+$$
+v^T\operatorname{Cov}(X)v = \operatorname{Var}(v^TX) \ge 0.
+$$
 
-{% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=def&preset=saddle" title="Minh hoạ: Phân loại dạng toàn phương" description="Bát, yên ngựa hay máng: xem dấu của trị riêng và mặt 3D" height="900px" %}
+## 6. Bài tập và mở rộng
 
-## Bài tập
+### Bậc 1: Tính toán cơ bản
+
+1. Phân loại ma trận $A = \begin{bmatrix} 4 & 2 \\ 2 & 3 \end{bmatrix}$ (xác định dương, nửa xác định dương, hay không xác định) bằng cả tiêu chuẩn $2 \times 2$ ($a_{11}, \det A$) và phương pháp bù bình phương.
+2. Cho $B = \begin{bmatrix} 1 & -1 \\ 2 & 0 \\ 0 & 2 \end{bmatrix}$. Tính $A = B^T B$ và kiểm tra $A$ có xác định dương không.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 1)</summary>
+
+1. $a_{11} = 4 > 0$ và $\det A = 12 - 4 = 8 > 0$, nên $A$ **xác định dương**. Bù bình phương: $q(x, y) = 4x^2 + 4xy + 3y^2 = 4(x + \tfrac{1}{2}y)^2 + 2y^2 > 0$ với mọi $(x, y) \neq (0, 0)$.
+2. $A = B^T B = \begin{bmatrix} 5 & -1 \\ -1 & 5 \end{bmatrix}$. Vì hai cột của $B$ độc lập tuyến tính ($\operatorname{rank} B = 2$), theo Định lý 2 thì $A$ xác định dương (kiểm tra lại: $a_{11} = 5 > 0$, $\det A = 24 > 0$).
+
+</details>
+
+### Bậc 2: Hiểu khái niệm
+
+3. Nếu mọi phần tử của một ma trận đối xứng $A$ đều dương ($a_{ij} > 0$), liệu $A$ có nhất thiết xác định dương không? Cho ví dụ minh hoạ.
+4. Một ma trận đối xứng $A$ cỡ $3 \times 3$ có $\det A > 0$. Điều này có đủ để kết luận $A$ xác định dương không?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 2)</summary>
+
+3. Không! Chẳng hạn $A = \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$ có mọi phần tử đều dương, nhưng $\det A = -3 < 0$ nên có trị riêng $-1 < 0$ (không xác định).
+4. Không đủ: $\det A = \lambda_1 \lambda_2 \lambda_3 > 0$ vẫn xảy ra nếu có **hai trị riêng âm** và **một trị riêng dương** (ví dụ $\operatorname{diag}(2, -1, -1)$ có $\det = 2 > 0$ nhưng không xác định).
+
+</details>
+
+### Bậc 3: Phân tích và Chứng minh
+
+5. Chứng minh rằng nếu $A$ xác định dương và $M$ là ma trận $n \times k$ có các cột độc lập tuyến tính, thì ma trận $M^T A M$ cỡ $k \times k$ cũng xác định dương.
+6. Chứng minh rằng mọi ma trận đối xứng xác định dương $A$ đều có $\operatorname{tr}(A) > 0$ và $\det(A) > 0$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 3)</summary>
+
+5. Trước hết $(M^T A M)^T = M^T A^T M = M^T A M$, nên $M^T A M$ đối xứng. Với mọi $y \in \mathbb{R}^k \setminus \{0\}$, vì các cột của $M$ độc lập tuyến tính nên $My \neq 0$. Do $A$ xác định dương, $y^T(M^T A M)y = (My)^T A (My) > 0$. Vậy $M^T A M$ xác định dương.
+6. Theo Định lý 1, mọi trị riêng $\lambda_1, \dots, \lambda_n$ của $A$ đều thực dương ($\lambda_i > 0$). Do đó $\operatorname{tr}(A) = \sum_{i=1}^n \lambda_i > 0$ và $\det(A) = \prod_{i=1}^n \lambda_i > 0$.
+
+</details>
+
+### Bậc 4: So sánh và Tư duy phản biện
+
+7. Trong bài toán hồi quy tuyến tính có chính quy hoá (Ridge regression), ta thay phương trình chuẩn $X^T X \hat{\beta} = X^T y$ bằng $(X^T X + \lambda I)\hat{\beta} = X^T y$ với $\lambda > 0$. Hãy giải thích dưới góc độ tính xác định dương tại sao $X^T X$ có thể không khả nghịch (nhất là khi số đặc trưng $p > n$), trong khi $X^T X + \lambda I$ luôn xác định dương và khả nghịch.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 4)</summary>
+
+Theo Định lý 2, $X^T X$ luôn nửa xác định dương ($\lambda_i \ge 0$), nhưng khi các cột của $X$ phụ thuộc tuyến tính (ví dụ khi $p > n$), $X^T X$ có trị riêng bằng $0$ nên suy biến. Khi cộng thêm $\lambda I$ ($\lambda > 0$), với mọi $v \neq 0$ ta có $v^T(X^T X + \lambda I)v = \lVert Xv \rVert^2 + \lambda \lVert v \rVert^2 \ge \lambda \lVert v \rVert^2 > 0$ (mọi trị riêng đều dịch lên thành $\lambda_i + \lambda \ge \lambda > 0$). Vì vậy $X^T X + \lambda I$ luôn xác định dương và có nghịch đảo duy nhất.
+
+</details>
+
+### Bậc 5: Khám phá mở rộng
+
+8. Giả sử $A$ và $B$ là hai ma trận đối xứng xác định dương cỡ $n \times n$. Ta biết $A + B$ xác định dương, còn $AB$ không nhất thiết đối xứng. Vậy các trị riêng của tích $AB$ có còn luôn thực và dương không? Hãy thử chứng minh bằng cách xét ma trận đồng dạng $A^{1/2} B A^{1/2}$.
+
+**Luyện tập thêm.**
 
 **Bài tập 1.** Xét dấu dạng toàn phương $q = 2x^2 + 2xy + 2y^2$ bằng hai cách: trị riêng và bù bình phương.
 

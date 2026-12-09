@@ -15,16 +15,34 @@ excerpt: "Ma trận thiết kế cho hồi quy nhiều biến, khớp đa thức
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
 - dựng ma trận thiết kế cho mọi mô hình *tuyến tính theo tham số*: đường thẳng, đa thức, hàm tuần hoàn, nhiều biến;
-- khớp mô hình bằng phương trình chuẩn và đọc phần dư;
+- khớp mô hình bằng phương trình chuẩn và đọc phần dư để phát hiện thành phần còn thiếu;
 - tính hệ số xác định $R^2$ và nhận ra hiện tượng quá khớp khi bậc đa thức quá cao.
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
-Dữ liệu doanh thu hàng tháng của một quán cà phê tăng dần nhưng cong lên; dữ liệu điện tiêu thụ trong ngày lên xuống theo chu kỳ 24 giờ. Đường thẳng không mô tả được những dữ liệu này. Nhưng $y = a + bt + ct^2$ hay $y = a + b\cos t + c\sin t$ đều *tuyến tính theo các tham số* $a, b, c$, dù chúng không tuyến tính theo $t$. Đó là tất cả những gì bình phương tối thiểu cần: mọi mô hình như vậy đưa về $A\hat{x} \approx b$ với một ma trận $A$ thích hợp.
+Dữ liệu doanh thu hàng tháng của một quán cà phê tăng dần nhưng cong lên; dữ liệu điện tiêu thụ trong ngày lên xuống theo chu kỳ 24 giờ. Đường thẳng không mô tả được những dữ liệu này. Nhưng $y = a + bt + ct^2$ hay $y = a + b\cos t + c\sin t$ đều *tuyến tính theo các tham số* $a, b, c$, dù chúng không tuyến tính theo $t$.
 
-## Ma trận thiết kế
+**Câu hỏi:** Làm thế nào dùng đúng bộ máy đại số tuyến tính $A\hat{x} \approx y$ để khớp đường cong (đa thức, hàm lượng giác, hàm mũ) hoặc dữ liệu nhiều biến, và làm sao biết khi nào mô hình khớp vừa đủ tốt mà không bị quá khớp?
+
+## 2. Trực giác và Khám phá
+
+Bình phương tối thiểu chỉ cần một điều: mô hình phải **tuyến tính theo các tham số** $x_1, \dots, x_n$ cần tìm, còn các hàm cơ sở $f_1(t), \dots, f_n(t)$ có thể là bất kỳ hàm phi tuyến nào của biến đầu vào $t$ (như $t^2$, $\cos t$, $\sin t$, $\ln t$). Khi thay từng điểm dữ liệu $t_i$ vào, mỗi hàm cơ sở $f_j$ trở thành một cột số cố định trong **ma trận thiết kế** $A$.
+
+Một số mô hình thường gặp:
+- đường thẳng $y = x_1 + x_2 t$: cột $1$ và cột $t_i$;
+- đa thức bậc $d$: cột $1, t_i, t_i^2, \dots, t_i^d$ (ma trận Vandermonde);
+- hàm tuần hoàn: cột $1, \cos t_i, \sin t_i, \cos 2t_i, \dots$;
+- hồi quy nhiều biến $y = x_0 + x_1 u + x_2 v$: cột $1$, $u_i$, $v_i$, với $u, v$ là hai đặc trưng đo được.
+
+Mô hình $y = ae^{bt}$ không tuyến tính theo $b$, nhưng lấy logarit được $\ln y = \ln a + bt$, tuyến tính theo $\ln a$ và $b$.
+
+Sau khi khớp, **đọc phần dư** cho biết mô hình đã nắm được gì và bỏ sót gì: nếu phần dư trông ngẫu nhiên, không có quy luật, mô hình phù hợp; nếu phần dư có dạng cong hoặc tuần hoàn, mô hình đang thiếu một hàm cơ sở. Tuy nhiên, nếu cứ tăng bậc đa thức lên mãi ($d = m - 1$ với $m$ điểm phân biệt), đa thức đi qua mọi điểm với phần dư $0$ và $R^2 = 1$, nhưng dao động dữ dội giữa các điểm và dự báo rất tệ cho dữ liệu mới — đó là **quá khớp** (overfitting).
+
+{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=fit&deg=2" title="Minh hoạ: hồi quy tuyến tính và khớp đa thức" description="Đổi bậc đa thức để thấy sai số giảm và hiện tượng quá khớp." height="640px" %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 1 (Mô hình tuyến tính, ma trận thiết kế).** Một *mô hình tuyến tính* (theo tham số) có dạng
@@ -33,55 +51,109 @@ $$
 y = x_1 f_1(t) + x_2 f_2(t) + \dots + x_n f_n(t),
 $$
 
-với các hàm cơ sở $f_1, \dots, f_n$ cho trước và các tham số $x_1, \dots, x_n$ cần tìm. Với dữ liệu $(t_1, y_1), \dots, (t_m, y_m)$, *ma trận thiết kế* là ma trận $m \times n$ có phần tử $a_{ij} = f_j(t_i)$. Việc khớp mô hình là giải bài toán bình phương tối thiểu $Ax \approx y$.
+với các hàm cơ sở $f_1, \dots, f_n$ cho trước và các tham số $x_1, \dots, x_n$ cần tìm. Với dữ liệu $(t_1, y_1), \dots, (t_m, y_m)$, *ma trận thiết kế* là ma trận $A$ cỡ $m \times n$ có phần tử $a_{ij} = f_j(t_i)$. Việc khớp mô hình là giải bài toán bình phương tối thiểu $Ax \approx y$.
 </div>
-
-Một số mô hình thường gặp:
-
-- đường thẳng $y = x_1 + x_2 t$: cột $1$ và cột $t_i$;
-- đa thức bậc $d$: cột $1, t_i, t_i^2, \dots, t_i^d$ (ma trận Vandermonde);
-- hàm tuần hoàn: cột $1, \cos t_i, \sin t_i, \cos 2t_i, \dots$;
-- hồi quy nhiều biến $y = x_0 + x_1 u + x_2 v$: cột $1$, $u_i$, $v_i$, với $u$, $v$ là hai đặc trưng đo được.
-
-Mô hình $y = ae^{bt}$ không tuyến tính theo $b$, nhưng lấy logarit được $\ln y = \ln a + bt$, tuyến tính theo $\ln a$ và $b$.
-
-<div class="textbook-example" markdown="1">
-**Ví dụ 1 (khớp parabol).** Khớp $y = x_1 + x_2 t + x_3 t^2$ vào các điểm $(-1, 3)$, $(0, 1)$, $(1, 2)$, $(2, 5)$.
-
-$$
-A = \begin{bmatrix} 1 & -1 & 1 \\ 1 & 0 & 0 \\ 1 & 1 & 1 \\ 1 & 2 & 4 \end{bmatrix}, \quad A^TA = \begin{bmatrix} 4 & 2 & 6 \\ 2 & 6 & 8 \\ 6 & 8 & 18 \end{bmatrix}, \quad A^Tb = \begin{bmatrix} 11 \\ 9 \\ 25 \end{bmatrix}.
-$$
-
-Giải được $\hat{x} = \left(\tfrac{23}{20}, -\tfrac{11}{20}, \tfrac{5}{4}\right)$, tức $y = 1{,}15 - 0{,}55t + 1{,}25t^2$. Phần dư $r = \left(\tfrac{1}{20}, -\tfrac{3}{20}, \tfrac{3}{20}, -\tfrac{1}{20}\right)$, tổng bình phương $\tfrac{1}{20} = 0{,}05$: parabol đi rất sát cả bốn điểm.
-</div>
-
-## Đọc phần dư và hệ số $R^2$
-
-Phần dư cho biết mô hình đã nắm được gì và bỏ sót gì. Nếu phần dư trông ngẫu nhiên, không có quy luật, mô hình phù hợp. Nếu phần dư có dạng cong hoặc tuần hoàn, mô hình thiếu một hàm cơ sở.
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 2 (Hệ số xác định).** Với mô hình có hệ số tự do, đặt $\bar{y}$ là trung bình của $y_i$. *Hệ số xác định* là
+**Định nghĩa 2 (Hệ số xác định $R^2$).** Với mô hình có hệ số tự do, đặt $\bar{y}$ là trung bình cộng của các $y_i$. *Hệ số xác định* là
 
 $$
 R^2 = 1 - \frac{\lVert y - A\hat{x} \rVert^2}{\lVert y - \bar{y}\mathbf{1} \rVert^2}.
 $$
 </div>
 
-Mẫu số là sai số khi chỉ khớp hằng số $\bar{y}$ (Bài tập 2, Bài 08-01). Vậy $R^2$ đo tỷ lệ "biến thiên của $y$" mà mô hình giải thích được: $R^2 = 1$ là khớp hoàn hảo, $R^2 = 0$ là không hơn gì giá trị trung bình. Với Ví dụ 1 Bài 08-02: $\lVert y - \bar{y}\mathbf{1} \rVert^2 = 2{,}6^2 + 0{,}6^2 + 0{,}4^2 + 0{,}4^2 + 2{,}4^2 = 13{,}2$ và $\lVert r \rVert^2 = 1{,}1$, nên $R^2 = 1 - 1{,}1/13{,}2 \approx 0{,}917$.
+Mẫu số là tổng bình phương sai lệch khi chỉ khớp hằng số $\bar{y}$ (Bài tập 2, Bài 08-01). Vậy $R^2$ đo tỷ lệ "biến thiên của $y$" mà mô hình giải thích được: $R^2 = 1$ là khớp hoàn hảo, $R^2 = 0$ là không tốt hơn việc dự báo bằng giá trị trung bình.
 
-## Quá khớp
+<div class="textbook-theorem" markdown="1">
+**Định lý 1 (Tính đơn điệu của sai số và $R^2$ khi thêm biến).** Nếu thêm một cột mới $f_{n+1}(t)$ vào ma trận thiết kế $A$ để tạo thành ma trận mở rộng $\tilde{A} = [A \;\; f_{n+1}]$, thì sai số bình phương tối thiểu không bao giờ tăng ($\min \lVert \tilde{A}\tilde{x} - y \rVert^2 \le \min \lVert Ax - y \rVert^2$) và $R^2$ không bao giờ giảm.
+</div>
 
-Với $m$ điểm có các $t_i$ khác nhau, đa thức bậc $m - 1$ luôn đi qua mọi điểm (ma trận Vandermonde vuông khả nghịch): phần dư bằng $0$ và $R^2 = 1$. Nhưng đa thức như vậy thường dao động mạnh giữa các điểm và dự báo rất tệ cho dữ liệu mới. Đây là *quá khớp*: mô hình học cả nhiễu. Tăng số tham số luôn làm $R^2$ tăng (cột mới chỉ làm $\operatorname{Col} A$ lớn lên), nên $R^2$ cao chưa chắc là mô hình tốt. Cách kiểm tra thường dùng: giữ lại một phần dữ liệu không dùng để khớp, rồi đo sai số trên phần đó.
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Vì $\operatorname{Col} A \subseteq \operatorname{Col} \tilde{A}$, hình chiếu của $y$ lên không gian con lớn hơn $\operatorname{Col} \tilde{A}$ có khoảng cách đến $y$ nhỏ hơn hoặc bằng khoảng cách từ $y$ đến $\operatorname{Col} A$ (đặt hệ số của cột mới bằng $0$ luôn cho lại nghiệm cũ). Do đó $\lVert y - \tilde{A}\hat{\tilde{x}} \rVert^2 \le \lVert y - A\hat{x} \rVert^2$, kéo theo $R^2$ không giảm.
+</div>
 
-## Ứng dụng: định luật Hooke và hồi quy nhiều biến
+<div class="content-box insight-box textbook-block" markdown="1">
+**Cảnh báo thực hành:** Vì thêm tham số luôn làm $R^2$ tăng trên tập dữ liệu huấn luyện, $R^2$ cao chưa chắc là mô hình tốt. Cách kiểm tra chuẩn là *tách dữ liệu* (giữ lại một phần dữ liệu không dùng để khớp, rồi đo sai số dự báo trên phần đó).
+</div>
 
-Một kỹ sư đo độ giãn của lò xo dưới các khối lượng khác nhau, khớp đường thẳng và đọc hệ số góc để có độ cứng. Trong kinh tế, giá nhà được mô hình hoá bằng $y = x_0 + x_1 \cdot \text{diện tích} + x_2 \cdot \text{số phòng} + x_3 \cdot \text{khoảng cách đến trung tâm}$: ma trận thiết kế có bốn cột, mỗi căn nhà là một hàng. Mọi phần mềm thống kê (R, `statsmodels`, `scikit-learn`) giải đúng bài toán bình phương tối thiểu này, thường bằng QR (Bài 08-04).
+## 4. Ví dụ minh họa và Tính toán
 
-## Minh hoạ
+<div class="textbook-example" markdown="1">
+**Ví dụ 1 (Khớp parabol).** Khớp $y = x_1 + x_2 t + x_3 t^2$ vào các điểm $(-1, 3)$, $(0, 1)$, $(1, 2)$, $(2, 5)$. Ma trận thiết kế và phương trình chuẩn là
 
-{% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=fit&deg=2" title="Minh hoạ: hồi quy tuyến tính và khớp đa thức" description="Đổi bậc đa thức để thấy sai số giảm và hiện tượng quá khớp." height="640px" %}
+$$
+A = \begin{bmatrix} 1 & -1 & 1 \\ 1 & 0 & 0 \\ 1 & 1 & 1 \\ 1 & 2 & 4 \end{bmatrix}, \quad A^T A = \begin{bmatrix} 4 & 2 & 6 \\ 2 & 6 & 8 \\ 6 & 8 & 18 \end{bmatrix}, \quad A^T b = \begin{bmatrix} 11 \\ 9 \\ 25 \end{bmatrix}.
+$$
 
-## Bài tập
+Giải hệ được $\hat{x} = \left(\tfrac{23}{20}, -\tfrac{11}{20}, \tfrac{5}{4}\right)^T$, tức
+
+$$
+y = 1{,}15 - 0{,}55t + 1{,}25t^2.
+$$
+
+Phần dư là $r = \left(\tfrac{1}{20}, -\tfrac{3}{20}, \tfrac{3}{20}, -\tfrac{1}{20}\right)^T$, với tổng bình phương $\lVert r \rVert^2 = \tfrac{1}{20} = 0{,}05$: parabol đi rất sát cả bốn điểm. Với $\bar{y} = \tfrac{11}{4} = 2{,}75$, ta có $\lVert y - \bar{y}\mathbf{1} \rVert^2 = 0{,}25^2 + (-1{,}75)^2 + (-0{,}75)^2 + 2{,}25^2 = 8{,}75$, nên $R^2 = 1 - \tfrac{0{,}05}{8{,}75} \approx 0{,}994$.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 2 (Tính $R^2$ cho mô hình đường thẳng ở Bài 08-02).** Trong Ví dụ 1 của Bài 08-02, dữ liệu $y = (1, 3, 4, 4, 6)^T$ có trung bình $\bar{y} = 3{,}6$. Tổng bình phương sai lệch quanh trung bình là
+
+$$
+\lVert y - \bar{y}\mathbf{1} \rVert^2 = (-2{,}6)^2 + (-0{,}6)^2 + 0{,}4^2 + 0{,}4^2 + 2{,}4^2 = 13{,}2.
+$$
+
+Đường thẳng khớp $y = 1{,}4 + 1{,}1t$ có $\lVert r \rVert^2 = 1{,}1$. Vậy $R^2 = 1 - \dfrac{1{,}1}{13{,}2} \approx 0{,}917$: mô hình tuyến tính giải thích được $91{,}7\%$ biến thiên của $y$.
+</div>
+
+## 5. Ứng dụng
+
+- **Định luật Hooke trong vật lý:** Một kỹ sư đo độ giãn của lò xo dưới các khối lượng khác nhau, khớp đường thẳng $F = kx$ hoặc $F = F_0 + kx$ và đọc hệ số góc để xác định độ cứng $k$.
+- **Hồi quy nhiều biến trong kinh tế:** Giá nhà được mô hình hoá bằng $y = x_0 + x_1 \cdot \text{diện tích} + x_2 \cdot \text{số phòng} + x_3 \cdot \text{khoảng cách đến trung tâm}$. Ma trận thiết kế có bốn cột, mỗi căn nhà là một hàng. Mọi phần mềm thống kê (R, `statsmodels`, `scikit-learn`) giải đúng bài toán bình phương tối thiểu này, thường bằng phân rã QR (Bài 08-04).
+
+## 6. Bài tập và mở rộng
+
+**Tầng 1 (Kiểm tra khái niệm).** Mô hình nào sau đây *tuyến tính theo các tham số* $a, b, c$? (i) $y = a + b\ln t + c\sqrt{t}$; (ii) $y = a \sin(bt + c)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Mô hình (i) tuyến tính theo $a, b, c$ với các hàm cơ sở $1, \ln t, \sqrt{t}$. Mô hình (ii) **không** tuyến tính theo $b$ và $c$ vì chúng nằm bên trong hàm $\sin$.
+
+</details>
+
+**Tầng 2 (Tính toán cơ bản).** Viết ma trận thiết kế $A$ để khớp mô hình tuần hoàn $y = a + b\cos t + c\sin t$ tại bốn thời điểm $t = 0, \frac{\pi}{2}, \pi, \frac{3\pi}{2}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$$
+A = \begin{bmatrix} 1 & 1 & 0 \\ 1 & 0 & 1 \\ 1 & -1 & 0 \\ 1 & 0 & -1 \end{bmatrix}.
+$$
+
+</details>
+
+**Tầng 3 (Vận dụng).** Một mô hình khớp đường thẳng vào 4 điểm cho tổng bình phương phần dư $\lVert y - \hat{y} \rVert^2 = 2{,}4$. Biết $y = (2, 4, 6, 8)^T$, hãy tính hệ số xác định $R^2$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Trung bình $\bar{y} = 5$, nên $\lVert y - \bar{y}\mathbf{1} \rVert^2 = (-3)^2 + (-1)^2 + 1^2 + 3^2 = 20$. Do đó $R^2 = 1 - \frac{2{,}4}{20} = 0{,}88$.
+
+</details>
+
+**Tầng 4 (Chứng minh và Phân tích).** Chứng minh rằng với mô hình có hệ số tự do $\mathbf{1}$, ta có đẳng thức phân tích phương sai $\lVert y - \bar{y}\mathbf{1} \rVert^2 = \lVert \hat{y} - \bar{y}\mathbf{1} \rVert^2 + \lVert y - \hat{y} \rVert^2$, và suy ra $0 \le R^2 \le 1$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Viết $y - \bar{y}\mathbf{1} = (\hat{y} - \bar{y}\mathbf{1}) + (y - \hat{y})$. Vì $\mathbf{1} \in \operatorname{Col} A$ và $\hat{y} \in \operatorname{Col} A$, vectơ $\hat{y} - \bar{y}\mathbf{1}$ thuộc $\operatorname{Col} A$, còn phần dư $y - \hat{y} \perp \operatorname{Col} A$. Theo định lý Pythagore, $\lVert y - \bar{y}\mathbf{1} \rVert^2 = \lVert \hat{y} - \bar{y}\mathbf{1} \rVert^2 + \lVert y - \hat{y} \rVert^2$. Do cả hai số hạng không âm, $0 \le \lVert y - \hat{y} \rVert^2 \le \lVert y - \bar{y}\mathbf{1} \rVert^2$, suy ra $0 \le R^2 \le 1$.
+
+</details>
+
+**Tầng 5 (Mở rộng và Thách thức).** Để chống quá khớp mà vẫn giữ mô hình đủ linh hoạt, người ta dùng *chuẩn hoá chéo* (k-fold cross-validation) hoặc thêm tiêu chí *điều chỉnh* như $R^2_{\text{adj}} = 1 - \frac{\lVert r \rVert^2 / (m - n)}{\lVert y - \bar{y}\mathbf{1} \rVert^2 / (m - 1)}$. Giải thích vì sao $R^2_{\text{adj}}$ có thể *giảm* khi thêm một biến không hữu ích, khác với $R^2$ thông thường.
+
+---
+
+**Luyện tập thêm.**
 
 **Bài tập 1.** Viết ma trận thiết kế để khớp $y = a + bt + ct^2$ vào 5 điểm có $t = -2, -1, 0, 1, 2$.
 

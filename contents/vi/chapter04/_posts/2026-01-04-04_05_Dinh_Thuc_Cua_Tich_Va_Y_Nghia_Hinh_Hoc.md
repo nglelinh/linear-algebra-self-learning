@@ -21,11 +21,27 @@ excerpt: "det(AB) = det A · det B, det Aᵀ = det A, và định thức như h�
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
-Lấy $A = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}$ và $B = \begin{bmatrix} 1 & 3 \\ 0 & 2 \end{bmatrix}$. $\det A = 1$, $\det B = 2$. Phép $x \mapsto ABx$ là làm $B$ trước, rồi $A$. $B$ nhân mọi diện tích lên 2 lần, $A$ giữ nguyên diện tích, nên $AB$ phải nhân diện tích lên $2 \cdot 1 = 2$ lần. Tính trực tiếp: $AB = \begin{bmatrix} 2 & 8 \\ 1 & 5 \end{bmatrix}$, $\det(AB) = 10 - 8 = 2$. Không phải trùng hợp.
+Lấy $A = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}$ và $B = \begin{bmatrix} 1 & 3 \\ 0 & 2 \end{bmatrix}$. Ta có $\det A = 1$ và $\det B = 2$. Phép biến đổi hợp $x \mapsto ABx$ là thực hiện $B$ trước, rồi $A$. Về mặt hình học, $B$ nhân mọi diện tích lên $2$ lần, còn $A$ giữ nguyên diện tích, nên phép hợp $AB$ phải nhân diện tích lên $2 \cdot 1 = 2$ lần. Tính trực tiếp: $AB = \begin{bmatrix} 2 & 8 \\ 1 & 5 \end{bmatrix}$, cho $\det(AB) = 10 - 8 = 2$. Đây hoàn toàn không phải trùng hợp.
 
-## Định thức của tích
+**Câu hỏi:** Vì sao định thức của tích hai ma trận luôn bằng tích các định thức ($\det(AB) = \det A \cdot \det B$), điều này nói gì về ma trận nghịch đảo và chuyển vị, và công thức này giải thích thế nào cho hệ số co giãn diện tích (thể tích) của một hình cong bất kỳ?
+
+## 2. Trực giác và Khám phá
+
+Nếu xem định thức $\det A$ là **hệ số co giãn thể tích có dấu** của phép biến đổi tuyến tính $x \mapsto Ax$, mọi đẳng thức đại số của định thức trở nên hiển nhiên về mặt hình học:
+
+- **Ghép hai phép biến đổi liên tiếp ($AB$):** Áp dụng $B$ trước làm co giãn thể tích theo hệ số $\det B$, sau đó áp dụng $A$ làm co giãn tiếp theo hệ số $\det A$. Tổng hợp lại, thể tích được nhân với $\det A \cdot \det B$. Về dấu: hai lần lật hình (hai phép phản xạ) cho ra một phép giữ nguyên định hướng, khớp với $(-1) \cdot (-1) = +1$.
+- **Phép biến đổi ngược ($A^{-1}$):** Nếu $A$ phóng to diện tích lên $k$ lần, phép ngược $A^{-1}$ phải thu nhỏ lại $1/k$ lần để trả về hình ban đầu: $\det(A^{-1}) = 1 / \det A$.
+- **Phép biến đổi trên vùng cong:** Gần một điểm bất kỳ, mọi miền phẳng trơn có thể được xấp xỉ bằng lưới các ô vuông nhỏ $h \times h$; mỗi ô bị biến thành hình bình hành có diện tích $h^2 \lvert \det A \rvert$, nên diện tích toàn miền cũng nhân đúng $\lvert \det A \rvert$.
+
+Hãy ghép hai phép biến đổi $B$ rồi $A$ trong khung tương tác và xem phần hai phép biến đổi liên tiếp (từ 1:13) trong video ngắn dưới đây:
+
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=compose" title="Minh hoạ: định thức của tích" description="Ghép B rồi A: diện tích nhân det B rồi nhân det A, nên det(AB) = det A · det B." height="640px" %}
+
+{% include reel.html src="determinant-area.mp4" caption="Phần hai phép biến đổi liên tiếp, xem từ 1:13: làm B thì diện tích thành 2, làm tiếp A thì nhân thêm 1,5, nên det(AB) = det A · det B. Bản im lặng." %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-lemma" markdown="1">
 **Bổ đề 1.** Nếu $E$ là ma trận sơ cấp (Bài 3.4) thì $\det(EM) = \det E \cdot \det M$ với mọi $M$ cùng cấp.
@@ -36,11 +52,11 @@ Lấy $A = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}$ và $B = \begin{bmatrix
 </div>
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1.** Với $A, B$ vuông cùng cấp, $\det(AB) = \det A \cdot \det B$.
+**Định lý 1 (Định thức của tích).** Với $A, B$ vuông cùng cấp, $\det(AB) = \det A \cdot \det B$.
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Nếu $A$ không khả nghịch thì $AB$ cũng không khả nghịch (nếu $AB$ khả nghịch thì $A \cdot B(AB)^{-1} = I$, nên $A$ khả nghịch theo Định lý 3 Bài 3.3), nên cả hai vế bằng 0. Nếu $A$ khả nghịch thì $A = E_1 E_2 \cdots E_k$ là tích các ma trận sơ cấp: Gauss–Jordan cho $F_k \cdots F_1 A = I$ (Bài 3.3), nên $A = F_1^{-1} \cdots F_k^{-1}$, và nghịch đảo của ma trận sơ cấp lại là ma trận sơ cấp (Bài 3.4). Áp dụng Bổ đề 1 nhiều lần:
+**Chứng minh.** Nếu $A$ không khả nghịch thì $AB$ cũng không khả nghịch (nếu $AB$ khả nghịch thì $A \cdot B(AB)^{-1} = I$, nên $A$ khả nghịch theo Định lý 3 Bài 3.3), nên cả hai vế bằng $0$. Nếu $A$ khả nghịch thì $A = E_1 E_2 \cdots E_k$ là tích các ma trận sơ cấp: Gauss–Jordan cho $F_k \cdots F_1 A = I$ (Bài 3.3), nên $A = F_1^{-1} \cdots F_k^{-1}$, và nghịch đảo của ma trận sơ cấp lại là ma trận sơ cấp (Bài 3.4). Áp dụng Bổ đề 1 nhiều lần:
 
 $$
 \det(AB) = \det E_1 \det(E_2 \cdots E_k B) = \dots = \det E_1 \cdots \det E_k \det B,
@@ -58,14 +74,12 @@ và cũng theo cách đó $\det A = \det E_1 \cdots \det E_k$.
 </div>
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 2.** $\det A^T = \det A$. Do đó mọi tính chất theo hàng ở Bài 4.2 cũng đúng theo cột.
+**Định lý 2 (Định thức của chuyển vị).** $\det A^T = \det A$. Do đó mọi tính chất theo hàng ở Bài 4.2 cũng đúng theo cột.
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Nếu $A$ không khả nghịch thì $A^T$ cũng vậy, hai vế bằng 0. Nếu $A = E_1 \cdots E_k$ thì $A^T = E_k^T \cdots E_1^T$. Với từng loại ma trận sơ cấp: ma trận đổi chỗ và ma trận nhân hàng là đối xứng; ma trận cộng bội hàng là tam giác có đường chéo toàn 1, chuyển vị vẫn là tam giác với đường chéo toàn 1. Vậy $\det E^T = \det E$, và theo Định lý 1, $\det A^T = \det A$.
+**Chứng minh.** Nếu $A$ không khả nghịch thì $A^T$ cũng vậy, hai vế bằng $0$. Nếu $A = E_1 \cdots E_k$ thì $A^T = E_k^T \cdots E_1^T$. Với từng loại ma trận sơ cấp: ma trận đổi chỗ và ma trận nhân hàng là đối xứng; ma trận cộng bội hàng là tam giác có đường chéo toàn $1$, chuyển vị vẫn là tam giác với đường chéo toàn $1$. Vậy $\det E^T = \det E$, và theo Định lý 1, $\det A^T = \det A$.
 </div>
-
-## Ý nghĩa hình học
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 3 (Hệ số co giãn).** Với mọi hình $R$ trong $\mathbb{R}^2$ có diện tích, ảnh $A(R) = \{Ax : x \in R\}$ có diện tích $\lvert \det A \rvert \cdot \operatorname{dt}(R)$. Tương tự với thể tích trong $\mathbb{R}^3$.
@@ -75,7 +89,7 @@ và cũng theo cách đó $\det A = \det E_1 \cdots \det E_k$.
 **Chứng minh (phác thảo).** Với hình vuông cạnh $h$ đặt tại điểm $p$, ảnh là hình bình hành dựng trên $hAe_1, hAe_2$ (tịnh tiến theo $Ap$), có diện tích $h^2 \lvert \det A \rvert$ theo Bài 4.1. Phủ $R$ bằng lưới ô vuông nhỏ, ảnh của lưới phủ $A(R)$, và cho $h \to 0$. Định nghĩa chặt chẽ của diện tích thuộc về Giải tích (tích phân bội).
 </div>
 
-Bây giờ Định lý 1 có nghĩa rõ ràng: co giãn hai lần liên tiếp thì hệ số nhân với nhau. Định lý về $\det A^{-1}$ nói: phép ngược phải "trả lại" diện tích. Dấu cũng nhân với nhau: hai lần lật (hai phép phản xạ) cho một phép giữ định hướng, đúng như quay là tích của hai phản xạ.
+## 4. Ví dụ minh họa và Tính toán
 
 <div class="textbook-example" markdown="1">
 **Ví dụ 1 (diện tích elip).** Elip $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} \le 1$ là ảnh của hình tròn đơn vị qua $D = \begin{bmatrix} a & 0 \\ 0 & b \end{bmatrix}$: nếu $u^2 + v^2 \le 1$ thì $(x, y) = (au, bv)$ thuộc elip. Theo Định lý 3, diện tích elip là $ab \cdot \pi$.
@@ -86,32 +100,93 @@ Bây giờ Định lý 1 có nghĩa rõ ràng: co giãn hai lần liên tiếp t
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 3 (lũy thừa).** Với $A = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}$ ở trên, $\det A^{10} = 1^{10} = 1$, không cần tính $A^{10}$. Phép biến đổi này kéo dài theo một hướng và nén theo hướng khác nhưng diện tích giữ nguyên, nên lặp bao nhiêu lần cũng vậy. Còn với $B$, $\det B^{10} = 2^{10} = 1024$.
+**Ví dụ 3 (lũy thừa).** Với $A = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}$ ở phần mở đầu, $\det A^{10} = 1^{10} = 1$, không cần tính $A^{10}$. Phép biến đổi này kéo dài theo một hướng và nén theo hướng khác nhưng diện tích giữ nguyên, nên lặp bao nhiêu lần cũng vậy. Còn với $B$, $\det B^{10} = 2^{10} = 1024$.
 </div>
 
-## Ứng dụng: định thức Jacobi và đổi biến tích phân
+## 5. Ứng dụng
 
-Một ánh xạ trơn $F : \mathbb{R}^2 \to \mathbb{R}^2$ gần một điểm thì giống phép biến đổi tuyến tính $x \mapsto J x$, với $J$ là ma trận Jacobi (ma trận các đạo hàm riêng). Theo Định lý 3, một ô nhỏ có diện tích $dA$ bị biến thành ô có diện tích xấp xỉ $\lvert \det J \rvert\, dA$. Đó là lý do có thừa số $\lvert \det J \rvert$ trong công thức đổi biến tích phân bội ở khoá Giải tích.
+- **Định thức Jacobi và đổi biến tích phân:** Một ánh xạ trơn $F : \mathbb{R}^2 \to \mathbb{R}^2$ gần một điểm thì giống phép biến đổi tuyến tính $x \mapsto J x$, với $J$ là ma trận Jacobi (ma trận các đạo hàm riêng). Theo Định lý 3, một ô nhỏ có diện tích $dA$ bị biến thành ô có diện tích xấp xỉ $\lvert \det J \rvert\, dA$. Đó là lý do có thừa số $\lvert \det J \rvert$ trong công thức đổi biến tích phân bội ở khoá Giải tích. Chẳng hạn với toạ độ cực $x = r\cos\theta$, $y = r\sin\theta$:
+  $$
+  \det J = \begin{vmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{vmatrix} = r,
+  $$
+  nên $dx\,dy = r\, dr\, d\theta$: một ô nhỏ $dr \times d\theta$ ở xa gốc thì to hơn ô gần gốc, tỉ lệ với $r$.
+- **Xác suất nhiều chiều:** Mật độ chuẩn nhiều chiều có thừa số chuẩn hoá $1/\sqrt{\det \Sigma}$, với $\Sigma$ là ma trận hiệp phương sai: $\sqrt{\det \Sigma}$ đo "thể tích" của đám mây dữ liệu (Chương 10).
 
-Với toạ độ cực $x = r\cos\theta$, $y = r\sin\theta$:
+## 6. Bài tập và mở rộng
 
-$$
-\det J = \begin{vmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{vmatrix} = r,
-$$
+### Tầng 1: Củng cố khái niệm
 
-nên $dx\,dy = r\, dr\, d\theta$: một ô nhỏ $dr \times d\theta$ ở xa gốc thì to hơn ô gần gốc, tỉ lệ với $r$.
+**Câu 1.** Cho $A, B$ là các ma trận vuông cấp $3$ với $\det A = 4$ và $\det B = -5$. Tính $\det(AB)$, $\det(A^T)$ và $\det(B^{-1})$.
 
-Trong xác suất, mật độ chuẩn nhiều chiều có thừa số $1/\sqrt{\det \Sigma}$, với $\Sigma$ là ma trận hiệp phương sai: $\sqrt{\det \Sigma}$ đo "thể tích" của đám mây dữ liệu (Chương 10).
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
 
-## Minh hoạ
+- $\det(AB) = 4 \cdot (-5) = -20$.
+- $\det(A^T) = \det A = 4$.
+- $\det(B^{-1}) = \frac{1}{\det B} = -\frac{1}{5}$.
 
-{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=compose" title="Minh hoạ: định thức của tích" description="Ghép B rồi A: diện tích nhân det B rồi nhân det A, nên det(AB) = det A · det B." height="640px" %}
+</details>
 
-### Video ngắn: Định thức là hệ số co giãn diện tích
+**Câu 2.** Nếu $A$ và $B$ là hai ma trận đồng dạng, tức $B = P^{-1} A P$ với $P$ khả nghịch, tại sao $\det B$ luôn bằng $\det A$?
 
-{% include reel.html src="determinant-area.mp4" caption="Phần hai phép biến đổi liên tiếp, xem từ 1:13: làm B thì diện tích thành 2, làm tiếp A thì nhân thêm 1,5, nên det(AB) = det A · det B. Bản im lặng." %}
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
 
-## Bài tập
+Theo Định lý 1 và Hệ quả 1: $\det(P^{-1} A P) = \det(P^{-1}) \det A \det P = \frac{1}{\det P} \det A \det P = \det A$.
+
+</details>
+
+### Tầng 2: Thực hành tính toán
+
+**Câu 3.** Tính $\det(A^3 B^{-2} A^T)$ biết $A, B$ vuông cấp $n$ có $\det A = 2$ và $\det B = 3$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+$\det(A^3 B^{-2} A^T) = (\det A)^3 (\det B)^{-2} \det(A^T) = 2^3 \cdot 3^{-2} \cdot 2 = \frac{16}{9}$.
+
+</details>
+
+**Câu 4.** Một tam giác có diện tích $6$ bị biến đổi liên tiếp qua $B = \begin{bmatrix} 2 & 1 \\ 0 & 3 \end{bmatrix}$ rồi qua $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$. Tính diện tích ảnh cuối cùng và cho biết định hướng có bị đảo ngược so với ban đầu không.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+$\det B = 6$, $\det A = 4 - 6 = -2$, nên $\det(AB) = (-2) \cdot 6 = -12$.
+Diện tích mới là $6 \cdot \lvert -12 \rvert = 72$. Vì $\det(AB) < 0$, định hướng bị đảo ngược.
+
+</details>
+
+### Tầng 3: Vận dụng & Mô hình hóa
+
+**Câu 5.** Xét phép đổi biến sang toạ độ cầu trong $\mathbb{R}^3$: $x = \rho\sin\phi\cos\theta$, $y = \rho\sin\phi\sin\theta$, $z = \rho\cos\phi$. Tính định thức Jacobi $\det J = \frac{\partial(x, y, z)}{\partial(\rho, \phi, \theta)}$ để tìm yếu tố thể tích $dx\,dy\,dz$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+$$J = \begin{bmatrix} \sin\phi\cos\theta & \rho\cos\phi\cos\theta & -\rho\sin\phi\sin\theta \\ \sin\phi\sin\theta & \rho\cos\phi\sin\theta & \rho\sin\phi\cos\theta \\ \cos\phi & -\rho\sin\phi & 0 \end{bmatrix}.$$
+Khai triển theo cột 3 cho $\det J = \rho^2 \sin\phi$, nên $dx\,dy\,dz = \rho^2 \sin\phi\, d\rho\, d\phi\, d\theta$.
+
+</details>
+
+### Tầng 4: Chứng minh & Lập luận
+
+**Câu 6.** Cho hai ma trận vuông $A, B$ cùng cấp. Chứng minh rằng $\det(AB) = \det(BA)$, dù nói chung $AB \ne BA$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Theo Định lý 1, $\det(AB) = \det A \cdot \det B$. Vì phép nhân các số thực có tính giao hoán, $\det A \cdot \det B = \det B \cdot \det A = \det(BA)$.
+
+</details>
+
+### Tầng 5: Mở rộng & Khám phá
+
+**Câu 7.** Hãy viết một đoạn mã Python tạo ảnh của một đường tròn đơn vị (lấy $200$ điểm trên đường tròn) qua ma trận $A = \begin{bmatrix} 2 & 1 \\ 1 & 3 \end{bmatrix}$, vẽ hình tròn gốc và elip ảnh trên cùng một đồ thị, rồi kiểm tra bằng công thức diện tích xem diện tích elip có đúng bằng $\pi \lvert \det A \rvert$ hay không. Giải thích vì sao một ma trận bất kỳ (không suy biến) luôn biến hình tròn đơn vị thành một hình elip.
+
+---
+
+**Luyện tập thêm.**
 
 **Bài tập 1 (cơ bản).** Cho $\det A = 3$, $\det B = -2$, cấp 3. Tính $\det(AB)$, $\det(A^T B^2)$, $\det(A^{-1} B)$, $\det(2AB^T)$.
 
@@ -154,11 +229,11 @@ Không: $(\det A)^2 = \det(-I) = -1$ là vô lý với số thực. (Với cấp
 <details>
 <summary>Đáp án</summary>
 
-Ảnh của quả cầu đơn vị (thể tích $\tfrac43 \pi$) qua $\operatorname{diag}(a, b, c)$: thể tích $\tfrac43 \pi abc$.
+Ảnh của quả cầu đơn vị (thể tích $\frac{4}{3} \pi$) qua $\operatorname{diag}(a, b, c)$: thể tích $\frac{4}{3} \pi abc$.
 
 </details>
 
-## Bài tập tổng hợp Chương 4 (10 bài)
+**Bài tập tổng hợp Chương 4 (10 bài)**
 
 1. Tính định thức $\det\begin{pmatrix} 2 & 1 & 3 \\ 0 & -1 & 4 \\ 0 & 0 & 5 \end{pmatrix}$.
 2. Tính diện tích hình bình hành tạo bởi $(2, 1)$ và $(1, 3)$.

@@ -20,25 +20,33 @@ excerpt: "Giữ k số hạng lớn nhất của SVD cho xấp xỉ hạng k t�
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
-Một bảng điểm $1000$ người dùng $\times$ $500$ bộ phim có $500\,000$ số. Nếu sở thích của người dùng chỉ phụ thuộc vào khoảng $20$ "yếu tố" (hành động, lãng mạn, hài...), bảng gần như là một ma trận hạng $20$, và chỉ cần $20 \cdot (1000 + 500) = 30\,000$ số để lưu. Câu hỏi: trong mọi ma trận hạng $k$, ma trận nào **gần** $A$ nhất? SVD trả lời trọn vẹn câu hỏi này.
+Một bảng điểm đánh giá $1000$ người dùng $\times$ $500$ bộ phim có $500\,000$ con số. Nếu sở thích của người dùng chỉ phụ thuộc vào khoảng $20$ "yếu tố" ẩn (hành động, lãng mạn, hài...), bảng gần như là một ma trận hạng $20$, và chỉ cần $20 \cdot (1000 + 500) = 30\,000$ số để lưu trữ.
 
-## Xấp xỉ hạng $k$
+**Câu hỏi:** Trong tất cả các ma trận $B$ có hạng không quá $k$, ma trận nào **gần** $A$ nhất, và sai số xấp xỉ nhỏ nhất đó bằng bao nhiêu?
 
-SVD viết $A$ thành tổng các lớp hạng 1 xếp theo độ quan trọng giảm dần:
+## 2. Trực giác và Khám phá
+
+SVD viết $A$ thành tổng các lớp hạng $1$ xếp theo độ quan trọng giảm dần:
 
 $$
 A = \sigma_1u_1v_1^T + \sigma_2u_2v_2^T + \dots + \sigma_ru_rv_r^T.
 $$
 
-Giữ $k$ lớp đầu:
+Nếu ta giữ $k$ lớp đầu tiên và cắt bỏ phần đuôi có các $\sigma_i$ nhỏ:
 
 $$
 A_k = \sigma_1u_1v_1^T + \dots + \sigma_ku_kv_k^T = U_k\Sigma_kV_k^T,
 $$
 
-với $U_k$, $V_k$ là $k$ cột đầu của $U$, $V$ và $\Sigma_k = \operatorname{diag}(\sigma_1, \dots, \sigma_k)$. Ma trận $A_k$ có hạng $k$, và lưu nó cần $k(m + n + 1)$ số thay vì $mn$.
+với $U_k$, $V_k$ là $k$ cột đầu của $U$, $V$ và $\Sigma_k = \operatorname{diag}(\sigma_1, \dots, \sigma_k)$. Ma trận $A_k$ có hạng $k$, và lưu nó chỉ cần $k(m + n + 1)$ số thay vì $mn$.
+
+Trong thực hành, ta vẽ các $\sigma_i$ (thường theo thang log) và chọn $k$ ở "khuỷu", nơi đồ thị chuyển từ giảm nhanh sang phẳng; hoặc chọn $k$ nhỏ nhất giữ được, chẳng hạn, $95\%$ năng lượng. Dữ liệu thực thường có giá trị kỳ dị giảm nhanh, nên $k$ nhỏ đã đủ.
+
+{% include interactive-frame.html path="interactives/chapter11/svd.html?mode=low" title="Minh hoạ: xấp xỉ hạng 1" description="Giữ σ₁u₁v₁ᵀ: elip dẹt thành đoạn thẳng, sai số bằng σ₂." height="640px" %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 1 (Eckart–Young–Mirsky).** Với mọi ma trận $B$ có hạng không quá $k$:
@@ -60,6 +68,14 @@ $$
 Vậy $\lVert A - B \rVert_2 \ge \sigma_{k+1}$. Chứng minh cho chuẩn Frobenius dùng ý tương tự cho từng giá trị kỳ dị; ta không trình bày ở đây.
 </div>
 
+Theo Định lý 1, sai số tương đối theo chuẩn Frobenius là:
+
+$$
+\frac{\lVert A - A_k \rVert_F}{\lVert A \rVert_F} = \sqrt{\frac{\sigma_{k+1}^2 + \dots + \sigma_r^2}{\sigma_1^2 + \dots + \sigma_r^2}}.
+$$
+
+## 4. Ví dụ minh họa và Tính toán
+
 <div class="textbook-example" markdown="1">
 **Ví dụ 1.** Với $A = \begin{bmatrix} 3 & 0 \\ 4 & 5 \end{bmatrix}$ (Bài 11-01), $\sigma_1 = 3\sqrt5$, $u_1 = \tfrac{1}{\sqrt{10}}(1, 3)$, $v_1 = \tfrac{1}{\sqrt2}(1, 1)$:
 
@@ -70,26 +86,64 @@ $$
 Sai số $\lVert A - A_1 \rVert_F = \tfrac12\sqrt{9 + 9 + 1 + 1} = \sqrt5 = \sigma_2$. Phần "năng lượng" giữ lại: $\sigma_1^2/(\sigma_1^2 + \sigma_2^2) = 45/50 = 90\%$.
 </div>
 
-## Chọn $k$
-
-Theo Định lý 1, sai số tương đối theo chuẩn Frobenius là
-
-$$
-\frac{\lVert A - A_k \rVert_F}{\lVert A \rVert_F} = \sqrt{\frac{\sigma_{k+1}^2 + \dots + \sigma_r^2}{\sigma_1^2 + \dots + \sigma_r^2}}.
-$$
-
-Trong thực hành, vẽ các $\sigma_i$ (thường theo thang log) và chọn $k$ ở "khuỷu", nơi đồ thị chuyển từ giảm nhanh sang phẳng; hoặc chọn $k$ nhỏ nhất giữ được, chẳng hạn, $95\%$ năng lượng. Dữ liệu thực thường có giá trị kỳ dị giảm nhanh, nên $k$ nhỏ đã đủ.
-
-## Ứng dụng: hệ gợi ý và LoRA
+## 5. Ứng dụng
 
 - **Hệ gợi ý.** Bảng điểm người dùng $\times$ sản phẩm được xấp xỉ bằng ma trận hạng thấp $A_k = (U_k\Sigma_k^{1/2})(\Sigma_k^{1/2}V_k^T)$: mỗi người dùng và mỗi sản phẩm được gán một vectơ $k$ chiều, và điểm dự đoán là tích vô hướng của chúng. Cuộc thi Netflix Prize (2006–2009) phổ biến cách tiếp cận này (Chương 14).
 - **Tinh chỉnh mô hình ngôn ngữ lớn (LoRA).** Thay vì cập nhật toàn bộ ma trận trọng số $W$ cỡ $d \times d$, ta chỉ học một cập nhật hạng thấp $\Delta W = BA$ với $B$ cỡ $d \times k$, $A$ cỡ $k \times d$, $k \ll d$. Ý tưởng dựa trên quan sát rằng các cập nhật hữu ích có giá trị kỳ dị giảm nhanh.
 
-## Minh hoạ
+## 6. Bài tập và mở rộng
 
-{% include interactive-frame.html path="interactives/chapter11/svd.html?mode=low" title="Minh hoạ: xấp xỉ hạng 1" description="Giữ σ₁u₁v₁ᵀ: elip dẹt thành đoạn thẳng, sai số bằng σ₂." height="640px" %}
+### Bậc 1: Tính toán cơ bản
 
-## Bài tập
+1. Một ma trận $A$ cỡ $5 \times 4$ có các giá trị kỳ dị $\sigma_1 = 6, \sigma_2 = 3, \sigma_3 = 1, \sigma_4 = 0$. Tính sai số tuyệt đối $\lVert A - A_2 \rVert_2$ và $\lVert A - A_2 \rVert_F$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Theo định lý Eckart–Young, $\lVert A - A_2 \rVert_2 = \sigma_3 = 1$ và $\lVert A - A_2 \rVert_F = \sqrt{\sigma_3^2 + \sigma_4^2} = \sqrt{1^2 + 0^2} = 1$.
+
+</details>
+
+### Bậc 2: Hiểu khái niệm
+
+2. Tại sao ma trận hạng $k$ dạng $A_k = U_k \Sigma_k V_k^T$ của một ma trận $A$ cỡ $m \times n$ lại chỉ tốn $k(m + n + 1)$ số để lưu trữ thay vì $mn$ số?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vì ta không cần nhân ra ma trận đầy đủ cỡ $m \times n$. Ta chỉ cần lưu $k$ giá trị kỳ dị $\sigma_1, \dots, \sigma_k$ ($k$ số), $k$ vectơ $u_i \in \mathbb{R}^m$ ($km$ số), và $k$ vectơ $v_i \in \mathbb{R}^n$ ($kn$ số), tổng cộng $k + km + kn = k(m + n + 1)$ số.
+
+</details>
+
+### Bậc 3: Phân tích và Chứng minh
+
+3. Chứng minh rằng $\lVert A_k \rVert_F^2 = \sum_{i=1}^k \sigma_i^2$ và $\lVert A - A_k \rVert_F^2 = \lVert A \rVert_F^2 - \lVert A_k \rVert_F^2$ (định lý Pythagoras cho chuẩn Frobenius).
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vì $A_k$ có các giá trị kỳ dị khác $0$ là $\sigma_1, \dots, \sigma_k$, theo Định lý 2 (Bài 11-02) ta có $\lVert A_k \rVert_F^2 = \sum_{i=1}^k \sigma_i^2$. Tương tự, $A - A_k = \sum_{i=k+1}^r \sigma_i u_i v_i^T$ có các giá trị kỳ dị $\sigma_{k+1}, \dots, \sigma_r$, nên $\lVert A - A_k \rVert_F^2 = \sum_{i=k+1}^r \sigma_i^2 = \sum_{i=1}^r \sigma_i^2 - \sum_{i=1}^k \sigma_i^2 = \lVert A \rVert_F^2 - \lVert A_k \rVert_F^2$.
+
+</details>
+
+### Bậc 4: So sánh và Tư duy phản biện
+
+4. Khi xấp xỉ ma trận $A$ bằng $A_k$, chuẩn phổ $\lVert A - A_k \rVert_2 = \sigma_{k+1}$ và chuẩn Frobenius $\lVert A - A_k \rVert_F = \sqrt{\sum_{i>k}\sigma_i^2}$ có thể cho hai bức tranh khác nhau thế nào nếu $A$ có rất nhiều giá trị kỳ dị nhỏ bằng nhau (nhiễu trắng)?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Nếu $A$ cỡ $1000 \times 1000$ có $\sigma_1 = 10$ và $999$ giá trị kỳ dị còn lại đều bằng $0{,}1$, thì theo chuẩn phổ sai số cắt ở $k=1$ rất nhỏ ($\sigma_2 = 0{,}1$, chỉ $1\%$). Nhưng theo chuẩn Frobenius, tổng năng lượng đuôi là $\sqrt{999 \times 0{,}01} \approx 3{,}16$, lớn hơn $30\%$ chuẩn toàn phần! Vì vậy chuẩn phổ đo sai số tệ nhất theo một hướng, còn chuẩn Frobenius đo tổng năng lượng bị bỏ lại trên tất cả các hướng.
+
+</details>
+
+### Bậc 5: Khám phá mở rộng
+
+5. Trong tinh chỉnh LoRA cho mô hình ngôn ngữ lớn, nếu ma trận trọng số $W$ có cỡ $4096 \times 4096$, việc chọn hạng $k = 8$ hoặc $k = 16$ giúp giảm số tham số cần huấn luyện bao nhiêu lần, và tại sao cập nhật trọng số lại thường có hạng hiệu dụng rất thấp?
+
+---
+
+**Luyện tập thêm.**
 
 **Bài tập 1.** Tìm xấp xỉ hạng 1 tốt nhất của $A = \begin{bmatrix} 1 & 1 \\ 0 & 1 \\ 1 & 0 \end{bmatrix}$ (Ví dụ 1, Bài 11-02) và sai số Frobenius.
 

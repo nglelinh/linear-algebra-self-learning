@@ -21,7 +21,7 @@ excerpt: "Cơ sở là hệ sinh độc lập tuyến tính; mọi cơ sở có 
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
 Cho bốn vectơ trong $\mathbb{R}^3$:
 
@@ -29,9 +29,24 @@ $$
 v_1 = (1, 2, 1),\quad v_2 = (2, 4, 2),\quad v_3 = (1, 0, 1),\quad v_4 = (0, 1, 0).
 $$
 
-Span của chúng là gì? Ta thấy ngay $v_2 = 2v_1$, và $v_4 = \tfrac12(v_1 - v_3)$. Vậy hai vectơ $v_1, v_3$ đã đủ sinh ra cả span, và chúng không cùng phương. Span là một mặt phẳng qua gốc: pháp tuyến $v_1 \times v_3 = (2, 0, -2)$, tức mặt phẳng $x = z$. Bốn vectơ ban đầu có hai vectơ thừa. Hai vectơ $v_1, v_3$ là một *cơ sở* của mặt phẳng, và con số 2 là *số chiều*.
+Ta thấy ngay $v_2 = 2v_1$ và $v_4 = \tfrac12(v_1 - v_3)$, nên hai vectơ $v_1, v_3$ đã đủ sinh ra cùng một không gian con (một mặt phẳng qua gốc với pháp tuyến $v_1 \times v_3 = (2, 0, -2)$, tức mặt phẳng $x = z$). Hai vectơ còn lại hoàn toàn thừa.
 
-## Cơ sở
+**Câu hỏi:** Một "hệ quy chiếu tối giản" cho một không gian vectơ $V$ cần hai tính chất gì để mọi vectơ trong $V$ đều biểu diễn được một cách duy nhất, và liệu một không gian có thể có hai hệ quy chiếu tối giản với số vectơ khác nhau hay không?
+
+## 2. Trực giác và Khám phá
+
+Để một họ vectơ đóng vai trò "hệ trục toạ độ" cho $V$:
+
+- Nó phải **sinh ra $V$** (mọi điểm trong $V$ đều đi tới được).
+- Nó phải **không có vectơ thừa**, tức **độc lập tuyến tính** (không có cách đi vòng để viết $0$ hay một vectơ theo hai cách khác nhau).
+
+Nếu có thêm vectơ thừa, toạ độ không còn duy nhất; nếu thiếu vectơ, sẽ có điểm trong $V$ không biểu diễn được. Khi đạt đúng điểm cân bằng "vừa đủ sinh, vừa độc lập", ta thu được một *cơ sở*. Điều kỳ diệu là dù chọn cơ sở nào, số lượng vectơ trong cơ sở luôn bất biến — đó chính là *số chiều* của không gian.
+
+### Minh hoạ tương tác
+
+{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=coords" title="Minh hoạ: cơ sở và toạ độ duy nhất" description="Kéo a, b, w: khi {a, b} là cơ sở, w có đúng một cặp toạ độ; khi a, b cùng phương thì không." height="640px" %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 1 (Cơ sở).** Họ $\{b_1, \dots, b_n\}$ trong không gian vectơ $V$ là một *cơ sở* của $V$ nếu nó độc lập tuyến tính và sinh ra $V$.
@@ -42,12 +57,10 @@ Span của chúng là gì? Ta thấy ngay $v_2 = 2v_1$, và $v_4 = \tfrac12(v_1 
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** "Viết được" là tính sinh. Nếu $v = \sum c_i b_i = \sum d_i b_i$ thì $\sum (c_i - d_i) b_i = 0$; độc lập tuyến tính cho $c_i = d_i$. Ngược lại, nếu biểu diễn luôn duy nhất thì riêng $0 = \sum 0 \cdot b_i$ là biểu diễn duy nhất của 0, đó là độc lập tuyến tính.
+**Chứng minh.** "Viết được" là tính sinh. Nếu $v = \sum c_i b_i = \sum d_i b_i$ thì $\sum (c_i - d_i) b_i = 0$; độc lập tuyến tính suy ra $c_i = d_i$. Ngược lại, nếu biểu diễn luôn duy nhất thì riêng $0 = \sum 0 \cdot b_i$ là biểu diễn duy nhất của $0$, chính là định nghĩa độc lập tuyến tính.
 </div>
 
-Ví dụ: $\{e_1, \dots, e_n\}$ là *cơ sở chuẩn* của $\mathbb{R}^n$; $\{1, x, \dots, x^n\}$ là cơ sở của $P_n$; bốn ma trận $E_{11}, E_{12}, E_{21}, E_{22}$ (một số 1, còn lại 0) là cơ sở của $M_{2 \times 2}$.
-
-## Số chiều
+Các cơ sở chuẩn quen thuộc: $\{e_1, \dots, e_n\}$ của $\mathbb{R}^n$; $\{1, x, \dots, x^n\}$ của $P_n$; bốn ma trận $E_{11}, E_{12}, E_{21}, E_{22}$ (một vị trí bằng $1$, còn lại $0$) của $M_{2 \times 2}$.
 
 <div class="textbook-lemma" markdown="1">
 **Bổ đề 1 (Bổ đề thay thế).** Nếu $V$ được sinh bởi $m$ vectơ $w_1, \dots, w_m$ thì mọi họ độc lập tuyến tính trong $V$ có không quá $m$ vectơ.
@@ -64,65 +77,132 @@ nên $u_1, \dots, u_k$ phụ thuộc tuyến tính.
 </div>
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 2.** Nếu $V$ có một cơ sở gồm $n$ vectơ thì mọi cơ sở của $V$ đều có đúng $n$ vectơ. Số $n$ gọi là *số chiều* của $V$, ký hiệu $\dim V$. Quy ước $\dim\{0\} = 0$.
+**Định lý 2 (Số chiều).** Nếu $V$ có một cơ sở gồm $n$ vectơ thì mọi cơ sở của $V$ đều có đúng $n$ vectơ. Số $n$ gọi là *số chiều* của $V$, ký hiệu $\dim V$. Quy ước $\dim\{0\} = 0$.
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Cho hai cơ sở có $n$ và $k$ vectơ. Cơ sở thứ hai độc lập và cơ sở thứ nhất sinh ra $V$, nên $k \le n$ theo Bổ đề 1. Đổi vai trò được $n \le k$.
+**Chứng minh.** Cho hai cơ sở có $n$ và $k$ vectơ. Cơ sở thứ hai độc lập và cơ sở thứ nhất sinh ra $V$, nên $k \le n$ theo Bổ đề 1. Đổi vai trò được $n \le k$, suy ra $k = n$.
 </div>
 
-Vậy $\dim \mathbb{R}^n = n$, $\dim P_n = n + 1$, $\dim M_{m \times n} = mn$. Không gian $F(\mathbb{R})$ không có cơ sở hữu hạn: các hàm $1, x, x^2, \dots$ độc lập với số lượng bất kỳ. Ta gọi nó là *vô hạn chiều*.
+Vậy $\dim \mathbb{R}^n = n$, $\dim P_n = n + 1$, $\dim M_{m \times n} = mn$. Không gian $F(\mathbb{R})$ không có cơ sở hữu hạn: các hàm $1, x, x^2, \dots$ độc lập với số lượng bất kỳ, nên ta gọi nó là *vô hạn chiều*.
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 3.** Cho $\dim V = n$.
+**Định lý 3 (Rút gọn, bổ sung và kiểm tra một vế).** Cho $\dim V = n$.
 
 1. Mọi hệ sinh của $V$ chứa một cơ sở (bỏ dần các vectơ là tổ hợp của các vectơ còn lại).
 2. Mọi họ độc lập trong $V$ bổ sung được thành một cơ sở.
 3. Một họ gồm đúng $n$ vectơ là cơ sở nếu nó độc lập, hoặc nếu nó sinh ra $V$; chỉ cần kiểm tra một điều kiện.
-4. Nếu $W$ là không gian con của $V$ thì $\dim W \le n$, dấu bằng khi và chỉ khi $W = V$.
+4. Nếu $W$ là không gian con của $V$ thì $\dim W \le n$, dấu bằng xảy ra khi và chỉ khi $W = V$.
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** (1) Nếu hệ sinh phụ thuộc, có một vectơ là tổ hợp của các vectơ khác (Bài 1.5); bỏ nó đi span không đổi. Lặp lại tới khi độc lập. (2) Nếu họ độc lập $S$ chưa sinh ra $V$, lấy $v \notin \operatorname{span} S$; khi đó $S \cup \{v\}$ vẫn độc lập (nếu không, $v$ là tổ hợp của $S$). Theo Bổ đề 1 quá trình dừng sau không quá $n$ vectơ. (3) Họ độc lập $n$ vectơ: nếu bổ sung thêm được thì có cơ sở hơn $n$ vectơ, mâu thuẫn Định lý 2. Họ sinh $n$ vectơ: theo (1) chứa một cơ sở, cơ sở đó phải có $n$ vectơ, tức là chính nó. (4) Cơ sở của $W$ là họ độc lập trong $V$, nên có không quá $n$ vectơ; nếu đúng $n$ thì theo (3) nó là cơ sở của $V$, nên $W = V$.
+**Chứng minh.** (1) Nếu hệ sinh phụ thuộc, có một vectơ là tổ hợp của các vectơ khác (Bài 1.5); bỏ nó đi span không đổi. Lặp lại tới khi độc lập.
+
+(2) Nếu họ độc lập $S$ chưa sinh ra $V$, lấy $v \notin \operatorname{span} S$; khi đó $S \cup \{v\}$ vẫn độc lập (nếu không, $v$ là tổ hợp của $S$). Theo Bổ đề 1 quá trình dừng sau không quá $n$ vectơ.
+
+(3) Họ độc lập $n$ vectơ: nếu chưa sinh thì bổ sung thêm được thành cơ sở hơn $n$ vectơ, mâu thuẫn Định lý 2. Họ sinh $n$ vectơ: theo (1) chứa một cơ sở, cơ sở đó phải có $n$ vectơ, tức là chính nó.
+
+(4) Cơ sở của $W$ là họ độc lập trong $V$, nên có không quá $n$ vectơ; nếu đúng $n$ thì theo (3) nó là cơ sở của $V$, nên $W = V$.
 </div>
 
-## Tìm cơ sở trong thực hành
+## 4. Ví dụ minh họa và Tính toán
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 1 (từ hệ sinh).** Với bốn vectơ ở ví dụ mở đầu, xếp chúng làm cột và khử:
+**Ví dụ 1 (Từ hệ sinh).** Với bốn vectơ ở bài toán mở đầu, xếp chúng làm cột và khử Gauss:
 
 $$
 \begin{bmatrix} 1 & 2 & 1 & 0 \\ 2 & 4 & 0 & 1 \\ 1 & 2 & 1 & 0 \end{bmatrix} \to \begin{bmatrix} 1 & 2 & 1 & 0 \\ 0 & 0 & -2 & 1 \\ 0 & 0 & 0 & 0 \end{bmatrix} .
 $$
 
-Cột chốt là cột 1 và cột 3. Các *cột tương ứng của ma trận ban đầu*, $v_1$ và $v_3$, là một cơ sở của span; số chiều là 2. (Bài 5.4 giải thích vì sao lấy cột của ma trận ban đầu chứ không phải của dạng bậc thang.)
+Cột chốt là cột $1$ và cột $3$. Các *cột tương ứng của ma trận ban đầu*, $v_1$ và $v_3$, là một cơ sở của $\operatorname{span}$; số chiều là $2$. (Bài 5.4 giải thích vì sao lấy cột của ma trận ban đầu chứ không phải của dạng bậc thang.)
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2 (từ hệ phương trình).** Tìm cơ sở của $W = \{x \in \mathbb{R}^4 : x_1 + x_2 - x_3 = 0,\ x_2 + x_4 = 0\}$.
+**Ví dụ 2 (Từ hệ phương trình).** Tìm cơ sở của $W = \{x \in \mathbb{R}^4 : x_1 + x_2 - x_3 = 0,\ x_2 + x_4 = 0\}$.
 
-Ma trận đã ở dạng bậc thang, chốt ở cột 1 và 2, biến tự do $x_3 = s$, $x_4 = t$. Từ phương trình hai $x_2 = -t$, từ phương trình một $x_1 = s + t$:
+Ma trận đã ở dạng bậc thang, chốt ở cột $1$ và $2$, biến tự do $x_3 = s$, $x_4 = t$. Từ phương trình hai có $x_2 = -t$, từ phương trình một có $x_1 = s + t$:
 
 $$
 x = s\,(1, 0, 1, 0) + t\,(1, -1, 0, 1) .
 $$
 
-Hai vectơ này độc lập (nhìn thành phần 3 và 4), nên là cơ sở của $W$ và $\dim W = 2$: bốn ẩn trừ hai phương trình độc lập.
+Hai vectơ này độc lập (nhìn thành phần $3$ và $4$), nên là cơ sở của $W$ và $\dim W = 2$: bốn ẩn trừ hai phương trình độc lập.
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 3 (bổ sung thành cơ sở).** Bổ sung $u = (1, 1, 0)$ thành cơ sở của $\mathbb{R}^3$. Thử thêm $e_1$: $\{u, e_1\}$ độc lập. Thêm $e_3$: $\det[u\ e_1\ e_3] = \begin{vmatrix} 1 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{vmatrix} = -1 \ne 0$. Vậy $\{u, e_1, e_3\}$ là cơ sở; theo Định lý 3(3), không cần kiểm tra tính sinh.
+**Ví dụ 3 (Bổ sung thành cơ sở).** Bổ sung $u = (1, 1, 0)$ thành cơ sở của $\mathbb{R}^3$. Thử thêm $e_1$: $\{u, e_1\}$ độc lập. Thêm $e_3$:
+
+$$
+\det[u\ e_1\ e_3] = \begin{vmatrix} 1 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{vmatrix} = -1 \ne 0.
+$$
+
+Vậy $\{u, e_1, e_3\}$ là cơ sở của $\mathbb{R}^3$; theo Định lý 3(3), không cần kiểm tra tính sinh.
 </div>
 
-## Ứng dụng: số bậc tự do
+## 5. Ứng dụng
 
-Số chiều là số tham số độc lập cần để mô tả một phần tử. Ma trận đối xứng $3 \times 3$ có 6 phần tử tự do (3 trên đường chéo, 3 phía trên), nên không gian của chúng có chiều 6, không phải 9. Trong cơ học, vị trí và hướng của một vật rắn mô tả bằng 6 số; trong xử lý ảnh, một phép biến đổi affine của mặt phẳng có 6 tham số. Khi một thuật toán cần "ước lượng mô hình", số chiều cho biết cần tối thiểu bao nhiêu phương trình (điểm đo) độc lập.
+Số chiều chính là số **bậc tự do** — số tham số độc lập cần thiết để xác định hoàn toàn một phần tử:
 
-## Minh hoạ
+- **Ma trận và hình học:** Ma trận đối xứng $3 \times 3$ có $6$ phần tử tự do ($3$ trên đường chéo, $3$ phía trên), nên không gian của chúng có chiều $6$, không phải $9$.
+- **Cơ học và thị giác máy tính:** Vị trí và hướng của một vật rắn trong không gian 3D được mô tả bằng $6$ tham số; một phép biến đổi affine trên mặt phẳng cũng có $6$ tham số. Khi một thuật toán cần "ước lượng mô hình" từ dữ liệu đo, số chiều cho biết cần tối thiểu bao nhiêu phương trình độc lập.
 
-{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=coords" title="Minh hoạ: cơ sở và toạ độ duy nhất" description="Kéo a, b, w: khi {a, b} là cơ sở, w có đúng một cặp toạ độ; khi a, b cùng phương thì không." height="640px" %}
+## 6. Bài tập và mở rộng
 
-## Bài tập
+### Hệ thống bài tập 5 tầng
+
+**Tầng 1 — Nhận diện & Kiểm tra nhanh.** Trong $P_3$, cho $S = \{1, 1 + x, 1 + x + x^2\}$. Không cần tính toán dài, hãy cho biết $S$ có phải cơ sở của $P_3$ không và vì sao.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Không. Vì $\dim P_3 = 4$ mà $S$ chỉ có $3$ vectơ, nên $S$ không thể sinh ra $P_3$ (theo Định lý 2, mọi cơ sở của $P_3$ đều phải có $4$ vectơ).
+
+</details>
+
+**Tầng 2 — Tính toán & Kỹ thuật cơ bản.** Tìm một cơ sở và số chiều của không gian con $W = \{x \in \mathbb{R}^4 : x_1 - x_2 + 2x_3 + x_4 = 0,\ 2x_1 - 2x_2 + 5x_3 + 3x_4 = 0\}$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Khử Gauss ma trận hệ số:
+$$
+\begin{bmatrix} 1 & -1 & 2 & 1 \\ 2 & -2 & 5 & 3 \end{bmatrix} \to \begin{bmatrix} 1 & -1 & 2 & 1 \\ 0 & 0 & 1 & 1 \end{bmatrix} \to \begin{bmatrix} 1 & -1 & 0 & -1 \\ 0 & 0 & 1 & 1 \end{bmatrix}.
+$$
+Biến tự do $x_2 = s, x_4 = t$ cho $x_3 = -t$ và $x_1 = s + t$. Cơ sở của $W$ là $\{(1, 1, 0, 0), (1, 0, -1, 1)\}$ và $\dim W = 2$.
+
+</details>
+
+**Tầng 3 — Phân tích & Liên kết khái niệm.** Cho ba vectơ trong $\mathbb{R}^3$: $v_1 = (1, 0, 2)$, $v_2 = (0, 1, -1)$, $v_3 = (2, 3, k)$. Tìm $k$ để $\{v_1, v_2, v_3\}$ là cơ sở của $\mathbb{R}^3$, và cho biết $\dim(\operatorname{span}\{v_1, v_2, v_3\})$ trong trường hợp còn lại.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Vì có đúng $3$ vectơ trong $\mathbb{R}^3$ ($\dim \mathbb{R}^3 = 3$), theo Định lý 3(3) chúng là cơ sở khi và chỉ khi độc lập tuyến tính, tức $\det[v_1\ v_2\ v_3] \ne 0$. Tính định thức:
+$$
+\begin{vmatrix} 1 & 0 & 2 \\ 0 & 1 & 3 \\ 2 & -1 & k \end{vmatrix} = 1(k + 3) + 2(0 - 2) = k - 1.
+$$
+Vậy họ là cơ sở khi $k \ne 1$. Khi $k = 1$, $v_3 = 2v_1 + 3v_2$, còn $v_1, v_2$ độc lập nên $\dim(\operatorname{span}\{v_1, v_2, v_3\}) = 2$.
+
+</details>
+
+**Tầng 4 — Chứng minh & Lập luận chặt chẽ.** Giả sử $\{v_1, v_2, v_3\}$ là một cơ sở của không gian vectơ $V$. Chứng minh rằng $\{v_1 + v_2,\ v_2 + v_3,\ v_3 + v_1\}$ cũng là một cơ sở của $V$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Vì $\dim V = 3$ và họ mới có đúng $3$ vectơ, theo Định lý 3(3) chỉ cần chứng minh tính độc lập tuyến tính. Giả sử
+$$
+c_1(v_1 + v_2) + c_2(v_2 + v_3) + c_3(v_3 + v_1) = 0 \implies (c_1 + c_3)v_1 + (c_1 + c_2)v_2 + (c_2 + c_3)v_3 = 0.
+$$
+Do $\{v_1, v_2, v_3\}$ độc lập, $c_1 + c_3 = 0$, $c_1 + c_2 = 0$, $c_2 + c_3 = 0$. Cộng ba phương trình được $2(c_1 + c_2 + c_3) = 0$, suy ra $c_1 = c_2 = c_3 = 0$.
+
+</details>
+
+**Tầng 5 — Khám phá & Mở rộng (Tự nghiên cứu).** Với số nguyên $n \ge 1$, xét không gian con $W = \{A \in M_{n \times n} : \operatorname{tr}(A) = 0\}$ gồm các ma trận vuông có vết bằng $0$, và không gian con $S = \{A \in M_{n \times n} : A^T = A\}$ gồm các ma trận đối xứng. Hãy tính $\dim W$, $\dim S$, $\dim(W \cap S)$ và $\dim(W + S)$ theo $n$.
+
+---
+
+**Luyện tập thêm.**
 
 **Bài tập 1 (cơ bản).** Tìm một cơ sở và số chiều của nghiệm của $x_1 - 2x_2 + x_3 - x_4 = 0$ trong $\mathbb{R}^4$.
 
@@ -228,6 +308,6 @@ Vì $U + W \subseteq V$ nên $\dim(U + W) \le n$. Theo công thức chiều ở 
 <div class="content-box summary-box textbook-block" markdown="1">
 - Cơ sở = độc lập tuyến tính + sinh ra $V$; mỗi vectơ có biểu diễn duy nhất theo cơ sở.
 - Mọi cơ sở có cùng số phần tử, gọi là $\dim V$. $\dim \mathbb{R}^n = n$, $\dim P_n = n + 1$, $\dim M_{m \times n} = mn$.
-- Hệ sinh rút gọn được thành cơ sở; họ độc lập bổ sung được thành cơ sở; với đúng $n$ vectơ chỉ cần kiểm tra một điều kiện.
+- Hệ sinh rút gọn được thành cơ sở; họ độc lập bổ sung được thành cơ sở; với đúng $n = \dim V$ vectơ chỉ cần kiểm tra một điều kiện.
 - Từ hệ sinh: lấy các cột chốt của ma trận ban đầu. Từ hệ thuần nhất: mỗi biến tự do cho một vectơ cơ sở.
 </div>

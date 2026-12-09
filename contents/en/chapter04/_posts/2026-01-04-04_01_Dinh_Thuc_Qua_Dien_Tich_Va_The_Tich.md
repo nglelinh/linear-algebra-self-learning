@@ -21,13 +21,29 @@ excerpt: "det A is the signed area (volume) scaling factor of x ↦ Ax; the 2×2
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
-The matrix $A = \begin{bmatrix} 3 & 1 \\ 1 & 2 \end{bmatrix}$ sends the unit square (sides $e_1, e_2$) to the parallelogram with sides equal to the columns $(3, 1)$ and $(1, 2)$. What is its area?
+The matrix $A = \begin{bmatrix} 3 & 1 \\ 1 & 2 \end{bmatrix}$ sends the unit square (sides $e_1, e_2$) to the parallelogram with sides equal to the columns $u = (3, 1)$ and $v = (1, 2)$. What is its area?
 
-Draw the $4 \times 3$ rectangle around it (vertices $(0,0)$, $(3,1)$, $(4,3)$, $(1,2)$). The leftover pieces are two $3 \times 1$ right triangles, two $1 \times 2$ right triangles and two $1 \times 1$ corner squares: $3 + 2 + 2 = 7$ in total. The parallelogram has area $12 - 7 = 5$. The number $3 \cdot 2 - 1 \cdot 1 = 5$ is exactly the determinant of $A$. Since every small square of the grid goes to a parallelogram of the same shape, $A$ multiplies the area of *every* region by 5.
+Draw the $4 \times 3$ rectangle around it (vertices $(0,0)$, $(3,1)$, $(4,3)$, $(1,2)$). The leftover pieces are two $3 \times 1$ right triangles, two $1 \times 2$ right triangles, and two $1 \times 1$ corner squares: $3 + 2 + 2 = 7$ in total. The parallelogram therefore has area $12 - 7 = 5$. Notice that $3 \cdot 2 - 1 \cdot 1 = 5$ is exactly the determinant of $A$. Since every small square of the grid maps to a parallelogram of the same shape, $A$ multiplies the area of *every* region by $5$.
 
-## The 2×2 determinant
+**Question:** How does a simple algebraic expression like $ad - bc$ simultaneously capture the area scaling factor and whether the transformation "flips" the plane, and how does this idea generalize to volume in 3D space?
+
+## 2. Intuition and Exploration
+
+To understand the geometric meaning of the determinant, picture the linear transformation $x \mapsto Ax$ acting on the entire plane (or $\mathbb{R}^3$):
+
+- **Magnitude $\lvert \det A \rvert$ as scaling factor:** The unit square of area $1$ maps to the parallelogram spanned by the columns of $A$, which has area $\lvert \det A \rvert$. In $\mathbb{R}^3$, the unit cube of volume $1$ maps to the parallelepiped of volume $\lvert \det A \rvert$.
+- **Sign of $\det A$ as orientation:** If turning from the first column $u$ to the second column $v$ through the angle less than $180^\circ$ is counterclockwise (just like from $e_1$ to $e_2$), then $\det A > 0$: the map preserves orientation. If that turn is clockwise, then $\det A < 0$: the shape is flipped like a mirror image. In $\mathbb{R}^3$, $\det A > 0$ corresponds to $(u, v, w)$ forming a right-handed triple.
+- **Degenerate case $\det A = 0$:** When two columns are parallel (or three columns are coplanar), the parallelogram collapses to a line segment (or the box flattens to a plane), area/volume becomes $0$, and $A$ is not invertible.
+
+Drag the column vectors in the interactive widget and watch the short video below to observe area scaling and orientation flips directly:
+
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=det&lang=en" title="Interactive: the determinant scales area" description="Drag the columns of A: the unit square becomes a parallelogram of area ∣det A∣; the letter F flips when det A < 0." height="640px" %}
+
+{% include reel.html src="determinant-area.mp4" caption="The unit square becomes the parallelogram spanned by the two columns, and its signed area is det. Collinear columns give det = 0; swapping the columns flips the shape and the sign. Silent version; on-screen text in Vietnamese." %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-definition" markdown="1">
 **Definition 1 (2×2 determinant).** For $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$,
@@ -51,13 +67,9 @@ $$
 Expanding, the terms $a^2b^2$ and $c^2d^2$ cancel, leaving $a^2 d^2 + b^2 c^2 - 2abcd = (ad - bc)^2$. So $S = \lvert ad - bc \rvert$.
 </div>
 
-### The sign of the determinant
+### The sign of the determinant and invertibility
 
-The sign records *orientation*. If turning from $u$ to $v$ through the angle less than $180^\circ$ is counterclockwise (as from $e_1$ to $e_2$), then $\det A > 0$: the map keeps orientation. If it is clockwise, $\det A < 0$: the picture is flipped like a mirror image. Swapping the two columns changes the sign: $\begin{vmatrix} 1 & 3 \\ 2 & 1 \end{vmatrix} = -5$.
-
-When $\det A = 0$ the columns are parallel, the parallelogram collapses to a segment, and $A$ squashes the whole plane onto a line. This matches Lesson 3.3: $A$ is invertible exactly when $\det A \ne 0$.
-
-## The 3×3 determinant
+Swapping the two columns of $A$ changes the sign: $\begin{vmatrix} 1 & 3 \\ 2 & 1 \end{vmatrix} = -5$, reflecting the reversed orientation of the parallelogram. When $\det A = 0$, the columns are parallel and $A$ squashes the whole plane onto a line (or the origin). This matches Lesson 3.3: $A$ is invertible if and only if $\det A \ne 0$.
 
 <div class="textbook-definition" markdown="1">
 **Definition 2 (3×3 determinant).** For a $3 \times 3$ matrix $A = [a_{ij}]$,
@@ -83,14 +95,16 @@ and $\lvert \det A \rvert$ is the volume of the parallelepiped spanned by $u, v,
 **Proof.** Write $v \times w$ by Definition 4 of Lesson 1.3 and dot it with $u = (a_{11}, a_{21}, a_{31})$; comparing with the expansion of $\det A$ (regrouped by the first column) shows the two expressions agree. For the volume: the base is the parallelogram spanned by $v, w$, with area $\lVert v \times w \rVert$ (taken as known here; we meet it again in Lesson 4.5). The vector $v \times w$ is perpendicular to the base, so the height is the length of the projection of $u$ onto that direction, namely $\lvert u \cdot (v \times w) \rvert / \lVert v \times w \rVert$. Base times height gives $\lvert u \cdot (v \times w) \rvert$.
 </div>
 
+## 4. Worked Examples and Computation
+
 <div class="textbook-example" markdown="1">
-**Example 1.** $B = \begin{bmatrix} 1 & 2 & 0 \\ 0 & 1 & 3 \\ 2 & 0 & 1 \end{bmatrix}$:
+**Example 1.** For $B = \begin{bmatrix} 1 & 2 & 0 \\ 0 & 1 & 3 \\ 2 & 0 & 1 \end{bmatrix}$:
 
 $$
 \det B = 1(1 \cdot 1 - 3 \cdot 0) - 2(0 \cdot 1 - 3 \cdot 2) + 0 = 1 + 12 = 13 .
 $$
 
-The map $x \mapsto Bx$ sends the unit cube to a parallelepiped of volume 13 and keeps orientation.
+The map $x \mapsto Bx$ sends the unit cube to a parallelepiped of volume $13$ and keeps orientation.
 </div>
 
 <div class="textbook-example" markdown="1">
@@ -100,34 +114,100 @@ $$
 \begin{vmatrix} 1 & 4 & 7 \\ 2 & 5 & 8 \\ 3 & 6 & 9 \end{vmatrix} = 1(45 - 48) - 4(18 - 24) + 7(12 - 15) = -3 + 24 - 21 = 0 .
 $$
 
-The box is flat, with volume 0: the three vectors lie in one plane through the origin, so they are linearly dependent.
+The box is flat, with volume $0$: the three vectors lie in one plane through the origin, so they are linearly dependent.
 </div>
 
 <div class="textbook-example" markdown="1">
 **Example 3 (area of a triangle).** Take the triangle with vertices $P = (1, 1)$, $Q = (4, 2)$, $R = (2, 5)$. The edges from $P$ are $Q - P = (3, 1)$ and $R - P = (1, 4)$. The triangle is half a parallelogram, so
 
 $$
-S = \tfrac12 \left\lvert \begin{vmatrix} 3 & 1 \\ 1 & 4 \end{vmatrix} \right\rvert = \tfrac12 \cdot 11 = 5.5 .
+S = \frac{1}{2} \left\lvert \begin{vmatrix} 3 & 1 \\ 1 & 4 \end{vmatrix} \right\rvert = \frac{1}{2} \cdot 11 = 5.5 .
 $$
 
 The determinant is positive, so going $P \to Q \to R$ is counterclockwise.
 </div>
 
-## Application: polygon areas and orientation tests in graphics
+## 5. Applications
 
-Cutting a polygon into triangles that share a vertex $P$ and adding their signed areas gives the *shoelace formula*, which computes a polygon's area from the coordinates of its vertices. Mapping software uses it to compute land-parcel areas.
+- **Polygon areas (shoelace formula):** Cutting a polygon into triangles that share a vertex $P$ and adding their signed areas gives the *shoelace formula*, which computes any polygon's area from the coordinates of its vertices. Mapping and GIS software use it to compute land-parcel areas.
+- **Orientation tests in computational geometry and 3D graphics:** The sign of a $2 \times 2$ determinant is the fundamental test to check whether a point $R$ lies to the left or right of the directed path $P \to Q$. Convex hull algorithms, segment-intersection tests, and back-face culling in 3D graphics (discarding faces pointing away from the camera) all rely directly on this sign.
 
-The sign of a $2 \times 2$ determinant is the basic test in computational geometry: is the point $R$ to the left or to the right of the path $P \to Q$? Convex hull algorithms, segment-intersection tests and back-face culling in 3D graphics (dropping faces that point away from the camera) all rely on this sign.
+## 6. Exercises and Extensions
 
-## Interactive (Minh hoạ)
+### Tier 1: Concept Check
 
-{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=det&lang=en" title="Interactive: the determinant scales area" description="Drag the columns of A: the unit square becomes a parallelogram of area ∣det A∣; the letter F flips when det A < 0." height="640px" %}
+**Question 1.** If the two columns of a $2 \times 2$ matrix are scalar multiples of each other, what is its determinant and what happens geometrically?
 
-### Short video: The determinant is the area scaling factor
+<details markdown="1">
+<summary>Answer & Hint</summary>
 
-{% include reel.html src="determinant-area.mp4" caption="The unit square becomes the parallelogram spanned by the two columns, and its signed area is det. Collinear columns give det = 0; swapping the columns flips the shape and the sign. Silent version; on-screen text in Vietnamese." %}
+The determinant is $0$. Geometrically, the parallelogram spanned by the two columns collapses onto a line segment, so its area is $0$.
 
-## Exercises
+</details>
+
+**Question 2.** A linear map $x \mapsto Ax$ in $\mathbb{R}^2$ has $\det A = -4$. How do the area and orientation of a square of area $3$ change under this map?
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+The new area is $3 \cdot \lvert -4 \rvert = 12$. Because $\det A < 0$, orientation is reversed (the square is flipped).
+
+</details>
+
+### Tier 2: Computational Practice
+
+**Question 3.** Compute $\begin{vmatrix} -2 & 7 \\ 3 & 4 \end{vmatrix}$ and $\begin{vmatrix} 1 & 0 & 2 \\ -1 & 3 & 1 \\ 2 & 4 & 0 \end{vmatrix}$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+- $\begin{vmatrix} -2 & 7 \\ 3 & 4 \end{vmatrix} = (-2)(4) - 7(3) = -8 - 21 = -29$.
+- $\begin{vmatrix} 1 & 0 & 2 \\ -1 & 3 & 1 \\ 2 & 4 & 0 \end{vmatrix} = 1(0 - 4) - 0 + 2(-4 - 6) = -4 - 20 = -24$.
+
+</details>
+
+**Question 4.** Find the volume of the parallelepiped spanned by $u = (2, 1, 0)$, $v = (1, 3, -1)$, $w = (0, 2, 1)$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+$$\det \begin{bmatrix} 2 & 1 & 0 \\ 1 & 3 & 2 \\ 0 & -1 & 1 \end{bmatrix} = 2(3 + 2) - 1(1 - 0) + 0 = 10 - 1 = 9.$$
+The volume is $9$.
+
+</details>
+
+### Tier 3: Application & Modeling
+
+**Question 5.** A quadrilateral land parcel has vertices in counterclockwise order: $A(0,0)$, $B(6,1)$, $C(5,5)$, $D(1,4)$ (in meters). Use determinants to find its area.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Split into $\triangle ABC$ and $\triangle ACD$:
+$S_{\triangle ABC} = \frac{1}{2}\begin{vmatrix} 6 & 5 \\ 1 & 5 \end{vmatrix} = \frac{1}{2}(30 - 5) = 12.5$,
+$S_{\triangle ACD} = \frac{1}{2}\begin{vmatrix} 5 & 1 \\ 5 & 4 \end{vmatrix} = \frac{1}{2}(20 - 5) = 7.5$.
+Total area is $12.5 + 7.5 = 20\ \text{m}^2$.
+
+</details>
+
+### Tier 4: Proof & Reasoning
+
+**Question 6.** Let $u, v \in \mathbb{R}^2$ be nonzero vectors. Prove that $\det([u\ v]) = 0$ if and only if there exists a real scalar $k$ such that $u = kv$ or $v = ku$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+By Theorem 1, $\lvert \det([u\ v]) \rvert = \lVert u \rVert \lVert v \rVert \sin\theta$. Since $\lVert u \rVert, \lVert v \rVert > 0$, the determinant is $0$ if and only if $\sin\theta = 0$, meaning $\theta = 0$ or $\pi$, so $u$ and $v$ are parallel (scalar multiples of each other).
+
+</details>
+
+### Tier 5: Extension & Exploration
+
+**Question 7.** Write a Python function to compute the signed area of an $n$-vertex simple polygon $(x_0, y_0), \dots, (x_{n-1}, y_{n-1})$ using the shoelace formula $S = \frac{1}{2} \sum_{i=0}^{n-1} \begin{vmatrix} x_i & x_{i+1} \\ y_i & y_{i+1} \end{vmatrix}$ (with $(x_n, y_n) = (x_0, y_0)$). Explain why $S$ is negative when vertices are listed clockwise and prove the formula for convex polygons.
+
+---
+
+**Additional Practice.**
 
 **Exercise 1 (basic).** Compute $\begin{vmatrix} 2 & -3 \\ 4 & 5 \end{vmatrix}$ and $\begin{vmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 10 \end{vmatrix}$.
 
@@ -143,7 +223,7 @@ $10 + 12 = 22$. The $3 \times 3$ determinant is $1(50 - 48) - 2(40 - 42) + 3(32 
 <details>
 <summary>Answer</summary>
 
-$\tfrac12 \lvert 5 \cdot 4 - 1 \cdot 2 \rvert = 9$.
+$\frac{1}{2} \lvert 5 \cdot 4 - 1 \cdot 2 \rvert = 9$.
 
 </details>
 
@@ -209,8 +289,8 @@ The volume is $13$, and since $\det > 0$, $(u, v, w)$ is right-handed.
 <summary>Answer & Hint</summary>
 
 Split into triangles $ABC$ and $ACD$:
-- $\text{Area}(\triangle ABC) = \tfrac12 \left\lvert \begin{vmatrix} 4 & 3 \\ 0 & 3 \end{vmatrix} \right\rvert = 6$.
-- $\text{Area}(\triangle ACD) = \tfrac12 \left\lvert \begin{vmatrix} 3 & 1 \\ 3 & 2 \end{vmatrix} \right\rvert = 1.5$.
+- $\text{Area}(\triangle ABC) = \frac{1}{2} \left\lvert \begin{vmatrix} 4 & 3 \\ 0 & 3 \end{vmatrix} \right\rvert = 6$.
+- $\text{Area}(\triangle ACD) = \frac{1}{2} \left\lvert \begin{vmatrix} 3 & 1 \\ 3 & 2 \end{vmatrix} \right\rvert = 1.5$.
 Total area is $6 + 1.5 = 7.5$.
 
 </details>

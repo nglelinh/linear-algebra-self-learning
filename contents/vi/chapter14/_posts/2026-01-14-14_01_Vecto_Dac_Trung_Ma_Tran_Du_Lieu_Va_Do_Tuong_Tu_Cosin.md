@@ -20,7 +20,7 @@ excerpt: "Biểu diễn n mẫu dữ liệu bằng ma trận X cỡ n × d; ma t
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
 Bốn văn bản ngắn được mô tả bằng số lần xuất hiện của ba từ "vectơ", "ma trận", "xác suất":
 
@@ -31,56 +31,15 @@ Bốn văn bản ngắn được mô tả bằng số lần xuất hiện của 
 | $c$ | $0$ | $1$ | $1$ |
 | $d$ | $3$ | $0$ | $1$ |
 
-Văn bản $b$ chính là $a$ viết dài gấp đôi. Theo khoảng cách Euclid, $\lVert a - b \rVert = \sqrt5 \approx 2{,}24$ nhưng $\lVert a - c \rVert = \sqrt3 \approx 1{,}73$: $c$ "gần" $a$ hơn $b$. Điều đó sai với trực giác về nội dung. Ta cần một thước đo chỉ quan tâm đến **hướng** của vectơ.
+Văn bản $b$ chính là $a$ viết lặp lại dài gấp đôi. Theo khoảng cách Euclid, $\lVert a - b \rVert = \sqrt5 \approx 2{,}24$ nhưng $\lVert a - c \rVert = \sqrt3 \approx 1{,}73$: $c$ trông "gần" $a$ hơn $b$, trái với trực giác về nội dung!
 
-## Ma trận dữ liệu
+**Câu hỏi:** Làm thế nào biểu diễn tập dữ liệu thành một ma trận gọn gàng và đo mức độ tương đồng giữa các mẫu theo **hướng** của chúng thay vì bị đánh lừa bởi độ dài?
 
-<div class="textbook-definition" markdown="1">
-**Định nghĩa.** Với $n$ mẫu, mỗi mẫu là một **vectơ đặc trưng** $x_i \in \mathbb{R}^d$, **ma trận dữ liệu** là $X \in \mathbb{R}^{n \times d}$ có hàng thứ $i$ là $x_i^T$. Cột thứ $j$ của $X$ chứa giá trị của đặc trưng $j$ trên mọi mẫu.
-</div>
+## 2. Trực giác và Khám phá
 
-Quy ước "hàng là mẫu" là chuẩn trong NumPy, pandas, scikit-learn và PyTorch. Nhiều phép toán trên toàn bộ dữ liệu trở thành một phép nhân ma trận:
+Khi xếp $n$ mẫu dữ liệu làm $n$ hàng của một ma trận $X \in \mathbb{R}^{n \times d}$, toàn bộ các thao tác thống kê hay so sánh theo cặp đều quy về phép nhân ma trận: $X^T X$ so sánh các **đặc trưng** (cột), còn $XX^T$ so sánh các **mẫu** (hàng) thông qua mọi tích vô hướng đôi một.
 
-- $Xw$ là vectơ gồm $n$ tích vô hướng $x_i^Tw$ (dự đoán của một mô hình tuyến tính trên mọi mẫu, Bài 14-02);
-- $\tfrac1n\mathbf{1}^TX$ là vectơ trung bình của các đặc trưng;
-- $X^TX$ (cỡ $d \times d$) so sánh các **đặc trưng**; sau khi trừ trung bình, chia $n - 1$ là ma trận hiệp phương sai (Bài 11-05);
-- $XX^T$ (cỡ $n \times n$) so sánh các **mẫu**.
-
-<div class="textbook-definition" markdown="1">
-**Định nghĩa.** **Ma trận Gram** của các mẫu là $K = XX^T$, với $K_{ij} = x_i^Tx_j$.
-</div>
-
-$K$ đối xứng và nửa xác định dương (Bài 10-04), và $K_{ii} = \lVert x_i \rVert^2$. Khoảng cách Euclid cũng đọc được từ $K$: $\lVert x_i - x_j \rVert^2 = K_{ii} - 2K_{ij} + K_{jj}$.
-
-## Độ tương tự cosin
-
-<div class="textbook-definition" markdown="1">
-**Định nghĩa.** **Độ tương tự cosin** của hai vectơ khác $0$ là
-
-$$
-\cos(x, y) = \frac{x^Ty}{\lVert x \rVert\,\lVert y \rVert} \in [-1, 1].
-$$
-</div>
-
-Theo Bài 01-02, đây là cosin của góc giữa $x$ và $y$. Nó bằng $1$ khi hai vectơ cùng hướng, $0$ khi vuông góc, $-1$ khi ngược hướng, và **không đổi khi nhân một vectơ với số dương**. Nếu chuẩn hoá mỗi hàng của $X$ thành vectơ đơn vị (được $\hat X$), ma trận độ tương tự cosin chính là ma trận Gram $\hat X\hat X^T$.
-
-<div class="textbook-example" markdown="1">
-**Ví dụ 1 (ví dụ mở đầu).** Với $X$ là bảng trên,
-
-$$
-XX^T = \begin{bmatrix} 5 & 10 & 2 & 3 \\ 10 & 20 & 4 & 6 \\ 2 & 4 & 2 & 1 \\ 3 & 6 & 1 & 10 \end{bmatrix}, \qquad \hat X\hat X^T \approx \begin{bmatrix} 1 & 1 & 0{,}632 & 0{,}424 \\ 1 & 1 & 0{,}632 & 0{,}424 \\ 0{,}632 & 0{,}632 & 1 & 0{,}224 \\ 0{,}424 & 0{,}424 & 0{,}224 & 1 \end{bmatrix}.
-$$
-
-Chẳng hạn $\cos(a, c) = \tfrac{2}{\sqrt5\sqrt2} = \tfrac{2}{\sqrt{10}} \approx 0{,}632$. Theo cosin, $b$ giống hệt $a$ (cosin bằng $1$), rồi tới $c$, cuối cùng là $d$. Thứ tự này khớp trực giác về nội dung.
-</div>
-
-**Liên hệ với khoảng cách.** Với vectơ đơn vị, $\lVert \hat x - \hat y \rVert^2 = 2 - 2\cos(x, y)$: trên mặt cầu đơn vị, xếp hạng theo cosin và theo khoảng cách Euclid là một. Vì vậy nhiều hệ thống chuẩn hoá embedding rồi dùng tích vô hướng.
-
-## Ứng dụng: tìm kiếm ngữ nghĩa bằng embedding
-
-Các mô hình ngôn ngữ hiện đại biến mỗi câu, đoạn văn hay ảnh thành một vectơ **embedding** $e \in \mathbb{R}^d$ (thường $d$ từ vài trăm đến vài nghìn), sao cho nội dung giống nhau cho vectơ gần cùng hướng. Tìm kiếm ngữ nghĩa (và hệ RAG cung cấp ngữ cảnh cho chatbot) làm như sau: lập ma trận $\hat E$ gồm embedding đã chuẩn hoá của mọi tài liệu, tính embedding $\hat q$ của câu hỏi, rồi lấy các tài liệu có giá trị lớn nhất trong vectơ $\hat E\hat q$, tức cosin lớn nhất. Một phép nhân ma trận–vectơ thay cho việc so khớp từ khoá. Cơ chế attention trong Transformer (khoá Học sâu, Chương 07) cũng dựa trên tích vô hướng giữa các vectơ truy vấn và khoá.
-
-## Minh hoạ
+Để loại bỏ ảnh hưởng của độ dài (như văn bản dài gấp đôi nhưng cùng chủ đề), ta chiếu mọi vectơ mẫu lên **mặt cầu đơn vị** bằng cách chia cho chuẩn Euclid của chúng. Lúc này, góc giữa hai vectơ chính là thước đo thuần túy nhất về sự giống nhau của chủ đề: hai vectơ cùng hướng có cosin bằng $1$, vuông góc có cosin bằng $0$.
 
 {% include interactive-frame.html path="interactives/chapter14/cosin.html" title="Minh hoạ: độ tương tự cosin" description="Kéo các vectơ bài báo và truy vấn q, so sánh cosin với khoảng cách." height="640px" %}
 
@@ -88,7 +47,103 @@ Các mô hình ngôn ngữ hiện đại biến mỗi câu, đoạn văn hay ả
 
 {% include reel.html src="cosine-embedding.mp4" caption="Văn bản a = (1; 2; 0), b = (2; 4; 0) = 2a, c = (0; 1; 1), d = (3; 0; 1). Theo khoảng cách Euclid, c gần a hơn b (√3 < √5), trái trực giác. Chuẩn hoá về mặt cầu đơn vị: a và b trùng nhau. Cosin: cos(a, b) = 1, cos(a, c) ≈ 0,63, cos(a, d) ≈ 0,42. Bản im lặng." %}
 
-## Bài tập
+## 3. Định nghĩa và Kết quả chính
+
+<div class="textbook-definition" markdown="1">
+**Định nghĩa 1 (Ma trận dữ liệu và ma trận Gram).** Với $n$ mẫu, mỗi mẫu là một **vectơ đặc trưng** $x_i \in \mathbb{R}^d$, **ma trận dữ liệu** là $X \in \mathbb{R}^{n \times d}$ có hàng thứ $i$ là $x_i^T$ (cột thứ $j$ chứa giá trị của đặc trưng $j$ trên mọi mẫu). **Ma trận Gram** của các mẫu là $K = XX^T \in \mathbb{R}^{n \times n}$, với $K_{ij} = x_i^Tx_j$.
+</div>
+
+Quy ước "hàng là mẫu" là chuẩn trong NumPy, pandas, scikit-learn và PyTorch. Nhiều phép toán trên toàn bộ dữ liệu trở thành một phép nhân ma trận:
+- $Xw$ là vectơ gồm $n$ tích vô hướng $x_i^Tw$ (dự đoán của một mô hình tuyến tính trên mọi mẫu, Bài 14-02);
+- $\tfrac1n\mathbf{1}^TX$ là vectơ trung bình của các đặc trưng;
+- $X^TX$ ($d \times d$) so sánh các **đặc trưng**; sau khi trừ trung bình, chia $n - 1$ là ma trận hiệp phương sai (Bài 11-05);
+- $K = XX^T$ ($n \times n$) đối xứng, nửa xác định dương (Bài 10-04) và thoả $K_{ii} = \lVert x_i \rVert^2$.
+
+<div class="textbook-definition" markdown="1">
+**Định nghĩa 2 (Độ tương tự cosin).** **Độ tương tự cosin** của hai vectơ khác $0$ là
+
+$$
+\cos(x, y) = \frac{x^Ty}{\lVert x \rVert\,\lVert y \rVert} \in [-1, 1].
+$$
+</div>
+
+Theo Bài 01-02, đây chính là cosin của góc giữa $x$ và $y$: bằng $1$ khi cùng hướng, $0$ khi vuông góc, $-1$ khi ngược hướng, và **không đổi khi nhân một vectơ với số dương**. Nếu chuẩn hoá mỗi hàng của $X$ thành vectơ đơn vị (được $\hat X$), ma trận độ tương tự cosin chính là ma trận Gram $\hat X\hat X^T$.
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 1 (Liên hệ giữa Gram, khoảng cách và cosin).**
+1. Khoảng cách Euclid bình phương đọc trực tiếp từ ma trận Gram $K = XX^T$:
+   $$\lVert x_i - x_j \rVert^2 = K_{ii} - 2K_{ij} + K_{jj}.$$
+2. Với hai vectơ đơn vị $\hat x, \hat y$, ta có $\lVert \hat x - \hat y \rVert^2 = 2 - 2\cos(x, y)$. Do đó, trên mặt cầu đơn vị, xếp hạng theo độ tương tự cosin lớn nhất và theo khoảng cách Euclid nhỏ nhất là trùng nhau.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Khai triển tích vô hướng cho $\lVert x_i - x_j \rVert^2 = (x_i - x_j)^T(x_i - x_j) = x_i^Tx_i - 2x_i^Tx_j + x_j^Tx_j = K_{ii} - 2K_{ij} + K_{jj}$. Khi $\lVert \hat x \rVert = \lVert \hat y \rVert = 1$, ta có $K_{ii} = K_{jj} = 1$ và $K_{ij} = \cos(x, y)$, suy ra $\lVert \hat x - \hat y \rVert^2 = 2 - 2\cos(x, y)$. Vì $c \mapsto 2 - 2c$ là hàm giảm, cực tiểu khoảng cách tương đương cực đại cosin.
+</div>
+
+## 4. Ví dụ minh họa và Tính toán
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 1 (Từ bảng văn bản mở đầu).** Với $X$ là bảng bốn văn bản $a, b, c, d$:
+
+$$
+XX^T = \begin{bmatrix} 5 & 10 & 2 & 3 \\ 10 & 20 & 4 & 6 \\ 2 & 4 & 2 & 1 \\ 3 & 6 & 1 & 10 \end{bmatrix}, \qquad \hat X\hat X^T \approx \begin{bmatrix} 1 & 1 & 0{,}632 & 0{,}424 \\ 1 & 1 & 0{,}632 & 0{,}424 \\ 0{,}632 & 0{,}632 & 1 & 0{,}224 \\ 0{,}424 & 0{,}424 & 0{,}224 & 1 \end{bmatrix}.
+$$
+
+Chẳng hạn $\cos(a, c) = \tfrac{2}{\sqrt5\sqrt2} = \tfrac{2}{\sqrt{10}} \approx 0{,}632$. Theo cosin, $b$ giống hệt $a$ (cosin bằng $1$), rồi tới $c$, cuối cùng là $d$. Thứ tự này khớp hoàn toàn với trực giác về nội dung.
+</div>
+
+## 5. Ứng dụng
+
+**Tìm kiếm ngữ nghĩa bằng embedding.** Các mô hình ngôn ngữ hiện đại biến mỗi câu, đoạn văn hay ảnh thành một vectơ **embedding** $e \in \mathbb{R}^d$ (thường $d$ từ vài trăm đến vài nghìn), sao cho nội dung giống nhau cho các vectơ gần cùng hướng. Tìm kiếm ngữ nghĩa (và hệ thống RAG cung cấp ngữ cảnh cho chatbot) hoạt động như sau: lập ma trận $\hat E$ gồm các embedding đã chuẩn hoá của mọi tài liệu, tính embedding $\hat q$ của câu hỏi, rồi lấy các tài liệu có giá trị lớn nhất trong vectơ $\hat E\hat q$, tức cosin lớn nhất. Một phép nhân ma trận–vectơ thay thế cho việc so khớp từ khoá. Cơ chế attention trong Transformer (khoá Học sâu, Chương 07) cũng dựa trên tích vô hướng giữa các vectơ truy vấn và khoá.
+
+## 6. Bài tập và mở rộng
+
+### Bậc 1: Tính toán cơ bản
+**Bài 1.1.** Cho hai vectơ đặc trưng $u = (1, -2, 2)^T$ và $v = (2, 1, -2)^T$. Tính tích vô hướng $u^Tv$, chuẩn $\lVert u \rVert, \lVert v \rVert$ và độ tương tự cosin $\cos(u, v)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$u^Tv = 1(2) + (-2)(1) + 2(-2) = -4$. $\lVert u \rVert = \sqrt{1 + 4 + 4} = 3$, $\lVert v \rVert = \sqrt{4 + 1 + 4} = 3$. Vậy $\cos(u, v) = -4/9$.
+
+</details>
+
+### Bậc 2: Hiểu khái niệm
+**Bài 2.1.** Nếu một ma trận dữ liệu $X \in \mathbb{R}^{1000 \times 50}$ có $1000$ văn bản và $50$ từ khoá, kích thước của ma trận Gram $XX^T$ và ma trận hiệp phương sai (từ $X^TX$) lần lượt là bao nhiêu? Mỗi ma trận đo mối quan hệ giữa đối tượng nào?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$XX^T$ có kích thước $1000 \times 1000$, chứa tích vô hướng giữa mọi cặp **văn bản (mẫu)**. $X^TX$ có kích thước $50 \times 50$, đo mối liên hệ giữa mọi cặp **từ khoá (đặc trưng)**.
+
+</details>
+
+### Bậc 3: Phân tích và Chứng minh
+**Bài 3.1.** Chứng minh rằng mọi phần tử trên đường chéo chính của ma trận độ tương tự cosin $S = \hat{X}\hat{X}^T$ luôn bằng $1$, và mọi phần tử ngoài đường chéo luôn nằm trong $[-1, 1]$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Mỗi hàng $\hat{x}_i$ của $\hat{X}$ có $\lVert \hat{x}_i \rVert = 1$, nên $S_{ii} = \hat{x}_i^T \hat{x}_i = \lVert \hat{x}_i \rVert^2 = 1$. Với $i \neq j$, theo bất đẳng thức Cauchy–Schwarz, $\lvert S_{ij} \rvert = \lvert \hat{x}_i^T \hat{x}_j \rvert \le \lVert \hat{x}_i \rVert \lVert \hat{x}_j \rVert = 1$, nên $S_{ij} \in [-1, 1]$.
+
+</details>
+
+### Bậc 4: So sánh và Tư duy phản biện
+**Bài 4.1.** Khi nào khoảng cách Euclid phù hợp hơn độ tương tự cosin? Hãy nêu một ví dụ thực tế trong phân tích dữ liệu mà độ lớn tuyệt đối của vectơ mang ý nghĩa quan trọng.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Khoảng cách Euclid phù hợp hơn khi **độ lớn tuyệt đối** mang thông tin thiết yếu — ví dụ phân loại khách hàng theo lịch sử chi tiêu (`(100k, 200k)` và `(10M, 20M)` có cùng tỷ lệ nhưng sức mua khác nhau 100 lần), hoặc so sánh toạ độ vật lý/cảm biến (nhiệt độ, áp suất) mà không nên bị đồng nhất khi nhân hệ số.
+
+</details>
+
+### Bậc 5: Khám phá mở rộng
+**Bài 5.1.** Trong nhiều bài toán phân loại văn bản, người ta trừ đi vectơ trung bình $\mu = \tfrac{1}{n}\sum_{i=1}^n x_i$ khỏi mọi hàng trước khi tính cosin (gọi là *centered cosine similarity* hay **hệ số tương quan Pearson**). Hãy giải thích ý nghĩa hình học của phép biến đổi này đối với hai vectơ đặc trưng.
+
+---
+
+**Luyện tập thêm.** Các bài tập dưới đây rèn luyện tính toán ma trận Gram, chuẩn hoá embedding và các tính chất của độ tương tự cosin.
 
 **Bài tập 1.** Với $X$ của Ví dụ 1, dùng ma trận Gram tính $\lVert c - d \rVert$.
 

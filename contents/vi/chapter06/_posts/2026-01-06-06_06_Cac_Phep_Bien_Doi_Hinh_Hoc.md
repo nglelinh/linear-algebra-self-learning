@@ -21,11 +21,28 @@ excerpt: "Ma trận của phép quay, phản xạ, co giãn, trượt và chiế
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
 Ở Bài 6.2, phép "quay $60^\circ$ rồi phản xạ qua $y = x$" có ma trận $\begin{bmatrix} \sqrt3/2 & 1/2 \\ 1/2 & -\sqrt3/2 \end{bmatrix}$ với định thức $-1$. Nó giữ độ dài và lật hình. Có phải nó là một phép phản xạ qua đường thẳng nào đó? Bài này cho công thức chung của phép phản xạ qua đường thẳng làm góc $\theta$ với trục $x$, và ta sẽ thấy câu trả lời là có, với $\theta = 15^\circ$.
 
-## Trong mặt phẳng
+**Câu hỏi:** Làm thế nào viết được ma trận cho từng phép biến đổi hình học quen thuộc trong $\mathbb{R}^2$ và $\mathbb{R}^3$ (quay, phản xạ, co giãn, trượt, chiếu), nhận diện nhanh chúng qua $\det A$ và $A^2$, và đưa cả phép tịnh tiến vào phép nhân ma trận?
+
+## 2. Trực giác và Khám phá
+
+Mọi phép biến đổi tuyến tính trong $\mathbb{R}^2$ hay $\mathbb{R}^3$ đều được đọc trực tiếp từ ảnh của các vectơ cơ sở chuẩn $e_1, e_2$ (hoặc $e_1, e_2, e_3$). Chỉ cần hỏi "đơn vị trên mỗi trục đi đâu?" là ta có ngay từng cột của ma trận:
+
+- Nếu hình vuông đơn vị chỉ bị quay hoặc lật mà giữ nguyên độ dài ($A^TA = I$), thì $\det A = +1$ tương ứng với phép quay (giữ hướng), còn $\det A = -1$ tương ứng với phép phản xạ (lật hướng, $A^2 = I$).
+- Nếu không gian bị ép phẳng lên một đường thẳng hay mặt phẳng (phép chiếu), thì làm hai lần cũng như làm một lần ($A^2 = A$) và $\det A = 0$.
+
+Hãy thử chọn từng ma trận mẫu và kéo thanh trượt $t$ trong minh hoạ tương tác cũng như xem video ngắn dưới đây:
+
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=map" title="Minh hoạ: các phép biến đổi hình học" description="Chọn ma trận mẫu và kéo t từ 0 tới 1 để xem quay, đối xứng, trượt, chiếu, co giãn." height="660px" %}
+
+### Video ngắn: Quay, phản xạ, trượt, chiếu qua ảnh của cơ sở
+
+{% include reel.html src="basis-images-columns.mp4" caption="Phần các phép biến đổi hình học, xem từ 0:30: quay 30° cho cột (cos 30°; sin 30°) và (−sin 30°; cos 30°), phản xạ qua y = x đổi chỗ e₁ và e₂, trượt ngang đưa e₂ tới (1; 1), chiếu lên trục x ép e₂ về 0. Bản im lặng." %}
+
+## 3. Định nghĩa và Kết quả chính
 
 Mỗi ma trận dưới đây được viết bằng cách hỏi: $e_1$ và $e_2$ đi đâu (Bài 6.2).
 
@@ -73,6 +90,18 @@ $$
 Co giãn và trượt: đọc trực tiếp ảnh của $e_1, e_2$.
 </div>
 
+Nhận biết nhanh: phép chiếu có $A^2 = A$ (chiếu hai lần như một lần); phép phản xạ có $A^2 = I$; phép quay và phản xạ có $A^TA = I$ (giữ độ dài), phân biệt bằng dấu định thức.
+
+<div class="textbook-definition" markdown="1">
+**Định nghĩa 1 (Chiếu và phản xạ qua mặt phẳng trong $\mathbb{R}^3$).** Với mặt phẳng qua gốc có vectơ pháp tuyến đơn vị $n \in \mathbb{R}^3$, phần của $x$ dọc theo $n$ là $(nn^T)x$. Bỏ phần đó đi cho *phép chiếu vuông góc* lên mặt phẳng, và trừ hai lần cho *phép phản xạ* qua mặt phẳng:
+
+$$
+P = I - nn^T, \qquad H = I - 2nn^T .
+$$
+</div>
+
+## 4. Ví dụ minh họa và Tính toán
+
 <div class="textbook-example" markdown="1">
 **Ví dụ 1.** Trả lời ví dụ mở đầu: cần $\cos 2\theta = \tfrac{\sqrt3}{2}$, $\sin 2\theta = \tfrac12$, tức $2\theta = 30^\circ$. Vậy "quay $60^\circ$ rồi phản xạ qua $y = x$" chính là phản xạ qua đường thẳng làm góc $15^\circ$ với trục $x$. Tổng quát hơn, $H_\beta H_\alpha = R_{2(\beta - \alpha)}$: hai lần phản xạ cho một phép quay (Bài tập 4), và $H_\beta R_\alpha$ lại là một phép phản xạ.
 </div>
@@ -81,12 +110,8 @@ Co giãn và trượt: đọc trực tiếp ảnh của $e_1, e_2$.
 **Ví dụ 2.** Chiếu lên đường $y = 2x$: $u = \tfrac{1}{\sqrt5}(1, 2)$, $uu^T = \tfrac15 \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$, khớp với Ví dụ 2 Bài 6.5. Phản xạ: $2uu^T - I = \tfrac15 \begin{bmatrix} -3 & 4 \\ 4 & 3 \end{bmatrix}$, khớp với Ví dụ 3 Bài 6.5. Hai cách (công thức và đổi cơ sở) cho cùng kết quả.
 </div>
 
-Nhận biết nhanh: phép chiếu có $A^2 = A$ (chiếu hai lần như một lần); phép phản xạ có $A^2 = I$; phép quay và phản xạ có $A^TA = I$ (giữ độ dài), phân biệt bằng dấu định thức.
-
-## Trong không gian
-
 <div class="textbook-example" markdown="1">
-**Ví dụ 3 (quay quanh trục $z$).** Quay góc $\theta$ quanh trục $z$ giữ nguyên $e_3$ và quay mặt phẳng $xy$:
+**Ví dụ 3 (quay quanh trục $z$ trong $\mathbb{R}^3$).** Quay góc $\theta$ quanh trục $z$ giữ nguyên $e_3$ và quay mặt phẳng $xy$:
 
 $$
 R_z(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix} .
@@ -95,10 +120,8 @@ $$
 Quay quanh trục $x$ hay $y$ viết tương tự, đặt khối $2 \times 2$ vào hai toạ độ còn lại.
 </div>
 
-Với mặt phẳng qua gốc có pháp tuyến đơn vị $n$, phần của $x$ dọc theo $n$ là $(nn^T)x$. Bỏ phần đó đi được phép chiếu lên mặt phẳng, $I - nn^T$; trừ hai lần được phép phản xạ, $I - 2nn^T$.
-
 <div class="textbook-example" markdown="1">
-**Ví dụ 4.** Mặt phẳng $x + y + z = 0$, $n = \tfrac{1}{\sqrt3}(1, 1, 1)$, $nn^T = \tfrac13 J$ với $J$ là ma trận toàn số 1:
+**Ví dụ 4 (chiếu và phản xạ qua mặt phẳng trong $\mathbb{R}^3$).** Mặt phẳng $x + y + z = 0$, $n = \tfrac{1}{\sqrt3}(1, 1, 1)$, $nn^T = \tfrac13 J$ với $J$ là ma trận toàn số 1:
 
 $$
 \text{Chiếu: } I - \tfrac13 J = \frac13 \begin{bmatrix} 2 & -1 & -1 \\ -1 & 2 & -1 \\ -1 & -1 & 2 \end{bmatrix}, \qquad \text{Phản xạ: } I - \tfrac23 J = \frac13 \begin{bmatrix} 1 & -2 & -2 \\ -2 & 1 & -2 \\ -2 & -2 & 1 \end{bmatrix} .
@@ -107,9 +130,9 @@ $$
 Kiểm tra: phép chiếu đưa $(1, 1, 1)$ về 0 và giữ $(1, -1, 0)$. Hạng của phép chiếu là 2: ảnh là mặt phẳng, hạt nhân là đường pháp tuyến.
 </div>
 
-## Ứng dụng: toạ độ thuần nhất trong đồ hoạ
+## 5. Ứng dụng
 
-Tịnh tiến $x \mapsto x + t$ không tuyến tính (Bài 6.1), nhưng đồ hoạ máy tính cần nó liên tục. Mẹo: ghi điểm $(x, y)$ thành $(x, y, 1)$ trong $\mathbb{R}^3$. Khi đó
+Tịnh tiến $x \mapsto x + t$ không tuyến tính (Bài 6.1), nhưng đồ hoạ máy tính cần nó liên tục. Mẹo: dùng *toạ độ thuần nhất*, ghi điểm $(x, y)$ thành $(x, y, 1)$ trong $\mathbb{R}^3$. Khi đó
 
 $$
 \begin{bmatrix} 1 & 0 & t_1 \\ 0 & 1 & t_2 \\ 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} x \\ y \\ 1 \end{bmatrix} = \begin{bmatrix} x + t_1 \\ y + t_2 \\ 1 \end{bmatrix} .
@@ -117,15 +140,60 @@ $$
 
 Tịnh tiến $(2, 5)$ theo $(3, -1)$ cho $(5, 4)$. Giờ quay, co giãn và tịnh tiến đều là ma trận $3 \times 3$, ghép với nhau bằng phép nhân. Trong 3D người ta dùng ma trận $4 \times 4$ theo cùng cách; đây là nền tảng của mọi engine đồ hoạ (Chương 12).
 
-## Minh hoạ
+## 6. Bài tập và mở rộng
 
-{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=map" title="Minh hoạ: các phép biến đổi hình học" description="Chọn ma trận mẫu và kéo t từ 0 tới 1 để xem quay, đối xứng, trượt, chiếu, co giãn." height="660px" %}
+**Bậc 1 — Nhận biết & Tính toán trực tiếp**
 
-### Video ngắn: Quay, phản xạ, trượt, chiếu qua ảnh của cơ sở
+1. Viết ma trận của phép chiếu vuông góc lên đường thẳng làm góc $30^\circ$ với trục $x$ trong $\mathbb{R}^2$, và của phép phản xạ qua đường thẳng đó.
+2. Viết ma trận của phép quay góc $90^\circ$ quanh trục $y$ trong $\mathbb{R}^3$ (từ $z$ sang $x$) và tính ảnh của $(1, 4, -2)$.
 
-{% include reel.html src="basis-images-columns.mp4" caption="Phần các phép biến đổi hình học, xem từ 0:30: quay 30° cho cột (cos 30°; sin 30°) và (−sin 30°; cos 30°), phản xạ qua y = x đổi chỗ e₁ và e₂, trượt ngang đưa e₂ tới (1; 1), chiếu lên trục x ép e₂ về 0. Bản im lặng." %}
+<details markdown="1">
+<summary>Đáp án</summary>
 
-## Bài tập
+1. Với $u = (\cos 30^\circ, \sin 30^\circ) = (\tfrac{\sqrt3}{2}, \tfrac12)$: phép chiếu là $uu^T = \begin{bmatrix} 3/4 & \sqrt3/4 \\ \sqrt3/4 & 1/4 \end{bmatrix}$; phép phản xạ là $H_{30^\circ} = \begin{bmatrix} 1/2 & \sqrt3/2 \\ \sqrt3/2 & -1/2 \end{bmatrix}$.
+2. $R_y(90^\circ) = \begin{bmatrix} \cos 90^\circ & 0 & \sin 90^\circ \\ 0 & 1 & 0 \\ -\sin 90^\circ & 0 & \cos 90^\circ \end{bmatrix} = \begin{bmatrix} 0 & 0 & 1 \\ 0 & 1 & 0 \\ -1 & 0 & 0 \end{bmatrix}$; ảnh của $(1, 4, -2)$ là $(-2, 4, -1)$.
+
+</details>
+
+**Bậc 2 — Hiểu bản chất & Giải thích**
+
+3. Không tính riêng từng giá trị, hãy nhìn vào dấu của $\det A$ và tính chất của $A^2$ để phân loại ba ma trận $2 \times 2$ sau:
+   (a) $A_1 = \begin{bmatrix} 0.8 & -0.6 \\ 0.6 & 0.8 \end{bmatrix}$, (b) $A_2 = \begin{bmatrix} 0.8 & 0.6 \\ 0.6 & -0.8 \end{bmatrix}$, (c) $A_3 = \begin{bmatrix} 0.64 & 0.48 \\ 0.48 & 0.36 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+(a) $A_1^T A_1 = I$ và $\det A_1 = 1$: phép quay. (b) $A_2^T A_2 = I$, $A_2^2 = I$ và $\det A_2 = -1$: phép phản xạ. (c) $A_3^2 = A_3$ và $\det A_3 = 0$: phép chiếu vuông góc.
+
+</details>
+
+**Bậc 3 — Vận dụng & Kết nối**
+
+4. Tìm ma trận của phép phản xạ qua mặt phẳng $2x - y + 2z = 0$ trong $\mathbb{R}^3$, rồi tính ảnh của điểm $(3, 0, 0)$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Vectơ pháp tuyến đơn vị $n = \tfrac13(2, -1, 2)$. Do đó $H = I - 2nn^T = \frac19 \begin{bmatrix} 1 & 4 & -8 \\ 4 & 7 & 4 \\ -8 & 4 & 1 \end{bmatrix}$. Ảnh của $(3, 0, 0)$ là $\tfrac13(1, 4, -8)$.
+
+</details>
+
+**Bậc 4 — Chứng minh & Phân tích**
+
+5. Cho $P = I - nn^T$ và $H = I - 2nn^T$ với $n \in \mathbb{R}^3$ là vectơ đơn vị ($n^T n = 1$). Chứng minh bằng đại số rằng $P^2 = P$, $H^2 = I$, và $H n = -n$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+$P^2 = (I - nn^T)(I - nn^T) = I - 2nn^T + n(n^T n)n^T = I - 2nn^T + nn^T = P$. Tương tự $H^2 = I - 4nn^T + 4n(n^T n)n^T = I$. Và $Hn = n - 2n(n^T n) = n - 2n = -n$.
+
+</details>
+
+**Bậc 5 — Thử thách & Mở rộng**
+
+6. Trong đồ hoạ 2D dùng toạ độ thuần nhất $3 \times 3$, viết ma trận biến đổi duy nhất $M$ thực hiện chuỗi thao tác: co giãn quanh điểm $c = (2, 1)$ với hệ số $(3, 2)$, sau đó quay $90^\circ$ quanh gốc toạ độ. Kiểm tra điểm $(2, 1)$ đi về đâu và giải thích vì sao điểm $c$ chỉ chịu tác động của phép quay cuối cùng.
+
+**Luyện tập thêm.**
 
 **Bài tập 1 (cơ bản).** Viết ma trận phép quay $60^\circ$ rồi phản xạ qua đường $y = x$, tìm hạt nhân và ảnh của nó.
 
@@ -172,7 +240,7 @@ $M = T(c)\, R(\theta)\, T(-c)$ với $T(c)$ là ma trận tịnh tiến. $M(c_1,
 
 </details>
 
-## Bài tập tổng hợp Chương 6 (10 bài)
+### Bài tập tổng hợp Chương 6 (10 bài)
 
 1. Kiểm tra $T(x, y) = (x + y, x - 2y, 3y)$ có phải ánh xạ tuyến tính không và viết ma trận của $T$.
 2. Ánh xạ $T(x, y) = (x + 1, 2y)$ có tuyến tính không? Vì sao?

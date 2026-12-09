@@ -20,20 +20,39 @@ excerpt: "Solve x′ = Ax with eigenvectors: x(t) = Σ cᵢ e^{λᵢt} vᵢ; cla
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
-Two connected rooms have temperatures (relative to outside) $x_1(t)$ and $x_2(t)$. Each room loses heat outside and exchanges heat with the other:
+Two connected rooms have temperatures (relative to outside) $x_1(t)$ and $x_2(t)$. Each room loses heat outside and exchanges heat with the other according to
 
 $$
 x_1' = -2x_1 + x_2, \qquad x_2' = x_1 - 2x_2, \qquad\text{i.e.}\qquad x' = Ax,\ A = \begin{bmatrix} -2 & 1 \\ 1 & -2 \end{bmatrix}.
 $$
 
-The two equations are coupled. But for a single equation $x' = \lambda x$ we know the solution $x = ce^{\lambda t}$. In the eigen-coordinates of $A$ (Lesson 09-04), the system splits into two such equations.
+**Question:** Because the two equations are coupled, we cannot solve for $x_1$ and $x_2$ separately right away. How can we decouple them into scalar equations $y' = \lambda y$, whose solution $y(t) = ce^{\lambda t}$ we already know?
 
-## Solutions from eigenvectors
+In the eigen-coordinates of $A$ (Lesson 09-04), the coupled system splits into two independent scalar equations $y_1' = \lambda_1 y_1$ and $y_2' = \lambda_2 y_2$. Transforming back to the original variables gives the general solution as a linear combination of exponentials $e^{\lambda_i t} v_i$.
+
+## 2. Intuition and Exploration
+
+### Phase portraits of $2 \times 2$ systems
+
+The origin $x = 0$ is always an equilibrium of $x' = Ax$. For a $2 \times 2$ matrix $A$, the geometry of trajectories near $0$ (the phase portrait) is completely governed by the two eigenvalues:
+
+- **Two negative real eigenvalues**: *stable node*. All trajectories enter $0$, eventually tangent to the eigendirection with the smaller $\lvert\lambda\rvert$ (the slower-decaying mode).
+- **Two positive real eigenvalues**: *unstable node*; trajectories move away from $0$.
+- **Real eigenvalues of opposite signs**: *saddle*. Trajectories enter along the negative eigendirection and exit along the positive one; most solutions go to infinity.
+- **Complex pair $a \pm bi$ with $a < 0$**: *stable spiral*; trajectories spiral into $0$ (damped oscillation, Lesson 09-05).
+- **Complex pair $a \pm bi$ with $a > 0$**: *unstable spiral*.
+- **Purely imaginary pair $\pm bi$**: *center*; trajectories are closed ellipses (undamped oscillation).
+
+### Interactive: Phase portraits of x′ = Ax
+
+{% include interactive-frame.html path="interactives/chapter09/pha.html?preset=saddle&lang=en" title="Interactive: phase portraits of x′ = Ax" description="Pick node, saddle, spiral or center; click the plot to drop an initial point." height="640px" %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-theorem" markdown="1">
-**Theorem 1.** If $Av = \lambda v$, then $x(t) = e^{\lambda t}v$ solves $x' = Ax$. If $A$ is diagonalizable with eigenpairs $(\lambda_i, v_i)$, every solution has the form
+**Theorem 1 (Solutions from eigenvectors).** If $Av = \lambda v$, then $x(t) = e^{\lambda t}v$ solves $x' = Ax$. If $A$ is diagonalizable with eigenpairs $(\lambda_i, v_i)$, every solution has the form
 
 $$
 x(t) = c_1e^{\lambda_1t}v_1 + \dots + c_ne^{\lambda_nt}v_n,
@@ -46,19 +65,8 @@ with constants $c_i$ determined by $x(0) = c_1v_1 + \dots + c_nv_n$.
 **Proof.** $\frac{d}{dt}(e^{\lambda t}v) = \lambda e^{\lambda t}v = e^{\lambda t}Av = A(e^{\lambda t}v)$. Linear combinations of solutions are solutions. Conversely, given a solution $x(t)$, let $y = P^{-1}x$; then $y' = P^{-1}APy = Dy$, i.e. $y_i' = \lambda_iy_i$, so $y_i = c_ie^{\lambda_it}$ and $x = Py$ has the stated form.
 </div>
 
-<div class="textbook-example" markdown="1">
-**Example 1 (the motivating example).** $A = \begin{bmatrix} -2 & 1 \\ 1 & -2 \end{bmatrix}$ has eigenvalue $-1$ with $v_1 = (1, 1)$ and $-3$ with $v_2 = (1, -1)$. With $x(0) = (3, 1)$: $c_1(1,1) + c_2(1,-1) = (3, 1)$ gives $c_1 = 2$, $c_2 = 1$. So
-
-$$
-x(t) = 2e^{-t}\begin{bmatrix} 1 \\ 1 \end{bmatrix} + e^{-3t}\begin{bmatrix} 1 \\ -1 \end{bmatrix}.
-$$
-
-The temperature difference $x_1 - x_2 = 2e^{-3t}$ dies quickly; the average $\tfrac12(x_1 + x_2) = 2e^{-t}$ decays more slowly. After a few minutes the rooms are nearly at the same temperature, and then they cool together.
-</div>
-
-## The matrix exponential
-
-For a scalar equation the solution is $x(t) = e^{at}x(0)$. For systems, define
+<div class="textbook-definition" markdown="1">
+**Definition 1 (The matrix exponential).** For a scalar equation the solution is $x(t) = e^{at}x(0)$. For systems $x' = Ax$, define
 
 $$
 e^{At} = I + At + \frac{(At)^2}{2!} + \frac{(At)^3}{3!} + \cdots.
@@ -69,37 +77,107 @@ This series always converges, and $x(t) = e^{At}x(0)$ is the unique solution of 
 $$
 e^{At} = Pe^{Dt}P^{-1}, \qquad e^{Dt} = \operatorname{diag}(e^{\lambda_1t}, \dots, e^{\lambda_nt}).
 $$
-
-## Classifying equilibria
-
-The point $x = 0$ is always an equilibrium of $x' = Ax$. For a $2 \times 2$ matrix $A$, the shape of the trajectories near $0$ (the phase portrait) is determined by the two eigenvalues:
-
-- **Two negative real eigenvalues**: *stable node*. All trajectories enter $0$, eventually tangent to the eigendirection with the smaller $\lvert\lambda\rvert$ (Example 1: direction $(1, 1)$).
-- **Two positive real eigenvalues**: *unstable node*; trajectories leave.
-- **Real eigenvalues of opposite signs**: *saddle*. Trajectories come in along the negative eigendirection and leave along the positive one; most solutions go to infinity.
-- **Complex pair $a \pm bi$ with $a < 0$**: *stable spiral*; trajectories spiral into $0$ (damped oscillation, Lesson 09-05).
-- **Complex pair $a \pm bi$ with $a > 0$**: *unstable spiral*.
-- **Purely imaginary pair $\pm bi$**: *center*; trajectories are closed ellipses (undamped oscillation).
+</div>
 
 <div class="textbook-theorem" markdown="1">
-**Theorem 2 (Stability).** Every solution of $x' = Ax$ tends to $0$ as $t \to \infty$ if and only if every eigenvalue of $A$ has negative real part.
+**Theorem 2 (Stability).** Every solution of $x' = Ax$ tends to $0$ as $t \to \infty$ if and only if every eigenvalue of $A$ has negative real part ($\operatorname{Re} \lambda_i < 0$).
 </div>
 
 <div class="textbook-proof" markdown="1">
 **Proof (diagonalizable case).** For $\lambda = a + bi$, $\lvert e^{\lambda t} \rvert = e^{at}$, which tends to $0$ exactly when $a < 0$. If all real parts are negative, every term $c_ie^{\lambda_it}v_i$ tends to $0$. If some eigenvalue has real part $\ge 0$, the solution $e^{\lambda t}v$ (or its real part) does not tend to $0$.
 </div>
 
-Compare with Lesson 09-06: for the discrete system $x_{k+1} = Ax_k$ the stability condition is $\lvert\lambda_i\rvert < 1$; for the continuous system $x' = Ax$ it is $\operatorname{Re}\lambda_i < 0$. The link: $e^{\lambda}$ has modulus less than 1 exactly when $\operatorname{Re}\lambda < 0$.
+<div class="content-box insight-box textbook-block" markdown="1">
+**Discrete vs. continuous stability.** For the discrete system $x_{k+1} = Ax_k$ (Lesson 09-06), stability requires $\lvert\lambda_i\rvert < 1$ (inside the unit disk); for the continuous system $x' = Ax$, it requires $\operatorname{Re}\lambda_i < 0$ (the open left half-plane). The two match via the exponential map: $\lvert e^{\lambda} \rvert < 1$ if and only if $\operatorname{Re}\lambda < 0$.
+</div>
 
-## Application: a damped spring
+## 4. Worked Examples and Computation
 
-A mass on a damped spring satisfies $y'' + 2\zeta y' + y = 0$. Setting $x = (y, y')$ gives $x' = \begin{bmatrix} 0 & 1 \\ -1 & -2\zeta \end{bmatrix}x$, with eigenvalues $-\zeta \pm \sqrt{\zeta^2 - 1}$. For $\zeta = 0$: a center (oscillates forever); $0 < \zeta < 1$: a stable spiral (damped oscillation, like slightly soft car suspension); $\zeta > 1$: a stable node (returns to equilibrium without oscillating, like a door with a pneumatic closer). Suspension engineers choose $\zeta$ near $1$ so the mass returns to rest as fast as possible without bouncing.
+<div class="textbook-example" markdown="1">
+**Example 1 (Heat exchange between two rooms).** $A = \begin{bmatrix} -2 & 1 \\ 1 & -2 \end{bmatrix}$ has eigenvalue $-1$ with $v_1 = (1, 1)$ and $-3$ with $v_2 = (1, -1)$. With $x(0) = (3, 1)$: $c_1(1,1) + c_2(1,-1) = (3, 1)$ gives $c_1 = 2$, $c_2 = 1$. So
 
-## Interactive (Minh hoạ)
+$$
+x(t) = 2e^{-t}\begin{bmatrix} 1 \\ 1 \end{bmatrix} + e^{-3t}\begin{bmatrix} 1 \\ -1 \end{bmatrix}.
+$$
 
-{% include interactive-frame.html path="interactives/chapter09/pha.html?preset=saddle&lang=en" title="Interactive: phase portraits of x′ = Ax" description="Pick node, saddle, spiral or center; click the plot to drop an initial point." height="640px" %}
+The temperature difference $x_1 - x_2 = 2e^{-3t}$ dies quickly; the average $\tfrac12(x_1 + x_2) = 2e^{-t}$ decays more slowly. After a few minutes the rooms reach nearly the same temperature, and then they cool together toward $0$ along $(1, 1)$.
+</div>
 
-## Exercises
+<div class="textbook-example" markdown="1">
+**Example 2 (Computing $e^{At}$ via diagonalization).** For $A = \begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}$, $p_A(\lambda) = \lambda^2 + 3\lambda + 2 = (\lambda + 1)(\lambda + 2)$, giving $\lambda_1 = -1$ ($v_1 = (1, -1)$) and $\lambda_2 = -2$ ($v_2 = (1, -2)$). With $P = \begin{bmatrix} 1 & 1 \\ -1 & -2 \end{bmatrix}$ and $P^{-1} = \begin{bmatrix} 2 & 1 \\ -1 & -1 \end{bmatrix}$,
+
+$$
+e^{At} = P\begin{bmatrix} e^{-t} & 0 \\ 0 & e^{-2t} \end{bmatrix}P^{-1} = \begin{bmatrix} 2e^{-t} - e^{-2t} & e^{-t} - e^{-2t} \\ -2e^{-t} + 2e^{-2t} & -e^{-t} + 2e^{-2t} \end{bmatrix}.
+$$
+
+Check at $t = 0$: $e^{A\cdot 0} = I$, and since both eigenvalues are negative, the origin is a stable node.
+</div>
+
+## 5. Applications
+
+**A damped spring.** A mass on a damped spring satisfies $y'' + 2\zeta y' + y = 0$. Setting $x = (y, y')$ gives $x' = \begin{bmatrix} 0 & 1 \\ -1 & -2\zeta \end{bmatrix}x$, with eigenvalues $-\zeta \pm \sqrt{\zeta^2 - 1}$. For $\zeta = 0$: a center (oscillates forever); $0 < \zeta < 1$: a stable spiral (damped oscillation, like slightly soft car suspension); $\zeta > 1$: a stable node (returns to equilibrium without oscillating, like a door with a pneumatic closer). Suspension engineers choose $\zeta$ near $1$ (critical damping) so the mass returns to rest as fast as possible without bouncing.
+
+## 6. Exercises and Extensions
+
+### Tier 1: Computational
+
+1. Solve the initial value problem $x' = \begin{bmatrix} -1 & 0 \\ 2 & -3 \end{bmatrix}x$ with $x(0) = \begin{bmatrix} 2 \\ 5 \end{bmatrix}$, and classify the equilibrium $x = 0$.
+2. Classify the equilibrium $x = 0$ of $x' = Ax$ for (a) $A = \begin{bmatrix} -2 & 3 \\ -3 & -2 \end{bmatrix}$; (b) $A = \begin{bmatrix} 1 & 2 \\ 3 & 2 \end{bmatrix}$; (c) $A = \begin{bmatrix} 0 & 2 \\ -2 & 0 \end{bmatrix}$.
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 1)</summary>
+
+1. Lower triangular, so $\lambda_1 = -1$ ($v_1 = (1, 1)$) and $\lambda_2 = -3$ ($v_2 = (0, 1)$). Since $x(0) = 2v_1 + 3v_2$,
+   $$x(t) = 2e^{-t}\begin{bmatrix} 1 \\ 1 \end{bmatrix} + 3e^{-3t}\begin{bmatrix} 0 \\ 1 \end{bmatrix} = \begin{bmatrix} 2e^{-t} \\ 2e^{-t} + 3e^{-3t} \end{bmatrix}.$$
+   Both eigenvalues are real and negative: stable node.
+2. (a) $\lambda = -2 \pm 3i$: stable spiral. (b) $\lambda^2 - 3\lambda - 4 = 0 \implies \lambda = 4, -1$: saddle (unstable). (c) $\lambda = \pm 2i$: center.
+
+</details>
+
+### Tier 2: Conceptual
+
+3. In a stable node with two distinct negative eigenvalues (such as $\lambda_1 = -1$ and $\lambda_2 = -3$ in Example 1), why do almost all trajectories approach the origin tangent to the direction of $\lambda_1 = -1$ rather than $\lambda_2 = -3$?
+4. If $x' = Ax$ has a *center* at $x = 0$ (purely imaginary eigenvalues $\pm bi$), what happens if a tiny amount of friction is added (shifting the real part from $0$ to $-\varepsilon < 0$)?
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 2)</summary>
+
+3. As $t \to +\infty$, the factor $e^{-3t}$ decays much faster than $e^{-t}$ ($e^{-3t}/e^{-t} = e^{-2t} \to 0$). Thus whenever $c_1 \ne 0$, the term $c_1 e^{-t} v_1$ dominates, pulling trajectories tangent to $v_1$ (the eigendirection with smaller $\lvert\lambda\rvert$).
+4. Shifting $\operatorname{Re}\lambda$ from $0$ to $-\varepsilon < 0$ immediately turns the closed ellipses into inward-winding spirals: the *center* becomes a *stable spiral*. Physically, a center is fragile (not structurally stable).
+
+</details>
+
+### Tier 3: Analytical & Proofs
+
+5. Prove that for any matrix $A$, $\det(e^{At}) = e^{(\operatorname{tr} A)t}$ (hint: prove it first when $A$ is diagonalizable).
+6. Let $A$ be skew-symmetric ($A^T = -A$). Prove that for every solution $x(t)$ of $x' = Ax$, the length $\lVert x(t) \rVert$ is constant in time $t$ (trajectories stay on the sphere $\lVert x(t) \rVert = \lVert x(0) \rVert$).
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 3)</summary>
+
+5. When $A = PDP^{-1}$, we have $e^{At} = Pe^{Dt}P^{-1}$, so $\det(e^{At}) = \det(e^{Dt}) = \prod_{i=1}^n e^{\lambda_i t} = e^{(\sum \lambda_i)t} = e^{(\operatorname{tr} A)t}$.
+6. Differentiate the squared norm:
+   $$\frac{d}{dt}\lVert x(t) \rVert^2 = \frac{d}{dt}(x^T x) = (x')^T x + x^T x' = (Ax)^T x + x^T (Ax) = x^T(A^T + A)x = 0$$
+   since $A^T + A = 0$. Hence $\lVert x(t) \rVert^2$ is constant.
+
+</details>
+
+### Tier 4: Comparative & Critical Thinking
+
+7. A student analyzes $x' = Ax$ where $\operatorname{tr} A = -4$ and $\det A = -5$. Without finding the eigenvalues, she claims: *"Since $\operatorname{tr} A < 0$, the equilibrium $x = 0$ must be stable!"* Is she right or wrong? Why?
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 4)</summary>
+
+She is **wrong**. A negative sum ($\lambda_1 + \lambda_2 = -4 < 0$) does not guarantee both eigenvalues are negative! Since $\det A = \lambda_1 \lambda_2 = -5 < 0$, the eigenvalues must be real with **opposite signs** (specifically $1$ and $-5$). Because $\lambda_1 = 1 > 0$, the origin is a **saddle point** (unstable). Stability of a $2 \times 2$ system requires both $\operatorname{tr} A < 0$ **and** $\det A > 0$.
+
+</details>
+
+### Tier 5: Exploratory
+
+8. Compare the undamped harmonic oscillator $y'' + \omega^2 y = 0$ with the damped oscillator $y'' + 2\zeta \omega y' + \omega^2 y = 0$. Sketch or trace trajectories $(y(t), y'(t))$ in the phase plane, and investigate why the critical value $\zeta = 1$ (where the two eigenvalues coalesce into a repeated root $-\omega$) marks the exact boundary between oscillatory (spiral) and non-oscillatory (node) motion.
+
+**Additional Practice.**
 
 **Exercise 1.** Solve $x' = \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}x$, $x(0) = (2, 0)$. Classify the equilibrium.
 

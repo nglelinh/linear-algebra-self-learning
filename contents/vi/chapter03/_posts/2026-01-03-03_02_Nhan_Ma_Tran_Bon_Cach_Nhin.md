@@ -15,12 +15,12 @@ excerpt: "Tính AB theo phần tử, theo cột, theo hàng và theo tổng các
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
 - tính $AB$ theo bốn cách: phần tử, cột, hàng, tổng các tích cột–hàng;
-- chọn cách nhìn phù hợp cho từng câu hỏi;
+- chọn cách nhìn phù hợp cho từng câu hỏi về cấu trúc không gian cột, hàng hoặc hạng của tích;
 - giải thích tích ma trận là hợp của hai phép biến đổi, và vì sao $AB \ne BA$ bằng hình học.
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
 Trên mặt phẳng, phép quay $90^\circ$ ngược chiều kim đồng hồ đưa $e_1 = (1, 0)$ tới $(0, 1)$ và $e_2 = (0, 1)$ tới $(-1, 0)$. Phép trượt ngang giữ $e_1$ và đẩy $e_2$ tới $(1, 1)$. Ghi ảnh của $e_1, e_2$ thành cột, ta có hai ma trận
 
@@ -28,16 +28,37 @@ $$
 R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}, \qquad S = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}.
 $$
 
-Trượt trước rồi quay, hay quay trước rồi trượt: hình vuông đơn vị có rơi vào cùng một chỗ không? Tính bằng ma trận, $RS = \begin{bmatrix} 0 & -1 \\ 1 & 1 \end{bmatrix}$ còn $SR = \begin{bmatrix} 1 & -1 \\ 1 & 0 \end{bmatrix}$. Hai kết quả khác nhau. Bài này giải thích vì sao tích ma trận lại là "làm phép này rồi làm phép kia".
+Trượt trước rồi quay, hay quay trước rồi trượt: hình vuông đơn vị có rơi vào cùng một chỗ không? Tính bằng ma trận, $RS = \begin{bmatrix} 0 & -1 \\ 1 & 1 \end{bmatrix}$ còn $SR = \begin{bmatrix} 1 & -1 \\ 1 & 0 \end{bmatrix}$. Hai kết quả khác nhau.
 
-## Cách 1: theo phần tử
+**Câu hỏi:** Tại sao công thức nhân ma trận thoạt nhìn có vẻ máy móc lại tương ứng chính xác với việc thực hiện hai phép biến đổi nối tiếp nhau, và ngoài cách tính từng ô $(AB)_{ij}$, ta còn những cách nhìn nào khác giúp đọc ngay cấu trúc của tích $AB$?
 
-Đây là định nghĩa ở Bài 3.1: $(AB)_{ij}$ là tích vô hướng của hàng $i$ của $A$ với cột $j$ của $B$. Dùng khi chỉ cần một vài phần tử, hoặc khi tính tay ma trận nhỏ.
+## 2. Trực giác và Khám phá
 
-## Cách 2: theo cột
+Một phép nhân ma trận $AB$ thực chất chỉ là một tổng ba tầng $\sum_{k} a_{ik} b_{kj}$ được tổ chức lại theo bốn góc nhìn khác nhau, tùy vào việc bạn muốn đọc **từng ô**, **từng cột**, **từng hàng**, hay **cả ma trận dưới dạng tổng các lớp hạng 1**:
+
+1. **Theo phần tử:** Lấy hàng $i$ của $A$ nhân vô hướng với cột $j$ của $B$. Tiện khi chỉ cần một vài ô cụ thể.
+2. **Theo cột:** Mỗi cột của $AB$ là $A b_j$ — tổ hợp tuyến tính các cột của $A$. Cách nhìn này cho thấy ngay không gian cột của $AB$ luôn nằm trong không gian cột của $A$.
+3. **Theo hàng:** Mỗi hàng của $AB$ là (hàng $i$ của $A$)$B$ — tổ hợp tuyến tính các hàng của $B$. Đây là lý do phép biến đổi sơ cấp trên hàng chính là nhân bên trái.
+4. **Tổng các tích cột–hàng (tích ngoài):** Ghép cột $k$ của $A$ với hàng $k$ của $B$ thành một ma trận hạng $\le 1$, rồi cộng tất cả $n$ lớp lại.
+
+Về mặt hình học, mỗi ma trận $A$ cỡ $m \times n$ định nghĩa một phép biến đổi $x \mapsto Ax$ từ $\mathbb{R}^n$ vào $\mathbb{R}^m$, trong đó cột $j$ của $A$ chính là ảnh của vectơ cơ sở $e_j$. Khi áp dụng $B$ trước rồi $A$ sau, vectơ $x$ biến thành $Bx$ rồi thành $A(Bx) = (AB)x$. Đọc từ phải sang trái: $B$ đứng bên phải nên tác động trước.
+
+### Minh họa tương tác
+
+{% include interactive-frame.html path="interactives/chapter03/phep_toan_ma_tran.html?mode=mul" title="Minh hoạ: bốn cách nhìn phép nhân ma trận" description="Chọn cách nhìn: hàng · cột, theo cột, theo hàng, hay tổng các tích cột × hàng." height="560px" %}
+
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=compose" title="Minh hoạ: nhân ma trận là hợp hai phép biến đổi" description="Thực hiện B rồi A trên mặt phẳng; so sánh AB và BA." height="640px" %}
+
+### Video ngắn: Nhân ma trận là hợp hai phép biến đổi
+
+{% include reel.html src="composition-grid.mp4" caption="Trượt bằng A rồi quay bằng B cho đúng kết quả của một ma trận BA; đổi thứ tự thì lá cờ nằm chỗ khác, nên AB ≠ BA. Cột của BA là B nhân cột của A. Bản im lặng." %}
+
+## 3. Định nghĩa và Kết quả chính
+
+**Cách 1 (theo phần tử).** Đây là định nghĩa ở Bài 3.1: $(AB)_{ij}$ là tích vô hướng của hàng $i$ của $A$ với cột $j$ của $B$. Dùng khi chỉ cần một vài phần tử, hoặc khi tính tay ma trận nhỏ.
 
 <div class="textbook-theorem" markdown="1">
-**Mệnh đề 1 (Cột của tích).** Nếu $B = [b_1 \ \cdots \ b_p]$ thì $AB = [A b_1 \ \cdots \ A b_p]$. Mỗi cột của $AB$ là một tổ hợp tuyến tính các cột của $A$, với hệ số lấy từ cột tương ứng của $B$.
+**Mệnh đề 1 (Cách 2 — theo cột).** Nếu $B = [b_1 \ \cdots \ b_p]$ thì $AB = [A b_1 \ \cdots \ A b_p]$. Mỗi cột của $AB$ là một tổ hợp tuyến tính các cột của $A$, với hệ số lấy từ cột tương ứng của $B$.
 </div>
 
 <div class="textbook-proof" markdown="1">
@@ -46,10 +67,8 @@ Trượt trước rồi quay, hay quay trước rồi trượt: hình vuông đ�
 
 Hệ quả: mọi cột của $AB$ nằm trong span các cột của $A$. Dùng cách này khi hỏi về *không gian cột*, hoặc khi giải nhiều hệ $Ax = b_j$ cùng lúc.
 
-## Cách 3: theo hàng
-
 <div class="textbook-theorem" markdown="1">
-**Mệnh đề 2 (Hàng của tích).** Hàng $i$ của $AB$ bằng (hàng $i$ của $A$) nhân $B$. Mỗi hàng của $AB$ là tổ hợp tuyến tính các hàng của $B$, với hệ số lấy từ hàng tương ứng của $A$.
+**Mệnh đề 2 (Cách 3 — theo hàng).** Hàng $i$ của $AB$ bằng (hàng $i$ của $A$) nhân $B$. Mỗi hàng của $AB$ là tổ hợp tuyến tính các hàng của $B$, với hệ số lấy từ hàng tương ứng của $A$.
 </div>
 
 <div class="textbook-proof" markdown="1">
@@ -58,10 +77,8 @@ Hệ quả: mọi cột của $AB$ nằm trong span các cột của $A$. Dùng 
 
 Phép biến đổi sơ cấp trên hàng là phép nhân bên trái bằng một ma trận (Bài 3.4) chính vì cách nhìn này.
 
-## Cách 4: tổng các tích cột–hàng
-
 <div class="textbook-theorem" markdown="1">
-**Mệnh đề 3 (Tích ngoài).** Gọi $a_k$ là cột $k$ của $A$ và $r_k$ là hàng $k$ của $B$. Khi đó
+**Mệnh đề 3 (Cách 4 — tổng các tích cột–hàng / tích ngoài).** Gọi $a_k$ là cột $k$ của $A$ và $r_k$ là hàng $k$ của $B$. Khi đó
 
 $$
 AB = a_1 r_1 + a_2 r_2 + \cdots + a_n r_n ,
@@ -76,6 +93,20 @@ trong đó mỗi $a_k r_k$ (cột nhân hàng) là một ma trận cỡ $m \time
 
 Cách nhìn này là nền của SVD ở Chương 11: một ma trận được viết thành tổng các ma trận hạng 1, và giữ lại vài số hạng lớn nhất là nén dữ liệu.
 
+Mỗi ma trận $A$ cỡ $m \times n$ cho một phép biến đổi $x \mapsto Ax$ từ $\mathbb{R}^n$ vào $\mathbb{R}^m$. Cột $j$ của $A$ là ảnh của $e_j$ (vectơ có số 1 ở vị trí $j$): $A e_j = a_j$.
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 1 (Tích là hợp các phép biến đổi).** Với mọi $x$, $(AB)x = A(Bx)$. Tức là áp dụng $AB$ cho $x$ giống hệt việc áp dụng $B$ trước, rồi $A$ sau.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Xem $x$ là ma trận một cột và dùng tính kết hợp (Định lý 3, Bài 3.1).
+</div>
+
+Chú ý thứ tự: trong $AB$, phép $B$ đứng bên phải nên được làm **trước**. Đọc từ phải sang trái, như khi viết hợp hàm $f(g(x))$.
+
+## 4. Ví dụ minh họa và Tính toán
+
 <div class="textbook-example" markdown="1">
 **Ví dụ 1 (bốn cách cho cùng một tích).** $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$, $B = \begin{bmatrix} 5 & 6 \\ 7 & 8 \end{bmatrix}$.
 
@@ -88,20 +119,6 @@ $$
 \begin{bmatrix} 1 \\ 3 \end{bmatrix}\begin{bmatrix} 5 & 6 \end{bmatrix} + \begin{bmatrix} 2 \\ 4 \end{bmatrix}\begin{bmatrix} 7 & 8 \end{bmatrix} = \begin{bmatrix} 5 & 6 \\ 15 & 18 \end{bmatrix} + \begin{bmatrix} 14 & 16 \\ 28 & 32 \end{bmatrix} = \begin{bmatrix} 19 & 22 \\ 43 & 50 \end{bmatrix}.
 $$
 </div>
-
-## Nhân ma trận là hợp các phép biến đổi
-
-Mỗi ma trận $A$ cỡ $m \times n$ cho một phép biến đổi $x \mapsto Ax$ từ $\mathbb{R}^n$ vào $\mathbb{R}^m$. Cột $j$ của $A$ là ảnh của $e_j$ (vectơ có số 1 ở vị trí $j$): $A e_j = a_j$.
-
-<div class="textbook-theorem" markdown="1">
-**Định lý 1 (Tích là hợp).** Với mọi $x$, $(AB)x = A(Bx)$. Tức là áp dụng $AB$ cho $x$ giống hệt việc áp dụng $B$ trước, rồi $A$ sau.
-</div>
-
-<div class="textbook-proof" markdown="1">
-**Chứng minh.** Xem $x$ là ma trận một cột và dùng tính kết hợp (Định lý 1, Bài 3.1).
-</div>
-
-Chú ý thứ tự: trong $AB$, phép $B$ đứng bên phải nên được làm **trước**. Đọc từ phải sang trái, như khi viết hợp hàm $f(g(x))$.
 
 <div class="textbook-example" markdown="1">
 **Ví dụ 2 (giải thích ví dụ mở đầu bằng hình).** $RS$ là trượt trước, quay sau. Hình vuông đơn vị bị trượt thành hình bình hành có đỉnh $(1, 0), (2, 1), (1, 1)$, rồi quay $90^\circ$: cột của $RS$ là $R(1, 0) = (0, 1)$ và $R(1, 1) = (-1, 1)$.
@@ -119,21 +136,58 @@ $$
 Công thức cộng lượng giác hoá ra là một phép nhân ma trận. Ở đây $R_\alpha R_\beta = R_\beta R_\alpha$: hai phép quay quanh cùng một gốc giao hoán với nhau.
 </div>
 
-## Ứng dụng: mạng nơ-ron và quy tắc dây chuyền
+## 5. Ứng dụng
 
-Một mạng nơ-ron tuyến tính hai lớp tính $y = W_2 (W_1 x)$. Theo Định lý 1, nó tương đương với một lớp duy nhất có ma trận $W = W_2 W_1$. Vì vậy mạng sâu cần hàm kích hoạt phi tuyến giữa các lớp; nếu không, thêm lớp không làm mô hình mạnh hơn. Khi huấn luyện, đạo hàm của hợp các phép biến đổi là tích các ma trận Jacobi (quy tắc dây chuyền trong khoá Giải tích), và thư viện học sâu tính các tích đó theo đúng thứ tự từ phải sang trái hoặc ngược lại tuỳ chi phí.
+- **Mạng nơ-ron và hàm kích hoạt phi tuyến:** Một mạng nơ-ron tuyến tính hai lớp tính $y = W_2 (W_1 x)$. Theo Định lý 1, nó tương đương với một lớp duy nhất có ma trận $W = W_2 W_1$. Vì vậy mạng sâu bắt buộc phải có hàm kích hoạt phi tuyến giữa các lớp; nếu không, thêm lớp không làm mô hình mạnh hơn.
+- **Quy tắc dây chuyền và lan truyền ngược:** Khi huấn luyện mạng, đạo hàm của hợp các phép biến đổi là tích các ma trận Jacobi (quy tắc dây chuyền trong khoá Giải tích), và thư viện học sâu tính các tích đó theo đúng thứ tự từ phải sang trái hoặc ngược lại tuỳ chi phí tính toán.
+- **Nén dữ liệu bằng tổng hạng 1 (Cách 4):** Một ảnh xám kích thước $1000 \times 1000$ có thể xấp xỉ bởi tổng của chỉ vài chục tích ngoài $a_k r_k$ thay vì lưu cả $10^6$ điểm ảnh (nền tảng của SVD ở Chương 11).
 
-## Minh hoạ
+## 6. Bài tập và mở rộng
 
-{% include interactive-frame.html path="interactives/chapter03/phep_toan_ma_tran.html?mode=mul" title="Minh hoạ: bốn cách nhìn phép nhân ma trận" description="Chọn cách nhìn: hàng · cột, theo cột, theo hàng, hay tổng các tích cột × hàng." height="560px" %}
+**Tầng 1 — Nhận biết & Tính toán cơ bản.** Cho $A = \begin{bmatrix} 1 & -1 \\ 2 & 0 \\ 0 & 3 \end{bmatrix}$ và $B = \begin{bmatrix} 2 & 4 \\ -1 & 3 \end{bmatrix}$. Dùng cách nhìn theo cột để tính cột 1 của $AB$, và dùng cách nhìn theo hàng để tính hàng 3 của $AB$.
 
-{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=compose" title="Minh hoạ: nhân ma trận là hợp hai phép biến đổi" description="Thực hiện B rồi A trên mặt phẳng; so sánh AB và BA." height="640px" %}
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
 
-### Video ngắn: Nhân ma trận là hợp hai phép biến đổi
+- Cột 1 của $AB$: $2\begin{bmatrix} 1 \\ 2 \\ 0 \end{bmatrix} - 1\begin{bmatrix} -1 \\ 0 \\ 3 \end{bmatrix} = \begin{bmatrix} 3 \\ 4 \\ -3 \end{bmatrix}$.
+- Hàng 3 của $AB$: $0\begin{bmatrix} 2 & 4 \end{bmatrix} + 3\begin{bmatrix} -1 & 3 \end{bmatrix} = \begin{bmatrix} -3 & 9 \end{bmatrix}$.
 
-{% include reel.html src="composition-grid.mp4" caption="Trượt bằng A rồi quay bằng B cho đúng kết quả của một ma trận BA; đổi thứ tự thì lá cờ nằm chỗ khác, nên AB ≠ BA. Cột của BA là B nhân cột của A. Bản im lặng." %}
+</details>
 
-## Bài tập
+**Tầng 2 — Hiểu bản chất & Giải thích.** Cho $M = \begin{bmatrix} 2 & 4 & -6 \\ -1 & -2 & 3 \\ 3 & 6 & -9 \end{bmatrix}$. Không thực hiện khử Gauss, chỉ dùng Cách 4 (tổng các tích cột–hàng), hãy giải thích vì sao mọi ma trận $M$ có các cột tỉ lệ nhau đều có thể viết thành đúng một tích ngoài $u v^T$. Tìm một cặp $u, v$ như vậy.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Cột 2 bằng $2$ lần cột 1, cột 3 bằng $-3$ lần cột 1. Vậy $M$ được tạo từ một cột cơ sở $u = (2, -1, 3)^T$ nhân với hàng hệ số $v^T = (1, 2, -3)$:
+$$M = \begin{bmatrix} 2 \\ -1 \\ 3 \end{bmatrix}\begin{bmatrix} 1 & 2 & -3 \end{bmatrix}.$$
+
+</details>
+
+**Tầng 3 — Vận dụng tổng hợp.** Trên mặt phẳng $\mathbb{R}^2$, phép chiếu vuông góc lên trục $x$ có ma trận $P = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$ và phép quay $90^\circ$ ngược chiều kim đồng hồ là $R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$. Tính $PR$ và $RP$. Với vectơ $x = (2, 3)^T$, hãy tính $(PR)x$ và $(RP)x$ rồi giải thích ý nghĩa hình học của sự khác nhau đó.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+- $PR = \begin{bmatrix} 0 & -1 \\ 0 & 0 \end{bmatrix}$, nên $(PR)x = (-3, 0)^T$ (quay $(2, 3)$ thành $(-3, 2)$ rồi chiếu xuống trục $x$).
+- $RP = \begin{bmatrix} 0 & 0 \\ 1 & 0 \end{bmatrix}$, nên $(RP)x = (0, 2)^T$ (chiếu $(2, 3)$ xuống trục $x$ thành $(2, 0)$ rồi quay $90^\circ$ thành $(0, 2)$).
+
+</details>
+
+**Tầng 4 — Chứng minh & Lập luận chặt chẽ.** Giả sử $A$ cỡ $m \times n$, $B$ cỡ $n \times p$, và mọi hàng của $A$ đều trực giao với vectơ $v \in \mathbb{R}^n$? Khoan: giả sử $v \in \mathbb{R}^n$ thoả mãn $Av = 0$, và $B$ là ma trận sao cho mọi hàng của $B$ đều là bội của $v^T$ (tức $B = w v^T$ với $w \in \mathbb{R}^p$? Thực ra $B$ cỡ $n \times p$ nên $B = v w^T$). Chứng minh rằng $AB = 0$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Theo Cách 2 (theo cột), cột $j$ của $B$ là $w_j v$, nên cột $j$ của $AB$ là $A(w_j v) = w_j (Av) = w_j \cdot 0 = 0$. Vì mọi cột của $AB$ đều bằng $0$, ta kết luận $AB = 0$.
+
+</details>
+
+**Tầng 5 — Mở rộng & Khám phá (Tự nghiên cứu).** Với tích của ba ma trận $A B C$, thứ tự ngoặc $(AB)C$ hay $A(BC)$ cho cùng một kết quả, nhưng số phép nhân số thực lại rất khác nhau nếu kích thước các ma trận chênh lệch lớn. Giả sử $A$ cỡ $10 \times 100$, $B$ cỡ $100 \times 5$, $C$ cỡ $5 \times 50$. Hãy tính số phép nhân vô hướng của $(AB)C$ so với $A(BC)$, rồi tìm hiểu thuật toán *Matrix Chain Multiplication* (quy hoạch động) để tối ưu thứ tự nhân chuỗi ma trận trong lan truyền ngược mạng nơ-ron.
+
+---
+
+**Luyện tập thêm.**
 
 **Bài tập 1 (cơ bản).** Tính cột 2 của $AB$ với $A = \begin{bmatrix} 1 & 0 & 2 \\ 0 & 1 & -1 \end{bmatrix}$, $B = \begin{bmatrix} 1 & 3 \\ 2 & 0 \\ 0 & 1 \end{bmatrix}$ chỉ bằng cách nhìn theo cột.
 

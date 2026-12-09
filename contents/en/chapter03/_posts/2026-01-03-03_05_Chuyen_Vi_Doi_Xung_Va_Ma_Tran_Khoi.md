@@ -21,7 +21,7 @@ excerpt: "Properties of the transpose, (AB)ᵀ = BᵀAᵀ, symmetric matrices an
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
 Four students are measured on two (standardised) features: hours of self-study and number of homework sets handed in. Record them as a $4 \times 2$ data matrix $X$, one column per feature:
 
@@ -35,12 +35,30 @@ $$
 X^T X = \begin{bmatrix} 6 & 4 \\ 4 & 6 \end{bmatrix}.
 $$
 
-This matrix is symmetric about its diagonal. This lesson explains why, and why $X^T X$ appears everywhere in statistics and machine learning.
+This matrix is symmetric across its main diagonal.
 
-## Properties of the transpose
+**Question:** Why is $X^T X$ always symmetric for any matrix $X$ (even non-square), how does the transpose interact with matrix multiplication, and how can we partition large matrices into smaller *blocks* to compute products and inverses cleanly?
+
+## 2. Intuition and Exploration
+
+Transposing $A \mapsto A^T$ reflects a matrix across its main diagonal: rows become columns, columns become rows. From the dot-product perspective, the transpose lets us move a matrix from one side of a dot product to the other:
+
+$$
+(Ax) \cdot y = x \cdot (A^T y).
+$$
+
+When transposing a product $AB$, the order reverses to $B^T A^T$, just like $(AB)^{-1} = B^{-1}A^{-1}$: the rows of $AB$ come from $A$ (on the left) and the columns from $B$ (on the right), so the columns of $(AB)^T$ must be built from the rows of $B^T$ and columns of $A^T$. That reversal rule immediately explains why $(A^T A)^T = A^T (A^T)^T = A^T A$ is always symmetric!
+
+Meanwhile, when a matrix has block structure (many zeros, identity blocks $I$, or dimensions too large for a CPU cache), we slice it horizontally and vertically into *blocks*. Whenever the column partition of $A$ matches the row partition of $B$, block multiplication works just like ordinary matrix multiplication—simply preserving left-to-right order in each block product.
+
+### Interactive Exploration
+
+{% include interactive-frame.html path="interactives/chapter03/phep_toan_ma_tran.html?mode=T&lang=en" title="Interactive: transpose and symmetric matrices" description="Click an entry of A to see where it goes in Aᵀ; the A + Aᵀ tab builds a symmetric matrix." height="560px" %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-theorem" markdown="1">
-**Theorem 1.** For matrices of compatible sizes and a number $c$:
+**Theorem 1 (Properties of the transpose).** For matrices of compatible sizes and a number $c$:
 
 1. $(A^T)^T = A$;
 2. $(A + B)^T = A^T + B^T$ and $(cA)^T = c A^T$;
@@ -61,8 +79,6 @@ $$
 
 This identity is a coordinate-free way to define the transpose, and it will be used often in Chapters 07 and 10.
 
-## Symmetric matrices
-
 <div class="textbook-definition" markdown="1">
 **Definition 1 (Symmetric, skew-symmetric).** A square matrix $A$ is *symmetric* if $A^T = A$, i.e. $a_{ij} = a_{ji}$ for all $i, j$. It is *skew-symmetric* if $A^T = -A$.
 </div>
@@ -70,7 +86,7 @@ This identity is a coordinate-free way to define the transpose, and it will be u
 A symmetric matrix is its own mirror image across the main diagonal. Examples: a table of distances between cities (from $i$ to $j$ equals from $j$ to $i$), the adjacency matrix of an undirected graph, a covariance matrix.
 
 <div class="textbook-theorem" markdown="1">
-**Theorem 2.** For every $m \times n$ matrix $A$, the matrices $A^T A$ (order $n$) and $A A^T$ (order $m$) are symmetric. Moreover entry $(i, j)$ of $A^T A$ is the dot product of columns $i$ and $j$ of $A$.
+**Theorem 2 (Symmetry of $A^T A$ and $AA^T$).** For every $m \times n$ matrix $A$, the matrices $A^T A$ (order $n$) and $A A^T$ (order $m$) are symmetric. Moreover entry $(i, j)$ of $A^T A$ is the dot product of columns $i$ and $j$ of $A$.
 </div>
 
 <div class="textbook-proof" markdown="1">
@@ -78,7 +94,7 @@ A symmetric matrix is its own mirror image across the main diagonal. Examples: a
 </div>
 
 <div class="textbook-theorem" markdown="1">
-**Proposition 1.** Every square matrix $A$ is uniquely the sum of a symmetric and a skew-symmetric matrix:
+**Proposition 1 (Symmetric–skew-symmetric decomposition).** Every square matrix $A$ is uniquely the sum of a symmetric and a skew-symmetric matrix:
 
 $$
 A = \underbrace{\tfrac12 (A + A^T)}_{\text{symmetric}} + \underbrace{\tfrac12 (A - A^T)}_{\text{skew-symmetric}} .
@@ -89,24 +105,28 @@ $$
 **Proof.** Theorem 1 shows directly that the two terms have the stated properties. If $A = S + K = S' + K'$ with $S, S'$ symmetric and $K, K'$ skew-symmetric, then $S - S' = K' - K$ is both symmetric and skew-symmetric, so it equals its own negative and is therefore $0$.
 </div>
 
-<div class="textbook-example" markdown="1">
-**Example 1.** $A = \begin{bmatrix} 1 & 4 \\ 2 & 3 \end{bmatrix}$ has symmetric part $\begin{bmatrix} 1 & 3 \\ 3 & 3 \end{bmatrix}$ and skew-symmetric part $\begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}$. The skew part is the clockwise rotation by $90^\circ$; it contributes nothing to $x^T A x$, because $x^T K x$ is a number equal to its own transpose $x^T K^T x = -x^T K x$, hence 0. This matters for quadratic forms in Chapter 10.
-</div>
-
-## Block matrices
-
-A large matrix can be cut into *blocks* by horizontal and vertical lines. If the column partition of $A$ matches the row partition of $B$, then $AB$ can be computed block by block exactly as for matrices of numbers, keeping the order in each block product:
+<div class="textbook-theorem" markdown="1">
+**Proposition 2 (Block matrix multiplication).** If the column partition of $A$ matches the row partition of $B$, then $AB$ can be computed block by block exactly as for matrices of numbers, keeping the order in each block product:
 
 $$
 \begin{bmatrix} A_{11} & A_{12} \\ A_{21} & A_{22} \end{bmatrix}
 \begin{bmatrix} B_{11} & B_{12} \\ B_{21} & B_{22} \end{bmatrix}
 = \begin{bmatrix} A_{11}B_{11} + A_{12}B_{21} & A_{11}B_{12} + A_{12}B_{22} \\ A_{21}B_{11} + A_{22}B_{21} & A_{21}B_{12} + A_{22}B_{22} \end{bmatrix}.
 $$
+</div>
 
-Reason: entry $(i, j)$ of $AB$ is $\sum_k a_{ik} b_{kj}$; split the sum over $k$ into the pieces belonging to the column blocks of $A$; each piece is an entry of one block product.
+<div class="textbook-proof" markdown="1">
+**Proof.** Entry $(i, j)$ of $AB$ is $\sum_k a_{ik} b_{kj}$; split the sum over $k$ into the pieces belonging to the column blocks of $A$; each piece is the corresponding entry of one block product.
+</div>
+
+## 4. Worked Examples and Computation
 
 <div class="textbook-example" markdown="1">
-**Example 2.** Let $A = \begin{bmatrix} A_{11} & I \\ 0 & 2I \end{bmatrix}$ and $B = \begin{bmatrix} I & 0 \\ C & I \end{bmatrix}$ with $2 \times 2$ blocks, $A_{11} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$, $C = \begin{bmatrix} 1 & 1 \\ 2 & 0 \end{bmatrix}$. Block multiplication gives
+**Example 1 (symmetric–skew decomposition).** $A = \begin{bmatrix} 1 & 4 \\ 2 & 3 \end{bmatrix}$ has symmetric part $\begin{bmatrix} 1 & 3 \\ 3 & 3 \end{bmatrix}$ and skew-symmetric part $\begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}$. The skew part is the clockwise rotation by $90^\circ$; it contributes nothing to $x^T A x$, because $x^T K x$ is a number equal to its own transpose $x^T K^T x = -x^T K x$, hence 0. This matters for quadratic forms in Chapter 10.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Example 2 (block multiplication).** Let $A = \begin{bmatrix} A_{11} & I \\ 0 & 2I \end{bmatrix}$ and $B = \begin{bmatrix} I & 0 \\ C & I \end{bmatrix}$ with $2 \times 2$ blocks, $A_{11} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$, $C = \begin{bmatrix} 1 & 1 \\ 2 & 0 \end{bmatrix}$. Block multiplication gives
 
 $$
 AB = \begin{bmatrix} A_{11} + C & I \\ 2C & 2I \end{bmatrix} = \begin{bmatrix} 2 & 3 & 1 & 0 \\ 5 & 4 & 0 & 1 \\ 2 & 2 & 2 & 0 \\ 4 & 0 & 0 & 2 \end{bmatrix}.
@@ -119,17 +139,56 @@ We only add two $2 \times 2$ matrices and double $C$, instead of performing 64 m
 **Example 3 (block diagonal inverse).** If $M = \begin{bmatrix} A & 0 \\ 0 & D \end{bmatrix}$ with $A, D$ square and invertible, then $M^{-1} = \begin{bmatrix} A^{-1} & 0 \\ 0 & D^{-1} \end{bmatrix}$: block multiplication gives $I$. For example $\begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}^{-1} = \begin{bmatrix} 1 & -1 \\ -1 & 2 \end{bmatrix}$ and $\begin{bmatrix} 3 & 0 \\ 1 & 1 \end{bmatrix}^{-1} = \begin{bmatrix} 1/3 & 0 \\ -1/3 & 1 \end{bmatrix}$ give at once the inverse of the $4 \times 4$ block diagonal matrix built from them.
 </div>
 
-## Application: Gram and covariance matrices
+## 5. Applications
 
-In machine learning, a data matrix $X$ has $m$ rows (samples) and $n$ columns (features). The $n \times n$ matrix $X^T X$ is the *Gram matrix* of the columns. If each column has had its mean subtracted, then $\tfrac{1}{m-1} X^T X$ is the *covariance matrix*: the diagonal holds the variance of each feature, the off-diagonal entries the covariance between two features. It is symmetric by Theorem 2. Linear regression (Chapter 08) solves $X^T X\, \beta = X^T y$, and PCA (Chapter 11) finds the eigenvectors of the covariance matrix.
+- **Gram and covariance matrices:** In machine learning, a data matrix $X$ has $m$ rows (samples) and $n$ columns (features). The $n \times n$ matrix $X^T X$ is the *Gram matrix* of the columns. If each column has had its mean subtracted, then $\tfrac{1}{m-1} X^T X$ is the *covariance matrix*: the diagonal holds the variance of each feature, the off-diagonal entries the covariance between two features. It is symmetric by Theorem 2. Linear regression (Chapter 08) solves $X^T X\, \beta = X^T y$, and PCA (Chapter 11) finds the eigenvectors of the covariance matrix.
+- **High-performance computing:** Block matrices are how libraries (BLAS/LAPACK) multiply large matrices: they split them into blocks that fit the CPU's L1/L2 cache, or distribute them across multiple machines or GPUs, each computing some block products.
 
-Block matrices are also how libraries multiply large matrices: they split them into blocks that fit the CPU cache, or distribute them over several machines, each computing some block products.
+## 6. Exercises and Extensions
 
-## Interactive (Minh hoạ)
+**Tier 1 — Recognition & Basic Computation.** Let $A = \begin{bmatrix} 1 & 3 \\ -2 & 4 \end{bmatrix}$. Write the decomposition $A = S + K$ into a symmetric matrix $S$ and a skew-symmetric matrix $K$.
 
-{% include interactive-frame.html path="interactives/chapter03/phep_toan_ma_tran.html?mode=T&lang=en" title="Interactive: transpose and symmetric matrices" description="Click an entry of A to see where it goes in Aᵀ; the A + Aᵀ tab builds a symmetric matrix." height="560px" %}
+<details markdown="1">
+<summary>Answer & Hint</summary>
 
-## Exercises
+$$S = \tfrac12(A + A^T) = \begin{bmatrix} 1 & 1/2 \\ 1/2 & 4 \end{bmatrix}, \qquad K = \tfrac12(A - A^T) = \begin{bmatrix} 0 & 5/2 \\ -5/2 & 0 \end{bmatrix}.$$
+Check: $S + K = A$, $S^T = S$, $K^T = -K$.
+
+</details>
+
+**Tier 2 — Conceptual Understanding & Explanation.** Suppose an $m \times n$ matrix $A$ satisfies $A^T A = 0$. Without expanding complicated sums, use the meaning of the diagonal entries of $A^T A$ to explain why $A$ must be the zero matrix ($A = 0$).
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+By Theorem 2, the $(j, j)$ diagonal entry of $A^T A$ is the dot product of column $j$ of $A$ with itself, namely $\|a_j\|^2 = \sum_{i=1}^m a_{ij}^2$. Since $A^T A = 0$, we have $\|a_j\|^2 = 0$ for every $j$, forcing every entry $a_{ij} = 0$, so $A = 0$.
+
+</details>
+
+**Tier 3 — Applied & Multi-Step Problem Solving.** Given a centered $3 \times 2$ data matrix (3 samples, 2 zero-mean features) $X = \begin{bmatrix} 2 & -1 \\ 0 & 2 \\ -2 & -1 \end{bmatrix}$, compute the sample covariance matrix $\Sigma = \tfrac{1}{3-1} X^T X$. Do these two features have positive, negative, or zero correlation?
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+$X^T X = \begin{bmatrix} 8 & 0 \\ 0 & 6 \end{bmatrix}$, so $\Sigma = \begin{bmatrix} 4 & 0 \\ 0 & 3 \end{bmatrix}$. The off-diagonal entry is $0$, so the covariance (and correlation) between the two features is $0$ (they are orthogonal).
+
+</details>
+
+**Tier 4 — Proof & Rigorous Reasoning.** Suppose $A$ is symmetric ($A^T = A$) and invertible. Prove that $A^{-1}$ is also symmetric.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+By Theorem 2 (Lesson 3.3), $(A^{-1})^T = (A^T)^{-1}$. Since $A$ is symmetric, $A^T = A$, so $(A^{-1})^T = A^{-1}$. Hence $A^{-1}$ is symmetric.
+
+</details>
+
+**Tier 5 — Extension & Exploration (Open-Ended).** The block elimination formula involving the *Schur complement* $S = D - CA^{-1}B$ (see Exercise 11 below) is central to Kalman filtering, Gaussian Processes, and sparse linear solvers. Verify by block multiplication the block $LDU$ factorization of $M = \begin{bmatrix} A & B \\ C & D \end{bmatrix}$ when $A$ is invertible:
+$$M = \begin{bmatrix} I & 0 \\ CA^{-1} & I \end{bmatrix} \begin{bmatrix} A & 0 \\ 0 & S \end{bmatrix} \begin{bmatrix} I & A^{-1}B \\ 0 & I \end{bmatrix}.$$
+
+---
+
+**Additional Practice.**
 
 **Exercise 1 (basic).** For $A = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}$, $B = \begin{bmatrix} 3 & 0 \\ 1 & 1 \end{bmatrix}$, check that $(AB)^T = B^T A^T$ and $(AB)^T \ne A^T B^T$.
 

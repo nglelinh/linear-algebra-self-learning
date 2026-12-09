@@ -21,7 +21,7 @@ excerpt: "A user × item ratings matrix is often close to low rank: R ≈ UVᵀ.
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
 Four users rate four films (scale $1$–$5$; ? means not yet watched):
 
@@ -32,54 +32,38 @@ Four users rate four films (scale $1$–$5$; ? means not yet watched):
 | Chi | $3$ | $3$ | $3$ | $3$ |
 | Dũng | $4.2$ | $3.6$ | ? | $2.4$ |
 
-Should we recommend Film 3 to Dũng? If the entries had no relation to one another, there would be no way to guess. But human taste is not random: Films 1 and 2 look like action films, Films 3 and 4 like romances; An likes action, Bình likes romance. If each user and each film is described by **a few numbers**, the ratings matrix has **low rank**, and that is exactly what lets us fill the gaps.
+Should we recommend Film 3 to Dũng? If the entries had no relation to one another, guessing would be impossible. Yet human taste has hidden structure: Films 1 and 2 look like action films, Films 3 and 4 like romances; An likes action, Bình likes romance. If each user and each film is described by **just a few latent numbers**, the ratings matrix has **low rank**, letting us fill in the missing entries.
 
-## The latent factor model
+**Question:** How do we learn the latent vectors $u_i, v_j$ when most entries of the ratings matrix are missing, and how does this connect to ridge regression and the SVD?
+
+## 2. Intuition and Exploration
+
+Imagine $k$ latent tastes (such as action, romance, comedy). Each film $j$ carries a profile $v_j \in \mathbb{R}^k$ measuring how strongly it exhibits each genre; each user $i$ carries a profile $u_i \in \mathbb{R}^k$ measuring how much they enjoy each genre. The predicted rating $\hat r_{ij} = u_i^T v_j$ is simply the dot product matching taste to content.
+
+Because $R \approx UV^T$ multiplies $(m + n)k$ unknowns together, the objective is not jointly convex in $(U, V)$. However, if we freeze $V$ and update $U$, the problem immediately splits into $m$ independent least-squares problems (in fact, ridge regressions)! **Alternating least squares (ALS)** simply alternates between fixing $V$ to solve for $U$, and fixing $U$ to solve for $V$.
+
+{% include interactive-frame.html path="interactives/chapter14/goi_y.html?lang=en" title="Interactive: a recommender via matrix factorization" description="Click cells to edit ratings, drag rank k and λ, and see the predicted blanks." height="820px" %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-definition" markdown="1">
-**Definition.** For a ratings matrix $R \in \mathbb{R}^{m \times n}$ ($m$ users, $n$ items), a rank-$k$ **latent factor model** assigns user $i$ a vector $u_i \in \mathbb{R}^k$ and item $j$ a vector $v_j \in \mathbb{R}^k$, and predicts
+**Definition (Latent factor model).** For a ratings matrix $R \in \mathbb{R}^{m \times n}$ ($m$ users, $n$ items), a rank-$k$ **latent factor model** assigns user $i$ a vector $u_i \in \mathbb{R}^k$ and item $j$ a vector $v_j \in \mathbb{R}^k$, predicting
 
 $$
 \hat r_{ij} = u_i^Tv_j, \qquad \text{i.e. } \hat R = UV^T,\ U \in \mathbb{R}^{m \times k},\ V \in \mathbb{R}^{n \times k}.
 $$
 </div>
 
-Each coordinate of $v_j$ measures how much the item has some "property", and the matching coordinate of $u_i$ measures how much the user likes that property. The predicted rating is a dot product: when taste matches properties, the score is high (Lesson 14-01). The matrix $UV^T$ has rank $\le k$ (Lesson 14-03, Theorem 1). The model has $(m + n)k$ parameters instead of $mn$ entries, far fewer when $k \ll m, n$.
+The matrix $UV^T$ always has rank $\le k$ (Lesson 14-03, Theorem 1). The model has $(m + n)k$ parameters instead of $mn$ entries, far fewer when $k \ll m, n$.
 
-<div class="textbook-example" markdown="1">
-**Example 1 (the full table).** The table in the motivating example was generated from $k = 2$ factors (action, romance):
-
-$$
-U = \begin{bmatrix} 1 & 0 \\ 0 & 1 \\ 0.5 & 0.5 \\ 0.8 & 0.2 \end{bmatrix}, \quad
-V = \begin{bmatrix} 5 & 1 \\ 4 & 2 \\ 1 & 5 \\ 2 & 4 \end{bmatrix}, \quad
-UV^T = \begin{bmatrix} 5 & 4 & 1 & 2 \\ 1 & 2 & 5 & 4 \\ 3 & 3 & 3 & 3 \\ 4.2 & 3.6 & 1.8 & 2.4 \end{bmatrix}.
-$$
-
-This matrix has rank $2$ (its nonzero singular values are $\approx 12.04$ and $4.75$). The missing entries are predicted as An–Film 4: $2$; Bình–Film 1: $1$; Dũng–Film 3: $1.8$. Film 3 should not be recommended to Dũng.
-</div>
-
-<div class="textbook-example" markdown="1">
-**Example 2 (a new user).** With $V$ as above, a new user rates Film 1 as $5$ and Film 3 as $2$. Find $u$ with $5u_1 + u_2 = 5$ and $u_1 + 5u_2 = 2$:
-
-$$
-\begin{bmatrix} 5 & 1 \\ 1 & 5 \end{bmatrix} u = \begin{bmatrix} 5 \\ 2 \end{bmatrix} \implies u = \tfrac1{24}\begin{bmatrix} 23 \\ 5 \end{bmatrix} \approx (0.958, 0.208).
-$$
-
-Predicted Film 2: $4 \cdot \tfrac{23}{24} + 2 \cdot \tfrac{5}{24} = 4.25$; Film 4: $2 \cdot \tfrac{23}{24} + 4 \cdot \tfrac{5}{24} = 2.75$. When the user has rated more than $k$ films, the system becomes a least-squares problem (Chapter 08).
-</div>
-
-## Learning $U$ and $V$ from incomplete data
-
-Real data is very sparse (each user has seen a tiny fraction of the catalogue) and noisy. Let $\Omega$ be the set of known entries. We solve
+**Learning from incomplete data.** Let $\Omega$ be the set of known entries. We solve
 
 $$
 \min_{U, V}\ \sum_{(i, j) \in \Omega} \left(r_{ij} - u_i^Tv_j\right)^2 + \lambda\left(\lVert U \rVert_F^2 + \lVert V \rVert_F^2\right).
 $$
 
-This function is not convex in $(U, V)$ jointly, but it is least squares once either factor is fixed.
-
 <div class="textbook-theorem" markdown="1">
-**Theorem 1 (one ALS step).** Fix $V$. For user $i$, let $V_i$ be the matrix of rows $v_j^T$ of the items user $i$ has rated, and $r_i$ the vector of those ratings. Then the optimal $u_i$ solves the ridge regression
+**Theorem 1 (One ALS step).** Fix $V$. For user $i$, let $V_i$ be the matrix of rows $v_j^T$ of the items user $i$ has rated, and $r_i$ the vector of those ratings. Then the optimal $u_i$ is the unique solution (for $\lambda > 0$) of the ridge regression
 
 $$
 (V_i^TV_i + \lambda I)\,u_i = V_i^Tr_i.
@@ -92,19 +76,85 @@ Similarly for each $v_j$ with $U$ fixed.
 **Proof.** With $V$ fixed, the objective splits into a sum of independent terms, one per $u_i$: $\lVert V_iu_i - r_i \rVert^2 + \lambda\lVert u_i \rVert^2$ (plus constants). This is ridge regression with design matrix $V_i$; setting the gradient to $0$ gives the equation above (Lesson 14-02, Exercise 3), and $V_i^TV_i + \lambda I$ is positive definite for $\lambda > 0$, so the solution is unique. $\blacksquare$
 </div>
 
-**The ALS algorithm:** initialise $V$ with small random values; repeat: solve for every $u_i$ (each a $k \times k$ system), then for every $v_j$. No step increases the objective, and the subproblems are independent, so they run in parallel. An alternative is stochastic gradient descent over the entries $(i, j) \in \Omega$.
+**Relation to the SVD.** If every entry is known and $\lambda = 0$, the problem is $\min \lVert R - UV^T \rVert_F$ over rank $\le k$; by Eckart–Young (Lesson 11-03), the solution is the truncated SVD $R_k = U_k\Sigma_kV_k^T$ (for instance with $U = U_k\Sigma_k^{1/2}$, $V = V_k\Sigma_k^{1/2}$).
 
-**Relation to the SVD.** If every entry is known and $\lambda = 0$, the problem is $\min \lVert R - UV^T \rVert_F$ over rank $\le k$; by Eckart–Young (Lesson 11-03) the solution is the truncated SVD $R_k = U_k\Sigma_kV_k^T$, for instance with $U = U_k\Sigma_k^{1/2}$, $V = V_k\Sigma_k^{1/2}$. With missing data there is no closed form, but a simple approach is to fill missing entries with average ratings and take the truncated SVD.
+## 4. Worked Examples and Computation
 
-## Application: the Netflix Prize
+<div class="textbook-example" markdown="1">
+**Example 1 (The full table).** The table in the opening problem was generated from $k = 2$ factors (action, romance):
 
-In 2006 Netflix released about 100 million ratings by 480 thousand users of 17 thousand films (only about 1% of the entries known) and offered a million dollars to anyone who could cut the prediction error by 10%. The leading teams all relied on matrix factorisation as above (plus per-user and per-film bias terms and time effects); the 2009 winning team blended hundreds of models whose core was latent factors. Today the user and item "embeddings" in commercial recommender systems are direct descendants of $u_i$ and $v_j$.
+$$
+U = \begin{bmatrix} 1 & 0 \\ 0 & 1 \\ 0.5 & 0.5 \\ 0.8 & 0.2 \end{bmatrix}, \quad
+V = \begin{bmatrix} 5 & 1 \\ 4 & 2 \\ 1 & 5 \\ 2 & 4 \end{bmatrix}, \quad
+UV^T = \begin{bmatrix} 5 & 4 & 1 & 2 \\ 1 & 2 & 5 & 4 \\ 3 & 3 & 3 & 3 \\ 4.2 & 3.6 & 1.8 & 2.4 \end{bmatrix}.
+$$
 
-## Interactive (Minh hoạ)
+This matrix has rank $2$ (its nonzero singular values are $\approx 12.04$ and $4.75$). The missing entries are predicted as An–Film 4: $2$; Bình–Film 1: $1$; Dũng–Film 3: $1.8$. Film 3 should not be recommended to Dũng.
+</div>
 
-{% include interactive-frame.html path="interactives/chapter14/goi_y.html?lang=en" title="Interactive: a recommender via matrix factorization" description="Click cells to edit ratings, drag rank k and λ, and see the predicted blanks." height="820px" %}
+<div class="textbook-example" markdown="1">
+**Example 2 (A new user).** With $V$ as above, a new user rates Film 1 as $5$ and Film 3 as $2$. Find $u$ with $5u_1 + u_2 = 5$ and $u_1 + 5u_2 = 2$:
 
-## Exercises
+$$
+\begin{bmatrix} 5 & 1 \\ 1 & 5 \end{bmatrix} u = \begin{bmatrix} 5 \\ 2 \end{bmatrix} \implies u = \tfrac1{24}\begin{bmatrix} 23 \\ 5 \end{bmatrix} \approx (0.958, 0.208).
+$$
+
+Predicted Film 2: $4 \cdot \tfrac{23}{24} + 2 \cdot \tfrac{5}{24} = 4.25$; Film 4: $2 \cdot \tfrac{23}{24} + 4 \cdot \tfrac{5}{24} = 2.75$. When the user has rated more than $k$ films, the system becomes a least-squares problem (Chapter 08).
+</div>
+
+## 5. Applications
+
+**The Netflix Prize.** In 2006 Netflix released about 100 million ratings by 480 thousand users of 17 thousand films (only about 1% of entries known) and offered a million dollars to anyone who could cut prediction error by 10%. The leading teams all relied on matrix factorisation as above (plus per-user and per-film bias terms and time effects); the 2009 winning team blended hundreds of models whose core was latent factors. Today the user and item "embeddings" in commercial recommender systems are direct descendants of $u_i$ and $v_j$.
+
+## 6. Exercises and Extensions
+
+### Tier 1: Computational
+**Problem 1.1.** Given $U = \begin{bmatrix} 1 & 2 \\ 3 & 0 \end{bmatrix}$ and $V = \begin{bmatrix} 2 & 1 \\ 0 & 4 \end{bmatrix}$, compute the predicted rating matrix $\hat R = UV^T$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$$\hat R = \begin{bmatrix} 1 & 2 \\ 3 & 0 \end{bmatrix}\begin{bmatrix} 2 & 0 \\ 1 & 4 \end{bmatrix} = \begin{bmatrix} 4 & 8 \\ 6 & 0 \end{bmatrix}.$$
+
+</details>
+
+### Tier 2: Conceptual
+**Problem 2.1.** When $m = 100{,}000$ users and $n = 20{,}000$ items, why does choosing rank $k = 50$ prevent overfitting compared to learning a full-rank matrix?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+A full matrix has $2 \times 10^9$ free entries — far exceeding the observed ratings (typically $\sim 1\%$, or $2 \times 10^7$ entries), so it easily memorises noise. With $k = 50$, the model has only $(100{,}000 + 20{,}000) \times 50 = 6 \times 10^6$ parameters, forcing it to capture shared taste patterns that generalise.
+
+</details>
+
+### Tier 3: Analytical & Proofs
+**Problem 3.1.** Prove that at every step of ALS, the objective $J(U, V) = \sum_{(i,j)\in\Omega}(r_{ij} - u_i^T v_j)^2 + \lambda(\|U\|_F^2 + \|V\|_F^2)$ **never increases**.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+When updating $U$ (with $V$ fixed), each $u_i^{\text{new}}$ is the global minimiser of a convex quadratic in $u_i$, so $J(U^{\text{new}}, V) \le J(U^{\text{old}}, V)$. Likewise, when updating $V$ (with $U^{\text{new}}$ fixed), $J(U^{\text{new}}, V^{\text{new}}) \le J(U^{\text{new}}, V)$. Since $J \ge 0$ is bounded below and monotonically non-increasing, the objective values converge.
+
+</details>
+
+### Tier 4: Comparative & Critical Thinking
+**Problem 4.1.** Compare **ALS** and **SGD** (stochastic gradient descent over observed entries $(i, j) \in \Omega$) for training matrix factorisation on a massive sparse dataset. Which parallelises more easily across users, and which is cheaper per update step?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+- **ALS** solves for every $u_i$ independently once $V$ is fixed, making it embarrassingly parallel across users/machines and typically requiring fewer outer passes, though each user solve requires a $k \times k$ linear system.
+- **SGD** costs only $O(k)$ per single rating update and handles streaming data easily, but parallelising updates that touch the same row or column is trickier and convergence is sensitive to the learning rate $\eta$.
+
+</details>
+
+### Tier 5: Exploratory
+**Problem 5.1.** In practice, some users are harsh raters (averaging $2.5$) while others are generous (averaging $4.5$). How can you modify $\hat r_{ij} = u_i^T v_j$ by adding baseline biases $\mu + b_i + c_j$ so that matrix factorisation focuses purely on *relative preferences* rather than rating averages?
+
+---
+
+**Additional Practice.** The exercises below reinforce low-rank matrix completion, solving ALS updates, and analysing the effect of $\lambda$.
 
 **Exercise 1.** In the motivating example, suppose the rows of An and Bình are fully known ($5, 4, 1, 2$ and $1, 2, 5, 4$) and the matrix has rank $2$. Without using $U, V$, deduce the Dũng–Film 3 entry from Dũng's first two columns alone.
 

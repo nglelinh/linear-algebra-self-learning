@@ -20,19 +20,39 @@ excerpt: "Mọi ma trận là quay, co giãn theo các trục, rồi quay: A = U
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
-Ma trận $A = \begin{bmatrix} 3 & 0 \\ 4 & 5 \end{bmatrix}$ không đối xứng, nên không có cơ sở trực chuẩn gồm vectơ riêng. Nhưng hãy nhìn ảnh của đường tròn đơn vị: đó là một elip. Elip có hai trục vuông góc. Câu hỏi: vectơ đơn vị nào của đường tròn được đưa tới hai đầu trục của elip?
+Ma trận $A = \begin{bmatrix} 3 & 0 \\ 4 & 5 \end{bmatrix}$ không đối xứng, nên không có cơ sở trực chuẩn gồm các vectơ riêng. Tuy nhiên, nếu ta tác động $A$ lên toàn bộ đường tròn đơn vị $\lVert x \rVert = 1$ trong $\mathbb{R}^2$, ảnh thu được là một hình elip. Một hình elip luôn có hai bán trục vuông góc nhau.
 
-Câu trả lời: $v_1 = \tfrac{1}{\sqrt2}(1, 1)$ và $v_2 = \tfrac{1}{\sqrt2}(1, -1)$, hai vectơ **vuông góc**, được đưa tới
+**Câu hỏi:** Những vectơ đơn vị vuông góc nào trên đường tròn đơn vị được $A$ đưa tới đúng hai đầu bán trục vuông góc của elip ảnh, và tổng quát hơn, mọi ma trận chữ nhật $A$ bất kỳ có thể tách thành phép quay và co giãn theo trục hay không?
+
+## 2. Trực giác và Khám phá
+
+Với $A = \begin{bmatrix} 3 & 0 \\ 4 & 5 \end{bmatrix}$, hai vectơ đơn vị vuông góc $v_1 = \tfrac{1}{\sqrt2}(1, 1)$ và $v_2 = \tfrac{1}{\sqrt2}(1, -1)$ được đưa tới:
 
 $$
-Av_1 = \tfrac{1}{\sqrt2}(3, 9) = 3\sqrt5\cdot\tfrac{1}{\sqrt{10}}(1, 3), \qquad Av_2 = \tfrac{1}{\sqrt2}(3, -1) = \sqrt5\cdot\tfrac{1}{\sqrt{10}}(3, -1),
+Av_1 = \tfrac{1}{\sqrt2}(3, 9) = 3\sqrt5\cdot\tfrac{1}{\sqrt{10}}(1, 3), \qquad Av_2 = \tfrac{1}{\sqrt2}(3, -1) = \sqrt5\cdot\tfrac{1}{\sqrt{10}}(3, -1).
 $$
 
-cũng là hai vectơ **vuông góc**. Như vậy $A$ biến một cặp hướng vuông góc thành một cặp hướng vuông góc, kéo dãn với hệ số $\sigma_1 = 3\sqrt5 \approx 6{,}71$ và $\sigma_2 = \sqrt5 \approx 2{,}24$.
+Hai vectơ ảnh này cũng **vuông góc** nhau! Như vậy $A$ biến một cặp hướng vuông góc ở đầu vào thành một cặp hướng vuông góc ở đầu ra, đồng thời kéo dãn với hệ số $\sigma_1 = 3\sqrt5 \approx 6{,}71$ và $\sigma_2 = \sqrt5 \approx 2{,}24$.
 
-## Phát biểu SVD
+Đọc $Ax = U(\Sigma(V^Tx))$ từ phải sang trái cho thấy hình học của mọi biến đổi tuyến tính:
+
+1. **$V^Tx$ (quay/phản xạ ở miền nguồn):** xoay để các hướng đặc biệt $v_1, \dots, v_n$ trùng với các trục toạ độ chuẩn $e_1, \dots, e_n$.
+2. **$\Sigma$ (co giãn theo trục):** kéo dãn dọc trục thứ $i$ với hệ số $\sigma_i$ (và xoá các trục $i > r$, đổi số chiều từ $n$ sang $m$).
+3. **$U$ (quay/phản xạ ở miền đích):** xoay các trục toạ độ $e_i$ về các hướng đích $u_i$.
+
+Vì vậy ảnh của hình cầu đơn vị qua $A$ luôn là một **elip** (ellipsoid) với các nửa trục $\sigma_1u_1, \dots, \sigma_ru_r$. Với ma trận hạng $1$, elip dẹt thành một đoạn thẳng.
+
+So sánh với chéo hoá: $A = PDP^{-1}$ dùng **một** cơ sở (thường không trực giao) cho cả đầu vào và đầu ra, và không phải lúc nào cũng tồn tại. SVD dùng **hai** cơ sở trực chuẩn khác nhau, và luôn tồn tại, kể cả với ma trận chữ nhật.
+
+{% include interactive-frame.html path="interactives/chapter11/svd.html?mode=geo&t=0" title="Minh hoạ: SVD là quay, giãn, quay" description="Kéo thanh bước để xem Vᵀ, Σ, U lần lượt biến đường tròn thành elip." height="640px" %}
+
+### Video ngắn: SVD: từ hình tròn đến elip trong ba bước
+
+{% include reel.html src="svd-three-steps.mp4" caption="A = [3 0; 4 5] = U Σ Vᵀ. Bước 1: Vᵀ quay −45°, đưa v₁, v₂ về hai trục toạ độ. Bước 2: Σ co giãn dọc hai trục với hệ số 3√5 và √5. Bước 3: U quay khoảng 71,6°, đưa hai trục elip về hướng u₁, u₂. Nửa trục của elip là các giá trị kỳ dị. Bản im lặng." %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 1 (SVD).** Mọi ma trận thực $A$ cỡ $m \times n$ có hạng $r$ viết được dưới dạng
@@ -50,23 +70,21 @@ $$
 
 Chứng minh (và cách tính) ở Bài 11-02: $v_i$ là vectơ riêng của ma trận đối xứng $A^TA$, $\sigma_i^2$ là trị riêng của nó.
 
-Viết theo cột–hàng, SVD là tổng các ma trận hạng 1:
+Viết theo cột–hàng, SVD là tổng các ma trận hạng $1$:
 
 $$
 A = \sigma_1u_1v_1^T + \sigma_2u_2v_2^T + \dots + \sigma_ru_rv_r^T.
 $$
 
-## Ba bước: quay, co giãn, quay
+Từ SVD, ta đọc được ngay các bất biến quan trọng của ma trận:
 
-Đọc $Ax = U(\Sigma(V^Tx))$ từ phải sang trái:
+- **Hạng**: $r$ = số giá trị kỳ dị khác $0$.
+- **Chuẩn**: $\max_{\lVert x \rVert = 1}\lVert Ax \rVert = \sigma_1$, đạt tại $x = v_1$ (Bài tập 4, Bài 10-06). Kéo dãn nhỏ nhất (với ma trận vuông) là $\sigma_n$.
+- **Bốn không gian con**: $u_1, \dots, u_r$ là cơ sở trực chuẩn của $\operatorname{Col}(A)$; $v_{r+1}, \dots, v_n$ là cơ sở trực chuẩn của $\operatorname{Null}(A)$; tương tự $v_1, \dots, v_r$ cho $\operatorname{Row}(A)$ và $u_{r+1}, \dots, u_m$ cho $\operatorname{Null}(A^T)$.
+- **Định thức** (ma trận vuông): $\lvert\det A\rvert = \sigma_1\sigma_2\cdots\sigma_n$, diện tích (thể tích) của elip ảnh chia cho của hình tròn đơn vị.
+- **Số điều kiện**: $\kappa(A) = \sigma_1/\sigma_n$ (Bài 08-05).
 
-1. $V^Tx$: **quay** (hoặc phản xạ) để các hướng $v_1, \dots, v_n$ trùng với các trục toạ độ $e_1, \dots, e_n$.
-2. $\Sigma$: **co giãn** dọc trục thứ $i$ với hệ số $\sigma_i$ (và xoá các trục $i > r$, đổi số chiều từ $n$ sang $m$).
-3. $U$: **quay** các trục toạ độ $e_i$ về các hướng $u_i$.
-
-Vì vậy ảnh của hình cầu đơn vị qua $A$ là một **elip** (ellipsoid) với các nửa trục $\sigma_1u_1, \dots, \sigma_ru_r$. Với ma trận hạng $1$, elip dẹt thành một đoạn thẳng.
-
-So sánh với chéo hoá: $A = PDP^{-1}$ dùng **một** cơ sở (thường không trực giao) cho cả đầu vào và đầu ra, và không phải lúc nào cũng tồn tại. SVD dùng **hai** cơ sở trực chuẩn khác nhau, và luôn tồn tại, kể cả với ma trận chữ nhật.
+## 4. Ví dụ minh họa và Tính toán
 
 <div class="textbook-example" markdown="1">
 **Ví dụ 1 (ví dụ mở đầu).** Với $A = \begin{bmatrix} 3 & 0 \\ 4 & 5 \end{bmatrix}$:
@@ -78,27 +96,63 @@ $$
 Kiểm tra: $\det A = 15 = \sigma_1\sigma_2 \cdot \det U \cdot \det V = 15 \cdot (-1)(-1)$. Elip ảnh có nửa trục dài $3\sqrt5$ theo hướng $(1, 3)$ và nửa trục ngắn $\sqrt5$ theo hướng $(3, -1)$.
 </div>
 
-## Những gì SVD cho biết ngay
+## 5. Ứng dụng
 
-- **Hạng**: $r$ = số giá trị kỳ dị khác $0$.
-- **Chuẩn**: $\max_{\lVert x \rVert = 1}\lVert Ax \rVert = \sigma_1$, đạt tại $x = v_1$ (Bài tập 4, Bài 10-06). Kéo dãn nhỏ nhất (với ma trận vuông) là $\sigma_n$.
-- **Bốn không gian con**: $u_1, \dots, u_r$ là cơ sở trực chuẩn của $\operatorname{Col}(A)$; $v_{r+1}, \dots, v_n$ là cơ sở trực chuẩn của $\operatorname{Null}(A)$; tương tự $v_1, \dots, v_r$ cho $\operatorname{Row}(A)$ và $u_{r+1}, \dots, u_m$ cho $\operatorname{Null}(A^T)$.
-- **Định thức** (ma trận vuông): $\lvert\det A\rvert = \sigma_1\sigma_2\cdots\sigma_n$, diện tích (thể tích) của elip ảnh chia cho của hình tròn đơn vị.
-- **Số điều kiện**: $\kappa(A) = \sigma_1/\sigma_n$ (Bài 08-05).
+Trong **cơ học môi trường liên tục**, gradient biến dạng $F$ tại một điểm cho biết một hình cầu vật chất nhỏ bị biến thành hình gì. SVD $F = U\Sigma V^T$ tách biến dạng thành phần xoay (không làm thay đổi vật liệu) và phần kéo dãn theo các **hướng chính** với hệ số $\sigma_i$; chỉ phần kéo dãn sinh ra ứng suất. Các bộ mô phỏng vật mềm trong **đồ họa máy tính** (vải, cơ thể nhân vật) tính SVD của từng phần tử ở mỗi khung hình để tách phần quay cứng ra khỏi biến dạng đàn hồi.
 
-## Ứng dụng: biến dạng trong cơ học và đồ họa
+## 6. Bài tập và mở rộng
 
-Trong cơ học môi trường liên tục, gradient biến dạng $F$ tại một điểm cho biết một hình cầu vật chất nhỏ bị biến thành hình gì. SVD $F = U\Sigma V^T$ tách biến dạng thành phần xoay (không làm thay đổi vật liệu) và phần kéo dãn theo các **hướng chính** với hệ số $\sigma_i$; chỉ phần kéo dãn sinh ra ứng suất. Các bộ mô phỏng vật mềm trong đồ họa (vải, cơ thể nhân vật) tính SVD của từng phần tử ở mỗi khung hình để làm điều đó.
+### Bậc 1: Tính toán cơ bản
 
-## Minh hoạ
+1. Tìm các giá trị kỳ dị $\sigma_1, \sigma_2$ và chuẩn phổ $\lVert A \rVert_2$ của ma trận đường chéo $A = \begin{bmatrix} -5 & 0 \\ 0 & 2 \end{bmatrix}$.
 
-{% include interactive-frame.html path="interactives/chapter11/svd.html?mode=geo&t=0" title="Minh hoạ: SVD là quay, giãn, quay" description="Kéo thanh bước để xem Vᵀ, Σ, U lần lượt biến đường tròn thành elip." height="640px" %}
+<details markdown="1">
+<summary>Đáp án</summary>
 
-### Video ngắn: SVD: từ hình tròn đến elip trong ba bước
+Các giá trị kỳ dị là trị tuyệt đối của các phần tử đường chéo sắp giảm dần: $\sigma_1 = 5$, $\sigma_2 = 2$. Chuẩn phổ là $\lVert A \rVert_2 = \sigma_1 = 5$.
 
-{% include reel.html src="svd-three-steps.mp4" caption="A = [3 0; 4 5] = U Σ Vᵀ. Bước 1: Vᵀ quay −45°, đưa v₁, v₂ về hai trục toạ độ. Bước 2: Σ co giãn dọc hai trục với hệ số 3√5 và √5. Bước 3: U quay khoảng 71,6°, đưa hai trục elip về hướng u₁, u₂. Nửa trục của elip là các giá trị kỳ dị. Bản im lặng." %}
+</details>
 
-## Bài tập
+### Bậc 2: Hiểu khái niệm
+
+2. Nếu $A$ là ma trận $4 \times 3$ có đúng hai giá trị kỳ dị khác $0$ ($\sigma_1 = 7, \sigma_2 = 3, \sigma_3 = 0$), thì số chiều của bốn không gian con $\operatorname{Col}(A)$, $\operatorname{Row}(A)$, $\operatorname{Null}(A)$ và $\operatorname{Null}(A^T)$ bằng bao nhiêu?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Hạng của $A$ là $r = 2$. Do đó $\dim \operatorname{Col}(A) = \dim \operatorname{Row}(A) = 2$, $\dim \operatorname{Null}(A) = n - r = 3 - 2 = 1$, và $\dim \operatorname{Null}(A^T) = m - r = 4 - 2 = 2$.
+
+</details>
+
+### Bậc 3: Phân tích và Chứng minh
+
+3. Chứng minh rằng với mọi ma trận trực giao $Q$ cỡ $n \times n$, mọi giá trị kỳ dị của $Q$ đều bằng $1$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Ta có thể viết trực tiếp $Q = Q \cdot I_n \cdot I_n^T$. Vì $Q$ và $I_n$ đều trực giao và $\Sigma = I_n$ có các phần tử đường chéo dương sắp giảm dần đều bằng $1$, đây là một SVD của $Q$, suy ra $\sigma_1 = \dots = \sigma_n = 1$.
+
+</details>
+
+### Bậc 4: So sánh và Tư duy phản biện
+
+4. So sánh phân rã chéo hoá $A = PDP^{-1}$ và phân rã giá trị kỳ dị $A = U\Sigma V^T$ về: điều kiện tồn tại, cỡ ma trận áp dụng, tính trực giao của các cơ sở, và ý nghĩa hình học.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Chéo hoá chỉ áp dụng cho ma trận vuông có đủ $n$ vectơ riêng độc lập tuyến tính (và $P$ thường không trực giao), dùng cùng một cơ sở cho cả đầu vào và đầu ra. SVD tồn tại cho **mọi** ma trận thực $m \times n$, luôn dùng **hai** cơ sở trực chuẩn ($V$ ở miền nguồn và $U$ ở miền đích), và luôn phân tích được biến đổi thành quay–co giãn–quay.
+
+</details>
+
+### Bậc 5: Khám phá mở rộng
+
+5. Khi nhân một ma trận $A$ bất kỳ với một hệ số vô hướng $c \ne 0$, các giá trị kỳ dị và các vectơ kỳ dị trái, phải thay đổi như thế nào (đặc biệt xét khi $c < 0$)? Giải thích ý nghĩa hình học đối với elip ảnh.
+
+---
+
+**Luyện tập thêm.**
 
 **Bài tập 1.** Viết SVD của $\begin{bmatrix} 3 & 0 \\ 0 & -2 \end{bmatrix}$.
 

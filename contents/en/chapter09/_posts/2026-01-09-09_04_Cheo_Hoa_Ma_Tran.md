@@ -20,11 +20,35 @@ excerpt: "A = PDP⁻¹ when A has n independent eigenvectors; in the eigenvector
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
-Diagonal matrices are the easiest kind: $D = \begin{bmatrix} 5 & 0 \\ 0 & 2 \end{bmatrix}$ just stretches the $x$-axis by 5 and the $y$-axis by 2, and $D^{100} = \operatorname{diag}(5^{100}, 2^{100})$. The matrix $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$ is not diagonal, but it has eigenvectors $(1, 1)$ with $\lambda = 5$ and $(1, -2)$ with $\lambda = 2$ (Lesson 09-02). If we use these two vectors as coordinate axes, $A$ also just stretches the first axis by 5 and the second by 2: *in the right coordinates*, $A$ is $D$.
+Diagonal matrices are the easiest kind to work with: $D = \begin{bmatrix} 5 & 0 \\ 0 & 2 \end{bmatrix}$ just stretches the $x$-axis by $5$ and the $y$-axis by $2$, and $D^{100} = \operatorname{diag}(5^{100}, 2^{100})$. The matrix $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$ is not diagonal, yet it has eigenvectors $(1, 1)$ with $\lambda = 5$ and $(1, -2)$ with $\lambda = 2$ (Lesson 09-02).
 
-## The diagonalization theorem
+**Question:** If we adopt these two eigenvectors as our new coordinate axes, does $A$ turn into the diagonal matrix $D$, and when can an arbitrary $n \times n$ matrix be simplified this way?
+
+Using $(1, 1)$ and $(1, -2)$ as coordinate axes, $A$ also just stretches the first axis by $5$ and the second by $2$: *in the right coordinates*, $A$ is $D$. This change of axes works whenever $A$ has $n$ linearly independent eigenvectors forming a basis of $\mathbb{R}^n$.
+
+## 2. Intuition and Exploration
+
+### Diagonalizing means changing to the eigenvector basis
+
+By Lesson 06-05, $P^{-1}AP$ is the matrix of $x \mapsto Ax$ in the basis formed by the columns of $P$. Diagonalizing means finding a basis in which the map *decouples* into $n$ independent stretchings. Read $A = PDP^{-1}$ from right to left acting on $x$:
+
+1. $P^{-1}x$: compute the coordinates of $x$ in the eigenvector basis;
+2. $D$: multiply coordinate $i$ by $\lambda_i$;
+3. $P$: convert back to standard coordinates.
+
+This is the most powerful way of thinking in the chapter: every question about $A$ (powers, exponentials, long-term behavior) becomes a question about $n$ numbers $\lambda_i$.
+
+### Interactive: Diagonalization A = PDP⁻¹ step by step
+
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=diag&preset=gen&lang=en" title="Interactive: diagonalization A = PDP⁻¹ step by step" description="Drag the step slider: P⁻¹ switches to eigen-coordinates, D stretches, P switches back." height="660px" %}
+
+### Short video: Diagonalization: choose axes so A only stretches
+
+{% include reel.html src="diagonalization-eigenbasis.mp4" caption="A = P·D·P⁻¹ for A = [4 1; 2 3]: the eigenvector grid, powers A^k, decoupling, counting eigen-directions and the system x' = Ax." %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-definition" markdown="1">
 **Definition 1 (Diagonalizable).** A square matrix $A$ is *diagonalizable* if there are an invertible matrix $P$ and a diagonal matrix $D$ with
@@ -57,18 +81,24 @@ $$
 **Proof.** (1) By Theorem 3 of Lesson 09-01, $n$ eigenvectors for $n$ distinct eigenvalues are independent. (2) Combine bases of all eigenspaces; the resulting set is independent (an extension of Theorem 3, Lesson 09-01) and its size is the sum of the geometric multiplicities. That sum is $n$ exactly when every geometric multiplicity equals the algebraic one and the algebraic multiplicities add up to $n$.
 </div>
 
+<div class="content-box insight-box textbook-block" markdown="1">
+**Column ordering matters.** The order of the columns of $P$ must match the order of the eigenvalues along the diagonal of $D$. Swapping two columns of $P$ requires swapping the corresponding diagonal entries of $D$.
+</div>
+
+## 4. Worked Examples and Computation
+
 <div class="textbook-example" markdown="1">
-**Example 1.** For $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$:
+**Example 1 (A $2 \times 2$ matrix).** For $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$:
 
 $$
 P = \begin{bmatrix} 1 & 1 \\ 1 & -2 \end{bmatrix}, \quad D = \begin{bmatrix} 5 & 0 \\ 0 & 2 \end{bmatrix}, \quad P^{-1} = \frac{1}{3}\begin{bmatrix} 2 & 1 \\ 1 & -1 \end{bmatrix}.
 $$
 
-Check $AP = PD$: $AP = \begin{bmatrix} 5 & 2 \\ 5 & -4 \end{bmatrix}$ and $PD = \begin{bmatrix} 5 & 2 \\ 5 & -4 \end{bmatrix}$. The order of the columns of $P$ must match the order of the eigenvalues on the diagonal of $D$.
+Check $AP = PD$: $AP = \begin{bmatrix} 5 & 2 \\ 5 & -4 \end{bmatrix}$ and $PD = \begin{bmatrix} 5 & 2 \\ 5 & -4 \end{bmatrix}$.
 </div>
 
 <div class="textbook-example" markdown="1">
-**Example 2.** For $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$ (Lesson 09-03), the eigenvalue $1$ has algebraic and geometric multiplicity $2$, and the eigenvalue $4$ has both equal to $1$. So $A$ is diagonalizable:
+**Example 2 (A diagonalizable vs. non-diagonalizable $3 \times 3$ matrix).** For $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$ (Lesson 09-03), the eigenvalue $1$ has algebraic and geometric multiplicity $2$, and the eigenvalue $4$ has both equal to $1$. So $A$ is diagonalizable:
 
 $$
 P = \begin{bmatrix} 1 & 1 & 1 \\ 1 & -1 & 0 \\ 1 & 0 & -1 \end{bmatrix}, \qquad D = \operatorname{diag}(4, 1, 1).
@@ -77,29 +107,67 @@ $$
 By contrast, the shear $\begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$ and the matrix $C$ of Example 2 in Lesson 09-03 are not diagonalizable: a geometric multiplicity falls short of the algebraic one.
 </div>
 
-## Meaning: changing to the eigenvector basis
+## 5. Applications
 
-By Lesson 06-05, $P^{-1}AP$ is the matrix of $x \mapsto Ax$ in the basis formed by the columns of $P$. Diagonalizing means finding a basis in which the map *decouples* into $n$ independent stretchings. Read $A = PDP^{-1}$ from right to left acting on $x$:
+**Decoupling variables in dynamical models.** Two species in an ecosystem have populations $x_k$, $y_k$ that change yearly by $\begin{bmatrix} x_{k+1} \\ y_{k+1} \end{bmatrix} = A\begin{bmatrix} x_k \\ y_k \end{bmatrix}$, with the variables coupled. The change of variables $\begin{bmatrix} u \\ w \end{bmatrix} = P^{-1}\begin{bmatrix} x \\ y \end{bmatrix}$ gives $u_{k+1} = \lambda_1 u_k$, $w_{k+1} = \lambda_2 w_k$: two independent equations, solved at once. This "move to eigen-coordinates" technique is the standard method for vibrating systems, circuits, and linear economic models (Lessons 09-06, 09-07).
 
-1. $P^{-1}x$: compute the coordinates of $x$ in the eigenvector basis;
-2. $D$: multiply coordinate $i$ by $\lambda_i$;
-3. $P$: convert back to standard coordinates.
+## 6. Exercises and Extensions
 
-This is the most powerful way of thinking in the chapter: every question about $A$ (powers, exponentials, long-term behavior) becomes a question about $n$ numbers $\lambda_i$.
+### Tier 1: Computational
 
-## Application: decoupling variables
+1. Diagonalize the matrix $A = \begin{bmatrix} 3 & 1 \\ 0 & 2 \end{bmatrix}$ (find $P$, $D$, and $P^{-1}$).
+2. Let $A = PDP^{-1}$ with $P = \begin{bmatrix} 1 & 2 \\ 1 & 1 \end{bmatrix}$ and $D = \begin{bmatrix} 2 & 0 \\ 0 & -1 \end{bmatrix}$. Compute $A$ and $A^4$.
 
-Two species in an ecosystem have populations $x_k$, $y_k$ that change yearly by $\begin{bmatrix} x_{k+1} \\ y_{k+1} \end{bmatrix} = A\begin{bmatrix} x_k \\ y_k \end{bmatrix}$, with the variables coupled. The change of variables $\begin{bmatrix} u \\ w \end{bmatrix} = P^{-1}\begin{bmatrix} x \\ y \end{bmatrix}$ gives $u_{k+1} = \lambda_1 u_k$, $w_{k+1} = \lambda_2 w_k$: two independent equations, solved at once. This "move to eigen-coordinates" technique is the standard method for vibrating systems, circuits, and linear economic models (Lessons 09-06, 09-07).
+<details markdown="1">
+<summary>Answers & Hints (Tier 1)</summary>
 
-## Interactive (Minh hoạ)
+1. Distinct eigenvalues $3$ and $2$. For $\lambda = 3$: $v_1 = (1, 0)$; for $\lambda = 2$: $v_2 = (1, -1)$. Thus $P = \begin{bmatrix} 1 & 1 \\ 0 & -1 \end{bmatrix}$, $D = \begin{bmatrix} 3 & 0 \\ 0 & 2 \end{bmatrix}$, $P^{-1} = \begin{bmatrix} 1 & 1 \\ 0 & -1 \end{bmatrix}$.
+2. $P^{-1} = \begin{bmatrix} -1 & 2 \\ 1 & -1 \end{bmatrix}$. $A = PDP^{-1} = \begin{bmatrix} 1 & 2 \\ 1 & 1 \end{bmatrix}\begin{bmatrix} -2 & 4 \\ -1 & 1 \end{bmatrix} = \begin{bmatrix} -4 & 6 \\ -3 & 5 \end{bmatrix}$. Using $A^4 = PD^4 P^{-1}$ with $D^4 = \operatorname{diag}(16, 1)$ gives $A^4 = \begin{bmatrix} -14 & 30 \\ -15 & 31 \end{bmatrix}$.
 
-{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=diag&preset=gen&lang=en" title="Interactive: diagonalization A = PDP⁻¹ step by step" description="Drag the step slider: P⁻¹ switches to eigen-coordinates, D stretches, P switches back." height="660px" %}
+</details>
 
-### Short video: Diagonalization: choose axes so A only stretches
+### Tier 2: Conceptual
 
-{% include reel.html src="diagonalization-eigenbasis.mp4" caption="A = P·D·P⁻¹ for A = [4 1; 2 3]: the eigenvector grid, powers A^k, decoupling, counting eigen-directions and the system x' = Ax." %}
+3. If $A$ is diagonalizable, is the diagonal matrix $D$ unique? Is the matrix $P$ unique?
+4. Can a matrix $A$ be both invertible and *not* diagonalizable? Give a $2 \times 2$ example.
 
-## Exercises
+<details markdown="1">
+<summary>Answers & Hints (Tier 2)</summary>
+
+3. $D$ is unique only **up to the order** of the eigenvalues on its diagonal. Meanwhile, $P$ is **not unique**: you can reorder its columns, scale any column by a nonzero constant, or choose a different basis for any eigenspace of dimension $\ge 2$.
+4. Yes! Invertibility ($\lambda \ne 0$) and diagonalizability ($n$ independent eigenvectors) are independent properties. For example, $A = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$ has $\det A = 4 \ne 0$ (invertible), yet is not diagonalizable ($\lambda = 2$ has algebraic multiplicity $2$ and geometric multiplicity $1$).
+
+</details>
+
+### Tier 3: Analytical & Proofs
+
+5. Prove that if $A$ is diagonalizable and invertible, then $A^{-1}$ is also diagonalizable (with the same matrix $P$).
+6. Prove that similar matrices $A$ and $B = Q^{-1}AQ$ are either both diagonalizable or both non-diagonalizable.
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 3)</summary>
+
+5. Since $A = PDP^{-1}$ is invertible, every eigenvalue $\lambda_i \ne 0$, so $D$ is invertible with $D^{-1} = \operatorname{diag}(\lambda_1^{-1}, \dots, \lambda_n^{-1})$. Inverting both sides gives $A^{-1} = (PDP^{-1})^{-1} = PD^{-1}P^{-1}$.
+6. If $A = PDP^{-1}$, then $B = Q^{-1}(PDP^{-1})Q = (Q^{-1}P)D(Q^{-1}P)^{-1}$, so $B$ is diagonalizable. The converse follows identically since $A = QBQ^{-1}$.
+
+</details>
+
+### Tier 4: Comparative & Critical Thinking
+
+7. A student inspects $A = \begin{bmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{bmatrix}$ and argues: *"Because $A$ is upper triangular, its eigenvalues are $2, 2, 3$, so $A$ has 3 eigenvalues and is diagonalizable."* Identify the flaw in this reasoning and state the correct conclusion about $A$.
+
+<details markdown="1">
+<summary>Answers & Hints (Tier 4)</summary>
+
+The flaw is that $2, 2, 3$ gives only **two** distinct eigenvalues, not three! Corollary 1(1) applies only when all $n$ eigenvalues are *distinct*. Because $\lambda = 2$ is repeated, we must check its geometric multiplicity: $A - 2I = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}$ has rank $2$, so $\dim E_2 = 3 - 2 = 1 < 2$. Hence $A$ is **not** diagonalizable.
+
+</details>
+
+### Tier 5: Exploratory
+
+8. In Exercise 4 of Lesson 09-03 we saw that if $AB = BA$, every eigenspace of $A$ is invariant under $B$. Test this on a pair of commuting $2 \times 2$ matrices (such as $A = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ and $B = \begin{bmatrix} 2 & 3 \\ 3 & 2 \end{bmatrix}$): can you find a **single** matrix $P$ that simultaneously diagonalizes both $A$ and $B$ ($P^{-1}AP$ and $P^{-1}BP$ both diagonal)?
+
+**Additional Practice.**
 
 **Exercise 1.** Diagonalize $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$.
 
@@ -146,7 +214,7 @@ $D = \lambda I$, so $A = P(\lambda I)P^{-1} = \lambda PP^{-1} = \lambda I$. Cons
 
 </details>
 
-## Extra Practice: Diagonalization (10 Problems)
+**Extra Practice: Diagonalization (10 Problems)**
 
 1. Find the characteristic polynomial and eigenvalues of $A = \begin{pmatrix} 5 & -2 \\ 2 & 1 \end{pmatrix}$.
 2. Is $A$ in Problem 1 diagonalizable? Explain.

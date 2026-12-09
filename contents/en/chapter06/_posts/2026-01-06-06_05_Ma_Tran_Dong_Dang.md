@@ -21,7 +21,7 @@ excerpt: "The same map has different matrices in different bases, related by B =
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
 What does $A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ do to the plane? The columns do not say much. But try two special vectors: $A(1, 1) = (3, 3) = 3(1, 1)$ and $A(1, -1) = (1, -1)$. So $A$ stretches by 3 along the diagonal $y = x$ and leaves the diagonal $y = -x$ unchanged. In the basis $B = \{(1, 1), (1, -1)\}$ the map is just
 
@@ -31,10 +31,28 @@ $$
 
 Same transformation, but with the right axes the matrix leaves almost nothing to compute.
 
-## Change of basis for operators
+**Question:** How are two matrices representing *the same* linear operator in different bases related to each other, and which quantities of a matrix stay invariant no matter which basis we choose?
+
+## 2. Intuition and Exploration
+
+Imagine describing an operator $T$ on the plane in a new coordinate system $B = \{b_1, b_2\}$, where a vector is written as $[v]_B$. To see how the standard matrix $A$ acts on those $B$-coordinates, we take a three-step detour:
+
+1. Multiply by $P = [b_1\ \ b_2]$ to convert $B$-coordinates into standard coordinates.
+2. Multiply by $A$ to apply the transformation in standard coordinates.
+3. Multiply by $P^{-1}$ to convert the result back into $B$-coordinates.
+
+The product $P^{-1} A P$ is the matrix $[T]_B$ in the new basis. Because both matrices describe *the exact same* geometric transformation, area scaling ($\det$), trace ($\operatorname{tr}$), and image dimension ($\operatorname{rank}$) cannot depend on the choice of axes. Explore the synchronized panels in the interactive and short video below:
+
+{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=similar&lang=en" title="Interactive: similar matrices P⁻¹AP" description="The same map written in the basis {p₁, p₂}; trace and determinant stay the same." height="660px" %}
+
+### Short video: One transformation, two coordinate systems: similar matrices
+
+{% include reel.html src="similar-matrices.mp4" caption="Two synchronized panels, standard and basis-B coordinates: P⁻¹AP, projection, reflection, the power A¹⁰, equal traces and the principal axes of stress." %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-theorem" markdown="1">
-**Theorem 1.** Let $T : \mathbb{R}^n \to \mathbb{R}^n$ have standard matrix $A$, and let $B = \{b_1, \dots, b_n\}$ be a basis. Put $P = [b_1\ \cdots\ b_n]$. Then
+**Theorem 1 (Change of basis for operators).** Let $T : \mathbb{R}^n \to \mathbb{R}^n$ have standard matrix $A$, and let $B = \{b_1, \dots, b_n\}$ be a basis. Put $P = [b_1\ \cdots\ b_n]$. Then
 
 $$
 [T]_B = P^{-1} A P, \qquad A = P\, [T]_B\, P^{-1} .
@@ -62,7 +80,7 @@ Read right to left: $P$ converts $B$-coordinates to standard coordinates, $A$ pe
 By Theorem 1, two similar matrices are the matrices of *the same* operator in two bases.
 
 <div class="textbook-theorem" markdown="1">
-**Theorem 2.** If $A$ and $A'$ are similar, then $\det A' = \det A$, $\operatorname{tr} A' = \operatorname{tr} A$ and $\operatorname{rank} A' = \operatorname{rank} A$.
+**Theorem 2 (Similarity invariants).** If $A$ and $A'$ are similar, then $\det A' = \det A$, $\operatorname{tr} A' = \operatorname{tr} A$ and $\operatorname{rank} A' = \operatorname{rank} A$.
 </div>
 
 <div class="textbook-proof" markdown="1">
@@ -71,7 +89,7 @@ By Theorem 1, two similar matrices are the matrices of *the same* operator in tw
 
 Quantities that do not change under a change of basis are properties of the *transformation*, not of the coordinates. The determinant is the volume scaling factor, so of course it does not depend on the axes.
 
-## Examples
+## 4. Worked Examples and Computation
 
 <div class="textbook-example" markdown="1">
 **Example 1.** For $A$ in the motivating example and $P = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$, $P^{-1} = \tfrac12 \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$:
@@ -103,19 +121,63 @@ $$
 $\det A = -1$ (orientation flipped), $\operatorname{tr} A = 0$, as for $\operatorname{diag}(1, -1)$.
 </div>
 
-## Application: choosing axes that fit the problem
+## 5. Applications
 
 An engineer analysing stress in a steel plate does not use fixed $x, y$ axes, but looks for the *principal axes*, where the stress matrix is diagonal: along those directions the material is only stretched or compressed, not sheared. In statistics, PCA (Chapter 11) chooses axes along the directions in which the data vary most. Both are the problem of finding a basis $B$ in which $P^{-1}AP$ is diagonal, as in the motivating example. The vectors $(1, 1)$ and $(1, -1)$ there are *eigenvectors* and the numbers 3 and 1 are *eigenvalues*; Chapter 9 shows how to find them systematically.
 
-## Interactive (Minh hoạ)
+## 6. Exercises and Extensions
 
-{% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=similar&lang=en" title="Interactive: similar matrices P⁻¹AP" description="The same map written in the basis {p₁, p₂}; trace and determinant stay the same." height="660px" %}
+**Tier 1 — Recognition & Direct Computation**
 
-### Short video: One transformation, two coordinate systems: similar matrices
+1. Let $A = \begin{bmatrix} 3 & -1 \\ 0 & 5 \end{bmatrix}$ and $P = \begin{bmatrix} 1 & 1 \\ 0 & -2 \end{bmatrix}$. Compute $B = P^{-1} A P$ and verify that $\operatorname{tr} A = \operatorname{tr} B$ and $\det A = \det B$.
+2. Consider $A = \begin{bmatrix} 2 & 4 \\ 1 & 2 \end{bmatrix}$ and $B = \begin{bmatrix} 1 & 0 \\ 0 & 3 \end{bmatrix}$. Without searching for $P$, explain immediately why $A$ and $B$ are not similar.
 
-{% include reel.html src="similar-matrices.mp4" caption="Two synchronized panels, standard and basis-B coordinates: P⁻¹AP, projection, reflection, the power A¹⁰, equal traces and the principal axes of stress." %}
+<details markdown="1">
+<summary>Answer</summary>
 
-## Exercises
+1. $P^{-1} = \begin{bmatrix} 1 & 1/2 \\ 0 & -1/2 \end{bmatrix}$, $P^{-1} A P = \begin{bmatrix} 3 & 0 \\ 0 & 5 \end{bmatrix}$. Both have $\operatorname{tr} = 8$ and $\det = 15$.
+2. $\det A = 0 \ne \det B = 3$ (and $\operatorname{rank} A = 1 \ne \operatorname{rank} B = 2$), so they cannot be similar.
+
+</details>
+
+**Tier 2 — Conceptual Understanding & Explanation**
+
+3. Explain why two similar matrices always have the same rank ($\operatorname{rank} A' = \operatorname{rank} A$), both from the linear-map perspective and from the invertible-matrix multiplication perspective.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+From the linear-map perspective, $A$ and $A'$ represent the same operator $T$ in two different bases, so both ranks equal $\dim \operatorname{im} T$. From the matrix perspective, multiplying on the left or right by invertible matrices ($P^{-1}$ and $P$) corresponds to elementary row and column operations, which preserve rank.
+
+</details>
+
+**Tier 3 — Application & Connection**
+
+4. Let $T : \mathbb{R}^2 \to \mathbb{R}^2$ send $b_1 = (1, 1)$ to $2b_1$ and $b_2 = (1, 0)$ to $-b_2$. Write $[T]_B$ in the basis $B = \{b_1, b_2\}$, find the standard matrix $A$, and compute $A^{10}$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$[T]_B = \begin{bmatrix} 2 & 0 \\ 0 & -1 \end{bmatrix}$ with $P = \begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix}$ and $P^{-1} = \begin{bmatrix} 0 & 1 \\ 1 & -1 \end{bmatrix}$. Thus $A = P [T]_B P^{-1} = \begin{bmatrix} -1 & 3 \\ 0 & 2 \end{bmatrix}$. Since $[T]_B^{10} = \operatorname{diag}(2^{10}, (-1)^{10}) = \operatorname{diag}(1024, 1)$, we obtain $A^{10} = P \operatorname{diag}(1024, 1) P^{-1} = \begin{bmatrix} 1 & 1023 \\ 0 & 1024 \end{bmatrix}$.
+
+</details>
+
+**Tier 4 — Proof & Analysis**
+
+5. Prove that if $A$ and $B$ are similar and $A$ is invertible, then $B$ is also invertible, and $A^{-1}$ is similar to $B^{-1}$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+From $B = P^{-1} A P$, we have $\det B = \det A \ne 0$, so $B$ is invertible. Taking inverses of both sides gives $B^{-1} = (P^{-1} A P)^{-1} = P^{-1} A^{-1} (P^{-1})^{-1} = P^{-1} A^{-1} P$. Hence $A^{-1}$ and $B^{-1}$ are similar (via the same matrix $P$).
+
+</details>
+
+**Tier 5 — Challenge & Extension**
+
+6. Let $A = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$ and $B = \begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix}$. Both $A$ and $B$ have $\det = 0$ and $\operatorname{tr} = 0$, yet are they similar? More generally, how many distinct similarity classes exist among all $2 \times 2$ matrices with trace $0$ and determinant $0$?
+
+**Additional Practice.**
 
 **Exercise 1 (basic).** Let $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$ and $B = \{(1, 1), (1, -2)\}$. Compute $[T]_B = P^{-1}AP$.
 

@@ -22,13 +22,15 @@ excerpt: "Nén một ảnh xám bằng k giá trị kỳ dị lớn nhất, đá
 
 Đây là bài **tùy chọn**, chủ yếu là thực hành lập trình trên kết quả của Bài 11-03.
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
-Một ảnh xám $512 \times 512$ là một ma trận $A$ gồm $262\,144$ số (độ sáng từ $0$ đến $255$). Ảnh tự nhiên có cấu trúc: các vùng trơn, các cạnh, các mẫu lặp lại. Vì vậy giá trị kỳ dị của $A$ giảm rất nhanh, và xấp xỉ hạng thấp $A_k$ (Bài 11-03) với $k$ vài chục đã nhìn khá giống ảnh gốc.
+Một ảnh xám $512 \times 512$ là một ma trận $A$ gồm $262\,144$ con số (độ sáng từ $0$ đến $255$). Ảnh tự nhiên có cấu trúc: các vùng trơn, các cạnh, các mẫu lặp lại. Vì vậy giá trị kỳ dị của $A$ giảm rất nhanh, và xấp xỉ hạng thấp $A_k$ (Bài 11-03) với $k$ vài chục đã nhìn khá giống ảnh gốc. Hơn nữa, nếu ảnh bị nhiễm nhiễu ngẫu nhiên $\tilde A = A + E$, việc giữ lại chỉ $k$ giá trị kỳ dị lớn nhất còn giúp loại bỏ nhiễu.
 
-## Nén bằng SVD
+**Câu hỏi:** Ta có thể nén một ảnh xám bao nhiêu mà vẫn giữ được chất lượng chấp nhận được, và tại sao việc cắt bỏ các giá trị kỳ dị nhỏ lại đồng thời giúp khử nhiễu?
 
-Lưu $A_k = \sum_{i \le k}\sigma_iu_iv_i^T$ cần $k$ giá trị kỳ dị, $k$ vectơ $u_i \in \mathbb{R}^m$ và $k$ vectơ $v_i \in \mathbb{R}^n$:
+## 2. Trực giác và Khám phá
+
+**Nén ảnh bằng SVD:** Lưu $A_k = \sum_{i \le k}\sigma_iu_iv_i^T$ cần $k$ giá trị kỳ dị, $k$ vectơ $u_i \in \mathbb{R}^m$ và $k$ vectơ $v_i \in \mathbb{R}^n$:
 
 $$
 \text{tỷ lệ lưu trữ} = \frac{k(m + n + 1)}{mn}.
@@ -36,26 +38,22 @@ $$
 
 Với $m = n = 512$, $k = 50$: $50 \cdot 1025 = 51\,250$ số, khoảng $19{,}6\%$ ảnh gốc. Nén chỉ có lợi khi $k(m + n + 1) < mn$, tức $k < 255{,}75$ ở đây.
 
-Sai số tương đối (Eckart–Young):
-
-$$
-\frac{\lVert A - A_k \rVert_F}{\lVert A \rVert_F} = \sqrt{\frac{\sum_{i > k}\sigma_i^2}{\sum_i\sigma_i^2}}.
-$$
-
-Trong thực tế, JPEG nén tốt hơn SVD nhiều (dùng biến đổi cosin rời rạc trên từng khối $8 \times 8$ và mã hoá entropy). SVD vẫn là ví dụ đẹp nhất để *thấy* xấp xỉ hạng thấp, và là nền tảng của nén trong các bối cảnh khác (ma trận trọng số mạng nơ-ron, dữ liệu khoa học).
-
-<div class="textbook-example" markdown="1">
-**Ví dụ 1 (đọc phổ giá trị kỳ dị).** Giả sử một ảnh có $\sigma_i \approx 10^4 \cdot i^{-1}$ với $i = 1, \dots, 512$. Tổng $\sum\sigma_i^2 \approx 10^8 \cdot \sum i^{-2} \approx 10^8 \cdot 1{,}64$, còn phần bị bỏ khi $k = 50$ là $\sum_{i > 50}\sigma_i^2 \approx 10^8 \cdot 0{,}018$ (gần $\tfrac{1}{50}$). Sai số tương đối $\approx\sqrt{0{,}018/1{,}64} \approx 10\%$. Phổ giảm càng nhanh (ảnh càng trơn), sai số càng nhỏ với cùng $k$.
-</div>
-
-## Khử nhiễu bằng cắt cụt
-
-Giả sử ta quan sát $\tilde A = A + E$, với $A$ là ảnh sạch (hạng thấp hoặc gần hạng thấp) và $E$ là nhiễu ngẫu nhiên độc lập, độ lệch chuẩn $s$ ở mỗi điểm ảnh. Hai sự thật:
+**Khử nhiễu bằng cắt cụt:** Giả sử ta quan sát $\tilde A = A + E$, với $A$ là ảnh sạch (hạng thấp hoặc gần hạng thấp) và $E$ là nhiễu ngẫu nhiên độc lập, độ lệch chuẩn $s$ ở mỗi điểm ảnh. Hai sự thật cốt lõi:
 
 - Nhiễu **không có cấu trúc**: năng lượng của $E$ trải đều trên mọi hướng, nên mọi giá trị kỳ dị của $E$ cùng cỡ nhau. Lý thuyết ma trận ngẫu nhiên cho biết giá trị kỳ dị lớn nhất của $E$ (cỡ $m \times n$) xấp xỉ $s(\sqrt m + \sqrt n)$.
 - Tín hiệu **có cấu trúc**: năng lượng của $A$ tập trung ở vài giá trị kỳ dị lớn.
 
 Vậy các giá trị kỳ dị của $\tilde A$ lớn hơn hẳn $s(\sqrt m + \sqrt n)$ chủ yếu là tín hiệu; các giá trị dưới ngưỡng đó chủ yếu là nhiễu. **Cắt cụt**, tức chỉ giữ $\tilde A_k$ với $\sigma_k$ trên ngưỡng, bỏ đi phần lớn nhiễu mà giữ lại phần lớn tín hiệu.
+
+{% include interactive-frame.html path="interactives/chapter11/nen_anh.html" title="Minh hoạ: nén ảnh và khử nhiễu bằng SVD" description="Kéo k để giữ k giá trị kỳ dị lớn nhất, thêm nhiễu để thấy SVD khử nhiễu." height="600px" %}
+
+## 3. Định nghĩa và Kết quả chính
+
+Theo định lý Eckart–Young (Bài 11-03), sai số tương đối khi nén ảnh bằng $A_k$ là:
+
+$$
+\frac{\lVert A - A_k \rVert_F}{\lVert A \rVert_F} = \sqrt{\frac{\sum_{i > k}\sigma_i^2}{\sum_i\sigma_i^2}}.
+$$
 
 <div class="textbook-theorem" markdown="1">
 **Nhận xét (sai số sau cắt cụt).** Nếu $A$ có hạng $k$, thì $\lVert \tilde A_k - A \rVert_F \le 2\sqrt{2k}\,\lVert E \rVert_2$ (dùng Eckart–Young và bất đẳng thức tam giác). Trong khi đó $\lVert \tilde A - A \rVert_F = \lVert E \rVert_F$, cỡ $s\sqrt{mn}$. Với $k$ nhỏ, $\sqrt{k}\,\lVert E \rVert_2 \approx s\sqrt k(\sqrt m + \sqrt n)$ nhỏ hơn rất nhiều.
@@ -65,16 +63,71 @@ Vậy các giá trị kỳ dị của $\tilde A$ lớn hơn hẳn $s(\sqrt m + \
 **Phác thảo.** $\tilde A_k - A$ có hạng $\le 2k$, nên $\lVert \tilde A_k - A \rVert_F \le \sqrt{2k}\,\lVert \tilde A_k - A \rVert_2$. Mà $\lVert \tilde A_k - A \rVert_2 \le \lVert \tilde A_k - \tilde A \rVert_2 + \lVert \tilde A - A \rVert_2 = \sigma_{k+1}(\tilde A) + \lVert E \rVert_2 \le 2\lVert E \rVert_2$, vì theo Eckart–Young $\sigma_{k+1}(\tilde A) \le \lVert \tilde A - A \rVert_2$ ($A$ có hạng $k$).
 </div>
 
-## Ứng dụng: video giám sát và dữ liệu khoa học
+## 4. Ví dụ minh họa và Tính toán
 
-- **Tách nền trong video.** Xếp mỗi khung hình của một camera cố định thành một cột của ma trận. Nền tĩnh gần như giống nhau ở mọi khung, nên phần nền là xấp xỉ hạng rất thấp (thường hạng $1$ đến $3$); phần dư $\tilde A - \tilde A_k$ chứa người và xe di chuyển.
+<div class="textbook-example" markdown="1">
+**Ví dụ 1 (đọc phổ giá trị kỳ dị).** Giả sử một ảnh có $\sigma_i \approx 10^4 \cdot i^{-1}$ với $i = 1, \dots, 512$. Tổng $\sum\sigma_i^2 \approx 10^8 \cdot \sum i^{-2} \approx 10^8 \cdot 1{,}64$, còn phần bị bỏ khi $k = 50$ là $\sum_{i > 50}\sigma_i^2 \approx 10^8 \cdot 0{,}018$ (gần $\tfrac{1}{50}$). Sai số tương đối $\approx\sqrt{0{,}018/1{,}64} \approx 10\%$. Phổ giảm càng nhanh (ảnh càng trơn), sai số càng nhỏ với cùng $k$.
+</div>
+
+## 5. Ứng dụng
+
+- **Nén ảnh và trọng số mạng nơ-ron.** Trong thực tế, JPEG nén tốt hơn SVD nhiều (dùng biến đổi cosin rời rạc trên từng khối $8 \times 8$ và mã hoá entropy). Tuy vậy, SVD vẫn là nền tảng của nén trong các bối cảnh ma trận lớn như trọng số mạng nơ-ron và dữ liệu khoa học.
+- **Tách nền trong video giám sát.** Xếp mỗi khung hình của một camera cố định thành một cột của ma trận. Nền tĩnh gần như giống nhau ở mọi khung, nên phần nền là xấp xỉ hạng rất thấp (thường hạng $1$ đến $3$); phần dư $\tilde A - \tilde A_k$ chứa người và xe di chuyển.
 - **Khử nhiễu ảnh hiển vi điện tử, MRI, dữ liệu phổ.** Các phương pháp như ngưỡng cứng tối ưu của Gavish và Donoho (2014) chọn ngưỡng cắt tự động từ kích thước ma trận và mức nhiễu ước lượng.
 
-## Minh hoạ
+## 6. Bài tập và mở rộng
 
-{% include interactive-frame.html path="interactives/chapter11/nen_anh.html" title="Minh hoạ: nén ảnh và khử nhiễu bằng SVD" description="Kéo k để giữ k giá trị kỳ dị lớn nhất, thêm nhiễu để thấy SVD khử nhiễu." height="600px" %}
+### Bậc 1: Tính toán cơ bản
 
-## Bài tập
+1. Một ảnh xám $800 \times 600$ được xấp xỉ bằng $A_{40}$. Tính tỷ lệ lưu trữ $\frac{k(m+n+1)}{mn}$ so với ảnh gốc.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Số tham số lưu giữ là $40 \times (800 + 600 + 1) = 40 \times 1401 = 56\,040$. Ảnh gốc có $800 \times 600 = 480\,000$ điểm ảnh. Tỷ lệ lưu trữ là $56\,040 / 480\,000 \approx 11{,}68\%$.
+
+</details>
+
+### Bậc 2: Hiểu khái niệm
+
+2. Tại sao ảnh tự nhiên (phong cảnh, chân dung) nén được tốt bằng SVD, trong khi một bức ảnh toàn nhiễu trắng ngẫu nhiên (tivi mất sóng) lại hầu như không nén được bằng SVD?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Ảnh tự nhiên có cấu trúc mạnh (vùng màu đều, cạnh sắc, kết cấu lặp), nên các cột và hàng tương quan cao và các giá trị kỳ dị giảm rất nhanh — chỉ cần vài chục $\sigma_i$ đầu tiên là giữ được $>95\%$ năng lượng. Ngược lại, nhiễu trắng có các phần tử độc lập nhau, năng lượng trải đều trên mọi hướng, nên mọi $\sigma_i$ đều xấp xỉ bằng nhau và không thể cắt bỏ mà không mất lượng lớn năng lượng.
+
+</details>
+
+### Bậc 3: Phân tích và Chứng minh
+
+3. Chứng minh điều kiện để nén bằng $A_k$ có lợi về dung lượng lưu trữ là $k < \frac{mn}{m + n + 1}$. Với ảnh vuông $n \times n$, ngưỡng này xấp xỉ bao nhiêu phần trăm của $n$?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Nén chỉ tiết kiệm bộ nhớ khi $k(m + n + 1) < mn \iff k < \frac{mn}{m + n + 1}$. Với ảnh vuông $m = n$, ngưỡng là $\frac{n^2}{2n + 1} \approx \frac{n}{2}$, tức phải giữ ít hơn $50\%$ số giá trị kỳ dị thì mới có lợi về dung lượng.
+
+</details>
+
+### Bậc 4: So sánh và Tư duy phản biện
+
+4. Khi khử nhiễu một ảnh $\tilde A = A + E$ bằng cách cắt cụt SVD ở hạng $k$, điều gì xảy ra nếu ta chọn $k$ **quá nhỏ** so với ngưỡng nhiễu $s(\sqrt{m} + \sqrt{n})$, và điều gì xảy ra nếu ta chọn $k$ **quá lớn**?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Nếu chọn $k$ quá nhỏ, ta cắt nhầm cả các giá trị kỳ dị mang tín hiệu của $A$, làm ảnh tái tạo bị mờ nhòe và mất chi tiết cạnh sắc (underfitting / bias lớn). Nếu chọn $k$ quá lớn, ta giữ lại các giá trị kỳ dị nằm dưới ngưỡng $s(\sqrt{m} + \sqrt{n})$, đưa nhiễu ngẫu nhiên $E$ quay trở lại ảnh (overfitting / variance lớn).
+
+</details>
+
+### Bậc 5: Khám phá mở rộng
+
+5. Trong bài toán tách nền video giám sát (xếp mỗi khung hình $m$ điểm ảnh thành một cột của ma trận $A$ cỡ $m \times T$), điều gì xảy ra nếu chiếc camera giám sát bị rung lắc nhẹ hoặc ánh sáng ngoài trời thay đổi chậm theo thời gian? Hạng của phần nền có còn bằng $1$ nữa không?
+
+---
+
+**Luyện tập thêm.**
 
 **Bài tập 1.** Với ảnh $1200 \times 800$, $k$ lớn nhất là bao nhiêu để nén còn có lợi? Với $k = 100$, tỷ lệ lưu trữ là bao nhiêu?
 
@@ -112,7 +165,7 @@ Dùng `U, s_, Vt = np.linalg.svd(At, full_matrices=False)` và `Ak = (U[:, :k] *
 
 </details>
 
-## Bài tập tổng hợp Chương 11 (10 bài)
+**Bài tập tổng hợp Chương 11 (10 bài)**
 
 1. Tìm các giá trị kỳ dị của $A = \begin{pmatrix} 3 & 0 \\ 0 & -2 \end{pmatrix}$.
 2. Tìm phân rã SVD đầy đủ của $A = \begin{pmatrix} 3 & 4 \end{pmatrix}$.

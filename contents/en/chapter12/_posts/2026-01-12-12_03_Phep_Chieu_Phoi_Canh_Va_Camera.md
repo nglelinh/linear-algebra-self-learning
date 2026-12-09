@@ -20,68 +20,17 @@ excerpt: "A pinhole camera maps (x, y, z) to (fx/z, fy/z); write the projection 
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
-Stand between railway tracks and look into the distance: the two parallel rails seem to meet at the horizon. Distant objects look smaller than near ones. Both effects come from one division: the image of a point on the screen scales like $1/z$, where $z$ is the distance along the viewing direction. Division is not linear, but homogeneous coordinates (Lesson 12-01) turn it into a matrix product.
+Stand between railway tracks and look into the distance: the two parallel rails seem to meet at the horizon, and distant streetlights look much smaller than nearby ones. Both effects come from a single division: the image of a point on the screen scales inversely with $z$, where $z$ is the distance along the viewing direction. Division is not linear, yet homogeneous coordinates (Lesson 12-01) turn the entire projection prior to division into matrix multiplication.
 
-## The pinhole camera
+**Question:** How can we represent a camera's perspective projection with a $3 \times 4$ matrix, and why do parallel lines in 3D converge to a single vanishing point in the image?
 
-Put the camera at the origin, looking along the positive $z$ axis, with the image plane $z = f$, where $f > 0$ is the **focal length**. The light ray from $P = (x, y, z)$, $z > 0$, through the pinhole at the origin meets the image plane at (by similar triangles)
+## 2. Intuition and Exploration
 
-$$
-(x', y') = \left(\frac{fx}{z}, \frac{fy}{z}\right).
-$$
+Place the pinhole at the origin, looking along the positive $z$ axis, with the image plane at $z = f$ ($f > 0$). A light ray from $P = (x, y, z)$ through the pinhole to the image plane forms two similar right triangles: one with legs $(x, z)$ and one with legs $(x', f)$. By similar triangles, $x'/f = x/z \implies x' = fx/z$, and similarly $y' = fy/z$.
 
-**The projection matrix.** In homogeneous coordinates:
-
-$$
-\begin{bmatrix} X \\ Y \\ W \end{bmatrix} = \begin{bmatrix} f & 0 & 0 & 0 \\ 0 & f & 0 & 0 \\ 0 & 0 & 1 & 0 \end{bmatrix}\begin{bmatrix} x \\ y \\ z \\ 1 \end{bmatrix} = \begin{bmatrix} fx \\ fy \\ z \end{bmatrix}, \qquad (x', y') = \left(\frac{X}{W}, \frac{Y}{W}\right).
-$$
-
-All the nonlinearity sits in the final "divide by $W$" step (the perspective divide). Everything before it is linear algebra.
-
-**Converting to pixels.** The sensor has its origin at an image corner and uses pixels. With focal lengths $f_x, f_y$ in pixels and principal point $(c_x, c_y)$, the **intrinsic** matrix is
-
-$$
-K = \begin{bmatrix} f_x & 0 & c_x \\ 0 & f_y & c_y \\ 0 & 0 & 1 \end{bmatrix}, \qquad \begin{bmatrix} u \\ v \\ 1 \end{bmatrix} \sim K\begin{bmatrix} x \\ y \\ z \end{bmatrix},
-$$
-
-where $\sim$ means equal after dividing by the last coordinate. If the camera is not at the origin but has orientation $R$ and position such that a world point $P_w$ corresponds to $P = RP_w + t$ in camera coordinates, the full $3 \times 4$ **camera matrix** is $K[R \mid t]$.
-
-<div class="textbook-example" markdown="1">
-**Example 1.** A camera with $f_x = f_y = 800$ pixels and principal point $(640, 360)$ (a $1280 \times 720$ image). The point $P = (0.5, -0.2, 4)$ (meters) gives
-
-$$
-u = 800 \cdot \frac{0.5}{4} + 640 = 740, \qquad v = 800 \cdot \frac{-0.2}{4} + 360 = 320.
-$$
-
-Move the point twice as far, $P = (0.5, -0.2, 8)$: $(u, v) = (690, 340)$, closer to the image center.
-</div>
-
-## A box and vanishing points
-
-<div class="textbook-example" markdown="1">
-**Example 2.** A box has front face the square with corners $(\pm1, \pm1, 4)$ and back face $(\pm1, \pm1, 6)$; the focal length is $f = 2$. The front face projects to the square with corners $(\pm\tfrac12, \pm\tfrac12)$, the back face to the smaller square $(\pm\tfrac13, \pm\tfrac13)$. The four edges joining the faces (parallel to the $z$ axis) project to four segments which, extended, meet at the center $(0, 0)$.
-</div>
-
-<div class="textbook-theorem" markdown="1">
-**Theorem 1 (Vanishing points).** Lines $P + sd$ with a common direction $d$, $d_z \neq 0$, project to lines through one common point, the **vanishing point** $\left(\dfrac{fd_x}{d_z}, \dfrac{fd_y}{d_z}\right)$, independent of $P$. If $d_z = 0$ (lines parallel to the image plane), the images stay parallel.
-</div>
-
-<div class="textbook-proof" markdown="1">
-**Proof.** The image of $P + sd$ is $\left(\dfrac{f(P_x + sd_x)}{P_z + sd_z}, \dfrac{f(P_y + sd_y)}{P_z + sd_z}\right)$. As $s \to \infty$ this tends to $\left(\dfrac{fd_x}{d_z}, \dfrac{fd_y}{d_z}\right)$. In homogeneous coordinates: the point at infinity in direction $d$ is $(d_x, d_y, d_z, 0)$ (a direction vector, $w = 0$), and the projection matrix sends it to $(fd_x, fd_y, d_z)$.
-</div>
-
-In Example 2, $d = (0, 0, 1)$ gives the vanishing point $(0, 0)$, as observed.
-
-**Orthographic projection.** Dropping the division, $(x, y, z) \mapsto (x, y)$ is **orthographic projection** (the linear matrix $\begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix}$). Parallel lines stay parallel, and objects do not shrink with distance. Technical drawings and many strategy games use orthographic projection; photographs and human vision are perspective.
-
-## Application: augmented reality and depth sensing
-
-- **Augmented reality (AR).** To place a virtual object on a table in a video, an app estimates $K$ (calibrating the camera once) and $[R \mid t]$ (every frame), then projects the virtual object's vertices with $K[R \mid t]$.
-- **Stereo cameras.** Two parallel cameras a baseline $B$ apart see a point at depth $z$; its images are shifted by $d = fB/z$ pixels (the disparity). Measuring $d$ gives $z = fB/d$: this is how dual phone cameras and self-driving cars compute depth maps.
-
-## Interactive (Minh hoạ)
+In homogeneous coordinates, we do not divide by $z$ immediately; instead, we store $z$ in the third entry $W = z$ via a linear $3 \times 4$ matrix, saving the nonlinear "perspective divide" for the very last step. Any family of parallel lines with direction $d$ heads toward the same **point at infinity** $(d_x, d_y, d_z, 0)$ — and the image of that point at infinity is precisely their **vanishing point**!
 
 {% include interactive-frame.html path="interactives/chapter12/khoi_lap_phuong_3d.html?mode=cam&lang=en" title="Interactive: camera and perspective projection" description="Change focal length f and distance d, switch perspective on or off and watch the image." height="660px" %}
 
@@ -89,7 +38,110 @@ In Example 2, $d = (0, 0, 1)$ gives the vanishing point $(0, 0)$, as observed.
 
 {% include reel.html src="perspective-cube.mp4" caption="Virtual image plane z = f = 2. Box: the front face z = 4 projects to a square of half-side 1/2, the back face z = 6 to half-side 1/3. The four edges joining the two faces meet at the vanishing point (0; 0). Moving the box farther makes its image smaller. Pixel conversion: f = 800, center (640; 360). Silent version; on-screen text in Vietnamese." %}
 
-## Exercises
+## 3. Formal Definitions and Main Results
+
+<div class="textbook-definition" markdown="1">
+**Definition 1 (Pinhole camera and projection matrix).** With the camera at the origin looking along the positive $z$ axis and image plane $z = f$ ($f > 0$ is the **focal length**), perspective projection maps $P = (x, y, z)^T$ ($z > 0$) to $(x', y') = (fx/z, fy/z)$. In homogeneous coordinates:
+
+$$
+\begin{bmatrix} X \\ Y \\ W \end{bmatrix} = \begin{bmatrix} f & 0 & 0 & 0 \\ 0 & f & 0 & 0 \\ 0 & 0 & 1 & 0 \end{bmatrix}\begin{bmatrix} x \\ y \\ z \\ 1 \end{bmatrix} = \begin{bmatrix} fx \\ fy \\ z \end{bmatrix}, \qquad (x', y') = \left(\frac{X}{W}, \frac{Y}{W}\right).
+$$
+</div>
+
+All the nonlinearity sits in the final "divide by $W$" step (the perspective divide). Everything before it is pure linear algebra.
+
+<div class="textbook-definition" markdown="1">
+**Definition 2 (Intrinsic matrix $K$ and full camera matrix).** A digital sensor places its origin at an image corner and measures in pixels. With focal lengths $f_x, f_y$ (pixels) and principal point $(c_x, c_y)$, the **intrinsic matrix** is
+
+$$
+K = \begin{bmatrix} f_x & 0 & c_x \\ 0 & f_y & c_y \\ 0 & 0 & 1 \end{bmatrix}, \qquad \begin{bmatrix} u \\ v \\ 1 \end{bmatrix} \sim K\begin{bmatrix} x \\ y \\ z \end{bmatrix},
+$$
+
+where $\sim$ means equal after dividing by the last coordinate. If the camera has orientation $R$ and translation $t$ such that a world point $P_w$ has camera coordinates $P = RP_w + t$, the full $3 \times 4$ **camera matrix** is $K[R \mid t]$.
+</div>
+
+<div class="textbook-theorem" markdown="1">
+**Theorem 1 (Vanishing points).** Lines $P + sd$ with a common direction $d$, $d_z \neq 0$, project to lines through one common point, the **vanishing point** $\left(\dfrac{fd_x}{d_z}, \dfrac{fd_y}{d_z}\right)$, independent of $P$. If $d_z = 0$ (lines parallel to the image plane), the images stay parallel.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Proof.** The image of $P + sd$ is $\left(\dfrac{f(P_x + sd_x)}{P_z + sd_z}, \dfrac{f(P_y + sd_y)}{P_z + sd_z}\right)$. Dividing numerator and denominator by $s$ and letting $s \to \infty$ gives $\left(\dfrac{fd_x}{d_z}, \dfrac{fd_y}{d_z}\right)$. In homogeneous coordinates, the point at infinity in direction $d$ is $(d_x, d_y, d_z, 0)^T$ (a direction vector, $w = 0$), and the projection matrix sends it to $(fd_x, fd_y, d_z)^T$.
+</div>
+
+**Orthographic projection.** Dropping the division, $(x, y, z) \mapsto (x, y)$ is **orthographic projection** (the linear matrix $\begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix}$). Parallel lines stay parallel, and objects do not shrink with distance. Technical drawings and many strategy games use orthographic projection; photographs and human vision are perspective.
+
+## 4. Worked Examples and Computation
+
+<div class="textbook-example" markdown="1">
+**Example 1 (Converting to pixels).** A camera has $f_x = f_y = 800$ pixels and principal point $(640, 360)$ (a $1280 \times 720$ image). The point $P = (0.5, -0.2, 4)$ (meters) gives
+
+$$
+u = 800 \cdot \frac{0.5}{4} + 640 = 740, \qquad v = 800 \cdot \frac{-0.2}{4} + 360 = 320.
+$$
+
+Move the point twice as far, $P = (0.5, -0.2, 8)$: $(u, v) = (690, 340)$, closer to the image center $(640, 360)$.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Example 2 (A box and vanishing points).** A box has front face the square with corners $(\pm1, \pm1, 4)$ and back face $(\pm1, \pm1, 6)$; the focal length is $f = 2$. The front face projects to the square with corners $(\pm\tfrac12, \pm\tfrac12)$, the back face to the smaller square $(\pm\tfrac13, \pm\tfrac13)$. The four edges joining the faces have direction $d = (0, 0, 1)$, so their extensions meet at the vanishing point $(0, 0)$, matching Theorem 1.
+</div>
+
+## 5. Applications
+
+- **Augmented reality (AR).** To place a virtual object on a table in a video, an app estimates $K$ (calibrating the camera once) and $[R \mid t]$ (every frame), then projects the virtual object's vertices with $K[R \mid t]$.
+- **Stereo cameras.** Two parallel cameras a baseline $B$ apart see a point at depth $z$; its images are shifted by $d = fB/z$ pixels (the disparity). Measuring $d$ gives $z = fB/d$: this is how dual phone cameras and self-driving cars compute 3D depth maps.
+
+## 6. Exercises and Extensions
+
+### Tier 1: Computational
+**Problem 1.1.** Given $f = 3$ and a camera-space point $P = (4, -6, 12)^T$, find its projected coordinates $(x', y')$ using the $3 \times 4$ projection matrix and perspective divide.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$$\begin{bmatrix} 3 & 0 & 0 & 0 \\ 0 & 3 & 0 & 0 \\ 0 & 0 & 1 & 0 \end{bmatrix}\begin{bmatrix} 4 \\ -6 \\ 12 \\ 1 \end{bmatrix} = \begin{bmatrix} 12 \\ -18 \\ 12 \end{bmatrix} \implies (x', y') = \left(\frac{12}{12}, \frac{-18}{12}\right) = (1, -1.5).$$
+
+</details>
+
+### Tier 2: Conceptual
+**Problem 2.1.** On a flat road $y = -1.5$ m, lane markings run parallel to the $z$ axis at horizontal offsets $x = -2, 0, 2$. Why do all three lane lines converge to the exact same point in the image, and what is that vanishing point?
+
+<details markdown="1">
+<summary>Answer</summary>
+
+All three lane lines share the same direction vector $d = (0, 0, 1)^T$. By Theorem 1, the vanishing point depends only on $d$ and not on the base point $P$, so all three converge to $(fd_x/d_z, fd_y/d_z) = (0, 0)$ (or the principal point $(c_x, c_y)$ in pixels).
+
+</details>
+
+### Tier 3: Analytical & Proofs
+**Problem 3.1.** Show that the intrinsic matrix $K = \begin{bmatrix} f_x & 0 & c_x \\ 0 & f_y & c_y \\ 0 & 0 & 1 \end{bmatrix}$ ($f_x, f_y > 0$) is invertible, and find $K^{-1}$ (used to back-project a pixel $(u, v, 1)^T$ into a normalized 3D ray $(x/z, y/z, 1)^T$).
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$\det K = f_x f_y \neq 0$, so $K$ is invertible. Solving $u = f_x \tilde{x} + c_x$ and $v = f_y \tilde{y} + c_y$ gives $\tilde{x} = \frac{u - c_x}{f_x}$ and $\tilde{y} = \frac{v - c_y}{f_y}$, so
+$$K^{-1} = \begin{bmatrix} 1/f_x & 0 & -c_x/f_x \\ 0 & 1/f_y & -c_y/f_y \\ 0 & 0 & 1 \end{bmatrix}.$$
+
+</details>
+
+### Tier 4: Comparative & Critical Thinking
+**Problem 4.1.** Compare **perspective projection** and **orthographic projection** across three criteria: (a) linearity, (b) preservation of parallel lines, and (c) depth perception.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+- (a) Orthographic projection is purely linear; perspective projection is linear in homogeneous coordinates only before dividing by $W$, and becomes nonlinear after dividing by $z$.
+- (b) Orthographic projection keeps parallel lines parallel; perspective projection sends parallel lines not parallel to the image plane to lines meeting at a vanishing point.
+- (c) Orthographic projection keeps object size constant regardless of $z$; perspective projection scales size by $1/z$, giving natural depth cues.
+
+</details>
+
+### Tier 5: Exploratory
+**Problem 5.1.** A photograph of a skyscraper taken from street level tilted upward shows the vertical edges of the building converging to a vanishing point high above. Explain this using the direction vector $d$ of vertical edges in the tilted camera's coordinate frame ($R_x(\alpha)$).
+
+---
+
+**Additional Practice.** The exercises below reinforce pixel projection, vanishing points, and camera extrinsic matrices.
 
 **Exercise 1.** With $f = 1$, project the points $(2, 1, 5)$ and $(4, 2, 10)$. What do you notice?
 

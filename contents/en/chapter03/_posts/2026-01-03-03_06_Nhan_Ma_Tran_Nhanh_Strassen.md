@@ -17,17 +17,36 @@ excerpt: "Multiplying two 2×2 matrices with only 7 multiplications, applied rec
 - count the multiplications of the definition-based matrix product;
 - verify Strassen's seven formulas for the product of two $2 \times 2$ matrices;
 - explain why applying them recursively to blocks gives complexity $O(n^{\log_2 7}) \approx O(n^{2.81})$;
-- know when fast algorithms pay off in practice.
+- know when fast matrix multiplication algorithms pay off in practice.
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
 Multiplying two $n \times n$ matrices by the definition needs $n$ multiplications per entry, $n^3$ in total. For $n = 2$ that is 8. In 1969 Volker Strassen found a way with only 7 multiplications (at the price of more additions). Saving one multiplication out of eight sounds small, but since the "numbers" in the formulas may be whole matrix blocks, the saving compounds at every level of recursion. For $n = 4096$ the usual method needs about $6.9 \times 10^{10}$ multiplications; fully recursive Strassen needs about $1.4 \times 10^{10}$.
 
-## Seven multiplications
+**Question:** How can just 7 multiplications (instead of 8) compute all 4 entries of a $2 \times 2$ matrix product without assuming commutativity, and why does saving a single multiplication at size $2 \times 2$ drop the complexity exponent from $3$ down to $\log_2 7 \approx 2.81$?
 
-Let $A = \begin{bmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{bmatrix}$, $B = \begin{bmatrix} b_{11} & b_{12} \\ b_{21} & b_{22} \end{bmatrix}$. Define
+## 2. Intuition and Exploration
+
+For $n \times n$ matrices, addition costs $O(n^2)$ operations whereas multiplication costs $O(n^3)$—far more expensive as $n$ grows. Strassen's core idea is a *trade-off*: accept a few extra cheap $O(n^2)$ block additions/subtractions to reduce the number of expensive recursive block multiplications from 8 down to 7.
+
+When splitting an $n \times n$ matrix ($n = 2^k$) into four $n/2 \times n/2$ blocks:
+
+- The standard method spawns 8 subproblems of size $n/2$, giving $8^k = (2^k)^3 = n^3$ multiplications.
+- Strassen's method spawns only 7 subproblems of size $n/2$, so at depth $k$ the total number of multiplications is $7^k = (2^k)^{\log_2 7} = n^{\log_2 7} \approx n^{2.807}$.
+
+Crucially, for block recursion to remain valid, Strassen's formulas must **never swap** the order of $a_{ij} b_{kl}$ to $b_{kl} a_{ij}$, because matrix multiplication is not commutative!
+
+### Interactive Exploration
+
+{% include interactive-frame.html path="interactives/chapter03/strassen.html?lang=en" title="Interactive: Strassen's algorithm" description="Seven block products instead of eight, and operation counts as n grows." height="760px" %}
+
+{% include interactive-frame.html path="interactives/chapter03/cannon.html?lang=en" title="Interactive: Cannon's parallel matrix multiplication" description="Blocks of A shift left and blocks of B shift up on a processor grid." height="760px" %}
+
+## 3. Formal Definitions and Main Results
+
+Let $A = \begin{bmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{bmatrix}$, $B = \begin{bmatrix} b_{11} & b_{12} \\ b_{21} & b_{22} \end{bmatrix}$. Define the seven intermediate products:
 
 $$
 \begin{aligned}
@@ -58,22 +77,10 @@ $$
 which simplifies to $a_{11}b_{11} + a_{12}b_{21}$. The remaining two entries are similar. At no step do we swap the two factors of a product, so the argument still works when the entries are matrices.
 </div>
 
-<div class="textbook-example" markdown="1">
-**Example 1.** $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$, $B = \begin{bmatrix} 5 & 6 \\ 7 & 8 \end{bmatrix}$:
-
-$$
-M_1 = 5 \cdot 13 = 65,\ M_2 = 7 \cdot 5 = 35,\ M_3 = 1 \cdot (-2) = -2,\ M_4 = 4 \cdot 2 = 8,\ M_5 = 3 \cdot 8 = 24,\ M_6 = 2 \cdot 11 = 22,\ M_7 = (-2) \cdot 15 = -30.
-$$
-
-Then $c_{11} = 65 + 8 - 24 - 30 = 19$, $c_{12} = -2 + 24 = 22$, $c_{21} = 35 + 8 = 43$, $c_{22} = 65 - 35 - 2 + 22 = 50$, matching $AB$ from Lesson 3.2.
-</div>
-
-## Recursion on blocks
-
 For $n = 2^k$, split $A, B$ into four $n/2 \times n/2$ blocks (Lesson 3.5) and apply Theorem 1: this needs 7 block products of size $n/2$ and 18 block additions/subtractions. Each block product is computed the same way.
 
 <div class="textbook-theorem" markdown="1">
-**Theorem 2.** Strassen's algorithm, recursing down to $1 \times 1$, uses exactly $7^k = n^{\log_2 7}$ scalar multiplications to multiply two $n \times n$ matrices with $n = 2^k$. The total number of operations (including additions) is $O(n^{\log_2 7})$, where $\log_2 7 \approx 2.807$.
+**Theorem 2 (Complexity of Strassen's algorithm).** Strassen's algorithm, recursing down to $1 \times 1$, uses exactly $7^k = n^{\log_2 7}$ scalar multiplications to multiply two $n \times n$ matrices with $n = 2^k$. The total number of operations (including additions) is $O(n^{\log_2 7})$, where $\log_2 7 \approx 2.807$.
 </div>
 
 <div class="textbook-proof" markdown="1">
@@ -86,25 +93,82 @@ $$
 The geometric sum equals $\tfrac{(7/4)^k - 1}{3/4} < \tfrac43 (7/4)^k$, and $n^2 (7/4)^k = 4^k (7/4)^k = 7^k$. Hence $S(n) \le 7^k + 6 \cdot 7^k = 7 \cdot 7^k = O(n^{\log_2 7})$.
 </div>
 
-If $n$ is not a power of 2, pad with zero rows and columns; the size at most doubles, so the complexity is unchanged.
+If $n$ is not a power of 2, pad with zero rows and columns; the size at most doubles, so the asymptotic complexity is unchanged.
+
+## 4. Worked Examples and Computation
+
+<div class="textbook-example" markdown="1">
+**Example 1 (computing by hand with Strassen).** $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$, $B = \begin{bmatrix} 5 & 6 \\ 7 & 8 \end{bmatrix}$:
+
+$$
+M_1 = 5 \cdot 13 = 65,\ M_2 = 7 \cdot 5 = 35,\ M_3 = 1 \cdot (-2) = -2,\ M_4 = 4 \cdot 2 = 8,\ M_5 = 3 \cdot 8 = 24,\ M_6 = 2 \cdot 11 = 22,\ M_7 = (-2) \cdot 15 = -30.
+$$
+
+Then $c_{11} = 65 + 8 - 24 - 30 = 19$, $c_{12} = -2 + 24 = 22$, $c_{21} = 35 + 8 = 43$, $c_{22} = 65 - 35 - 2 + 22 = 50$, matching $AB$ from Lesson 3.2.
+</div>
 
 <div class="textbook-example" markdown="1">
 **Example 2 (concrete counts).** For $n = 4$: the usual method uses $4^3 = 64$ multiplications; Strassen uses $7^2 = 49$. For $n = 1024 = 2^{10}$: $2^{30} \approx 1.07 \times 10^9$ against $7^{10} \approx 2.8 \times 10^8$, about 3.8 times fewer.
 </div>
 
-## Practice and applications
+## 5. Applications
 
-In practice, libraries recurse with Strassen only down to some size (often a few hundred) and then switch to the usual cache-optimised method, because at small sizes the 18 block additions and memory allocation cost more than the multiplications saved. Strassen is also slightly less numerically stable because of the subtractions.
+- **Hybrid algorithms in practice:** Libraries recurse with Strassen only down to some threshold size (often a few hundred) and then switch to the usual cache-optimised method, because at small sizes the 18 block additions and memory allocation cost more than the multiplications saved. Strassen is also slightly less numerically stable because of the extra subtractions.
+- **Deep learning and parallel hardware:** Fast matrix multiplication matters because it is the core of deep learning: training a large language model is mostly multiplying huge matrices. On parallel computers, Cannon's algorithm (matrix multiplication on a grid of parallel processors) orchestrates block communication across nodes.
+- **Theoretical records and AlphaTensor:** The question "how many multiplications are needed" is still open. The best known theoretical exponent is about $2.37$, though those algorithms only pay off for matrices too large to be practical. In 2022 DeepMind's AlphaTensor used reinforcement learning to find a way to multiply two $4 \times 4$ matrices with 47 multiplications in arithmetic modulo 2, fewer than the 49 of two-level Strassen.
 
-The question "how many multiplications are needed" is still open. The best known exponent is about $2.37$, but those algorithms only pay off for matrices too large to be practical. In 2022 DeepMind's AlphaTensor used reinforcement learning to find a way to multiply two $4 \times 4$ matrices with 47 multiplications in arithmetic modulo 2, fewer than the 49 of two-level Strassen. Fast matrix multiplication matters because it is the core of deep learning: training a large language model is mostly multiplying huge matrices. Cannon's algorithm (matrix multiplication on a grid of parallel processors) addresses the same kind of question for parallel computers.
+## 6. Exercises and Extensions
 
-## Interactive (Minh hoạ)
+**Tier 1 — Recognition & Basic Computation.** Compute all seven Strassen intermediate products $M_1, \dots, M_7$ for $A = \begin{bmatrix} 2 & 1 \\ 0 & 3 \end{bmatrix}$ and $B = \begin{bmatrix} 1 & -1 \\ 2 & 4 \end{bmatrix}$, and assemble $C = AB$.
 
-{% include interactive-frame.html path="interactives/chapter03/strassen.html?lang=en" title="Interactive: Strassen's algorithm" description="Seven block products instead of eight, and operation counts as n grows." height="760px" %}
+<details markdown="1">
+<summary>Answer & Hint</summary>
 
-{% include interactive-frame.html path="interactives/chapter03/cannon.html?lang=en" title="Interactive: Cannon's parallel matrix multiplication" description="Blocks of A shift left and blocks of B shift up on a processor grid." height="760px" %}
+- $M_1 = (2+3)(1+4) = 25$, $M_2 = (0+3)\cdot 1 = 3$, $M_3 = 2(-1-4) = -10$, $M_4 = 3(2-1) = 3$, $M_5 = (2+1)\cdot 4 = 12$, $M_6 = (0-2)(1-1) = 0$, $M_7 = (1-3)(2+4) = -12$.
+- $c_{11} = 25 + 3 - 12 - 12 = 4$, $c_{12} = -10 + 12 = 2$, $c_{21} = 3 + 3 = 6$, $c_{22} = 25 - 3 - 10 + 0 = 12$.
+- Result $C = \begin{bmatrix} 4 & 2 \\ 6 & 12 \end{bmatrix}$.
 
-## Exercises
+</details>
+
+**Tier 2 — Conceptual Understanding & Explanation.** Suppose someone accidentally writes $M_3 = (b_{12} - b_{22}) a_{11}$ instead of $a_{11}(b_{12} - b_{22})$ in Strassen's formulas. Does this mistake affect $2 \times 2$ matrices of real numbers, and what happens when the formula is applied recursively to $n/2 \times n/2$ matrix blocks?
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+For $1 \times 1$ real numbers, multiplication commutes, so the answer is still right. However, for $n/2 \times n/2$ matrix blocks, multiplication is non-commutative, so $(B_{12} - B_{22})A_{11} \ne A_{11}(B_{12} - B_{22})$, causing the recursive algorithm to produce the **wrong** result (or even fail size compatibility if blocks are non-square).
+
+</details>
+
+**Tier 3 — Applied & Multi-Step Problem Solving.** Suppose a library runs recursive Strassen down to a base block size of $m = 128$ (switching to standard $m^3$ multiplication at $128 \times 128$). Count the total scalar multiplications used by this hybrid algorithm to multiply two $1024 \times 1024$ matrices, and compare with $1024^3$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Since $1024 = 2^3 \cdot 128$, there are $3$ levels of Strassen recursion, producing $7^3 = 343$ subproblems of size $128 \times 128$.
+Total scalar multiplications: $343 \times 128^3 = 343 \times 2\,097\,152 = 719\,323\,136 \approx 7.19 \times 10^8$.
+Compared with $1024^3 \approx 1.074 \times 10^9$, the hybrid method saves about $33\%$ of the multiplications.
+
+</details>
+
+**Tier 4 — Proof & Rigorous Reasoning.** Verify by non-commutative algebra (keeping $a$ factors to the left of $b$ factors) that $c_{22} = M_1 - M_2 + M_3 + M_6$ indeed equals $a_{21}b_{12} + a_{22}b_{22}$.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Expand each term (preserving $a$ before $b$):
+- $M_1 = a_{11}b_{11} + a_{11}b_{22} + a_{22}b_{11} + a_{22}b_{22}$
+- $-M_2 = -a_{21}b_{11} - a_{22}b_{11}$
+- $M_3 = a_{11}b_{12} - a_{11}b_{22}$
+- $M_6 = a_{21}b_{11} + a_{21}b_{12} - a_{11}b_{11} - a_{11}b_{12}$
+Adding all four, the terms $a_{11}b_{11}, a_{11}b_{22}, a_{22}b_{11}, a_{21}b_{11}, a_{11}b_{12}$ cancel in pairs, leaving $a_{21}b_{12} + a_{22}b_{22}$.
+
+</details>
+
+**Tier 5 — Extension & Exploration (Open-Ended).** If you discover a way to multiply two $3 \times 3$ matrices using only $21$ scalar multiplications (instead of $3^3 = 27$), the resulting recursive algorithm runs in $O(n^{\log_3 21})$. Compute $\log_3 21$ and compare it with Strassen's $\log_2 7$. (Hint: in 1976, Laderman found a $3 \times 3$ algorithm using $23$ multiplications—is its exponent better or worse than Strassen's?)
+
+---
+
+**Additional Practice.**
 
 **Exercise 1 (basic).** Use Strassen's formulas to compute $\begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix}\begin{bmatrix} 3 & 1 \\ 0 & 2 \end{bmatrix}$ and compare with the usual method.
 
@@ -151,7 +215,7 @@ Results depend on the machine, but a Python implementation is usually slower tha
 
 </details>
 
-## Chapter 3 Problem Set (10 Problems)
+**Chapter 3 Problem Set (10 Problems)**
 
 1. Compute $AB$ and $BA$ for $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ and $B = \begin{pmatrix} 0 & 1 \\ -1 & 2 \end{pmatrix}$.
 2. Find all $2\times 2$ matrices commuting with $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$.
@@ -159,7 +223,7 @@ Results depend on the machine, but a Python implementation is usually slower tha
 4. Invert $A = \begin{pmatrix} 2 & 5 \\ 1 & 3 \end{pmatrix}$.
 5. Use Gauss–Jordan elimination to invert $\begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}$.
 6. Find the $LU$ factorization of $A = \begin{pmatrix} 2 & 3 \\ 4 & 9 \end{pmatrix}$.
-7. Prove $(AB)^{-1} = B^{-1} A^{-1}$ for invertible $A, B$.
+7. Prove $(AB)^T = B^T A^T$ and $(AB)^{-1} = B^{-1} A^{-1}$ for invertible $A, B$.
 8. Prove that every skew-symmetric matrix ($A^T = -A$) has zero diagonal entries.
 9. Find the inverse of the block diagonal matrix $\begin{pmatrix} A & 0 \\ 0 & B \end{pmatrix}$.
 10. Compare scalar multiplications for $4\times 4$ matrices: standard ($n^3$) vs. Strassen ($7^2$).

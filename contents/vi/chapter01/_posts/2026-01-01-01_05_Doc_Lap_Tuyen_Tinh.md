@@ -21,7 +21,7 @@ excerpt: "Họ vectơ độc lập hay phụ thuộc tuyến tính, cách kiểm
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
 Ba vectơ $v_1 = (1, 2, 3)$, $v_2 = (4, 5, 6)$, $v_3 = (7, 8, 9)$ trông có vẻ "khác nhau". Nhưng
 
@@ -29,9 +29,30 @@ $$
 v_1 - 2v_2 + v_3 = (1 - 8 + 7,\ 2 - 10 + 8,\ 3 - 12 + 9) = (0, 0, 0).
 $$
 
-Vậy $v_3 = 2v_2 - v_1$: vectơ thứ ba không mang thêm hướng mới nào. Ba vectơ này nằm trên cùng một mặt phẳng qua gốc, và span của chúng chỉ là mặt phẳng đó chứ không phải cả $\mathbb{R}^3$. Ta nói họ này *phụ thuộc tuyến tính*. Bài này cho cách phát hiện điều đó một cách có hệ thống.
+**Câu hỏi:** Tại sao ba vectơ khác nhau này lại không sinh ra được cả $\mathbb{R}^3$, và làm thế nào để phát hiện một cách có hệ thống khi nào một vectơ trong họ chỉ là "dư thừa" theo các vectơ còn lại?
 
-## Định nghĩa
+Từ đẳng thức trên suy ra $v_3 = 2v_2 - v_1$: vectơ thứ ba không mang thêm hướng mới nào. Ba vectơ này nằm trên cùng một mặt phẳng qua gốc, và span của chúng chỉ là mặt phẳng đó chứ không phải cả $\mathbb{R}^3$. Ta nói họ này *phụ thuộc tuyến tính*.
+
+## 2. Trực giác và Khám phá
+
+### Tổ hợp tầm thường và một số trường hợp đơn giản
+
+Tổ hợp với mọi hệ số bằng 0 luôn cho $0$; ta gọi nó là tổ hợp *tầm thường*. Độc lập tuyến tính nghĩa là: tổ hợp tầm thường là cách duy nhất để về gốc.
+
+- Một vectơ $v$ độc lập khi và chỉ khi $v \ne 0$.
+- Họ nào chứa vectơ $0$ cũng phụ thuộc: $1 \cdot 0 = 0$ là hệ thức phụ thuộc.
+- Hai vectơ phụ thuộc khi và chỉ khi một vectơ là bội của vectơ kia, tức chúng cùng phương.
+- Ba vectơ trong $\mathbb{R}^3$ phụ thuộc khi và chỉ khi chúng cùng nằm trên một mặt phẳng qua gốc.
+
+### Tương tác: Độc lập và phụ thuộc tuyến tính
+
+{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=span" title="Minh hoạ: độc lập và phụ thuộc tuyến tính" description="Kéo b về cùng phương với a: lưới sụp thành một đường thẳng và det[a b] = 0." height="640px" %}
+
+### Video ngắn: Khi b cùng phương với a (phần cuối của reel tổ hợp tuyến tính)
+
+{% include reel.html src="linear-combination-span.mp4" caption="Xem từ 1:18: kéo b về cùng phương với a, diện tích ô lưới giảm về 0 và span chỉ còn một đường thẳng. Bản im lặng." %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 1 (Độc lập và phụ thuộc tuyến tính).** Họ vectơ $v_1, \dots, v_k \in \mathbb{R}^n$ gọi là *độc lập tuyến tính* nếu đẳng thức
@@ -42,17 +63,6 @@ $$
 
 chỉ xảy ra khi $c_1 = c_2 = \cdots = c_k = 0$. Ngược lại, nếu có các hệ số không đồng thời bằng 0 làm tổ hợp bằng $0$, họ gọi là *phụ thuộc tuyến tính*, và đẳng thức đó gọi là một *hệ thức phụ thuộc*.
 </div>
-
-Tổ hợp với mọi hệ số bằng 0 luôn cho $0$; ta gọi nó là tổ hợp *tầm thường*. Độc lập tuyến tính nghĩa là: tổ hợp tầm thường là cách duy nhất để về gốc.
-
-### Một số trường hợp đơn giản
-
-- Một vectơ $v$ độc lập khi và chỉ khi $v \ne 0$.
-- Họ nào chứa vectơ $0$ cũng phụ thuộc: $1 \cdot 0 = 0$ là hệ thức phụ thuộc.
-- Hai vectơ phụ thuộc khi và chỉ khi một vectơ là bội của vectơ kia, tức chúng cùng phương.
-- Ba vectơ trong $\mathbb{R}^3$ phụ thuộc khi và chỉ khi chúng cùng nằm trên một mặt phẳng qua gốc.
-
-## Các định lý
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 1 (Phụ thuộc nghĩa là có vectơ thừa).** Với $k \ge 2$, họ $v_1, \dots, v_k$ phụ thuộc tuyến tính khi và chỉ khi có ít nhất một vectơ $v_j$ là tổ hợp tuyến tính của các vectơ còn lại.
@@ -90,7 +100,7 @@ Ngược lại, giả sử mọi $b$ trong span có cách viết duy nhất. L�
 **Chứng minh (cho $n = 2$).** Cho $u, v, w \in \mathbb{R}^2$. Nếu $u, v$ cùng phương thì họ đã phụ thuộc. Nếu không, theo cách làm ở Ví dụ 2 của Bài 1.4, $u, v$ sinh ra $\mathbb{R}^2$, nên $w$ là tổ hợp của $u, v$, và theo Định lý 1 họ phụ thuộc. Với $n$ tổng quát, đẳng thức $\sum c_i v_i = 0$ là một hệ thuần nhất $n$ phương trình, $k > n$ ẩn; Bài 2.5 chứng minh hệ như vậy luôn có nghiệm khác không.
 </div>
 
-## Cách kiểm tra
+## 4. Ví dụ minh họa và Tính toán
 
 Để kiểm tra họ $v_1, \dots, v_k$: viết hệ $c_1 v_1 + \cdots + c_k v_k = 0$ theo từng thành phần, rồi giải. Nếu nghiệm duy nhất là $c = 0$ thì họ độc lập; nếu có nghiệm khác không thì nghiệm đó là một hệ thức phụ thuộc.
 
@@ -116,21 +126,69 @@ Từ hai phương trình đầu, $c_1 = c_2 = -c_3$. Thế vào phương trình 
 Hệ: $c_1 + c_2 = 0$, $c_1 + c_3 = 0$, $c_2 + t c_3 = 0$. Hai phương trình đầu cho $c_2 = c_3 = -c_1$. Phương trình ba: $-c_1 - t c_1 = -(1 + t) c_1 = 0$. Có nghiệm $c_1 \ne 0$ khi và chỉ khi $t = -1$. Khi đó $(1, 1, 0) - (1, 0, 1) - (0, 1, -1) = 0$.
 </div>
 
-## Ứng dụng: đặc trưng thừa trong dữ liệu
+## 5. Ứng dụng
 
 Một bảng dữ liệu nhà đất có các cột: diện tích theo m², diện tích theo feet vuông, số phòng, giá. Cột thứ hai bằng $10.764$ lần cột thứ nhất. Hai cột này là hai vectơ trong $\mathbb{R}^m$ ($m$ là số căn nhà) và phụ thuộc tuyến tính.
 
 Khi một mô hình hồi quy tuyến tính dùng cả hai cột, theo Định lý 2 hệ số của chúng không còn duy nhất: tăng hệ số cột m² thêm $10.764$ và giảm hệ số cột feet vuông đi $1$ cho đúng cùng một dự đoán. Phần mềm sẽ báo ma trận "suy biến" hoặc cho các hệ số rất lớn, trái dấu và vô nghĩa. Hiện tượng này gọi là *đa cộng tuyến*. Cách xử lý đơn giản nhất là bỏ cột thừa, đúng như Định lý 1 gợi ý.
 
-## Minh hoạ
+## 6. Bài tập và mở rộng
 
-{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=span" title="Minh hoạ: độc lập và phụ thuộc tuyến tính" description="Kéo b về cùng phương với a: lưới sụp thành một đường thẳng và det[a b] = 0." height="640px" %}
+**Bậc 1: Tính toán cơ bản.**
 
-### Video ngắn: Khi b cùng phương với a (phần cuối của reel tổ hợp tuyến tính)
+1. Kiểm tra xem bộ vectơ $v_1 = (1, 2, -1)$, $v_2 = (2, 1, 3)$, $v_3 = (4, 5, 1)$ độc lập hay phụ thuộc tuyến tính. Nếu phụ thuộc, hãy viết một hệ thức phụ thuộc cụ thể.
+2. Tìm giá trị của $k$ để hai vectơ $(3, k)$ và $(-6, 4)$ phụ thuộc tuyến tính trong $\mathbb{R}^2$.
 
-{% include reel.html src="linear-combination-span.mp4" caption="Xem từ 1:18: kéo b về cùng phương với a, diện tích ô lưới giảm về 0 và span chỉ còn một đường thẳng. Bản im lặng." %}
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 1)</summary>
 
-## Bài tập
+1. Giải $c_1(1, 2, -1) + c_2(2, 1, 3) + c_3(4, 5, 1) = (0, 0, 0)$: nhận thấy $v_3 = 2v_1 + v_2$, nên $2v_1 + v_2 - v_3 = 0$. Họ **phụ thuộc tuyến tính**.
+2. Để hai vectơ cùng phương, $(-6, 4) = -2(3, k) \implies 4 = -2k \implies k = -2$.
+
+</details>
+
+**Bậc 2: Hiểu khái niệm.**
+
+3. Giả sử $\{v_1, v_2, v_3\}$ là một họ độc lập tuyến tính trong $\mathbb{R}^4$. Các tập con $\{v_1, v_2\}$ và $\{v_1, v_2, v_3, 0\}$ có độc lập tuyến tính không? Giải thích ngắn gọn.
+4. Nếu một tập hợp gồm $5$ vectơ nằm trong $\mathbb{R}^4$, tại sao tập hợp đó *không bao giờ* có thể độc lập tuyến tính, bất kể các vectơ được chọn khéo léo đến đâu?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 2)</summary>
+
+3. $\{v_1, v_2\}$ **độc lập tuyến tính** (mọi tập con của một họ độc lập đều độc lập: nếu $c_1 v_1 + c_2 v_2 = 0$ thì $c_1 v_1 + c_2 v_2 + 0 v_3 = 0 \implies c_1 = c_2 = 0$). Ngược lại, $\{v_1, v_2, v_3, 0\}$ **phụ thuộc tuyến tính** vì chứa vectơ $0$ ($0 \cdot v_1 + 0 \cdot v_2 + 0 \cdot v_3 + 1 \cdot 0 = 0$).
+4. Theo Định lý 3, mọi họ có nhiều hơn $n$ vectơ trong $\mathbb{R}^n$ đều phụ thuộc tuyến tính (ở đây $5 > 4$). Hệ thuần nhất $c_1 v_1 + \dots + c_5 v_5 = 0$ có $4$ phương trình và $5$ ẩn nên luôn có ít nhất một ẩn tự do, cho nghiệm khác không.
+
+</details>
+
+**Bậc 3: Phân tích và Chứng minh.**
+
+5. Chứng minh rằng nếu $\{u, v\}$ là một họ độc lập tuyến tính trong $\mathbb{R}^n$ và vectơ $w \notin \operatorname{span}\{u, v\}$, thì họ $\{u, v, w\}$ cũng độc lập tuyến tính.
+6. Cho $v_1, v_2, v_3 \in \mathbb{R}^n$ đôi một trực giao (tức $v_i \cdot v_j = 0$ với mọi $i \ne j$) và đều khác $0$. Chứng minh $\{v_1, v_2, v_3\}$ độc lập tuyến tính. *(Gợi ý: lấy tích vô hướng của $c_1 v_1 + c_2 v_2 + c_3 v_3 = 0$ với từng $v_i$.)*
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 3)</summary>
+
+5. Giả sử $a u + b v + c w = 0$. Nếu $c \ne 0$, ta có $w = -\tfrac{a}{c}u - \tfrac{b}{c}v \in \operatorname{span}\{u, v\}$, trái giả thiết. Vậy $c = 0$, suy ra $au + bv = 0$; vì $\{u, v\}$ độc lập nên $a = b = 0$.
+6. Lấy tích vô hướng của $c_1 v_1 + c_2 v_2 + c_3 v_3 = 0$ với $v_1$: do $v_2 \cdot v_1 = v_3 \cdot v_1 = 0$, ta được $c_1 (v_1 \cdot v_1) = 0 \implies c_1 \lVert v_1 \rVert^2 = 0$. Vì $v_1 \ne 0$ nên $c_1 = 0$. Tương tự suy ra $c_2 = c_3 = 0$.
+
+</details>
+
+**Bậc 4: So sánh và Tư duy phản biện.**
+
+7. Một sinh viên phát biểu: *"Nếu $v_1, v_2, v_3$ đôi một không cùng phương (tức không có cặp nào là bội của nhau), thì họ $\{v_1, v_2, v_3\}$ chắc chắn độc lập tuyến tính."* Phát biểu này đúng hay sai? Hãy giải thích bằng hình học trong $\mathbb{R}^3$ và đưa ra một phản ví dụ.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 4)</summary>
+
+**Sai.** Độc lập theo từng cặp không đảm bảo độc lập cho cả ba vectơ! Trong $\mathbb{R}^3$, chỉ cần chọn ba vectơ đôi một không cùng phương nhưng cùng nằm trong một mặt phẳng qua gốc, ví dụ $v_1 = (1, 0, 0)$, $v_2 = (0, 1, 0)$, $v_3 = (1, 1, 0)$. Không cặp nào là bội của nhau, nhưng $v_1 + v_2 - v_3 = 0$.
+
+</details>
+
+**Bậc 5: Khám phá mở rộng.**
+
+8. Xét ba hàm số $f_1(x) = 1$, $f_2(x) = \cos^2 x$, $f_3(x) = \sin^2 x$ trên $\mathbb{R}$. Áp dụng cùng định nghĩa $c_1 f_1(x) + c_2 f_2(x) + c_3 f_3(x) = 0$ với mọi $x \in \mathbb{R}$, hãy kiểm tra xem ba hàm số này độc lập hay phụ thuộc tuyến tính? Vậy còn ba hàm $1, \sin x, \cos x$ thì sao? (Ý tưởng này mở đường cho *không gian hàm số* ở Chương 05.)
+
+**Luyện tập thêm.**
 
 **Bài tập 1 (cơ bản).** Họ $(2, -1)$, $(-6, 3)$ độc lập hay phụ thuộc? Họ $(1, 2, 0)$, $(0, 0, 0)$, $(3, 1, 1)$ thì sao?
 
@@ -177,14 +235,14 @@ Hạng lần đầu là 2 (phụ thuộc), lần sau là 3 (độc lập). Một
 
 </details>
 
-## Bài tập tổng hợp Chương 1 (10 bài)
+**Bài tập tổng hợp Chương 1 (10 bài)**
 
 1. Cho $u = (1, -2, 3)$ và $v = (2, 1, -1)$. Tính $3u - 2v$ và $u\cdot v$.
 2. Tìm góc giữa $u = (1, 1, 0)$ và $v = (0, 1, 1)$.
 3. Tìm $k$ để $u = (1, k, -2)$ vuông góc với $v = (3, 2, 1)$.
 4. Viết phương trình tham số đường thẳng qua $A(1, 0, -1)$ có vectơ chỉ phương $d = (2, -3, 4)$.
 5. Viết phương trình mặt phẳng qua $M(1, 2, 1)$ và vuông góc với $n = (2, -1, 3)$.
-6. Kiểm tra xem $w = (5, 1, 7)$ có thuộc $\text{span}\{(1, 2, 1), (2, -1, 3)\}$ không.
+6. Kiểm tra xem $w = (5, 1, 7)$ có thuộc $\operatorname{span}\{(1, 2, 1), (2, -1, 3)\}$ không.
 7. Xét tính độc lập tuyến tính của $\{(1, 1, 0), (0, 1, 1), (1, 0, 1)\}$ trong $\mathbb{R}^3$.
 8. Tìm $m$ để ba vectơ $(1, 2, 1)$, $(2, 1, 3)$, $(1, -1, m)$ phụ thuộc tuyến tính.
 9. Chứng minh bất kỳ $4$ vectơ nào trong $\mathbb{R}^3$ đều phụ thuộc tuyến tính.

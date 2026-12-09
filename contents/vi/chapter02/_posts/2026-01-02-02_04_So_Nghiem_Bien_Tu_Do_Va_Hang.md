@@ -15,119 +15,33 @@ excerpt: "Từ dạng bậc thang đọc ra hạng, biến chốt, biến tự d
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
 - xác định hạng của một ma trận, các biến chốt và các biến tự do từ dạng bậc thang;
-- dùng định lý Kronecker–Capelli để kết luận hệ vô nghiệm, có nghiệm duy nhất hay vô số nghiệm;
-- viết nghiệm tổng quát bằng tham số khi hệ có vô số nghiệm;
-- biện luận số nghiệm của hệ có tham số.
+- vận dụng định lý Kronecker–Capelli để kết luận hệ vô nghiệm, có nghiệm duy nhất hay vô số nghiệm;
+- viết nghiệm tổng quát dưới dạng tham số khi hệ có vô số nghiệm;
+- biện luận số nghiệm của hệ phương trình có chứa tham số.
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
-Khử Gauss hệ $x + 3y + z = 9$, $x + y - z = 1$, $3x + 11y + 5z = 35$ cho dạng bậc thang rút gọn
+Sau khi thực hiện phép khử Gauss trên hệ $x + 3y + z = 9$, $x + y - z = 1$, $3x + 11y + 5z = 35$, ta thu được dạng bậc thang rút gọn:
 
 $$
 \left[\begin{array}{rrr|r} 1 & 0 & -2 & -3 \\ 0 & 1 & 1 & 4 \\ 0 & 0 & 0 & 0 \end{array}\right].
 $$
 
-Hàng cuối là $0 = 0$: luôn đúng, không cho thêm thông tin. Chỉ còn hai phương trình $x - 2z = -3$ và $y + z = 4$ cho ba ẩn. Ẩn $z$ không bị ràng buộc: chọn $z = t$ tuỳ ý thì $x = -3 + 2t$, $y = 4 - t$. Hệ có vô số nghiệm, nằm trên một đường thẳng trong $\mathbb{R}^3$. Bài này biến quan sát đó thành quy tắc tổng quát.
+Hàng cuối cùng đọc là $0 = 0$: một đồng nhất thức luôn đúng và không cung cấp thêm ràng buộc nào. Thực chất chỉ còn hai phương trình $x - 2z = -3$ và $y + z = 4$ cho ba ẩn $(x, y, z)$. Ẩn $z$ hoàn toàn tự do: với mọi giá trị tuỳ ý $z = t \in \mathbb{R}$, ta tính ngay được $x = -3 + 2t$ và $y = 4 - t$. Tập nghiệm tạo thành một đường thẳng trong $\mathbb{R}^3$.
 
-## Hạng, biến chốt và biến tự do
+**Câu hỏi:** Chỉ bằng cách đếm số phần tử chốt trên dạng bậc thang của $A$ và của $[A \mid b]$, làm thế nào ta biết ngay lập tức một hệ bất kỳ là vô nghiệm, có nghiệm duy nhất, hay có vô số nghiệm phụ thuộc vào bao nhiêu tham số?
 
-<div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Hạng).** *Hạng* của ma trận $A$, ký hiệu $\operatorname{rank} A$, là số phần tử chốt trong một dạng bậc thang của $A$.
-</div>
+## 2. Trực giác và Khám phá
 
-Theo Định lý 2 của Bài 2.3, vị trí các cột chốt không phụ thuộc cách khử, nên hạng được xác định rõ. Hạng không vượt quá số hàng và không vượt quá số cột, vì mỗi hàng và mỗi cột có nhiều nhất một phần tử chốt.
+Hãy hình dung mỗi phương trình độc lập như một ràng buộc cắt giảm đi $1$ chiều tự do của không gian nghiệm:
 
-<div class="textbook-definition" markdown="1">
-**Định nghĩa 2 (Biến chốt, biến tự do).** Xét hệ có ma trận mở rộng $[A \mid b]$ và một dạng bậc thang của nó. Ẩn $x_j$ ứng với một cột chốt của $A$ gọi là *biến chốt* (biến cơ sở). Các ẩn còn lại gọi là *biến tự do*.
-</div>
-
-Ở ví dụ mở đầu, cột 1 và 2 là cột chốt nên $x, y$ là biến chốt; $z$ là biến tự do. Hạng của $A$ là 2.
-
-## Định lý về số nghiệm
-
-<div class="textbook-theorem" markdown="1">
-**Định lý 1 (Kronecker–Capelli).** Cho hệ $m$ phương trình, $n$ ẩn với ma trận mở rộng $[A \mid b]$ ($A$ cỡ $m \times n$).
-
-1. Hệ có nghiệm khi và chỉ khi $\operatorname{rank} A = \operatorname{rank}\,[A \mid b]$, tức là cột cuối của dạng bậc thang không chứa phần tử chốt.
-2. Khi hệ có nghiệm: nếu $\operatorname{rank} A = n$ thì nghiệm duy nhất; nếu $\operatorname{rank} A < n$ thì có vô số nghiệm, và nghiệm tổng quát có đúng $n - \operatorname{rank} A$ tham số.
-</div>
-
-<div class="textbook-proof" markdown="1">
-**Chứng minh.** Theo Bài 2.2, ta có thể thay hệ bằng hệ ứng với dạng bậc thang rút gọn của $[A \mid b]$.
-
-*Phần 1.* Nếu cột cuối có phần tử chốt, hàng chứa nó có dạng $(0, \dots, 0 \mid 1)$, tức phương trình $0 = 1$, nên hệ vô nghiệm. Khi đó $\operatorname{rank}[A \mid b] = \operatorname{rank} A + 1$. Nếu cột cuối không có chốt, hai hạng bằng nhau. Gán cho mỗi biến tự do một giá trị tuỳ ý; mỗi hàng khác 0 có dạng "biến chốt $+$ (tổ hợp các biến tự do) $=$ số", nên tính được biến chốt. Đó là một nghiệm.
-
-*Phần 2.* Cũng từ dạng rút gọn: mọi nghiệm có được đúng theo cách vừa nêu, và các giá trị khác nhau của biến tự do cho các nghiệm khác nhau. Số biến tự do là $n - \operatorname{rank} A$. Nếu số này bằng 0 thì có đúng một nghiệm; nếu dương thì có vô số nghiệm.
-</div>
-
-<div class="textbook-theorem" markdown="1">
-**Hệ quả 1.** Hệ có ít phương trình hơn ẩn ($m < n$) thì hoặc vô nghiệm, hoặc có vô số nghiệm.
-</div>
-
-<div class="textbook-proof" markdown="1">
-**Chứng minh.** $\operatorname{rank} A \le m < n$, nên nếu có nghiệm thì có ít nhất một biến tự do.
-</div>
-
-## Ví dụ
-
-<div class="textbook-example" markdown="1">
-**Ví dụ 1 (hạng của ma trận $4 \times 5$).** Ma trận
-
-$$
-B = \begin{bmatrix} 1 & 2 & -1 & 3 & 1 \\ 2 & 4 & 0 & 2 & 6 \\ 1 & 2 & 1 & -1 & 5 \\ 3 & 6 & -1 & 5 & 7 \end{bmatrix}
-$$
-
-có dạng bậc thang rút gọn
-
-$$
-\begin{bmatrix} 1 & 2 & 0 & 1 & 3 \\ 0 & 0 & 1 & -2 & 2 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \end{bmatrix}.
-$$
-
-Có hai chốt (cột 1 và cột 3), nên $\operatorname{rank} B = 2$. Bốn hàng của $B$ chỉ "chứa" hai phương trình độc lập: chẳng hạn hàng 4 bằng hàng 1 cộng hàng 2.
-</div>
-
-<div class="textbook-example" markdown="1">
-**Ví dụ 2 (biện luận theo tham số).** Biện luận số nghiệm của hệ
-
-$$
-x + y + z = 1, \qquad x + 2y + m z = 2, \qquad 2x + 3y + 4z = m + 1 .
-$$
-
-Làm $R_2 \to R_2 - R_1$, $R_3 \to R_3 - 2R_1$, rồi $R_3 \to R_3 - R_2$:
-
-$$
-\left[\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\ 0 & 1 & m - 1 & 1 \\ 0 & 0 & 3 - m & m - 2 \end{array}\right].
-$$
-
-- Nếu $m \ne 3$: ba chốt, $\operatorname{rank} A = 3 = n$, nghiệm duy nhất với $z = \dfrac{m - 2}{3 - m}$. Ví dụ $m = 2$ cho $(x, y, z) = (0, 1, 0)$.
-- Nếu $m = 3$: hàng cuối là $(0, 0, 0 \mid 1)$, tức $0 = 1$. Hệ vô nghiệm: $\operatorname{rank} A = 2 < 3 = \operatorname{rank}[A \mid b]$.
-
-Hình học: khi $m = 3$, ba mặt phẳng đôi một cắt nhau theo ba đường thẳng song song, như ba mặt của một lăng trụ tam giác, và không có điểm chung.
-</div>
-
-<div class="textbook-example" markdown="1">
-**Ví dụ 3.** Hệ mở đầu: $\operatorname{rank} A = \operatorname{rank}[A \mid b] = 2 < 3$, nên vô số nghiệm với $3 - 2 = 1$ tham số:
-
-$$
-(x, y, z) = (-3, 4, 0) + t\,(2, -1, 1).
-$$
-
-Đây là phương trình tham số của một đường thẳng (Bài 1.3): giao tuyến chung của ba mặt phẳng.
-</div>
-
-## Ứng dụng: điều khiển giao thông
-
-Một vòng xoay có ba nút $A, B, C$. Xe vào nút $A$ 300 xe/giờ, ra khỏi nút $B$ 100 xe/giờ, ra khỏi nút $C$ 200 xe/giờ. Gọi $x_1$ là lưu lượng $A \to B$, $x_2$ là $B \to C$, $x_3$ là $A \to C$. Bảo toàn lưu lượng ở mỗi nút (vào bằng ra):
-
-$$
-A:\ x_1 + x_3 = 300, \qquad B:\ x_1 = x_2 + 100, \qquad C:\ x_2 + x_3 = 200 .
-$$
-
-Hạng của ma trận hệ số là 2 (phương trình $C$ là hệ quả của hai phương trình kia), nên có một biến tự do: $x_3 = t$, $x_1 = 300 - t$, $x_2 = 200 - t$. Kỹ sư giao thông có thể chọn $t$, ví dụ đóng đoạn $A \to C$ để sửa đường ($t = 0$), và biết ngay hai đoạn còn lại phải chịu 300 và 200 xe/giờ. Điều kiện $x_i \ge 0$ cho thêm $0 \le t \le 200$.
-
-## Minh hoạ
+- **Số ràng buộc thực sự (Hạng $\operatorname{rank} A$):** Một ma trận có thể có nhiều hàng, nhưng một số hàng chỉ là hệ quả của các hàng khác (như hàng cuối biến thành $0 = 0$ sau khi khử). Số hàng khác $0$ còn lại ở dạng bậc thang—cũng chính là số phần tử chốt—đo *số ràng buộc độc lập thực sự*.
+- **Khi cột vế phải $b$ có chốt ($\operatorname{rank}[A \mid b] > \operatorname{rank} A$):** Điều này chỉ xảy ra khi xuất hiện hàng dạng $(0, \dots, 0 \mid 1)$, tức $0 = 1$. Hệ bị mâu thuẫn và **vô nghiệm**.
+- **Khi hệ tương thích ($\operatorname{rank}[A \mid b] = \operatorname{rank} A = r$):** Ta có $r$ biến tương ứng với $r$ cột chốt (*biến chốt*) được xác định duy nhất một khi ta chọn giá trị cho $n - r$ ẩn còn lại (*biến tự do*).
+  - Nếu $r = n$: không còn biến tự do nào ($n - r = 0$), mọi ẩn đều bị khoá chặt $\implies$ **nghiệm duy nhất**.
+  - Nếu $r < n$: có $n - r \ge 1$ biến tự do tha hồ nhận giá trị tuỳ ý $\implies$ **vô số nghiệm** với đúng $n - r$ tham số.
 
 ### Video ngắn: Hạng ma trận (Rank), Biến tự do & Định lý 3 trường hợp số nghiệm
 
@@ -135,14 +49,207 @@ Hạng của ma trận hệ số là 2 (phương trình $C$ là hệ quả của
 
 {% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=inf" title="Minh hoạ: số nghiệm, biến tự do và hạng" description="Chọn ví dụ vô nghiệm, nghiệm duy nhất, vô số nghiệm; xem hạng và nghiệm tổng quát." height="680px" %}
 
-## Bài tập
+## 3. Định nghĩa và Kết quả chính
+
+<div class="textbook-definition" markdown="1">
+**Định nghĩa 1 (Hạng của ma trận).** *Hạng* của ma trận $A$, ký hiệu $\operatorname{rank} A$, là số phần tử chốt (tức số hàng khác $0$) trong một dạng bậc thang của $A$.
+</div>
+
+Theo Định lý 2 của Bài 2.3, dạng bậc thang rút gọn là duy nhất nên vị trí các cột chốt không phụ thuộc vào cách khử. Do đó $\operatorname{rank} A$ được xác định hoàn toàn rõ ràng. Vì mỗi hàng và mỗi cột chứa tối đa một phần tử chốt, ta luôn có $\operatorname{rank} A \le \min(m, n)$ với ma trận $A$ cỡ $m \times n$.
+
+<div class="textbook-definition" markdown="1">
+**Định nghĩa 2 (Biến chốt và biến tự do).** Xét hệ có ma trận mở rộng $[A \mid b]$ và một dạng bậc thang của nó. Ẩn $x_j$ tương ứng với một cột chốt của phần hệ số $A$ gọi là *biến chốt* (hay *biến cơ sở*). Các ẩn còn lại (không ứng với cột chốt nào của $A$) gọi là *biến tự do*.
+</div>
+
+Ở bài toán mở đầu, cột $1$ và cột $2$ là cột chốt nên $x, y$ là biến chốt, $z$ là biến tự do, và $\operatorname{rank} A = 2$.
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 1 (Kronecker–Capelli / Rouché–Capelli).** Cho hệ $m$ phương trình tuyến tính $n$ ẩn với ma trận mở rộng $[A \mid b]$ ($A$ cỡ $m \times n$).
+
+1. Hệ có nghiệm (tương thích) khi và chỉ khi $\operatorname{rank} A = \operatorname{rank}\,[A \mid b]$, tức là cột cuối cùng (cột vế phải $b$) của dạng bậc thang không chứa phần tử chốt.
+2. Khi hệ có nghiệm:
+   - nếu $\operatorname{rank} A = n$ thì hệ có nghiệm duy nhất;
+   - nếu $\operatorname{rank} A < n$ thì hệ có vô số nghiệm, và nghiệm tổng quát phụ thuộc vào đúng $n - \operatorname{rank} A$ tham số tự do.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Theo Bài 2.2, ta có thể thay hệ ban đầu bằng hệ tương ứng với dạng bậc thang rút gọn của $[A \mid b]$ mà không đổi tập nghiệm.
+
+*Phần 1.* Nếu cột cuối $b$ có phần tử chốt, hàng chứa chốt đó có dạng $(0, \dots, 0 \mid 1)$, ứng với phương trình vô lý $0 = 1$, nên hệ vô nghiệm; lúc này $\operatorname{rank}[A \mid b] = \operatorname{rank} A + 1$. Ngược lại, nếu cột cuối không có chốt thì mọi chốt của $[A \mid b]$ đều nằm ở phần $A$, tức $\operatorname{rank}[A \mid b] = \operatorname{rank} A$. Gán cho mỗi biến tự do một giá trị tuỳ ý; khi đó mỗi hàng khác $0$ của dạng rút gọn có dạng "biến chốt $+$ (tổ hợp các biến tự do) $=$ hằng số", từ đó giải được duy nhất từng biến chốt. Vậy tồn tại ít nhất một nghiệm.
+
+*Phần 2.* Cũng từ dạng bậc thang rút gọn: mọi nghiệm của hệ đều thu được bằng cách gán giá trị cho các biến tự do rồi giải các biến chốt, và hai bộ giá trị khác nhau của các biến tự do cho hai nghiệm khác nhau. Số biến tự do là $n - \operatorname{rank} A$. Nếu số này bằng $0$ (tức $\operatorname{rank} A = n$) thì chỉ có đúng một nghiệm; nếu $n - \operatorname{rank} A \ge 1$ thì có vô số nghiệm với đúng $n - \operatorname{rank} A$ tham số.
+</div>
+
+<div class="textbook-theorem" markdown="1">
+**Hệ quả 1 (Hệ thiếu phương trình).** Một hệ phương trình tuyến tính có ít phương trình hơn số ẩn ($m < n$) thì hoặc vô nghiệm, hoặc có vô số nghiệm (không bao giờ có nghiệm duy nhất).
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** Vì $\operatorname{rank} A \le m < n$, nếu hệ có nghiệm thì số biến tự do là $n - \operatorname{rank} A \ge n - m \ge 1$, nên hệ có vô số nghiệm.
+</div>
+
+## 4. Ví dụ minh họa và Tính toán
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 1 (Tính hạng ma trận $4 \times 5$).** Ma trận
+
+$$
+B = \begin{bmatrix} 1 & 2 & -1 & 3 & 1 \\ 2 & 4 & 0 & 2 & 6 \\ 1 & 2 & 1 & -1 & 5 \\ 3 & 6 & -1 & 5 & 7 \end{bmatrix}
+$$
+
+có dạng bậc thang rút gọn là
+
+$$
+\begin{bmatrix} 1 & 2 & 0 & 1 & 3 \\ 0 & 0 & 1 & -2 & 2 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \end{bmatrix}.
+$$
+
+Có đúng hai phần tử chốt (ở cột 1 và cột 3), nên $\operatorname{rank} B = 2$. Bốn hàng của $B$ thực chất chỉ chứa hai điều kiện độc lập: chẳng hạn hàng 4 chính là tổng của hàng 1 và hàng 2.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 2 (Biện luận số nghiệm theo tham số).** Biện luận số nghiệm của hệ theo tham số $m$:
+
+$$
+x + y + z = 1, \qquad x + 2y + m z = 2, \qquad 2x + 3y + 4z = m + 1 .
+$$
+
+Thực hiện $R_2 \to R_2 - R_1$, $R_3 \to R_3 - 2R_1$, rồi $R_3 \to R_3 - R_2$:
+
+$$
+\left[\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\ 0 & 1 & m - 1 & 1 \\ 0 & 0 & 3 - m & m - 2 \end{array}\right].
+$$
+
+- **Nếu $m \ne 3$:** Phần hệ số có ba chốt, $\operatorname{rank} A = \operatorname{rank}[A \mid b] = 3 = n$, nên hệ có **nghiệm duy nhất** với $z = \dfrac{m - 2}{3 - m}$. Chẳng hạn $m = 2$ cho $(x, y, z) = (0, 1, 0)$.
+- **Nếu $m = 3$:** Hàng cuối trở thành $(0, 0, 0 \mid 1)$, tương ứng $0 = 1$. Lúc này $\operatorname{rank} A = 2 < 3 = \operatorname{rank}[A \mid b]$, nên hệ **vô nghiệm**.
+
+Về hình học, khi $m = 3$, ba mặt phẳng đôi một cắt nhau theo ba đường thẳng song song, tạo thành ba mặt bên của một lăng trụ tam giác và không có điểm chung nào.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 3 (Viết nghiệm tham số).** Quay lại bài toán mở đầu: $\operatorname{rank} A = \operatorname{rank}[A \mid b] = 2 < 3$, nên hệ có vô số nghiệm với $3 - 2 = 1$ tham số ($z = t$):
+
+$$
+(x, y, z) = (-3 + 2t,\, 4 - t,\, t) = (-3, 4, 0) + t\,(2, -1, 1), \qquad t \in \mathbb{R}.
+$$
+
+Đây chính là phương trình tham số của một đường thẳng trong $\mathbb{R}^3$ (Bài 1.3): giao tuyến chung của ba mặt phẳng.
+</div>
+
+## 5. Ứng dụng
+
+**Điều khiển lưu lượng giao thông.** Một vòng xoay có ba nút giao $A, B, C$. Lưu lượng xe đi vào nút $A$ là 300 xe/giờ, đi ra khỏi nút $B$ là 100 xe/giờ, và đi ra khỏi nút $C$ là 200 xe/giờ. Gọi $x_1$ là lưu lượng trên đoạn $A \to B$, $x_2$ trên đoạn $B \to C$, và $x_3$ trên đoạn $A \to C$. Nguyên lý bảo toàn lưu lượng tại mỗi nút (tổng xe vào bằng tổng xe ra) cho hệ:
+
+$$
+A:\ x_1 + x_3 = 300, \qquad B:\ x_1 = x_2 + 100, \qquad C:\ x_2 + x_3 = 200 .
+$$
+
+Ma trận hệ số có hạng bằng $2$ (phương trình tại $C$ là hệ quả của hai phương trình tại $A$ và $B$), nên hệ có $3 - 2 = 1$ biến tự do: chọn $x_3 = t$ thì $x_1 = 300 - t$ và $x_2 = 200 - t$. Kỹ sư giao thông có thể chủ động chọn $t$—chẳng hạn đóng hẳn làn $A \to C$ để bảo trì ($t = 0$)—và biết ngay hai đoạn còn lại phải tải 300 và 200 xe/giờ. Điều kiện thực tế $x_i \ge 0$ cho thêm miền giới hạn $0 \le t \le 200$.
+
+## 6. Bài tập và mở rộng
+
+### Tầng 1: Cơ bản — Nhận biết & Tính toán trực tiếp
+
+**Bài 1.1.** Cho ma trận dạng bậc thang $U = \begin{bmatrix} 2 & -1 & 4 & 0 & 3 \\ 0 & 0 & 5 & 1 & -2 \\ 0 & 0 & 0 & 0 & 0 \end{bmatrix}$. Hãy xác định $\operatorname{rank} U$, các cột chốt, các biến chốt và các biến tự do nếu $U$ là ma trận hệ số của một hệ thuần nhất $[U \mid 0]$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+- Có $2$ hàng khác $0$, các chốt nằm ở cột $1$ (giá trị $2$) và cột $3$ (giá trị $5$). Vậy $\operatorname{rank} U = 2$.
+- Biến chốt: $x_1, x_3$; biến tự do: $x_2, x_4, x_5$.
+
+</details>
+
+**Bài 1.2.** Một hệ gồm $6$ phương trình và $4$ ẩn có nghiệm, với ma trận hệ số hạng $4$. Hệ có bao nhiêu biến tự do và có bao nhiêu nghiệm?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Số biến tự do là $n - r = 4 - 4 = 0$. Vì hệ có nghiệm và không có biến tự do nào, hệ có **đúng một nghiệm (duy nhất)**.
+
+</details>
+
+### Tầng 2: Thông hiểu — Kết nối khái niệm
+
+**Bài 2.1.** Cho hệ $3$ phương trình $3$ ẩn có ma trận hệ số $A$ thoả $\operatorname{rank} A = 2$. Liệu hệ có thể có nghiệm duy nhất với một vế phải $b$ nào đó không? Hệ có thể vô nghiệm không? Giải thích.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+- Không bao giờ có nghiệm duy nhất: nếu hệ có nghiệm thì số biến tự do là $n - \operatorname{rank} A = 3 - 2 = 1 \ge 1$, nên chắc chắn có vô số nghiệm.
+- Hệ hoàn toàn có thể vô nghiệm: vì $\operatorname{rank} A = 2 < 3$, dạng bậc thang của $A$ có một hàng toàn $0$; nếu phần tử tương ứng ở cột $b$ khác $0$ sau khi khử thì $\operatorname{rank}[A \mid b] = 3 > 2$, dẫn đến vô nghiệm.
+
+</details>
+
+**Bài 2.2.** Giải thích vì sao một ma trận kích thước $3 \times 5$ không thể có hạng bằng $4$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Mỗi hàng chứa tối đa một phần tử chốt. Vì ma trận chỉ có $3$ hàng nên số phần tử chốt tối đa là $3$, tức $\operatorname{rank} A \le \min(3, 5) = 3 < 4$.
+
+</details>
+
+### Tầng 3: Vận dụng — Giải quyết vấn đề
+
+**Bài 3.1.** Biện luận số nghiệm theo tham số $k$ cho hệ:
+$$
+\begin{cases}
+x + 2y + z = 2, \\
+2x + 5y + 3z = 5, \\
+x + 3y + kz = k.
+\end{cases}
+$$
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Ma trận mở rộng $\left[\begin{array}{rrr|r} 1 & 2 & 1 & 2 \\ 2 & 5 & 3 & 5 \\ 1 & 3 & k & k \end{array}\right] \xrightarrow[R_3 \to R_3 - R_1]{R_2 \to R_2 - 2R_1} \left[\begin{array}{rrr|r} 1 & 2 & 1 & 2 \\ 0 & 1 & 1 & 1 \\ 0 & 1 & k-1 & k-2 \end{array}\right] \xrightarrow{R_3 \to R_3 - R_2} \left[\begin{array}{rrr|r} 1 & 2 & 1 & 2 \\ 0 & 1 & 1 & 1 \\ 0 & 0 & k-2 & k-3 \end{array}\right]$.
+- Nếu $k \ne 2$: $\operatorname{rank} A = \operatorname{rank}[A \mid b] = 3$, hệ có **nghiệm duy nhất**.
+- Nếu $k = 2$: hàng 3 thành $(0, 0, 0 \mid -1)$, nên $\operatorname{rank} A = 2 < 3 = \operatorname{rank}[A \mid b]$, hệ **vô nghiệm**.
+
+</details>
+
+**Bài 3.2.** Tìm tất cả các giá trị của $b_1, b_2, b_3$ sao cho hệ sau tương thích, và viết nghiệm tổng quát khi điều kiện đó thoả mãn:
+$$
+\begin{cases}
+x_1 - 2x_2 + x_3 = b_1, \\
+2x_1 - 4x_2 + 2x_3 = b_2, \\
+-x_1 + 2x_2 - x_3 = b_3.
+\end{cases}
+$$
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Khử $R_2 \to R_2 - 2R_1$ và $R_3 \to R_3 + R_1$ cho $\left[\begin{array}{rrr|r} 1 & -2 & 1 & b_1 \\ 0 & 0 & 0 & b_2 - 2b_1 \\ 0 & 0 & 0 & b_3 + b_1 \end{array}\right]$.
+- Điều kiện có nghiệm: $b_2 = 2b_1$ và $b_3 = -b_1$.
+- Khi đó $\operatorname{rank} A = 1$, có $2$ biến tự do $x_2 = s$, $x_3 = t$, nghiệm tổng quát là $(b_1 + 2s - t,\, s,\, t)$.
+
+</details>
+
+### Tầng 4: Phân tích & Chứng minh
+
+**Bài 4.1.** Cho $A$ là một ma trận cỡ $m \times n$ có $\operatorname{rank} A = m$. Chứng minh rằng hệ $[A \mid b]$ **luôn có nghiệm** với mọi vectơ vế phải $b \in \mathbb{R}^m$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Vì $\operatorname{rank} A = m$, ma trận $[A \mid b]$ có $m$ hàng nên $\operatorname{rank}[A \mid b] \le m$. Mặt khác, mọi phần tử chốt của $A$ vẫn là phần tử chốt của $[A \mid b]$ (hoặc nói cách khác $\operatorname{rank}[A \mid b] \ge \operatorname{rank} A = m$). Suy ra $\operatorname{rank}[A \mid b] = m = \operatorname{rank} A$ với mọi $b \in \mathbb{R}^m$. Theo Định lý 1 (Kronecker–Capelli), hệ luôn có nghiệm với mọi $b$.
+
+</details>
+
+### Tầng 5: Mở rộng & Lập trình
+
+**Bài 5.1.** Trong Python, tạo một ma trận ngẫu nhiên $A$ cỡ $5 \times 3$ (hoặc một ma trận cỡ $4 \times 5$ có hạng $2$ bằng cách ghép các hàng là tổ hợp tuyến tính của 2 hàng đầu) và dùng `numpy.linalg.matrix_rank(A)` cùng `sympy.Matrix(A).rref()` để kiểm tra xem số phần tử chốt trong RREF có khớp đúng với `matrix_rank` hay không. Sau đó thử tạo một hệ có sai số rất nhỏ $10^{-15}$ ở hàng phụ thuộc và quan sát `matrix_rank` thay đổi thế nào khi chỉnh tham số ngưỡng `tol`.
+
+**Luyện tập thêm.**
 
 **Bài tập 1 (cơ bản).** Tìm hạng của $\begin{bmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 1 & 0 & 1 \end{bmatrix}$.
 
 <details>
 <summary>Đáp án</summary>
 
-Hàng 2 bằng hai lần hàng 1; hàng 1 và hàng 3 không tỉ lệ. Hạng bằng 2.
+Hạng 2 bằng hai lần hàng 1; hàng 1 và hàng 3 không tỉ lệ. Hạng bằng 2.
 
 </details>
 
@@ -237,20 +344,20 @@ Khử $R_2 \to R_2 - 2R_1$ trên ma trận mở rộng cho $\left[\begin{array}{
 
 </details>
 
-**Bài tập 11 (nâng cao).** Chứng minh rằng $\operatorname{rank}(A) \le \min(m, n)$ với mọi ma trận $A$ cỡ $m \times n$. Khi $m < n$, hệ thuần nhất $Ax = 0$ có thể chỉ có nghiệm tầm thường $x = 0$ được không?
+**Bài tập 11 (nâng cao).** Chứng minh rằng $\operatorname{rank}(A) \le \min(m, n)$ với mọi ma trận $A$ cỡ $m \times n$. Khi $m < n$, hệ thuần nhất $[A \mid 0]$ có thể chỉ có nghiệm tầm thường $x = 0$ được không?
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Mỗi hàng chứa tối đa một phần tử chốt, nên $r \le m$; mỗi cột cũng chứa tối đa một phần tử chốt, nên $r \le n$. Vậy $r \le \min(m, n)$. Khi $m < n$, ta có $r \le m < n$, suy ra số biến tự do $n - r \ge 1$. Do đó $Ax = 0$ luôn có vô số nghiệm (không thể chỉ có $x = 0$).
+Mỗi hàng chứa tối đa một phần tử chốt, nên $r \le m$; mỗi cột cũng chứa tối đa một phần tử chốt, nên $r \le n$. Vậy $r \le \min(m, n)$. Khi $m < n$, ta có $r \le m < n$, suy ra số biến tự do $n - r \ge 1$. Do đó hệ $[A \mid 0]$ luôn có vô số nghiệm (không thể chỉ có $x = 0$).
 
 </details>
 
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">
-- Hạng là số phần tử chốt; biến chốt ứng với cột chốt, các ẩn còn lại là biến tự do.
-- Có nghiệm khi và chỉ khi $\operatorname{rank} A = \operatorname{rank}[A \mid b]$.
-- Khi có nghiệm: duy nhất nếu $\operatorname{rank} A = n$; vô số nếu $\operatorname{rank} A < n$, với $n - \operatorname{rank} A$ tham số.
-- Ít phương trình hơn ẩn thì không bao giờ có nghiệm duy nhất.
+- Hạng $\operatorname{rank} A$ là số phần tử chốt; biến chốt ứng với cột chốt của $A$, các ẩn còn lại là biến tự do.
+- Hệ $[A \mid b]$ có nghiệm khi và chỉ khi $\operatorname{rank} A = \operatorname{rank}[A \mid b]$.
+- Khi có nghiệm: duy nhất nếu $\operatorname{rank} A = n$; vô số nếu $\operatorname{rank} A < n$, với đúng $n - \operatorname{rank} A$ tham số tự do.
+- Hệ có ít phương trình hơn ẩn ($m < n$) không bao giờ có nghiệm duy nhất.
 </div>

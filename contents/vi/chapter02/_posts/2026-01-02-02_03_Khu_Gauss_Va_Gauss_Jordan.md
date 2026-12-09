@@ -14,70 +14,103 @@ excerpt: "Dạng bậc thang, phần tử chốt, dạng bậc thang rút gọn;
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- nhận biết ma trận dạng bậc thang và dạng bậc thang rút gọn, chỉ ra các phần tử chốt;
-- đưa một ma trận về dạng bậc thang bằng khử Gauss, rồi giải hệ bằng thế ngược;
-- đưa ma trận về dạng bậc thang rút gọn bằng Gauss–Jordan và đọc nghiệm trực tiếp;
-- ước lượng số phép tính của khử Gauss.
+- nhận biết ma trận dạng bậc thang (REF) và dạng bậc thang rút gọn (RREF), chỉ ra các phần tử chốt và cột chốt;
+- đưa một ma trận bất kỳ về dạng bậc thang bằng thuật toán khử Gauss, rồi giải hệ bằng thế ngược;
+- đưa ma trận về dạng bậc thang rút gọn bằng thuật toán Gauss–Jordan và đọc nghiệm trực tiếp;
+- ước lượng độ phức tạp tính toán $\approx n^3/3$ phép nhân của khử Gauss.
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
-Giải hệ
+Xét hệ ba phương trình ba ẩn quen thuộc:
 
 $$
 x + y + z = 6, \qquad 2x + 3y + z = 11, \qquad x - y + 2z = 5 .
 $$
 
-Ý tưởng: dùng phương trình đầu để loại $x$ khỏi hai phương trình sau, rồi dùng phương trình hai mới để loại $y$ khỏi phương trình ba. Phương trình cuối chỉ còn $z$. Giải $z$, rồi lần ngược lên để có $y$ và $x$. Đây là *khử Gauss*. Bài này viết nó thành một thuật toán chạy được cho mọi hệ.
+Ý tưởng tự nhiên là dùng phương trình đầu tiên để khử $x$ khỏi hai phương trình sau, rồi dùng phương trình thứ hai mới thu được để khử $y$ khỏi phương trình thứ ba. Lúc này, phương trình cuối cùng chỉ còn duy nhất ẩn $z$. Ta giải ra $z$, sau đó lần ngược từ dưới lên để tìm $y$ và $x$.
 
-## Dạng bậc thang
+Đó chính là tinh thần của phép *khử Gauss*. Nhưng nếu làm một cách tuỳ hứng, ta dễ rơi vào vòng lặp vô tận (khử cột này lại làm hỏng số 0 ở cột trước).
+
+**Câu hỏi:** Ta cần biến đổi ma trận mở rộng $[A \mid b]$ về hình dạng chuẩn tắc nào, theo thứ tự nào để thuật toán luôn dừng sau hữu hạn bước cho mọi hệ kích thước bất kỳ, và chi phí tính toán tăng nhanh ra sao khi số ẩn $n$ lên tới hàng nghìn?
+
+## 2. Trực giác và Khám phá
+
+Để thuật toán chạy có hệ thống mà không bao giờ phá hỏng kết quả của bước trước, ta cần một mục tiêu hình học rõ ràng trên bảng số: tạo ra một **"bậc thang" các số 0** ở góc dưới bên trái.
+
+1. **Dạng bậc thang (REF — Row Echelon Form):** Các phần tử khác 0 đầu tiên trên mỗi hàng (gọi là *phần tử chốt*, hay *pivot*) xếp thành một cầu thang đi xuống từ trái sang phải. Toàn bộ vùng dưới cầu thang là số 0, và các hàng toàn số 0 (nếu có) bị đẩy xuống đáy. Khi ở dạng bậc thang, phương trình cuối chỉ chứa ít ẩn nhất nên ta giải ngược từ dưới lên (*thế ngược*).
+2. **Dạng bậc thang rút gọn (RREF — Reduced Row Echelon Form):** Nếu ta đi thêm một bước nữa—chia mỗi hàng cho phần tử chốt của nó để chốt bằng $1$, rồi khử sạch cả các số *phía trên* mỗi chốt (đi từ phải sang trái)—thì mỗi cột chốt chỉ còn đúng một số $1$. Lúc này không cần thế ngược nữa: nghiệm hiện ra ngay trên cột cuối.
+
+Điều kỳ diệu là dù hai người có chọn thứ tự đổi hàng hay nhân hàng khác nhau để đi tới dạng bậc thang, thì khi khử tiếp về **dạng bậc thang rút gọn**, cả hai chắc chắn thu được **cùng một ma trận duy nhất**.
+
+### Video ngắn: Khử Gauss (REF) & Gauss–Jordan (RREF) từng bước trên ma trận 3×3
+
+{% include reel.html src="la-0203-gauss-jordan.mp4" caption="Video dài 3 phút 09 giây: Phân biệt dạng bậc thang REF và rút gọn RREF, hoạt ảnh khử ma trận 3×3 từng bước, so sánh chi phí O(n³), chọn trụ bộ phận và câu hỏi tự kiểm (có nhạc nền nhẹ)." %}
+
+{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=u" title="Minh hoạ: khử Gauss và Gauss–Jordan" description="Khử xuôi tới dạng bậc thang, rồi tiếp tục tới dạng bậc thang rút gọn." height="680px" %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 1 (Dạng bậc thang).** Một ma trận có *dạng bậc thang* (theo hàng) nếu:
 
-1. các hàng toàn số 0 (nếu có) nằm dưới cùng;
-2. trong mỗi hàng khác 0, phần tử khác 0 đầu tiên tính từ trái (gọi là *phần tử chốt*, hay *pivot*) nằm ở cột lệch sang phải so với phần tử chốt của hàng trên.
+1. tất cả các hàng toàn số 0 (nếu có) nằm ở dưới cùng;
+2. trong mỗi hàng khác 0, phần tử khác 0 đầu tiên tính từ trái (gọi là *phần tử chốt*, hay *pivot*) nằm ở cột lệch hẳn sang phải so với phần tử chốt của hàng ngay phía trên.
 
 Cột chứa phần tử chốt gọi là *cột chốt*.
 </div>
 
-Nhìn bằng mắt: các phần tử chốt tạo thành bậc thang đi xuống từ trái sang phải, và mọi số nằm dưới mỗi bậc đều bằng 0.
-
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 2 (Dạng bậc thang rút gọn).** Ma trận dạng bậc thang có *dạng bậc thang rút gọn* nếu thêm hai điều kiện:
+**Định nghĩa 2 (Dạng bậc thang rút gọn).** Một ma trận dạng bậc thang có *dạng bậc thang rút gọn* nếu thoả thêm hai điều kiện:
 
-3. mọi phần tử chốt bằng 1;
-4. trong mỗi cột chốt, mọi phần tử khác (cả trên lẫn dưới phần tử chốt) bằng 0.
+3. mọi phần tử chốt đều bằng $1$;
+4. trong mỗi cột chốt, mọi phần tử khác (cả phía trên lẫn phía dưới phần tử chốt) đều bằng $0$.
 </div>
 
-Ví dụ, trong các ma trận sau, ma trận đầu có dạng bậc thang, ma trận thứ hai có dạng bậc thang rút gọn:
+Ví dụ, trong hai ma trận sau, ma trận đầu có dạng bậc thang (chốt là $2$ và $3$ và $4$), còn ma trận thứ hai có dạng bậc thang rút gọn:
 
 $$
 \begin{bmatrix} 2 & 1 & -1 & 8 \\ 0 & 3 & 5 & 1 \\ 0 & 0 & 0 & 4 \end{bmatrix}, \qquad
 \begin{bmatrix} 1 & 0 & -2 & -3 \\ 0 & 1 & 1 & 4 \\ 0 & 0 & 0 & 0 \end{bmatrix}.
 $$
 
-## Thuật toán khử Gauss
-
 <div class="textbook-theorem" markdown="1">
-**Định lý 1.** Mọi ma trận đều tương đương hàng với một ma trận dạng bậc thang.
+**Định lý 1 (Sự tồn tại của dạng bậc thang — Thuật toán khử Gauss).** Mọi ma trận đều tương đương hàng với một ma trận dạng bậc thang.
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh (chính là thuật toán).** Quy nạp theo số hàng. Nếu ma trận toàn số 0 thì nó đã có dạng bậc thang. Ngược lại:
+**Chứng minh (chính là thuật toán).** Ta chứng minh bằng quy nạp theo số hàng $m$. Nếu ma trận toàn số 0 thì nó đã ở dạng bậc thang. Ngược lại:
 
-1. Tìm cột khác 0 đầu tiên từ trái sang. Chọn một hàng có phần tử khác 0 ở cột này và đổi hàng đó lên đầu. Phần tử này là phần tử chốt $p$.
-2. Với mỗi hàng $i$ bên dưới có phần tử $a$ ở cột chốt, làm $R_i \to R_i - \tfrac{a}{p} R_1$. Sau bước này mọi phần tử dưới $p$ bằng 0.
-3. Bỏ hàng đầu ra, áp dụng giả thiết quy nạp cho ma trận con gồm các hàng còn lại. Các phép biến đổi trên ma trận con không đụng tới hàng đầu và không làm hỏng các số 0 đã tạo ở cột chốt, vì các hàng con đều có số 0 ở đó.
+1. Tìm cột khác 0 đầu tiên tính từ trái sang. Chọn một hàng có phần tử khác 0 ở cột này và đổi hàng đó lên đầu. Phần tử khác 0 ở vị trí đầu hàng mới chính là phần tử chốt $p$.
+2. Với mỗi hàng $i$ bên dưới có phần tử $a$ ở cột chốt, thực hiện $R_i \to R_i - \tfrac{a}{p} R_1$. Sau bước này, mọi phần tử nằm dưới $p$ trong cột chốt đều bằng $0$.
+3. Tạm gác hàng đầu sang một bên, áp dụng giả thiết quy nạp cho ma trận con gồm $m - 1$ hàng còn lại. Các phép biến đổi hàng trên ma trận con không đụng tới hàng đầu và không làm hỏng các số $0$ đã tạo ở cột chốt (vì mọi hàng con đều có số $0$ tại cột đó).
 
-Ghép hàng đầu với ma trận con dạng bậc thang, ta được ma trận dạng bậc thang: phần tử chốt của các hàng con nằm ở cột lệch phải so với $p$.
+Ghép hàng đầu với ma trận con đã có dạng bậc thang, ta thu được ma trận dạng bậc thang: phần tử chốt của các hàng bên dưới chắc chắn nằm ở cột lệch sang phải so với $p$.
 </div>
 
-Sau khi có dạng bậc thang, ta giải từ phương trình cuối lên, gọi là *thế ngược*.
+Sau khi đưa $[A \mid b]$ về dạng bậc thang, quá trình giải lần lượt từ phương trình khác $0$ cuối cùng trở lên gọi là *thế ngược*. Còn thuật toán *Gauss–Jordan* tiếp tục từ dạng bậc thang: chia mỗi hàng khác $0$ cho phần tử chốt của nó để đưa chốt về $1$, rồi khử các phần tử *phía trên* mỗi phần tử chốt theo thứ tự từ phải sang trái để thu được dạng bậc thang rút gọn.
+
+<div class="textbook-theorem" markdown="1">
+**Định lý 2 (Tính duy nhất của dạng bậc thang rút gọn).** Mỗi ma trận tương đương hàng với đúng một ma trận dạng bậc thang rút gọn duy nhất.
+</div>
+
+Ta công nhận định lý này. (Ý tưởng chứng minh: hai ma trận rút gọn tương đương hàng có cùng tập nghiệm cho hệ thuần nhất $[A \mid 0]$; từ tập nghiệm đó đọc ngược ra được duy nhất vị trí các cột chốt và các phần tử ngoài chốt.) Hệ quả cực kỳ quan trọng: vị trí các cột chốt chỉ phụ thuộc vào ma trận ban đầu, không phụ thuộc vào cách khử. Số cột chốt chính là *hạng* của ma trận ở Bài 2.4. Ngược lại, dạng bậc thang (chưa rút gọn) thì *không* duy nhất: nhân một hàng với $2$ vẫn cho ra một dạng bậc thang hợp lệ.
+
+### Chi phí tính toán của khử Gauss
+
+Với hệ $n$ phương trình $n$ ẩn, bước khử cột đầu tiên cần cập nhật $n - 1$ hàng, mỗi hàng khoảng $n$ phần tử, tốn khoảng $n^2$ phép nhân. Cột thứ hai tốn khoảng $(n-1)^2$ phép nhân, cứ thế giảm dần. Tổng số phép nhân (và tương đương số phép cộng) ở pha khử xuôi là:
+
+$$
+n^2 + (n-1)^2 + \cdots + 1^2 = \frac{n(n+1)(2n+1)}{6} \approx \frac{n^3}{3},
+$$
+
+trong khi pha thế ngược chỉ cần khoảng $n^2/2$ phép tính. Với $n = 1000$, khử Gauss cần khoảng $3{,}3 \times 10^8$ phép nhân (máy tính cá nhân xử lý trong chưa tới một giây). Nếu tăng kích thước $n$ lên gấp đôi, thời gian chạy tăng khoảng $2^3 = 8$ lần.
+
+## 4. Ví dụ minh họa và Tính toán
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 1.** Hệ mở đầu:
+**Ví dụ 1 (Khử Gauss và thế ngược).** Giải hệ mở đầu $x + y + z = 6$, $2x + 3y + z = 11$, $x - y + 2z = 5$:
 
 $$
 \left[\begin{array}{rrr|r} 1 & 1 & 1 & 6 \\ 2 & 3 & 1 & 11 \\ 1 & -1 & 2 & 5 \end{array}\right]
@@ -87,76 +120,147 @@ $$
 \left[\begin{array}{rrr|r} 1 & 1 & 1 & 6 \\ 0 & 1 & -1 & -1 \\ 0 & 0 & -1 & -3 \end{array}\right].
 $$
 
-Thế ngược: $-z = -3$ nên $z = 3$; $y - z = -1$ nên $y = 2$; $x + y + z = 6$ nên $x = 1$. Nghiệm $(1, 2, 3)$.
-
-Hình học: ở mỗi bước, ba mặt phẳng được thay bằng ba mặt phẳng khác vẫn đi qua điểm $(1, 2, 3)$. Mặt phẳng cuối $z = 3$ nằm ngang, mặt phẳng thứ hai $y - z = -1$ song song với trục $x$.
+Thế ngược: $-z = -3 \implies z = 3$; tiếp theo $y - z = -1 \implies y = 2$; cuối cùng $x + y + z = 6 \implies x = 1$. Nghiệm là $(1, 2, 3)$. Về hình học, ở mỗi bước, ba mặt phẳng được thay bằng ba mặt phẳng khác vẫn đi qua $(1, 2, 3)$, cho tới khi mặt phẳng cuối $z = 3$ nằm ngang và mặt phẳng thứ hai $y - z = -1$ song song với trục $x$.
 </div>
 
-## Gauss–Jordan
-
-*Gauss–Jordan* đi tiếp từ dạng bậc thang: chia mỗi hàng cho phần tử chốt của nó để chốt bằng 1, rồi khử các phần tử *phía trên* mỗi phần tử chốt, làm từ phải sang trái. Kết quả là dạng bậc thang rút gọn, từ đó đọc ngay nghiệm mà không cần thế ngược.
-
 <div class="textbook-example" markdown="1">
-**Ví dụ 2.** Tiếp tục Ví dụ 1. Làm $R_3 \to -R_3$ được hàng ba $(0, 0, 1 \mid 3)$. Rồi
+**Ví dụ 2 (Tiếp tục bằng Gauss–Jordan).** Lấy kết quả dạng bậc thang ở Ví dụ 1. Thực hiện $R_3 \to -R_3$ để hàng ba thành $(0, 0, 1 \mid 3)$, rồi khử ngược từ phải sang trái:
 
 $$
+\left[\begin{array}{rrr|r} 1 & 1 & 1 & 6 \\ 0 & 1 & -1 & -1 \\ 0 & 0 & 1 & 3 \end{array}\right]
 \xrightarrow[R_1 \to R_1 - R_3]{R_2 \to R_2 + R_3}
 \left[\begin{array}{rrr|r} 1 & 1 & 0 & 3 \\ 0 & 1 & 0 & 2 \\ 0 & 0 & 1 & 3 \end{array}\right]
 \xrightarrow{R_1 \to R_1 - R_2}
 \left[\begin{array}{rrr|r} 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 2 \\ 0 & 0 & 1 & 3 \end{array}\right].
 $$
 
-Cột cuối là nghiệm.
+Cột cuối cùng cho thẳng nghiệm $(1, 2, 3)$.
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 3 (phần tử chốt không bằng 1).** Hệ $2x + y - z = 8$, $-3x - y + 2z = -11$, $-2x + y + 2z = -3$. Khử với chốt $2$:
+**Ví dụ 3 (Phần tử chốt khác 1).** Giải hệ $2x + y - z = 8$, $-3x - y + 2z = -11$, $-2x + y + 2z = -3$. Dùng phần tử chốt đầu tiên là $2$:
 
 $$
+\left[\begin{array}{rrr|r} 2 & 1 & -1 & 8 \\ -3 & -1 & 2 & -11 \\ -2 & 1 & 2 & -3 \end{array}\right]
 \xrightarrow[R_3 \to R_3 + R_1]{R_2 \to R_2 + \frac32 R_1}
 \left[\begin{array}{rrr|r} 2 & 1 & -1 & 8 \\ 0 & \tfrac12 & \tfrac12 & 1 \\ 0 & 2 & 1 & 5 \end{array}\right]
 \xrightarrow{R_3 \to R_3 - 4R_2}
 \left[\begin{array}{rrr|r} 2 & 1 & -1 & 8 \\ 0 & \tfrac12 & \tfrac12 & 1 \\ 0 & 0 & -1 & 1 \end{array}\right].
 $$
 
-Thế ngược: $z = -1$; $\tfrac12 y - \tfrac12 = 1$ nên $y = 3$; $2x + 3 + 1 = 8$ nên $x = 2$. Nghiệm $(2, 3, -1)$.
+Thế ngược: $z = -1$; $\tfrac12 y - \tfrac12 = 1 \implies y = 3$; $2x + 3 + 1 = 8 \implies x = 2$. Nghiệm là $(2, 3, -1)$.
 </div>
 
-<div class="textbook-theorem" markdown="1">
-**Định lý 2 (Tính duy nhất của dạng bậc thang rút gọn).** Mỗi ma trận tương đương hàng với đúng một ma trận dạng bậc thang rút gọn.
-</div>
+## 5. Ứng dụng
 
-Ta công nhận định lý này. (Ý chứng minh: hai ma trận rút gọn tương đương hàng thì có cùng tập nghiệm của hệ thuần nhất; từ tập nghiệm đó đọc ngược ra được vị trí chốt và các phần tử ngoài chốt.) Hệ quả quan trọng: vị trí các cột chốt chỉ phụ thuộc ma trận ban đầu, không phụ thuộc cách khử. Số cột chốt sẽ là *hạng* ở Bài 2.4. Riêng dạng bậc thang (chưa rút gọn) thì không duy nhất: nhân một hàng với 2 vẫn được dạng bậc thang.
-
-## Số phép tính
-
-Với hệ $n \times n$, bước khử ở cột đầu cần sửa $n - 1$ hàng, mỗi hàng khoảng $n$ phần tử: khoảng $n^2$ phép nhân. Cột thứ hai khoảng $(n-1)^2$, ... Tổng cộng khoảng
+**Cân bằng phương trình phản ứng hoá học.** Cân bằng phản ứng đốt cháy propan: $a\,\mathrm{C_3H_8} + b\,\mathrm{O_2} \to c\,\mathrm{CO_2} + d\,\mathrm{H_2O}$. Bảo toàn số nguyên tử của từng nguyên tố ở hai vế cho ta một hệ phương trình tuyến tính thuần nhất gồm 3 phương trình và 4 ẩn $(a, b, c, d)$:
 
 $$
-n^2 + (n-1)^2 + \cdots + 1^2 \approx \frac{n^3}{3}
+\text{C: } 3a - c = 0, \qquad \text{H: } 8a - 2d = 0, \qquad \text{O: } 2b - 2c - d = 0 .
 $$
 
-phép nhân (và chừng ấy phép cộng), còn thế ngược chỉ cần khoảng $n^2/2$. Với $n = 1000$, khử Gauss cần khoảng $3 \times 10^8$ phép nhân, máy tính cá nhân làm trong chưa tới một giây. Gấp đôi $n$ thì thời gian gấp khoảng 8 lần.
+Đưa ma trận hệ số về dạng bậc thang rút gọn với $d$ là biến tự do, ta thu được $a = \tfrac14 d$, $b = \tfrac54 d$, $c = \tfrac34 d$. Chọn $d = 4$ để thu được bộ số nguyên dương nhỏ nhất: $\mathrm{C_3H_8} + 5\,\mathrm{O_2} \to 3\,\mathrm{CO_2} + 4\,\mathrm{H_2O}$. Các phần mềm hoá học chuyên dụng cân bằng phản ứng phức tạp theo đúng quy trình này.
 
-## Ứng dụng: cân bằng phương trình phản ứng
+## 6. Bài tập và mở rộng
 
-Cân bằng $a\,\mathrm{C_3H_8} + b\,\mathrm{O_2} \to c\,\mathrm{CO_2} + d\,\mathrm{H_2O}$. Đếm từng nguyên tố ở hai vế:
+### Tầng 1: Cơ bản — Nhận biết & Tính toán trực tiếp
 
+**Bài 1.1.** Trong các ma trận sau, ma trận nào ở dạng bậc thang (REF), ma trận nào ở dạng bậc thang rút gọn (RREF), và ma trận nào không thuộc cả hai? Chỉ rõ các phần tử chốt.
 $$
-\text{C: } 3a = c, \qquad \text{H: } 8a = 2d, \qquad \text{O: } 2b = 2c + d .
+M_1 = \begin{bmatrix} 1 & 2 & 0 & 5 \\ 0 & 0 & 1 & -1 \\ 0 & 0 & 0 & 0 \end{bmatrix}, \quad
+M_2 = \begin{bmatrix} 1 & 0 & 3 \\ 0 & 2 & 4 \\ 0 & 0 & 1 \end{bmatrix}, \quad
+M_3 = \begin{bmatrix} 1 & 2 & 0 \\ 0 & 0 & 0 \\ 0 & 1 & 3 \end{bmatrix}.
 $$
 
-Đây là hệ thuần nhất 3 phương trình, 4 ẩn. Khử Gauss cho dạng rút gọn với $d$ là ẩn tự do: $a = d/4$, $b = 5d/4$, $c = 3d/4$. Chọn $d = 4$ để được số nguyên nhỏ nhất: $\mathrm{C_3H_8} + 5\,\mathrm{O_2} \to 3\,\mathrm{CO_2} + 4\,\mathrm{H_2O}$. Phần mềm hoá học cân bằng phương trình đúng theo cách này.
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
 
-## Minh hoạ
+- $M_1$: Dạng bậc thang rút gọn (RREF), các chốt bằng $1$ nằm ở cột $1$ và cột $3$, mọi phần tử khác trên cột chốt đều bằng $0$.
+- $M_2$: Dạng bậc thang (REF) nhưng chưa rút gọn (chốt hàng 2 là $2 \ne 1$, và phía trên chốt cột 3 còn các số $3, 4 \ne 0$).
+- $M_3$: Không phải dạng bậc thang (có hàng toàn $0$ nằm phía trên hàng khác $0$).
 
-### Video ngắn: Khử Gauss (REF) & Gauss–Jordan (RREF) từng bước trên ma trận 3×3
+</details>
 
-{% include reel.html src="la-0203-gauss-jordan.mp4" caption="Video dài 3 phút 09 giây: Phân biệt dạng bậc thang REF và rút gọn RREF, hoạt ảnh khử ma trận 3×3 từng bước, so sánh chi phí O(n³), chọn trụ bộ phận và câu hỏi tự kiểm (có nhạc nền nhẹ)." %}
+**Bài 1.2.** Đưa ma trận mở rộng $\left[\begin{array}{rr|r} 2 & 4 & 10 \\ 1 & -1 & 2 \end{array}\right]$ về dạng bậc thang rồi giải bằng thế ngược.
 
-{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=u" title="Minh hoạ: khử Gauss và Gauss–Jordan" description="Khử xuôi tới dạng bậc thang, rồi tiếp tục tới dạng bậc thang rút gọn." height="680px" %}
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
 
-## Bài tập
+Thực hiện $R_2 \to R_2 - \tfrac12 R_1$ (hoặc đổi chỗ $R_1 \leftrightarrow R_2$ trước để tránh phân số):
+$\left[\begin{array}{rr|r} 1 & -1 & 2 \\ 2 & 4 & 10 \end{array}\right] \xrightarrow{R_2 \to R_2 - 2R_1} \left[\begin{array}{rr|r} 1 & -1 & 2 \\ 0 & 6 & 6 \end{array}\right]$.
+Thế ngược: $6y = 6 \implies y = 1$, $x - 1 = 2 \implies x = 3$.
+
+</details>
+
+### Tầng 2: Thông hiểu — Kết nối khái niệm
+
+**Bài 2.1.** Cho ma trận $A = \begin{bmatrix} 1 & 2 & 3 \\ 2 & 5 & 8 \end{bmatrix}$. Tìm hai ma trận dạng bậc thang (REF) *khác nhau* cùng tương đương hàng với $A$, rồi kiểm tra rằng cả hai đều đưa về *cùng một* dạng bậc thang rút gọn (RREF).
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+- Cách 1: $R_2 \to R_2 - 2R_1$ cho REF thứ nhất $U_1 = \begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & 2 \end{bmatrix}$.
+- Cách 2: Tiếp tục $R_2 \to 3R_2$ cho REF thứ hai $U_2 = \begin{bmatrix} 1 & 2 & 3 \\ 0 & 3 & 6 \end{bmatrix}$.
+Cả $U_1$ và $U_2$ khi đưa về RREF đều cho duy nhất $\begin{bmatrix} 1 & 0 & -1 \\ 0 & 1 & 2 \end{bmatrix}$.
+
+</details>
+
+**Bài 2.2.** Một máy chủ mất $0{,}2\text{ giây}$ để giải một hệ $1000 \times 1000$ bằng khử Gauss. Ước lượng thời gian để giải một hệ $3000 \times 3000$ bằng cùng thuật toán.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Vì số phép tính xấp xỉ $\tfrac13 n^3$, khi kích thước $n$ tăng gấp $3$ lần thì chi phí tăng khoảng $3^3 = 27$ lần. Thời gian ước lượng khoảng $0{,}2 \times 27 = 5{,}4\text{ giây}$.
+
+</details>
+
+### Tầng 3: Vận dụng — Giải quyết vấn đề
+
+**Bài 3.1.** Giải hệ sau bằng thuật toán Gauss–Jordan:
+$$
+\begin{cases}
+x_1 + 2x_2 - x_3 = 3, \\
+2x_1 + 5x_2 + x_3 = 10, \\
+x_1 + 3x_2 + 2x_3 = 7.
+\end{cases}
+$$
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Khử xuôi: $\left[\begin{array}{rrr|r} 1 & 2 & -1 & 3 \\ 2 & 5 & 1 & 10 \\ 1 & 3 & 2 & 7 \end{array}\right] \xrightarrow[R_3 \to R_3 - R_1]{R_2 \to R_2 - 2R_1} \left[\begin{array}{rrr|r} 1 & 2 & -1 & 3 \\ 0 & 1 & 3 & 4 \\ 0 & 1 & 3 & 4 \end{array}\right] \xrightarrow{R_3 \to R_3 - R_2} \left[\begin{array}{rrr|r} 1 & 2 & -1 & 3 \\ 0 & 1 & 3 & 4 \\ 0 & 0 & 0 & 0 \end{array}\right]$.
+Khử ngược ($R_1 \to R_1 - 2R_2$): $\left[\begin{array}{rrr|r} 1 & 0 & -7 & -5 \\ 0 & 1 & 3 & 4 \\ 0 & 0 & 0 & 0 \end{array}\right]$.
+Nghiệm tổng quát: $x_3 = t$, $x_2 = 4 - 3t$, $x_1 = -5 + 7t$ ($t \in \mathbb{R}$).
+
+</details>
+
+**Bài 3.2.** Cân bằng phương trình phản ứng $a\,\mathrm{FeS_2} + b\,\mathrm{O_2} \to c\,\mathrm{Fe_2O_3} + d\,\mathrm{SO_2}$ bằng cách lập hệ phương trình và khử Gauss.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Hệ bảo toàn nguyên tố: Fe: $a = 2c$; S: $2a = d$; O: $2b = 3c + 2d$.
+Đặt $c = t$: $a = 2t$, $d = 4t$, $2b = 3t + 8t = 11t \implies b = \tfrac{11}{2}t$. Chọn $t = 2$ được $(a, b, c, d) = (4, 11, 2, 8)$:
+$4\,\mathrm{FeS_2} + 11\,\mathrm{O_2} \to 2\,\mathrm{Fe_2O_3} + 8\,\mathrm{SO_2}$.
+
+</details>
+
+### Tầng 4: Phân tích & Chứng minh
+
+**Bài 4.1.** Chứng minh rằng trong pha *thế ngược* cho một hệ $n \times n$ đã có dạng bậc thang (với $n$ phần tử chốt khác $0$ trên đường chéo chính), tổng số phép cộng/trừ và phép nhân/chia cần thực hiện là đúng $n^2$ (hoặc $\approx n^2/2$ phép nhân/chia và $\approx n^2/2$ phép cộng/trừ).
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Ở hàng cuối (hàng $n$), ta cần $1$ phép chia ($x_n = b_n / u_{nn}$). Ở hàng $n - 1$, ta cần $1$ phép nhân, $1$ phép trừ và $1$ phép chia. Tổng quát ở hàng $i$ ($i = n, n-1, \dots, 1$), đã biết $n - i$ ẩn sau, nên cần $n - i$ phép nhân, $n - i$ phép trừ và $1$ phép chia. Tổng số phép nhân/chia là $\sum_{k=0}^{n-1} (k + 1) = \frac{n(n+1)}{2} \approx \frac{n^2}{2}$, và tổng số phép trừ là $\sum_{k=0}^{n-1} k = \frac{n(n-1)}{2} \approx \frac{n^2}{2}$.
+
+</details>
+
+### Tầng 5: Mở rộng & Lập trình
+
+**Bài 5.1.** Viết một hàm Python `gauss_solve_count(A, b)` tự cài đặt khử Gauss và thế ngược trên mảng NumPy, đồng thời đếm chính xác tổng số phép nhân/chia thực tế mà hàm thực hiện cho kích thước $n \in \{10, 50, 100, 200\}$. Vẽ đồ thị log-log giữa thời gian chạy (hoặc số phép tính) theo $n$ để kiểm chứng độ dốc xấp xỉ $3$ (tức $O(n^3)$).
+
+**Luyện tập thêm.**
 
 **Bài tập 1 (cơ bản).** Giải bằng Gauss–Jordan: $x - 2y + z = 0$, $2y - 8z = 8$, $5x - 5z = 10$.
 
@@ -203,7 +307,7 @@ Hàm duyệt từng cột, tìm hàng chốt từ dòng hiện tại trở xuố
 
 </details>
 
-## Bài tập rèn luyện thêm: Khử Gauss & Gauss–Jordan (10 bài)
+### Bài tập rèn luyện thêm: Khử Gauss & Gauss–Jordan (10 bài)
 
 1. Giải hệ $\begin{cases} x + y + z = 6 \\ 2x - y + z = 3 \\ x + 2y - z = 2 \end{cases}$ bằng khử Gauss.
 2. Giải hệ $\begin{cases} x + 2y - z = 1 \\ 2x + 4y - 2z = 3 \end{cases}$.
@@ -226,7 +330,7 @@ Hàm duyệt từng cột, tìm hàng chốt từ dòng hiện tại trở xuố
 5. $y(2, 1, 0)^T + z(-3, 0, 1)^T$.
 6. $k = -1$.
 7. $k = 1$.
-8. $I_1 = 3{,}4\text{ A}, I_2 = 0{,}8\text{ A}$? Kiểm tra: $I_3 = \tfrac{4}{3}I_2$, $I_1 = \tfrac{7}{3}I_2 \implies \tfrac{14}{3}I_2 + 4I_2 = 10 \implies I_2 = \tfrac{30}{26} = \tfrac{15}{13}$, $I_3 = \tfrac{20}{13}$, $I_1 = \tfrac{35}{13}$.
+8. $I_3 = \tfrac{4}{3}I_2$, $I_1 = \tfrac{7}{3}I_2 \implies \tfrac{14}{3}I_2 + 4I_2 = 10 \implies I_2 = \tfrac{30}{26} = \tfrac{15}{13}$, $I_3 = \tfrac{20}{13}$, $I_1 = \tfrac{35}{13}$.
 9. $2$ biến trụ ($x_1, x_3$), $3$ biến tự do ($x_2, x_4, x_5$).
 10. Hàng tương ứng đọc là $0x_1 + \dots + 0x_n = 1$ (mâu thuẫn).
 
@@ -235,8 +339,8 @@ Hàm duyệt từng cột, tìm hàng chốt từ dòng hiện tại trở xuố
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">
-- Dạng bậc thang: chốt đi xuống từ trái sang phải, dưới chốt toàn 0. Dạng rút gọn: thêm chốt bằng 1 và cột chốt chỉ có một số khác 0.
+- Dạng bậc thang (REF): chốt đi xuống từ trái sang phải, dưới chốt toàn 0. Dạng bậc thang rút gọn (RREF): thêm điều kiện chốt bằng 1 và cột chốt chỉ có một số khác 0.
 - Khử Gauss đưa mọi ma trận về dạng bậc thang; thế ngược cho nghiệm.
 - Gauss–Jordan cho dạng bậc thang rút gọn, duy nhất với mỗi ma trận; vị trí cột chốt không phụ thuộc cách khử.
-- Khử Gauss cho hệ $n \times n$ tốn khoảng $n^3/3$ phép nhân.
+- Khử Gauss cho hệ $n \times n$ tốn khoảng $n^3/3$ phép nhân (và $n^2/2$ ở pha thế ngược).
 </div>

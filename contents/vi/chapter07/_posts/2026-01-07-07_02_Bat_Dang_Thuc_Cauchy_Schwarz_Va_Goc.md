@@ -14,17 +14,29 @@ excerpt: "Chứng minh |⟨u, v⟩| ≤ ‖u‖‖v‖, suy ra bất đẳng th�
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- phát biểu và chứng minh bất đẳng thức Cauchy–Schwarz, kể cả trường hợp dấu bằng;
-- suy ra bất đẳng thức tam giác;
-- định nghĩa và tính góc giữa hai vectơ, giữa hai hàm, và dùng độ tương tự cosin.
+- phát biểu và chứng minh bất đẳng thức Cauchy–Schwarz, kể cả điều kiện xảy ra dấu bằng;
+- suy ra bất đẳng thức tam giác cho chuẩn và khoảng cách;
+- định nghĩa và tính góc giữa hai vectơ, giữa hai hàm, và áp dụng độ tương tự cosin.
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
-Trong $\mathbb{R}^2$, ta biết $u \cdot v = \lVert u \rVert \lVert v \rVert \cos\theta$ (Chương 01), nên $\lvert u \cdot v \rvert \le \lVert u \rVert \lVert v \rVert$ vì $\lvert \cos\theta \rvert \le 1$. Nhưng với tích vô hướng $\langle f, g \rangle = \int_0^1 f g$ trên các hàm, "góc giữa hai hàm" chưa có nghĩa. Ta đi ngược lại: chứng minh bất đẳng thức chỉ từ các tiên đề, rồi *dùng* nó để định nghĩa góc.
+Trong $\mathbb{R}^2$, ta biết $u \cdot v = \lVert u \rVert \lVert v \rVert \cos\theta$ (Chương 01), nên $\lvert u \cdot v \rvert \le \lVert u \rVert \lVert v \rVert$ hiển nhiên đúng vì $\lvert \cos\theta \rvert \le 1$. Nhưng với tích vô hướng $\langle f, g \rangle = \int_0^1 f(x)g(x)\,dx$ trên không gian hàm liên tục, khái niệm "góc giữa hai hàm" chưa hề được định nghĩa. Nếu không có góc trước, ta làm sao biết đại lượng $\dfrac{\langle f, g \rangle}{\lVert f \rVert \lVert g \rVert}$ luôn nằm trong $[-1, 1]$ để có thể lấy $\arccos$?
 
-## Bất đẳng thức Cauchy–Schwarz
+**Câu hỏi:** Làm sao chứng minh bất đẳng thức $\lvert \langle u, v \rangle \rvert \le \lVert u \rVert \lVert v \rVert$ chỉ từ ba tiên đề của tích vô hướng, để từ đó định nghĩa được góc và kiểm chứng bất đẳng thức tam giác trong mọi không gian tích vô hướng?
+
+## 2. Trực giác và Khám phá
+
+Để nối hình học với đại số, hãy xét vectơ sai khác $u - tv$ khi $t$ chạy trên $\mathbb{R}$. Về mặt trực giác, $tv$ chạy dọc theo đường thẳng sinh bởi $v$, và khoảng cách từ đầu mút của $u$ tới đường thẳng đó đạt cực tiểu khi $u - tv$ vuông góc với $v$. Vì bình phương độ dài $\lVert u - tv \rVert^2$ luôn không âm với mọi $t$, tam thức bậc hai theo $t$ này không thể cắt trục hoành tại hai điểm phân biệt—tức biệt thức của nó phải không dương. Điều kiện không dương của biệt thức chính xác là bất đẳng thức Cauchy–Schwarz!
+
+Khi đã có Cauchy–Schwarz, tỉ số $\dfrac{\langle u, v \rangle}{\lVert u \rVert \lVert v \rVert}$ bị kẹp chặt trong $[-1, 1]$ bất kể không gian là $\mathbb{R}^{100}$, không gian đa thức hay không gian hàm liên tục. Nhờ đó ta định nghĩa được góc $\theta \in [0, \pi]$, mở rộng định lý Pythagore cho các đối tượng trừu tượng, và đảm bảo đường thẳng luôn là đường ngắn nhất (bất đẳng thức tam giác).
+
+### Minh hoạ tương tác
+
+{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=cs" title="Minh hoạ: bất đẳng thức Cauchy–Schwarz" description="Tỉ số ∣u·v∣ / (‖u‖‖v‖) không bao giờ vượt quá 1, và bằng 1 khi u, v cùng phương." height="620px" %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 1 (Cauchy–Schwarz).** Trong mọi không gian tích vô hướng, với mọi $u, v$:
@@ -37,7 +49,7 @@ Dấu bằng xảy ra khi và chỉ khi $u$ và $v$ phụ thuộc tuyến tính.
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Nếu $v = 0$, hai vế đều bằng $0$. Giả sử $v \ne 0$. Với mọi $t \in \mathbb{R}$,
+**Chứng minh.** Nếu $v = 0$, hai vế đều bằng $0$ và $u, v$ phụ thuộc tuyến tính. Giả sử $v \ne 0$. Với mọi $t \in \mathbb{R}$,
 
 $$
 0 \le \lVert u - tv \rVert^2 = \lVert u \rVert^2 - 2t\langle u, v \rangle + t^2 \lVert v \rVert^2.
@@ -54,37 +66,21 @@ tức $\langle u, v \rangle^2 \le \lVert u \rVert^2 \lVert v \rVert^2$. Dấu b�
 
 Giá trị $t = \langle u, v \rangle / \lVert v \rVert^2$ trong chứng minh không ngẫu nhiên: $tv$ là hình chiếu của $u$ lên đường thẳng qua $v$ (Bài 07-04), và bất đẳng thức chỉ nói "phần dư $u - tv$ có độ dài không âm".
 
-<div class="textbook-example" markdown="1">
-**Ví dụ 1.** Với tích vô hướng thông thường trên $\mathbb{R}^n$, Cauchy–Schwarz là
-
-$$
-(u_1 v_1 + \dots + u_n v_n)^2 \le (u_1^2 + \dots + u_n^2)(v_1^2 + \dots + v_n^2).
-$$
-
-Với tích vô hướng tích phân trên $C[a, b]$, nó là
-
-$$
-\left( \int_a^b f g \right)^2 \le \int_a^b f^2 \cdot \int_a^b g^2.
-$$
-
-Cùng một chứng minh cho cả hai bất đẳng thức, dù một cái về tổng hữu hạn và một cái về tích phân.
-</div>
-
-## Bất đẳng thức tam giác
-
 <div class="textbook-theorem" markdown="1">
 **Định lý 2 (Bất đẳng thức tam giác).** Với mọi $u, v$: $\lVert u + v \rVert \le \lVert u \rVert + \lVert v \rVert$.
 </div>
 
 <div class="textbook-proof" markdown="1">
 **Chứng minh.** Theo Cauchy–Schwarz,
-$\lVert u + v \rVert^2 = \lVert u \rVert^2 + 2\langle u, v \rangle + \lVert v \rVert^2 \le \lVert u \rVert^2 + 2\lVert u \rVert \lVert v \rVert + \lVert v \rVert^2 = (\lVert u \rVert + \lVert v \rVert)^2$.
-Lấy căn hai vế.
+
+$$
+\lVert u + v \rVert^2 = \lVert u \rVert^2 + 2\langle u, v \rangle + \lVert v \rVert^2 \le \lVert u \rVert^2 + 2\lVert u \rVert \lVert v \rVert + \lVert v \rVert^2 = (\lVert u \rVert + \lVert v \rVert)^2.
+$$
+
+Lấy căn hai vế (đều không âm) cho điều phải chứng minh.
 </div>
 
 Hệ quả cho khoảng cách: $d(u, w) \le d(u, v) + d(v, w)$. Đường thẳng là đường ngắn nhất, trong mọi không gian tích vô hướng.
-
-## Góc và trực giao
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 1 (Góc, trực giao).** Với $u, v \ne 0$, Cauchy–Schwarz cho $-1 \le \dfrac{\langle u, v \rangle}{\lVert u \rVert \lVert v \rVert} \le 1$. *Góc* giữa $u$ và $v$ là số $\theta \in [0, \pi]$ với
@@ -97,37 +93,91 @@ Hai vectơ $u, v$ (có thể bằng $0$) *trực giao*, viết $u \perp v$, nế
 </div>
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 3 (Pythagore).** Nếu $u \perp v$ thì $\lVert u + v \rVert^2 = \lVert u \rVert^2 + \lVert v \rVert^2$.
+**Định lý 3 (Pythagore).** $u \perp v$ khi và chỉ khi $\lVert u + v \rVert^2 = \lVert u \rVert^2 + \lVert v \rVert^2$.
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Khai triển $\lVert u + v \rVert^2 = \lVert u \rVert^2 + 2\langle u, v \rangle + \lVert v \rVert^2$ và dùng $\langle u, v \rangle = 0$.
+**Chứng minh.** Khai triển $\lVert u + v \rVert^2 = \lVert u \rVert^2 + 2\langle u, v \rangle + \lVert v \rVert^2$. Đẳng thức $\lVert u + v \rVert^2 = \lVert u \rVert^2 + \lVert v \rVert^2$ tương đương với $2\langle u, v \rangle = 0$, tức $u \perp v$.
+</div>
+
+## 4. Ví dụ minh họa và Tính toán
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 1 (dạng tổng hữu hạn và tích phân).** Với tích vô hướng thông thường trên $\mathbb{R}^n$, Cauchy–Schwarz là
+
+$$
+(u_1 v_1 + \dots + u_n v_n)^2 \le (u_1^2 + \dots + u_n^2)(v_1^2 + \dots + v_n^2).
+$$
+
+Với tích vô hướng tích phân trên $C[a, b]$, nó là
+
+$$
+\left( \int_a^b f(x)g(x)\,dx \right)^2 \le \int_a^b f(x)^2\,dx \cdot \int_a^b g(x)^2\,dx.
+$$
+
+Cùng một chứng minh từ ba tiên đề cho cả hai bất đẳng thức, dù một cái về tổng hữu hạn và một cái về tích phân.
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2.** Góc giữa $u = (1, 0, 1)$ và $v = (0, 1, 1)$ trong $\mathbb{R}^3$: $u \cdot v = 1$, $\lVert u \rVert = \lVert v \rVert = \sqrt{2}$, nên $\cos\theta = 1/2$ và $\theta = \pi/3$.
+**Ví dụ 2 (góc trong $\mathbb{R}^3$ và không gian hàm).**
 
-Góc giữa $f(x) = 1$ và $g(x) = x$ trong $C[0, 1]$: theo Bài 07-01, $\langle 1, x \rangle = \tfrac{1}{2}$, $\lVert 1 \rVert = 1$, $\lVert x \rVert = 1/\sqrt{3}$. Vậy $\cos\theta = \tfrac{1}{2} \cdot \sqrt{3} = \tfrac{\sqrt{3}}{2}$ và $\theta = \pi/6$.
-
-Trên $C[-\pi, \pi]$, $\langle \sin x, \cos x \rangle = \int_{-\pi}^{\pi} \sin x \cos x\, dx = 0$: hai hàm này trực giao. Đây là nền của chuỗi Fourier.
+- Góc giữa $u = (1, 0, 1)$ và $v = (0, 1, 1)$ trong $\mathbb{R}^3$: $u \cdot v = 1$, $\lVert u \rVert = \lVert v \rVert = \sqrt{2}$, nên $\cos\theta = 1/2$ và $\theta = \pi/3$.
+- Góc giữa $f(x) = 1$ và $g(x) = x$ trong $C[0, 1]$: theo Bài 07-01, $\langle 1, x \rangle = \tfrac{1}{2}$, $\lVert 1 \rVert = 1$, $\lVert x \rVert = 1/\sqrt{3}$. Vậy $\cos\theta = \tfrac{1}{2} \cdot \sqrt{3} = \tfrac{\sqrt{3}}{2}$ và $\theta = \pi/6$.
+- Trên $C[-\pi, \pi]$, $\langle \sin x, \cos x \rangle = \int_{-\pi}^{\pi} \sin x \cos x\, dx = 0$: hai hàm này trực giao. Đây là nền tảng của chuỗi Fourier.
 </div>
 
-## Ứng dụng: độ tương tự cosin
+## 5. Ứng dụng
 
-Trong tìm kiếm văn bản, mỗi tài liệu được biểu diễn bằng một vectơ đếm từ $d \in \mathbb{R}^N$, với $N$ là số từ trong từ điển. Hai tài liệu cùng chủ đề có vectơ "cùng hướng", dù một tài liệu dài gấp mười lần tài liệu kia. Vì vậy người ta so sánh bằng *độ tương tự cosin* $\cos\theta = \dfrac{d_1 \cdot d_2}{\lVert d_1 \rVert \lVert d_2 \rVert}$ thay vì khoảng cách: nhân một vectơ với số dương không đổi cosin. Các hệ thống tìm kiếm ngữ nghĩa hiện đại làm đúng điều này với các vectơ nhúng (embedding) do mạng nơ-ron sinh ra.
+Trong tìm kiếm văn bản và xử lý ngôn ngữ tự nhiên, mỗi tài liệu được biểu diễn bằng một vectơ đếm từ $d \in \mathbb{R}^N$, với $N$ là kích thước từ điển. Hai tài liệu cùng chủ đề có vectơ "cùng hướng", dù một tài liệu dài gấp mười lần tài liệu kia. Vì vậy người ta so sánh bằng *độ tương tự cosin* $\cos\theta = \dfrac{d_1 \cdot d_2}{\lVert d_1 \rVert \lVert d_2 \rVert}$ thay vì khoảng cách Euclid: nhân một vectơ với hằng số dương không làm thay đổi cosin góc. Các hệ thống tìm kiếm ngữ nghĩa hiện đại và cơ chế attention trong Transformer đều dùng phép đo này trên các vectơ nhúng (embedding).
 
-## Minh hoạ
+## 6. Bài tập và mở rộng
 
-{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=cs" title="Minh hoạ: bất đẳng thức Cauchy–Schwarz" description="Tỉ số ∣u·v∣ / (‖u‖‖v‖) không bao giờ vượt quá 1, và bằng 1 khi u, v cùng phương." height="620px" %}
+**Tầng 1 (Nhận biết).** Cho $u = (2, -1, 2)$ và $v = (1, 4, 1)$ trong $\mathbb{R}^3$. Tính $\cos\theta$ giữa $u$ và $v$, và cho biết góc $\theta$ nhọn, vuông hay tù.
 
-## Bài tập
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$u \cdot v = 2(1) + (-1)(4) + 2(1) = 0$. Do đó $\cos\theta = 0$ và góc $\theta = 90^\circ$ (vuông).
+
+</details>
+
+**Tầng 2 (Kỹ năng cơ bản).** Kiểm chứng bất đẳng thức Cauchy–Schwarz cho $u = (1, 2, -2)$ và $v = (3, 0, 4)$, rồi tính $\cos\theta$ và $\lVert u + v \rVert$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$\lvert u \cdot v \rvert = \lvert 3 + 0 - 8 \rvert = 5$, trong khi $\lVert u \rVert = \sqrt{1 + 4 + 4} = 3$ và $\lVert v \rVert = \sqrt{9 + 0 + 16} = 5$. Rõ ràng $5 \le 3 \cdot 5 = 15$. Ta có $\cos\theta = -\frac{5}{15} = -\frac{1}{3}$, và $\lVert u + v \rVert = \lVert (4, 2, 2) \rVert = \sqrt{16 + 4 + 4} = 2\sqrt{6} \le 3 + 5 = 8$.
+
+</details>
+
+**Tầng 3 (Vận dụng).** Dùng bất đẳng thức Cauchy–Schwarz trên $\mathbb{R}^3$ để tìm giá trị lớn nhất của biểu thức $S = 2x + 3y + 6z$ biết $x^2 + y^2 + z^2 = 4$. Giá trị lớn nhất đạt được tại $(x, y, z)$ nào?
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Đặt $a = (2, 3, 6)$ và $b = (x, y, z)$. Theo Cauchy–Schwarz: $\lvert S \rvert = \lvert a \cdot b \rvert \le \lVert a \rVert \lVert b \rVert = \sqrt{4 + 9 + 36}\cdot \sqrt{4} = 7 \cdot 2 = 14$. Dấu bằng $S = 14$ đạt được khi $b = c a$ với $c > 0$, tức $(x, y, z) = \frac{2}{7}(2, 3, 6) = \left(\frac{4}{7}, \frac{6}{7}, \frac{12}{7}\right)$.
+
+</details>
+
+**Tầng 4 (Chứng minh).** Chứng minh rằng trong không gian tích vô hướng, dấu bằng trong bất đẳng thức tam giác $\lVert u + v \rVert = \lVert u \rVert + \lVert v \rVert$ (với $u, v \ne 0$) xảy ra khi và chỉ khi $u = cv$ với một số thực $c > 0$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+Từ chứng minh Định lý 2, dấu bằng $\lVert u + v \rVert = \lVert u \rVert + \lVert v \rVert$ tương đương với $\langle u, v \rangle = \lVert u \rVert \lVert v \rVert$ (không có trị tuyệt đối). Theo Định lý 1, đẳng thức $\lvert \langle u, v \rangle \rvert = \lVert u \rVert \lVert v \rVert$ xảy ra khi và chỉ khi $u = cv$ với $c \in \mathbb{R}$. Thay $u = cv$ cho $\langle cv, v \rangle = c\lVert v \rVert^2$ và $\lVert cv \rVert \lVert v \rVert = \lvert c \rvert \lVert v \rVert^2$. Do đó $c = \lvert c \rvert$, và vì $u \ne 0$ nên $c > 0$.
+
+</details>
+
+**Tầng 5 (Thử thách / Mở rộng).** Cho hai ma trận $A, B \in \mathbb{R}^{m \times n}$ với tích vô hướng Frobenius $\langle A, B \rangle = \operatorname{tr}(A^T B)$. Hãy viết bất đẳng thức Cauchy–Schwarz cho cặp ma trận này, và chứng minh bất đẳng thức $\operatorname{tr}(A)^2 \le n \operatorname{tr}(A^T A)$ với mọi ma trận vuông $A$ cỡ $n \times n$. Khi nào dấu bằng xảy ra?
+
+**Luyện tập thêm.**
 
 **Bài tập 1.** Tính góc giữa $(1, 2, 2)$ và $(2, -1, 2)$, và giữa $(1, 1)$ và $(1, -1)$ theo tích vô hướng ở Ví dụ 2 Bài 07-01.
 
 <details>
 <summary>Đáp án</summary>
 
-$(1,2,2) \cdot (2,-1,2) = 2 - 2 + 4 = 4$, hai chuẩn đều bằng 3, nên $\cos\theta = 4/9$, $\theta \approx 63{,}6^\circ$. Với $M = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}$: $\langle (1,1), (1,-1) \rangle = 2 - 1 + 1 - 1 = 1$, $\lVert (1,1) \rVert = \sqrt{5}$, $\lVert (1,-1) \rVert^2 = 2 - 1 - 1 + 1 = 1$. Vậy $\cos\theta = 1/\sqrt{5}$, $\theta \approx 63{,}4^\circ$, không phải $90^\circ$ như với tích vô hướng thông thường.
+$(1,2,2) \cdot (2,-1,2) = 2 - 2 + 4 = 4$, hai chuẩn đều bằng $3$, nên $\cos\theta = 4/9$, $\theta \approx 63{,}6^\circ$. Với $M = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}$: $\langle (1,1), (1,-1) \rangle = 2 - 1 + 1 - 1 = 1$, $\lVert (1,1) \rVert = \sqrt{5}$, $\lVert (1,-1) \rVert^2 = 2 - 1 - 1 + 1 = 1$. Vậy $\cos\theta = 1/\sqrt{5}$, $\theta \approx 63{,}4^\circ$, không phải $90^\circ$ như với tích vô hướng thông thường.
 
 </details>
 
@@ -224,8 +274,8 @@ Ta có $\lVert u + v \rVert^2 = \langle u + v, u + v \rangle = \lVert u \rVert^2
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">
-- Cauchy–Schwarz: $\lvert \langle u, v \rangle \rvert \le \lVert u \rVert \lVert v \rVert$, dấu bằng khi $u$, $v$ cùng phương; chứng minh bằng $\lVert u - tv \rVert^2 \ge 0$.
+- Cauchy–Schwarz: $\lvert \langle u, v \rangle \rvert \le \lVert u \rVert \lVert v \rVert$, dấu bằng khi $u, v$ phụ thuộc tuyến tính; chứng minh bằng $\lVert u - tv \rVert^2 \ge 0$.
 - Hệ quả: bất đẳng thức tam giác $\lVert u + v \rVert \le \lVert u \rVert + \lVert v \rVert$.
-- Góc: $\cos\theta = \langle u, v \rangle / (\lVert u \rVert \lVert v \rVert)$; trực giao khi $\langle u, v \rangle = 0$; Pythagore đúng cho vectơ trực giao.
+- Góc: $\cos\theta = \langle u, v \rangle / (\lVert u \rVert \lVert v \rVert)$; trực giao khi $\langle u, v \rangle = 0$; Pythagore đúng khi và chỉ khi $u \perp v$.
 - Độ tương tự cosin so sánh hướng, bỏ qua độ dài.
 </div>

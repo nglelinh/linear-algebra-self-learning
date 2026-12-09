@@ -20,20 +20,42 @@ excerpt: "Aᵏ = PDᵏP⁻¹; công thức Binet cho dãy Fibonacci, hành vi d�
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
-Dãy Fibonacci $0, 1, 1, 2, 3, 5, 8, \dots$ thoả $F_{k+2} = F_{k+1} + F_k$. Tính $F_{100}$ bằng cách cộng lần lượt cần 99 phép cộng; còn có công thức nào trực tiếp không? Viết hai số liên tiếp thành một vectơ:
+Dãy Fibonacci $0, 1, 1, 2, 3, 5, 8, \dots$ thoả hệ thức truy hồi $F_{k+2} = F_{k+1} + F_k$. Muốn tính $F_{100}$ bằng cách cộng lần lượt ta cần 99 phép cộng nối tiếp. Liệu có công thức trực tiếp cho $F_k$ mà không cần tính 99 số hạng trước đó? Ta hãy xếp hai số liên tiếp thành một vectơ:
 
 $$
 \begin{bmatrix} F_{k+2} \\ F_{k+1} \end{bmatrix} = \begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix} \begin{bmatrix} F_{k+1} \\ F_k \end{bmatrix}, \quad\text{nên}\quad \begin{bmatrix} F_{k+1} \\ F_k \end{bmatrix} = \begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix}^k \begin{bmatrix} 1 \\ 0 \end{bmatrix}.
 $$
 
-Câu hỏi về dãy số thành câu hỏi về luỹ thừa ma trận. Và luỹ thừa của ma trận chéo hoá được thì dễ.
+**Câu hỏi:** Làm thế nào tính nhanh luỹ thừa bậc $k$ của một ma trận $A$, và vì sao trị riêng lại quyết định cả công thức tường minh lẫn xu hướng dài hạn khi $k \to \infty$?
 
-## Luỹ thừa qua chéo hoá
+Câu hỏi về dãy số đã biến thành câu hỏi về luỹ thừa ma trận $A^k$. Khi chéo hoá được $A = PDP^{-1}$, các cặp $P^{-1}P$ ở giữa triệt tiêu hàng loạt, biến phép nhân ma trận lặp lại thành luỹ thừa từng trị riêng riêng lẻ $\lambda_i^k$.
+
+## 2. Trực giác và Khám phá
+
+### Trị riêng trội chi phối tương lai
+
+Giả sử $\lvert\lambda_1\rvert > \lvert\lambda_2\rvert \ge \dots \ge \lvert\lambda_n\rvert$ ($\lambda_1$ gọi là *trị riêng trội*) và thành phần của $x_0$ theo $v_1$ khác $0$ ($c_1 \ne 0$). Khi đó
+
+$$
+A^kx_0 = \lambda_1^k\left[c_1v_1 + c_2\left(\tfrac{\lambda_2}{\lambda_1}\right)^kv_2 + \dots\right] \approx c_1\lambda_1^kv_1 \quad (k \text{ lớn}).
+$$
+
+Mọi vectơ ban đầu (với $c_1 \ne 0$) đều bị kéo quay dần về hướng $v_1$, và độ dài tăng (hoặc giảm) theo $\lvert\lambda_1\rvert^k$. Tốc độ hội tụ về hướng $v_1$ phụ thuộc vào tỷ số $\lvert\lambda_2/\lambda_1\rvert$.
+
+### Tương tác: Luỹ thừa ma trận hội tụ về vectơ riêng trội
+
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=power" title="Minh hoạ: luỹ thừa ma trận hội tụ về vectơ riêng trội" description="Bấm +1 nhiều lần: hướng của Aᵏx tiến về vectơ riêng có ∣λ∣ lớn nhất." height="660px" %}
+
+### Video ngắn: Lũy thừa ma trận và tỷ lệ vàng
+
+{% include reel.html src="fibonacci-power.mp4" caption="Dãy Fibonacci ghép thành vectơ (Fₖ₊₁; Fₖ) = Aᵏ (1; 0) với A = [1 1; 1 0]. Các điểm dồn về hướng riêng (φ; 1), nằm xen kẽ hai bên và ngày càng sát; tỷ số Fₖ₊₁/Fₖ → φ ≈ 1,618. Phương trình đặc trưng λ² − λ − 1 = 0; phép lặp luỹ thừa; công thức Binet Fₖ = (φᵏ − ψᵏ)/√5. Bản im lặng." %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1.** Nếu $A = PDP^{-1}$ với $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$ thì với mọi $k \ge 0$,
+**Định lý 1 (Luỹ thừa qua chéo hoá).** Nếu $A = PDP^{-1}$ với $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$ thì với mọi $k \ge 0$,
 
 $$
 A^k = PD^kP^{-1}, \qquad D^k = \operatorname{diag}(\lambda_1^k, \dots, \lambda_n^k).
@@ -46,45 +68,9 @@ Tương đương: nếu $x_0 = c_1v_1 + \dots + c_nv_n$ theo cơ sở vectơ ri�
 **Chứng minh.** $A^2 = PDP^{-1}PDP^{-1} = PD^2P^{-1}$, và quy nạp: các cặp $P^{-1}P$ ở giữa triệt tiêu. Dạng thứ hai: $Av_i = \lambda_iv_i$ nên $A^kv_i = \lambda_i^kv_i$, rồi dùng tính tuyến tính.
 </div>
 
-<div class="textbook-example" markdown="1">
-**Ví dụ 1.** Với $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix} = PDP^{-1}$ ở Bài 09-04:
-
-$$
-A^k = \begin{bmatrix} 1 & 1 \\ 1 & -2 \end{bmatrix}\begin{bmatrix} 5^k & 0 \\ 0 & 2^k \end{bmatrix}\frac{1}{3}\begin{bmatrix} 2 & 1 \\ 1 & -1 \end{bmatrix} = \frac{1}{3}\begin{bmatrix} 2 \cdot 5^k + 2^k & 5^k - 2^k \\ 2 \cdot 5^k - 2 \cdot 2^k & 5^k + 2 \cdot 2^k \end{bmatrix}.
-$$
-
-Kiểm tra với $k = 2$: $\tfrac{1}{3}\begin{bmatrix} 54 & 21 \\ 42 & 33 \end{bmatrix} = \begin{bmatrix} 18 & 7 \\ 14 & 11 \end{bmatrix} = A^2$.
+<div class="textbook-definition" markdown="1">
+**Định nghĩa 1 (Phép lặp luỹ thừa).** Ý tưởng trội hoá dẫn đến thuật toán tìm trị riêng trội $\lambda_1$ và vectơ riêng $v_1$ chỉ bằng phép nhân ma trận với vectơ: bắt đầu từ $x_0$ bất kỳ, lặp $x_{k+1} = Ax_k / \lVert Ax_k \rVert$. Khi hội tụ, $x_k \approx v_1$ (đã chuẩn hoá) và thương Rayleigh $x_k^TAx_k \approx \lambda_1$.
 </div>
-
-## Công thức Binet
-
-<div class="textbook-example" markdown="1">
-**Ví dụ 2 (Fibonacci).** Ma trận $F = \begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix}$ có $p(\lambda) = \lambda^2 - \lambda - 1$, trị riêng
-
-$$
-\varphi = \frac{1 + \sqrt{5}}{2} \approx 1{,}618, \qquad \psi = \frac{1 - \sqrt{5}}{2} \approx -0{,}618,
-$$
-
-với vectơ riêng $(\varphi, 1)$ và $(\psi, 1)$ (vì $F(\lambda, 1) = (\lambda + 1, \lambda) = \lambda(\lambda, 1)$ khi $\lambda^2 = \lambda + 1$). Viết $(1, 0) = \tfrac{1}{\sqrt{5}}\left[(\varphi, 1) - (\psi, 1)\right]$ (vì $\varphi - \psi = \sqrt{5}$). Theo Định lý 1,
-
-$$
-\begin{bmatrix} F_{k+1} \\ F_k \end{bmatrix} = \frac{1}{\sqrt{5}}\left[\varphi^k\begin{bmatrix} \varphi \\ 1 \end{bmatrix} - \psi^k\begin{bmatrix} \psi \\ 1 \end{bmatrix}\right], \quad\text{nên}\quad F_k = \frac{\varphi^k - \psi^k}{\sqrt{5}}.
-$$
-
-Vì $\lvert\psi\rvert < 1$, số hạng $\psi^k$ nhanh chóng không đáng kể: $F_k$ là số nguyên gần $\varphi^k/\sqrt{5}$ nhất, và $F_{k+1}/F_k \to \varphi$, tỷ lệ vàng.
-</div>
-
-## Hành vi dài hạn và trị riêng trội
-
-Giả sử $\lvert\lambda_1\rvert > \lvert\lambda_2\rvert \ge \dots \ge \lvert\lambda_n\rvert$ ($\lambda_1$ là *trị riêng trội*) và $c_1 \ne 0$. Khi đó
-
-$$
-A^kx_0 = \lambda_1^k\left[c_1v_1 + c_2\left(\tfrac{\lambda_2}{\lambda_1}\right)^kv_2 + \dots\right] \approx c_1\lambda_1^kv_1 \quad (k \text{ lớn}).
-$$
-
-Mọi vectơ ban đầu (với $c_1 \ne 0$) đều quay dần về hướng $v_1$, và độ dài tăng (hay giảm) theo $\lvert\lambda_1\rvert^k$. Tốc độ hội tụ về hướng $v_1$ phụ thuộc tỷ số $\lvert\lambda_2/\lambda_1\rvert$.
-
-**Phép lặp luỹ thừa.** Ý tưởng trên cho một thuật toán tìm trị riêng trội: bắt đầu từ $x_0$ bất kỳ, lặp $x_{k+1} = Ax_k / \lVert Ax_k \rVert$. Khi hội tụ, $x_k \approx v_1$ (đã chuẩn hoá) và $x_k^TAx_k \approx \lambda_1$.
 
 ```python
 import numpy as np
@@ -99,19 +85,100 @@ def power_iteration(A, steps=50):
 
 Với $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$, sáu bước từ $x_0 = e_1$ đã cho ước lượng $\lambda_1 \approx 5{,}003$; sai số giảm theo $(2/5)^k$.
 
-## Ứng dụng: phân bố dài hạn
+<div class="content-box insight-box textbook-block" markdown="1">
+**Tại sao phải chuẩn hoá ở mỗi bước?** Nếu không chia cho $\lVert Ax_k \rVert$ ở mỗi vòng lặp, khi $\lvert\lambda_1\rvert > 1$ các toạ độ sẽ tràn số (overflow), còn khi $\lvert\lambda_1\rvert < 1$ chúng sẽ tụt về $0$ (underflow) rất nhanh. Việc chuẩn hoá giữ $\lVert x_k \rVert = 1$ để chỉ theo dõi hướng hội tụ.
+</div>
 
-Mỗi năm, $10\%$ dân thành phố chuyển về nông thôn và $20\%$ dân nông thôn chuyển lên thành phố. Với $x_k = (\text{thành phố}, \text{nông thôn})$: $x_{k+1} = Mx_k$, $M = \begin{bmatrix} 0{,}9 & 0{,}2 \\ 0{,}1 & 0{,}8 \end{bmatrix}$. Trị riêng $1$ với vectơ riêng $(2, 1)$ và $0{,}7$ với vectơ riêng $(1, -1)$. Vì $0{,}7^k \to 0$, mọi phân bố ban đầu đều tiến về tỷ lệ $2 : 1$: dài hạn, hai phần ba dân số sống ở thành phố, bất kể ban đầu thế nào. Đây là ví dụ về xích Markov (Chương 13).
+## 4. Ví dụ minh họa và Tính toán
 
-## Minh hoạ
+<div class="textbook-example" markdown="1">
+**Ví dụ 1 (Tính $A^k$ tường minh).** Với $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix} = PDP^{-1}$ ở Bài 09-04:
 
-{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=power" title="Minh hoạ: luỹ thừa ma trận hội tụ về vectơ riêng trội" description="Bấm +1 nhiều lần: hướng của Aᵏx tiến về vectơ riêng có ∣λ∣ lớn nhất." height="660px" %}
+$$
+A^k = \begin{bmatrix} 1 & 1 \\ 1 & -2 \end{bmatrix}\begin{bmatrix} 5^k & 0 \\ 0 & 2^k \end{bmatrix}\frac{1}{3}\begin{bmatrix} 2 & 1 \\ 1 & -1 \end{bmatrix} = \frac{1}{3}\begin{bmatrix} 2 \cdot 5^k + 2^k & 5^k - 2^k \\ 2 \cdot 5^k - 2 \cdot 2^k & 5^k + 2 \cdot 2^k \end{bmatrix}.
+$$
 
-### Video ngắn: Lũy thừa ma trận và tỷ lệ vàng
+Kiểm tra với $k = 2$: $\tfrac{1}{3}\begin{bmatrix} 54 & 21 \\ 42 & 33 \end{bmatrix} = \begin{bmatrix} 18 & 7 \\ 14 & 11 \end{bmatrix} = A^2$.
+</div>
 
-{% include reel.html src="fibonacci-power.mp4" caption="Dãy Fibonacci ghép thành vectơ (Fₖ₊₁; Fₖ) = Aᵏ (1; 0) với A = [1 1; 1 0]. Các điểm dồn về hướng riêng (φ; 1), nằm xen kẽ hai bên và ngày càng sát; tỷ số Fₖ₊₁/Fₖ → φ ≈ 1,618. Phương trình đặc trưng λ² − λ − 1 = 0; phép lặp luỹ thừa; công thức Binet Fₖ = (φᵏ − ψᵏ)/√5. Bản im lặng." %}
+<div class="textbook-example" markdown="1">
+**Ví dụ 2 (Công thức Binet cho dãy Fibonacci).** Ma trận $F = \begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix}$ có $p(\lambda) = \lambda^2 - \lambda - 1$, trị riêng
 
-## Bài tập
+$$
+\varphi = \frac{1 + \sqrt{5}}{2} \approx 1{,}618, \qquad \psi = \frac{1 - \sqrt{5}}{2} \approx -0{,}618,
+$$
+
+với vectơ riêng $(\varphi, 1)$ và $(\psi, 1)$ (vì $F(\lambda, 1) = (\lambda + 1, \lambda) = \lambda(\lambda, 1)$ khi $\lambda^2 = \lambda + 1$). Viết $(1, 0) = \tfrac{1}{\sqrt{5}}\left[(\varphi, 1) - (\psi, 1)\right]$ (vì $\varphi - \psi = \sqrt{5}$). Theo Định lý 1,
+
+$$
+\begin{bmatrix} F_{k+1} \\ F_k \end{bmatrix} = \frac{1}{\sqrt{5}}\left[\varphi^k\begin{bmatrix} \varphi \\ 1 \end{bmatrix} - \psi^k\begin{bmatrix} \psi \\ 1 \end{bmatrix}\right], \quad\text{nên}\quad F_k = \frac{\varphi^k - \psi^k}{\sqrt{5}}.
+$$
+
+Vì $\lvert\psi\rvert < 1$, số hạng $\psi^k$ nhanh chóng không đáng kể: $F_k$ là số nguyên gần $\varphi^k/\sqrt{5}$ nhất, và $F_{k+1}/F_k \to \varphi$, tỷ lệ vàng.
+</div>
+
+## 5. Ứng dụng
+
+**Phân bố dân cư dài hạn (Xích Markov).** Mỗi năm, $10\%$ dân thành phố chuyển về nông thôn và $20\%$ dân nông thôn chuyển lên thành phố. Với $x_k = (\text{thành phố}, \text{nông thôn})$: $x_{k+1} = Mx_k$, $M = \begin{bmatrix} 0{,}9 & 0{,}2 \\ 0{,}1 & 0{,}8 \end{bmatrix}$. Trị riêng $1$ với vectơ riêng $(2, 1)$ và $0{,}7$ với vectơ riêng $(1, -1)$. Vì $0{,}7^k \to 0$, mọi phân bố ban đầu đều tiến về tỷ lệ $2 : 1$: dài hạn, hai phần ba dân số sống ở thành phố, bất kể ban đầu thế nào. Đây là ví dụ kinh điển của xích Markov (Chương 13).
+
+## 6. Bài tập và mở rộng
+
+### Bậc 1: Tính toán cơ bản
+
+1. Tính $A^k$ với $A = \begin{bmatrix} 3 & 0 \\ 4 & 1 \end{bmatrix}$ bằng cách chéo hoá.
+2. Viết dãy truy hồi $u_0 = 1$, $u_1 = 4$, $u_{k+2} = 4u_{k+1} - 3u_k$ dưới dạng ma trận và tìm công thức tường minh cho $u_k$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 1)</summary>
+
+1. Trị riêng $3$ (vectơ riêng $(1, 2)$) và $1$ (vectơ riêng $(0, 1)$). Với $P = \begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix}$, $P^{-1} = \begin{bmatrix} 1 & 0 \\ -2 & 1 \end{bmatrix}$, ta được
+   $$A^k = P\begin{bmatrix} 3^k & 0 \\ 0 & 1 \end{bmatrix}P^{-1} = \begin{bmatrix} 3^k & 0 \\ 2(3^k - 1) & 1 \end{bmatrix}.$$
+2. Ma trận chuyển $A = \begin{bmatrix} 4 & -3 \\ 1 & 0 \end{bmatrix}$ có $p_A(\lambda) = \lambda^2 - 4\lambda + 3 = (\lambda - 3)(\lambda - 1)$, nên $u_k = \alpha 3^k + \beta$. Từ $u_0 = \alpha + \beta = 1$ và $u_1 = 3\alpha + \beta = 4$ suy ra $\alpha = 3/2, \beta = -1/2$, tức $u_k = \frac{3^{k+1} - 1}{2}$.
+
+</details>
+
+### Bậc 2: Hiểu khái niệm
+
+3. Khi thực hiện phép lặp luỹ thừa trên ma trận $A$ có trị riêng $\lambda_1 = -6, \lambda_2 = 3, \lambda_3 = 1$, dãy vectơ $x_k = A^k x_0 / \lVert A^k x_0 \rVert$ có hội tụ không, hay đổi dấu qua lại ở mỗi bước? Thương Rayleigh $x_k^T A x_k$ có hội tụ về $-6$ không?
+4. Trong bài toán phân bố dân cư $x_{k+1} = Mx_k$, tại sao tổng số dân $x_{k,1} + x_{k,2}$ không đổi qua mọi bước $k$, và điều đó liên quan gì đến trị riêng $\lambda = 1$?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 2)</summary>
+
+3. Hướng của $A^k x_0$ tiến về đường thẳng sinh bởi $v_1$, nhưng vì $\lambda_1 = -6 < 0$ nên $x_k$ **đảo dấu qua lại** ($v_1 \leftrightarrow -v_1$) ở mỗi bước. Tuy nhiên thương Rayleigh $x_k^T A x_k = (-x_k)^T A (-x_k)$ không đổi dấu khi đổi dấu $x_k$, nên nó vẫn hội tụ về $\lambda_1 = -6$!
+4. Tổng số dân là $(1, 1) \cdot x_{k+1} = \mathbf{1}^T M x_k$. Vì tổng mỗi cột của $M$ bằng $1$ ($\mathbf{1}^T M = \mathbf{1}^T$, tức $M^T \mathbf{1} = \mathbf{1}$), nên $\mathbf{1}^T M x_k = \mathbf{1}^T x_k$. Do $M^T$ có trị riêng $1$, nên $M$ cũng có trị riêng $1$ (trạng thái dừng).
+
+</details>
+
+### Bậc 3: Phân tích và Chứng minh
+
+5. Chứng minh rằng nếu $A = PDP^{-1}$ là ma trận đối xứng hoặc bất kỳ ma trận chéo hoá được nào thoả $\lvert \lambda_i \rvert < 1$ với mọi $i$, thì $\lim_{k \to \infty} A^k x_0 = 0$ với mọi $x_0 \in \mathbb{R}^n$.
+6. Cho $A$ có hai trị riêng thực $\lambda_1, \lambda_2$ với $\lvert \lambda_1 \rvert > \lvert \lambda_2 \rvert$. Nếu $A$ khả nghịch, phép lặp luỹ thừa áp dụng cho $A^{-1}$ sẽ hội tụ về trị riêng nào của $A$? Giải thích ý nghĩa (đây là nền tảng của *phép lặp nghịch đảo*).
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 3)</summary>
+
+5. Viết $x_0 = \sum_{i=1}^n c_i v_i$ theo cơ sở vectơ riêng. Khi đó $A^k x_0 = \sum_{i=1}^n c_i \lambda_i^k v_i$. Vì $\lvert\lambda_i\rvert < 1 \implies \lim_{k\to\infty} \lambda_i^k = 0$ với từng $i$, suy ra $\lim_{k\to\infty} A^k x_0 = 0$.
+6. Các trị riêng của $A^{-1}$ là $\lambda_1^{-1}$ và $\lambda_2^{-1}$ (với cùng vectơ riêng). Vì $\lvert\lambda_1\rvert > \lvert\lambda_2\rvert \implies \lvert\lambda_2^{-1}\rvert > \lvert\lambda_1^{-1}\rvert$, nên phép lặp luỹ thừa trên $A^{-1}$ sẽ hội tụ về $\lambda_2^{-1}$, tức tìm ra trị riêng **nhỏ nhất** theo trị tuyệt đối của $A$.
+
+</details>
+
+### Bậc 4: So sánh và Tư duy phản biện
+
+7. Hai ma trận $A$ và $B$ có cùng trị riêng trội $\lambda_1 = 10$. Trị riêng thứ hai của $A$ là $\lambda_2 = 9{,}9$, còn của $B$ là $\lambda_2 = 2$. Nếu dùng phép lặp luỹ thừa để tìm $\lambda_1$, ma trận nào hội tụ nhanh hơn hẳn, và khi tính $A^{100} x_0$ ta cần cẩn thận điều gì hơn?
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 4)</summary>
+
+Ma trận $B$ hội tụ nhanh hơn hẳn: tỷ số hội tụ của $B$ là $\lvert 2/10 \rvert = 0{,}2$ (sau 10 bước sai số giảm $0{,}2^{10} \approx 10^{-7}$), trong khi của $A$ là $\lvert 9{,}9/10 \rvert = 0{,}99$ (sau 100 bước $0{,}99^{100} \approx 0{,}366$, hướng $v_2$ vẫn còn rất đáng kể!). Do đó với $A$, ngay cả khi $k = 100$, thành phần theo $v_2$ chưa tắt hẳn và phép lặp luỹ thừa đơn giản hội tụ rất chậm.
+
+</details>
+
+### Bậc 5: Khám phá mở rộng
+
+8. Xét dãy *Tribonacci* định nghĩa bởi $T_0 = 0, T_1 = 0, T_2 = 1$ và $T_{k+3} = T_{k+2} + T_{k+1} + T_k$. Hãy viết dãy này dưới dạng $x_{k+1} = A x_k$ với một ma trận $A$ cỡ $3 \times 3$, lập đa thức đặc trưng của $A$, và dự đoán giới hạn tỷ số $\lim_{k\to\infty} T_{k+1}/T_k$ (hằng số Tribonacci).
+
+**Luyện tập thêm.**
 
 **Bài tập 1.** Tính $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}^k$.
 

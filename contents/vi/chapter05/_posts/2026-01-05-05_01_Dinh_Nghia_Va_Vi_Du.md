@@ -14,28 +14,47 @@ excerpt: "Tám tiên đề của không gian vectơ, kiểm tra trên ℝⁿ, ma
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- phát biểu định nghĩa không gian vectơ với tám tiên đề;
+- phát biểu định nghĩa không gian vectơ với tám tiên đề và hai điều kiện đóng;
 - kiểm tra các tiên đề trên những ví dụ quen thuộc: $\mathbb{R}^n$, ma trận, đa thức, hàm số;
-- chỉ ra tiên đề bị vi phạm trong một phản ví dụ;
-- chứng minh các hệ quả đơn giản như $0 \cdot v = 0$ và $(-1)v = -v$.
+- chỉ ra điều kiện đóng hoặc tiên đề bị vi phạm trong một phản ví dụ;
+- chứng minh các hệ quả đầu tiên từ tiên đề như tính duy nhất của $0$, $0 \cdot v = 0$ và $(-1)v = -v$.
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
-Ở Chương 1, vectơ là bộ số $(x_1, \dots, x_n)$. Nhưng hãy xem hai đa thức $p(x) = 1 + 2x$ và $q(x) = 3 - x + x^2$. Ta cộng được: $p + q = 4 + x + x^2$. Ta nhân được với số: $2p = 2 + 4x$. Và các quy tắc tính toán y hệt như với vectơ trong $\mathbb{R}^3$: thực ra, ghi hệ số của $1, x, x^2$ thì $p \leftrightarrow (1, 2, 0)$, $q \leftrightarrow (3, -1, 1)$, và phép cộng đa thức chính là cộng từng thành phần.
+Ở Chương 1, vectơ là bộ số $(x_1, \dots, x_n) \in \mathbb{R}^n$. Nhưng hãy xét hai đa thức bậc hai
 
-Mọi điều ta đã học về tổ hợp tuyến tính, độc lập, span chỉ dùng hai phép toán này và vài quy tắc của chúng. Vậy nên ta tách các quy tắc ra thành định nghĩa, và áp dụng được cho đa thức, ma trận, hàm số, tín hiệu, ảnh số.
+$$
+p(x) = 1 + 2x, \qquad q(x) = 3 - x + x^2,
+$$
 
-## Định nghĩa
+hoặc hai bức ảnh xám kích thước $480 \times 640$ biểu diễn bởi hai ma trận $A, B \in M_{480 \times 640}$. Ta vẫn cộng được hai đa thức ($p + q = 4 + x + x^2$) và nhân một đa thức với số thực ($2p = 2 + 4x$); tương tự, ta cộng và nhân số được với ma trận, âm thanh số hay hàm số liên tục.
+
+**Câu hỏi:** Những quy tắc tối thiểu nào trên phép cộng và phép nhân với số đủ để toàn bộ bộ máy của đại số tuyến tính — từ tổ hợp tuyến tính, độc lập tuyến tính đến cơ sở và số chiều — hoạt động y hệt nhau cho mọi đối tượng từ $\mathbb{R}^n$ đến đa thức, ma trận và hàm số?
+
+## 2. Trực giác và Khám phá
+
+Nếu ghi các hệ số của $1, x, x^2$ theo thứ tự, thì $p(x) = 1 + 2x + 0x^2$ tương ứng với $(1, 2, 0)$ và $q(x) = 3 - x + x^2$ tương ứng với $(3, -1, 1)$. Khi đó:
+
+- Cộng hai đa thức $p + q$ chính là cộng từng thành phần: $(1, 2, 0) + (3, -1, 1) = (4, 1, 1)$.
+- Nhân $p$ với $2$ chính là nhân từng thành phần với $2$: $2(1, 2, 0) = (2, 4, 0)$.
+
+Nhìn sâu hơn, mọi lập luận ở các chương trước về tổ hợp tuyến tính, không gian sinh ($\operatorname{span}$) hay độc lập tuyến tính đều không cần biết "vectơ" trông như mũi tên hay bảng số ra sao; chúng chỉ dùng hai phép toán $u + v$ và $cv$ cùng tám quy tắc đại số quen thuộc của số thực. Vì vậy, thay vì chứng minh lại từng định lý cho $\mathbb{R}^n$, rồi cho ma trận, rồi cho đa thức, rồi cho hàm số, ta rút gọn tám quy tắc đó thành một định nghĩa duy nhất: *không gian vectơ*.
+
+### Minh hoạ tương tác
+
+{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=add" title="Minh hoạ: hai phép toán của không gian vectơ ℝ²" description="Phép cộng và phép nhân với số luôn cho kết quả nằm lại trong ℝ²; thử các thẻ u + v và k·u." height="620px" %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Không gian vectơ).** Một *không gian vectơ* (trên $\mathbb{R}$) là một tập $V$ cùng hai phép toán: phép cộng $u + v \in V$ và phép nhân với số $c\,v \in V$ (với $u, v \in V$, $c \in \mathbb{R}$), thoả mãn tám tiên đề sau với mọi $u, v, w \in V$ và mọi $a, b \in \mathbb{R}$:
+**Định nghĩa 1 (Không gian vectơ).** Một *không gian vectơ* (trên $\mathbb{R}$) là một tập khác rỗng $V$ cùng hai phép toán: phép cộng $u + v \in V$ và phép nhân với số $c\,v \in V$ (với $u, v \in V$, $c \in \mathbb{R}$), thoả mãn tám tiên đề sau với mọi $u, v, w \in V$ và mọi $a, b \in \mathbb{R}$:
 
-1. $u + v = v + u$;
-2. $(u + v) + w = u + (v + w)$;
-3. có phần tử $0 \in V$ với $v + 0 = v$;
-4. với mỗi $v$ có $-v \in V$ với $v + (-v) = 0$;
+1. $u + v = v + u$ (giao hoán);
+2. $(u + v) + w = u + (v + w)$ (kết hợp);
+3. có phần tử $0 \in V$ với $v + 0 = v$ (vectơ không);
+4. với mỗi $v \in V$ có $-v \in V$ với $v + (-v) = 0$ (phần tử đối);
 5. $1 \cdot v = v$;
 6. $a(bv) = (ab)v$;
 7. $a(u + v) = au + av$;
@@ -44,69 +63,120 @@ Mọi điều ta đã học về tổ hợp tuyến tính, độc lập, span ch
 Các phần tử của $V$ gọi là *vectơ*.
 </div>
 
-Điều kiện "$u + v \in V$ và $cv \in V$" gọi là tính *đóng*: cộng hay nhân số không đưa ta ra khỏi $V$. Đây thường là chỗ cần kiểm tra nhất.
+Điều kiện "$u + v \in V$ và $cv \in V$" gọi là *tính đóng*: cộng hai phần tử trong $V$ hay nhân với một số thực không đưa ta ra khỏi $V$. Khi kiểm tra một tập có là không gian vectơ hay không, tính đóng và sự tồn tại của vectơ $0$ thường là chỗ dễ sai nhất.
 
-## Các ví dụ
+<div class="textbook-theorem" markdown="1">
+**Định lý 1 (Các hệ quả đầu tiên).** Trong mọi không gian vectơ $V$:
+
+1. vectơ $0$ là duy nhất, và mỗi $v \in V$ có đúng một phần tử đối;
+2. $0 \cdot v = 0$ với mọi $v \in V$;
+3. $c \cdot 0 = 0$ với mọi $c \in \mathbb{R}$;
+4. $(-1) v = -v$ với mọi $v \in V$.
+</div>
+
+<div class="textbook-proof" markdown="1">
+**Chứng minh.** (1) Nếu $0$ và $0'$ đều là vectơ không thì $0 = 0 + 0' = 0'$ (dùng tiên đề 3 và 1). Nếu $w$ và $w'$ đều là đối của $v$ thì
+
+$$
+w = w + 0 = w + (v + w') = (w + v) + w' = 0 + w' = w'.
+$$
+
+(2) Theo tiên đề 8, $0 \cdot v = (0 + 0) v = 0 \cdot v + 0 \cdot v$. Cộng hai vế với $-(0 \cdot v)$ và dùng tiên đề 2, 3, 4 được $0 = 0 \cdot v$.
+
+(3) Tương tự, $c \cdot 0 = c(0 + 0) = c \cdot 0 + c \cdot 0$ theo tiên đề 7; cộng hai vế với $-(c \cdot 0)$ cho $0 = c \cdot 0$.
+
+(4) Ta có $v + (-1)v = 1 \cdot v + (-1) v = (1 - 1) v = 0 \cdot v = 0$, nên $(-1)v$ là một phần tử đối của $v$, và theo (1) nó chính là $-v$.
+</div>
+
+Các hệ quả này trông hiển nhiên với $\mathbb{R}^n$, nhưng với những không gian có phép toán phi chuẩn, chúng mang thông tin thực sự: chẳng hạn ở Ví dụ 3 bên dưới, $0 \odot x = x^0 = 1$ đúng là "vectơ không" của $V$.
+
+## 4. Ví dụ minh họa và Tính toán
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 1 (bốn không gian quen thuộc).**
+**Ví dụ 1 (Bốn không gian quen thuộc).**
 
-- $\mathbb{R}^n$ với phép cộng và nhân số theo từng thành phần. Tám tiên đề suy ra từ tính chất của số thực (Bài 1.1).
-- $M_{m \times n}$, tập các ma trận cỡ $m \times n$, với phép cộng ma trận và nhân số (Bài 3.1). Vectơ 0 là ma trận 0.
-- $P_n$, tập các đa thức bậc không quá $n$. Tổng hai đa thức bậc $\le n$ vẫn có bậc $\le n$, nên phép cộng đóng.
-- $F(\mathbb{R})$, tập mọi hàm $f : \mathbb{R} \to \mathbb{R}$, với $(f + g)(x) = f(x) + g(x)$ và $(cf)(x) = c f(x)$. Vectơ 0 là hàm hằng 0. Mỗi tiên đề kiểm tra tại từng điểm $x$, nên lại quy về số thực.
+- $\mathbb{R}^n$ với phép cộng và nhân số theo từng thành phần. Tám tiên đề suy ra trực tiếp từ tính chất của số thực (Bài 1.1).
+- $M_{m \times n}$, tập các ma trận cỡ $m \times n$, với phép cộng ma trận và nhân số (Bài 3.1). Vectơ $0$ là ma trận không $O_{m \times n}$.
+- $P_n$, tập các đa thức bậc không quá $n$ (kèm đa thức $0$). Tổng hai đa thức bậc $\le n$ vẫn có bậc $\le n$, và nhân số không làm tăng bậc, nên hai phép toán đóng.
+- $F(\mathbb{R})$, tập mọi hàm $f : \mathbb{R} \to \mathbb{R}$, với $(f + g)(x) = f(x) + g(x)$ và $(cf)(x) = c f(x)$. Vectơ $0$ là hàm hằng $0$. Mỗi tiên đề kiểm tra tại từng điểm $x$, nên quy về số thực.
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2 (phản ví dụ).**
+**Ví dụ 2 (Các phản ví dụ).**
 
-- Tập đa thức có bậc *đúng bằng* 2 không phải không gian vectơ: $(x^2 + 1) + (-x^2) = 1$ có bậc 0. Phép cộng không đóng, và tập cũng không chứa đa thức 0.
-- Nửa mặt phẳng $H = \{(x, y) : x \ge 0\}$ đóng với phép cộng nhưng không đóng với nhân số: $(-1)(1, 0) = (-1, 0) \notin H$. Tiên đề 4 bị vi phạm: $(1, 0)$ không có phần tử đối trong $H$.
-- Đường thẳng $x + y = 1$ không chứa $(0, 0)$, nên không có vectơ 0 (với phép toán thông thường).
+- Tập đa thức có bậc *đúng bằng* $2$ không phải không gian vectơ: $(x^2 + 1) + (-x^2) = 1$ có bậc $0$. Phép cộng không đóng, và tập cũng không chứa đa thức $0$.
+- Nửa mặt phẳng $H = \{(x, y) : x \ge 0\}$ đóng với phép cộng nhưng không đóng với nhân số: $(-1)(1, 0) = (-1, 0) \notin H$. Tiên đề 4 cũng bị vi phạm vì $(1, 0)$ không có phần tử đối trong $H$.
+- Đường thẳng $x + y = 1$ trong $\mathbb{R}^2$ không chứa $(0, 0)$, nên vi phạm tiên đề 3 (với phép toán thông thường).
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 3 (phép toán lạ nhưng vẫn đúng).** Lấy $V = \{x \in \mathbb{R} : x > 0\}$ với "phép cộng" $x \oplus y = xy$ và "nhân số" $c \odot x = x^c$. Kiểm tra vài tiên đề:
+**Ví dụ 3 (Phép toán lạ nhưng vẫn tạo thành không gian vectơ).** Lấy $V = \{x \in \mathbb{R} : x > 0\}$ với "phép cộng" $x \oplus y = xy$ và "nhân số" $c \odot x = x^c$. Kiểm tra các điều kiện chính:
 
-- Vectơ 0 là số $1$: $x \oplus 1 = x$.
-- Phần tử đối của $x$ là $1/x$: $x \oplus (1/x) = 1$.
+- Tính đóng: với $x, y > 0$ và $c \in \mathbb{R}$, cả $xy > 0$ và $x^c > 0$ đều thuộc $V$.
+- Vectơ không là số $1$: $x \oplus 1 = x \cdot 1 = x$.
+- Phần tử đối của $x$ là $1/x$: $x \oplus (1/x) = x \cdot (1/x) = 1$.
 - Tiên đề 8: $(a + b) \odot x = x^{a+b} = x^a x^b = (a \odot x) \oplus (b \odot x)$.
 
 Cả tám tiên đề đều đúng, nên $V$ là một không gian vectơ. Lý do sâu xa: hàm $\ln$ biến $\oplus$ thành phép cộng thường và $\odot$ thành phép nhân thường, nên $V$ "giống hệt" $\mathbb{R}$ (Chương 6 gọi là đẳng cấu).
 </div>
 
-## Hệ quả đầu tiên
+## 5. Ứng dụng
 
-<div class="textbook-theorem" markdown="1">
-**Định lý 1.** Trong mọi không gian vectơ $V$:
+Trong xử lý tín hiệu và thị giác máy tính, không gian vectơ cho phép dùng chung một ngôn ngữ toán học cho dữ liệu rất khác nhau:
 
-1. vectơ 0 là duy nhất, và mỗi $v$ có đúng một phần tử đối;
-2. $0 \cdot v = 0$ với mọi $v$;
-3. $c \cdot 0 = 0$ với mọi $c$;
-4. $(-1) v = -v$.
-</div>
+- **Âm thanh số:** Một đoạn âm thanh dài 1 giây lấy mẫu 44 100 lần là một vectơ trong $\mathbb{R}^{44100}$. Trộn hai bản nhạc là cộng hai vectơ, còn chỉnh âm lượng là nhân với một hằng số.
+- **Ảnh số:** Một ảnh xám $640 \times 480$ là một phần tử của $M_{480 \times 640}$. Hiệu ứng chuyển cảnh mờ dần (cross-fade) giữa hai ảnh $A$ và $B$ là tổ hợp tuyến tính $(1 - t) A + t B$ với $t$ chạy từ $0$ tới $1$. Vì $M_{480 \times 640}$ là không gian vectơ, mọi công cụ của các chương sau như cơ sở, phép chiếu và phân rã đều áp dụng được ngay — ví dụ nén ảnh bằng SVD ở Chương 11.
 
-<div class="textbook-proof" markdown="1">
-**Chứng minh.** (1) Nếu $0$ và $0'$ đều là vectơ không thì $0 = 0 + 0' = 0'$. Nếu $w$ và $w'$ đều là đối của $v$ thì $w = w + (v + w') = (w + v) + w' = w'$.
+## 6. Bài tập và mở rộng
 
-(2) Theo tiên đề 8, $0 \cdot v = (0 + 0) v = 0 \cdot v + 0 \cdot v$. Cộng hai vế với $-(0 \cdot v)$ được $0 = 0 \cdot v$.
+### Hệ thống bài tập 5 tầng
 
-(3) Tương tự, $c \cdot 0 = c(0 + 0) = c \cdot 0 + c \cdot 0$ theo tiên đề 7.
+**Tầng 1 — Nhận diện & Kiểm tra nhanh.** Tập $W = \{(x, y) \in \mathbb{R}^2 : y = x^2\}$ với phép cộng và nhân số thông thường trên $\mathbb{R}^2$ có phải là không gian vectơ không? Nếu không, hãy chỉ ra một điều kiện bị vi phạm.
 
-(4) $v + (-1)v = 1 \cdot v + (-1) v = (1 - 1) v = 0 \cdot v = 0$, nên $(-1)v$ là đối của $v$, và theo (1) nó chính là $-v$.
-</div>
+<details markdown="1">
+<summary>Đáp án</summary>
 
-Các hệ quả này trông hiển nhiên, nhưng ở Ví dụ 3 chúng có nội dung: $0 \odot x = x^0 = 1$ đúng là "vectơ không" của $V$.
+Không. Tập $W$ không đóng với phép cộng: $(1, 1) \in W$ và $(-1, 1) \in W$, nhưng $(1, 1) + (-1, 1) = (0, 2) \notin W$ (vì $2 \ne 0^2$). Ngoài ra, $2(1, 1) = (2, 2) \notin W$.
 
-## Ứng dụng: tín hiệu và ảnh số là vectơ
+</details>
 
-Một đoạn âm thanh 1 giây lấy mẫu 44 100 lần là một vectơ trong $\mathbb{R}^{44100}$. Trộn hai bản nhạc là cộng hai vectơ, chỉnh âm lượng là nhân với số. Một ảnh xám $640 \times 480$ là một phần tử của $M_{480 \times 640}$; làm mờ dần giữa hai ảnh (cross-fade) là tổ hợp $(1 - t) A + t B$ với $t$ chạy từ 0 tới 1. Vì đây là các không gian vectơ, mọi công cụ của các chương sau (cơ sở, chiếu, phân rã) dùng được ngay, ví dụ nén ảnh bằng SVD ở Chương 11.
+**Tầng 2 — Tính toán & Kỹ thuật cơ bản.** Trong không gian đa thức $P_2$, cho $p(x) = 2 - x + 3x^2$ và $q(x) = -1 + 4x - x^2$. Tính $3p - 2q$ và tìm đa thức $r(x) \in P_2$ sao cho $p(x) + 2r(x) = q(x)$.
 
-## Minh hoạ
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
 
-{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=add" title="Minh hoạ: hai phép toán của không gian vectơ ℝ²" description="Phép cộng và phép nhân với số luôn cho kết quả nằm lại trong ℝ²; thử các thẻ u + v và k·u." height="620px" %}
+- $3p(x) - 2q(x) = (6 - 3x + 9x^2) - (-2 + 8x - 2x^2) = 8 - 11x + 11x^2$.
+- $r(x) = \tfrac{1}{2}(q(x) - p(x)) = \tfrac{1}{2}(-3 + 5x - 4x^2) = -\tfrac{3}{2} + \tfrac{5}{2}x - 2x^2$.
 
-## Bài tập
+</details>
+
+**Tầng 3 — Phân tích & Liên kết khái niệm.** Trong Ví dụ 3, với $V = (0, +\infty)$, $x \oplus y = xy$ và $c \odot x = x^c$, hãy giải phương trình vectơ $(2 \odot x) \oplus 3 = 12$ trong $V$, rồi đối chiếu với việc lấy $\ln$ hai vế.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Theo định nghĩa phép toán trong $V$, $(2 \odot x) \oplus 3 = 3x^2 = 12 \implies x^2 = 4 \implies x = 2$ (vì $x > 0$). Khi lấy $\ln$ hai vế, phương trình trở thành $2\ln x + \ln 3 = \ln 12$, cho $\ln x = \tfrac{1}{2}\ln 4 = \ln 2$, tương ứng với phép giải phương trình tuyến tính $2u + b = c$ trong $\mathbb{R}$.
+
+</details>
+
+**Tầng 4 — Chứng minh & Lập luận chặt chẽ.** Chứng minh luật giản ước cho phép cộng trong mọi không gian vectơ $V$: nếu $u + w = v + w$ thì $u = v$. Ghi rõ từng tiên đề được sử dụng.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý</summary>
+
+Theo tiên đề 4, tồn tại $-w \in V$ sao cho $w + (-w) = 0$. Cộng $-w$ vào bên phải hai vế của $u + w = v + w$:
+$$
+(u + w) + (-w) = (v + w) + (-w).
+$$
+Dùng tiên đề 2 (kết hợp): $u + (w + (-w)) = v + (w + (-w))$, tức $u + 0 = v + 0$. Cuối cùng dùng tiên đề 3 (vectơ không) suy ra $u = v$.
+
+</details>
+
+**Tầng 5 — Khám phá & Mở rộng (Tự nghiên cứu).** Hãy thiết kế một phép cộng $\oplus$ và phép nhân $\odot$ trên tập $V = (-1, 1)$ biến $V$ thành một không gian vectơ trên $\mathbb{R}$ bằng cách dùng song ánh $\tanh : \mathbb{R} \to (-1, 1)$ (tức truyền phép toán từ $\mathbb{R}$ sang $(-1, 1)$). Viết công thức tường minh của $x \oplus y$ (gợi ý: công thức cộng hàm $\tanh$) và xác định "vectơ không" của không gian mới này.
+
+---
+
+**Luyện tập thêm.**
 
 **Bài tập 1 (cơ bản).** Tập nào sau đây là không gian vectơ với phép toán thông thường? (a) $\{(x, y, z) : z = 0\}$; (b) $\{(x, y) : xy \ge 0\}$; (c) tập các ma trận $2 \times 2$ có vết bằng 0.
 
@@ -210,7 +280,7 @@ Xét tập $\{cv : c \in \mathbb{R}\} \subseteq V$. Nếu $c_1 v = c_2 v$ với 
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">
-- Không gian vectơ là tập có phép cộng và nhân số, đóng, và thoả tám tiên đề.
-- Ví dụ: $\mathbb{R}^n$, $M_{m \times n}$, $P_n$, $F(\mathbb{R})$; phản ví dụ thường vi phạm tính đóng hoặc thiếu vectơ 0.
-- Từ tiên đề suy ra: vectơ 0 và phần tử đối là duy nhất, $0 \cdot v = 0$, $(-1)v = -v$.
+- Không gian vectơ là tập khác rỗng có phép cộng và phép nhân với số thực, đóng với cả hai phép toán và thoả mãn tám tiên đề.
+- Các ví dụ chuẩn gồm $\mathbb{R}^n$, $M_{m \times n}$, $P_n$ và $F(\mathbb{R})$; phản ví dụ thường vi phạm tính đóng hoặc không chứa vectơ $0$.
+- Từ tám tiên đề suy ra tính duy nhất của $0$ và $-v$, cùng các đẳng thức $0 \cdot v = 0$, $c \cdot 0 = 0$ và $(-1)v = -v$.
 </div>

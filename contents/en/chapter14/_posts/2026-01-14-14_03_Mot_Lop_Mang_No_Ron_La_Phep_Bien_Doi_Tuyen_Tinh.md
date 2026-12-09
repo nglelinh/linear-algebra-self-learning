@@ -21,14 +21,28 @@ excerpt: "A network layer is y = σ(Wx + b): an affine map followed by an activa
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
-The XOR problem: the four points $(0, 0)$ and $(1, 1)$ have label $0$, while $(1, 0)$ and $(0, 1)$ have label $1$. No straight line separates the two groups, so every linear model $w^Tx + c$ (with a threshold) fails. We will see that a network with just two hidden neurons solves it, and that the tiny "nonlinear" ingredient is essential: without it, stacking any number of layers is useless.
+The XOR problem: the four points $(0, 0)$ and $(1, 1)$ have label $0$, while $(1, 0)$ and $(0, 1)$ have label $1$. No straight line separates the two groups, so every linear model $w^Tx + c$ (with a threshold) fails. Yet a neural network with just **two hidden neurons** solves it completely — provided we keep a tiny nonlinear activation function.
 
-## One layer
+**Question:** Why is stacking arbitrarily many layers useless without a nonlinear activation, and how exactly does an activation like ReLU bend space?
+
+## 2. Intuition and Exploration
+
+Geometrically, the affine part $Wx + b$ turns the square grid into a grid of parallelograms (Lesson 06-06): it can rotate, stretch, shear, and shift, but it never bends a straight line. Composing two affine layers without an activation in between still yields a single affine map.
+
+The activation $\operatorname{ReLU}(t) = \max(t, 0)$ acts like a paper-folding step: it preserves positive values and collapses negative coordinates to $0$. Alternating affine maps with ReLU folds distorts space repeatedly until tangled classes (like XOR) become separable by a straight line at the final layer.
+
+{% include interactive-frame.html path="interactives/chapter14/lop_no_ron.html?lang=en" title="Interactive: one neural-network layer warps the plane" description="Drag W and b and pick an activation to see how the grid is transformed." height="660px" %}
+
+### Short video: A neural network layer warps the coordinate grid
+
+{% include reel.html src="layer-warps-grid.mp4" caption="XOR: two points labeled 0 and two labeled 1; no straight line separates them. Step 1, the affine part x ↦ Wx + b with W = [1 1; 1 1], b = (0; −1): the grid is squashed onto one line because W has rank 1. Step 2, ReLU = max(t, 0): space is folded. In the hidden space h, the line h₁ − 2h₂ = 1/2 separates the two labels. Without ReLU only the affine map remains. Silent version; on-screen text in Vietnamese." %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-definition" markdown="1">
-**Definition.** A **fully connected layer** from $\mathbb{R}^n$ to $\mathbb{R}^m$ is the map
+**Definition (Fully connected layer).** A **fully connected layer** from $\mathbb{R}^n$ to $\mathbb{R}^m$ is the map
 
 $$
 x \mapsto \sigma(Wx + b), \qquad W \in \mathbb{R}^{m \times n},\ b \in \mathbb{R}^m,
@@ -37,25 +51,35 @@ $$
 where the **activation function** $\sigma$ acts entrywise, for example $\operatorname{ReLU}(t) = \max(t, 0)$ or $\tanh t$. Row $i$ of $W$ together with $b_i$ holds the weights of **neuron** $i$.
 </div>
 
-The part $x \mapsto Wx + b$ is an **affine** map: the linear map $W$ (Chapter 06) followed by the translation $b$. As in Lesson 12-01 it can be packed into one matrix using homogeneous coordinates: $\begin{bmatrix} W & b \end{bmatrix}\begin{bmatrix} x \\ 1 \end{bmatrix}$. The layer has $mn + m$ parameters; for example a layer from a $28 \times 28 = 784$-pixel image to $128$ neurons has $784 \cdot 128 + 128 = 100{,}480$ parameters.
+The part $x \mapsto Wx + b$ is an **affine** map (linear $W$ from Chapter 06 followed by shift $b$; packable into $\begin{bmatrix} W & b \end{bmatrix}\begin{bmatrix} x \\ 1 \end{bmatrix}$ as in Lesson 12-01). The layer has $mn + m$ parameters; e.g., mapping a $28 \times 28 = 784$-pixel image to $128$ neurons takes $784 \cdot 128 + 128 = 100{,}480$ parameters.
 
-**Batched form.** With a data matrix $X \in \mathbb{R}^{N \times n}$ (rows are samples, Lesson 14-01), the whole batch is computed at once: $H = \sigma(XW^T + \mathbf{1}b^T) \in \mathbb{R}^{N \times m}$. Libraries such as PyTorch store $W^T$ directly and add $b$ by broadcasting (Lesson 14-05). Almost all of a neural network's running time is matrix products like this.
-
-## Without activations, stacking is useless
+**Batched form.** With a data matrix $X \in \mathbb{R}^{N \times n}$ (rows are samples, Lesson 14-01), the whole batch is computed at once: $H = \sigma(XW^T + \mathbf{1}b^T) \in \mathbb{R}^{N \times m}$. Libraries such as PyTorch store $W^T$ directly and add $b$ by broadcasting (Lesson 14-05).
 
 <div class="textbook-theorem" markdown="1">
-**Theorem 1.** A composition of affine maps is affine. Specifically, $W_2(W_1x + b_1) + b_2 = (W_2W_1)x + (W_2b_1 + b_2)$. Moreover, if $W_1 \in \mathbb{R}^{k \times n}$ then $\operatorname{rank}(W_2W_1) \le k$.
+**Theorem 1 (Composition of affine layers).** A composition of affine maps is affine:
+
+$$
+W_2(W_1x + b_1) + b_2 = (W_2W_1)x + (W_2b_1 + b_2).
+$$
+
+Moreover, if $W_1 \in \mathbb{R}^{k \times n}$ then $\operatorname{rank}(W_2W_1) \le k$.
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Proof.** The identity follows by expanding. The image of $W_2W_1$ is the image under $W_2$ of $\operatorname{Col}(W_1) \subseteq \mathbb{R}^k$, a space of dimension $\le k$, so the rank is $\le k$ (Lesson 05-05). $\blacksquare$
+**Proof.** The identity follows by direct expansion. The image of $W_2W_1$ is the image under $W_2$ of $\operatorname{Col}(W_1) \subseteq \mathbb{R}^k$, a space of dimension $\le k$, so $\operatorname{rank}(W_2W_1) \le k$ (Lesson 05-05). $\blacksquare$
 </div>
 
-So a ten-layer deep network without $\sigma$ still represents only an affine function, drawing only straight decision boundaries; and a narrow hidden layer of $k$ neurons forces that function to have rank $\le k$ (the idea behind the linear autoencoder, which is equivalent to PCA, Lesson 11-05).
+Thus a ten-layer deep network without $\sigma$ still represents only an affine function, drawing only straight decision boundaries; and a narrow hidden layer of $k$ neurons forces that function to have rank $\le k$ (the idea behind the linear autoencoder, equivalent to PCA, Lesson 11-05).
 
-## Activations bend space
+**Gradient with respect to weights.** With $z = Wx + b$ and $\delta = \partial L/\partial z \in \mathbb{R}^m$ (from backpropagation), since $z_i = \sum_j W_{ij}x_j + b_i$:
 
-Geometrically, $Wx + b$ turns the square grid into a grid of parallelograms (Lesson 06-06); ReLU then "folds" every negative coordinate to $0$, squashing regions of the plane onto the edges of the positive quadrant. Alternating the two operations over many layers distorts space enough that the classes become separable by a straight line at the last layer.
+$$
+\frac{\partial L}{\partial W} = \delta\, x^T, \qquad \frac{\partial L}{\partial b} = \delta, \qquad \frac{\partial L}{\partial x} = W^T\delta.
+$$
+
+The gradient with respect to $W$ is an **outer product** (rank $\le 1$); for a batch, $\partial L/\partial W = \Delta^TX$ is a sum of outer products. Backpropagating through the layer multiplies by the **transpose** $W^T$.
+
+## 4. Worked Examples and Computation
 
 <div class="textbook-example" markdown="1">
 **Example 1 (XOR with two ReLU neurons).** Take
@@ -71,32 +95,63 @@ $$
 | $(0, 1)$ | $(1, 0)$ | $(1, 0)$ | $1$ |
 | $(1, 1)$ | $(2, 1)$ | $(2, 1)$ | $0$ |
 
-The hidden layer sends the four points to three points $(0, 0)$, $(1, 0)$, $(2, 1)$ in $h$-space, where the line $h_1 - 2h_2 = \tfrac12$ separates the labels. Drop the ReLU and $\hat y = (x_1 + x_2) - 2(x_1 + x_2 - 1) = 2 - x_1 - x_2$, giving $2, 1, 1, 0$: wrong at $(0, 0)$.
+The hidden layer sends the four points to three points $(0, 0)$, $(1, 0)$, $(2, 1)$ in $h$-space, where the line $h_1 - 2h_2 = \tfrac12$ separates the labels. Drop ReLU and $\hat y = (x_1 + x_2) - 2(x_1 + x_2 - 1) = 2 - x_1 - x_2$, giving $2, 1, 1, 0$: wrong at $(0, 0)$.
 </div>
 
-## Gradient with respect to the weight matrix
+## 5. Applications
 
-Training needs $\partial L/\partial W$. With $z = Wx + b$ and $\delta = \partial L/\partial z \in \mathbb{R}^m$ (supplied by backpropagation from later layers), since $z_i = \sum_j W_{ij}x_j + b_i$ we get $\partial L/\partial W_{ij} = \delta_i x_j$, that is
+**Projection layers in Transformers.** In a Transformer (Deep Learning course, Chapter 07), each token is a vector $x \in \mathbb{R}^d$, multiplied by three learned matrices $W_Q, W_K, W_V$ to get query, key and value vectors. The attention score between two tokens is the dot product $q_i^Tk_j$ (Lesson 14-01), and the output is a linear combination of value vectors. Large language models have billions of parameters mostly inside such matrices $W$; LoRA fine-tuning learns only an extra low-rank matrix $\Delta W = BA$ (Lesson 11-03) per layer.
 
-$$
-\frac{\partial L}{\partial W} = \delta\, x^T, \qquad \frac{\partial L}{\partial b} = \delta, \qquad \frac{\partial L}{\partial x} = W^T\delta.
-$$
+## 6. Exercises and Extensions
 
-The gradient with respect to $W$ is an **outer product**, a rank-$1$ matrix; for a batch, $\partial L/\partial W = \Delta^TX$ is a sum of outer products. Backpropagating through the layer is multiplication by the **transpose** $W^T$. These two matrix products account for most of the cost of training.
+### Tier 1: Computational
+**Problem 1.1.** For the layer $y = \operatorname{ReLU}(Wx + b)$ with $W = \begin{bmatrix} 2 & -1 \\ 0 & 3 \end{bmatrix}$, $b = \begin{bmatrix} -1 \\ -4 \end{bmatrix}$, and $x = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$, compute $y$ and count the layer's parameters.
 
-## Application: projection layers in Transformers
+<details markdown="1">
+<summary>Answer</summary>
 
-In a Transformer (Deep Learning course, Chapter 07), each token is a vector $x \in \mathbb{R}^d$, multiplied by three learned matrices $W_Q, W_K, W_V$ to get query, key and value vectors. The attention score between two tokens is the dot product $q_i^Tk_j$ (Lesson 14-01), and the output is a linear combination of value vectors. Large language models have billions of parameters, but most of them sit in such matrices $W$; the LoRA fine-tuning technique learns only an extra low-rank matrix $\Delta W = BA$ (Lesson 11-03) per layer.
+$Wx + b = \begin{bmatrix} 2(1) - 1(1) - 1 \\ 0(1) + 3(1) - 4 \end{bmatrix} = \begin{bmatrix} 0 \\ -1 \end{bmatrix} \implies y = \operatorname{ReLU}(0, -1)^T = (0, 0)^T$. Total parameters: $2 \cdot 2 + 2 = 6$.
 
-## Interactive (Minh hoạ)
+</details>
 
-{% include interactive-frame.html path="interactives/chapter14/lop_no_ron.html?lang=en" title="Interactive: one neural-network layer warps the plane" description="Drag W and b and pick an activation to see how the grid is transformed." height="660px" %}
+### Tier 2: Conceptual
+**Problem 2.1.** A network has architecture $100 \xrightarrow{\text{linear}} 5 \xrightarrow{\text{linear}} 100$ (no activation functions). Its overall map is a matrix $M \in \mathbb{R}^{100 \times 100}$. What is the maximum possible rank of $M$, and how does this relate to data compression?
 
-### Short video: A neural network layer warps the coordinate grid
+<details markdown="1">
+<summary>Answer</summary>
 
-{% include reel.html src="layer-warps-grid.mp4" caption="XOR: two points labeled 0 and two labeled 1; no straight line separates them. Step 1, the affine part x ↦ Wx + b with W = [1 1; 1 1], b = (0; −1): the grid is squashed onto one line because W has rank 1. Step 2, ReLU = max(t, 0): space is folded. In the hidden space h, the line h₁ − 2h₂ = 1/2 separates the two labels. Without ReLU only the affine map remains. Silent version; on-screen text in Vietnamese." %}
+By Theorem 1, because the bottleneck layer has $5$ neurons, $\operatorname{rank}(M) \le 5$. Outputs are forced to lie in an at most $5$-dimensional subspace of $\mathbb{R}^{100}$ — analogous to projecting onto a $5$-dimensional subspace in PCA.
 
-## Exercises
+</details>
+
+### Tier 3: Analytical & Proofs
+**Problem 3.1.** Prove that for a batch $X \in \mathbb{R}^{N \times n}$ and $Z = XW^T + \mathbf{1}b^T \in \mathbb{R}^{N \times m}$, if $\Delta = \frac{\partial L}{\partial Z} \in \mathbb{R}^{N \times m}$, then $\frac{\partial L}{\partial W} = \Delta^T X$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+By the chain rule, $\frac{\partial L}{\partial W_{ij}} = \sum_{k=1}^N \sum_{l=1}^m \frac{\partial L}{\partial Z_{kl}} \frac{\partial Z_{kl}}{\partial W_{ij}}$. Since $Z_{kl} = \sum_{r=1}^n X_{kr} W_{lr} + b_l$, we have $\frac{\partial Z_{kl}}{\partial W_{ij}} = X_{kj}$ if $l = i$ and $0$ otherwise. Hence
+$$\frac{\partial L}{\partial W_{ij}} = \sum_{k=1}^N \Delta_{ki} X_{kj} = (\Delta^T X)_{ij}.$$
+
+</details>
+
+### Tier 4: Comparative & Critical Thinking
+**Problem 4.1.** Compare $\operatorname{ReLU}(t) = \max(t, 0)$ with the identity $\sigma(t) = t$ and $\tanh(t)$ on two criteria: (a) nonlinearity for solving XOR, and (b) derivatives during backpropagation for $t > 0$ and $t < 0$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+- (a) $\sigma(t) = t$ is linear and cannot solve XOR; both $\operatorname{ReLU}$ and $\tanh$ are nonlinear and can solve XOR.
+- (b) For $t > 0$, $\operatorname{ReLU}$ has derivative $1$ (passing gradients through unchanged across many layers), whereas $\tanh'(t) \to 0$ for large $|t|$ (causing vanishing gradients). Conversely, for $t < 0$, $\operatorname{ReLU}$ has derivative $0$ (which can cause "dead neurons" if inputs stay negative).
+
+</details>
+
+### Tier 5: Exploratory
+**Problem 5.1.** In LoRA (Low-Rank Adaptation) fine-tuning, instead of updating a huge weight matrix $W_0 \in \mathbb{R}^{4096 \times 4096}$, one freezes $W_0$ and trains $W = W_0 + BA$ with $B \in \mathbb{R}^{4096 \times 8}$ and $A \in \mathbb{R}^{8 \times 4096}$. Compute the parameter reduction ratio and explain the role of the rank $r = 8$.
+
+---
+
+**Additional Practice.** The exercises below reinforce collapsing linear layers, parameter counting, gradient computation, and the role of activations.
 
 **Exercise 1.** Two linear layers $W_1 = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}$, $b_1 = (1, 0)$ and $W_2 = \begin{bmatrix} 1 & -1 \end{bmatrix}$, $b_2 = 3$. Write their composition as a single layer.
 

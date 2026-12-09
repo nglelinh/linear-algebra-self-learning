@@ -21,13 +21,37 @@ excerpt: "Tích vô hướng cho ta độ dài, góc và phép thử vuông góc
 
 </div>
 
-## Ví dụ mở đầu
+## 1. Bài toán mở đầu
 
-Hai vectơ $a = (3, 4)$ và $b = (4, -3)$ trên giấy kẻ ô trông như vuông góc với nhau. Làm sao kiểm tra mà không cần thước đo góc?
+Hai vectơ $a = (3, 4)$ và $b = (4, -3)$ trên giấy kẻ ô trông như vuông góc với nhau.
+
+**Câu hỏi:** Làm sao kiểm tra hai vectơ có vuông góc hay không mà không cần thước đo góc, và làm sao mở rộng khái niệm độ dài và góc sang không gian nhiều chiều như $\mathbb{R}^{100}$?
 
 Tính $3 \cdot 4 + 4 \cdot (-3) = 12 - 12 = 0$. Con số $0$ này chính là dấu hiệu vuông góc. Tổng "nhân từng cặp thành phần rồi cộng lại" gọi là tích vô hướng. Từ nó ta có độ dài, góc, và một phép thử vuông góc dùng được cả trong $\mathbb{R}^{100}$, nơi không ai vẽ được hình.
 
-## Tích vô hướng và độ dài
+## 2. Trực giác và Khám phá
+
+### Từ định lý Pythagore đến hình chiếu
+
+Với $n = 2$, công thức độ dài $\lVert x \rVert = \sqrt{x_1^2 + x_2^2}$ chính là định lý Pythagore. Trong $\mathbb{R}^2$ và $\mathbb{R}^3$, góc giữa hai vectơ trùng với góc đo bằng thước nhờ định lý cosin: tam giác có hai cạnh $x, y$ thì cạnh thứ ba là $x - y$, và
+
+$$
+\lVert x - y \rVert^2 = \lVert x \rVert^2 + \lVert y \rVert^2 - 2\, x\cdot y
+$$
+
+so với $c^2 = a^2 + b^2 - 2ab\cos\theta$ cho đúng $x \cdot y = \lVert x \rVert \lVert y \rVert \cos\theta$.
+
+Dấu của tích vô hướng cho biết ngay loại góc: dương thì góc nhọn, bằng 0 thì vuông, âm thì tù. Một cách hình dung trực quan: $x \cdot y$ bằng độ dài của $x$ nhân với độ dài có dấu của *bóng* của $y$ chiếu vuông góc lên đường thẳng chứa $x$.
+
+### Tương tác: Tích vô hướng, góc và hình chiếu
+
+{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=dot" title="Minh hoạ: tích vô hướng, góc và hình chiếu" description="Kéo u, v để xem u·v, cos θ và hình chiếu của u lên v." height="620px" %}
+
+### Video ngắn: Tích vô hướng là cái bóng
+
+{% include reel.html src="dot-product-shadow.mp4" caption="Đèn chiếu vuông góc với a, b in bóng lên a: a · b = |a| × bóng. Quay b qua 90° thì bóng đổi chiều và a · b đổi dấu. Bản im lặng." %}
+
+## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 1 (Tích vô hướng).** Tích vô hướng của $x = (x_1, \dots, x_n)$ và $y = (y_1, \dots, y_n)$ là số thực
@@ -59,11 +83,7 @@ $$
 Vectơ có độ dài 1 gọi là *vectơ đơn vị*. Với $x \ne 0$, vectơ $x / \lVert x \rVert$ là vectơ đơn vị cùng hướng với $x$. *Khoảng cách* giữa hai điểm $x, y$ là $\lVert x - y \rVert$.
 </div>
 
-Với $n = 2$, công thức độ dài chính là định lý Pythagore: mũi tên $(x_1, x_2)$ là cạnh huyền của tam giác vuông có hai cạnh $\lvert x_1 \rvert$ và $\lvert x_2 \rvert$. Với $n = 3$, ta áp dụng Pythagore hai lần.
-
 Từ định nghĩa, $\lVert c\,x \rVert = \lvert c \rvert\, \lVert x \rVert$: nhân vectơ với $c$ thì độ dài nhân với $\lvert c \rvert$.
-
-## Bất đẳng thức Cauchy–Schwarz
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 2 (Cauchy–Schwarz).** Với mọi $x, y \in \mathbb{R}^n$,
@@ -97,8 +117,6 @@ Dấu bằng xảy ra khi biệt thức bằng 0, tức là có một $t$ làm $
 
 Về hình học: trong tam giác có hai cạnh là $x$ và $y$, cạnh thứ ba $x + y$ không dài hơn tổng hai cạnh kia. Đi thẳng luôn ngắn nhất.
 
-## Góc giữa hai vectơ và vuông góc
-
 Theo Cauchy–Schwarz, với $x, y \ne 0$ ta có $-1 \le \dfrac{x \cdot y}{\lVert x \rVert \lVert y \rVert} \le 1$. Vì vậy định nghĩa sau hợp lệ.
 
 <div class="textbook-definition" markdown="1">
@@ -111,16 +129,6 @@ $$
 Hai vectơ $x, y$ gọi là *vuông góc* (hay *trực giao*), ký hiệu $x \perp y$, nếu $x \cdot y = 0$.
 </div>
 
-Trong $\mathbb{R}^2$ và $\mathbb{R}^3$, góc này trùng với góc đo bằng thước, nhờ định lý cosin: tam giác có hai cạnh $x, y$ thì cạnh thứ ba là $x - y$, và
-
-$$
-\lVert x - y \rVert^2 = \lVert x \rVert^2 + \lVert y \rVert^2 - 2\, x\cdot y
-$$
-
-so với $c^2 = a^2 + b^2 - 2ab\cos\theta$ cho đúng $x \cdot y = \lVert x \rVert \lVert y \rVert \cos\theta$.
-
-Dấu của tích vô hướng cho biết ngay loại góc: dương thì góc nhọn, bằng 0 thì vuông, âm thì tù. Một cách hình dung: $x \cdot y$ bằng độ dài của $x$ nhân với độ dài có dấu của *bóng* của $y$ chiếu lên đường thẳng chứa $x$.
-
 <div class="textbook-theorem" markdown="1">
 **Định lý 3 (Pythagore).** $x \perp y$ khi và chỉ khi $\lVert x + y \rVert^2 = \lVert x \rVert^2 + \lVert y \rVert^2$.
 </div>
@@ -129,7 +137,7 @@ Dấu của tích vô hướng cho biết ngay loại góc: dương thì góc nh
 **Chứng minh.** Khai triển $\lVert x + y \rVert^2 = \lVert x \rVert^2 + 2\,x \cdot y + \lVert y \rVert^2$. Đẳng thức cần chứng minh tương đương với $x \cdot y = 0$.
 </div>
 
-## Ví dụ tính toán
+## 4. Ví dụ minh họa và Tính toán
 
 <div class="textbook-example" markdown="1">
 **Ví dụ 1.** Cho $u = (1, 2, 2)$, $v = (2, 0, 1)$. Ta có
@@ -151,7 +159,7 @@ Vậy $\cos\theta = \dfrac{4}{3\sqrt5} \approx 0.596$ và $\theta \approx 53.4^\
 **Ví dụ 3.** Khoảng cách giữa $P = (1, 1, 0)$ và $Q = (3, 0, 2)$ là $\lVert Q - P \rVert = \lVert (2, -1, 2) \rVert = \sqrt{4 + 1 + 4} = 3$.
 </div>
 
-## Ứng dụng: độ tương tự cosin
+## 5. Ứng dụng
 
 Một văn bản có thể biểu diễn bằng vectơ đếm từ. Chọn bốn từ khoá "ma trận", "vectơ", "mèo", "định thức". Ba văn bản cho ba vectơ:
 
@@ -167,15 +175,63 @@ $$
 
 Văn bản 1 và 2 gần nhau nhất (cùng nói về đại số), văn bản 1 và 3 gần như "vuông góc". Các công cụ tìm kiếm và các mô hình ngôn ngữ dùng đúng phép đo này trên vectơ có hàng trăm thành phần; cơ chế attention trong Transformer cũng bắt đầu bằng các tích vô hướng.
 
-## Minh hoạ
+## 6. Bài tập và mở rộng
 
-{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=dot" title="Minh hoạ: tích vô hướng, góc và hình chiếu" description="Kéo u, v để xem u·v, cos θ và hình chiếu của u lên v." height="620px" %}
+**Bậc 1: Tính toán cơ bản.**
 
-### Video ngắn: Tích vô hướng là cái bóng
+1. Cho $a = (2, -1, 2)$ và $b = (1, 4, -2)$. Tính $a \cdot b$, $\lVert a \rVert$, $\lVert b \rVert$, và khoảng cách $\lVert a - b \rVert$.
+2. Chuẩn hoá vectơ $v = (3, 0, -4)$ thành vectơ đơn vị cùng hướng với $v$.
 
-{% include reel.html src="dot-product-shadow.mp4" caption="Đèn chiếu vuông góc với a, b in bóng lên a: a · b = |a| × bóng. Quay b qua 90° thì bóng đổi chiều và a · b đổi dấu. Bản im lặng." %}
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 1)</summary>
 
-## Bài tập
+1. $a \cdot b = 2 - 4 - 4 = -6$; $\lVert a \rVert = \sqrt{4 + 1 + 4} = 3$; $\lVert b \rVert = \sqrt{1 + 16 + 4} = \sqrt{21}$; $\lVert a - b \rVert = \lVert (1, -5, 4) \rVert = \sqrt{1 + 25 + 16} = \sqrt{42}$.
+2. $\lVert v \rVert = 5$, nên vectơ đơn vị là $\hat{v} = \left(\dfrac{3}{5}, 0, -\dfrac{4}{5}\right)$.
+
+</details>
+
+**Bậc 2: Hiểu khái niệm.**
+
+3. Vectơ nào có độ dài bằng $0$? Có tồn tại hai vectơ khác không $u, v$ mà $u \cdot v = \lVert u \rVert \lVert v \rVert$ nhưng $u$ và $v$ ngược hướng nhau không?
+4. Hai văn bản có vectơ đếm từ là $d_1 = (1, 2, 0)$ và $d_2 = (10, 20, 0)$. Hãy tính độ tương tự cosin và khoảng cách Euclid $\lVert d_1 - d_2 \rVert$, rồi giải thích tại sao độ tương tự cosin được ưa chuộng hơn trong tìm kiếm văn bản.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 2)</summary>
+
+3. Chỉ có vectơ không $0$ mới có độ dài bằng $0$. Không tồn tại: nếu $u, v$ ngược hướng thì góc giữa chúng là $180^\circ$ ($\cos\theta = -1$), nên $u \cdot v = -\lVert u \rVert \lVert v \rVert < 0$.
+4. Độ tương tự cosin là $1$ (hai văn bản có tỉ lệ chủ đề giống hệt nhau, chỉ khác độ dài), trong khi khoảng cách Euclid là $9\sqrt{5} \approx 20.1$ rất lớn. Độ tương tự cosin bất biến theo tỉ lệ (độ dài văn bản).
+
+</details>
+
+**Bậc 3: Phân tích và Chứng minh.**
+
+5. Chứng minh bất đẳng thức tam giác ngược: với mọi $x, y \in \mathbb{R}^n$, $\bigl\lvert \lVert x \rVert - \lVert y \rVert \bigr\rvert \le \lVert x - y \rVert$.
+6. Cho $u, v \in \mathbb{R}^n$ là hai vectơ đơn vị trực giao ($u \perp v$ và $\lVert u \rVert = \lVert v \rVert = 1$). Tính độ dài của $3u - 4v$.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 3)</summary>
+
+5. Viết $x = (x - y) + y$, theo bất đẳng thức tam giác ta có $\lVert x \rVert \le \lVert x - y \rVert + \lVert y \rVert \implies \lVert x \rVert - \lVert y \rVert \le \lVert x - y \rVert$. Đổi vai trò $x, y$ được $\lVert y \rVert - \lVert x \rVert \le \lVert x - y \rVert$. Kết hợp lại cho $\bigl\lvert \lVert x \rVert - \lVert y \rVert \bigr\rvert \le \lVert x - y \rVert$.
+6. Theo định lý Pythagore (hoặc khai triển tích vô hướng với $u \cdot v = 0$): $\lVert 3u - 4v \rVert^2 = 9\lVert u \rVert^2 + 16\lVert v \rVert^2 = 9 + 16 = 25 \implies \lVert 3u - 4v \rVert = 5$.
+
+</details>
+
+**Bậc 4: So sánh và Tư duy phản biện.**
+
+7. Phép nhân số thực có tính chất rút gọn: nếu $ab = ac$ và $a \ne 0$ thì $b = c$. Tích vô hướng có tính chất rút gọn tương tự không: nếu $a \cdot b = a \cdot c$ và $a \ne 0$, ta có thể suy ra $b = c$ không? Hãy chứng minh hoặc đưa ra phản ví dụ.
+
+<details markdown="1">
+<summary>Đáp án & Gợi ý (Bậc 4)</summary>
+
+**Không.** Đẳng thức $a \cdot b = a \cdot c$ tương đương với $a \cdot (b - c) = 0$, tức là $b - c$ chỉ cần vuông góc với $a$, chứ không nhất thiết phải bằng $0$. Phản ví dụ trong $\mathbb{R}^2$: lấy $a = (1, 0)$, $b = (2, 1)$, $c = (2, 5)$; khi đó $a \cdot b = 2 = a \cdot c$ nhưng $b \ne c$.
+
+</details>
+
+**Bậc 5: Khám phá mở rộng.**
+
+8. Trong $\mathbb{R}^n$, tập hợp các vectơ có $\lVert x \rVert_1 = |x_1| + \dots + |x_n| \le 1$ (chuẩn $L_1$) và $\lVert x \rVert_\infty = \max_i |x_i| \le 1$ (chuẩn $L_\infty$) tạo thành hình gì trong $\mathbb{R}^2$ so với hình tròn đơn vị chuẩn $L_2$ ($\lVert x \rVert_2 \le 1$)? Hãy vẽ chúng và kiểm tra xem bất đẳng thức tam giác có còn đúng cho hai chuẩn mới này không.
+
+**Luyện tập thêm.**
 
 **Bài tập 1 (cơ bản).** Tính góc giữa $(1, 1, 0)$ và $(0, 1, 1)$.
 
@@ -222,7 +278,7 @@ Phần tử $(i, j)$ của `D.T @ D` là tích vô hướng của cột $i$ và 
 
 </details>
 
-## Bài tập rèn luyện thêm: Tích vô hướng, Độ dài & Góc (10 bài)
+**Bài tập rèn luyện thêm: Tích vô hướng, Độ dài & Góc (10 bài)**
 
 1. Tính $\lVert u\rVert$ và vectơ đơn vị cùng hướng với $u = (2, -3, 6)$.
 2. Cho $u = (1, 2, -1)$ và $v = (2, -1, 0)$. Tính $u\cdot v$ và $\cos(u, v)$.

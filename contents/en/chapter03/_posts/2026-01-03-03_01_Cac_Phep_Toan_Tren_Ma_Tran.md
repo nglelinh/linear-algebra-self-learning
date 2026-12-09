@@ -17,11 +17,11 @@ excerpt: "Adding matrices, scalar multiplication, the matrix–vector product an
 - add two matrices, multiply a matrix by a number, multiply two matrices and take a transpose;
 - compute the matrix–vector product $Ax$ by columns and by rows, and write a Chapter 2 system as $Ax = b$;
 - check the sizes of two matrices to see whether their product is defined and what size it has;
-- use associativity and distributivity of matrix multiplication, and know that it is not commutative.
+- use associativity and distributivity of matrix multiplication, and explain why matrix multiplication is not commutative.
 
 </div>
 
-## A motivating example
+## 1. Opening Problem
 
 A class has three students. Their attendance, midterm and final scores form the table
 
@@ -31,9 +31,24 @@ $$
 
 (each row is a student). The weights of the three score columns are $20\%$, $30\%$, $50\%$, recorded as the vector $w = (0.2, 0.3, 0.5)$. The first student's final grade is $8 \cdot 0.2 + 7 \cdot 0.3 + 9 \cdot 0.5 = 8.2$, the dot product of row 1 with $w$. Doing this for all three rows is computing $Gw = (8.2,\ 7.4,\ 7.4)$.
 
-If the department wants to try a second grading scheme, we put the two weight vectors as the two columns of a matrix $W$ and compute $GW$ at once. That is the product of two matrices.
+If the department wants to test a second grading scheme with a new weight vector $w_2 = (0.1, 0.4, 0.5)$, how can we compute the grades of all three students under both schemes in a single operation?
 
-## Matrices and simple operations
+**Question:** How should we define the product of the score table $G$ and the weight table $W = [w_1 \ w_2]$ so that every entry carries the exact meaning of a final grade, and which familiar algebraic properties of real numbers survive—or fail—for this new operation?
+
+## 2. Intuition and Exploration
+
+Treating tables of numbers as algebraic objects called *matrices* splits their operations into two very different types:
+
+- **Entrywise operations (addition and scalar multiplication):** These behave just like vector operations from Chapter 1. Two matrices of the same size are added entry by entry; multiplying a matrix by a scalar $c$ multiplies every entry by $c$. For addition and scaling, an $m \times n$ matrix is simply a long vector with $mn$ components.
+- **Linear-combination operations (matrix–vector and matrix–matrix products):** When computing $Gw$, we do not multiply entry by entry; we take the *dot product* of each row of $G$ with the column $w$. Equivalently, $Ax$ is a linear combination of the columns of $A$ weighted by the entries of $x$. When we stack multiple weight vectors $w_1, w_2$ into a matrix $W$, the product $GW$ computes multiple matrix–vector products side by side: $[Gw_1 \ Gw_2]$.
+
+Because $AB$ pairs rows of $A$ with columns of $B$, the inner dimensions must match: $(m \times n)(n \times p) = (m \times p)$. Because rows (on the left) and columns (on the right) play asymmetric roles, $AB$ and $BA$ generally differ—in fact, one may be defined while the other is not.
+
+### Interactive Exploration
+
+{% include interactive-frame.html path="interactives/chapter03/phep_toan_ma_tran.html?mode=add&lang=en" title="Interactive: matrix operations" description="Edit A and B; pick A + B, k·A, Aᵀ or A·B and hover over a result entry." height="560px" %}
+
+## 3. Formal Definitions and Main Results
 
 <div class="textbook-definition" markdown="1">
 **Definition 1 (Matrix).** An *$m \times n$ matrix* is a table of numbers with $m$ rows and $n$ columns. The entry in row $i$, column $j$ of $A$ is written $a_{ij}$ or $(A)_{ij}$. Two matrices are equal when they have the same size and all corresponding entries are equal. An $n \times n$ matrix is a *square matrix of order $n$*.
@@ -49,11 +64,9 @@ $$
 The zero matrix $0$ has all entries 0. The *identity matrix* $I_n$ is the square matrix of order $n$ with 1 on the main diagonal and 0 elsewhere.
 </div>
 
-Both operations act entry by entry, as for vectors. So they satisfy exactly the eight properties of Theorem 1, Lesson 1.1. An $m \times n$ matrix can be viewed as a vector with $mn$ components.
+Both operations act entry by entry, as for vectors, so they satisfy exactly the eight properties of Theorem 1, Lesson 1.1.
 
-## The matrix–vector product and the notation $Ax = b$
-
-In Chapter 2 the augmented matrix $[A \mid b]$ was only a table of coefficients. Now we let a matrix multiply a vector. The definition below is chosen so that the left side of a linear system becomes a product.
+In Chapter 2 the augmented matrix $[A \mid b]$ was only a table of coefficients. The next definition turns the left side of a linear system into a product.
 
 <div class="textbook-definition" markdown="1">
 **Definition 3 (Matrix–vector product).** Let $A$ be an $m \times n$ matrix with columns $a_1, \dots, a_n \in \mathbb{R}^m$ and let $x \in \mathbb{R}^n$. Define
@@ -64,10 +77,6 @@ $$
 </div>
 
 The $i$-th component of $Ax$ is $a_{i1}x_1 + \cdots + a_{in}x_n$, the dot product of row $i$ of $A$ with $x$. So $Ax$ can be computed in two ways: by columns (a combination of columns) and by rows (dot products). These are exactly the two pictures of a system in [Lesson 2.1]({{ site.baseurl }}/contents/en/chapter02/02_01_He_Phuong_Trinh_Tuyen_Tinh/).
-
-<div class="textbook-example" markdown="1">
-**Example 1.** With $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \\ 0 & -1 \end{bmatrix}$ and $x = (2, -1)$: by columns, $Ax = 2(1, 3, 0) - (2, 4, -1) = (0, 2, 1)$; by rows, $1\cdot 2 + 2 \cdot(-1) = 0$, $3 \cdot 2 + 4 \cdot (-1) = 2$, $0 \cdot 2 + (-1)(-1) = 1$. Both ways give the same result.
-</div>
 
 <div class="textbook-theorem" markdown="1">
 **Theorem 1 (A system is $Ax = b$).** The system with augmented matrix $[A \mid b]$ is exactly the equation $Ax = b$: a vector $x$ solves the system if and only if $Ax = b$. In particular, the homogeneous system of [Lesson 2.5]({{ site.baseurl }}/contents/en/chapter02/02_05_He_Thuan_Nhat_Va_Nghiem_Tong_Quat/) is $Ax = 0$, and $\operatorname{Nul} A = \{x : Ax = 0\}$.
@@ -87,8 +96,6 @@ The $i$-th component of $Ax$ is $a_{i1}x_1 + \cdots + a_{in}x_n$, the dot produc
 
 With this notation the results of Chapter 2 become much shorter. Theorem 2 of Lesson 2.1 (never exactly two solutions) is one line: if $Au = Av = b$ then $A\big((1 - t)u + tv\big) = (1 - t)b + tb = b$. Theorem 3 of Lesson 2.5 becomes: if $Ax_p = b$, every solution of $Ax = b$ has the form $x_p + x_h$ with $Ax_h = 0$. From now on the course writes linear systems as $Ax = b$.
 
-## Multiplying two matrices
-
 <div class="textbook-definition" markdown="1">
 **Definition 4 (Matrix product).** Let $A$ be $m \times n$ and $B$ be $n \times p$. The product $AB$ is the $m \times p$ matrix with
 
@@ -99,35 +106,7 @@ $$
 In words, entry $(i, j)$ of $AB$ is the dot product of row $i$ of $A$ with column $j$ of $B$.
 </div>
 
-The product is defined only when **the number of columns of $A$ equals the number of rows of $B$**. Mnemonic: $(m \times n)(n \times p) = (m \times p)$; the two inner numbers must agree and "cancel".
-
-For $p = 1$, $B$ is a column vector and $AB$ is the matrix–vector product of Definition 3. Moreover, column $j$ of $AB$ is $A$ times column $j$ of $B$: $AB = [A b_1 \ \cdots \ A b_p]$. Lesson 3.2 builds on this.
-
-<div class="textbook-example" markdown="1">
-**Example 2.** Let $C = \begin{bmatrix} 1 & 0 & 2 \\ -1 & 3 & 1 \end{bmatrix}$ ($2 \times 3$) and $D = \begin{bmatrix} 3 & 1 \\ 2 & 1 \\ 1 & 0 \end{bmatrix}$ ($3 \times 2$). Then $CD$ is $2 \times 2$:
-
-$$
-CD = \begin{bmatrix} 1\cdot3 + 0\cdot2 + 2\cdot1 & 1\cdot1 + 0 + 0 \\ -3 + 6 + 1 & -1 + 3 + 0 \end{bmatrix} = \begin{bmatrix} 5 & 1 \\ 4 & 2 \end{bmatrix},
-$$
-
-while $DC$ is $3 \times 3$:
-
-$$
-DC = \begin{bmatrix} 2 & 3 & 7 \\ 1 & 3 & 5 \\ 1 & 0 & 2 \end{bmatrix}.
-$$
-
-$CD$ and $DC$ do not even have the same size.
-</div>
-
-<div class="textbook-example" markdown="1">
-**Example 3 (not commutative).** With $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ and $B = \begin{bmatrix} 5 & 6 \\ 7 & 8 \end{bmatrix}$:
-
-$$
-AB = \begin{bmatrix} 19 & 22 \\ 43 & 50 \end{bmatrix}, \qquad BA = \begin{bmatrix} 23 & 34 \\ 31 & 46 \end{bmatrix}.
-$$
-
-Both are square of the same order, yet $AB \ne BA$. Lesson 3.2 explains this geometrically: multiplying matrices means performing two transformations one after the other, and the order matters.
-</div>
+The product is defined only when **the number of columns of $A$ equals the number of rows of $B$**. Mnemonic: $(m \times n)(n \times p) = (m \times p)$; the two inner numbers must agree and "cancel". For $p = 1$, $B$ is a column vector and $AB$ is the matrix–vector product of Definition 3. Moreover, column $j$ of $AB$ is $A$ times column $j$ of $B$: $AB = [A b_1 \ \cdots \ A b_p]$ (Lesson 3.2 builds on this).
 
 <div class="textbook-theorem" markdown="1">
 **Theorem 3 (Properties of the product).** For matrices of compatible sizes and a number $c$:
@@ -157,25 +136,105 @@ and entry $(i, l)$ of $A(BC)$ is $\sum_k a_{ik} (BC)_{kl} = \sum_k \sum_j a_{ik}
 - $(A + B)^2 = A^2 + AB + BA + B^2$, which differs from $A^2 + 2AB + B^2$ when $AB \ne BA$.
 </div>
 
-## Transpose
-
 <div class="textbook-definition" markdown="1">
 **Definition 5 (Transpose).** The *transpose* of an $m \times n$ matrix $A$ is the $n \times m$ matrix $A^T$ with $(A^T)_{ij} = a_{ji}$: the rows of $A$ become the columns of $A^T$.
 </div>
 
-For $C$ in Example 2, $C^T = \begin{bmatrix} 1 & -1 \\ 0 & 3 \\ 2 & 1 \end{bmatrix}$. The dot product can be written with a transpose: $x \cdot y = x^T y$ for column vectors $x, y$. The properties of the transpose, including $(AB)^T = B^T A^T$, are in Lesson 3.5.
+The dot product can be written with a transpose: $x \cdot y = x^T y$ for column vectors $x, y$. The properties of the transpose, including $(AB)^T = B^T A^T$, are in Lesson 3.5.
 
-## Application: grade sheets and recommender systems
+## 4. Worked Examples and Computation
 
-Back to the opening example. Suppose the department tries two grading schemes: the old $w_1 = (0.2, 0.3, 0.5)$ and the new $w_2 = (0.1, 0.4, 0.5)$. Put them together as $W = [w_1 \ w_2]$ of size $3 \times 2$. The $3 \times 2$ product $GW$ gives the grades of 3 students under both schemes in one computation.
+<div class="textbook-example" markdown="1">
+**Example 1 (matrix–vector product).** With $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \\ 0 & -1 \end{bmatrix}$ and $x = (2, -1)$: by columns, $Ax = 2(1, 3, 0) - (2, 4, -1) = (0, 2, 1)$; by rows, $1\cdot 2 + 2 \cdot(-1) = 0$, $3 \cdot 2 + 4 \cdot (-1) = 2$, $0 \cdot 2 + (-1)(-1) = 1$. Both ways give the same result.
+</div>
 
-Movie recommender systems use the same idea at scale: a "user × feature" matrix (how much someone likes action, comedy, ...) times a "feature × movie" matrix gives a "user × movie" matrix of predicted preferences. A fully connected layer in a neural network is also a matrix product (see the Deep Learning course, Chapter 02).
+<div class="textbook-example" markdown="1">
+**Example 2 (matrix multiplication and transpose).** Let $C = \begin{bmatrix} 1 & 0 & 2 \\ -1 & 3 & 1 \end{bmatrix}$ ($2 \times 3$) and $D = \begin{bmatrix} 3 & 1 \\ 2 & 1 \\ 1 & 0 \end{bmatrix}$ ($3 \times 2$). Then $CD$ is $2 \times 2$:
 
-## Interactive (Minh hoạ)
+$$
+CD = \begin{bmatrix} 1\cdot3 + 0\cdot2 + 2\cdot1 & 1\cdot1 + 0 + 0 \\ -3 + 6 + 1 & -1 + 3 + 0 \end{bmatrix} = \begin{bmatrix} 5 & 1 \\ 4 & 2 \end{bmatrix},
+$$
 
-{% include interactive-frame.html path="interactives/chapter03/phep_toan_ma_tran.html?mode=add&lang=en" title="Interactive: matrix operations" description="Edit A and B; pick A + B, k·A, Aᵀ or A·B and hover over a result entry." height="560px" %}
+while $DC$ is $3 \times 3$:
 
-## Exercises
+$$
+DC = \begin{bmatrix} 2 & 3 & 7 \\ 1 & 3 & 5 \\ 1 & 0 & 2 \end{bmatrix}.
+$$
+
+$CD$ and $DC$ do not even have the same size. For $C$, the transpose is $C^T = \begin{bmatrix} 1 & -1 \\ 0 & 3 \\ 2 & 1 \end{bmatrix}$.
+</div>
+
+<div class="textbook-example" markdown="1">
+**Example 3 (not commutative).** With $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ and $B = \begin{bmatrix} 5 & 6 \\ 7 & 8 \end{bmatrix}$:
+
+$$
+AB = \begin{bmatrix} 19 & 22 \\ 43 & 50 \end{bmatrix}, \qquad BA = \begin{bmatrix} 23 & 34 \\ 31 & 46 \end{bmatrix}.
+$$
+
+Both are square of the same order, yet $AB \ne BA$. Lesson 3.2 explains this geometrically: multiplying matrices means performing two transformations one after the other, and the order matters.
+</div>
+
+## 5. Applications
+
+Returning to the opening example: suppose the department compares the old scheme $w_1 = (0.2, 0.3, 0.5)$ and the new scheme $w_2 = (0.1, 0.4, 0.5)$. Stacking them as $W = [w_1 \ w_2]$ ($3 \times 2$), the $3 \times 2$ product $GW$ computes the grades of all 3 students under both schemes at once:
+
+$$
+GW = \begin{bmatrix} 8 & 7 & 9 \\ 6 & 9 & 7 \\ 10 & 8 & 6 \end{bmatrix} \begin{bmatrix} 0.2 & 0.1 \\ 0.3 & 0.4 \\ 0.5 & 0.5 \end{bmatrix} = \begin{bmatrix} 8.2 & 8.1 \\ 7.4 & 7.7 \\ 7.4 & 7.2 \end{bmatrix}.
+$$
+
+At larger scale, matrix multiplication powers modern data science and machine learning:
+
+- **Recommender systems:** A "user × feature" matrix (measuring preference for action, comedy, etc.) multiplied by a "feature × movie" matrix produces a "user × movie" matrix of predicted ratings.
+- **Deep neural networks:** A fully connected layer transforms an input batch $X$ via a matrix product $XW + b$ (see the Deep Learning course, Chapter 02).
+
+## 6. Exercises and Extensions
+
+**Tier 1 — Recognition & Basic Computation.** Let $A = \begin{bmatrix} 2 & -1 \\ 0 & 3 \\ 1 & 4 \end{bmatrix}$ and $B = \begin{bmatrix} 1 & 2 & 0 \\ -1 & 1 & 3 \end{bmatrix}$. Determine the sizes of $AB$, $BA$, and $A^T + B$ (when defined), and compute each defined matrix.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+- $A$ is $3 \times 2$ and $B$ is $2 \times 3$, so $AB$ is $3 \times 3$, $BA$ is $2 \times 2$, and $A^T + B$ is $2 \times 3$—all three are defined.
+- $AB = \begin{bmatrix} 3 & 3 & -3 \\ -3 & 3 & 9 \\ -3 & 6 & 12 \end{bmatrix}$, $BA = \begin{bmatrix} 2 & 5 \\ 1 & 16 \end{bmatrix}$, $A^T + B = \begin{bmatrix} 3 & 2 & 1 \\ 0 & 4 & 7 \end{bmatrix}$.
+
+</details>
+
+**Tier 2 — Conceptual Understanding & Explanation.** Without multiplying any matrices out, use the column-combination meaning of $Ax$ to explain why if two columns of $A$ are identical, then $Ax = 0$ must have a nonzero solution, and write down one such solution.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+If columns $i$ and $j$ ($i \ne j$) of $A$ are equal ($a_i = a_j$), choose $x$ with $x_i = 1$, $x_j = -1$, and all other entries $0$. By Definition 3, $Ax = 1\cdot a_i + (-1)\cdot a_j = 0$, while $x \ne 0$.
+
+</details>
+
+**Tier 3 — Applied & Multi-Step Problem Solving.** A factory produces 2 products $P_1, P_2$ from 3 raw materials $M_1, M_2, M_3$. The requirement matrix $R = \begin{bmatrix} 2 & 1 & 3 \\ 1 & 4 & 2 \end{bmatrix}$ records units of $M_j$ per unit of $P_i$. Unit prices of $M_1, M_2, M_3$ from two suppliers $S_1, S_2$ are given by $C = \begin{bmatrix} 5 & 4 \\ 2 & 3 \\ 6 & 5 \end{bmatrix}$. Write a matrix product that gives the material cost for each product at each supplier and compute it.
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+Compute $RC$ ($2 \times 2$, rows = products, columns = suppliers):
+$$RC = \begin{bmatrix} 2(5)+1(2)+3(6) & 2(4)+1(3)+3(5) \\ 1(5)+4(2)+2(6) & 1(4)+4(3)+2(5) \end{bmatrix} = \begin{bmatrix} 30 & 26 \\ 25 & 26 \end{bmatrix}.$$
+Supplier $S_2$ is cheaper for $P_1$ (26 vs. 30), while $S_1$ is slightly cheaper for $P_2$ (25 vs. 26).
+
+</details>
+
+**Tier 4 — Proof & Rigorous Reasoning.** Prove that for any two square matrices $A, B$ of order $n$, the identity $(A + B)(A - B) = A^2 - B^2$ holds if and only if $A$ and $B$ commute ($AB = BA$).
+
+<details markdown="1">
+<summary>Answer & Hint</summary>
+
+By distributivity (Theorem 3):
+$$(A + B)(A - B) = A^2 - AB + BA - B^2.$$
+This equals $A^2 - B^2$ if and only if $-AB + BA = 0$, i.e., $AB = BA$.
+
+</details>
+
+**Tier 5 — Extension & Exploration (Open-Ended).** A square matrix $A$ is called *nilpotent* if $A^k = 0$ for some positive integer $k$. Write a Python function to test whether a given $n \times n$ matrix is nilpotent and find the smallest such $k$. Experiment with strictly upper triangular matrices (zeros on and below the main diagonal) of various sizes $n$ and conjecture an upper bound on $k$.
+
+---
+
+**Additional Practice.**
 
 **Exercise 1 (basic).** With $C, D$ from Example 2, compute $2C - D^T$.
 
