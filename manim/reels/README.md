@@ -64,3 +64,6 @@ Khoá API ở `~/.config/gemini/tts.env` trên máy dựng: không in, không co
 | `la_0604_composition_inverse_isomorphism.py` | `CompositionInverseIsomorphism` | `la-0604-composition-inverse-isomorphism` | 06-04 |
 | `la_0701_inner_product_and_norm.py` | `InnerProductAndNorm` | `la-0701-inner-product-and-norm` | 07-01 |
 | `la_0702_cauchy_schwarz_and_angle.py` | `CauchySchwarzAndAngle` | `la-0702-cauchy-schwarz-and-angle` | 07-02 |
+| `la_0503_basis_and_dimension.py` | `BasisAndDimension` | `la-0503-basis-and-dimension` | 05-03 |
+| `la_0505_rank_nullity_theorem.py` | `RankNullityTheorem` | `la-0505-rank-nullity-theorem` | 05-05 |
+| `la_0507_polynomial_function_spaces.py` | `PolynomialFunctionSpaces` | `la-0507-polynomial-function-spaces` | 05-07 |

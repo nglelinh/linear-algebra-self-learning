@@ -38,6 +38,10 @@ Phép đạo hàm biến đa thức $p(x) = 2 - x + 4x^2 + x^3 \in P_3$ thành $
 
 {% include interactive-frame.html path="interactives/chapter05/lagrange.html" title="Minh hoạ: cơ sở Lagrange của P₂" description="Kéo p(0), p(1), p(2); xem đa thức nội suy và toạ độ của nó theo hai cơ sở." height="620px" %}
 
+### Video ngắn: Đa thức và hàm số — Khi đạo hàm là ma trận
+
+{% include reel.html src="la-0507-polynomial-function-spaces.mp4" caption="Thế điểm kiểm tra độc lập hàm và bẫy chọn điểm, cơ sở Lagrange ghép parabol 1 + x² không cần giải hệ, cỗ máy dịch chuyển ma trận đạo hàm D trên P₃, nghịch đảo D⁻¹ tính nguyên hàm và sóng Fourier (3 phút 04 giây, có thuyết minh và phụ đề tiếng Việt)." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">

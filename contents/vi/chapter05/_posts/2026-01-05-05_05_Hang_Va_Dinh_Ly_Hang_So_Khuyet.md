@@ -46,6 +46,10 @@ Vì hai tập cột này phân hoạch toàn bộ $n$ cột của $A$, tổng s�
 
 {% include interactive-frame.html path="interactives/chapter05/cot_nhan_3d.html" title="Minh hoạ: hạng và định lý hạng – số khuyết" description="Chọn ma trận hạng 3, 2, 1, 0 và xem dim Col A + dim Nul A = 3." height="760px" %}
 
+### Video ngắn: Định lý hạng – số khuyết — Bảo toàn số chiều
+
+{% include reel.html src="la-0505-rank-nullity-theorem.mp4" caption="Khối lập phương 3D bị ép xuống mặt phẳng Col(A) trong khi Nul(A) co về gốc 0, thanh bảo toàn chiều động cho ma trận 5×7, sơ đồ 4 không gian con cơ bản và số vòng Kirchhoff m − n + 1 (3 phút 04 giây, có thuyết minh và phụ đề tiếng Việt)." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
