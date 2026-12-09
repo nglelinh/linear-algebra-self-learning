@@ -48,6 +48,12 @@ $$
 
 Các thừa số $k$ và $t$ chính là dấu hiệu đặc trưng của ma trận không chéo hoá được, đúng như số hạng $te^{-t}$ trong Bài tập 5 của Bài 09-07.
 
+### Video ngắn: Định lý Cayley–Hamilton và khối Jordan
+
+{% include reel.html
+   src="la-0908-cayley-hamilton-jordan.mp4"
+   caption="Vì sao mọi ma trận vuông đều tự triệt tiêu khi thay vào đa thức đặc trưng p(A) = 0, mẹo tính nhanh A⁻¹ và hạ bậc Aᵏ, hình học khối Jordan 2I + N và nguồn gốc số hạng t·e⁻ᵗ." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">

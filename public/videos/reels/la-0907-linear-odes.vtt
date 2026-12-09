@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:10.539
+Làm sao giải một hệ phương trình vi phân ghép đôi nhau? Đổi sang tọa độ riêng, hệ lập tức tách thành các hàm mũ độc lập!
+
+00:00:04.600 --> 00:00:09.253
+Phần một: bài toán trao đổi nhiệt giữa hai phòng thông nhau.
+
+00:00:09.500 --> 00:00:21.757
+Phòng một bắt đầu ở ba độ, phòng hai ở một độ. Ma trận truyền nhiệt có hai trị riêng là âm một theo hướng một, một và âm ba theo hướng một, âm một.
+
+00:00:22.000 --> 00:00:37.680
+Hiệu nhiệt độ giữa hai phòng tắt cực nhanh theo e mũ trừ ba t. Chỉ sau một lát, hai đường cong chập sát vào nhau rồi cùng nguội chậm về không theo e mũ trừ t.
+
+00:00:41.500 --> 00:00:46.756
+Phần hai: bốn bức tranh pha kinh điển quanh gốc tọa độ.
+
+00:00:47.000 --> 00:00:59.260
+Trị riêng quyết định hoàn toàn hình dáng quỹ đạo. Hai trị riêng thực âm cho nút ổn định, mọi đường cùng hút về gốc và tiếp xúc hướng chậm tắt hơn.
+
+00:00:59.500 --> 00:01:16.780
+Hai trị riêng trái dấu tạo điểm yên ngựa: hút vào một phương rồi vọt ra phương kia. Cặp phức phần thực âm tạo xoáy tắt dần, còn thuần ảo tạo tâm là các elip khép kín.
+
+00:01:20.500 --> 00:01:25.761
+Phần ba: hàm mũ ma trận e mũ A t qua phép chéo hóa.
+
+00:01:26.000 --> 00:01:39.264
+Với ma trận có hai trị riêng âm một và âm hai, ta viết ngay e mũ A t bằng P nhân ma trận chéo e mũ trừ t, e mũ trừ hai t nhân P nghịch đảo.
+
+00:01:39.500 --> 00:01:53.740
+Quan sát hình tròn đơn vị biến dạng theo thời gian: nó co rút nhanh theo hướng v hai rồi ép dẹt dọc theo hướng v một trước khi thu về gốc không.
+
+00:01:57.500 --> 00:02:02.620
+Phần bốn: ứng dụng lò xo giảm chấn trong kỹ thuật.
+
+00:02:03.000 --> 00:02:13.750
+Khi hệ số giảm chấn bằng không, vật dao động điều hòa mãi mãi quanh vị trí cân bằng — ứng với điểm tâm trên mặt phẳng pha.
+
+00:02:14.000 --> 00:02:30.160
+Khi thêm ma sát nhẹ, hệ chuyển thành xoáy ổn định với biên độ tắt dần. Còn khi giảm chấn đủ lớn, vật trượt êm về không mà không hề nảy ngược — ứng với nút ổn định.
+
+00:02:35.500 --> 00:02:41.260
+Phần năm: tiêu chuẩn ổn định và câu hỏi tự kiểm nhanh.
+
+00:02:42.000 --> 00:03:01.680
+Hệ chỉ ổn định khi mọi trị riêng nằm ở nửa mặt phẳng trái có phần thực âm. Với vết âm bốn và định thức âm năm, hai trị riêng là âm năm và dương một — nên gốc là điểm yên ngựa, hoàn toàn không ổn định!

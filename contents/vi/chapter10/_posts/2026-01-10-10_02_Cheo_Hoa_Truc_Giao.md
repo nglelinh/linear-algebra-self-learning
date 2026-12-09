@@ -50,6 +50,12 @@ Còn nếu nhìn theo từng thành phần, $A = \sum_{i=1}^n \lambda_i q_i q_i^
 
 {% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=diag&preset=sym" title="Minh hoạ: chéo hoá trực giao A = QΛQᵀ" description="Với A đối xứng, P là phép quay (trực giao): quay về trục chính, kéo dãn theo Λ, quay lại." height="660px" %}
 
+### Video ngắn: Chéo hoá trực giao và phân tích phổ
+
+{% include reel.html
+   src="la-1002-orthogonal-diagonalization.mp4"
+   caption="Ba bước xoay – kéo dãn – xoay trả về của A = QΛQᵀ, phân tích phổ thành tổng các phép chiếu hạng một, tính nhanh Aᵏ, A⁻¹, √A và ứng dụng làm trắng dữ liệu ZCA." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
