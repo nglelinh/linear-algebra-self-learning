@@ -42,6 +42,10 @@ Mở rộng ý tưởng này, khi có một không gian con $W$ (như một đư
 
 {% include interactive-frame.html path="interactives/chapter07/hinh_chieu_3d.html?mode=line" title="Minh hoạ: phần bù trực giao W⊥" description="Xoay hình: W là đường thẳng thì W⊥ là mặt phẳng vuông góc, và ngược lại." height="720px" %}
 
+### Video ngắn: Họ trực giao & Phần bù trực giao W⊥
+
+{% include reel.html src="la-0703-orthogonal-sets-complement.mp4" caption="Tìm tọa độ tức thì bằng phép chiếu trực giao, hình học phần bù trực giao W⊥ trong ℝ³, bốn không gian con cơ bản và phép thử phân biệt họ trực giao với trực chuẩn." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">

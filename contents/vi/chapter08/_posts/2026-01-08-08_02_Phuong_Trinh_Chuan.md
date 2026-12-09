@@ -40,6 +40,10 @@ Hệ ban đầu $Ax = b$ có $m$ phương trình ($m > n$) và vô nghiệm; h�
 
 {% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=fit&deg=1" title="Minh hoạ: phương trình chuẩn" description="Kéo, thêm, bớt điểm: đường thẳng giải từ AᵀAx̂ = Aᵀb và tổng bình phương sai số." height="640px" %}
 
+### Video ngắn: Phương trình chuẩn AᵀA x̂ = Aᵀb
+
+{% include reel.html src="la-0802-normal-equations.mp4" caption="Hình học sai số trực giao r ⊥ Col(A), đáy paraboloid lồi, khớp đường thẳng hồi quy qua trọng tâm cho 5 điểm dữ liệu và trường hợp cột phụ thuộc tuyến tính." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">
