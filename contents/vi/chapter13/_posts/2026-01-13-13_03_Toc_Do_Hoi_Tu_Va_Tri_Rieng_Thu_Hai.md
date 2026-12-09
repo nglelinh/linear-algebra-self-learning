@@ -32,6 +32,10 @@ Khi khai triển $x_0$ theo các vector riêng của $P$, thành phần ứng v�
 
 {% include interactive-frame.html path="interactives/chapter13/markov.html?mode=rate&preset=slow" title="Minh hoạ: |λ₂| quyết định tốc độ hội tụ" description="So sánh sai số ‖xₖ − π‖ với |λ₂|ᵏ cho các ma trận khác nhau." height="820px" %}
 
+### Video ngắn: Tốc độ hội tụ và trị riêng thứ hai λ₂
+
+{% include reel.html src="la-1303-markov-convergence-lambda2.mp4" caption="Sai số tắt dần theo |λ₂|ᵏ, hiện tượng cổ chai, chuỗi lười ½(I+P), khe phổ và định lý 7 lần xào bài." %}
+
 ## 3. Định nghĩa chính thức và Kết quả chính
 
 Giả sử $P$ chéo hoá được với trị riêng $\lambda_1 = 1 > \lvert\lambda_2\rvert \ge \lvert\lambda_3\rvert \ge \dots$ và vector riêng $v_1 = \pi, v_2, \dots, v_n$. Viết $x_0 = c_1\pi + c_2v_2 + \dots + c_nv_n$. Khi đó (Bài 09-06):

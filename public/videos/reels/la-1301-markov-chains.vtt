@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:10.010
+Làm sao dự báo thời tiết nhiều ngày tới hay mô hình hóa chữ cái trong thơ Pushkin chỉ bằng một phép nhân ma trận?
+
+00:00:04.600 --> 00:00:09.720
+Phần một: mô hình thời tiết hai trạng thái Nắng và Mưa.
+
+00:00:10.000 --> 00:00:23.764
+Nếu hôm nay nắng, ngày mai tám mươi phần trăm nắng tiếp và hai mươi phần trăm mưa. Nếu hôm nay mưa, sáu mươi phần trăm mưa tiếp và bốn mươi phần trăm hửng nắng.
+
+00:00:24.000 --> 00:00:42.259
+Bắt đầu từ x không bằng một, không, nhân liên tiếp với P ta được x một bằng không phẩy tám, không phẩy hai; x hai bằng không phẩy bảy hai, không phẩy hai tám; rồi tiến dần về trạng thái ổn định.
+
+00:00:42.500 --> 00:00:48.780
+Phần hai: hội tụ về phân phối dừng pi bằng hai phần ba, một phần ba.
+
+00:00:48.500 --> 00:01:01.300
+Dù ban đầu trời nắng hay mưa, sau khoảng tám đến mười ngày, xác suất nắng luôn tiến sát về hai phần ba và mưa là một phần ba.
+
+00:01:04.000 --> 00:01:15.840
+Đây chính là véc tơ riêng ứng với trị riêng lambda bằng một của ma trận chuyển P: P nhân pi bằng chính pi.
+
+00:01:19.500 --> 00:01:23.660
+Phần ba: tính chất ma trận ngẫu nhiên cột.
+
+00:01:25.000 --> 00:01:36.360
+Mỗi cột của P gồm các số không âm có tổng đúng bằng một, tương đương một chuyển vị nhân P bằng một chuyển vị.
+
+00:01:41.000 --> 00:01:54.120
+Điều này đảm bảo mọi trị riêng đều có mô đun không vượt quá một và tổng xác suất luôn được bảo toàn bằng một trăm phần trăm.
+
+00:01:56.500 --> 00:02:02.259
+Phần bốn: bước đi ngẫu nhiên trên đồ thị ba đỉnh và hiện tượng chu kỳ.
+
+00:02:02.500 --> 00:02:17.767
+Nếu ở nút hai luôn rẽ sang một hoặc ba, còn ở một hoặc ba luôn quay về hai, phân phối sẽ dao động mãi giữa không, một, không và không phẩy năm, không, không phẩy năm.
+
+00:02:18.000 --> 00:02:26.640
+Nguyên nhân là ma trận này có trị riêng âm một, khiến hệ không thể hội tụ về một điểm duy nhất.
+
+00:02:33.500 --> 00:02:39.257
+Phần năm: phương trình Chapman Kolmogorov và ứng dụng rộng lớn.
+
+00:02:39.500 --> 00:02:56.460
+Lũy thừa ma trận P mũ k cộng l bằng P mũ k nhân P mũ l chính là nền tảng của mô hình ngôn ngữ, chuỗi Markov Monte Carlo và thuật toán xếp hạng trang web!

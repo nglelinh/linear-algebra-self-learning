@@ -77,3 +77,9 @@ Khoá API ở `~/.config/gemini/tts.env` trên máy dựng: không in, không co
 | `la_1104_pseudoinverse.py` | `Pseudoinverse` | `la-1104-pseudoinverse` | 11-04 |
 | `la_1106_svd_image_compression_denoising.py` | `SVDImageCompressionDenoising` | `la-1106-svd-image-compression-denoising` | 11-06 |
 | `la_1202_rotations_in_r3.py` | `RotationsInR3` | `la-1202-rotations-in-r3` | 12-02 |
+| `la-1204-transform-order-pvm` | `la_1204_transform_order_pvm.py` | `TransformOrderPVM` | `2026-01-12-12_04_Chuoi_Bien_Doi_Va_Thu_Tu_Nhan_Ma_Tran.md` |
+| `la-1301-markov-chains` | `la_1301_markov_chains.py` | `MarkovChains` | `2026-01-13-13_01_Chuoi_Markov_Va_Ma_Tran_Chuyen.md` |
+| `la-1303-markov-convergence-lambda2` | `la_1303_markov_convergence_lambda2.py` | `MarkovConvergenceLambda2` | `2026-01-13-13_03_Toc_Do_Hoi_Tu_Va_Tri_Rieng_Thu_Hai.md` |
+| `la-1402-matrix-linear-regression` | `la_1402_matrix_linear_regression.py` | `MatrixLinearRegression` | `2026-01-14-14_02_Hoi_Quy_Tuyen_Tinh_Duoi_Dang_Ma_Tran.md` |
+| `la-1404-matrix-factorization-recsys` | `la_1404_matrix_factorization_recsys.py` | `MatrixFactorizationRecsys` | `2026-01-14-14_04_He_Goi_Y_Bang_Phan_Ra_Ma_Tran.md` |
+| `la-1405-tensors-shapes-einsum` | `la_1405_tensors_shapes_einsum.py` | `TensorsShapesEinsum` | `2026-01-14-14_05_Tensor_Va_Hinh_Dang_Du_Lieu.md` |
