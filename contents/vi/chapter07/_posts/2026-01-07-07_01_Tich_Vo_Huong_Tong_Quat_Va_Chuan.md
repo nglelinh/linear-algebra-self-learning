@@ -37,6 +37,10 @@ Khi thay tích vô hướng Euclid bằng một tích vô hướng có trọng s
 
 {% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=dot" title="Minh hoạ: tích vô hướng, chuẩn và góc" description="Kéo u, v: u·v, ‖u‖, cos θ và hình chiếu thay đổi theo." height="620px" %}
 
+### Video ngắn: Tích vô hướng tổng quát và hình học mới
+
+{% include reel.html src="la-0701-inner-product-and-norm.mp4" caption="Hình tròn đơn vị biến thành elip dưới uᵀMv, đường hyperbol khi vi phạm xác định dương, khoảng cách tích phân giữa hàm f(x) = 1 và g(x) = x trên [0, 1], phép thử hình bình hành giữa chuẩn L₂ và L₁ (3 phút 04 giây, có thuyết minh và phụ đề tiếng Việt)." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">

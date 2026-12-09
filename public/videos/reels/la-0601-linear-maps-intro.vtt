@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:04.738
+Điều kiện đại số nào giúp phân biệt ngay một ánh xạ giữ nguyên lưới không gian với một ánh xạ bẻ cong lưới?
+
+2
+00:00:04.988 --> 00:00:08.021
+Phần một: quan sát phép quay mặt phẳng chín mươi độ quanh gốc toạ độ.
+
+3
+00:00:11.000 --> 00:00:18.885
+Khi quay, toàn bộ các đường lưới vẫn thẳng, song song và cách đều nhau. Hình bình hành tạo bởi u và v quay nguyên khối, nên ảnh của tổng đúng bằng tổng hai ảnh.
+
+4
+00:00:24.000 --> 00:00:28.838
+Đó chính là hai tính chất cốt lõi của ánh xạ tuyến tính: bảo toàn phép cộng và bảo toàn phép nhân vô hướng.
+
+5
+00:00:42.500 --> 00:00:44.817
+Phần hai: điều gì xảy ra với các ánh xạ phi tuyến?
+
+6
+00:00:46.500 --> 00:00:51.848
+Phép tịnh tiến cộng thêm một dịch chuyển hẳn gốc toạ độ ra khỏi điểm không. Vì T tại không khác không, ta loại ngay lập tức.
+
+7
+00:00:59.000 --> 00:01:07.235
+Còn phép bình phương hoành độ x bình, y tuy giữ nguyên gốc toạ độ, nhưng lại kéo giãn không đều các đường thẳng đứng. Vậy điều kiện T tại không bằng không chỉ là cần, chứ chưa đủ!
+
+8
+00:01:22.500 --> 00:01:27.773
+Phần ba: sức mạnh kỳ diệu của ánh xạ tuyến tính — chỉ cần biết ảnh của một cơ sở là xác định được toàn bộ ánh xạ.
+
+9
+00:01:30.000 --> 00:01:37.089
+Biết ảnh của một, một là hai, không, một và ảnh của một, âm một là không, hai, một. Ta tách năm, một bằng ba lần b một cộng hai lần b hai.
+
+10
+00:01:42.000 --> 00:01:47.467
+Nhờ tính tuyến tính, T của năm, một bằng ba lần ảnh thứ nhất cộng hai lần ảnh thứ hai, ra ngay sáu, bốn, năm!
+
+11
+00:02:00.500 --> 00:02:04.349
+Phần bốn: ứng dụng trong kỹ thuật điện và xử lý tín hiệu — nguyên lý chồng chất.
+
+12
+00:02:08.000 --> 00:02:17.320
+Với một hệ thống tuyến tính như mạch lọc âm thanh, đáp ứng với tổng hai sóng tín hiệu đúng bằng tổng các đáp ứng riêng lẻ. Kỹ sư chỉ cần đo đáp ứng với các sóng cơ sở rồi suy ra mọi tín hiệu khác.
+
+13
+00:02:38.000 --> 00:02:43.561
+Phần năm: câu hỏi tự kiểm nhanh với phép gập nửa mặt phẳng T của x, y bằng x, trị tuyệt đối của y.
+
+14
+00:02:45.000 --> 00:02:54.989
+Dù phép biến đổi này giữ nguyên gốc toạ độ, khi áp dụng lên véc tơ không, âm một, nó gập ngược lên thành không, một thay vì đối dấu. Vì T của âm v khác âm T v, ánh xạ này không tuyến tính!
+

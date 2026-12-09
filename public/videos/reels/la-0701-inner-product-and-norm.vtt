@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:06.941
+Khi các đại lượng có đơn vị đo khác nhau hoặc khi ta muốn đo khoảng cách giữa hai hàm số, làm sao tổng quát hoá tích vô hướng mà vẫn giữ nguyên hình học quen thuộc?
+
+2
+00:00:07.191 --> 00:00:11.228
+Phần một: quan sát hình tròn đơn vị biến hình thành hình elip dưới tích vô hướng mới.
+
+3
+00:00:11.478 --> 00:00:19.359
+Khi thay tích vô hướng Euclid bằng dạng u chuyển vị nhân M nhân v với M là ma trận đối xứng xác định dương, hình tròn bán kính một kéo nghiêng thành một elip.
+
+4
+00:00:24.000 --> 00:00:32.689
+Theo hình học mới này, hai véc tơ cơ sở e một và e hai không còn vuông góc nữa vì tích vô hướng của chúng bằng một khác không. Đây cũng là nền tảng của khoảng cách Mahalanobis trong học máy.
+
+5
+00:00:44.500 --> 00:00:47.558
+Phần hai: điều gì xảy ra nếu vi phạm tiên đề xác định dương?
+
+6
+00:00:50.000 --> 00:01:00.073
+Với công thức u một v một trừ u hai v hai, đường chuẩn một vỡ thành đường hyperbol và e hai có bình phương độ dài bằng âm một nhỏ hơn không. Một chuẩn hợp lệ bắt buộc phải luôn dương với mọi véc tơ khác không.
+
+7
+00:01:20.500 --> 00:01:24.215
+Phần ba: mở rộng tích vô hướng sang không gian hàm liên tục trên đoạn không đến một.
+
+8
+00:01:27.000 --> 00:01:33.452
+Thay tổng hữu hạn bằng tích phân của f x nhân g x, ta đo được khoảng cách trung bình bình phương giữa hàm hằng một và đường thẳng y bằng x.
+
+9
+00:01:39.000 --> 00:01:44.772
+Phần diện tích màu vàng dưới đường cong một trừ x tất cả bình phương tích luỹ đến đúng một phần ba, cho khoảng cách bằng một chia căn ba.
+
+10
+00:01:58.500 --> 00:02:02.094
+Phần bốn: phép thử hình bình hành để biết một chuẩn có đến từ tích vô hướng hay không.
+
+11
+00:02:05.000 --> 00:02:11.198
+Mọi chuẩn sinh bởi tích vô hướng đều thoả tổng bình phương hai đường chéo bằng hai lần tổng bình phương hai cạnh, như hình tròn L hai bên trái.
+
+12
+00:02:18.000 --> 00:02:26.549
+Ngược lại, chuẩn L một hình thoi bên phải cho bốn cộng bốn bằng tám, khác bốn. Vì phá vỡ đồng nhất thức hình bình hành nên chuẩn L một không sinh bởi tích vô hướng nào cả.
+
+13
+00:02:37.000 --> 00:02:41.830
+Phần năm: câu hỏi tự kiểm nhanh với tích vô hướng có trọng số hai u một v một cộng năm u hai v hai.
+
+14
+00:02:43.000 --> 00:02:53.325
+Thế u bằng một, âm hai và v bằng ba, một: thành phần đầu cho dương sáu, thành phần sau cho âm mười, cộng lại ra âm bốn. Còn chuẩn của u là căn của hai cộng hai mươi, bằng căn hai mươi hai!
+
