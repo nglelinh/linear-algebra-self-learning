@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Minh hoạ: Trị riêng và vectơ riêng</title>
+<title>Minh hoạ: Trị riêng và vector riêng</title>
 <script src="../assets/la-i18n.js"></script>
 <link rel="stylesheet" href="../assets/la-kit.css">
 </head>
 <body>
 <div class="la-wrap">
-  <p class="la-title">Trị riêng và vectơ riêng của ma trận 2 × 2</p>
-  <p class="la-sub">Kéo x (đen) quanh đường tròn. Khi Ax (xanh lá) nằm cùng đường thẳng với x, x là một vectơ riêng.</p>
+  <p class="la-title">Trị riêng và vector riêng của ma trận 2 × 2</p>
+  <p class="la-sub">Kéo x (đen) quanh đường tròn. Khi Ax (xanh lá) nằm cùng đường thẳng với x, x là một vector riêng.</p>
   <div class="la-grid">
     <div class="la-panel">
       <div class="la-tabs" id="tabs"><button data-mode="eig">Tìm hướng riêng</button><button data-mode="diag">Chéo hoá A = PDP⁻¹</button><button data-mode="power">Luỹ thừa Aᵏx</button></div>
       <div class="la-row"><label>A =</label><div id="A"></div></div>
-      <div class="la-row"><select id="preset"><option value="">— ma trận mẫu —</option><option value="sym">Đối xứng [2 1; 1 2]</option><option value="gen">Hai trị riêng thực [3 1; 0 2]</option><option value="neg">Có trị riêng âm [1 2; 2 −2]</option><option value="shear">Trượt [1 1; 0 1] (thiếu vectơ riêng)</option><option value="scal">Vô hướng 2I</option><option value="rot">Quay 60° (trị riêng phức)</option><option value="spiral">Quay và co [0,8 −0,6; 0,6 0,8]</option><option value="markov">Ma trận Markov [0,9 0,2; 0,1 0,8]</option></select></div>
+      <div class="la-row"><select id="preset"><option value="">— ma trận mẫu —</option><option value="sym">Đối xứng [2 1; 1 2]</option><option value="gen">Hai trị riêng thực [3 1; 0 2]</option><option value="neg">Có trị riêng âm [1 2; 2 −2]</option><option value="shear">Trượt [1 1; 0 1] (thiếu vector riêng)</option><option value="scal">Vô hướng 2I</option><option value="rot">Quay 60° (trị riêng phức)</option><option value="spiral">Quay và co [0,8 −0,6; 0,6 0,8]</option><option value="markov">Ma trận Markov [0,9 0,2; 0,1 0,8]</option></select></div>
       <div class="la-row" id="arow"><button class="la-btn" id="anim">Cho x quay một vòng</button></div>
       <div class="la-row" id="srow"><label>bước</label><input type="range" id="st" min="0" max="3" step="0.01" value="0"><output id="st-o"></output></div>
       <div class="la-row" id="krow"><label>k</label><input type="range" id="k" min="0" max="20" step="1" value="0"><output id="k-o"></output><button class="la-btn" id="kp">+1</button></div>
@@ -62,13 +62,13 @@
   }
   const notes = {
     eig: '<p>Av = λv nghĩa là A chỉ kéo dãn (hoặc lật) v mà không đổi hướng. Đường nét đứt là các hướng riêng. Đường tròn đơn vị biến thành elip (xanh lá).</p><p>Trị riêng là nghiệm của đa thức đặc trưng λ² − (vết A)λ + det A = 0. Với ma trận quay, đa thức này không có nghiệm thực: không hướng nào được giữ nguyên. Phép trượt chỉ có một hướng riêng.</p>',
-    diag: '<p>Kéo thanh "bước" từ 0 tới 3: P⁻¹ đổi sang toạ độ theo các vectơ riêng (lưới nghiêng thành lưới vuông), D kéo dãn dọc hai trục theo λ₁, λ₂, rồi P đưa về toạ độ cũ. Kết quả chính là A: A = PDP⁻¹.</p>',
-    power: '<p>Nhân x lặp lại với A. Thành phần theo hướng riêng có |λ| lớn nhất tăng nhanh nhất, nên hướng của Aᵏx (vẽ đã chuẩn hoá) tiến về vectơ riêng trội (nét đứt đỏ). Tốc độ phụ thuộc tỉ số |λ₂/λ₁|.</p>'
+    diag: '<p>Kéo thanh "bước" từ 0 tới 3: P⁻¹ đổi sang toạ độ theo các vector riêng (lưới nghiêng thành lưới vuông), D kéo dãn dọc hai trục theo λ₁, λ₂, rồi P đưa về toạ độ cũ. Kết quả chính là A: A = PDP⁻¹.</p>',
+    power: '<p>Nhân x lặp lại với A. Thành phần theo hướng riêng có |λ| lớn nhất tăng nhanh nhất, nên hướng của Aᵏx (vẽ đã chuẩn hoá) tiến về vector riêng trội (nét đứt đỏ). Tốc độ phụ thuộc tỉ số |λ₂/λ₁|.</p>'
   };
   function update() {
     const E = eig(); let h = 'vết A = ' + LA.f(E.tr) + ', det A = ' + LA.f(E.d) + '<br>đa thức đặc trưng: λ² − ' + LA.f(E.tr) + 'λ + ' + LA.f(E.d);
     if (E.complex) h += '<br><span class="la-bad">Trị riêng phức</span>: λ = ' + LA.f(E.re, 3) + ' ± ' + LA.f(E.im, 3) + 'i, |λ| = ' + LA.f(Math.hypot(E.re, E.im), 3) + '<br>không có hướng riêng thực';
-    else { h += '<br><b>λ₁</b> = ' + LA.f(E.l1, 3) + ', v₁ = ' + LA.vec(E.v1, 3); if (E.defective) h += '<br>λ kép nhưng chỉ có <b>một</b> hướng riêng: không chéo hoá được'; else h += '<br><b>λ₂</b> = ' + LA.f(E.l2, 3) + ', v₂ = ' + LA.vec(E.v2, 3) + (E.rep ? '<br>λ kép, mọi vectơ đều là vectơ riêng' : ''); if (Math.abs(A[0][1] - A[1][0]) < 1e-9 && !E.rep) h += '<br>A đối xứng: v₁ · v₂ = ' + LA.f(LA.dot(E.v1, E.v2), 4) + ' (vuông góc)'; }
+    else { h += '<br><b>λ₁</b> = ' + LA.f(E.l1, 3) + ', v₁ = ' + LA.vec(E.v1, 3); if (E.defective) h += '<br>λ kép nhưng chỉ có <b>một</b> hướng riêng: không chéo hoá được'; else h += '<br><b>λ₂</b> = ' + LA.f(E.l2, 3) + ', v₂ = ' + LA.vec(E.v2, 3) + (E.rep ? '<br>λ kép, mọi vector đều là vector riêng' : ''); if (Math.abs(A[0][1] - A[1][0]) < 1e-9 && !E.rep) h += '<br>A đối xứng: v₁ · v₂ = ' + LA.f(LA.dot(E.v1, E.v2), 4) + ' (vuông góc)'; }
     if (mode === 'eig') { const x = xv(), Ax = LA.matVec(A, x), cr = x[0] * Ax[1] - x[1] * Ax[0]; h += '<br><b>x</b> = ' + LA.vec(x) + ', <b>Ax</b> = ' + LA.vec(Ax) + (Math.abs(cr) < 0.03 ? '<br><span class="la-ok">Ax ∥ x: Ax ≈ ' + LA.f(LA.dot(Ax, x), 2) + '·x</span>' : ''); }
     if (mode === 'diag' && !E.complex && !E.defective) h += '<br>P = [v₁ v₂], D = diag(' + LA.f(E.l1, 3) + '; ' + LA.f(E.l2, 3) + ')<br>giai đoạn: ' + (st < 1 ? 'P⁻¹' : st < 2 ? 'D' : st < 3 ? 'P' : 'xong, ảnh = A');
     if (mode === 'power') { let v = x0.slice(); for (let i = 0; i < k; i++) v = LA.matVec(A, v); const u = LA.scale(1 / (LA.norm(v) || 1), v); h += '<br>k = ' + k + ': Aᵏx = ' + LA.vec(v, 3) + '<br>hướng: ' + LA.vec(u, 3) + (!E.complex ? '<br>|λ₂/λ₁| = ' + LA.f(Math.abs(E.l2 / E.l1), 3) : ''); }

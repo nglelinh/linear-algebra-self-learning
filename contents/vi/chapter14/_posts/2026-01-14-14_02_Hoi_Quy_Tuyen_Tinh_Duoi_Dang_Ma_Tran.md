@@ -157,7 +157,7 @@ $r = Xw - y = (0{,}1;\ -0{,}3;\ 0{,}3;\ -0{,}1)$. Tổng các thành phần $= 0
 <details>
 <summary>Đáp án</summary>
 
-$\eta = 0{,}25 > 0{,}238$: $\lvert 1 - 0{,}25 \cdot 8{,}405 \rvert \approx 1{,}10 > 1$, thành phần theo vectơ riêng của $\lambda_{\max}$ dao động và lớn dần, thuật toán phân kỳ. Tốt nhất $\eta = 2/(0{,}595 + 8{,}405) = 2/9 \approx 0{,}222$, với $\rho = (8{,}405 - 0{,}595)/9 \approx 0{,}868$.
+$\eta = 0{,}25 > 0{,}238$: $\lvert 1 - 0{,}25 \cdot 8{,}405 \rvert \approx 1{,}10 > 1$, thành phần theo vector riêng của $\lambda_{\max}$ dao động và lớn dần, thuật toán phân kỳ. Tốt nhất $\eta = 2/(0{,}595 + 8{,}405) = 2/9 \approx 0{,}222$, với $\rho = (8{,}405 - 0{,}595)/9 \approx 0{,}868$.
 
 </details>
 
@@ -175,7 +175,7 @@ $\nabla L_\lambda = \tfrac2n X^T(Xw - y) + 2\lambda w$. Cho bằng $0$: $(X^TX +
 <details>
 <summary>Đáp án</summary>
 
-`for k in range(K): w -= eta * 2/n * X.T @ (X @ w - y)`. Với $0{,}05$ hội tụ chậm ($\rho \approx 0{,}97$); với $0{,}2$ khoảng 100 bước; với $0{,}25$ đồ thị tăng vọt (phân kỳ). Trên thang log, phần đuôi gần như một đường thẳng với độ dốc $2\log\rho$ (vì $L - L^{\star}$ tỉ lệ với bình phương sai số).
+`for k in range(K): w -= eta * 2/n * X.T @ (X @ w - y)`. Với $0{,}05$ hội tụ chậm ($\rho \approx 0{,}97$); với $0{,}2$ khoảng 100 bước; với $0{,}25$ đồ thị tăng vọt (phân kỳ). Trên thang log, phần đuôi gần như một đường thẳng với độ dốc $2\log\rho$ (vì $L - L^{\star}$ tỷ lệ với bình phương sai số).
 
 </details>
 
@@ -203,7 +203,7 @@ $\nabla L_\lambda = \tfrac2n X^T(Xw - y) + 2\lambda w$. Cho bằng $0$: $(X^TX +
 6. $X^T W (Xw - y)$.
 7. $\hat{w} = (X^T W X)^{-1} X^T W y$.
 8. Không, vì $X^T X$ có hạng tối đa $n < d$ nên suy biến; dùng Ridge hoặc nghiệm chuẩn tối thiểu $X^T(XX^T)^{-1}y$.
-9. Theo định lý Pythagoras trong không gian vectơ đã quy tâm.
+9. Theo định lý Pythagoras trong không gian vector đã quy tâm.
 10. $w \leftarrow w - \eta (x_i^T w - y_i) x_i$.
 
 </details>

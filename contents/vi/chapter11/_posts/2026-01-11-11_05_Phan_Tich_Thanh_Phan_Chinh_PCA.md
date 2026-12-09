@@ -7,7 +7,7 @@ lang: vi
 categories:
 - chapter11
 lesson_type: required
-excerpt: "Trừ trung bình, lấy SVD của ma trận dữ liệu: các vectơ kỳ dị phải là các hướng phương sai lớn nhất, σᵢ²/(n−1) là phương sai dọc mỗi hướng."
+excerpt: "Trừ trung bình, lấy SVD của ma trận dữ liệu: các vector kỳ dị phải là các hướng phương sai lớn nhất, σᵢ²/(n−1) là phương sai dọc mỗi hướng."
 ---
 
 <div class="textbook-objectives" markdown="1">
@@ -28,7 +28,7 @@ Cho bốn điểm dữ liệu trong mặt phẳng: $(3, 2)$, $(2, 3)$, $(0, -1)$
 
 ## 2. Trực giác và Khám phá
 
-Bài 10-06 đã trả lời: hướng giữ lại nhiều thông tin nhất là hướng có phương sai lớn nhất, chính là vectơ riêng ứng với trị riêng lớn nhất của ma trận hiệp phương sai. **PCA** (Principal Component Analysis) là quy trình đầy đủ dựa trên ý tưởng đó, và SVD là cách tính trực tiếp không cần lập ma trận hiệp phương sai.
+Bài 10-06 đã trả lời: hướng giữ lại nhiều thông tin nhất là hướng có phương sai lớn nhất, chính là vector riêng ứng với trị riêng lớn nhất của ma trận hiệp phương sai. **PCA** (Principal Component Analysis) là quy trình đầy đủ dựa trên ý tưởng đó, và SVD là cách tính trực tiếp không cần lập ma trận hiệp phương sai.
 
 **Quy trình PCA** cho $n$ điểm dữ liệu $x_1, \dots, x_n \in \mathbb{R}^d$:
 
@@ -45,7 +45,7 @@ Bài 10-06 đã trả lời: hướng giữ lại nhiều thông tin nhất là 
 
 {% include reel.html src="pca-rotating-axis.mp4" caption="Bốn điểm (3; 2), (2; 3), (0; −1), (−1; 0), tâm μ = (1; 1). Quay một trục thử và đo phương sai của hình chiếu: lớn nhất bằng 6 ở 45°, theo v₁ = (1; 1)/√2; nhỏ nhất 2/3 ở 135°. v₁ giải thích 90% phương sai. Điểm số theo v₁: (3; 3; −3; −3)/√2. Bản im lặng." %}
 
-### Video ngắn: PCA là vectơ riêng của ma trận hiệp phương sai
+### Video ngắn: PCA là vector riêng của ma trận hiệp phương sai
 
 {% include reel.html src="pca-covariance-eigen.mp4" caption="200 điểm có ma trận hiệp phương sai Σ = [10 6; 6 5]. Quay trục thử: phương sai hình chiếu uᵀΣu lớn nhất bằng 14 ở 33,7° và nhỏ nhất bằng 1 ở hướng vuông góc. Σ biến đường tròn đơn vị thành elip; chỉ hai hướng (3; 2) và (2; −3) không bị lệch: đó là vectơ riêng. λ² − 15λ + 14 = 0 cho λ = 14 và 1, trục chính giữ 14/15 ≈ 93,3% phương sai. So sánh hồi quy y theo x (hệ số góc 0,6), x theo y (5/6) và trục chính (2/3). Đổi đơn vị y × 10 làm trục chính quay tới 83° (giữ 99,5%), nên cần chuẩn hoá. Bản im lặng." %}
 
@@ -64,7 +64,7 @@ Vì vậy PCA vừa là "hướng phương sai lớn nhất" vừa là "mặt ph
 Tỷ lệ phương sai giải thích bởi $k$ thành phần đầu là $\dfrac{\sigma_1^2 + \dots + \sigma_k^2}{\sigma_1^2 + \dots + \sigma_d^2}$, đúng bằng tỷ lệ "năng lượng" của Bài 11-03. Chọn $k$ nhỏ nhất đạt ngưỡng (chẳng hạn $90\%$ hoặc $95\%$), hoặc theo khuỷu của đồ thị (scree plot).
 
 <div class="textbook-statement" markdown="1">
-**Ghi nhớ (hướng phương sai lớn nhất).** Hướng đơn vị $u$ làm cực đại phương sai của hình chiếu $u^TCu$ là vectơ riêng $v_1$ ứng với trị riêng lớn nhất $\lambda_1$ của ma trận hiệp phương sai $C$, và phương sai dọc hướng đó bằng đúng $\lambda_1$. Chỉ giữ $v_1$ thì tỷ lệ phương sai giữ lại là
+**Ghi nhớ (hướng phương sai lớn nhất).** Hướng đơn vị $u$ làm cực đại phương sai của hình chiếu $u^TCu$ là vector riêng $v_1$ ứng với trị riêng lớn nhất $\lambda_1$ của ma trận hiệp phương sai $C$, và phương sai dọc hướng đó bằng đúng $\lambda_1$. Chỉ giữ $v_1$ thì tỷ lệ phương sai giữ lại là
 
 $$
 \frac{\lambda_1}{\lambda_1 + \lambda_2 + \dots + \lambda_d} = \frac{\lambda_1}{\operatorname{tr} C}.
@@ -88,7 +88,7 @@ $X^TX$ có trị riêng $18$ (hướng $(1, 1)$) và $2$ (hướng $(1, -1)$), n
 ## 5. Ứng dụng
 
 - **Trực quan hoá.** Chiếu dữ liệu nhiều chiều (ảnh, biểu hiện gen, embedding) lên hai thành phần chính đầu để vẽ trên mặt phẳng.
-- **Khuôn mặt riêng (eigenfaces).** Mỗi ảnh khuôn mặt $64 \times 64$ là một vectơ trong $\mathbb{R}^{4096}$; vài chục thành phần chính đã đủ để nhận dạng và tái tạo khá tốt.
+- **Khuôn mặt riêng (eigenfaces).** Mỗi ảnh khuôn mặt $64 \times 64$ là một vector trong $\mathbb{R}^{4096}$; vài chục thành phần chính đã đủ để nhận dạng và tái tạo khá tốt.
 - **Liên hệ học sâu.** PCA là một *autoencoder tuyến tính*: mã hoá $z = V_k^T(x - \mu)$, giải mã $\hat x = \mu + V_kz$, và Định lý 1 nói đây là cặp mã hoá–giải mã tuyến tính có sai số tái tạo nhỏ nhất (khoá Học sâu, Chương 12).
 
 ```python
@@ -212,7 +212,7 @@ Phương sai mẫu dọc theo thành phần chính thứ $i$ là $\lambda_i = \f
 <details markdown="1">
 <summary>Đáp án</summary>
 
-$\operatorname{tr} C = 7$, $\det C = 6$, nên trị riêng của $C$ là $\lambda_1 = 6$ và $\lambda_2 = 1$. Vectơ riêng đơn vị ứng với $\lambda_1 = 6$ là $v_1 = \frac{1}{\sqrt{5}}(2, 1)^T$. Tỷ lệ phương sai giữ lại là $6 / (6 + 1) = 6/7 \approx 85{,}7\%$.
+$\operatorname{tr} C = 7$, $\det C = 6$, nên trị riêng của $C$ là $\lambda_1 = 6$ và $\lambda_2 = 1$. Vector riêng đơn vị ứng với $\lambda_1 = 6$ là $v_1 = \frac{1}{\sqrt{5}}(2, 1)^T$. Tỷ lệ phương sai giữ lại là $6 / (6 + 1) = 6/7 \approx 85{,}7\%$.
 
 </details>
 
@@ -234,7 +234,7 @@ Tổng phương sai tăng thêm đúng bằng $\operatorname{Var}(x_1)$, và hư
 
 </details>
 
-**Bài tập 10 (nâng cao).** Chứng minh rằng trong mọi vectơ đơn vị $v \in \mathbb{R}^d$, hướng tối đa hoá phương sai chiếu $\frac{1}{n-1}\|Xv\|_2^2$ chính là vectơ kỳ dị phải thứ nhất $v_1$ của ma trận dữ liệu đã quy tâm $X$, với giá trị lớn nhất bằng $\frac{\sigma_1^2}{n-1}$.
+**Bài tập 10 (nâng cao).** Chứng minh rằng trong mọi vector đơn vị $v \in \mathbb{R}^d$, hướng tối đa hoá phương sai chiếu $\frac{1}{n-1}\|Xv\|_2^2$ chính là vector kỳ dị phải thứ nhất $v_1$ của ma trận dữ liệu đã quy tâm $X$, với giá trị lớn nhất bằng $\frac{\sigma_1^2}{n-1}$.
 
 <details markdown="1">
 <summary>Đáp án</summary>

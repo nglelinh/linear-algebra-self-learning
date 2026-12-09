@@ -23,7 +23,7 @@
       <div class="la-row"><label>k</label><input type="range" id="k" min="0" max="5" step="1" value="0"><output id="k-o"></output></div>
       <div class="la-row"><label>tô</label><select id="sl"><option value="pt">một phần tử T[i, j, k]</option><option value="fiber">thớ T[i, j, :]</option><option value="slice">lát cắt T[i, :, :]</option></select></div>
       <div class="la-readout" id="out"></div>
-      <div class="la-note"><p>Vô hướng là tensor bậc 0, vectơ bậc 1, ma trận bậc 2. Tensor bậc 3 có ba chỉ số, ví dụ một ảnh màu cao × rộng × 3 kênh. Trong bộ nhớ, các số được xếp thành một dãy dài theo thứ tự hàng (chỉ số cuối chạy nhanh nhất): vị trí = i·d₂·d₃ + j·d₃ + k. Phép <b>reshape</b> chỉ đổi cách nhóm dãy đó, ví dụ thành ma trận d₁ × (d₂d₃), nên tổng số phần tử phải giữ nguyên.</p></div>
+      <div class="la-note"><p>Vô hướng là tensor bậc 0, vector bậc 1, ma trận bậc 2. Tensor bậc 3 có ba chỉ số, ví dụ một ảnh màu cao × rộng × 3 kênh. Trong bộ nhớ, các số được xếp thành một dãy dài theo thứ tự hàng (chỉ số cuối chạy nhanh nhất): vị trí = i·d₂·d₃ + j·d₃ + k. Phép <b>reshape</b> chỉ đổi cách nhóm dãy đó, ví dụ thành ma trận d₁ × (d₂d₃), nên tổng số phần tử phải giữ nguyên.</p></div>
     </div>
     <div class="la-stage"><canvas id="c3"></canvas><canvas id="flat"></canvas></div>
   </div>
@@ -52,7 +52,7 @@
   function clampIx() { ['i', 'j', 'k'].forEach((id, t) => { g(id).max = d[t] - 1; if (ix[t] > d[t] - 1) { ix[t] = d[t] - 1; } g(id).value = ix[t]; g(id + '-o').textContent = ix[t]; }); }
   function update() {
     clampIx(); const n = d[0] * d[1] * d[2], off = ix[0] * d[1] * d[2] + ix[1] * d[2] + ix[2], m = g('sl').value;
-    g('out').innerHTML = 'hình dạng: (' + d.join(', ') + '), số phần tử: ' + d.join(' · ') + ' = ' + n + '<br>' + (m === 'pt' ? 'T[' + ix.join(', ') + '] ở vị trí ' + ix[0] + '·' + d[1] * d[2] + ' + ' + ix[1] + '·' + d[2] + ' + ' + ix[2] + ' = <b>' + off + '</b>' : m === 'fiber' ? 'T[' + ix[0] + ', ' + ix[1] + ', :] là vectơ ' + d[2] + ' số' : 'T[' + ix[0] + ', :, :] là ma trận ' + d[1] + ' × ' + d[2]) + '<br>reshape hợp lệ, ví dụ: (' + n + '), (' + d[0] + ', ' + d[1] * d[2] + '), (' + d[0] * d[1] + ', ' + d[2] + ')';
+    g('out').innerHTML = 'hình dạng: (' + d.join(', ') + '), số phần tử: ' + d.join(' · ') + ' = ' + n + '<br>' + (m === 'pt' ? 'T[' + ix.join(', ') + '] ở vị trí ' + ix[0] + '·' + d[1] * d[2] + ' + ' + ix[1] + '·' + d[2] + ' + ' + ix[2] + ' = <b>' + off + '</b>' : m === 'fiber' ? 'T[' + ix[0] + ', ' + ix[1] + ', :] là vector ' + d[2] + ' số' : 'T[' + ix[0] + ', :, :] là ma trận ' + d[1] + ' × ' + d[2]) + '<br>reshape hợp lệ, ví dụ: (' + n + '), (' + d[0] + ', ' + d[1] * d[2] + '), (' + d[0] * d[1] + ', ' + d[2] + ')';
     V.draw(); flat();
   }
   ['d1', 'd2', 'd3'].forEach((id, t) => LA.slider(id, v => { d[t] = v; update(); })); ['i', 'j', 'k'].forEach((id, t) => LA.slider(id, v => { ix[t] = v; update(); }));

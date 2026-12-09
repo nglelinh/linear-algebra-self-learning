@@ -17,7 +17,7 @@ excerpt: "det A là hệ số co giãn diện tích (thể tích) có dấu củ
 - tính định thức cấp 2 và cấp 3;
 - giải thích $\lvert \det A \rvert$ là diện tích hình bình hành (thể tích khối hộp) dựng trên các cột của $A$;
 - giải thích dấu của định thức qua định hướng: có lật hình hay không;
-- dùng định thức để tính diện tích tam giác và kiểm tra ba vectơ đồng phẳng.
+- dùng định thức để tính diện tích tam giác và kiểm tra ba vector đồng phẳng.
 
 </div>
 
@@ -37,7 +37,7 @@ Vẽ hình chữ nhật $4 \times 3$ bao quanh nó (các đỉnh $(0,0)$, $(3,1)
 - **Dấu của $\det A$ là định hướng:** Nếu góc quay nhỏ hơn $180^\circ$ từ cột thứ nhất $u$ đến cột thứ hai $v$ là ngược chiều kim đồng hồ (giống từ $e_1$ tới $e_2$), thì $\det A > 0$: phép biến đổi giữ nguyên định hướng. Nếu góc quay đó cùng chiều kim đồng hồ, thì $\det A < 0$: hình bị lật như soi gương. Trong $\mathbb{R}^3$, $\det A > 0$ tương ứng với bộ ba $(u, v, w)$ thuận theo quy tắc bàn tay phải.
 - **Trường hợp suy biến $\det A = 0$:** Khi hai cột cùng phương (hoặc ba cột đồng phẳng), hình bình hành dẹt thành đoạn thẳng (hoặc khối hộp dẹt thành mặt phẳng), diện tích/thể tích bằng $0$ và $A$ không khả nghịch.
 
-Hãy kéo các vectơ cột trong khung tương tác và xem video ngắn dưới đây để quan sát trực tiếp sự co giãn diện tích và hiện tượng lật hình khi $\det A$ đổi dấu:
+Hãy kéo các vector cột trong khung tương tác và xem video ngắn dưới đây để quan sát trực tiếp sự co giãn diện tích và hiện tượng lật hình khi $\det A$ đổi dấu:
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=det" title="Minh hoạ: định thức là hệ số phóng diện tích" description="Kéo hai cột của A: ô vuông đơn vị thành hình bình hành có diện tích ∣det A∣; chữ F bị lật khi det A < 0." height="640px" %}
 
@@ -92,7 +92,7 @@ và $\lvert \det A \rvert$ là thể tích khối hộp (hình hộp xiên) dự
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Viết $v \times w$ theo Định nghĩa 4 của Bài 1.3 rồi nhân vô hướng với $u = (a_{11}, a_{21}, a_{31})$; so sánh với khai triển của $\det A$ (đã sắp lại theo cột đầu) thấy hai biểu thức trùng nhau. Về thể tích: đáy là hình bình hành dựng trên $v, w$, có diện tích $\lVert v \times w \rVert$ (công nhận, sẽ thấy lại ở Bài 4.5). Vectơ $v \times w$ vuông góc với đáy, nên chiều cao là độ dài hình chiếu của $u$ lên hướng đó, bằng $\lvert u \cdot (v \times w) \rvert / \lVert v \times w \rVert$. Nhân đáy với chiều cao được $\lvert u \cdot (v \times w) \rvert$.
+**Chứng minh.** Viết $v \times w$ theo Định nghĩa 4 của Bài 1.3 rồi nhân vô hướng với $u = (a_{11}, a_{21}, a_{31})$; so sánh với khai triển của $\det A$ (đã sắp lại theo cột đầu) thấy hai biểu thức trùng nhau. Về thể tích: đáy là hình bình hành dựng trên $v, w$, có diện tích $\lVert v \times w \rVert$ (công nhận, sẽ thấy lại ở Bài 4.5). Vector $v \times w$ vuông góc với đáy, nên chiều cao là độ dài hình chiếu của $u$ lên hướng đó, bằng $\lvert u \cdot (v \times w) \rvert / \lVert v \times w \rVert$. Nhân đáy với chiều cao được $\lvert u \cdot (v \times w) \rvert$.
 </div>
 
 ## 4. Ví dụ minh họa và Tính toán
@@ -108,13 +108,13 @@ Phép biến đổi $x \mapsto Bx$ biến khối lập phương đơn vị thàn
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2 (ba vectơ đồng phẳng).** Ba vectơ $(1, 2, 3)$, $(4, 5, 6)$, $(7, 8, 9)$ ở Bài 1.5 cho
+**Ví dụ 2 (ba vector đồng phẳng).** Ba vector $(1, 2, 3)$, $(4, 5, 6)$, $(7, 8, 9)$ ở Bài 1.5 cho
 
 $$
 \begin{vmatrix} 1 & 4 & 7 \\ 2 & 5 & 8 \\ 3 & 6 & 9 \end{vmatrix} = 1(45 - 48) - 4(18 - 24) + 7(12 - 15) = -3 + 24 - 21 = 0 .
 $$
 
-Khối hộp dẹt, thể tích $0$: ba vectơ nằm trên cùng một mặt phẳng qua gốc, tức phụ thuộc tuyến tính.
+Khối hộp dẹt, thể tích $0$: ba vector nằm trên cùng một mặt phẳng qua gốc, tức phụ thuộc tuyến tính.
 </div>
 
 <div class="textbook-example" markdown="1">
@@ -166,7 +166,7 @@ Diện tích mới là $3 \cdot \lvert -4 \rvert = 12$. Vì $\det A < 0$, địn
 
 </details>
 
-**Câu 4.** Tính thể tích khối hộp dựng trên ba vectơ $u = (2, 1, 0)$, $v = (1, 3, -1)$, $w = (0, 2, 1)$.
+**Câu 4.** Tính thể tích khối hộp dựng trên ba vector $u = (2, 1, 0)$, $v = (1, 3, -1)$, $w = (0, 2, 1)$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -192,7 +192,7 @@ Tổng diện tích là $12.5 + 7.5 = 20\ \text{m}^2$.
 
 ### Tầng 4: Chứng minh & Lập luận
 
-**Câu 6.** Cho hai vectơ $u, v \in \mathbb{R}^2$ khác $0$. Chứng minh rằng $\det([u\ v]) = 0$ khi và chỉ khi tồn tại số thực $k$ sao cho $u = kv$ hoặc $v = ku$.
+**Câu 6.** Cho hai vector $u, v \in \mathbb{R}^2$ khác $0$. Chứng minh rằng $\det([u\ v]) = 0$ khi và chỉ khi tồn tại số thực $k$ sao cho $u = kv$ hoặc $v = ku$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -264,7 +264,7 @@ Khai triển (hoặc trừ hàng 1 khỏi hai hàng còn lại) cho định th�
 
 </details>
 
-**Bài tập 7 (cơ bản).** Tính diện tích hình bình hành tạo bởi hai vectơ $u = (3, 1)$ và $v = (-1, 4)$ trong $\mathbb{R}^2$.
+**Bài tập 7 (cơ bản).** Tính diện tích hình bình hành tạo bởi hai vector $u = (3, 1)$ và $v = (-1, 4)$ trong $\mathbb{R}^2$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -273,7 +273,7 @@ Diện tích bằng $\lvert \det([u\ v]) \rvert = \left\lvert \begin{vmatrix} 3 
 
 </details>
 
-**Bài tập 8 (vận dụng).** Tính thể tích hình hộp tạo bởi ba vectơ $u = (1, 2, 0)$, $v = (0, 1, 3)$, $w = (2, 0, 1)$ trong $\mathbb{R}^3$. Bộ $(u, v, w)$ mang định hướng thuận (bàn tay phải) hay nghịch?
+**Bài tập 8 (vận dụng).** Tính thể tích hình hộp tạo bởi ba vector $u = (1, 2, 0)$, $v = (0, 1, 3)$, $w = (2, 0, 1)$ trong $\mathbb{R}^3$. Bộ $(u, v, w)$ mang định hướng thuận (bàn tay phải) hay nghịch?
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>

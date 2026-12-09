@@ -23,7 +23,7 @@ excerpt: "Cùng một ánh xạ có các ma trận khác nhau trong các cơ s�
 
 ## 1. Bài toán mở đầu
 
-Ma trận $A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ làm gì với mặt phẳng? Nhìn các cột thì khó nói. Nhưng thử với hai vectơ đặc biệt: $A(1, 1) = (3, 3) = 3(1, 1)$ và $A(1, -1) = (1, -1)$. Vậy $A$ kéo giãn gấp 3 theo đường chéo $y = x$ và giữ nguyên đường chéo $y = -x$. Trong cơ sở $B = \{(1, 1), (1, -1)\}$, ánh xạ này chỉ là
+Ma trận $A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ làm gì với mặt phẳng? Nhìn các cột thì khó nói. Nhưng thử với hai vector đặc biệt: $A(1, 1) = (3, 3) = 3(1, 1)$ và $A(1, -1) = (1, -1)$. Vậy $A$ kéo giãn gấp 3 theo đường chéo $y = x$ và giữ nguyên đường chéo $y = -x$. Trong cơ sở $B = \{(1, 1), (1, -1)\}$, ánh xạ này chỉ là
 
 $$
 [T]_B = \begin{bmatrix} 3 & 0 \\ 0 & 1 \end{bmatrix} .
@@ -35,7 +35,7 @@ Cùng một phép biến đổi, nhưng chọn đúng hệ trục thì ma trận
 
 ## 2. Trực giác và Khám phá
 
-Hãy hình dung bạn đang mô tả một phép biến đổi $T$ trên mặt phẳng. Trong hệ trục mới $B = \{b_1, b_2\}$, một vectơ được cho bởi toạ độ $[v]_B$. Để biết $T$ tác động lên toạ độ đó như thế nào bằng ma trận chuẩn $A$, ta đi một vòng ba bước:
+Hãy hình dung bạn đang mô tả một phép biến đổi $T$ trên mặt phẳng. Trong hệ trục mới $B = \{b_1, b_2\}$, một vector được cho bởi toạ độ $[v]_B$. Để biết $T$ tác động lên toạ độ đó như thế nào bằng ma trận chuẩn $A$, ta đi một vòng ba bước:
 
 1. Nhân với $P = [b_1\ \ b_2]$ để đổi toạ độ $B$ về toạ độ chuẩn.
 2. Nhân với $A$ để thực hiện phép biến đổi trong toạ độ chuẩn.
@@ -123,7 +123,7 @@ $\det A = -1$ (lật định hướng), $\operatorname{tr} A = 0$, đúng với 
 
 ## 5. Ứng dụng
 
-Kỹ sư phân tích ứng suất trong một tấm thép không dùng trục $x, y$ cố định, mà tìm các *trục chính*, nơi ma trận ứng suất có dạng đường chéo: theo các hướng đó vật liệu chỉ bị kéo hoặc nén, không bị cắt. Trong thống kê, PCA (Chương 11) chọn hệ trục theo các hướng dữ liệu biến thiên nhiều nhất. Cả hai đều là bài toán tìm cơ sở $B$ sao cho $P^{-1}AP$ là ma trận đường chéo, như ví dụ mở đầu. Các vectơ $(1, 1)$ và $(1, -1)$ ở đó gọi là *vectơ riêng*, các số 3 và 1 là *trị riêng*; Chương 9 dạy cách tìm chúng một cách hệ thống.
+Kỹ sư phân tích ứng suất trong một tấm thép không dùng trục $x, y$ cố định, mà tìm các *trục chính*, nơi ma trận ứng suất có dạng đường chéo: theo các hướng đó vật liệu chỉ bị kéo hoặc nén, không bị cắt. Trong thống kê, PCA (Chương 11) chọn hệ trục theo các hướng dữ liệu biến thiên nhiều nhất. Cả hai đều là bài toán tìm cơ sở $B$ sao cho $P^{-1}AP$ là ma trận đường chéo, như ví dụ mở đầu. Các vector $(1, 1)$ và $(1, -1)$ ở đó gọi là *vector riêng*, các số 3 và 1 là *trị riêng*; Chương 9 dạy cách tìm chúng một cách hệ thống.
 
 ## 6. Bài tập và mở rộng
 

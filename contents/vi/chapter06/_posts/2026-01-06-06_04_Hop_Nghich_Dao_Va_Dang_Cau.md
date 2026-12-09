@@ -31,7 +31,7 @@ $$
 
 So sánh phần tử góc trên trái: $\cos(\alpha + \beta) = \cos\beta\cos\alpha - \sin\beta\sin\alpha$. Công thức cộng lượng giác hoá ra chỉ là phép nhân hai ma trận quay. Và quay góc $-\alpha$ thì hoàn tác phép quay góc $\alpha$: $R_{-\alpha} = R_\alpha^{-1}$.
 
-**Câu hỏi:** Phép hợp và phép nghịch đảo các ánh xạ tuyến tính liên hệ như thế nào với tích và nghịch đảo ma trận, và khi nào hai không gian vectơ tuy khác hình thức ($P_3$, $M_{2 \times 2}$, $\mathbb{R}^4$) nhưng thực chất "giống hệt nhau" về mặt cấu trúc đại số?
+**Câu hỏi:** Phép hợp và phép nghịch đảo các ánh xạ tuyến tính liên hệ như thế nào với tích và nghịch đảo ma trận, và khi nào hai không gian vector tuy khác hình thức ($P_3$, $M_{2 \times 2}$, $\mathbb{R}^4$) nhưng thực chất "giống hệt nhau" về mặt cấu trúc đại số?
 
 ## 2. Trực giác và Khám phá
 
@@ -73,7 +73,7 @@ $$
 </div>
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 3.** Hai không gian vectơ hữu hạn chiều đẳng cấu khi và chỉ khi chúng có cùng số chiều. Đặc biệt, mọi không gian $n$ chiều đẳng cấu với $\mathbb{R}^n$ qua ánh xạ toạ độ $v \mapsto [v]_B$.
+**Định lý 3.** Hai không gian vector hữu hạn chiều đẳng cấu khi và chỉ khi chúng có cùng số chiều. Đặc biệt, mọi không gian $n$ chiều đẳng cấu với $\mathbb{R}^n$ qua ánh xạ toạ độ $v \mapsto [v]_B$.
 </div>
 
 <div class="textbook-proof" markdown="1">
@@ -139,7 +139,7 @@ Với $p(x) = a + bx$, $T(p) = (2a + b,\ b)$. Ma trận theo cơ sở $\{1, x\}$
 
 **Bậc 4 — Chứng minh & Phân tích**
 
-5. Cho $T : V \to W$ và $S : W \to U$ là hai đẳng cấu giữa các không gian vectơ. Chứng minh $S \circ T : V \to U$ cũng là một đẳng cấu và $(S \circ T)^{-1} = T^{-1} \circ S^{-1}$.
+5. Cho $T : V \to W$ và $S : W \to U$ là hai đẳng cấu giữa các không gian vector. Chứng minh $S \circ T : V \to U$ cũng là một đẳng cấu và $(S \circ T)^{-1} = T^{-1} \circ S^{-1}$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -244,7 +244,7 @@ $S H = \begin{bmatrix} 3 & 0 \\ 0 & 1/2 \end{bmatrix} \begin{bmatrix} 1 & 2 \\ 0
 
 </details>
 
-**Bài tập 11 (nâng cao).** Cho $T : V \to W$ là một đẳng cấu giữa hai không gian vectơ. Chứng minh $T$ biến mọi cơ sở $\{v_1, \dots, v_n\}$ của $V$ thành một cơ sở $\{T(v_1), \dots, T(v_n)\}$ của $W$.
+**Bài tập 11 (nâng cao).** Cho $T : V \to W$ là một đẳng cấu giữa hai không gian vector. Chứng minh $T$ biến mọi cơ sở $\{v_1, \dots, v_n\}$ của $V$ thành một cơ sở $\{T(v_1), \dots, T(v_n)\}$ của $W$.
 
 <details markdown="1">
 <summary>Đáp án</summary>

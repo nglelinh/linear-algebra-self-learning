@@ -64,12 +64,12 @@ Theo định lý phổ (Bài 10-01), $A$ chéo hoá trực giao được khi và
 
 1. Tìm các trị riêng (thực) của $A$.
 2. Với mỗi trị riêng, tìm cơ sở của không gian riêng rồi trực chuẩn hoá bằng Gram–Schmidt.
-3. Ghép các vectơ đơn vị thành cột của $Q$, trị riêng tương ứng thành đường chéo của $\Lambda$.
+3. Ghép các vector đơn vị thành cột của $Q$, trị riêng tương ứng thành đường chéo của $\Lambda$.
 
 Nhân ra $Q\Lambda Q^T$ theo cột–hàng ta thu được dạng phân tích phổ:
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1 (Phân tích phổ).** Nếu $A$ đối xứng với cơ sở trực chuẩn vectơ riêng $q_1, \dots, q_n$ và trị riêng $\lambda_1, \dots, \lambda_n$ thì
+**Định lý 1 (Phân tích phổ).** Nếu $A$ đối xứng với cơ sở trực chuẩn vector riêng $q_1, \dots, q_n$ và trị riêng $\lambda_1, \dots, \lambda_n$ thì
 
 $$
 A = \lambda_1q_1q_1^T + \lambda_2q_2q_2^T + \dots + \lambda_nq_nq_n^T.
@@ -155,7 +155,7 @@ Dữ liệu mới có hiệp phương sai $C^{-1/2} C C^{-1/2} = I$: các đặc
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 2)</summary>
 
-3. Vì $q_1, \dots, q_n$ là cơ sở trực chuẩn của $\mathbb{R}^n$, $Q$ trực giao nên $\sum_{i=1}^n q_i q_i^T = Q I Q^T = Q Q^T = I$. Mọi vectơ $x$ bằng tổng các hình chiếu của nó lên các trục trực chuẩn.
+3. Vì $q_1, \dots, q_n$ là cơ sở trực chuẩn của $\mathbb{R}^n$, $Q$ trực giao nên $\sum_{i=1}^n q_i q_i^T = Q I Q^T = Q Q^T = I$. Mọi vector $x$ bằng tổng các hình chiếu của nó lên các trục trực chuẩn.
 4. Để $\sqrt{A}$ có phần tử thực, mọi trị riêng của $A$ phải không âm ($\lambda_i \ge 0$). Để $A^{-1}$ tồn tại, mọi trị riêng của $A$ phải khác $0$ ($\lambda_i \neq 0$).
 
 </details>

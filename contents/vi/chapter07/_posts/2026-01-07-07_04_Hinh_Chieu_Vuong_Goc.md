@@ -14,7 +14,7 @@ excerpt: "Hình chiếu lên đường thẳng và không gian con, ma trận ch
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- tính hình chiếu của một vectơ lên một đường thẳng và lên một không gian con;
+- tính hình chiếu của một vector lên một đường thẳng và lên một không gian con;
 - phân rã duy nhất $x = \hat{x} + (x - \hat{x})$ với $\hat{x} \in W$ và $x - \hat{x} \in W^\perp$;
 - lập ma trận chiếu $P = A(A^T A)^{-1} A^T$, kiểm tra $P^2 = P$, $P^T = P$, và áp dụng định lý xấp xỉ tốt nhất.
 
@@ -30,7 +30,7 @@ Một chiếc drone bay tới điểm $b = (6, 0, 0)$, nhưng nó chỉ được
 
 Khi chiếu điểm $x$ lên một đường thẳng $\operatorname{span}\{a\}$, ta tìm điểm $ta$ trên đường thẳng sao cho "dây nối" $x - ta$ vuông góc với $a$. Điều kiện $\langle x - ta, a \rangle = 0$ giải ra đúng một giá trị $t = \frac{\langle x, a \rangle}{\langle a, a \rangle}$.
 
-Tổng quát lên không gian con $W$ bất kỳ, ta tách $x$ thành hai thành phần vuông góc với nhau: $\hat{x} \in W$ (bóng của $x$ trên $W$) và phần dư $z = x - \hat{x} \in W^\perp$ (vuông góc với mọi vectơ trong $W$). Khi chọn một điểm $w \in W$ bất kỳ khác $\hat{x}$, tam giác tạo bởi $x$, $\hat{x}$ và $w$ là một **tam giác vuông** tại $\hat{x}$. Theo định lý Pythagore, cạnh huyền $x - w$ luôn dài hơn cạnh góc vuông $x - \hat{x}$—vì thế $\hat{x}$ chính là điểm của $W$ gần $x$ nhất!
+Tổng quát lên không gian con $W$ bất kỳ, ta tách $x$ thành hai thành phần vuông góc với nhau: $\hat{x} \in W$ (bóng của $x$ trên $W$) và phần dư $z = x - \hat{x} \in W^\perp$ (vuông góc với mọi vector trong $W$). Khi chọn một điểm $w \in W$ bất kỳ khác $\hat{x}$, tam giác tạo bởi $x$, $\hat{x}$ và $w$ là một **tam giác vuông** tại $\hat{x}$. Theo định lý Pythagore, cạnh huyền $x - w$ luôn dài hơn cạnh góc vuông $x - \hat{x}$—vì thế $\hat{x}$ chính là điểm của $W$ gần $x$ nhất!
 
 ### Minh hoạ tương tác
 
@@ -50,7 +50,7 @@ $$
 $$
 </div>
 
-Đây là vectơ duy nhất $ta$ trên đường thẳng sao cho $x - ta \perp a$. Với tích vô hướng thông thường trên $\mathbb{R}^n$, ma trận của phép chiếu lên $\operatorname{span}\{a\}$ là
+Đây là vector duy nhất $ta$ trên đường thẳng sao cho $x - ta \perp a$. Với tích vô hướng thông thường trên $\mathbb{R}^n$, ma trận của phép chiếu lên $\operatorname{span}\{a\}$ là
 
 $$
 P = \frac{a a^T}{a^T a},
@@ -203,7 +203,7 @@ $P = \tfrac{1}{5}\begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$ (khớp với Bà
 <details>
 <summary>Đáp án</summary>
 
-Hai vectơ đã trực giao. $\hat{x} = \tfrac{2}{2}(1,1,0,0) + \tfrac{0}{2}(0,0,1,-1) = (1, 1, 0, 0)$. Phần dư $(0, 0, 1, 1)$ vuông góc với cả hai vectơ.
+Hai vector đã trực giao. $\hat{x} = \tfrac{2}{2}(1,1,0,0) + \tfrac{0}{2}(0,0,1,-1) = (1, 1, 0, 0)$. Phần dư $(0, 0, 1, 1)$ vuông góc với cả hai vector.
 
 </details>
 
@@ -239,11 +239,11 @@ $\hat{b} = \frac{b \cdot a}{a \cdot a} a = \frac{3 + 2 - 10}{1 + 4 + 4}(1, 2, -2
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Hai vectơ cơ sở đã trực giao. $\hat{b} = \frac{3}{2}(1, 1, 0, 0) + \frac{2}{2}(0, 0, 1, 1) = \left(\frac{3}{2}, \frac{3}{2}, 1, 1\right)$. Phần dư $b - \hat{b} = \left(\frac{1}{2}, -\frac{1}{2}, 2, -2\right)$, nên khoảng cách $d(b, W) = \lVert b - \hat{b} \rVert = \sqrt{\frac{1}{4} + \frac{1}{4} + 4 + 4} = \sqrt{\frac{17}{2}}$.
+Hai vector cơ sở đã trực giao. $\hat{b} = \frac{3}{2}(1, 1, 0, 0) + \frac{2}{2}(0, 0, 1, 1) = \left(\frac{3}{2}, \frac{3}{2}, 1, 1\right)$. Phần dư $b - \hat{b} = \left(\frac{1}{2}, -\frac{1}{2}, 2, -2\right)$, nên khoảng cách $d(b, W) = \lVert b - \hat{b} \rVert = \sqrt{\frac{1}{4} + \frac{1}{4} + 4 + 4} = \sqrt{\frac{17}{2}}$.
 
 </details>
 
-**Bài tập 8 (vận dụng).** Cho $W = \operatorname{Col} A$ với $A = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 0 & 1 \end{bmatrix}$. Tính ma trận chiếu $P = A(A^T A)^{-1} A^T$ lên $W$ và chiếu vectơ $b = (3, 0, 3)$.
+**Bài tập 8 (vận dụng).** Cho $W = \operatorname{Col} A$ với $A = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 0 & 1 \end{bmatrix}$. Tính ma trận chiếu $P = A(A^T A)^{-1} A^T$ lên $W$ và chiếu vector $b = (3, 0, 3)$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -261,7 +261,7 @@ Hai hàm $1$ và $x$ trực giao trên $[-1, 1]$ vì $\int_{-1}^1 x\,dx = 0$. H�
 
 </details>
 
-**Bài tập 10 (vận dụng).** Cho $u \in \mathbb{R}^n$ là vectơ đơn vị ($\lVert u \rVert = 1$) và đặt $P = u u^T$. Kiểm tra $P^2 = P$, $P^T = P$, và giải thích ý nghĩa hình học của $I - P$.
+**Bài tập 10 (vận dụng).** Cho $u \in \mathbb{R}^n$ là vector đơn vị ($\lVert u \rVert = 1$) và đặt $P = u u^T$. Kiểm tra $P^2 = P$, $P^T = P$, và giải thích ý nghĩa hình học của $I - P$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -275,7 +275,7 @@ $P^2 = u(u^T u)u^T = u(1)u^T = P$ và $P^T = (u^T)^T u^T = u u^T = P$. Với m�
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Viết $x - w = (x - \hat{x}) + (\hat{x} - w)$. Vì $x - \hat{x} \in W^\perp$ và $\hat{x} - w \in W$, hai vectơ này trực giao. Theo định lý Pythagore, $\lVert x - w \rVert^2 = \lVert x - \hat{x} \rVert^2 + \lVert \hat{x} - w \rVert^2 > \lVert x - \hat{x} \rVert^2$ do $w \ne \hat{x}$.
+Viết $x - w = (x - \hat{x}) + (\hat{x} - w)$. Vì $x - \hat{x} \in W^\perp$ và $\hat{x} - w \in W$, hai vector này trực giao. Theo định lý Pythagore, $\lVert x - w \rVert^2 = \lVert x - \hat{x} \rVert^2 + \lVert \hat{x} - w \rVert^2 > \lVert x - \hat{x} \rVert^2$ do $w \ne \hat{x}$.
 
 </details>
 
@@ -283,7 +283,7 @@ Viết $x - w = (x - \hat{x}) + (\hat{x} - w)$. Vì $x - \hat{x} \in W^\perp$ v�
 
 <div class="content-box summary-box textbook-block" markdown="1">
 - Hình chiếu lên đường thẳng: $\operatorname{proj}_a x = \dfrac{\langle x, a \rangle}{\langle a, a \rangle} a$, ma trận $aa^T / a^Ta$.
-- Mọi $x$ phân rã duy nhất $x = \hat{x} + z$ với $\hat{x} \in W$, $z \in W^\perp$; với cơ sở trực giao, $\hat{x}$ là tổng các hình chiếu lên từng vectơ.
+- Mọi $x$ phân rã duy nhất $x = \hat{x} + z$ với $\hat{x} \in W$, $z \in W^\perp$; với cơ sở trực giao, $\hat{x}$ là tổng các hình chiếu lên từng vector.
 - Lên $\operatorname{Col} A$: giải $A^T A \hat{c} = A^T b$; $P = A(A^TA)^{-1}A^T$, $P^2 = P = P^T$.
 - $\hat{x}$ là điểm của $W$ gần $x$ nhất (định lý xấp xỉ tốt nhất).
 </div>

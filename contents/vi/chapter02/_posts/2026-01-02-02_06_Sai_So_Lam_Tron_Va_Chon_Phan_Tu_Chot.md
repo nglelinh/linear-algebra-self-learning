@@ -153,12 +153,12 @@ Trên `float64` có khoảng $16$ chữ số chính xác. Kết quả còn chín
 
 </details>
 
-**Bài 2.2.** Nếu nhân cả hai vế của phương trình đầu tiên trong hệ mở đầu $10^{-20} x + y = 1$, $x + y = 2$ với $10^{20}$ để được hệ mới $x + 10^{20} y = 10^{20}$, $x + y = 2$, liệu việc chọn chốt từng phần có còn chọn hàng 1 làm chốt không, và tại sao điều đó lại nguy hiểm nếu không chuẩn hoá tỉ lệ hàng (row scaling)?
+**Bài 2.2.** Nếu nhân cả hai vế của phương trình đầu tiên trong hệ mở đầu $10^{-20} x + y = 1$, $x + y = 2$ với $10^{20}$ để được hệ mới $x + 10^{20} y = 10^{20}$, $x + y = 2$, liệu việc chọn chốt từng phần có còn chọn hàng 1 làm chốt không, và tại sao điều đó lại nguy hiểm nếu không chuẩn hoá tỷ lệ hàng (row scaling)?
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Ở cột 1 lúc này cả hai phần tử đều là $1$, nên chọn chốt từng phần thông thường không đổi hàng. Tuy nhiên ở hàng 1, số $10^{20}$ xuất hiện cùng số $1$, nên khi khử $R_2 \to R_2 - R_1$ ta phải tính $1 - 10^{20}$, vẫn làm mất thông tin số $1$ ở hàng 2 trong `float64`! Đây là lý do các thư viện thực tế còn dùng thêm kỹ thuật *cân bằng tỉ lệ hàng* (equilibration / scaled partial pivoting).
+Ở cột 1 lúc này cả hai phần tử đều là $1$, nên chọn chốt từng phần thông thường không đổi hàng. Tuy nhiên ở hàng 1, số $10^{20}$ xuất hiện cùng số $1$, nên khi khử $R_2 \to R_2 - R_1$ ta phải tính $1 - 10^{20}$, vẫn làm mất thông tin số $1$ ở hàng 2 trong `float64`! Đây là lý do các thư viện thực tế còn dùng thêm kỹ thuật *cân bằng tỷ lệ hàng* (equilibration / scaled partial pivoting).
 
 </details>
 
@@ -217,7 +217,7 @@ Lặp lại lập luận này qua $n - 1$ bước khử, mỗi bước phần t�
 
 ### Tầng 5: Mở rộng & Lập trình
 
-**Bài 5.1.** Viết một đoạn mã Python thí nghiệm với ma trận Hilbert $H_n$ (`scipy.linalg.hilbert(n)`) cho $n = 2, 4, 6, 8, 10, 12$. Với mỗi $n$, đặt nghiệm đúng $x_{\text{true}} = \mathbf{1}$ (vectơ toàn 1), tính $b = H_n x_{\text{true}}$ (bằng tổng các hàng của $H_n$), giải $\hat{x}$ bằng `numpy.linalg.solve(H_n, b)`, rồi in ra bảng gồm $n$, $\kappa(H_n)$ (`numpy.linalg.cond(H_n)`), $\log_{10} \kappa(H_n)$ và sai số thực tế $\max_i \lvert \hat{x}_i - 1 \rvert$. Kiểm chứng quy tắc thực nghiệm mất khoảng $\log_{10} \kappa(H_n)$ chữ số chính xác.
+**Bài 5.1.** Viết một đoạn mã Python thí nghiệm với ma trận Hilbert $H_n$ (`scipy.linalg.hilbert(n)`) cho $n = 2, 4, 6, 8, 10, 12$. Với mỗi $n$, đặt nghiệm đúng $x_{\text{true}} = \mathbf{1}$ (vector toàn 1), tính $b = H_n x_{\text{true}}$ (bằng tổng các hàng của $H_n$), giải $\hat{x}$ bằng `numpy.linalg.solve(H_n, b)`, rồi in ra bảng gồm $n$, $\kappa(H_n)$ (`numpy.linalg.cond(H_n)`), $\log_{10} \kappa(H_n)$ và sai số thực tế $\max_i \lvert \hat{x}_i - 1 \rvert$. Kiểm chứng quy tắc thực nghiệm mất khoảng $\log_{10} \kappa(H_n)$ chữ số chính xác.
 
 **Luyện tập thêm.**
 

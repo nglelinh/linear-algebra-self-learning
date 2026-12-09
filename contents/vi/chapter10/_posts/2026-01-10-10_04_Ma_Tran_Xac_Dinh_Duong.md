@@ -24,7 +24,7 @@ excerpt: "Ma trận đối xứng xác định dương khi xᵀAx > 0 với mọ
 
 Hàm $f(x, y) = 2x^2 - 2xy + 2y^2$ có điểm dừng tại $(0, 0)$ (vì $\nabla f(0, 0) = (0, 0)$). Điểm dừng đó là cực tiểu, cực đại hay điểm yên ngựa? Với hàm một biến, ta chỉ cần nhìn dấu của đạo hàm bậc hai $f''(0)$. Với hàm nhiều biến, giá trị của hàm quanh $(0, 0)$ được quyết định bởi dạng toàn phương $q(x) = x^T A x$ với $A = \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}$.
 
-**Câu hỏi:** Điều kiện đại số nào trên ma trận đối xứng $A$ bảo đảm $x^T A x$ luôn dương theo mọi hướng $x \neq 0$, và làm sao kiểm tra nhanh điều kiện đó mà không cần thử vô hạn vectơ $x$?
+**Câu hỏi:** Điều kiện đại số nào trên ma trận đối xứng $A$ bảo đảm $x^T A x$ luôn dương theo mọi hướng $x \neq 0$, và làm sao kiểm tra nhanh điều kiện đó mà không cần thử vô hạn vector $x$?
 
 Nếu nhìn theo hệ trục chính (Bài 10-03), $x^T A x = \sum \lambda_i y_i^2$. Dạng tổng bình phương có trọng số này cho thấy dấu của $q(x)$ hoàn toàn nằm ở dấu các trị riêng của $A$.
 
@@ -104,7 +104,7 @@ Tại điểm dừng $x^\ast$ ($\nabla f(x^\ast) = 0$) của hàm trơn $f$, g�
 - $H$ không xác định $\Rightarrow$ điểm yên ngựa;
 - $H$ chỉ nửa xác định: chưa kết luận được từ bậc hai.
 
-Trong tối ưu hoá, một hàm có Hessian xác định dương ở mọi nơi là **lồi chặt**, và có tối đa một cực tiểu toàn cục; đây là nền tảng của khoá Tối ưu. Trong xác suất thống kê, ma trận hiệp phương sai $\operatorname{Cov}(X) = \mathbb{E}[(X - \mu)(X - \mu)^T]$ luôn nửa xác định dương, vì với mọi vectơ $v$,
+Trong tối ưu hoá, một hàm có Hessian xác định dương ở mọi nơi là **lồi chặt**, và có tối đa một cực tiểu toàn cục; đây là nền tảng của khoá Tối ưu. Trong xác suất thống kê, ma trận hiệp phương sai $\operatorname{Cov}(X) = \mathbb{E}[(X - \mu)(X - \mu)^T]$ luôn nửa xác định dương, vì với mọi vector $v$,
 
 $$
 v^T\operatorname{Cov}(X)v = \operatorname{Var}(v^TX) \ge 0.
@@ -235,7 +235,7 @@ Các trị riêng của $A$ là $5$, $2 + k$ và $2 - k$.
 
 </details>
 
-**Bài tập 8.** Ma trận $A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$ có xác định dương hay nửa xác định dương không? Tìm một vectơ $x \ne 0$ sao cho $x^T A x = 0$.
+**Bài tập 8.** Ma trận $A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$ có xác định dương hay nửa xác định dương không? Tìm một vector $x \ne 0$ sao cho $x^T A x = 0$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -249,7 +249,7 @@ $\operatorname{tr} A = 5$, $\det A = 0$, nên trị riêng là $5$ và $0$: $A$ 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Với vectơ cơ sở chuẩn $e_i \ne 0$, ta có $a_{ii} = e_i^T A e_i > 0$. Điều ngược lại sai: chẳng hạn $A = \begin{bmatrix} 1 & 3 \\ 3 & 1 \end{bmatrix}$ có $a_{11} = a_{22} = 1 > 0$, nhưng $\det A = -8 < 0$ nên có trị riêng $-2 < 0$ (không xác định).
+Với vector cơ sở chuẩn $e_i \ne 0$, ta có $a_{ii} = e_i^T A e_i > 0$. Điều ngược lại sai: chẳng hạn $A = \begin{bmatrix} 1 & 3 \\ 3 & 1 \end{bmatrix}$ có $a_{11} = a_{22} = 1 > 0$, nhưng $\det A = -8 < 0$ nên có trị riêng $-2 < 0$ (không xác định).
 
 </details>
 

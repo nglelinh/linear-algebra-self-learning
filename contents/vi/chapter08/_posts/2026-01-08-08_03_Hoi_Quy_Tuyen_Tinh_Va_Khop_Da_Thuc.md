@@ -145,7 +145,7 @@ Trung bình $\bar{y} = 5$, nên $\lVert y - \bar{y}\mathbf{1} \rVert^2 = (-3)^2 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Viết $y - \bar{y}\mathbf{1} = (\hat{y} - \bar{y}\mathbf{1}) + (y - \hat{y})$. Vì $\mathbf{1} \in \operatorname{Col} A$ và $\hat{y} \in \operatorname{Col} A$, vectơ $\hat{y} - \bar{y}\mathbf{1}$ thuộc $\operatorname{Col} A$, còn phần dư $y - \hat{y} \perp \operatorname{Col} A$. Theo định lý Pythagore, $\lVert y - \bar{y}\mathbf{1} \rVert^2 = \lVert \hat{y} - \bar{y}\mathbf{1} \rVert^2 + \lVert y - \hat{y} \rVert^2$. Do cả hai số hạng không âm, $0 \le \lVert y - \hat{y} \rVert^2 \le \lVert y - \bar{y}\mathbf{1} \rVert^2$, suy ra $0 \le R^2 \le 1$.
+Viết $y - \bar{y}\mathbf{1} = (\hat{y} - \bar{y}\mathbf{1}) + (y - \hat{y})$. Vì $\mathbf{1} \in \operatorname{Col} A$ và $\hat{y} \in \operatorname{Col} A$, vector $\hat{y} - \bar{y}\mathbf{1}$ thuộc $\operatorname{Col} A$, còn phần dư $y - \hat{y} \perp \operatorname{Col} A$. Theo định lý Pythagore, $\lVert y - \bar{y}\mathbf{1} \rVert^2 = \lVert \hat{y} - \bar{y}\mathbf{1} \rVert^2 + \lVert y - \hat{y} \rVert^2$. Do cả hai số hạng không âm, $0 \le \lVert y - \hat{y} \rVert^2 \le \lVert y - \bar{y}\mathbf{1} \rVert^2$, suy ra $0 \le R^2 \le 1$.
 
 </details>
 

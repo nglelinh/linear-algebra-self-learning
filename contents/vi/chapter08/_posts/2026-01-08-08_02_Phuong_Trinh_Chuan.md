@@ -22,13 +22,13 @@ excerpt: "Nghiệm bình phương tối thiểu thoả AᵀAx = Aᵀb; nghiệm 
 
 ## 1. Bài toán mở đầu
 
-Bài 08-01 tìm đường thẳng tốt nhất bằng cách chiếu $b$ lên $\operatorname{Col} A$. Nhưng trong thực tế với hàng trăm điểm dữ liệu và nhiều biến, ta không thể vẽ hình trong $\mathbb{R}^m$ để chiếu: ta chỉ có ma trận $A$ cỡ $m \times n$ và vectơ $b \in \mathbb{R}^m$, và cần một hệ phương trình đại số cụ thể cho $\hat{x}$.
+Bài 08-01 tìm đường thẳng tốt nhất bằng cách chiếu $b$ lên $\operatorname{Col} A$. Nhưng trong thực tế với hàng trăm điểm dữ liệu và nhiều biến, ta không thể vẽ hình trong $\mathbb{R}^m$ để chiếu: ta chỉ có ma trận $A$ cỡ $m \times n$ và vector $b \in \mathbb{R}^m$, và cần một hệ phương trình đại số cụ thể cho $\hat{x}$.
 
 **Câu hỏi:** Làm thế nào chuyển điều kiện hình học "phần dư $b - A\hat{x}$ vuông góc với mọi cột của $A$" thành một hệ phương trình vuông $n \times n$ giải được trực tiếp để tìm $\hat{x}$, và khi nào nghiệm đó là duy nhất?
 
 ## 2. Trực giác và Khám phá
 
-Điều kiện "phần dư $r = b - A\hat{x}$ vuông góc với mọi cột $a_1, \dots, a_n$ của $A$" có nghĩa là $a_j^T (b - A\hat{x}) = 0$ với mọi $j = 1, \dots, n$. Xếp $n$ tích vô hướng này thành một vectơ, ta được đúng một dòng ma trận:
+Điều kiện "phần dư $r = b - A\hat{x}$ vuông góc với mọi cột $a_1, \dots, a_n$ của $A$" có nghĩa là $a_j^T (b - A\hat{x}) = 0$ với mọi $j = 1, \dots, n$. Xếp $n$ tích vô hướng này thành một vector, ta được đúng một dòng ma trận:
 
 $$
 A^T(b - A\hat{x}) = 0 \qquad \Longleftrightarrow \qquad A^T A \hat{x} = A^T b.

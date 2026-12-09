@@ -7,15 +7,15 @@ lang: vi
 categories:
 - chapter01
 lesson_type: required
-excerpt: "Tổ hợp tuyến tính, span của một họ vectơ, và cách kiểm tra một vectơ có nằm trong span hay không."
+excerpt: "Tổ hợp tuyến tính, span của một họ vector, và cách kiểm tra một vector có nằm trong span hay không."
 ---
 
 <div class="textbook-objectives" markdown="1">
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- viết một vectơ dưới dạng tổ hợp tuyến tính của các vectơ cho trước, hoặc chỉ ra rằng không viết được;
-- mô tả bằng hình học span của một, hai, ba vectơ trong $\mathbb{R}^2$ và $\mathbb{R}^3$;
+- viết một vector dưới dạng tổ hợp tuyến tính của các vector cho trước, hoặc chỉ ra rằng không viết được;
+- mô tả bằng hình học span của một, hai, ba vector trong $\mathbb{R}^2$ và $\mathbb{R}^3$;
 - chứng minh span đóng với phép cộng và phép nhân với số.
 
 </div>
@@ -32,7 +32,7 @@ $$
 a\,(20, 5) + b\,(10, 10) = (50, 25).
 $$
 
-Từ $20a + 10b = 50$ và $5a + 10b = 25$, trừ hai phương trình được $15a = 25$, nên $a = b = 5/3$. Vế trái gọi là một *tổ hợp tuyến tính* của hai vectơ thức ăn. Câu hỏi "trộn được những khẩu phần nào" là câu hỏi về *không gian sinh* của chúng.
+Từ $20a + 10b = 50$ và $5a + 10b = 25$, trừ hai phương trình được $15a = 25$, nên $a = b = 5/3$. Vế trái gọi là một *tổ hợp tuyến tính* của hai vector thức ăn. Câu hỏi "trộn được những khẩu phần nào" là câu hỏi về *không gian sinh* của chúng.
 
 ## 2. Trực giác và Khám phá
 
@@ -40,11 +40,11 @@ Từ $20a + 10b = 50$ và $5a + 10b = 25$, trừ hai phương trình được $1
 
 Ta có thể hình dung mỗi $v_i$ là một loại bước đi. Một tổ hợp tuyến tính là một lộ trình: đi $c_1$ bước loại 1, $c_2$ bước loại 2, ... Hệ số âm nghĩa là đi lùi, hệ số không nguyên nghĩa là đi một phần bước.
 
-- Span của một vectơ $v \ne 0$ là đường thẳng qua gốc chứa $v$. Span của vectơ $0$ chỉ là $\{0\}$.
-- Span của hai vectơ không cùng phương trong $\mathbb{R}^3$ là mặt phẳng qua gốc chứa chúng. Nếu hai vectơ cùng phương, span chỉ là một đường thẳng.
-- Span của ba vectơ trong $\mathbb{R}^3$ là cả $\mathbb{R}^3$ nếu chúng không cùng nằm trên một mặt phẳng qua gốc.
+- Span của một vector $v \ne 0$ là đường thẳng qua gốc chứa $v$. Span của vector $0$ chỉ là $\{0\}$.
+- Span của hai vector không cùng phương trong $\mathbb{R}^3$ là mặt phẳng qua gốc chứa chúng. Nếu hai vector cùng phương, span chỉ là một đường thẳng.
+- Span của ba vector trong $\mathbb{R}^3$ là cả $\mathbb{R}^3$ nếu chúng không cùng nằm trên một mặt phẳng qua gốc.
 
-Span luôn chứa gốc $0$ (lấy mọi hệ số bằng 0). Vì vậy đường thẳng $x = (1, 0) + t(0, 1)$ không phải là span của vectơ nào: nó không đi qua gốc.
+Span luôn chứa gốc $0$ (lấy mọi hệ số bằng 0). Vì vậy đường thẳng $x = (1, 0) + t(0, 1)$ không phải là span của vector nào: nó không đi qua gốc.
 
 ### Tương tác: Tổ hợp tuyến tính và không gian sinh
 
@@ -57,7 +57,7 @@ Span luôn chứa gốc $0$ (lấy mọi hệ số bằng 0). Vì vậy đườn
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Tổ hợp tuyến tính).** Cho các vectơ $v_1, \dots, v_k \in \mathbb{R}^n$. Một *tổ hợp tuyến tính* của chúng là vectơ dạng
+**Định nghĩa 1 (Tổ hợp tuyến tính).** Cho các vector $v_1, \dots, v_k \in \mathbb{R}^n$. Một *tổ hợp tuyến tính* của chúng là vector dạng
 
 $$
 c_1 v_1 + c_2 v_2 + \cdots + c_k v_k, \qquad c_1, \dots, c_k \in \mathbb{R}.
@@ -87,7 +87,7 @@ Quy ước $\operatorname{span}\varnothing = \{0\}$. Nếu $\operatorname{span}\
 Một tập con của $\mathbb{R}^n$ chứa $0$ và đóng với hai phép toán gọi là *không gian con*. Chương 05 sẽ nghiên cứu khái niệm này kỹ hơn.
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 2 (Thêm vectơ thừa không làm span lớn hơn).** Nếu $w \in \operatorname{span}\{v_1, \dots, v_k\}$ thì
+**Định lý 2 (Thêm vector thừa không làm span lớn hơn).** Nếu $w \in \operatorname{span}\{v_1, \dots, v_k\}$ thì
 
 $$
 \operatorname{span}\{v_1, \dots, v_k, w\} = \operatorname{span}\{v_1, \dots, v_k\}.
@@ -103,7 +103,7 @@ $$
 Câu hỏi "$b \in \operatorname{span}\{v_1, \dots, v_k\}$?" tương đương với câu hỏi: hệ phương trình $c_1 v_1 + \cdots + c_k v_k = b$ (ẩn là $c_1, \dots, c_k$) có nghiệm không? Chương 02 cho một thuật toán tổng quát; với các ví dụ nhỏ ta giải trực tiếp.
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 1.** Cho $v_1 = (1, 0, 1)$, $v_2 = (0, 1, 1)$. Vectơ $b = (2, 3, 5)$ có thuộc span không?
+**Ví dụ 1.** Cho $v_1 = (1, 0, 1)$, $v_2 = (0, 1, 1)$. Vector $b = (2, 3, 5)$ có thuộc span không?
 
 Hệ $c_1 v_1 + c_2 v_2 = b$ là $c_1 = 2$, $c_2 = 3$, $c_1 + c_2 = 5$. Hai phương trình đầu cho $c_1 = 2$, $c_2 = 3$, và phương trình thứ ba đúng: $2 + 3 = 5$. Vậy $b = 2v_1 + 3v_2$.
 
@@ -130,7 +130,7 @@ Hệ luôn có nghiệm, nên mọi $b$ đều thuộc span. Với $b = (7, 4)$ 
 
 ## 5. Ứng dụng
 
-Quay lại bài toán mở đầu. Hai vectơ $(20, 5)$ và $(10, 10)$ không cùng phương, nên span của chúng là cả $\mathbb{R}^2$: mọi cặp (đạm, chất béo) đều đạt được *nếu cho phép hệ số âm*. Trong thực tế số kg không thể âm, nên chỉ đạt được các khẩu phần nằm trong góc giữa hai vectơ, tức các tổ hợp với $a, b \ge 0$. Ví dụ khẩu phần $(10, 20)$ đòi hỏi $a = -2/3 < 0$, không trộn được. Tập các tổ hợp với hệ số không âm gọi là *nón*; nó là đối tượng chính của quy hoạch tuyến tính trong khoá Tối ưu.
+Quay lại bài toán mở đầu. Hai vector $(20, 5)$ và $(10, 10)$ không cùng phương, nên span của chúng là cả $\mathbb{R}^2$: mọi cặp (đạm, chất béo) đều đạt được *nếu cho phép hệ số âm*. Trong thực tế số kg không thể âm, nên chỉ đạt được các khẩu phần nằm trong góc giữa hai vector, tức các tổ hợp với $a, b \ge 0$. Ví dụ khẩu phần $(10, 20)$ đòi hỏi $a = -2/3 < 0$, không trộn được. Tập các tổ hợp với hệ số không âm gọi là *nón*; nó là đối tượng chính của quy hoạch tuyến tính trong khoá Tối ưu.
 
 Cùng ý đó xuất hiện trong pha màu (màn hình trộn đỏ, lục, lam với cường độ không âm), trong hoá học (cân bằng phương trình phản ứng), và trong học máy (lớp tuyến tính của mạng nơ-ron tính tổ hợp tuyến tính của các đặc trưng).
 
@@ -138,7 +138,7 @@ Cùng ý đó xuất hiện trong pha màu (màn hình trộn đỏ, lục, lam 
 
 **Bậc 1: Tính toán cơ bản.**
 
-1. Vectơ $b = (4, -1, 7)$ có phải là tổ hợp tuyến tính của $v_1 = (1, 0, 2)$ và $v_2 = (2, -1, 3)$ không? Nếu có, hãy tìm các hệ số.
+1. Vector $b = (4, -1, 7)$ có phải là tổ hợp tuyến tính của $v_1 = (1, 0, 2)$ và $v_2 = (2, -1, 3)$ không? Nếu có, hãy tìm các hệ số.
 2. Cho $u = (1, 3)$ và $v = (-2, 1)$. Tìm các hệ số $c_1, c_2$ để $c_1 u + c_2 v = (5, 8)$.
 
 <details markdown="1">
@@ -157,8 +157,8 @@ Cùng ý đó xuất hiện trong pha màu (màn hình trộn đỏ, lục, lam 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 2)</summary>
 
-3. **Không.** Mọi $\operatorname{span}(S)$ đều phải chứa vectơ không $(0, 0)$. Đường thẳng $L$ không đi qua $(0, 0)$ (vì $1 + 3t = 0 \implies t = -1/3$, khi đó $2 - t = 7/3 \ne 0$).
-4. Một trong hai vectơ là bội của vectơ kia (chúng cùng phương, hoặc có ít nhất một vectơ bằng $0$).
+3. **Không.** Mọi $\operatorname{span}(S)$ đều phải chứa vector không $(0, 0)$. Đường thẳng $L$ không đi qua $(0, 0)$ (vì $1 + 3t = 0 \implies t = -1/3$, khi đó $2 - t = 7/3 \ne 0$).
+4. Một trong hai vector là bội của vector kia (chúng cùng phương, hoặc có ít nhất một vector bằng $0$).
 
 </details>
 
@@ -170,14 +170,14 @@ Cùng ý đó xuất hiện trong pha màu (màn hình trộn đỏ, lục, lam 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 3)</summary>
 
-5. Mỗi vectơ $u$, $u+v$, $u+v+w$ đều là tổ hợp tuyến tính của $\{u, v, w\}$, nên $\operatorname{span}\{u, u+v, u+v+w\} \subseteq \operatorname{span}\{u, v, w\}$. Ngược lại, $u = u$, $v = (u+v) - u$, $w = (u+v+w) - (u+v)$, nên cả $u, v, w$ đều thuộc $\operatorname{span}\{u, u+v, u+v+w\}$, suy ra chiều bao hàm ngược lại.
+5. Mỗi vector $u$, $u+v$, $u+v+w$ đều là tổ hợp tuyến tính của $\{u, v, w\}$, nên $\operatorname{span}\{u, u+v, u+v+w\} \subseteq \operatorname{span}\{u, v, w\}$. Ngược lại, $u = u$, $v = (u+v) - u$, $w = (u+v+w) - (u+v)$, nên cả $u, v, w$ đều thuộc $\operatorname{span}\{u, u+v, u+v+w\}$, suy ra chiều bao hàm ngược lại.
 6. Mọi phần tử $x \in \operatorname{span}(S_1)$ là tổ hợp tuyến tính của hữu hạn phần tử thuộc $S_1$. Vì $S_1 \subseteq S_2$, các phần tử này cũng thuộc $S_2$, nên $x \in \operatorname{span}(S_2)$.
 
 </details>
 
 **Bậc 4: So sánh và Tư duy phản biện.**
 
-7. Một sinh viên nói: *"Nếu hai vectơ $u, v \in \mathbb{R}^3$ đều khác $0$ và không cùng phương, đồng thời $w \in \mathbb{R}^3$ cũng khác $0$, thì $\operatorname{span}\{u, v, w\}$ chắc chắn bằng cả $\mathbb{R}^3$."* Nhận định này đúng hay sai? Nếu sai, hãy đưa ra phản ví dụ và điều kiện đúng.
+7. Một sinh viên nói: *"Nếu hai vector $u, v \in \mathbb{R}^3$ đều khác $0$ và không cùng phương, đồng thời $w \in \mathbb{R}^3$ cũng khác $0$, thì $\operatorname{span}\{u, v, w\}$ chắc chắn bằng cả $\mathbb{R}^3$."* Nhận định này đúng hay sai? Nếu sai, hãy đưa ra phản ví dụ và điều kiện đúng.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 4)</summary>
@@ -192,7 +192,7 @@ Cùng ý đó xuất hiện trong pha màu (màn hình trộn đỏ, lục, lam 
 
 **Luyện tập thêm.**
 
-**Bài tập 1 (cơ bản).** Vectơ $(1, 2, 3)$ có thuộc $\operatorname{span}\{(1, 1, 0), (0, 1, 1)\}$ không?
+**Bài tập 1 (cơ bản).** Vector $(1, 2, 3)$ có thuộc $\operatorname{span}\{(1, 1, 0), (0, 1, 1)\}$ không?
 
 <details>
 <summary>Đáp án</summary>
@@ -237,7 +237,7 @@ Với $b = (2,3,5)$ phần dư bằng 0 và nghiệm là $(2, 3)$: $b$ thuộc s
 
 </details>
 
-**Bài tập 6 (cơ bản).** Viết vectơ $b = (5, 1)$ thành tổ hợp tuyến tính của $v_1 = (2, -1)$ và $v_2 = (1, 2)$.
+**Bài tập 6 (cơ bản).** Viết vector $b = (5, 1)$ thành tổ hợp tuyến tính của $v_1 = (2, -1)$ và $v_2 = (1, 2)$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -266,16 +266,16 @@ Trừ hai phương trình cho $2x_1 - x_2 = 0 \implies x_2 = 2x_1 \implies 5x_1 
 
 </details>
 
-**Bài tập 9 (vận dụng).** Tìm điều kiện trên $b_1, b_2, b_3$ để vectơ $b = (b_1, b_2, b_3)$ nằm trong $\operatorname{span}\{(1, 2, -1), (2, 1, 1)\}$.
+**Bài tập 9 (vận dụng).** Tìm điều kiện trên $b_1, b_2, b_3$ để vector $b = (b_1, b_2, b_3)$ nằm trong $\operatorname{span}\{(1, 2, -1), (2, 1, 1)\}$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Cả hai vectơ sinh đều vuông góc với $n = (1, 2, -1) \times (2, 1, 1) = (3, -3, -3)$, tức cùng hướng với $(1, -1, -1)$. Do đó $b$ thuộc span khi và chỉ khi $b \cdot (1, -1, -1) = 0$, tức $b_1 - b_2 - b_3 = 0$.
+Cả hai vector sinh đều vuông góc với $n = (1, 2, -1) \times (2, 1, 1) = (3, -3, -3)$, tức cùng hướng với $(1, -1, -1)$. Do đó $b$ thuộc span khi và chỉ khi $b \cdot (1, -1, -1) = 0$, tức $b_1 - b_2 - b_3 = 0$.
 
 </details>
 
-**Bài tập 10 (vận dụng).** Chứng minh rằng với mọi tập vectơ $S = \{v_1, \dots, v_k\} \subseteq \mathbb{R}^n$, $\operatorname{span}(S)$ luôn chứa vectơ $0$, đóng với phép cộng và đóng với phép nhân vô hướng.
+**Bài tập 10 (vận dụng).** Chứng minh rằng với mọi tập vector $S = \{v_1, \dots, v_k\} \subseteq \mathbb{R}^n$, $\operatorname{span}(S)$ luôn chứa vector $0$, đóng với phép cộng và đóng với phép nhân vô hướng.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -302,5 +302,5 @@ $$z = \frac{1}{c}w - \frac{a}{c}u - \frac{b}{c}v \in \operatorname{span}\{u, v, 
 - Tổ hợp tuyến tính: $c_1 v_1 + \cdots + c_k v_k$. Span là tập mọi tổ hợp như vậy.
 - Span luôn chứa $0$ và đóng với phép cộng, phép nhân với số; trong $\mathbb{R}^3$ nó là $\{0\}$, một đường thẳng, một mặt phẳng qua gốc, hoặc cả $\mathbb{R}^3$.
 - $b \in \operatorname{span}\{v_i\}$ khi và chỉ khi hệ $\sum c_i v_i = b$ có nghiệm.
-- Thêm một vectơ đã nằm trong span không làm span lớn hơn.
+- Thêm một vector đã nằm trong span không làm span lớn hơn.
 </div>

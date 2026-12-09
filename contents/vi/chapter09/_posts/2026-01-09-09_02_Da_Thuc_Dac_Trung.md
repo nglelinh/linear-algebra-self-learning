@@ -15,14 +15,14 @@ excerpt: "Trị riêng là nghiệm của det(A − λI) = 0; tổng trị riên
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
 - lập đa thức đặc trưng $\det(A - \lambda I)$ và tìm trị riêng của ma trận $2 \times 2$, $3 \times 3$;
-- tìm vectơ riêng bằng cách giải $(A - \lambda I)v = 0$;
+- tìm vector riêng bằng cách giải $(A - \lambda I)v = 0$;
 - dùng $\operatorname{tr} A = \sum \lambda_i$ và $\det A = \prod \lambda_i$ để kiểm tra kết quả.
 
 </div>
 
 ## 1. Bài toán mở đầu
 
-Ở Bài 09-01, ta được *cho trước* các vectơ riêng rồi mới kiểm tra. Nhưng với một ma trận bất kỳ như $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$, ta không thể đoán mò từng hướng trong mặt phẳng $\mathbb{R}^2$.
+Ở Bài 09-01, ta được *cho trước* các vector riêng rồi mới kiểm tra. Nhưng với một ma trận bất kỳ như $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$, ta không thể đoán mò từng hướng trong mặt phẳng $\mathbb{R}^2$.
 
 **Câu hỏi:** Làm thế nào để biến bài toán hình học "tìm hướng không bị xoay" thành một phương trình đại số giải được một cách hệ thống?
 
@@ -60,7 +60,7 @@ $$
 
 Khai triển định thức, mỗi số hạng là tích của $n$ phần tử, mỗi phần tử có dạng $a_{ij}$ hoặc $a_{ii} - \lambda$, nên $p_A$ có bậc $n$, hệ số cao nhất $(-1)^n$. Vì vậy ma trận $n \times n$ có nhiều nhất $n$ trị riêng; theo định lý cơ bản của đại số (Bài 00-02), có đúng $n$ trị riêng phức tính cả bội.
 
-**Quy trình tìm trị riêng và vectơ riêng.**
+**Quy trình tìm trị riêng và vector riêng.**
 
 1. Tính $p_A(\lambda) = \det(A - \lambda I)$ và giải $p_A(\lambda) = 0$.
 2. Với mỗi trị riêng $\lambda$, giải hệ thuần nhất $(A - \lambda I)v = 0$ bằng khử Gauss.
@@ -89,14 +89,14 @@ Hệ quả trực tiếp: $A$ khả nghịch khi và chỉ khi $0$ không phải
 
 <div class="textbook-example" markdown="1">
 **Ví dụ 1 (Tiếp bài toán mở đầu).** Với $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$, ta đã tìm được $\lambda = 5$ và $\lambda = 2$.
-- Với $\lambda = 5$: $A - 5I = \begin{bmatrix} -1 & 1 \\ 2 & -2 \end{bmatrix}$, hàng hai là $-2$ lần hàng một, nghiệm $v_1 = v_2$: vectơ riêng $(1, 1)$.
-- Với $\lambda = 2$: $A - 2I = \begin{bmatrix} 2 & 1 \\ 2 & 1 \end{bmatrix}$, nghiệm $2v_1 + v_2 = 0$: vectơ riêng $(1, -2)$. Kiểm tra: $A(1, -2) = (2, -4) = 2(1, -2)$.
+- Với $\lambda = 5$: $A - 5I = \begin{bmatrix} -1 & 1 \\ 2 & -2 \end{bmatrix}$, hàng hai là $-2$ lần hàng một, nghiệm $v_1 = v_2$: vector riêng $(1, 1)$.
+- Với $\lambda = 2$: $A - 2I = \begin{bmatrix} 2 & 1 \\ 2 & 1 \end{bmatrix}$, nghiệm $2v_1 + v_2 = 0$: vector riêng $(1, -2)$. Kiểm tra: $A(1, -2) = (2, -4) = 2(1, -2)$.
 
 Kiểm tra nhanh theo Định lý 1: $5 + 2 = 7 = 4 + 3 = \operatorname{tr} A$ và $5 \cdot 2 = 10 = 12 - 2 = \det A$.
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2 (Ma trận $3 \times 3$ có cấu trúc đặc biệt).** Cho $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$. Thay vì khai triển định thức $3 \times 3$, quan sát rằng $A = I + J$ với $J$ là ma trận toàn số $1$. Ta có $J(1,1,1) = 3(1,1,1)$, và $J$ có hạng $1$ nên $Jv = 0$ với mọi $v$ trong mặt phẳng $v_1 + v_2 + v_3 = 0$. Do đó trị riêng của $A$ là $1 + 3 = 4$ (vectơ riêng $(1,1,1)$) và $1 + 0 = 1$ (mặt phẳng $v_1 + v_2 + v_3 = 0$, hai chiều). Đa thức đặc trưng là $p_A(\lambda) = -(\lambda - 4)(\lambda - 1)^2$. Kiểm tra: $4 + 1 + 1 = 6 = \operatorname{tr} A$ và $4 \cdot 1 \cdot 1 = 4 = \det A$.
+**Ví dụ 2 (Ma trận $3 \times 3$ có cấu trúc đặc biệt).** Cho $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$. Thay vì khai triển định thức $3 \times 3$, quan sát rằng $A = I + J$ với $J$ là ma trận toàn số $1$. Ta có $J(1,1,1) = 3(1,1,1)$, và $J$ có hạng $1$ nên $Jv = 0$ với mọi $v$ trong mặt phẳng $v_1 + v_2 + v_3 = 0$. Do đó trị riêng của $A$ là $1 + 3 = 4$ (vector riêng $(1,1,1)$) và $1 + 0 = 1$ (mặt phẳng $v_1 + v_2 + v_3 = 0$, hai chiều). Đa thức đặc trưng là $p_A(\lambda) = -(\lambda - 4)(\lambda - 1)^2$. Kiểm tra: $4 + 1 + 1 = 6 = \operatorname{tr} A$ và $4 \cdot 1 \cdot 1 = 4 = \det A$.
 </div>
 
 ## 5. Ứng dụng
@@ -107,13 +107,13 @@ Kiểm tra nhanh theo Định lý 1: $5 + 2 = 7 = 4 + 3 = \operatorname{tr} A$ v
 
 ### Bậc 1: Tính toán cơ bản
 
-1. Lập đa thức đặc trưng, tìm các trị riêng và mỗi trị riêng một vectơ riêng của $A = \begin{bmatrix} 5 & -2 \\ -2 & 2 \end{bmatrix}$.
+1. Lập đa thức đặc trưng, tìm các trị riêng và mỗi trị riêng một vector riêng của $A = \begin{bmatrix} 5 & -2 \\ -2 & 2 \end{bmatrix}$.
 2. Một ma trận $B$ cỡ $2 \times 2$ có $\operatorname{tr}(B) = -1$ và $\det(B) = -6$. Viết đa thức đặc trưng của $B$ và tìm hai trị riêng của nó.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 1)</summary>
 
-1. $p_A(\lambda) = \lambda^2 - 7\lambda + 6 = (\lambda - 6)(\lambda - 1)$, nên $\lambda_1 = 6, \lambda_2 = 1$. Với $\lambda = 6$: $(A - 6I) = \begin{bmatrix} -1 & -2 \\ -2 & -4 \end{bmatrix}$, vectơ riêng $(2, -1)$. Với $\lambda = 1$: $(A - I) = \begin{bmatrix} 4 & -2 \\ -2 & 1 \end{bmatrix}$, vectơ riêng $(1, 2)$.
+1. $p_A(\lambda) = \lambda^2 - 7\lambda + 6 = (\lambda - 6)(\lambda - 1)$, nên $\lambda_1 = 6, \lambda_2 = 1$. Với $\lambda = 6$: $(A - 6I) = \begin{bmatrix} -1 & -2 \\ -2 & -4 \end{bmatrix}$, vector riêng $(2, -1)$. Với $\lambda = 1$: $(A - I) = \begin{bmatrix} 4 & -2 \\ -2 & 1 \end{bmatrix}$, vector riêng $(1, 2)$.
 2. $p_B(\lambda) = \lambda^2 + \lambda - 6 = (\lambda + 3)(\lambda - 2)$, nên hai trị riêng là $-3$ và $2$.
 
 </details>
@@ -140,7 +140,7 @@ Kiểm tra nhanh theo Định lý 1: $5 + 2 = 7 = 4 + 3 = \operatorname{tr} A$ v
 <summary>Đáp án & Gợi ý (Bậc 3)</summary>
 
 5. $p_{A + cI}(\lambda) = \det((A + cI) - \lambda I) = \det(A - (\lambda - c)I) = p_A(\lambda - c)$. Do đó $\lambda$ là nghiệm của $p_{A + cI}$ khi và chỉ khi $\lambda - c$ là trị riêng của $A$.
-6. Theo Định lý 1, $p_A(\lambda) = \lambda^2 - 0\cdot \lambda - 1 = \lambda^2 - 1 = (\lambda - 1)(\lambda + 1)$, nên $A$ có hai trị riêng phân biệt $1$ và $-1$ với hai vectơ riêng độc lập $v_1, v_2$. Vì $A^2 v_1 = 1^2 v_1 = v_1$ và $A^2 v_2 = (-1)^2 v_2 = v_2$ trên một cơ sở của $\mathbb{R}^2$, nên $A^2 = I$.
+6. Theo Định lý 1, $p_A(\lambda) = \lambda^2 - 0\cdot \lambda - 1 = \lambda^2 - 1 = (\lambda - 1)(\lambda + 1)$, nên $A$ có hai trị riêng phân biệt $1$ và $-1$ với hai vector riêng độc lập $v_1, v_2$. Vì $A^2 v_1 = 1^2 v_1 = v_1$ và $A^2 v_2 = (-1)^2 v_2 = v_2$ trên một cơ sở của $\mathbb{R}^2$, nên $A^2 = I$.
 
 </details>
 
@@ -161,7 +161,7 @@ $\det(A + \lambda I) = \det(A - (-\lambda)I) = 0$ thực chất tìm ra **số �
 
 **Luyện tập thêm.**
 
-**Bài tập 1.** Tìm trị riêng và vectơ riêng của $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$.
+**Bài tập 1.** Tìm trị riêng và vector riêng của $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$.
 
 <details>
 <summary>Đáp án</summary>
@@ -170,12 +170,12 @@ $p(\lambda) = \lambda^2 - 2\lambda - 3 = (\lambda - 3)(\lambda + 1)$. $\lambda =
 
 </details>
 
-**Bài tập 2.** Tìm trị riêng và vectơ riêng của $A = \begin{bmatrix} 1 & 2 & 0 \\ 0 & 3 & 0 \\ 2 & -4 & 2 \end{bmatrix}$.
+**Bài tập 2.** Tìm trị riêng và vector riêng của $A = \begin{bmatrix} 1 & 2 & 0 \\ 0 & 3 & 0 \\ 2 & -4 & 2 \end{bmatrix}$.
 
 <details>
 <summary>Đáp án</summary>
 
-Khai triển theo cột 3: $p(\lambda) = (2 - \lambda)\left[(1 - \lambda)(3 - \lambda)\right]$, nên $\lambda = 1, 2, 3$. Vectơ riêng: $\lambda = 1$: $(1, 0, -2)$; $\lambda = 2$: $(0, 0, 1)$; $\lambda = 3$: $(1, 1, -2)$. Kiểm tra vết: $1 + 2 + 3 = 6 = 1 + 3 + 2$.
+Khai triển theo cột 3: $p(\lambda) = (2 - \lambda)\left[(1 - \lambda)(3 - \lambda)\right]$, nên $\lambda = 1, 2, 3$. Vector riêng: $\lambda = 1$: $(1, 0, -2)$; $\lambda = 2$: $(0, 0, 1)$; $\lambda = 3$: $(1, 1, -2)$. Kiểm tra vết: $1 + 2 + 3 = 6 = 1 + 3 + 2$.
 
 </details>
 
@@ -206,16 +206,16 @@ $B - \lambda I = P^{-1}(A - \lambda I)P$, nên $\det(B - \lambda I) = \det(P^{-1
 
 </details>
 
-**Bài tập 6.** Tìm đa thức đặc trưng, trị riêng và vectơ riêng của $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$.
+**Bài tập 6.** Tìm đa thức đặc trưng, trị riêng và vector riêng của $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-$p_A(\lambda) = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2)$, nên trị riêng là $5$ và $2$. Vectơ riêng: $\lambda = 5$: $(1, 1)$; $\lambda = 2$: $(1, -2)$.
+$p_A(\lambda) = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2)$, nên trị riêng là $5$ và $2$. Vector riêng: $\lambda = 5$: $(1, 1)$; $\lambda = 2$: $(1, -2)$.
 
 </details>
 
-**Bài tập 7.** Tìm trị riêng và vectơ riêng của ma trận tam giác trên $A = \begin{bmatrix} 2 & 1 & 1 \\ 0 & 3 & 2 \\ 0 & 0 & -1 \end{bmatrix}$.
+**Bài tập 7.** Tìm trị riêng và vector riêng của ma trận tam giác trên $A = \begin{bmatrix} 2 & 1 & 1 \\ 0 & 3 & 2 \\ 0 & 0 & -1 \end{bmatrix}$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -260,7 +260,7 @@ Thay $\lambda = 0$ vào $p_A(\lambda)$ ta được $p_A(0) = \det(A - 0\cdot I) 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Vì $\operatorname{rank}(A) = 1$, không gian nghiệm $\operatorname{Null}(A)$ có số chiều $n - 1$, nên $\lambda = 0$ là trị riêng với $\dim E_0 \ge n - 1$. Ngoài ra $Au = (uv^T)u = (v^T u)u$, nên $\lambda = v^T u$ là trị riêng ứng với vectơ riêng $u$. Nếu $v^T u \ne 0$ thì $A$ có trị riêng $v^T u$ (bội $1$) và $0$ (bội $n - 1$); nếu $v^T u = 0$ thì mọi trị riêng của $A$ đều bằng $0$ và $\dim E_0 = n - 1$.
+Vì $\operatorname{rank}(A) = 1$, không gian nghiệm $\operatorname{Null}(A)$ có số chiều $n - 1$, nên $\lambda = 0$ là trị riêng với $\dim E_0 \ge n - 1$. Ngoài ra $Au = (uv^T)u = (v^T u)u$, nên $\lambda = v^T u$ là trị riêng ứng với vector riêng $u$. Nếu $v^T u \ne 0$ thì $A$ có trị riêng $v^T u$ (bội $1$) và $0$ (bội $n - 1$); nếu $v^T u = 0$ thì mọi trị riêng của $A$ đều bằng $0$ và $\dim E_0 = n - 1$.
 
 </details>
 
@@ -268,7 +268,7 @@ Vì $\operatorname{rank}(A) = 1$, không gian nghiệm $\operatorname{Null}(A)$ 
 
 <div class="content-box summary-box textbook-block" markdown="1">
 - Đa thức đặc trưng $p_A(\lambda) = \det(A - \lambda I)$ có bậc $n$; trị riêng là nghiệm của nó.
-- Vectơ riêng: giải $(A - \lambda I)v = 0$; ma trận này phải suy biến.
+- Vector riêng: giải $(A - \lambda I)v = 0$; ma trận này phải suy biến.
 - $\sum \lambda_i = \operatorname{tr} A$, $\prod \lambda_i = \det A$; với $2 \times 2$: $p_A(\lambda) = \lambda^2 - (\operatorname{tr} A)\lambda + \det A$.
 - Ma trận đồng dạng có cùng đa thức đặc trưng.
 </div>

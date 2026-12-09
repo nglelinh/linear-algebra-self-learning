@@ -30,7 +30,7 @@ Một ảnh xám $512 \times 512$ là một ma trận $A$ gồm $262\,144$ con s
 
 ## 2. Trực giác và Khám phá
 
-**Nén ảnh bằng SVD:** Lưu $A_k = \sum_{i \le k}\sigma_iu_iv_i^T$ cần $k$ giá trị kỳ dị, $k$ vectơ $u_i \in \mathbb{R}^m$ và $k$ vectơ $v_i \in \mathbb{R}^n$:
+**Nén ảnh bằng SVD:** Lưu $A_k = \sum_{i \le k}\sigma_iu_iv_i^T$ cần $k$ giá trị kỳ dị, $k$ vector $u_i \in \mathbb{R}^m$ và $k$ vector $v_i \in \mathbb{R}^n$:
 
 $$
 \text{tỷ lệ lưu trữ} = \frac{k(m + n + 1)}{mn}.
@@ -175,8 +175,8 @@ Dùng `U, s_, Vt = np.linalg.svd(At, full_matrices=False)` và `Ak = (U[:, :k] *
 6. Dùng SVD giải nghiệm chuẩn tối thiểu của hệ $x + 2y = 5$.
 7. Chứng minh các giá trị kỳ dị khác $0$ của $A$ bằng căn bậc hai các trị riêng dương của $A^T A$.
 8. Chứng minh $\lVert A\rVert_F^2 = \sum_i \sigma_i^2$.
-9. Một ảnh cỡ $1000\times 1000$ được nén bằng SVD giữ lại $k = 50$ thành phần đầu. Tỉ lệ số tham số lưu giữ là bao nhiêu?
-10. Giải thích mối liên hệ giữa ma trận hiệp phương sai $\tfrac{1}{n-1} X^T X$ trong PCA và các vectơ kỳ dị phải $V$ của ma trận dữ liệu đã quy tâm $X$.
+9. Một ảnh cỡ $1000\times 1000$ được nén bằng SVD giữ lại $k = 50$ thành phần đầu. Tỷ lệ số tham số lưu giữ là bao nhiêu?
+10. Giải thích mối liên hệ giữa ma trận hiệp phương sai $\tfrac{1}{n-1} X^T X$ trong PCA và các vector kỳ dị phải $V$ của ma trận dữ liệu đã quy tâm $X$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Chương 11)</summary>
@@ -190,7 +190,7 @@ Dùng `U, s_, Vt = np.linalg.svd(At, full_matrices=False)` và `Ak = (U[:, :k] *
 7. Từ $A^T A = V \Sigma^T \Sigma V^T$.
 8. Do chuẩn Frobenius bất biến dưới phép nhân ma trận trực giao $U, V^T$.
 9. $50(1000 + 1000 + 1) / 10^6 \approx 10\%$.
-10. Các cột của $V$ chính là các vectơ riêng trực chuẩn của $X^T X$ (các trục chính PCA).
+10. Các cột của $V$ chính là các vector riêng trực chuẩn của $X^T X$ (các trục chính PCA).
 
 </details>
 

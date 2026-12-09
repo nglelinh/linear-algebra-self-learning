@@ -29,7 +29,7 @@ excerpt: "Ma trận của phép quay, phản xạ, co giãn, trượt và chiế
 
 ## 2. Trực giác và Khám phá
 
-Mọi phép biến đổi tuyến tính trong $\mathbb{R}^2$ hay $\mathbb{R}^3$ đều được đọc trực tiếp từ ảnh của các vectơ cơ sở chuẩn $e_1, e_2$ (hoặc $e_1, e_2, e_3$). Chỉ cần hỏi "đơn vị trên mỗi trục đi đâu?" là ta có ngay từng cột của ma trận:
+Mọi phép biến đổi tuyến tính trong $\mathbb{R}^2$ hay $\mathbb{R}^3$ đều được đọc trực tiếp từ ảnh của các vector cơ sở chuẩn $e_1, e_2$ (hoặc $e_1, e_2, e_3$). Chỉ cần hỏi "đơn vị trên mỗi trục đi đâu?" là ta có ngay từng cột của ma trận:
 
 - Nếu hình vuông đơn vị chỉ bị quay hoặc lật mà giữ nguyên độ dài ($A^TA = I$), thì $\det A = +1$ tương ứng với phép quay (giữ hướng), còn $\det A = -1$ tương ứng với phép phản xạ (lật hướng, $A^2 = I$).
 - Nếu không gian bị ép phẳng lên một đường thẳng hay mặt phẳng (phép chiếu), thì làm hai lần cũng như làm một lần ($A^2 = A$) và $\det A = 0$.
@@ -73,7 +73,7 @@ Mỗi ma trận dưới đây được viết bằng cách hỏi: $e_1$ và $e_2
    \begin{bmatrix} 1 & k \\ 0 & 1 \end{bmatrix}, \qquad \det = 1
    $$
 
-5. Chiếu vuông góc lên đường thẳng theo vectơ đơn vị $u$:
+5. Chiếu vuông góc lên đường thẳng theo vector đơn vị $u$:
 
    $$
    uu^T, \qquad \det = 0
@@ -81,7 +81,7 @@ Mỗi ma trận dưới đây được viết bằng cách hỏi: $e_1$ và $e_2
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Quay: $e_1 \mapsto (\cos\theta, \sin\theta)$, $e_2$ đi tới vectơ vuông góc tiếp theo $(-\sin\theta, \cos\theta)$. Chiếu: hình chiếu của $x$ lên hướng $u$ là $(u \cdot x) u = u(u^T x) = (uu^T) x$ (Bài 1.2). Phản xạ: điểm phản xạ $x'$ thoả $x' = 2p - x$ với $p = uu^T x$ là hình chiếu, nên $H = 2uu^T - I$. Với $u = (\cos\theta, \sin\theta)$:
+**Chứng minh.** Quay: $e_1 \mapsto (\cos\theta, \sin\theta)$, $e_2$ đi tới vector vuông góc tiếp theo $(-\sin\theta, \cos\theta)$. Chiếu: hình chiếu của $x$ lên hướng $u$ là $(u \cdot x) u = u(u^T x) = (uu^T) x$ (Bài 1.2). Phản xạ: điểm phản xạ $x'$ thoả $x' = 2p - x$ với $p = uu^T x$ là hình chiếu, nên $H = 2uu^T - I$. Với $u = (\cos\theta, \sin\theta)$:
 
 $$
 2uu^T - I = \begin{bmatrix} 2\cos^2\theta - 1 & 2\sin\theta\cos\theta \\ 2\sin\theta\cos\theta & 2\sin^2\theta - 1 \end{bmatrix} = \begin{bmatrix} \cos 2\theta & \sin 2\theta \\ \sin 2\theta & -\cos 2\theta \end{bmatrix} .
@@ -93,7 +93,7 @@ Co giãn và trượt: đọc trực tiếp ảnh của $e_1, e_2$.
 Nhận biết nhanh: phép chiếu có $A^2 = A$ (chiếu hai lần như một lần); phép phản xạ có $A^2 = I$; phép quay và phản xạ có $A^TA = I$ (giữ độ dài), phân biệt bằng dấu định thức.
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Chiếu và phản xạ qua mặt phẳng trong $\mathbb{R}^3$).** Với mặt phẳng qua gốc có vectơ pháp tuyến đơn vị $n \in \mathbb{R}^3$, phần của $x$ dọc theo $n$ là $(nn^T)x$. Bỏ phần đó đi cho *phép chiếu vuông góc* lên mặt phẳng, và trừ hai lần cho *phép phản xạ* qua mặt phẳng:
+**Định nghĩa 1 (Chiếu và phản xạ qua mặt phẳng trong $\mathbb{R}^3$).** Với mặt phẳng qua gốc có vector pháp tuyến đơn vị $n \in \mathbb{R}^3$, phần của $x$ dọc theo $n$ là $(nn^T)x$. Bỏ phần đó đi cho *phép chiếu vuông góc* lên mặt phẳng, và trừ hai lần cho *phép phản xạ* qua mặt phẳng:
 
 $$
 P = I - nn^T, \qquad H = I - 2nn^T .
@@ -174,13 +174,13 @@ Tịnh tiến $(2, 5)$ theo $(3, -1)$ cho $(5, 4)$. Giờ quay, co giãn và t�
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Vectơ pháp tuyến đơn vị $n = \tfrac13(2, -1, 2)$. Do đó $H = I - 2nn^T = \frac19 \begin{bmatrix} 1 & 4 & -8 \\ 4 & 7 & 4 \\ -8 & 4 & 1 \end{bmatrix}$. Ảnh của $(3, 0, 0)$ là $\tfrac13(1, 4, -8)$.
+Vector pháp tuyến đơn vị $n = \tfrac13(2, -1, 2)$. Do đó $H = I - 2nn^T = \frac19 \begin{bmatrix} 1 & 4 & -8 \\ 4 & 7 & 4 \\ -8 & 4 & 1 \end{bmatrix}$. Ảnh của $(3, 0, 0)$ là $\tfrac13(1, 4, -8)$.
 
 </details>
 
 **Bậc 4 — Chứng minh & Phân tích**
 
-5. Cho $P = I - nn^T$ và $H = I - 2nn^T$ với $n \in \mathbb{R}^3$ là vectơ đơn vị ($n^T n = 1$). Chứng minh bằng đại số rằng $P^2 = P$, $H^2 = I$, và $H n = -n$.
+5. Cho $P = I - nn^T$ và $H = I - 2nn^T$ với $n \in \mathbb{R}^3$ là vector đơn vị ($n^T n = 1$). Chứng minh bằng đại số rằng $P^2 = P$, $H^2 = I$, và $H n = -n$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>

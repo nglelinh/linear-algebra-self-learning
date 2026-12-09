@@ -16,7 +16,7 @@ excerpt: "Không gian riêng Null(A − λI); bội đại số và bội hình 
 
 - tìm cơ sở của không gian riêng $E_\lambda = \operatorname{Null}(A - \lambda I)$;
 - phân biệt bội đại số và bội hình học của một trị riêng;
-- dùng bất đẳng thức $1 \le$ bội hình học $\le$ bội đại số để dự đoán số vectơ riêng độc lập.
+- dùng bất đẳng thức $1 \le$ bội hình học $\le$ bội đại số để dự đoán số vector riêng độc lập.
 
 </div>
 
@@ -28,17 +28,17 @@ $$
 A = \begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix}, \qquad B = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}.
 $$
 
-Cả hai đều có cùng đa thức đặc trưng $(\lambda - 2)^2$, tức cùng một trị riêng kép $\lambda = 2$. Nhưng $A = 2I$ kéo giãn *mọi* vectơ gấp đôi: mọi hướng trong mặt phẳng đều là hướng riêng. Trong khi đó, $B$ là phép trượt kèm co giãn, chỉ giữ nguyên trục $x$: $B - 2I = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$ chỉ có không gian không một chiều.
+Cả hai đều có cùng đa thức đặc trưng $(\lambda - 2)^2$, tức cùng một trị riêng kép $\lambda = 2$. Nhưng $A = 2I$ kéo giãn *mọi* vector gấp đôi: mọi hướng trong mặt phẳng đều là hướng riêng. Trong khi đó, $B$ là phép trượt kèm co giãn, chỉ giữ nguyên trục $x$: $B - 2I = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$ chỉ có không gian không một chiều.
 
 **Câu hỏi:** Tại sao hai ma trận có cùng số lần lặp nghiệm $\lambda = 2$ trong đa thức đặc trưng lại có số hướng riêng độc lập khác nhau, và làm sao đo chính xác hai loại "bội" đó?
 
-Số lần lặp trong đa thức đặc trưng là *bội đại số*, còn số chiều của không gian các vectơ riêng ứng với $\lambda$ là *bội hình học*. Bội hình học có thể nhỏ hơn bội đại số — và chính sự thiếu hụt đó quyết định liệu ma trận có đủ vectơ riêng để lập thành một cơ sở hay không.
+Số lần lặp trong đa thức đặc trưng là *bội đại số*, còn số chiều của không gian các vector riêng ứng với $\lambda$ là *bội hình học*. Bội hình học có thể nhỏ hơn bội đại số — và chính sự thiếu hụt đó quyết định liệu ma trận có đủ vector riêng để lập thành một cơ sở hay không.
 
 ## 2. Trực giác và Khám phá
 
 ### Không gian con các hướng bất biến
 
-Thay vì xét từng vectơ riêng lẻ, ta gom tất cả vectơ riêng ứng với cùng một trị riêng $\lambda$ (cộng thêm vectơ $0$) lại thành một tập hợp $E_\lambda$. Nếu $u, v \in E_\lambda$ thì $A(c_1 u + c_2 v) = \lambda(c_1 u + c_2 v)$, nên $E_\lambda$ là một **không gian con** thực thụ: có thể là một đường thẳng ($\dim E_\lambda = 1$), một mặt phẳng ($\dim E_\lambda = 2$), hoặc rộng hơn.
+Thay vì xét từng vector riêng lẻ, ta gom tất cả vector riêng ứng với cùng một trị riêng $\lambda$ (cộng thêm vector $0$) lại thành một tập hợp $E_\lambda$. Nếu $u, v \in E_\lambda$ thì $A(c_1 u + c_2 v) = \lambda(c_1 u + c_2 v)$, nên $E_\lambda$ là một **không gian con** thực thụ: có thể là một đường thẳng ($\dim E_\lambda = 1$), một mặt phẳng ($\dim E_\lambda = 2$), hoặc rộng hơn.
 
 Khi trị riêng $\lambda$ lặp lại $m$ lần trong $p_A(\lambda)$, ta kỳ vọng có $m$ hướng riêng độc lập; nhưng phép trượt như $B = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$ "bẻ" các hướng khác lệch khỏi phương riêng, khiến bội hình học bị tụt xuống nhỏ hơn $m$.
 
@@ -55,14 +55,14 @@ $$
 E_\lambda = \operatorname{Null}(A - \lambda I) = \{v : Av = \lambda v\}.
 $$
 
-Nó gồm mọi vectơ riêng ứng với $\lambda$ cùng vectơ $0$, và là một không gian con.
+Nó gồm mọi vector riêng ứng với $\lambda$ cùng vector $0$, và là một không gian con.
 </div>
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 2 (Bội đại số, bội hình học).** Với trị riêng $\lambda$ của $A$:
 
 - *bội đại số* là số lần $\lambda$ là nghiệm của đa thức đặc trưng (số mũ của $(\lambda - \lambda_0)$ khi phân tích $p_A$);
-- *bội hình học* là $\dim E_\lambda = n - \operatorname{rank}(A - \lambda I)$, số vectơ riêng độc lập tuyến tính tối đa ứng với $\lambda$.
+- *bội hình học* là $\dim E_\lambda = n - \operatorname{rank}(A - \lambda I)$, số vector riêng độc lập tuyến tính tối đa ứng với $\lambda$.
 </div>
 
 Ở bài toán mở đầu, $\lambda = 2$ có bội đại số $2$ trong cả hai ma trận; bội hình học là $2$ với $A$ và $1$ với $B$.
@@ -72,7 +72,7 @@ Nó gồm mọi vectơ riêng ứng với $\lambda$ cùng vectơ $0$, và là m�
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Bội hình học $\ge 1$ vì $\lambda$ có ít nhất một vectơ riêng. Gọi $g = \dim E_\lambda$ và chọn cơ sở $v_1, \dots, v_g$ của $E_\lambda$, bổ sung thành cơ sở của $\mathbb{R}^n$ và đặt các vectơ đó làm cột của $P$. Khi đó $P^{-1}AP = \begin{bmatrix} \lambda I_g & * \\ 0 & C \end{bmatrix}$, vì $g$ cột đầu được $A$ biến thành $\lambda v_i$. Ma trận đồng dạng có cùng đa thức đặc trưng, và đa thức này là $(\lambda_0 - \lambda)^g \det(C - \lambda I)$ (với $\lambda_0$ là trị riêng đang xét), nên $(\lambda - \lambda_0)^g$ chia hết $p_A$: bội đại số ít nhất là $g$.
+**Chứng minh.** Bội hình học $\ge 1$ vì $\lambda$ có ít nhất một vector riêng. Gọi $g = \dim E_\lambda$ và chọn cơ sở $v_1, \dots, v_g$ của $E_\lambda$, bổ sung thành cơ sở của $\mathbb{R}^n$ và đặt các vector đó làm cột của $P$. Khi đó $P^{-1}AP = \begin{bmatrix} \lambda I_g & * \\ 0 & C \end{bmatrix}$, vì $g$ cột đầu được $A$ biến thành $\lambda v_i$. Ma trận đồng dạng có cùng đa thức đặc trưng, và đa thức này là $(\lambda_0 - \lambda)^g \det(C - \lambda I)$ (với $\lambda_0$ là trị riêng đang xét), nên $(\lambda - \lambda_0)^g$ chia hết $p_A$: bội đại số ít nhất là $g$.
 </div>
 
 <div class="content-box insight-box textbook-block" markdown="1">
@@ -82,23 +82,23 @@ Nó gồm mọi vectơ riêng ứng với $\lambda$ cùng vectơ $0$, và là m�
 ## 4. Ví dụ minh họa và Tính toán
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 1 (Đủ $3$ vectơ riêng độc lập).** Với $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$ (Ví dụ 2, Bài 09-02), $p_A(\lambda) = -(\lambda - 4)(\lambda - 1)^2$.
+**Ví dụ 1 (Đủ $3$ vector riêng độc lập).** Với $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$ (Ví dụ 2, Bài 09-02), $p_A(\lambda) = -(\lambda - 4)(\lambda - 1)^2$.
 
 - $\lambda = 1$, bội đại số $2$. $A - I$ là ma trận toàn số $1$, hạng $1$, nên $\dim E_1 = 3 - 1 = 2$. Cơ sở: $(1, -1, 0)$, $(1, 0, -1)$. Bội hình học $2$.
 - $\lambda = 4$, bội đại số $1$, nên bội hình học cũng là $1$: $E_4 = \operatorname{span}\{(1, 1, 1)\}$.
 
-Tổng các bội hình học là $3$: $A$ có ba vectơ riêng độc lập, đủ làm một cơ sở của $\mathbb{R}^3$.
+Tổng các bội hình học là $3$: $A$ có ba vector riêng độc lập, đủ làm một cơ sở của $\mathbb{R}^3$.
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2 (Thiếu vectơ riêng).** Với $C = \begin{bmatrix} 3 & 1 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 5 \end{bmatrix}$ (tam giác trên): trị riêng $3$ (bội đại số $2$) và $5$ (bội đại số $1$). $C - 3I = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 2 \end{bmatrix}$ có hạng $2$, nên $\dim E_3 = 3 - 2 = 1$, $E_3 = \operatorname{span}\{e_1\}$. Tổng các bội hình học chỉ là $1 + 1 = 2 < 3$: $C$ không có đủ ba vectơ riêng độc lập.
+**Ví dụ 2 (Thiếu vector riêng).** Với $C = \begin{bmatrix} 3 & 1 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 5 \end{bmatrix}$ (tam giác trên): trị riêng $3$ (bội đại số $2$) và $5$ (bội đại số $1$). $C - 3I = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 2 \end{bmatrix}$ có hạng $2$, nên $\dim E_3 = 3 - 2 = 1$, $E_3 = \operatorname{span}\{e_1\}$. Tổng các bội hình học chỉ là $1 + 1 = 2 < 3$: $C$ không có đủ ba vector riêng độc lập.
 </div>
 
-Hai ví dụ trên dẫn thẳng tới tiêu chí ở Bài 09-04: ma trận có cơ sở gồm các vectơ riêng khi và chỉ khi với mọi trị riêng, bội hình học bằng bội đại số (và đa thức đặc trưng phân tích hoàn toàn).
+Hai ví dụ trên dẫn thẳng tới tiêu chí ở Bài 09-04: ma trận có cơ sở gồm các vector riêng khi và chỉ khi với mọi trị riêng, bội hình học bằng bội đại số (và đa thức đặc trưng phân tích hoàn toàn).
 
 ## 5. Ứng dụng
 
-**Trạng thái suy biến trong cơ học lượng tử.** Trong cơ học lượng tử, các mức năng lượng của một hệ là trị riêng của một toán tử (ma trận) đối xứng, gọi là Hamiltonian, và các trạng thái là vectơ riêng. Một mức năng lượng có bội hình học lớn hơn $1$ gọi là *suy biến*: nhiều trạng thái độc lập có cùng năng lượng, thường do đối xứng của hệ (như $A$ ở Ví dụ 1 có đối xứng hoán vị ba toạ độ). Khi đặt hệ vào từ trường, đối xứng bị phá vỡ và mức suy biến tách thành nhiều mức gần nhau (hiệu ứng Zeeman), quan sát được bằng phổ kế.
+**Trạng thái suy biến trong cơ học lượng tử.** Trong cơ học lượng tử, các mức năng lượng của một hệ là trị riêng của một toán tử (ma trận) đối xứng, gọi là Hamiltonian, và các trạng thái là vector riêng. Một mức năng lượng có bội hình học lớn hơn $1$ gọi là *suy biến*: nhiều trạng thái độc lập có cùng năng lượng, thường do đối xứng của hệ (như $A$ ở Ví dụ 1 có đối xứng hoán vị ba toạ độ). Khi đặt hệ vào từ trường, đối xứng bị phá vỡ và mức suy biến tách thành nhiều mức gần nhau (hiệu ứng Zeeman), quan sát được bằng phổ kế.
 
 ## 6. Bài tập và mở rộng
 
@@ -231,7 +231,7 @@ Ta có $A - 2I = \begin{bmatrix} 0 & a & b \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatri
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Vì $1 \le \text{bội hình học} \le \text{bội đại số}$, ta luôn có $\dim E_4 = 1$, còn $\dim E_1 \in \{1, 2\}$. Vậy hai khả năng có thể xảy ra là $(1, 1)$ (thiếu vectơ riêng) hoặc $(2, 1)$ (đủ $3$ vectơ riêng độc lập).
+Vì $1 \le \text{bội hình học} \le \text{bội đại số}$, ta luôn có $\dim E_4 = 1$, còn $\dim E_1 \in \{1, 2\}$. Vậy hai khả năng có thể xảy ra là $(1, 1)$ (thiếu vector riêng) hoặc $(2, 1)$ (đủ $3$ vector riêng độc lập).
 
 </details>
 
@@ -257,8 +257,8 @@ Ma trận có hạng $1$, nên $\dim E_0 = \dim \operatorname{Null}(A) = 3 - 1 =
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">
-- Không gian riêng $E_\lambda = \operatorname{Null}(A - \lambda I)$ gồm các vectơ riêng của $\lambda$ và vectơ $0$.
+- Không gian riêng $E_\lambda = \operatorname{Null}(A - \lambda I)$ gồm các vector riêng của $\lambda$ và vector $0$.
 - Bội đại số: số lần nghiệm trong $p_A$; bội hình học: $\dim E_\lambda = n - \operatorname{rank}(A - \lambda I)$.
 - $1 \le$ bội hình học $\le$ bội đại số; cùng đa thức đặc trưng không có nghĩa là cùng số hướng riêng.
-- Đủ $n$ vectơ riêng độc lập khi và chỉ khi mọi bội hình học bằng bội đại số.
+- Đủ $n$ vector riêng độc lập khi và chỉ khi mọi bội hình học bằng bội đại số.
 </div>

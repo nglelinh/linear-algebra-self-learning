@@ -17,7 +17,7 @@
       <div class="la-row"><label>hạng k</label><input type="range" id="k" min="1" max="4" step="1" value="2"><output id="k-o"></output></div>
       <div class="la-row"><label>phạt λ</label><input type="range" id="lam" min="0" max="3" step="0.05" value="1"><output id="lam-o"></output></div>
       <div class="la-readout" id="out"></div>
-      <div class="la-note"><p>Mỗi người dùng i có vectơ sở thích uᵢ, mỗi phim j có vectơ đặc trưng vⱼ (k số). Dự đoán điểm là μ + uᵢ·vⱼ, với μ là điểm trung bình của mọi ô đã biết. Ta tìm U, V để khớp các ô đã biết, cộng thêm phạt λ(‖U‖² + ‖V‖²) cho khỏi khớp quá. Thuật toán bình phương tối thiểu luân phiên (ALS): cố định V, giải bình phương tối thiểu cho từng hàng của U; rồi đổi vai. k nhỏ buộc mô hình tìm ra vài “gu” chung (hành động, tình cảm); k lớn và λ nhỏ thì khớp hết dữ liệu nhưng dự đoán kém tin cậy.</p></div>
+      <div class="la-note"><p>Mỗi người dùng i có vector sở thích uᵢ, mỗi phim j có vector đặc trưng vⱼ (k số). Dự đoán điểm là μ + uᵢ·vⱼ, với μ là điểm trung bình của mọi ô đã biết. Ta tìm U, V để khớp các ô đã biết, cộng thêm phạt λ(‖U‖² + ‖V‖²) cho khỏi khớp quá. Thuật toán bình phương tối thiểu luân phiên (ALS): cố định V, giải bình phương tối thiểu cho từng hàng của U; rồi đổi vai. k nhỏ buộc mô hình tìm ra vài “gu” chung (hành động, tình cảm); k lớn và λ nhỏ thì khớp hết dữ liệu nhưng dự đoán kém tin cậy.</p></div>
     </div>
     <div class="la-stage"><table class="rt" id="tb"></table><div class="cap">Hàng: người dùng. Cột: phim. Màu: điểm cao (xanh) hay thấp (đỏ).</div><canvas id="cv"></canvas></div>
   </div>
@@ -46,7 +46,7 @@
   g('tb').addEventListener('click', e => { const t = e.target.closest('td'); if (!t) return; const i = +t.dataset.i, j = +t.dataset.j; R[i][j] = (R[i][j] + 1) % 6; update(); });
   const P = new LA.Plane(g('cv'), { range: 3, snap: 0, onDraw: draw, aspect: 0.6 });
   function draw(P) {
-    const c = P.ctx; if (k !== 2) { c.fillStyle = '#fff'; c.fillRect(0, 0, P.w, P.h); c.fillStyle = '#5f6b7a'; c.font = '13px system-ui'; c.textAlign = 'center'; c.fillText('Chọn k = 2 để vẽ các vectơ uᵢ (người) và vⱼ (phim) trên mặt phẳng.', P.w / 2, P.h / 2); return; }
+    const c = P.ctx; if (k !== 2) { c.fillStyle = '#fff'; c.fillRect(0, 0, P.w, P.h); c.fillStyle = '#5f6b7a'; c.font = '13px system-ui'; c.textAlign = 'center'; c.fillText('Chọn k = 2 để vẽ các vector uᵢ (người) và vⱼ (phim) trên mặt phẳng.', P.w / 2, P.h / 2); return; }
     P.grid(1); const sc = Math.max(...U.concat(V).map(v => LA.norm(v))) / 2.6 || 1;
     V.forEach((v, j) => P.arrow([0, 0], LA.scale(1 / sc, v), LA.C.u, films[j], 2)); U.forEach((u, i) => { P.dot(LA.scale(1 / sc, u), LA.C.v, 5); P.text(LA.add(LA.scale(1 / sc, u), [0.08, 0.08]), users[i], LA.C.v); });
   }

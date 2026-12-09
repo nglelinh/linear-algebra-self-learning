@@ -14,7 +14,7 @@ excerpt: "Trong học máy, tensor là mảng nhiều chiều có hình dạng (
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- đọc hình dạng (shape) của tensor dữ liệu thường gặp: lô vectơ, lô ảnh, lô chuỗi token;
+- đọc hình dạng (shape) của tensor dữ liệu thường gặp: lô vector, lô ảnh, lô chuỗi token;
 - dùng reshape, chuyển trục và broadcasting đúng cách;
 - viết tích ma trận, tích vô hướng, vết và phép nhân theo lô bằng quy ước tổng Einstein (`einsum`);
 - kiểm tra hình dạng của từng bước trong một phép tính attention.
@@ -29,23 +29,23 @@ Lỗi thường gặp nhất khi lập trình học máy không phải công th�
 
 ## 2. Trực giác và Khám phá
 
-Một ma trận là bảng số 2 chiều đánh chỉ số theo `(hàng, cột)`. Khi làm việc với cả lô ảnh màu (mỗi ảnh có kênh màu, chiều cao, chiều rộng) hay cả lô câu văn (mỗi câu có nhiều token, mỗi token là một vectơ embedding), ta chỉ việc thêm các trục chỉ số mới — đó là **tensor** theo nghĩa mảng nhiều chiều trong học máy.
+Một ma trận là bảng số 2 chiều đánh chỉ số theo `(hàng, cột)`. Khi làm việc với cả lô ảnh màu (mỗi ảnh có kênh màu, chiều cao, chiều rộng) hay cả lô câu văn (mỗi câu có nhiều token, mỗi token là một vector embedding), ta chỉ việc thêm các trục chỉ số mới — đó là **tensor** theo nghĩa mảng nhiều chiều trong học máy.
 
-Hai thao tác dễ bị nhầm lẫn nhất trên tensor là **reshape** và **chuyển trục** (`transpose`/`permute`): `reshape` giữ nguyên thứ tự các phần tử trong bộ nhớ và chỉ "bẻ dòng" lại theo kích thước mới, còn chuyển trục đổi vai trò của các chỉ số với nhau (như hoán đổi hàng và cột trong chuyển vị). Còn **broadcasting** giúp tự động lặp lại một trục có kích thước $1$ để cộng hay nhân một vectơ với cả lô mẫu mà không cần viết vòng lặp.
+Hai thao tác dễ bị nhầm lẫn nhất trên tensor là **reshape** và **chuyển trục** (`transpose`/`permute`): `reshape` giữ nguyên thứ tự các phần tử trong bộ nhớ và chỉ "bẻ dòng" lại theo kích thước mới, còn chuyển trục đổi vai trò của các chỉ số với nhau (như hoán đổi hàng và cột trong chuyển vị). Còn **broadcasting** giúp tự động lặp lại một trục có kích thước $1$ để cộng hay nhân một vector với cả lô mẫu mà không cần viết vòng lặp.
 
 {% include interactive-frame.html path="interactives/chapter14/tensor.html" title="Minh hoạ: tensor và hình dạng dữ liệu" description="Đổi kích thước, chọn phần tử, thớ hoặc lát cắt, xem vị trí trong bộ nhớ." height="760px" %}
 
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Tensor và hình dạng).** Trong học máy, một **tensor** cấp $p$ là một mảng số $T$ được đánh chỉ số bởi $p$ chỉ số $T_{i_1 i_2 \dots i_p}$, với $1 \le i_k \le n_k$. Bộ $(n_1, \dots, n_p)$ là **hình dạng** (shape) của nó, và mỗi chỉ số là một **trục** (axis). Số $0$ chiều là tensor cấp $0$, vectơ cấp $1$, ma trận cấp $2$.
+**Định nghĩa 1 (Tensor và hình dạng).** Trong học máy, một **tensor** cấp $p$ là một mảng số $T$ được đánh chỉ số bởi $p$ chỉ số $T_{i_1 i_2 \dots i_p}$, với $1 \le i_k \le n_k$. Bộ $(n_1, \dots, n_p)$ là **hình dạng** (shape) của nó, và mỗi chỉ số là một **trục** (axis). Số $0$ chiều là tensor cấp $0$, vector cấp $1$, ma trận cấp $2$.
 </div>
 
 *(Trong vật lý và hình học vi phân, "tensor" còn mang nghĩa ánh xạ đa tuyến tính kèm quy tắc đổi toạ độ; ở đây ta chỉ dùng nghĩa mảng dữ liệu.)*
 
 | Dữ liệu | Hình dạng điển hình | Ý nghĩa các trục |
 |---|---|---|
-| Lô vectơ đặc trưng | $(N, d)$ | mẫu, đặc trưng (Bài 14-01) |
+| Lô vector đặc trưng | $(N, d)$ | mẫu, đặc trưng (Bài 14-01) |
 | Ảnh màu | $(3, H, W)$ | kênh màu, hàng, cột |
 | Lô ảnh (PyTorch) | $(N, 3, H, W)$ | mẫu, kênh, hàng, cột |
 | Lô câu đã nhúng | $(N, T, d)$ | mẫu, vị trí token, chiều embedding |
@@ -55,7 +55,7 @@ Hai thao tác dễ bị nhầm lẫn nhất trên tensor là **reshape** và **c
 **Định nghĩa 2 (Reshape, chuyển trục và Broadcasting).**
 - **Reshape:** sắp lại các phần tử theo thứ tự lưu trữ trong bộ nhớ (theo hàng trong NumPy, PyTorch) thành hình dạng mới có cùng tổng số phần tử — tương ứng đẳng cấu $\mathbb{R}^{28 \times 28} \cong \mathbb{R}^{784}$ (Bài 06-04).
 - **Chuyển trục (permute/transpose):** tổng quát hoá phép chuyển vị bằng cách hoán đổi thứ tự các trục, ví dụ $(N, H, W, 3) \to (N, 3, H, W)$.
-- **Broadcasting:** khi cộng hai tensor khác hình dạng, đối chiếu từ trục cuối ngược lên; hai trục tương thích nếu bằng nhau hoặc một trong hai bằng $1$ (hoặc vắng mặt), và trục cỡ $1$ được lặp lại cho khớp. Về đại số, đây là cộng tích ngoài với vectơ toàn số $1$: $A + \mathbf{1}b^T$ và $A + c\mathbf{1}^T$.
+- **Broadcasting:** khi cộng hai tensor khác hình dạng, đối chiếu từ trục cuối ngược lên; hai trục tương thích nếu bằng nhau hoặc một trong hai bằng $1$ (hoặc vắng mặt), và trục cỡ $1$ được lặp lại cho khớp. Về đại số, đây là cộng tích ngoài với vector toàn số $1$: $A + \mathbf{1}b^T$ và $A + c\mathbf{1}^T$.
 </div>
 
 **Quy ước tổng Einstein (`einsum`).** `einsum` mô tả phép toán bằng tên các chỉ số: chỉ số xuất hiện ở đầu vào nhưng vắng mặt ở đầu ra thì được **lấy tổng**:
@@ -77,17 +77,17 @@ Hai thao tác dễ bị nhầm lẫn nhất trên tensor là **reshape** và **c
 
 - $b = (10, 20, 30)$ hình dạng $(3,)$ được cộng vào **mỗi hàng**: $A + b = \begin{bmatrix} 10 & 21 & 32 \\ 13 & 24 & 35 \end{bmatrix}$ (chính là $XW^T + \mathbf{1}b^T$ của Bài 14-03).
 - $c$ hình dạng $(2, 1)$ với giá trị $1, 2$ được cộng vào **mỗi cột**: $A + c = \begin{bmatrix} 1 & 2 & 3 \\ 5 & 6 & 7 \end{bmatrix}$.
-- Cộng $A$ với vectơ hình dạng $(2,)$ báo lỗi vì trục cuối $3 \ne 2$.
+- Cộng $A$ với vector hình dạng $(2,)$ báo lỗi vì trục cuối $3 \ne 2$.
 - Dùng `einsum`: `einsum('ij,j->i', A, [1,1,1])` cho tổng các hàng $(3, 12)$, và `einsum('ij,ij->', A, A)` cho $\lVert A \rVert_F^2 = 55$.
 </div>
 
 ## 5. Ứng dụng
 
-**Kiểm tra hình dạng trong cơ chế Attention.** Một lớp attention nhận đầu vào $X$ hình dạng $(B, T, d)$ ($B$ câu, mỗi câu $T$ token, mỗi token một vectơ $d$ chiều). Theo dõi hình dạng từng bước:
+**Kiểm tra hình dạng trong cơ chế Attention.** Một lớp attention nhận đầu vào $X$ hình dạng $(B, T, d)$ ($B$ câu, mỗi câu $T$ token, mỗi token một vector $d$ chiều). Theo dõi hình dạng từng bước:
 
 1. $Q = XW_Q$, $K = XW_K$, $V = XW_V$ với $W$ hình dạng $(d, d_k)$: mỗi tensor có hình dạng $(B, T, d_k)$.
 2. Điểm số $S = \text{einsum}(\text{'btd,bsd->bts'}, Q, K) / \sqrt{d_k}$: hình dạng $(B, T, T)$, với $S_{bts} = q_{bt}^T k_{bs}$ là tích vô hướng (Bài 14-01).
-3. Softmax theo trục cuối, rồi $\text{einsum}(\text{'bts,bsd->btd'}, A, V)$: quay lại hình dạng $(B, T, d_k)$, mỗi đầu ra là tổ hợp lồi của các vectơ giá trị.
+3. Softmax theo trục cuối, rồi $\text{einsum}(\text{'bts,bsd->btd'}, A, V)$: quay lại hình dạng $(B, T, d_k)$, mỗi đầu ra là tổ hợp lồi của các vector giá trị.
 
 Với $B = 8$, $T = 1024$, tensor điểm số có $8 \cdot 1024^2 = 8\,388\,608$ phần tử cho **mỗi** đầu attention — chi phí bình phương theo độ dài chuỗi $T$ là lý do người ta luôn tìm kiếm các biến thể attention hiệu quả hơn.
 
@@ -184,7 +184,7 @@ Reshape đọc các phần tử theo hàng $0, 1, 2, 3, 4, 5$ rồi xếp lại:
 
 ### Bài tập tổng hợp Chương 14 (10 bài)
 
-1. Tính độ tương tự cosin giữa hai vectơ đặc trưng $u = (1, 2, 2)$ và $v = (2, 1, -2)$.
+1. Tính độ tương tự cosin giữa hai vector đặc trưng $u = (1, 2, 2)$ và $v = (2, 1, -2)$.
 2. Tại sao trong xử lý ngôn ngữ tự nhiên ta thường dùng độ tương tự cosin thay cho khoảng cách Euclid?
 3. Một tầng tuyến tính trong mạng nơ-ron nhận đầu vào $x \in \mathbb{R}^{128}$ và trả ra $y \in \mathbb{R}^{64}$ ($y = Wx + b$). Tìm kích thước của $W$, $b$ và tổng số tham số học được.
 4. Nếu một mạng 2 tầng không có hàm kích hoạt phi tuyến ($y = W_2(W_1 x)$), tại sao nó chỉ tương đương với 1 tầng duy nhất?
@@ -198,7 +198,7 @@ Reshape đọc các phần tử theo hàng $0, 1, 2, 3, 4, 5$ rồi xếp lại:
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Chương 14)</summary>
 
-1. $\cos\theta = \dfrac{2 + 2 - 4}{3\cdot 3} = 0$ (hai vectơ trực giao).
+1. $\cos\theta = \dfrac{2 + 2 - 4}{3\cdot 3} = 0$ (hai vector trực giao).
 2. Độ tương tự cosin bất biến với độ dài văn bản (chỉ đo góc giữa các hướng chủ đề).
 3. $W$ cỡ $64\times 128$, $b$ cỡ $64$; tổng $64\cdot 128 + 64 = 8256$ tham số.
 4. Tích hai phép biến đổi tuyến tính $W_2 W_1$ vẫn là một ma trận tuyến tính $W$.

@@ -7,15 +7,15 @@ lang: vi
 categories:
 - chapter01
 lesson_type: required
-excerpt: "Phương trình tham số và phương trình tổng quát của đường thẳng, mặt phẳng; vectơ pháp tuyến và khoảng cách từ điểm đến mặt phẳng."
+excerpt: "Phương trình tham số và phương trình tổng quát của đường thẳng, mặt phẳng; vector pháp tuyến và khoảng cách từ điểm đến mặt phẳng."
 ---
 
 <div class="textbook-objectives" markdown="1">
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- viết phương trình tham số của đường thẳng và mặt phẳng từ một điểm và các vectơ chỉ phương;
-- viết phương trình tổng quát của mặt phẳng từ một điểm và một vectơ pháp tuyến;
+- viết phương trình tham số của đường thẳng và mặt phẳng từ một điểm và các vector chỉ phương;
+- viết phương trình tổng quát của mặt phẳng từ một điểm và một vector pháp tuyến;
 - chuyển qua lại giữa hai dạng phương trình;
 - tính giao điểm của đường thẳng với mặt phẳng và khoảng cách từ một điểm đến mặt phẳng.
 
@@ -25,15 +25,15 @@ excerpt: "Phương trình tham số và phương trình tổng quát của đư�
 
 Trong một trò chơi 3D, camera ở gốc toạ độ nhìn theo hướng $d = (1, 1, 1)$. Phía trước có một bức tường phẳng đi qua ba điểm $(1, 0, 0)$, $(0, 2, 0)$, $(0, 0, 3)$.
 
-**Câu hỏi:** Làm thế nào để mô tả tia nhìn và bức tường bằng vectơ để xác định chính xác điểm tia nhìn chạm vào tường, cũng như tính khoảng cách từ một điểm bất kỳ tới bức tường đó?
+**Câu hỏi:** Làm thế nào để mô tả tia nhìn và bức tường bằng vector để xác định chính xác điểm tia nhìn chạm vào tường, cũng như tính khoảng cách từ một điểm bất kỳ tới bức tường đó?
 
-Để trả lời, ta cần hai thứ: mô tả tia nhìn bằng một tham số $t$ (đi $t$ bước theo $d$), và mô tả bức tường bằng một phương trình. Bài này dựng cả hai bằng vectơ, rồi giải bài toán ở Ví dụ 3.
+Để trả lời, ta cần hai thứ: mô tả tia nhìn bằng một tham số $t$ (đi $t$ bước theo $d$), và mô tả bức tường bằng một phương trình. Bài này dựng cả hai bằng vector, rồi giải bài toán ở Ví dụ 3.
 
 ## 2. Trực giác và Khám phá
 
 ### Hình dung tham số và pháp tuyến
 
-- **Đường thẳng:** đứng ở điểm $p$, đi $t$ bước theo hướng $d$: $x = p + t\,d$. Với $t > 0$ đi về phía trước, $t < 0$ đi lùi, $t = 0$ đứng yên ở $p$. Một đường thẳng có nhiều phương trình tham số: đổi $p$ thành một điểm khác trên đường thẳng, hoặc đổi $d$ thành một bội khác không của $d$, vẫn được cùng đường thẳng. Đường thẳng qua hai điểm $p, q$ có vectơ chỉ phương $q - p$: $x = p + t(q - p)$; khi $t$ chạy từ 0 đến 1, điểm $x$ đi hết đoạn $pq$.
+- **Đường thẳng:** đứng ở điểm $p$, đi $t$ bước theo hướng $d$: $x = p + t\,d$. Với $t > 0$ đi về phía trước, $t < 0$ đi lùi, $t = 0$ đứng yên ở $p$. Một đường thẳng có nhiều phương trình tham số: đổi $p$ thành một điểm khác trên đường thẳng, hoặc đổi $d$ thành một bội khác không của $d$, vẫn được cùng đường thẳng. Đường thẳng qua hai điểm $p, q$ có vector chỉ phương $q - p$: $x = p + t(q - p)$; khi $t$ chạy từ 0 đến 1, điểm $x$ đi hết đoạn $pq$.
 - **Mặt phẳng:** cắm một cây kim pháp tuyến $n$ thẳng đứng tại $p$. Mặt phẳng là tất cả các hướng đi từ $p$ mà vuông góc với cây kim ($n \cdot (x - p) = 0$).
 
 ### Video ngắn: Đường thẳng tham số x(t) = p₀ + tv & Mặt phẳng pháp tuyến n·(x − p₀) = 0
@@ -47,7 +47,7 @@ Trong một trò chơi 3D, camera ở gốc toạ độ nhìn theo hướng $d =
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Đường thẳng).** Cho điểm $p \in \mathbb{R}^n$ và vectơ $d \ne 0$. *Đường thẳng* qua $p$ với vectơ chỉ phương $d$ là tập
+**Định nghĩa 1 (Đường thẳng).** Cho điểm $p \in \mathbb{R}^n$ và vector $d \ne 0$. *Đường thẳng* qua $p$ với vector chỉ phương $d$ là tập
 
 $$
 L = \{\, p + t\,d : t \in \mathbb{R} \,\}.
@@ -57,7 +57,7 @@ $$
 </div>
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 2 (Mặt phẳng qua một điểm, với pháp tuyến cho trước).** Cho điểm $p \in \mathbb{R}^3$ và vectơ $n = (a, b, c) \ne 0$. Mặt phẳng qua $p$ có *vectơ pháp tuyến* $n$ là tập các điểm $x$ sao cho $x - p$ vuông góc với $n$:
+**Định nghĩa 2 (Mặt phẳng qua một điểm, với pháp tuyến cho trước).** Cho điểm $p \in \mathbb{R}^3$ và vector $n = (a, b, c) \ne 0$. Mặt phẳng qua $p$ có *vector pháp tuyến* $n$ là tập các điểm $x$ sao cho $x - p$ vuông góc với $n$:
 
 $$
 n \cdot (x - p) = 0 \quad\Longleftrightarrow\quad a x_1 + b x_2 + c x_3 = d, \ \text{ với } d = n \cdot p.
@@ -65,7 +65,7 @@ $$
 </div>
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 3 (Mặt phẳng tham số).** Cho điểm $p$ và hai vectơ $u, v$ không cùng phương. Tập
+**Định nghĩa 3 (Mặt phẳng tham số).** Cho điểm $p$ và hai vector $u, v$ không cùng phương. Tập
 
 $$
 \{\, p + s\,u + t\,v : s, t \in \mathbb{R} \,\}
@@ -74,7 +74,7 @@ $$
 là mặt phẳng qua $p$ chứa hai hướng $u, v$.
 </div>
 
-Để chuyển từ dạng tham số sang dạng tổng quát, ta cần một vectơ vuông góc với cả $u$ và $v$.
+Để chuyển từ dạng tham số sang dạng tổng quát, ta cần một vector vuông góc với cả $u$ và $v$.
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 4 (Tích có hướng).** Với $u = (u_1, u_2, u_3)$ và $v = (v_1, v_2, v_3)$,
@@ -115,17 +115,17 @@ $$
 ## 4. Ví dụ minh họa và Tính toán
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 1.** Đường thẳng trong $\mathbb{R}^2$ có phương trình $2x + 3y = 6$. Cho $x = 0$ được điểm $(0, 2)$; cho $y = 0$ được $(3, 0)$. Vectơ chỉ phương là $(3, 0) - (0, 2) = (3, -2)$, nên
+**Ví dụ 1.** Đường thẳng trong $\mathbb{R}^2$ có phương trình $2x + 3y = 6$. Cho $x = 0$ được điểm $(0, 2)$; cho $y = 0$ được $(3, 0)$. Vector chỉ phương là $(3, 0) - (0, 2) = (3, -2)$, nên
 
 $$
 (x, y) = (0, 2) + t\,(3, -2).
 $$
 
-Chú ý $(2, 3) \cdot (3, -2) = 0$: vectơ hệ số $(2, 3)$ vuông góc với đường thẳng.
+Chú ý $(2, 3) \cdot (3, -2) = 0$: vector hệ số $(2, 3)$ vuông góc với đường thẳng.
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2 (mặt phẳng qua ba điểm).** Lấy $A = (1, 0, 0)$, $B = (0, 2, 0)$, $C = (0, 0, 3)$. Hai vectơ trong mặt phẳng là $B - A = (-1, 2, 0)$ và $C - A = (-1, 0, 3)$. Pháp tuyến:
+**Ví dụ 2 (mặt phẳng qua ba điểm).** Lấy $A = (1, 0, 0)$, $B = (0, 2, 0)$, $C = (0, 0, 3)$. Hai vector trong mặt phẳng là $B - A = (-1, 2, 0)$ và $C - A = (-1, 0, 3)$. Pháp tuyến:
 
 $$
 n = (B - A) \times (C - A) = (2 \cdot 3 - 0,\ 0 - (-1)\cdot 3,\ 0 - 2 \cdot (-1)) = (6, 3, 2).
@@ -142,7 +142,7 @@ $$
 (x, y, z) = (0, 0, 4) + s\,(1, 0, -2) + t\,(0, 1, 1).
 $$
 
-Kiểm tra: hai vectơ chỉ phương đều vuông góc với pháp tuyến $(2, -1, 1)$. Cách "chọn ẩn tự do làm tham số" này chính là cách ta viết nghiệm tổng quát của hệ phương trình ở Chương 02.
+Kiểm tra: hai vector chỉ phương đều vuông góc với pháp tuyến $(2, -1, 1)$. Cách "chọn ẩn tự do làm tham số" này chính là cách ta viết nghiệm tổng quát của hệ phương trình ở Chương 02.
 
 <div class="textbook-example" markdown="1">
 **Ví dụ 3 (tia nhìn chạm tường).** Quay lại bài toán mở đầu. Tia nhìn là $x = t\,(1, 1, 1)$ với $t \ge 0$. Thế vào $6x + 3y + 2z = 6$: $11 t = 6$, nên $t = 6/11$ và điểm chạm là $\left(\tfrac{6}{11}, \tfrac{6}{11}, \tfrac{6}{11}\right)$. Vì $t > 0$, bức tường nằm phía trước camera.
@@ -172,7 +172,7 @@ Nếu $n \cdot d = 0$, tia song song với mặt phẳng và không chạm. Nế
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 1)</summary>
 
-1. Vectơ chỉ phương $Q - P = (3, 2, -6)$, nên đường thẳng là $x(t) = (2, -1, 4) + t(3, 2, -6)$. Cho $z = 4 - 6t = 0 \implies t = \tfrac23$, giao điểm là $\left(4, \tfrac13, 0\right)$.
+1. Vector chỉ phương $Q - P = (3, 2, -6)$, nên đường thẳng là $x(t) = (2, -1, 4) + t(3, 2, -6)$. Cho $z = 4 - 6t = 0 \implies t = \tfrac23$, giao điểm là $\left(4, \tfrac13, 0\right)$.
 2. $d = \dfrac{\lvert 1(1) - 2(-2) + 2(3) - 5 \rvert}{\sqrt{1^2 + (-2)^2 + 2^2}} = \dfrac{\lvert 1 + 4 + 6 - 5 \rvert}{3} = \dfrac{6}{3} = 2$.
 
 </details>
@@ -185,7 +185,7 @@ Nếu $n \cdot d = 0$, tia song song với mặt phẳng và không chạm. Nế
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 2)</summary>
 
-3. **Có.** Hai vectơ chỉ phương $(2, -4, 6) = -2(-1, 2, -3)$ cùng phương, và điểm $(3, -2, 9)$ nằm trên đường thẳng thứ nhất (ứng với $t = 1$).
+3. **Có.** Hai vector chỉ phương $(2, -4, 6) = -2(-1, 2, -3)$ cùng phương, và điểm $(3, -2, 9)$ nằm trên đường thẳng thứ nhất (ứng với $t = 1$).
 4. Hệ số tự do $d = n \cdot 0 = 0$, tức phương trình có dạng thuần nhất $ax + by + cz = 0$.
 
 </details>
@@ -205,12 +205,12 @@ Nếu $n \cdot d = 0$, tia song song với mặt phẳng và không chạm. Nế
 
 **Bậc 4: So sánh và Tư duy phản biện.**
 
-7. Một sinh viên giải bài toán tìm khoảng cách từ điểm $q$ đến một đường thẳng $L : x = p + t\,d$ trong $\mathbb{R}^3$ bằng cách cố gắng tìm "vectơ pháp tuyến $n$ của đường thẳng $L$" để áp dụng công thức $\lvert n \cdot q - k \rvert / \lVert n \rVert$. Cách làm này gặp vấn đề gì trong $\mathbb{R}^3$ so với trong $\mathbb{R}^2$?
+7. Một sinh viên giải bài toán tìm khoảng cách từ điểm $q$ đến một đường thẳng $L : x = p + t\,d$ trong $\mathbb{R}^3$ bằng cách cố gắng tìm "vector pháp tuyến $n$ của đường thẳng $L$" để áp dụng công thức $\lvert n \cdot q - k \rvert / \lVert n \rVert$. Cách làm này gặp vấn đề gì trong $\mathbb{R}^3$ so với trong $\mathbb{R}^2$?
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 4)</summary>
 
-Trong $\mathbb{R}^2$, đường thẳng có duy nhất một phương vuông góc (một vectơ pháp tuyến $n$ sai khác hệ số tỉ lệ). Nhưng trong $\mathbb{R}^3$, có cả một *mặt phẳng* các hướng vuông góc với đường thẳng $L$, nên không có "một phương trình pháp tuyến" duy nhất cho $L$. Thay vào đó, trong $\mathbb{R}^3$ ta tính khoảng cách từ $q$ đến $L$ bằng cách chiếu $q - p$ lên $d$ (hoặc dùng $\lVert (q - p) \times d \rVert / \lVert d \rVert$).
+Trong $\mathbb{R}^2$, đường thẳng có duy nhất một phương vuông góc (một vector pháp tuyến $n$ sai khác hệ số tỷ lệ). Nhưng trong $\mathbb{R}^3$, có cả một *mặt phẳng* các hướng vuông góc với đường thẳng $L$, nên không có "một phương trình pháp tuyến" duy nhất cho $L$. Thay vào đó, trong $\mathbb{R}^3$ ta tính khoảng cách từ $q$ đến $L$ bằng cách chiếu $q - p$ lên $d$ (hoặc dùng $\lVert (q - p) \times d \rVert / \lVert d \rVert$).
 
 </details>
 
@@ -225,7 +225,7 @@ Trong $\mathbb{R}^2$, đường thẳng có duy nhất một phương vuông gó
 <details>
 <summary>Đáp án</summary>
 
-Hai vectơ $(1, -1, 0)$ và $(-1, 0, 2)$, tích có hướng $(-2, -2, -1)$. Đổi dấu được pháp tuyến $(2, 2, 1)$, và mặt phẳng là $2x + 2y + z = 5$.
+Hai vector $(1, -1, 0)$ và $(-1, 0, 2)$, tích có hướng $(-2, -2, -1)$. Đổi dấu được pháp tuyến $(2, 2, 1)$, và mặt phẳng là $2x + 2y + z = 5$.
 
 </details>
 
@@ -243,7 +243,7 @@ $x = (1, 0, 2) + t(2, 1, -2)$. Thế vào: $3 + t = 7$, $t = 4$, giao điểm $(
 <details>
 <summary>Đáp án</summary>
 
-Vectơ chỉ phương vuông góc với cả hai pháp tuyến: $(1, 1, 1) \times (1, -1, 2) = (3, -1, -2)$. Cho $z = 0$: $x + y = 1$, $x - y = 3$, nên $(2, -1, 0)$ thuộc giao tuyến. Vậy $x = (2, -1, 0) + t(3, -1, -2)$.
+Vector chỉ phương vuông góc với cả hai pháp tuyến: $(1, 1, 1) \times (1, -1, 2) = (3, -1, -2)$. Cho $z = 0$: $x + y = 1$, $x - y = 3$, nên $(2, -1, 0)$ thuộc giao tuyến. Vậy $x = (2, -1, 0) + t(3, -1, -2)$.
 
 </details>
 
@@ -291,7 +291,7 @@ Giao điểm là $\ell(2) = (5, 0, 5)$.
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Các vectơ pháp tuyến là $n_1 = (1, 1, 0)$ và $n_2 = (0, 1, 1)$. Ta có:
+Các vector pháp tuyến là $n_1 = (1, 1, 0)$ và $n_2 = (0, 1, 1)$. Ta có:
 $$\cos \theta = \frac{\lvert n_1 \cdot n_2 \rvert}{\lVert n_1 \rVert \, \lVert n_2 \rVert} = \frac{1}{\sqrt{2}\sqrt{2}} = \frac{1}{2},$$
 suy ra $\theta = 60^\circ$ ($\pi/3$ radian).
 
@@ -302,7 +302,7 @@ suy ra $\theta = 60^\circ$ ($\pi/3$ radian).
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Vectơ chỉ phương của đường thẳng là $v = (3, 1, -2)$, cũng là vectơ pháp tuyến của mặt phẳng. Phương trình mặt phẳng là:
+Vector chỉ phương của đường thẳng là $v = (3, 1, -2)$, cũng là vector pháp tuyến của mặt phẳng. Phương trình mặt phẳng là:
 $$3(x - 1) + 1(y - 0) - 2(z + 2) = 0 \iff 3x + y - 2z = 7.$$
 
 </details>
@@ -321,7 +321,7 @@ Phương trình tia: $r(t) = (t, 2t, 5 - 2t)$ với $t \ge 0$. Tại mặt phẳ
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Vectơ chỉ phương lần lượt là $u = (0, 1, 1)$ và $v = (1, 0, 1)$. Vectơ vuông góc chung $n = u \times v = (1, 1, -1)$ có $\lVert n \rVert = \sqrt{3}$. Lấy $P_1 = (1, 0, 0) \in \ell_1$ và $P_2 = (0, 1, 0) \in \ell_2$, ta có $P_2 - P_1 = (-1, 1, 0)$. Khoảng cách ngắn nhất là:
+Vector chỉ phương lần lượt là $u = (0, 1, 1)$ và $v = (1, 0, 1)$. Vector vuông góc chung $n = u \times v = (1, 1, -1)$ có $\lVert n \rVert = \sqrt{3}$. Lấy $P_1 = (1, 0, 0) \in \ell_1$ và $P_2 = (0, 1, 0) \in \ell_2$, ta có $P_2 - P_1 = (-1, 1, 0)$. Khoảng cách ngắn nhất là:
 $$d(\ell_1, \ell_2) = \frac{\lvert (P_2 - P_1) \cdot n \rvert}{\lVert n \rVert} = \frac{\lvert -1 + 1 + 0 \rvert}{\sqrt{3}} = 0.$$
 Hai đường thẳng thực ra cắt nhau (tại $(1, 1, 1)$ với $t = 1, s = 1$)!
 

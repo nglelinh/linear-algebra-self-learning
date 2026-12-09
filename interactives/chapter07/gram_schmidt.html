@@ -11,7 +11,7 @@
 <body>
 <div class="la-wrap">
   <p class="la-title">Gram–Schmidt từng bước (và phân rã QR)</p>
-  <p class="la-sub">Các cột v₁, v₂, v₃ của A được biến thành các vectơ trực chuẩn e₁, e₂, e₃. Kéo chuột trên hình để xoay.</p>
+  <p class="la-sub">Các cột v₁, v₂, v₃ của A được biến thành các vector trực chuẩn e₁, e₂, e₃. Kéo chuột trên hình để xoay.</p>
   <div class="la-grid">
     <div class="la-panel">
       <div class="la-row"><label>A = [v₁ v₂ v₃]</label><div id="A"></div></div>
@@ -33,13 +33,13 @@
   const mA = LA.matInput(document.getElementById('A'), 3, 3, A, v => { A = v; run(); }, { step: 0.5 });
   const col = j => A.map(r => r[j]);
   function run() {
-    const E = [], R = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; S = [{ op: 'Ba vectơ ban đầu v₁, v₂, v₃.', E: [], show: {} }];
+    const E = [], R = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; S = [{ op: 'Ba vector ban đầu v₁, v₂, v₃.', E: [], show: {} }];
     for (let j = 0; j < 3; j++) {
       const v = col(j); let p = [0, 0, 0]; E.forEach((e, i) => { R[i][j] = LA.dot(e, v); p = LA.add(p, LA.scale(R[i][j], e)); });
       const u = LA.sub(v, p), nu = LA.norm(u);
       if (j) S.push({ op: 'Chiếu v' + '₁₂₃'[j] + ' lên span{' + E.map((_, i) => 'e' + '₁₂₃'[i]).join(', ') + '}: p = ' + E.map((_, i) => LA.f(R[i][j], 3) + '·e' + '₁₂₃'[i]).join(' + ') + ' = ' + LA.vec(p), E: E.slice(), show: { j, p } });
       S.push({ op: 'u' + '₁₂₃'[j] + ' = v' + '₁₂₃'[j] + (j ? ' − p' : '') + ' = ' + LA.vec(u) + ', ‖u' + '₁₂₃'[j] + '‖ = ' + LA.f(nu, 3) + (j ? '<br>kiểm tra: ' + E.map((e, i) => 'u·e' + '₁₂₃'[i] + ' = ' + LA.f(LA.dot(u, e), 4)).join(', ') : ''), E: E.slice(), show: { j, p, u } });
-      if (nu < 1e-9) { S.push({ op: '<span class="la-bad">u' + '₁₂₃'[j] + ' = 0: v' + '₁₂₃'[j] + ' nằm trong span của các vectơ trước (các cột phụ thuộc tuyến tính). Dừng lại.</span>', E: E.slice(), show: {}, R: R.map(r => r.slice()), stop: 1 }); return show0(); }
+      if (nu < 1e-9) { S.push({ op: '<span class="la-bad">u' + '₁₂₃'[j] + ' = 0: v' + '₁₂₃'[j] + ' nằm trong span của các vector trước (các cột phụ thuộc tuyến tính). Dừng lại.</span>', E: E.slice(), show: {}, R: R.map(r => r.slice()), stop: 1 }); return show0(); }
       R[j][j] = nu; E.push(LA.scale(1 / nu, u));
       S.push({ op: 'Chuẩn hoá: e' + '₁₂₃'[j] + ' = u' + '₁₂₃'[j] + '/' + LA.f(nu, 3) + ' = ' + LA.vec(E[j], 3), E: E.slice(), show: {} });
     }

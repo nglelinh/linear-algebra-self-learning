@@ -30,7 +30,7 @@ $$
 A^2 = \begin{bmatrix} 18 & 7 \\ 14 & 11 \end{bmatrix}, \qquad A^2 - 7A + 10I = \begin{bmatrix} 18 - 28 + 10 & 7 - 7 \\ 14 - 14 & 11 - 21 + 10 \end{bmatrix} = 0.
 $$
 
-**Câu hỏi:** Tại sao một ma trận lại tự triệt tiêu khi thay vào đa thức đặc trưng của chính nó, và khi ma trận *thiếu* vectơ riêng để chéo hoá, dạng gần chéo nhất mà nó có thể đạt tới là gì?
+**Câu hỏi:** Tại sao một ma trận lại tự triệt tiêu khi thay vào đa thức đặc trưng của chính nó, và khi ma trận *thiếu* vector riêng để chéo hoá, dạng gần chéo nhất mà nó có thể đạt tới là gì?
 
 Kết quả $p(A) = 0$ không phải sự trùng hợp mà là Định lý Cayley–Hamilton, đúng cho mọi ma trận vuông bất kể có chéo hoá được hay không. Và khi $A$ không chéo hoá được, ta luôn đưa được nó về *dạng Jordan* — gồm các khối tam giác gần chéo chứa trị riêng trên đường chéo và số $1$ ngay phía trên.
 
@@ -40,7 +40,7 @@ Kết quả $p(A) = 0$ không phải sự trùng hợp mà là Định lý Cayle
 
 Khi $A$ chéo hoá được ($A = PDP^{-1}$), mọi đa thức theo $A$ đều biến thành đa thức theo từng trị riêng $\lambda_i$ trên đường chéo. Vì mỗi $\lambda_i$ là nghiệm của $p(\lambda)$, mọi phần tử trên đường chéo của $p(D)$ đều bằng $0$, kéo theo $p(A) = Pp(D)P^{-1} = 0$.
 
-Nhưng ngay cả khi thiếu vectơ riêng — như ma trận trượt $J = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$ chỉ có một hướng riêng $(1, 0)$ — ta vẫn có thể tách $J = 2I + N$ thành tổng của phép co giãn thuần tuý $2I$ và phần trượt luỹ linh $N = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$ ($N^2 = 0$). Vì $2I$ giao hoán với $N$, khai triển nhị thức $(2I + N)^k$ tự động cắt cụt chỉ còn hai số hạng:
+Nhưng ngay cả khi thiếu vector riêng — như ma trận trượt $J = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$ chỉ có một hướng riêng $(1, 0)$ — ta vẫn có thể tách $J = 2I + N$ thành tổng của phép co giãn thuần tuý $2I$ và phần trượt luỹ linh $N = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$ ($N^2 = 0$). Vì $2I$ giao hoán với $N$, khai triển nhị thức $(2I + N)^k$ tự động cắt cụt chỉ còn hai số hạng:
 
 $$
 J^k = 2^kI + k2^{k-1}N = \begin{bmatrix} 2^k & k2^{k-1} \\ 0 & 2^k \end{bmatrix}, \qquad e^{tJ} = e^{2t}(I + tN) = e^{2t}\begin{bmatrix} 1 & t \\ 0 & 1 \end{bmatrix}.
@@ -74,7 +74,7 @@ Các thừa số $k$ và $t$ chính là dấu hiệu đặc trưng của ma tr�
 </div>
 
 <div class="content-box insight-box textbook-block" markdown="1">
-**Ý nghĩa của hệ số $1$ trên đường chéo phụ.** Trong một khối Jordan cỡ $m \times m$, chỉ có đúng một vectơ riêng (bội hình học bằng $1$); $m - 1$ vectơ còn lại của cơ sở Jordan là các *vectơ riêng tổng quát* thoả $(A - \lambda I)v_j = v_{j-1}$.
+**Ý nghĩa của hệ số $1$ trên đường chéo phụ.** Trong một khối Jordan cỡ $m \times m$, chỉ có đúng một vector riêng (bội hình học bằng $1$); $m - 1$ vector còn lại của cơ sở Jordan là các *vector riêng tổng quát* thoả $(A - \lambda I)v_j = v_{j-1}$.
 </div>
 
 ## 4. Ví dụ minh họa và Tính toán
@@ -119,7 +119,7 @@ Các thừa số $k$ và $t$ chính là dấu hiệu đặc trưng của ma tr�
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 2)</summary>
 
-3. Khi mọi khối Jordan đều có cỡ $1 \times 1$, dạng Jordan chính là một ma trận chéo, nên $A$ chéo hoá được. Nếu có một khối $2 \times 2$ (và một khối $1 \times 1$ ứng với trị riêng khác), khối $2 \times 2$ đóng góp đúng $1$ vectơ riêng độc lập, nên bội hình học bằng $1$ (trong khi bội đại số bằng $2$).
+3. Khi mọi khối Jordan đều có cỡ $1 \times 1$, dạng Jordan chính là một ma trận chéo, nên $A$ chéo hoá được. Nếu có một khối $2 \times 2$ (và một khối $1 \times 1$ ứng với trị riêng khác), khối $2 \times 2$ đóng góp đúng $1$ vector riêng độc lập, nên bội hình học bằng $1$ (trong khi bội đại số bằng $2$).
 4. Vì với ma trận $4 \times 4$, đa thức đặc trưng $p(\lambda)$ có bậc $4$, nên Cayley–Hamilton chỉ cho phép biểu diễn $A^4$ qua $I, A, A^2, A^3$. Do đó mọi $A^k$ nói chung rút gọn được về tổ hợp tuyến tính của $I, A, A^2, A^3$ (bậc tối đa $n - 1 = 3$), chứ không thể xuống bậc $1$ trừ khi đa thức tối tiểu có bậc nhỏ hơn.
 
 </details>
@@ -195,7 +195,7 @@ $N^2$ chỉ có số $1$ ở vị trí $(1, 3)$; $N^3 = 0$. Vậy $e^{tN} = I + 
 
 **Bài tập tổng hợp Chương 9 (10 bài)**
 
-1. Tìm trị riêng và vectơ riêng của $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$.
+1. Tìm trị riêng và vector riêng của $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$.
 2. Chéo hóa ma trận $A = \begin{pmatrix} 1 & 4 \\ 2 & 3 \end{pmatrix}$ dưới dạng $P D P^{-1}$.
 3. Dùng chéo hóa tính $A^{10}$ với $A = \begin{pmatrix} 3 & 0 \\ 4 & 1 \end{pmatrix}$.
 4. Tìm trị riêng phức của ma trận quay $R(\pi/2) = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$.

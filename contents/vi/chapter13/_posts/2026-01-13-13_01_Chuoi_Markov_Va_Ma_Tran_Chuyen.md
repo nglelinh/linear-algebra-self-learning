@@ -31,7 +31,7 @@ Một mô hình thời tiết đơn giản: mỗi ngày hoặc **nắng** hoặc
 
 ## 2. Trực giác và Khám phá: Xác suất chuyển dưới dạng nhân ma trận
 
-Thay vì vẽ cây xác suất phình to theo cấp số nhân qua $30$ ngày, hãy gom trạng thái hôm nay thành một **vectơ phân phối** $x_k = \begin{bmatrix} \Pr(\text{nắng}) \\ \Pr(\text{mưa}) \end{bmatrix}$.
+Thay vì vẽ cây xác suất phình to theo cấp số nhân qua $30$ ngày, hãy gom trạng thái hôm nay thành một **vector phân phối** $x_k = \begin{bmatrix} \Pr(\text{nắng}) \\ \Pr(\text{mưa}) \end{bmatrix}$.
 
 Nếu hôm nay chắc chắn nắng, $x_0 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$, thì ngày mai $x_1 = \begin{bmatrix} 0{,}8 \\ 0{,}2 \end{bmatrix}$. Nếu hôm nay chắc chắn mưa, $x_0 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$, thì ngày mai $x_1 = \begin{bmatrix} 0{,}4 \\ 0{,}6 \end{bmatrix}$. Xếp hai cột kết quả này cạnh nhau tạo thành **ma trận chuyển** $P$:
 
@@ -51,9 +51,9 @@ Khi đó bước chuyển sang ngày mai chỉ là một phép nhân ma trận $
 
 Mỗi cột của $P$ là một phân phối xác suất, nên $p_{ij} \ge 0$ và **tổng mỗi cột bằng $1$**. Ma trận như vậy gọi là **ma trận ngẫu nhiên theo cột** (column-stochastic).
 
-**Lưu ý quy ước.** Nhiều sách xác suất dùng **ma trận ngẫu nhiên theo hàng** $Q = P^T$ (hàng $i$ là phân phối của bước tiếp theo khi đang ở $i$) và viết phân phối là vectơ hàng: $\pi_{k+1} = \pi_kQ$. Khoá này dùng quy ước cột, khớp với $x_{k+1} = Mx_k$ ở Bài 09-06. Hai quy ước chỉ khác nhau một phép chuyển vị.
+**Lưu ý quy ước.** Nhiều sách xác suất dùng **ma trận ngẫu nhiên theo hàng** $Q = P^T$ (hàng $i$ là phân phối của bước tiếp theo khi đang ở $i$) và viết phân phối là vector hàng: $\pi_{k+1} = \pi_kQ$. Khoá này dùng quy ước cột, khớp với $x_{k+1} = Mx_k$ ở Bài 09-06. Hai quy ước chỉ khác nhau một phép chuyển vị.
 
-Gọi $x_k$ là vectơ phân phối tại bước $k$: $(x_k)_i = \Pr(S_k = i)$, với $x_k \ge 0$ và tổng các thành phần bằng $1$.
+Gọi $x_k$ là vector phân phối tại bước $k$: $(x_k)_i = \Pr(S_k = i)$, với $x_k \ge 0$ và tổng các thành phần bằng $1$.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 1 (Phân phối sau $k$ bước).** $x_{k+1} = Px_k$, do đó $x_k = P^kx_0$. Phần tử $(P^k)_{ij}$ là xác suất đi từ trạng thái $j$ tới trạng thái $i$ sau đúng $k$ bước.

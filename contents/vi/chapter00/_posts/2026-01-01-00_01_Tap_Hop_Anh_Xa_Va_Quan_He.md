@@ -22,7 +22,7 @@ excerpt: "Ký hiệu tập hợp, đơn ánh, toàn ánh, song ánh và quan h�
 
 ## 1. Bài toán mở đầu
 
-Một hệ thống cấp mã số cho sinh viên. Mỗi sinh viên nhận đúng một mã: đó là một *ánh xạ* từ tập sinh viên vào tập mã. Trong đại số tuyến tính, việc giải hệ phương trình $Ax = b$ cũng giống hệt như vậy: ta gán mỗi vectơ đầu vào $x$ với một vectơ đầu ra $Ax$.
+Một hệ thống cấp mã số cho sinh viên. Mỗi sinh viên nhận đúng một mã: đó là một *ánh xạ* từ tập sinh viên vào tập mã. Trong đại số tuyến tính, việc giải hệ phương trình $Ax = b$ cũng giống hệt như vậy: ta gán mỗi vector đầu vào $x$ với một vector đầu ra $Ax$.
 
 **Câu hỏi:** Làm thế nào để biết hai sinh viên khác nhau có bị trùng mã hay không, mọi mã đều có người dùng hay không, và khi nào ta có thể khôi phục ngược lại đúng một sinh viên từ mã số của họ?
 

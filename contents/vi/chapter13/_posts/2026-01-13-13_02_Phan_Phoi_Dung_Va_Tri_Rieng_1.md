@@ -7,7 +7,7 @@ lang: vi
 categories:
 - chapter13
 lesson_type: required
-excerpt: "Phân phối dừng là vectơ riêng của trị riêng 1 của ma trận chuyển; mọi ma trận ngẫu nhiên có trị riêng 1, và với chuỗi chính quy phân phối dừng là duy nhất (Perron–Frobenius)."
+excerpt: "Phân phối dừng là vector riêng của trị riêng 1 của ma trận chuyển; mọi ma trận ngẫu nhiên có trị riêng 1, và với chuỗi chính quy phân phối dừng là duy nhất (Perron–Frobenius)."
 ---
 
 <div class="textbook-objectives" markdown="1">
@@ -29,7 +29,7 @@ $$
 \begin{bmatrix} 0{,}8 & 0{,}4 \\ 0{,}2 & 0{,}6 \end{bmatrix}\begin{bmatrix} 2/3 \\ 1/3 \end{bmatrix} = \begin{bmatrix} 2/3 \\ 1/3 \end{bmatrix}.
 $$
 
-Phân phối hoàn toàn không đổi qua ngày hôm sau! Nó là một **điểm cố định** của phép biến đổi $x \mapsto Px$, tức là một vectơ riêng của $P$ ứng với trị riêng $\lambda = 1$.
+Phân phối hoàn toàn không đổi qua ngày hôm sau! Nó là một **điểm cố định** của phép biến đổi $x \mapsto Px$, tức là một vector riêng của $P$ ứng với trị riêng $\lambda = 1$.
 
 **Câu hỏi:** Phải chăng *mọi* ma trận chuyển Markov đều luôn có trị riêng $1$ và một phân phối dừng như thế? Và khi nào thì mọi điểm xuất phát $x_0$ đều hội tụ về cùng một phân phối dừng duy nhất?
 
@@ -50,7 +50,7 @@ Tuy nhiên, hai hiện tượng có thể phá hỏng sự hội tụ đẹp đ�
 ## 3. Định nghĩa chính thức và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa (Phân phối dừng).** Một **phân phối dừng** của chuỗi Markov có ma trận chuyển $P$ là vectơ $\pi$ với $\pi \ge 0$, $\sum_i\pi_i = 1$ và $P\pi = \pi$.
+**Định nghĩa (Phân phối dừng).** Một **phân phối dừng** của chuỗi Markov có ma trận chuyển $P$ là vector $\pi$ với $\pi \ge 0$, $\sum_i\pi_i = 1$ và $P\pi = \pi$.
 </div>
 
 <div class="textbook-theorem" markdown="1">
@@ -63,7 +63,7 @@ Tuy nhiên, hai hiện tượng có thể phá hỏng sự hội tụ đẹp đ�
 Với $P^Ty = \lambda y$, $y \neq 0$, chọn $i$ có $\lvert y_i\rvert$ lớn nhất. Khi đó $\lvert\lambda\rvert\lvert y_i\rvert = \lvert\sum_jp_{ji}y_j\rvert \le \sum_jp_{ji}\lvert y_i\rvert = \lvert y_i\rvert$, nên $\lvert\lambda\rvert \le 1$. Lại dùng $P$ và $P^T$ có cùng trị riêng.
 </div>
 
-Trị riêng $1$ có vectơ riêng; người ta chứng minh được luôn chọn được một vectơ riêng không âm (định lý Perron–Frobenius dạng yếu), và chuẩn hoá cho tổng bằng $1$ được một phân phối dừng. Vậy **mọi chuỗi Markov hữu hạn trạng thái có ít nhất một phân phối dừng**.
+Trị riêng $1$ có vector riêng; người ta chứng minh được luôn chọn được một vector riêng không âm (định lý Perron–Frobenius dạng yếu), và chuẩn hoá cho tổng bằng $1$ được một phân phối dừng. Vậy **mọi chuỗi Markov hữu hạn trạng thái có ít nhất một phân phối dừng**.
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa (Chuỗi chính quy).** Ma trận ngẫu nhiên $P$ là **chính quy** (regular) nếu có $k$ sao cho mọi phần tử của $P^k$ đều dương: từ mọi trạng thái có thể tới mọi trạng thái trong đúng $k$ bước.
@@ -116,7 +116,7 @@ Trong thống kê Bayes và vật lý thống kê, ta cần lấy mẫu từ m�
 
 **Tầng 2 – Hiểu bản chất (Conceptual).**
 
-3. Một thành phố có tỉ lệ người đi xe buýt chuyển sang tàu là $30\%$ mỗi năm, còn người đi tàu chuyển sang xe buýt là $10\%$. Về lâu dài, tỉ lệ người đi tàu là bao nhiêu?
+3. Một thành phố có tỷ lệ người đi xe buýt chuyển sang tàu là $30\%$ mỗi năm, còn người đi tàu chuyển sang xe buýt là $10\%$. Về lâu dài, tỷ lệ người đi tàu là bao nhiêu?
 4. Với $P = \begin{pmatrix} 1 & 0{,}4 \\ 0 & 0{,}6 \end{pmatrix}$, tìm phân phối dừng và giải thích trạng thái $1$ gọi là trạng thái gì.
 {: start="3"}
 
@@ -192,7 +192,7 @@ Trong thống kê Bayes và vật lý thống kê, ta cần lấy mẫu từ m�
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">
-- Phân phối dừng: $P\pi = \pi$, $\pi \ge 0$, $\sum\pi_i = 1$; là vectơ riêng của trị riêng $1$.
+- Phân phối dừng: $P\pi = \pi$, $\pi \ge 0$, $\sum\pi_i = 1$; là vector riêng của trị riêng $1$.
 - Mọi ma trận ngẫu nhiên có trị riêng $1$ và $\lvert\lambda\rvert \le 1$; luôn có ít nhất một phân phối dừng.
 - Hai trạng thái: $\pi = (b, a)/(a + b)$; bước ngẫu nhiên trên đồ thị vô hướng: $\pi_i = \deg(i)/2\lvert E\rvert$.
 - Chuỗi chính quy (Perron–Frobenius): $\pi$ duy nhất, dương, và $P^kx_0 \to \pi$ với mọi $x_0$.

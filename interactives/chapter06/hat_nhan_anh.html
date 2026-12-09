@@ -24,7 +24,7 @@
     </div>
     <div class="la-stage">
       <div class="two"><div><div class="cap">Miền ℝ³: ker T (đỏ), x (xám)</div><canvas id="c3"></canvas></div><div><div class="cap">Đích ℝ²: Im T (xanh), T(x) (xanh lá)</div><canvas id="c2"></canvas></div></div>
-      <div class="la-note"><p><b>ker T</b> = {x : Ax = 0} nằm trong miền; <b>Im T</b> = {Ax} = Col A nằm trong đích. dim ker T + dim Im T = 3 = số chiều của miền.</p><p>Thanh "dời theo ker" cộng thêm một vectơ của ker T vào x: điểm x chạy dọc một đường song song với ker T (nét đứt), nhưng T(x) đứng yên. Mọi điểm trên đường đó có cùng ảnh.</p></div>
+      <div class="la-note"><p><b>ker T</b> = {x : Ax = 0} nằm trong miền; <b>Im T</b> = {Ax} = Col A nằm trong đích. dim ker T + dim Im T = 3 = số chiều của miền.</p><p>Thanh "dời theo ker" cộng thêm một vector của ker T vào x: điểm x chạy dọc một đường song song với ker T (nét đứt), nhưng T(x) đứng yên. Mọi điểm trên đường đó có cùng ảnh.</p></div>
     </div>
   </div>
 </div>
@@ -44,7 +44,7 @@
     V.axes(2.5); const K = ker(), L = 3;
     if (K.length === 1) { const d = unit(K[0]); V.seg(LA.scale(-L, d), LA.scale(L, d), C.u, 4); V.seg(LA.add(x0, LA.scale(-L, d)), LA.add(x0, LA.scale(L, d)), 'rgba(228,87,46,.6)', 1.5, [5, 4]); }
     if (K.length === 2) { const a = unit(K[0]); let b = unit(LA.sub(K[1], LA.scale(LA.dot(K[1], a), a))); const Q = (p, q) => LA.add(LA.scale(p, a), LA.scale(q, b)); V.poly([Q(-L, -L), Q(L, -L), Q(L, L), Q(-L, L)], 'rgba(228,87,46,.15)', C.u); }
-    V.arrow([0, 0, 0], x(), '#777', 'vectơ x', 2.6);
+    V.arrow([0, 0, 0], x(), '#777', 'vector x', 2.6);
   }
   function d2(P) {
     P.grid(1); const c = [[A[0][0], A[1][0]], [A[0][1], A[1][1]], [A[0][2], A[1][2]]], r = rref(A).piv.length;

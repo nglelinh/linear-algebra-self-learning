@@ -14,7 +14,7 @@ excerpt: "Ma trận đánh giá người dùng × sản phẩm thường gần h
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- mô hình hoá ma trận đánh giá bằng phân rã hạng thấp $R \approx UV^T$ và giải thích ý nghĩa các vectơ ẩn;
+- mô hình hoá ma trận đánh giá bằng phân rã hạng thấp $R \approx UV^T$ và giải thích ý nghĩa các vector ẩn;
 - dùng giả thiết hạng thấp để điền ô thiếu trong ví dụ nhỏ;
 - viết bài toán tối ưu trên các ô đã quan sát và thuật toán bình phương tối thiểu xen kẽ (ALS), nhận ra mỗi bước là một bài hồi quy ridge;
 - liên hệ với SVD rút gọn và định lý Eckart–Young.
@@ -34,7 +34,7 @@ Bốn người dùng chấm điểm bốn bộ phim (thang $1$–$5$; dấu ? l�
 
 Ta có nên gợi ý Phim 3 cho Dũng không? Nếu các ô hoàn toàn độc lập với nhau thì không thể đoán. Nhưng sở thích của con người có cấu trúc ẩn: Phim 1, 2 nghiêng về hành động, Phim 3, 4 nghiêng về tình cảm; An thích hành động, Bình thích tình cảm. Nếu mỗi người dùng và mỗi bộ phim được mô tả bởi **chỉ vài con số ẩn**, cả ma trận đánh giá sẽ có **hạng thấp**, cho phép điền chính xác những ô còn trống.
 
-**Câu hỏi:** Làm thế nào học các vectơ ẩn $u_i, v_j$ khi phần lớn các ô trong ma trận đánh giá bị khuyết, và bài toán này liên hệ thế nào với hồi quy ridge và SVD?
+**Câu hỏi:** Làm thế nào học các vector ẩn $u_i, v_j$ khi phần lớn các ô trong ma trận đánh giá bị khuyết, và bài toán này liên hệ thế nào với hồi quy ridge và SVD?
 
 ## 2. Trực giác và Khám phá
 
@@ -47,7 +47,7 @@ Do $R \approx UV^T$ có tới $(m + n)k$ ẩn số nhân với nhau nên hàm m�
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa (Mô hình nhân tố ẩn).** Với ma trận đánh giá $R \in \mathbb{R}^{m \times n}$ ($m$ người dùng, $n$ sản phẩm), một **mô hình nhân tố ẩn** hạng $k$ gán cho người dùng $i$ vectơ $u_i \in \mathbb{R}^k$ và sản phẩm $j$ vectơ $v_j \in \mathbb{R}^k$, rồi dự đoán
+**Định nghĩa (Mô hình nhân tố ẩn).** Với ma trận đánh giá $R \in \mathbb{R}^{m \times n}$ ($m$ người dùng, $n$ sản phẩm), một **mô hình nhân tố ẩn** hạng $k$ gán cho người dùng $i$ vector $u_i \in \mathbb{R}^k$ và sản phẩm $j$ vector $v_j \in \mathbb{R}^k$, rồi dự đoán
 
 $$
 \hat r_{ij} = u_i^Tv_j, \qquad \text{tức } \hat R = UV^T,\ U \in \mathbb{R}^{m \times k},\ V \in \mathbb{R}^{n \times k}.
@@ -63,7 +63,7 @@ $$
 $$
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1 (Một bước ALS).** Cố định $V$. Với người dùng $i$, gọi $V_i$ là ma trận gồm các hàng $v_j^T$ của những sản phẩm $i$ đã chấm, và $r_i$ là vectơ điểm tương ứng. Khi đó $u_i$ tối ưu là nghiệm duy nhất (với $\lambda > 0$) của bài hồi quy ridge
+**Định lý 1 (Một bước ALS).** Cố định $V$. Với người dùng $i$, gọi $V_i$ là ma trận gồm các hàng $v_j^T$ của những sản phẩm $i$ đã chấm, và $r_i$ là vector điểm tương ứng. Khi đó $u_i$ tối ưu là nghiệm duy nhất (với $\lambda > 0$) của bài hồi quy ridge
 
 $$
 (V_i^TV_i + \lambda I)\,u_i = V_i^Tr_i.
@@ -236,7 +236,7 @@ Toạ độ thứ hai bị co mạnh hơn vì dữ liệu dọc theo trục th�
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Vì chưa có đánh giá nào, $U_j$ và $r_{\cdot j}$ rỗng nên $U_j^T U_j = 0$ và $U_j^T r_{\cdot j} = 0$. Phương trình trở thành $\lambda I v_j = 0 \implies v_j = 0$ (vectơ không), nên mọi dự đoán cho phim mới mặc định bằng $0$ (hoặc bằng trung bình toàn cục nếu mô hình có tách phần thiên lệch).
+Vì chưa có đánh giá nào, $U_j$ và $r_{\cdot j}$ rỗng nên $U_j^T U_j = 0$ và $U_j^T r_{\cdot j} = 0$. Phương trình trở thành $\lambda I v_j = 0 \implies v_j = 0$ (vector không), nên mọi dự đoán cho phim mới mặc định bằng $0$ (hoặc bằng trung bình toàn cục nếu mô hình có tách phần thiên lệch).
 
 </details>
 

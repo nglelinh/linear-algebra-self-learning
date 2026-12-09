@@ -37,7 +37,7 @@ Mỗi phần tử ở hàng 1 được nhân với định thức cấp 2 thu đ
 
 Để hình dung khai triển Laplace, hãy nghĩ đến hai ý tưởng:
 
-- **Tách nhỏ bài toán theo một hàng (hoặc cột):** Nhờ tính chất tuyến tính theo từng hàng (Bài 4.2), ta có thể tách một hàng thành tổng của $n$ vectơ đơn vị cơ sở. Mỗi thành phần giữ lại một hệ số $a_{ij}$ và phần còn lại chỉ phụ thuộc vào ma trận con cỡ $(n-1) \times (n-1)$ sau khi xoá hàng $i$, cột $j$. Dấu $(-1)^{i+j}$ theo kiểu bàn cờ xuất hiện tự nhiên khi ta đổi chỗ hàng $i$ lên đầu và cột $j$ sang trái.
+- **Tách nhỏ bài toán theo một hàng (hoặc cột):** Nhờ tính chất tuyến tính theo từng hàng (Bài 4.2), ta có thể tách một hàng thành tổng của $n$ vector đơn vị cơ sở. Mỗi thành phần giữ lại một hệ số $a_{ij}$ và phần còn lại chỉ phụ thuộc vào ma trận con cỡ $(n-1) \times (n-1)$ sau khi xoá hàng $i$, cột $j$. Dấu $(-1)^{i+j}$ theo kiểu bàn cờ xuất hiện tự nhiên khi ta đổi chỗ hàng $i$ lên đầu và cột $j$ sang trái.
 - **Công thức nghịch đảo không dùng phép chia:** Khi ghép tất cả các phần bù đại số thành ma trận và chuyển vị thành $\operatorname{adj}(A)$, phép nhân $A \operatorname{adj}(A)$ tự động thực hiện khai triển Laplace trên đường chéo (cho $\det A$) và khai triển của ma trận có hai hàng trùng nhau ở ngoài đường chéo (cho $0$). Điều này cho $A^{-1} = \frac{1}{\det A} \operatorname{adj}(A)$ — đặc biệt quý giá khi làm việc với số nguyên hoặc tham số chữ.
 
 Hãy chọn hàng hoặc cột trong khung tương tác dưới đây để quan sát bảng dấu bàn cờ, từng định thức con và tổng khai triển:

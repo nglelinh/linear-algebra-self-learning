@@ -65,8 +65,8 @@
   }
   const notes = {
     chain: '<p>Mỗi mũi tên từ j sang i có độ dày bằng xác suất Pᵢⱼ. Kéo “bước k”: độ đậm của mỗi vòng tròn là xác suất ở trạng thái đó sau k ngày, tức là Pᵏ·x₀. Sửa một ô trong P: cột sẽ được chia lại cho tổng để vẫn cộng bằng 1.</p>',
-    stat: '<p>Mọi phân phối xác suất (x₁, x₂, x₃) là một điểm trong tam giác. Kéo điểm xuất phát x₀: dãy xₖ luôn chạy về cùng một điểm π (chấm xanh), dù bắt đầu ở đâu. π thoả P·π = π, tức là vectơ riêng ứng với trị riêng λ = 1, đã chia cho tổng.</p>',
-    rate: '<p>Viết x₀ = π + c₂v₂ + c₃v₃ theo các vectơ riêng: xₖ − π = c₂λ₂ᵏv₂ + c₃λ₃ᵏv₃. Nên sai số giảm cỡ |λ₂|ᵏ, với λ₂ là trị riêng có trị tuyệt đối lớn thứ hai. Thử “Hội tụ chậm” (|λ₂| gần 1) và “Hội tụ nhanh” (|λ₂| nhỏ). Đường thẳng trên thang log có độ dốc log|λ₂|.</p>'
+    stat: '<p>Mọi phân phối xác suất (x₁, x₂, x₃) là một điểm trong tam giác. Kéo điểm xuất phát x₀: dãy xₖ luôn chạy về cùng một điểm π (chấm xanh), dù bắt đầu ở đâu. π thoả P·π = π, tức là vector riêng ứng với trị riêng λ = 1, đã chia cho tổng.</p>',
+    rate: '<p>Viết x₀ = π + c₂v₂ + c₃v₃ theo các vector riêng: xₖ − π = c₂λ₂ᵏv₂ + c₃λ₃ᵏv₃. Nên sai số giảm cỡ |λ₂|ᵏ, với λ₂ là trị riêng có trị tuyệt đối lớn thứ hai. Thử “Hội tụ chậm” (|λ₂| gần 1) và “Hội tụ nhanh” (|λ₂| nhỏ). Đường thẳng trên thang log có độ dốc log|λ₂|.</p>'
   };
   function update() {
     const M = Pn(), tr = traj(40), x = tr[k], pi = stat(), E = eigs(), f = v => LA.f(v, 3);

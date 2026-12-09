@@ -51,7 +51,7 @@ Chú ý dấu trong $R_y$: theo chu trình $x \to y \to z \to x$, mặt phẳng 
 Ma trận trực giao có $\det = -1$ là phép quay kèm phản xạ (Bài 07-07). Tích của hai ma trận quay vẫn là một ma trận quay.
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1 (Công thức Rodrigues).** Phép quay góc $\theta$ quanh trục có vectơ đơn vị $k = (k_1, k_2, k_3)$ có ma trận
+**Định lý 1 (Công thức Rodrigues).** Phép quay góc $\theta$ quanh trục có vector đơn vị $k = (k_1, k_2, k_3)$ có ma trận
 
 $$
 R = I + \sin\theta\,K + (1 - \cos\theta)\,K^2, \qquad K = \begin{bmatrix} 0 & -k_3 & k_2 \\ k_3 & 0 & -k_1 \\ -k_2 & k_1 & 0 \end{bmatrix},
@@ -61,10 +61,10 @@ trong đó $Kv = k \times v$ (tích có hướng).
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Phác thảo chứng minh.** Tách $v = (k \cdot v)k + v_\perp$. Thành phần dọc trục đứng yên. Trong mặt phẳng vuông góc với $k$, hai vectơ vuông góc $v_\perp$ và $k \times v$ có cùng độ dài, và phép quay cho $v_\perp \mapsto \cos\theta\,v_\perp + \sin\theta\,(k \times v)$. Vì $K^2v = k \times (k \times v) = -v_\perp$, ta có $Rv = v + \sin\theta\,Kv + (1 - \cos\theta)K^2v$, đúng là công thức trên.
+**Phác thảo chứng minh.** Tách $v = (k \cdot v)k + v_\perp$. Thành phần dọc trục đứng yên. Trong mặt phẳng vuông góc với $k$, hai vector vuông góc $v_\perp$ và $k \times v$ có cùng độ dài, và phép quay cho $v_\perp \mapsto \cos\theta\,v_\perp + \sin\theta\,(k \times v)$. Vì $K^2v = k \times (k \times v) = -v_\perp$, ta có $Rv = v + \sin\theta\,Kv + (1 - \cos\theta)K^2v$, đúng là công thức trên.
 </div>
 
-**Đọc trục và góc từ ma trận.** Mọi $R \in SO(3)$ là phép quay quanh một trục (định lý Euler): trục quay là vectơ riêng ứng với trị riêng $1$, và góc quay $\theta \in [0, \pi]$ thoả $\operatorname{tr} R = 1 + 2\cos\theta$. Các trị riêng còn lại là $e^{\pm i\theta}$ (Bài 09-05).
+**Đọc trục và góc từ ma trận.** Mọi $R \in SO(3)$ là phép quay quanh một trục (định lý Euler): trục quay là vector riêng ứng với trị riêng $1$, và góc quay $\theta \in [0, \pi]$ thoả $\operatorname{tr} R = 1 + 2\cos\theta$. Các trị riêng còn lại là $e^{\pm i\theta}$ (Bài 09-05).
 
 ## 4. Ví dụ minh họa và Tính toán
 
@@ -95,7 +95,7 @@ phép hoán vị $e_1 \to e_2 \to e_3 \to e_1$. Đây chính là $BA$ của Ví 
 ## 6. Bài tập và mở rộng
 
 ### Bậc 1: Tính toán cơ bản
-**Bài 1.1.** Tính ảnh của vectơ $v = (1, 2, 0)^T$ qua phép quay $R_x(90^\circ)$ và qua phép quay $R_z(-90^\circ)$.
+**Bài 1.1.** Tính ảnh của vector $v = (1, 2, 0)^T$ qua phép quay $R_x(90^\circ)$ và qua phép quay $R_z(-90^\circ)$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -115,7 +115,7 @@ Có: $A^T A = I$ và $\det A = 1 \cdot (-1) \cdot (-1) = 1$. Đây là phép qua
 </details>
 
 ### Bậc 3: Phân tích và Chứng minh
-**Bài 3.1.** Với $K$ là ma trận đối xứng lệch ($K^T = -K$) tương ứng với vectơ đơn vị $k$, chứng minh $K^3 = -K$.
+**Bài 3.1.** Với $K$ là ma trận đối xứng lệch ($K^T = -K$) tương ứng với vector đơn vị $k$, chứng minh $K^3 = -K$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -185,7 +185,7 @@ Lập mảng $8 \times 3$ các đỉnh $(\pm1, \pm1, \pm1)$; cạnh nối hai đ
 4. Chứng minh $\det(R) = 1$ với mọi ma trận quay chuẩn trong $SO(3)$.
 5. Cho $R \in SO(3)$ quay một góc $\theta$ quanh trục đơn vị $u$. Nhắc lại công thức liên hệ giữa $\text{tr}(R)$ và $\theta$.
 6. Dùng công thức ở bài 5 tìm góc quay $\theta$ của $R = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}$.
-7. Tìm trục quay của ma trận $R$ ở bài 6 (vectơ riêng ứng với $\lambda = 1$).
+7. Tìm trục quay của ma trận $R$ ở bài 6 (vector riêng ứng với $\lambda = 1$).
 8. Chứng minh mọi phép quay $3\times 3$ đều có ít nhất một trị riêng bằng $1$ (Định lý Euler về phép quay).
 9. Viết công thức Rodrigues rút gọn cho phép quay quanh trục $u = (0, 0, 1)^T$ góc $\theta$.
 10. Tại sao trong đồ họa và hàng không, góc Euler có thể gặp hiện tượng **gimbal lock** (khóa vạn năng)?
@@ -211,6 +211,6 @@ Lập mảng $8 \times 3$ các đỉnh $(\pm1, \pm1, \pm1)$; cạnh nối hai đ
 <div class="content-box summary-box textbook-block" markdown="1">
 - $R_x$, $R_y$, $R_z$ giữ một trục và quay mặt phẳng vuông góc; chú ý dấu trong $R_y$.
 - Ma trận quay: $R^TR = I$, $\det R = 1$; tích các phép quay là phép quay.
-- Rodrigues: $R = I + \sin\theta\,K + (1 - \cos\theta)K^2$; trục là vectơ riêng ứng với $1$, $\operatorname{tr} R = 1 + 2\cos\theta$.
+- Rodrigues: $R = I + \sin\theta\,K + (1 - \cos\theta)K^2$; trục là vector riêng ứng với $1$, $\operatorname{tr} R = 1 + 2\cos\theta$.
 - Phép quay 3D không giao hoán; góc Euler có khoá gimbal, nên thực tế dùng quaternion.
 </div>

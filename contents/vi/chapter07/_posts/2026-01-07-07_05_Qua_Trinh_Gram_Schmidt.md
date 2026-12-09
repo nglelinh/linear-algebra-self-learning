@@ -15,22 +15,22 @@ excerpt: "Biến một cơ sở bất kỳ thành cơ sở trực chuẩn bằng
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
 - áp dụng quá trình Gram–Schmidt để trực chuẩn hoá một cơ sở của $\mathbb{R}^n$ hoặc của một không gian hàm;
-- giải thích vì sao các vectơ thu được căng cùng các không gian con $\operatorname{span}\{a_1, \dots, a_j\}$;
+- giải thích vì sao các vector thu được căng cùng các không gian con $\operatorname{span}\{a_1, \dots, a_j\}$;
 - phân biệt Gram–Schmidt cổ điển và cải tiến, và nhận biết hiện tượng mất trực giao do sai số dấu phẩy động trên máy tính.
 
 </div>
 
 ## 1. Bài toán mở đầu
 
-Bài 07-03 và 07-04 cho thấy cơ sở trực chuẩn làm mọi thứ trở nên đơn giản: toạ độ chỉ là tích vô hướng, còn hình chiếu là tổng các hình chiếu lên từng vectơ. Nhưng trong thực tế, các không gian con thường được cho bằng một cơ sở *không* trực giao, chẳng hạn mặt phẳng căng bởi $a_1 = (1, 1, 0)$ và $a_2 = (1, 0, 1)$.
+Bài 07-03 và 07-04 cho thấy cơ sở trực chuẩn làm mọi thứ trở nên đơn giản: toạ độ chỉ là tích vô hướng, còn hình chiếu là tổng các hình chiếu lên từng vector. Nhưng trong thực tế, các không gian con thường được cho bằng một cơ sở *không* trực giao, chẳng hạn mặt phẳng căng bởi $a_1 = (1, 1, 0)$ và $a_2 = (1, 0, 1)$.
 
-**Câu hỏi:** Làm sao "nắn" một cơ sở bất kỳ $\{a_1, \dots, a_k\}$ thành một cơ sở trực chuẩn $\{q_1, \dots, q_k\}$ mà vẫn giữ nguyên từng không gian con sinh bởi $j$ vectơ đầu tiên, và thuật toán này hành xử ra sao khi chạy trên máy tính?
+**Câu hỏi:** Làm sao "nắn" một cơ sở bất kỳ $\{a_1, \dots, a_k\}$ thành một cơ sở trực chuẩn $\{q_1, \dots, q_k\}$ mà vẫn giữ nguyên từng không gian con sinh bởi $j$ vector đầu tiên, và thuật toán này hành xử ra sao khi chạy trên máy tính?
 
 ## 2. Trực giác và Khám phá
 
-Ý tưởng rất tự nhiên và dựa trực tiếp vào hình chiếu vuông góc ở Bài 07-04: giữ nguyên hướng của vectơ đầu tiên $a_1$, rồi với mỗi vectơ tiếp theo $a_j$, ta "gọt bỏ" toàn bộ phần bóng của $a_j$ nằm trong không gian $W_{j-1} = \operatorname{span}\{a_1, \dots, a_{j-1}\}$ đã dựng trước đó. Phần dư còn lại $v_j = a_j - \operatorname{proj}_{W_{j-1}} a_j$ chắc chắn vuông góc với mọi vectơ đi trước nó. Sau cùng, chỉ cần chia $v_j$ cho độ dài $\lVert v_j \rVert$ để đưa nó về độ dài $1$.
+Ý tưởng rất tự nhiên và dựa trực tiếp vào hình chiếu vuông góc ở Bài 07-04: giữ nguyên hướng của vector đầu tiên $a_1$, rồi với mỗi vector tiếp theo $a_j$, ta "gọt bỏ" toàn bộ phần bóng của $a_j$ nằm trong không gian $W_{j-1} = \operatorname{span}\{a_1, \dots, a_{j-1}\}$ đã dựng trước đó. Phần dư còn lại $v_j = a_j - \operatorname{proj}_{W_{j-1}} a_j$ chắc chắn vuông góc với mọi vector đi trước nó. Sau cùng, chỉ cần chia $v_j$ cho độ dài $\lVert v_j \rVert$ để đưa nó về độ dài $1$.
 
-Trên máy tính dùng số thực dấu phẩy động, nếu ta tính tất cả các hình chiếu dựa trên vectơ gốc $a_j$ (cách *cổ điển*), sai số làm tròn tích lũy làm các vectơ $q_j$ dần mất tính vuông góc. Cách khắc phục là *Gram–Schmidt cải tiến*: trừ từng hình chiếu một và dùng ngay vectơ vừa được cập nhật để tính hình chiếu kế tiếp.
+Trên máy tính dùng số thực dấu phẩy động, nếu ta tính tất cả các hình chiếu dựa trên vector gốc $a_j$ (cách *cổ điển*), sai số làm tròn tích lũy làm các vector $q_j$ dần mất tính vuông góc. Cách khắc phục là *Gram–Schmidt cải tiến*: trừ từng hình chiếu một và dùng ngay vector vừa được cập nhật để tính hình chiếu kế tiếp.
 
 ### Minh hoạ tương tác
 
@@ -57,16 +57,16 @@ $$
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Quy nạp theo $j$. Với $j = 1$, hiển nhiên $v_1 = a_1 \ne 0$ và $\operatorname{span}\{q_1\} = \operatorname{span}\{a_1\}$. Giả sử $v_1, \dots, v_{j-1}$ trực giao, khác $0$ và căng $W_{j-1} = \operatorname{span}\{a_1, \dots, a_{j-1}\}$. Theo Bài 07-04, tổng trong công thức là $\operatorname{proj}_{W_{j-1}} a_j$, nên $v_j = a_j - \operatorname{proj}_{W_{j-1}} a_j \in W_{j-1}^\perp$: $v_j$ trực giao với mọi $v_i$, $i < j$. Nếu $v_j = 0$ thì $a_j \in W_{j-1}$, trái với giả thiết độc lập tuyến tính. Cuối cùng, $v_j$ là $a_j$ cộng một vectơ của $W_{j-1}$, nên $\operatorname{span}\{v_1, \dots, v_j\} = \operatorname{span}\{a_1, \dots, a_j\}$. Chia cho chuẩn khác $0$ không làm thay đổi không gian căng.
+**Chứng minh.** Quy nạp theo $j$. Với $j = 1$, hiển nhiên $v_1 = a_1 \ne 0$ và $\operatorname{span}\{q_1\} = \operatorname{span}\{a_1\}$. Giả sử $v_1, \dots, v_{j-1}$ trực giao, khác $0$ và căng $W_{j-1} = \operatorname{span}\{a_1, \dots, a_{j-1}\}$. Theo Bài 07-04, tổng trong công thức là $\operatorname{proj}_{W_{j-1}} a_j$, nên $v_j = a_j - \operatorname{proj}_{W_{j-1}} a_j \in W_{j-1}^\perp$: $v_j$ trực giao với mọi $v_i$, $i < j$. Nếu $v_j = 0$ thì $a_j \in W_{j-1}$, trái với giả thiết độc lập tuyến tính. Cuối cùng, $v_j$ là $a_j$ cộng một vector của $W_{j-1}$, nên $\operatorname{span}\{v_1, \dots, v_j\} = \operatorname{span}\{a_1, \dots, a_j\}$. Chia cho chuẩn khác $0$ không làm thay đổi không gian căng.
 </div>
 
 Hệ quả trực tiếp: mọi không gian tích vô hướng hữu hạn chiều đều có cơ sở trực chuẩn (áp dụng Gram–Schmidt cho một cơ sở bất kỳ).
 
 ### Gram–Schmidt cổ điển và cải tiến trên máy tính
 
-Công thức ở Định lý 1 (Gram–Schmidt *cổ điển*) tính mọi hệ số $\langle a_j, q_i \rangle$ từ vectơ gốc $a_j$. Với số thực dấu phẩy động, khi các $a_j$ gần phụ thuộc tuyến tính, sai số làm tròn khiến các $q_j$ thu được không còn trực giao.
+Công thức ở Định lý 1 (Gram–Schmidt *cổ điển*) tính mọi hệ số $\langle a_j, q_i \rangle$ từ vector gốc $a_j$. Với số thực dấu phẩy động, khi các $a_j$ gần phụ thuộc tuyến tính, sai số làm tròn khiến các $q_j$ thu được không còn trực giao.
 
-*Gram–Schmidt cải tiến* (modified) cho cùng kết quả trong số học chính xác, nhưng trừ từng hình chiếu một và dùng vectơ *đã được cập nhật* để tính hệ số tiếp theo:
+*Gram–Schmidt cải tiến* (modified) cho cùng kết quả trong số học chính xác, nhưng trừ từng hình chiếu một và dùng vector *đã được cập nhật* để tính hệ số tiếp theo:
 
 ```python
 import numpy as np
@@ -149,16 +149,16 @@ $v_1 = 1$. Với $x$: $v_2 = x - \frac{\int_0^1 x\,dx}{\int_0^1 1\,dx} = x - \fr
 
 </details>
 
-**Tầng 4 (Chứng minh).** Giả sử $a_1, \dots, a_k$ là một họ vectơ trong không gian tích vô hướng $V$ có thể phụ thuộc tuyến tính. Nếu ở bước $j$ của thuật toán Gram–Schmidt ta thu được $v_j = 0$, hãy chứng minh $a_j \in \operatorname{span}\{a_1, \dots, a_{j-1}\}$, và ngược lại.
+**Tầng 4 (Chứng minh).** Giả sử $a_1, \dots, a_k$ là một họ vector trong không gian tích vô hướng $V$ có thể phụ thuộc tuyến tính. Nếu ở bước $j$ của thuật toán Gram–Schmidt ta thu được $v_j = 0$, hãy chứng minh $a_j \in \operatorname{span}\{a_1, \dots, a_{j-1}\}$, và ngược lại.
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Nếu tất cả $v_1, \dots, v_{j-1}$ đều khác $0$ (nếu có vectơ $0$ trước đó thì bỏ qua), chúng lập thành cơ sở trực giao của $W_{j-1} = \operatorname{span}\{a_1, \dots, a_{j-1}\}$. Khi đó $v_j = a_j - \operatorname{proj}_{W_{j-1}} a_j$. Do đó $v_j = 0 \iff a_j = \operatorname{proj}_{W_{j-1}} a_j \iff a_j \in W_{j-1} = \operatorname{span}\{a_1, \dots, a_{j-1}\}$.
+Nếu tất cả $v_1, \dots, v_{j-1}$ đều khác $0$ (nếu có vector $0$ trước đó thì bỏ qua), chúng lập thành cơ sở trực giao của $W_{j-1} = \operatorname{span}\{a_1, \dots, a_{j-1}\}$. Khi đó $v_j = a_j - \operatorname{proj}_{W_{j-1}} a_j$. Do đó $v_j = 0 \iff a_j = \operatorname{proj}_{W_{j-1}} a_j \iff a_j \in W_{j-1} = \operatorname{span}\{a_1, \dots, a_{j-1}\}$.
 
 </details>
 
-**Tầng 5 (Thử thách / Mở rộng).** Hãy chứng minh bằng đại số rằng trong số học chính xác (không có sai số làm tròn), công thức Gram–Schmidt cổ điển $v_j = a_j - \sum_{i=1}^{j-1} \langle a_j, q_i \rangle q_i$ và vòng lặp Gram–Schmidt cải tiến (cập nhật $v \leftarrow v - \langle v, q_i \rangle q_i$ lần lượt cho $i = 1, \dots, j-1$) luôn cho ra cùng một vectơ $v_j$. Sau đó, thử nghiệm bằng Python trên hai vectơ gần song song $a_1 = (1, \varepsilon, 0)^T$, $a_2 = (1, 0, \varepsilon)^T$ với $\varepsilon = 10^{-8}$ để quan sát sự khác biệt về $\lvert q_1 \cdot q_2 \rvert$.
+**Tầng 5 (Thử thách / Mở rộng).** Hãy chứng minh bằng đại số rằng trong số học chính xác (không có sai số làm tròn), công thức Gram–Schmidt cổ điển $v_j = a_j - \sum_{i=1}^{j-1} \langle a_j, q_i \rangle q_i$ và vòng lặp Gram–Schmidt cải tiến (cập nhật $v \leftarrow v - \langle v, q_i \rangle q_i$ lần lượt cho $i = 1, \dots, j-1$) luôn cho ra cùng một vector $v_j$. Sau đó, thử nghiệm bằng Python trên hai vector gần song song $a_1 = (1, \varepsilon, 0)^T$, $a_2 = (1, 0, \varepsilon)^T$ với $\varepsilon = 10^{-8}$ để quan sát sự khác biệt về $\lvert q_1 \cdot q_2 \rvert$.
 
 **Luyện tập thêm.**
 
@@ -185,7 +185,7 @@ Bắt đầu từ cơ sở $(1, -1, 0)$, $(1, 0, -1)$. $q_1 = \tfrac{1}{\sqrt{2}
 <details>
 <summary>Đáp án</summary>
 
-$v_2 = (2, 4) - \tfrac{10}{5}(1, 2) = 0$, nên không chia được cho chuẩn. Hai vectơ phụ thuộc tuyến tính. Trong thực hành, gặp $v_j = 0$ (hoặc rất nhỏ) là dấu hiệu $a_j$ thuộc không gian căng bởi các vectơ trước, và ta bỏ $a_j$.
+$v_2 = (2, 4) - \tfrac{10}{5}(1, 2) = 0$, nên không chia được cho chuẩn. Hai vector phụ thuộc tuyến tính. Trong thực hành, gặp $v_j = 0$ (hoặc rất nhỏ) là dấu hiệu $a_j$ thuộc không gian căng bởi các vector trước, và ta bỏ $a_j$.
 
 </details>
 
@@ -216,9 +216,9 @@ Sai lệch của bản cổ điển tăng rất nhanh theo $n$ (đến cỡ $1$ 
 5. Tìm một cơ sở trực chuẩn cho mặt phẳng $x + y + z = 0$ trong $\mathbb{R}^3$.
 6. Cho cơ sở trực chuẩn $\{q_1, q_2, q_3\}$ của $\mathbb{R}^3$. Viết công thức tọa độ của $v$ theo $\{q_i\}$.
 7. Áp dụng Gram–Schmidt cho $\{(1, 0, 1, 0), (1, 1, 0, 0), (0, 1, 1, 0)\}$ trong $\mathbb{R}^4$.
-8. Tại sao thứ tự các vectơ đầu vào trong Gram–Schmidt làm thay đổi các vectơ trực chuẩn đầu ra nhưng không đổi không gian sinh?
+8. Tại sao thứ tự các vector đầu vào trong Gram–Schmidt làm thay đổi các vector trực chuẩn đầu ra nhưng không đổi không gian sinh?
 9. Trong Gram–Schmidt cổ điển (CGS) và Gram–Schmidt sửa đổi (MGS), cách nào ổn định hơn về mặt số học?
-10. Chứng minh mọi tập trực giao gồm các vectơ khác $0$ đều độc lập tuyến tính.
+10. Chứng minh mọi tập trực giao gồm các vector khác $0$ đều độc lập tuyến tính.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -231,7 +231,7 @@ Sai lệch của bản cổ điển tăng rất nhanh theo $n$ (đến cỡ $1$ 
 6. $v = (v\cdot q_1)q_1 + (v\cdot q_2)q_2 + (v\cdot q_3)q_3$.
 7. $q_1 = \tfrac{1}{\sqrt{2}}(1,0,1,0)$, $q_2 = \tfrac{1}{\sqrt{6}}(1,2,-1,0)$, $q_3 = \tfrac{1}{\sqrt{3}}(-1,1,1,0)$.
 8. Tại bước $k$, $\operatorname{span}\{q_1, \dots, q_k\} = \operatorname{span}\{v_1, \dots, v_k\}$.
-9. MGS ổn định hơn vì trừ hình chiếu tuần tự lên các vectơ vừa trực chuẩn hóa.
+9. MGS ổn định hơn vì trừ hình chiếu tuần tự lên các vector vừa trực chuẩn hóa.
 10. Lấy tích vô hướng của $\sum c_i v_i = 0$ với $v_j$ được $c_j \lVert v_j\rVert^2 = 0 \implies c_j = 0$.
 
 </details>
@@ -241,6 +241,6 @@ Sai lệch của bản cổ điển tăng rất nhanh theo $n$ (đến cỡ $1$ 
 <div class="content-box summary-box textbook-block" markdown="1">
 - Gram–Schmidt: $v_j = a_j - \sum_{i<j} \operatorname{proj}_{v_i} a_j$, $q_j = v_j / \lVert v_j \rVert$; mỗi bước trừ đi hình chiếu lên không gian đã dựng.
 - $\operatorname{span}\{q_1, \dots, q_j\} = \operatorname{span}\{a_1, \dots, a_j\}$ với mọi $j$; mọi không gian hữu hạn chiều có cơ sở trực chuẩn.
-- Gặp $v_j = 0$ nghĩa là $a_j$ phụ thuộc tuyến tính vào các vectơ trước.
+- Gặp $v_j = 0$ nghĩa là $a_j$ phụ thuộc tuyến tính vào các vector trước.
 - Trên máy tính: bản cổ điển dễ mất trực giao, bản cải tiến ổn định hơn, Householder tốt nhất.
 </div>

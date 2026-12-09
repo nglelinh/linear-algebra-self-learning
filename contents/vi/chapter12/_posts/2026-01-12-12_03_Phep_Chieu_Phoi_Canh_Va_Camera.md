@@ -65,7 +65,7 @@ trong đó $\sim$ nghĩa là bằng nhau sau khi chia cho toạ độ cuối. N�
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Ảnh của $P + sd$ là $\left(\dfrac{f(P_x + sd_x)}{P_z + sd_z}, \dfrac{f(P_y + sd_y)}{P_z + sd_z}\right)$. Khi $s \to \infty$, chia cả tử và mẫu cho $s$ ta được giới hạn tiến tới $\left(\dfrac{fd_x}{d_z}, \dfrac{fd_y}{d_z}\right)$. Trong toạ độ thuần nhất, điểm ở vô cùng theo hướng $d$ là $(d_x, d_y, d_z, 0)^T$ (vectơ hướng, $w = 0$), và ma trận chiếu đưa nó tới $(fd_x, fd_y, d_z)^T$.
+**Chứng minh.** Ảnh của $P + sd$ là $\left(\dfrac{f(P_x + sd_x)}{P_z + sd_z}, \dfrac{f(P_y + sd_y)}{P_z + sd_z}\right)$. Khi $s \to \infty$, chia cả tử và mẫu cho $s$ ta được giới hạn tiến tới $\left(\dfrac{fd_x}{d_z}, \dfrac{fd_y}{d_z}\right)$. Trong toạ độ thuần nhất, điểm ở vô cùng theo hướng $d$ là $(d_x, d_y, d_z, 0)^T$ (vector hướng, $w = 0$), và ma trận chiếu đưa nó tới $(fd_x, fd_y, d_z)^T$.
 </div>
 
 **Chiếu trực giao.** Khi bỏ phép chia, $(x, y, z) \mapsto (x, y)$ là **chiếu trực giao** (ma trận $\begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix}$, tuyến tính hoàn toàn). Các đường song song giữ song song và vật không nhỏ đi khi ở xa. Bản vẽ kỹ thuật và nhiều trò chơi chiến thuật dùng chiếu trực giao; ảnh chụp và thị giác con người là phối cảnh.
@@ -109,7 +109,7 @@ $$\begin{bmatrix} 3 & 0 & 0 & 0 \\ 0 & 3 & 0 & 0 \\ 0 & 0 & 1 & 0 \end{bmatrix}\
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Cả ba vạch kẻ đường đều có chung vectơ chỉ phương $d = (0, 0, 1)^T$. Theo Định lý 1, điểm tụ chỉ phụ thuộc vào hướng $d$ chứ không phụ thuộc vào điểm xuất phát $P$, nên cả ba cùng hội tụ về $(fd_x/d_z, fd_y/d_z) = (0, 0)$ (hoặc tâm ảnh $(c_x, c_y)$ nếu tính bằng pixel).
+Cả ba vạch kẻ đường đều có chung vector chỉ phương $d = (0, 0, 1)^T$. Theo Định lý 1, điểm tụ chỉ phụ thuộc vào hướng $d$ chứ không phụ thuộc vào điểm xuất phát $P$, nên cả ba cùng hội tụ về $(fd_x/d_z, fd_y/d_z) = (0, 0)$ (hoặc tâm ảnh $(c_x, c_y)$ nếu tính bằng pixel).
 
 </details>
 
@@ -188,7 +188,7 @@ Nhân $K X_c = \begin{bmatrix} 500(1) + 320(5) \\ 500(-0{,}4) + 240(5) \\ 5 \end
 
 </details>
 
-**Bài tập 6.** Với $f = 1$, tìm điểm tụ của họ đường thẳng song song có vectơ chỉ phương $d = (3, -2, 6)$, và kiểm tra rằng điểm $p(t) = (3t, -2t, 6t + 1)$ tiến về điểm tụ đó khi $t \to \infty$.
+**Bài tập 6.** Với $f = 1$, tìm điểm tụ của họ đường thẳng song song có vector chỉ phương $d = (3, -2, 6)$, và kiểm tra rằng điểm $p(t) = (3t, -2t, 6t + 1)$ tiến về điểm tụ đó khi $t \to \infty$.
 
 <details markdown="1">
 <summary>Đáp án</summary>

@@ -52,7 +52,7 @@
     if (mode === 'add') {
       if (B.length !== m || B[0].length !== n) { eq = wrap(mx(A, 'A')) + '<span class="sym">+</span>' + wrap(mx(B, 'B')); out = '<span class="la-bad">Không cộng được</span>: A cỡ ' + m + '×' + n + ', B cỡ ' + B.length + '×' + B[0].length + '. Hai ma trận phải cùng cỡ.'; }
       else { const S = A.map((r, i) => r.map((x, j) => x + B[i][j])); const c = (i, j) => (i === sel[0] && j === sel[1] ? 'rc' : ''); eq = wrap(mx(A, 'A', c)) + '<span class="sym">+</span>' + wrap(mx(B, 'B', c)) + '<span class="sym">=</span>' + wrap(mx(S, 'A + B', c, 'res')); const [i, j] = sel; out = 'Phần tử (' + (i + 1) + ', ' + (j + 1) + '): ' + f(A[i][j]) + ' + ' + f(B[i][j]) + ' = ' + f(S[i][j]); }
-      note = '<p>Cộng hai ma trận cùng cỡ: cộng từng cặp phần tử ở cùng vị trí. Phép cộng giao hoán và kết hợp, giống cộng vectơ.</p>';
+      note = '<p>Cộng hai ma trận cùng cỡ: cộng từng cặp phần tử ở cùng vị trí. Phép cộng giao hoán và kết hợp, giống cộng vector.</p>';
     }
     if (mode === 'scale') { const S = A.map(r => r.map(x => k * x)); eq = '<span class="sym">' + f(k) + ' ·</span>' + wrap(mx(A, 'A')) + '<span class="sym">=</span>' + wrap(mx(S, 'k·A')); note = '<p>Nhân ma trận với số k: nhân mọi phần tử với k.</p>'; }
     if (mode === 'T' || mode === 'sym') {

@@ -41,7 +41,7 @@ Một phép nhân ma trận $AB$ thực chất chỉ là một tổng ba tầng 
 3. **Theo hàng:** Mỗi hàng của $AB$ là (hàng $i$ của $A$)$B$ — tổ hợp tuyến tính các hàng của $B$. Đây là lý do phép biến đổi sơ cấp trên hàng chính là nhân bên trái.
 4. **Tổng các tích cột–hàng (tích ngoài):** Ghép cột $k$ của $A$ với hàng $k$ của $B$ thành một ma trận hạng $\le 1$, rồi cộng tất cả $n$ lớp lại.
 
-Về mặt hình học, mỗi ma trận $A$ cỡ $m \times n$ định nghĩa một phép biến đổi $x \mapsto Ax$ từ $\mathbb{R}^n$ vào $\mathbb{R}^m$, trong đó cột $j$ của $A$ chính là ảnh của vectơ cơ sở $e_j$. Khi áp dụng $B$ trước rồi $A$ sau, vectơ $x$ biến thành $Bx$ rồi thành $A(Bx) = (AB)x$. Đọc từ phải sang trái: $B$ đứng bên phải nên tác động trước.
+Về mặt hình học, mỗi ma trận $A$ cỡ $m \times n$ định nghĩa một phép biến đổi $x \mapsto Ax$ từ $\mathbb{R}^n$ vào $\mathbb{R}^m$, trong đó cột $j$ của $A$ chính là ảnh của vector cơ sở $e_j$. Khi áp dụng $B$ trước rồi $A$ sau, vector $x$ biến thành $Bx$ rồi thành $A(Bx) = (AB)x$. Đọc từ phải sang trái: $B$ đứng bên phải nên tác động trước.
 
 ### Minh họa tương tác
 
@@ -72,7 +72,7 @@ Hệ quả: mọi cột của $AB$ nằm trong span các cột của $A$. Dùng 
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Phần tử thứ $j$ của hàng $i$ của $AB$ là $\sum_k a_{ik} b_{kj}$. Đây là thành phần thứ $j$ của vectơ hàng $\sum_k a_{ik}\,(\text{hàng } k \text{ của } B)$.
+**Chứng minh.** Phần tử thứ $j$ của hàng $i$ của $AB$ là $\sum_k a_{ik} b_{kj}$. Đây là thành phần thứ $j$ của vector hàng $\sum_k a_{ik}\,(\text{hàng } k \text{ của } B)$.
 </div>
 
 Phép biến đổi sơ cấp trên hàng là phép nhân bên trái bằng một ma trận (Bài 3.4) chính vì cách nhìn này.
@@ -93,7 +93,7 @@ trong đó mỗi $a_k r_k$ (cột nhân hàng) là một ma trận cỡ $m \time
 
 Cách nhìn này là nền của SVD ở Chương 11: một ma trận được viết thành tổng các ma trận hạng 1, và giữ lại vài số hạng lớn nhất là nén dữ liệu.
 
-Mỗi ma trận $A$ cỡ $m \times n$ cho một phép biến đổi $x \mapsto Ax$ từ $\mathbb{R}^n$ vào $\mathbb{R}^m$. Cột $j$ của $A$ là ảnh của $e_j$ (vectơ có số 1 ở vị trí $j$): $A e_j = a_j$.
+Mỗi ma trận $A$ cỡ $m \times n$ cho một phép biến đổi $x \mapsto Ax$ từ $\mathbb{R}^n$ vào $\mathbb{R}^m$. Cột $j$ của $A$ là ảnh của $e_j$ (vector có số 1 ở vị trí $j$): $A e_j = a_j$.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 1 (Tích là hợp các phép biến đổi).** Với mọi $x$, $(AB)x = A(Bx)$. Tức là áp dụng $AB$ cho $x$ giống hệt việc áp dụng $B$ trước, rồi $A$ sau.
@@ -154,7 +154,7 @@ Công thức cộng lượng giác hoá ra là một phép nhân ma trận. Ở 
 
 </details>
 
-**Tầng 2 — Hiểu bản chất & Giải thích.** Cho $M = \begin{bmatrix} 2 & 4 & -6 \\ -1 & -2 & 3 \\ 3 & 6 & -9 \end{bmatrix}$. Không thực hiện khử Gauss, chỉ dùng Cách 4 (tổng các tích cột–hàng), hãy giải thích vì sao mọi ma trận $M$ có các cột tỉ lệ nhau đều có thể viết thành đúng một tích ngoài $u v^T$. Tìm một cặp $u, v$ như vậy.
+**Tầng 2 — Hiểu bản chất & Giải thích.** Cho $M = \begin{bmatrix} 2 & 4 & -6 \\ -1 & -2 & 3 \\ 3 & 6 & -9 \end{bmatrix}$. Không thực hiện khử Gauss, chỉ dùng Cách 4 (tổng các tích cột–hàng), hãy giải thích vì sao mọi ma trận $M$ có các cột tỷ lệ nhau đều có thể viết thành đúng một tích ngoài $u v^T$. Tìm một cặp $u, v$ như vậy.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -164,7 +164,7 @@ $$M = \begin{bmatrix} 2 \\ -1 \\ 3 \end{bmatrix}\begin{bmatrix} 1 & 2 & -3 \end{
 
 </details>
 
-**Tầng 3 — Vận dụng tổng hợp.** Trên mặt phẳng $\mathbb{R}^2$, phép chiếu vuông góc lên trục $x$ có ma trận $P = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$ và phép quay $90^\circ$ ngược chiều kim đồng hồ là $R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$. Tính $PR$ và $RP$. Với vectơ $x = (2, 3)^T$, hãy tính $(PR)x$ và $(RP)x$ rồi giải thích ý nghĩa hình học của sự khác nhau đó.
+**Tầng 3 — Vận dụng tổng hợp.** Trên mặt phẳng $\mathbb{R}^2$, phép chiếu vuông góc lên trục $x$ có ma trận $P = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$ và phép quay $90^\circ$ ngược chiều kim đồng hồ là $R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$. Tính $PR$ và $RP$. Với vector $x = (2, 3)^T$, hãy tính $(PR)x$ và $(RP)x$ rồi giải thích ý nghĩa hình học của sự khác nhau đó.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -174,7 +174,7 @@ $$M = \begin{bmatrix} 2 \\ -1 \\ 3 \end{bmatrix}\begin{bmatrix} 1 & 2 & -3 \end{
 
 </details>
 
-**Tầng 4 — Chứng minh & Lập luận chặt chẽ.** Giả sử $A$ cỡ $m \times n$, $B$ cỡ $n \times p$, và mọi hàng của $A$ đều trực giao với vectơ $v \in \mathbb{R}^n$? Khoan: giả sử $v \in \mathbb{R}^n$ thoả mãn $Av = 0$, và $B$ là ma trận sao cho mọi hàng của $B$ đều là bội của $v^T$ (tức $B = w v^T$ với $w \in \mathbb{R}^p$? Thực ra $B$ cỡ $n \times p$ nên $B = v w^T$). Chứng minh rằng $AB = 0$.
+**Tầng 4 — Chứng minh & Lập luận chặt chẽ.** Giả sử $A$ cỡ $m \times n$, $B$ cỡ $n \times p$, và mọi hàng của $A$ đều trực giao với vector $v \in \mathbb{R}^n$? Khoan: giả sử $v \in \mathbb{R}^n$ thoả mãn $Av = 0$, và $B$ là ma trận sao cho mọi hàng của $B$ đều là bội của $v^T$ (tức $B = w v^T$ với $w \in \mathbb{R}^p$? Thực ra $B$ cỡ $n \times p$ nên $B = v w^T$). Chứng minh rằng $AB = 0$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -230,7 +230,7 @@ Theo cột: cột $j$ của $AB$ là $A b_j = A\,0 = 0$. Theo hàng: hàng $i$ c
 <details>
 <summary>Đáp án</summary>
 
-`A @ B` chạy trong vài mili giây, vòng lặp Python mất hàng chục giây. Thư viện BLAS sắp xếp phép tính theo khối để dùng bộ nhớ đệm, dùng lệnh vectơ của CPU và nhiều lõi; chi phí của vòng lặp Python nằm ở trình thông dịch, không ở phép nhân.
+`A @ B` chạy trong vài mili giây, vòng lặp Python mất hàng chục giây. Thư viện BLAS sắp xếp phép tính theo khối để dùng bộ nhớ đệm, dùng lệnh vector của CPU và nhiều lõi; chi phí của vòng lặp Python nằm ở trình thông dịch, không ở phép nhân.
 
 </details>
 

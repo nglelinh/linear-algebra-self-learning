@@ -42,7 +42,7 @@ $$
 1. **Dạng bậc thang (REF — Row Echelon Form):** Các phần tử khác 0 đầu tiên trên mỗi hàng (gọi là *phần tử chốt*, hay *pivot*) xếp thành một cầu thang đi xuống từ trái sang phải. Toàn bộ vùng dưới cầu thang là số 0, và các hàng toàn số 0 (nếu có) bị đẩy xuống đáy. Khi ở dạng bậc thang, phương trình cuối chỉ chứa ít ẩn nhất nên ta giải ngược từ dưới lên (*thế ngược*).
 2. **Dạng bậc thang rút gọn (RREF — Reduced Row Echelon Form):** Nếu ta đi thêm một bước nữa—chia mỗi hàng cho phần tử chốt của nó để chốt bằng $1$, rồi khử sạch cả các số *phía trên* mỗi chốt (đi từ phải sang trái)—thì mỗi cột chốt chỉ còn đúng một số $1$. Lúc này không cần thế ngược nữa: nghiệm hiện ra ngay trên cột cuối.
 
-Điều kỳ diệu là dù hai người có chọn thứ tự đổi hàng hay nhân hàng khác nhau để đi tới dạng bậc thang, thì khi khử tiếp về **dạng bậc thang rút gọn**, cả hai chắc chắn thu được **cùng một ma trận duy nhất**.
+Điểm đáng chú ý là dù hai người có chọn thứ tự đổi hàng hay nhân hàng khác nhau để đi tới dạng bậc thang, thì khi khử tiếp về **dạng bậc thang rút gọn**, cả hai chắc chắn thu được **cùng một ma trận duy nhất**.
 
 ### Video ngắn: Khử Gauss (REF) & Gauss–Jordan (RREF) từng bước trên ma trận 3×3
 

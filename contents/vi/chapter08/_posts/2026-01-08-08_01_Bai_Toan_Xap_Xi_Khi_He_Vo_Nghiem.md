@@ -36,18 +36,18 @@ $$
 
 Hai phương trình đầu cho $C = 6$, $D = -6$, nhưng khi đó phương trình thứ ba thành $-6 = 0$: hệ vô nghiệm. Đo đạc thực tế luôn có nhiễu, nên hệ có nhiều phương trình hơn ẩn hầu như luôn vô nghiệm.
 
-**Câu hỏi:** Khi $Ax = b$ vô nghiệm, ta không thể tìm $x$ để $Ax = b$, vậy làm thế nào để định nghĩa và tìm được "đường thẳng *tốt nhất*" hay vectơ $\hat{x}$ làm $A\hat{x}$ gần $b$ nhất?
+**Câu hỏi:** Khi $Ax = b$ vô nghiệm, ta không thể tìm $x$ để $Ax = b$, vậy làm thế nào để định nghĩa và tìm được "đường thẳng *tốt nhất*" hay vector $\hat{x}$ làm $A\hat{x}$ gần $b$ nhất?
 
 ## 2. Trực giác và Khám phá
 
-Với $A$ cỡ $m \times n$ và $b \in \mathbb{R}^m$, hệ $Ax = b$ có nghiệm khi và chỉ khi $b \in \operatorname{Col} A$ (Chương 05). Khi $m > n$, $\operatorname{Col} A$ là không gian con có số chiều tối đa $n < m$ — một "lát mỏng" trong $\mathbb{R}^m$, nên một vectơ $b$ có nhiễu hầu như không bao giờ nằm trong đó.
+Với $A$ cỡ $m \times n$ và $b \in \mathbb{R}^m$, hệ $Ax = b$ có nghiệm khi và chỉ khi $b \in \operatorname{Col} A$ (Chương 05). Khi $m > n$, $\operatorname{Col} A$ là không gian con có số chiều tối đa $n < m$ — một "lát mỏng" trong $\mathbb{R}^m$, nên một vector $b$ có nhiễu hầu như không bao giờ nằm trong đó.
 
 Ta có thể nhìn bài toán xấp xỉ theo **hai cách** hoàn toàn tương đương:
 
 - **Cách nhìn theo dữ liệu** (trong mặt phẳng $(t, y)$): Với đường thẳng $y = C + Dt$, sai lệch tại điểm thứ $i$ là $e_i = b_i - (C + Dt_i)$, tức khoảng cách theo phương thẳng đứng từ điểm dữ liệu đến đường thẳng. Ta muốn chọn đường thẳng làm tổng diện tích các hình vuông dựng trên các đoạn sai lệch, $e_1^2 + e_2^2 + e_3^2$, nhỏ nhất.
-- **Cách nhìn theo hình học** (trong $\mathbb{R}^m$, ở đây là $\mathbb{R}^3$): Khi $x = (C, D)$ chạy khắp $\mathbb{R}^2$, vectơ $Ax = C(1,1,1)^T + D(0,1,2)^T$ chạy khắp mặt phẳng $\operatorname{Col} A$. Bài toán trở thành: tìm điểm $\hat{b} = A\hat{x}$ trên mặt phẳng $\operatorname{Col} A$ gần $b = (6, 0, 0)^T$ nhất. Theo định lý xấp xỉ tốt nhất (Bài 07-04), đó chính là **hình chiếu vuông góc** của $b$ lên $\operatorname{Col} A$.
+- **Cách nhìn theo hình học** (trong $\mathbb{R}^m$, ở đây là $\mathbb{R}^3$): Khi $x = (C, D)$ chạy khắp $\mathbb{R}^2$, vector $Ax = C(1,1,1)^T + D(0,1,2)^T$ chạy khắp mặt phẳng $\operatorname{Col} A$. Bài toán trở thành: tìm điểm $\hat{b} = A\hat{x}$ trên mặt phẳng $\operatorname{Col} A$ gần $b = (6, 0, 0)^T$ nhất. Theo định lý xấp xỉ tốt nhất (Bài 07-04), đó chính là **hình chiếu vuông góc** của $b$ lên $\operatorname{Col} A$.
 
-Hai cách nhìn mô tả cùng một bài toán: ba sai lệch $e_1, e_2, e_3$ trong mặt phẳng dữ liệu chính là ba thành phần của vectơ phần dư $r = b - A\hat{x}$ trong $\mathbb{R}^3$. Tổng diện tích các hình vuông nhỏ nhất tương đương với độ dài $\lVert r \rVert$ nhỏ nhất, xảy ra khi $r$ vuông góc với mặt phẳng $\operatorname{Col} A$.
+Hai cách nhìn mô tả cùng một bài toán: ba sai lệch $e_1, e_2, e_3$ trong mặt phẳng dữ liệu chính là ba thành phần của vector phần dư $r = b - A\hat{x}$ trong $\mathbb{R}^3$. Tổng diện tích các hình vuông nhỏ nhất tương đương với độ dài $\lVert r \rVert$ nhỏ nhất, xảy ra khi $r$ vuông góc với mặt phẳng $\operatorname{Col} A$.
 
 {% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=col" title="Minh hoạ: hình chiếu trong không gian cột và đường thẳng khớp" description="Kéo ba điểm: đường thẳng khớp (trái) và hình chiếu của b lên Col A trong ℝ³ (phải) thay đổi cùng nhau." height="640px" %}
 
@@ -58,13 +58,13 @@ Hai cách nhìn mô tả cùng một bài toán: ba sai lệch $e_1, e_2, e_3$ t
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Nghiệm bình phương tối thiểu).** Cho $A$ cỡ $m \times n$ và $b \in \mathbb{R}^m$. Một *nghiệm bình phương tối thiểu* của $Ax = b$ là vectơ $\hat{x} \in \mathbb{R}^n$ sao cho
+**Định nghĩa 1 (Nghiệm bình phương tối thiểu).** Cho $A$ cỡ $m \times n$ và $b \in \mathbb{R}^m$. Một *nghiệm bình phương tối thiểu* của $Ax = b$ là vector $\hat{x} \in \mathbb{R}^n$ sao cho
 
 $$
 \lVert A\hat{x} - b \rVert \le \lVert Ax - b \rVert \quad \text{với mọi } x \in \mathbb{R}^n.
 $$
 
-Vectơ $r = b - A\hat{x}$ là *phần dư*, và $\lVert r \rVert$ là *sai số bình phương tối thiểu*.
+Vector $r = b - A\hat{x}$ là *phần dư*, và $\lVert r \rVert$ là *sai số bình phương tối thiểu*.
 </div>
 
 Tên gọi đến từ việc $\lVert Ax - b \rVert^2 = \sum_{i=1}^m \left((Ax)_i - b_i\right)^2$ là tổng bình phương các sai lệch: ta tìm $x$ làm tổng bình phương này nhỏ nhất.
@@ -125,7 +125,7 @@ Phần dư là $r = (-1, 1, -2, 2)^T$ có tổng các thành phần bằng $0$ (
 <details markdown="1">
 <summary>Đáp án</summary>
 
-$\operatorname{Col} A$ là không gian con có số chiều tối đa $3$ nằm trong $\mathbb{R}^{10}$. Do dữ liệu đo có nhiễu ngẫu nhiên, vectơ $b \in \mathbb{R}^{10}$ hầu như chắc chắn có thành phần nằm ngoài không gian con $3$ chiều này, tức $b \notin \operatorname{Col} A$.
+$\operatorname{Col} A$ là không gian con có số chiều tối đa $3$ nằm trong $\mathbb{R}^{10}$. Do dữ liệu đo có nhiễu ngẫu nhiên, vector $b \in \mathbb{R}^{10}$ hầu như chắc chắn có thành phần nằm ngoài không gian con $3$ chiều này, tức $b \notin \operatorname{Col} A$.
 
 </details>
 
@@ -207,7 +207,7 @@ $A\hat{x} \in \operatorname{Col} A$ và $b - A\hat{x} \perp \operatorname{Col} A
 
 </details>
 
-**Bài tập 6 (cơ bản).** Tìm nghiệm bình phương tối thiểu $\hat{x}$ của hệ vô nghiệm $x_1 = 2$, $x_1 = 4$, $x_1 = 9$ (tức $A = [1, 1, 1]^T$, $b = (2, 4, 9)^T$), rồi tính vectơ phần dư $r = b - A\hat{x}$ và $\lVert r \rVert^2$.
+**Bài tập 6 (cơ bản).** Tìm nghiệm bình phương tối thiểu $\hat{x}$ của hệ vô nghiệm $x_1 = 2$, $x_1 = 4$, $x_1 = 9$ (tức $A = [1, 1, 1]^T$, $b = (2, 4, 9)^T$), rồi tính vector phần dư $r = b - A\hat{x}$ và $\lVert r \rVert^2$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -267,5 +267,5 @@ Viết $b - Ax = (b - A\hat{x}) + A(\hat{x} - x)$. Tích vô hướng hai số h
 - Hệ có nhiều phương trình hơn ẩn thường vô nghiệm vì $\operatorname{Col} A$ là một lát mỏng trong $\mathbb{R}^m$.
 - Bình phương tối thiểu: tìm $\hat{x}$ làm $\lVert Ax - b \rVert^2$ (tổng bình phương sai lệch) nhỏ nhất.
 - $A\hat{x}$ là hình chiếu của $b$ lên $\operatorname{Col} A$; phần dư $b - A\hat{x}$ vuông góc với mọi cột của $A$.
-- Hai cách nhìn: các hình vuông sai lệch trong mặt phẳng dữ liệu, và vectơ phần dư vuông góc trong $\mathbb{R}^m$.
+- Hai cách nhìn: các hình vuông sai lệch trong mặt phẳng dữ liệu, và vector phần dư vuông góc trong $\mathbb{R}^m$.
 </div>

@@ -109,7 +109,7 @@ và cũng theo cách đó $\det A = \det E_1 \cdots \det E_k$.
   $$
   \det J = \begin{vmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{vmatrix} = r,
   $$
-  nên $dx\,dy = r\, dr\, d\theta$: một ô nhỏ $dr \times d\theta$ ở xa gốc thì to hơn ô gần gốc, tỉ lệ với $r$.
+  nên $dx\,dy = r\, dr\, d\theta$: một ô nhỏ $dr \times d\theta$ ở xa gốc thì to hơn ô gần gốc, tỷ lệ với $r$.
 - **Xác suất nhiều chiều:** Mật độ chuẩn nhiều chiều có thừa số chuẩn hoá $1/\sqrt{\det \Sigma}$, với $\Sigma$ là ma trận hiệp phương sai: $\sqrt{\det \Sigma}$ đo "thể tích" của đám mây dữ liệu (Chương 10).
 
 ## 6. Bài tập và mở rộng

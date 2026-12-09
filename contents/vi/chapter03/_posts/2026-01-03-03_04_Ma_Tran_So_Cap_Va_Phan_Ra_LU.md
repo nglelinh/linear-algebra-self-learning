@@ -37,7 +37,7 @@ $$
 E_k \cdots E_1 A = U \implies A = (E_1^{-1} \cdots E_k^{-1}) U = L U.
 $$
 
-Điều kỳ diệu là khi nhân các nghịch đảo $E_{ij}(+\ell_{ij})$ theo đúng thứ tự khử từ cột $1$ đến cột $n$, các hệ số $\ell_{ij}$ không hề bị trộn lẫn vào nhau mà nằm gọn đúng vị trí $(i, j)$ dưới đường chéo của $L$. Vậy $L$ chính là "cuốn sổ ghi chép" toàn bộ quá trình khử!
+Điểm đáng chú ý là khi nhân các nghịch đảo $E_{ij}(+\ell_{ij})$ theo đúng thứ tự khử từ cột $1$ đến cột $n$, các hệ số $\ell_{ij}$ không hề bị trộn lẫn vào nhau mà nằm gọn đúng vị trí $(i, j)$ dưới đường chéo của $L$. Vậy $L$ chính là "cuốn sổ ghi chép" toàn bộ quá trình khử!
 
 ### Minh họa tương tác
 
@@ -151,7 +151,7 @@ $E = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & -4 & 1 \end{bmatrix}$, $E^{-1
 <summary>Đáp án & Gợi ý</summary>
 
 $$L = \begin{bmatrix} 1 & 0 & 0 & 0 \\ -2 & 1 & 0 & 0 \\ 1 & 0 & 1 & 0 \\ 3 & -1 & 2 & 1 \end{bmatrix}.$$
-Vì ở bước khử cột $j$, phép nhân $E_{ij}(\ell_{ij})$ chỉ tác động vào cột $j$ bằng cách cộng bội của cột $i$ ($i > j$), mà các cột sau $j$ vẫn đang là các vectơ đơn vị $e_i$ chưa bị biến đổi.
+Vì ở bước khử cột $j$, phép nhân $E_{ij}(\ell_{ij})$ chỉ tác động vào cột $j$ bằng cách cộng bội của cột $i$ ($i > j$), mà các cột sau $j$ vẫn đang là các vector đơn vị $e_i$ chưa bị biến đổi.
 
 </details>
 
@@ -171,7 +171,7 @@ Vì ở bước khử cột $j$, phép nhân $E_{ij}(\ell_{ij})$ chỉ tác đ�
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Mỗi hàng của $P$ là một vectơ cơ sở $e_{\pi(i)}^T$ phân biệt. Do đó cột $i$ của $P^T$ là $e_{\pi(i)}$, và hàng $j$ của $P$ nhân cột $i$ của $P^T$ là $e_{\pi(j)} \cdot e_{\pi(i)}$, bằng $1$ nếu $i = j$ và bằng $0$ nếu $i \ne j$. Suy ra $P P^T = I_n$, nên $P^{-1} = P^T$.
+Mỗi hàng của $P$ là một vector cơ sở $e_{\pi(i)}^T$ phân biệt. Do đó cột $i$ của $P^T$ là $e_{\pi(i)}$, và hàng $j$ của $P$ nhân cột $i$ của $P^T$ là $e_{\pi(j)} \cdot e_{\pi(i)}$, bằng $1$ nếu $i = j$ và bằng $0$ nếu $i \ne j$. Suy ra $P P^T = I_n$, nên $P^{-1} = P^T$.
 
 </details>
 

@@ -28,7 +28,7 @@ $$
 A = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}.
 $$
 
-Không có vectơ thực khác $0$ nào được $A$ giữ nguyên phương: mọi vectơ đều bị quay đi. Ở Chương 09, điều này có nghĩa là $A$ không có trị riêng thực; phương trình đặc trưng của nó là $\lambda^2 + 1 = 0$.
+Không có vector thực khác $0$ nào được $A$ giữ nguyên phương: mọi vector đều bị quay đi. Ở Chương 09, điều này có nghĩa là $A$ không có trị riêng thực; phương trình đặc trưng của nó là $\lambda^2 + 1 = 0$.
 
 **Câu hỏi:** Tại sao phương trình $\lambda^2 + 1 = 0$ vô nghiệm trên $\mathbb{R}$, và việc mở rộng sang số phức giúp ta hiểu phép quay và các phép toán đại số tuyến tính tổng quát như thế nào?
 
@@ -38,7 +38,7 @@ Trong số phức, phương trình $\lambda^2 + 1 = 0$ có hai nghiệm $\lambda
 
 ### Mặt phẳng phức và ý nghĩa hình học
 
-Số phức $a + bi$ ứng với điểm $(a, b)$ trong *mặt phẳng phức* (mặt phẳng Argand). Phép cộng số phức là phép cộng vectơ trong $\mathbb{R}^2$; số phức liên hợp $\bar z = a - bi$ là ảnh đối xứng của $z$ qua trục thực; môđun $|z| = \sqrt{a^2 + b^2}$ là độ dài vectơ.
+Số phức $a + bi$ ứng với điểm $(a, b)$ trong *mặt phẳng phức* (mặt phẳng Argand). Phép cộng số phức là phép cộng vector trong $\mathbb{R}^2$; số phức liên hợp $\bar z = a - bi$ là ảnh đối xứng của $z$ qua trục thực; môđun $|z| = \sqrt{a^2 + b^2}$ là độ dài vector.
 
 Ở dạng lượng giác $z = r(\cos\theta + i\sin\theta) = r e^{i\theta}$, nhân với $w = s e^{i\beta}$ là *quay* mặt phẳng phức góc $\beta$ và *co giãn* hệ số $s$. Nhân với $i = e^{i\pi/2}$ là quay $90^\circ$, khớp với bài toán mở đầu.
 
@@ -84,7 +84,7 @@ $$
 z = r(\cos\theta + i \sin\theta) = r e^{i\theta}, \qquad r = |z|,
 $$
 
-trong đó $\theta$ là góc từ trục thực dương đến vectơ $z$, gọi là *argument* của $z$ (xác định sai khác bội của $2\pi$). Ký hiệu $e^{i\theta} = \cos\theta + i\sin\theta$ là *công thức Euler*.
+trong đó $\theta$ là góc từ trục thực dương đến vector $z$, gọi là *argument* của $z$ (xác định sai khác bội của $2\pi$). Ký hiệu $e^{i\theta} = \cos\theta + i\sin\theta$ là *công thức Euler*.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 1 (Nhân ở dạng lượng giác).** Nếu $z = r e^{i\alpha}$ và $w = s e^{i\beta}$ thì $zw = rs\, e^{i(\alpha + \beta)}$. Hệ quả (công thức de Moivre): $z^n = r^n e^{in\alpha}$ với mọi số nguyên $n$.
@@ -164,7 +164,7 @@ Trên $\mathbb{R}$, cộng ba phương trình được $2(x + y + z) = 3$, và h
 
 ## 5. Ứng dụng
 
-Dữ liệu số là dãy bit, tức là vectơ trên $\mathbb{F}_2$. Mã sửa lỗi Hamming $(7, 4)$ gửi 4 bit dữ liệu kèm 3 bit kiểm tra, sao cho mỗi từ mã $c$ thoả $Hc = 0$ với một ma trận $H$ cỡ $3 \times 7$ trên $\mathbb{F}_2$. Nếu đường truyền làm sai một bit, người nhận tính $Hc'$, và kết quả cho biết ngay vị trí bit bị sai để khôi phục dữ liệu. Toàn bộ phép tính là đại số tuyến tính trên trường hữu hạn $\mathbb{F}_2$.
+Dữ liệu số là dãy bit, tức là vector trên $\mathbb{F}_2$. Mã sửa lỗi Hamming $(7, 4)$ gửi 4 bit dữ liệu kèm 3 bit kiểm tra, sao cho mỗi từ mã $c$ thoả $Hc = 0$ với một ma trận $H$ cỡ $3 \times 7$ trên $\mathbb{F}_2$. Nếu đường truyền làm sai một bit, người nhận tính $Hc'$, và kết quả cho biết ngay vị trí bit bị sai để khôi phục dữ liệu. Toàn bộ phép tính là đại số tuyến tính trên trường hữu hạn $\mathbb{F}_2$.
 
 Trong xử lý tín hiệu và đồ hoạ 2D, số phức (và biểu diễn ma trận $M_z$ tương ứng) là công cụ gọn nhẹ để biểu diễn phép quay, phép co giãn và dao động điều hoà.
 

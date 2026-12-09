@@ -28,7 +28,7 @@ Một camera trong trò chơi 3D xoay quanh nhân vật. Ở mỗi khung hình, 
 
 ## 2. Trực giác và Khám phá
 
-Để một phép biến đổi tuyến tính $x \mapsto Qx$ không làm méo không gian, nó phải giữ nguyên mọi độ dài ($\lVert Qx \rVert = \lVert x \rVert$) và mọi góc giữa hai vectơ. Điều này xảy ra khi và chỉ khi các cột của $Q$ tạo thành một cơ sở **trực chuẩn** của $\mathbb{R}^n$—tức $Q^T Q = I$. Điều kỳ diệu là nghịch đảo của $Q$ chính là chuyển vị $Q^T$, không cần khử Gauss!
+Để một phép biến đổi tuyến tính $x \mapsto Qx$ không làm méo không gian, nó phải giữ nguyên mọi độ dài ($\lVert Qx \rVert = \lVert x \rVert$) và mọi góc giữa hai vector. Điều này xảy ra khi và chỉ khi các cột của $Q$ tạo thành một cơ sở **trực chuẩn** của $\mathbb{R}^n$—tức $Q^T Q = I$. Đặc biệt, nghịch đảo của $Q$ chính là chuyển vị $Q^T$, không cần khử Gauss!
 
 Về mặt hình học, điều kiện $1 = \det(Q^T Q) = (\det Q)^2$ ép $\det Q = \pm 1$, chia ma trận trực giao thành hai họ:
 - $\det Q = +1$ (bảo toàn hướng): đây là các **phép quay** (xoay quanh gốc trong $\mathbb{R}^2$, xoay quanh một trục trong $\mathbb{R}^3$).
@@ -69,7 +69,7 @@ Khi đó $Q$ bảo toàn cả góc và khoảng cách, và $\det Q = \pm 1$.
 </div>
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 2 (Phép phản xạ Householder).** Cho $u \in \mathbb{R}^n$ là vectơ đơn vị ($\lVert u \rVert = 1$). Ma trận
+**Định nghĩa 2 (Phép phản xạ Householder).** Cho $u \in \mathbb{R}^n$ là vector đơn vị ($\lVert u \rVert = 1$). Ma trận
 
 $$
 H = I - 2uu^T
@@ -83,7 +83,7 @@ là phép *phản xạ Householder* qua siêu phẳng $u^\perp$.
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** $H^T = I - 2(uu^T)^T = H$. $H^2 = I - 4uu^T + 4u(u^Tu)u^T = I$ vì $u^Tu = 1$; đối xứng và $H^2 = I$ cho $H^TH = I$. $Hu = u - 2u(u^Tu) = -u$, và nếu $u^Tx = 0$ thì $Hx = x$. Trong một cơ sở gồm $u$ và $n - 1$ vectơ của $u^\perp$, $H$ có ma trận chéo với các phần tử $-1, 1, \dots, 1$, nên $\det H = -1$.
+**Chứng minh.** $H^T = I - 2(uu^T)^T = H$. $H^2 = I - 4uu^T + 4u(u^Tu)u^T = I$ vì $u^Tu = 1$; đối xứng và $H^2 = I$ cho $H^TH = I$. $Hu = u - 2u(u^Tu) = -u$, và nếu $u^Tx = 0$ thì $Hx = x$. Trong một cơ sở gồm $u$ và $n - 1$ vector của $u^\perp$, $H$ có ma trận chéo với các phần tử $-1, 1, \dots, 1$, nên $\det H = -1$.
 </div>
 
 Ý nghĩa hình học: phân rã $x = (x - \operatorname{proj}_u x) + \operatorname{proj}_u x$, và $H$ giữ nguyên phần thứ nhất, đảo dấu phần thứ hai—đúng như "soi gương" qua mặt phẳng vuông góc với $u$.
@@ -101,7 +101,7 @@ Hai cột có độ dài $1$ và vuông góc, nên $R_\theta$ trực giao, $\det
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2 (đưa một vectơ về trục bằng Householder).** Tìm phép phản xạ biến $x = (3, 4)$ thành $(5, 0)$ (cùng độ dài $5$). Phép phản xạ biến $x$ thành $y$ khi $u$ cùng hướng với $w = x - y = (-2, 4)$. Với $w^Tw = 20$:
+**Ví dụ 2 (đưa một vector về trục bằng Householder).** Tìm phép phản xạ biến $x = (3, 4)$ thành $(5, 0)$ (cùng độ dài $5$). Phép phản xạ biến $x$ thành $y$ khi $u$ cùng hướng với $w = x - y = (-2, 4)$. Với $w^Tw = 20$:
 
 $$
 H = I - \frac{2ww^T}{w^Tw} = I - \frac{1}{10}\begin{bmatrix} 4 & -8 \\ -8 & 16 \end{bmatrix} = \begin{bmatrix} 3/5 & 4/5 \\ 4/5 & -3/5 \end{bmatrix}.
@@ -111,7 +111,7 @@ Kiểm tra: $Hx = (\tfrac{9 + 16}{5}, \tfrac{12 - 12}{5}) = (5, 0)$, và $\det H
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 3 (ma trận hoán vị).** Ma trận hoán vị $P$ (mỗi hàng, mỗi cột có đúng một số $1$) là ma trận trực giao: các cột là các vectơ $e_i$ theo thứ tự khác. Ví dụ $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$ là phản xạ qua đường $y = x$, với định thức $-1$.
+**Ví dụ 3 (ma trận hoán vị).** Ma trận hoán vị $P$ (mỗi hàng, mỗi cột có đúng một số $1$) là ma trận trực giao: các cột là các vector $e_i$ theo thứ tự khác. Ví dụ $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$ là phản xạ qua đường $y = x$, với định thức $-1$.
 </div>
 
 ## 5. Ứng dụng
@@ -135,11 +135,11 @@ $Q^T Q = \frac{1}{2}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}\begin{bmatrix}
 <summary>Đáp án</summary>
 
 $R_{\pi/3} = \begin{bmatrix} 1/2 & -\sqrt{3}/2 \\ \sqrt{3}/2 & 1/2 \end{bmatrix}$, ảnh của $(2, 0)$ là $(1, \sqrt{3})$.
-Đường thẳng $x_2 = 2x_1$ có vectơ pháp tuyến $w = (-2, 1)$ (vuông góc với đường thẳng, nên đây là gương $w^\perp$). Với $w^T w = 5$: $H = I - \frac{2}{5}\begin{bmatrix} 4 & -2 \\ -2 & 1 \end{bmatrix} = \frac{1}{5}\begin{bmatrix} -3 & 4 \\ 4 & 3 \end{bmatrix}$.
+Đường thẳng $x_2 = 2x_1$ có vector pháp tuyến $w = (-2, 1)$ (vuông góc với đường thẳng, nên đây là gương $w^\perp$). Với $w^T w = 5$: $H = I - \frac{2}{5}\begin{bmatrix} 4 & -2 \\ -2 & 1 \end{bmatrix} = \frac{1}{5}\begin{bmatrix} -3 & 4 \\ 4 & 3 \end{bmatrix}$.
 
 </details>
 
-**Tầng 3 (Vận dụng).** Dùng một phép phản xạ Householder $H = I - 2\frac{ww^T}{w^T w}$ để đưa vectơ $x = (2, -1, 2)^T$ về vectơ $(3, 0, 0)^T$ (cùng độ dài $3$). Kiểm tra $Hx = (3, 0, 0)^T$.
+**Tầng 3 (Vận dụng).** Dùng một phép phản xạ Householder $H = I - 2\frac{ww^T}{w^T w}$ để đưa vector $x = (2, -1, 2)^T$ về vector $(3, 0, 0)^T$ (cùng độ dài $3$). Kiểm tra $Hx = (3, 0, 0)^T$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -208,7 +208,7 @@ Tích của hai ma trận trực giao là trực giao (Định lý 2), và đị
 <details>
 <summary>Đáp án</summary>
 
-Cột thứ nhất là vectơ đơn vị nên có dạng $(\cos\theta, \sin\theta)$. Cột thứ hai là vectơ đơn vị vuông góc với nó, nên là $(-\sin\theta, \cos\theta)$ hoặc $(\sin\theta, -\cos\theta)$. Trường hợp thứ nhất là $R_\theta$ (định thức $1$), trường hợp thứ hai là phản xạ qua đường thẳng góc $\theta/2$ (định thức $-1$).
+Cột thứ nhất là vector đơn vị nên có dạng $(\cos\theta, \sin\theta)$. Cột thứ hai là vector đơn vị vuông góc với nó, nên là $(-\sin\theta, \cos\theta)$ hoặc $(\sin\theta, -\cos\theta)$. Trường hợp thứ nhất là $R_\theta$ (định thức $1$), trường hợp thứ hai là phản xạ qua đường thẳng góc $\theta/2$ (định thức $-1$).
 
 </details>
 
@@ -247,5 +247,5 @@ Cột thứ nhất là vectơ đơn vị nên có dạng $(\cos\theta, \sin\thet
 - $Q$ trực giao khi $Q^TQ = I$ (cột trực chuẩn); khi đó $Q^{-1} = Q^T$ và các hàng cũng trực chuẩn.
 - Ma trận trực giao bảo toàn tích vô hướng, độ dài, góc; $\det Q = \pm 1$; tích và nghịch đảo của ma trận trực giao vẫn trực giao.
 - Phép quay $R_\theta$ có định thức $1$; phản xạ Householder $H = I - 2uu^T$ đối xứng, $H^2 = I$, định thức $-1$.
-- Phản xạ Householder đưa một vectơ về trục toạ độ, là nền tảng của phân rã QR ổn định.
+- Phản xạ Householder đưa một vector về trục toạ độ, là nền tảng của phân rã QR ổn định.
 </div>

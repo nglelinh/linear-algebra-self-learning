@@ -59,7 +59,7 @@ $$
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh (chuẩn phổ).** $A - A_k = \sum_{i > k}\sigma_iu_iv_i^T$ có giá trị kỳ dị lớn nhất $\sigma_{k+1}$, nên $\lVert A - A_k \rVert_2 = \sigma_{k+1}$. Cho $B$ hạng $\le k$; $\operatorname{Null}(B)$ có số chiều $\ge n - k$, còn $W = \operatorname{span}(v_1, \dots, v_{k+1})$ có số chiều $k + 1$. Tổng số chiều vượt $n$, nên có vectơ đơn vị $x \in \operatorname{Null}(B) \cap W$. Viết $x = \sum_{i \le k+1}c_iv_i$ với $\sum c_i^2 = 1$:
+**Chứng minh (chuẩn phổ).** $A - A_k = \sum_{i > k}\sigma_iu_iv_i^T$ có giá trị kỳ dị lớn nhất $\sigma_{k+1}$, nên $\lVert A - A_k \rVert_2 = \sigma_{k+1}$. Cho $B$ hạng $\le k$; $\operatorname{Null}(B)$ có số chiều $\ge n - k$, còn $W = \operatorname{span}(v_1, \dots, v_{k+1})$ có số chiều $k + 1$. Tổng số chiều vượt $n$, nên có vector đơn vị $x \in \operatorname{Null}(B) \cap W$. Viết $x = \sum_{i \le k+1}c_iv_i$ với $\sum c_i^2 = 1$:
 
 $$
 \lVert (A - B)x \rVert^2 = \lVert Ax \rVert^2 = \sum_{i \le k+1}\sigma_i^2c_i^2 \ge \sigma_{k+1}^2.
@@ -88,7 +88,7 @@ Sai số $\lVert A - A_1 \rVert_F = \tfrac12\sqrt{9 + 9 + 1 + 1} = \sqrt5 = \sig
 
 ## 5. Ứng dụng
 
-- **Hệ gợi ý.** Bảng điểm người dùng $\times$ sản phẩm được xấp xỉ bằng ma trận hạng thấp $A_k = (U_k\Sigma_k^{1/2})(\Sigma_k^{1/2}V_k^T)$: mỗi người dùng và mỗi sản phẩm được gán một vectơ $k$ chiều, và điểm dự đoán là tích vô hướng của chúng. Cuộc thi Netflix Prize (2006–2009) phổ biến cách tiếp cận này (Chương 14).
+- **Hệ gợi ý.** Bảng điểm người dùng $\times$ sản phẩm được xấp xỉ bằng ma trận hạng thấp $A_k = (U_k\Sigma_k^{1/2})(\Sigma_k^{1/2}V_k^T)$: mỗi người dùng và mỗi sản phẩm được gán một vector $k$ chiều, và điểm dự đoán là tích vô hướng của chúng. Cuộc thi Netflix Prize (2006–2009) phổ biến cách tiếp cận này (Chương 14).
 - **Tinh chỉnh mô hình ngôn ngữ lớn (LoRA).** Thay vì cập nhật toàn bộ ma trận trọng số $W$ cỡ $d \times d$, ta chỉ học một cập nhật hạng thấp $\Delta W = BA$ với $B$ cỡ $d \times k$, $A$ cỡ $k \times d$, $k \ll d$. Ý tưởng dựa trên quan sát rằng các cập nhật hữu ích có giá trị kỳ dị giảm nhanh.
 
 ## 6. Bài tập và mở rộng
@@ -111,7 +111,7 @@ Theo định lý Eckart–Young, $\lVert A - A_2 \rVert_2 = \sigma_3 = 1$ và $\
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Vì ta không cần nhân ra ma trận đầy đủ cỡ $m \times n$. Ta chỉ cần lưu $k$ giá trị kỳ dị $\sigma_1, \dots, \sigma_k$ ($k$ số), $k$ vectơ $u_i \in \mathbb{R}^m$ ($km$ số), và $k$ vectơ $v_i \in \mathbb{R}^n$ ($kn$ số), tổng cộng $k + km + kn = k(m + n + 1)$ số.
+Vì ta không cần nhân ra ma trận đầy đủ cỡ $m \times n$. Ta chỉ cần lưu $k$ giá trị kỳ dị $\sigma_1, \dots, \sigma_k$ ($k$ số), $k$ vector $u_i \in \mathbb{R}^m$ ($km$ số), và $k$ vector $v_i \in \mathbb{R}^n$ ($kn$ số), tổng cộng $k + km + kn = k(m + n + 1)$ số.
 
 </details>
 
@@ -234,7 +234,7 @@ Vì $A_k$ có các giá trị kỳ dị khác $0$ là $\sigma_1 \ge \dots \ge \s
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Vì $\operatorname{rank}(B) \le k$, không gian nghiệm $\operatorname{Null}(B) \subset \mathbb{R}^n$ có số chiều $\dim \operatorname{Null}(B) \ge n - k$. Xét không gian con $W = \operatorname{span}\{v_1, \dots, v_{k+1}\}$ có số chiều $k + 1$. Vì $(n - k) + (k + 1) = n + 1 > n$, giao $\operatorname{Null}(B) \cap W$ chứa ít nhất một vectơ đơn vị $x$ ($\|x\|_2 = 1$). Khi đó $Bx = 0$ và $x = \sum_{i=1}^{k+1} c_i v_i$ với $\sum c_i^2 = 1$, nên
+Vì $\operatorname{rank}(B) \le k$, không gian nghiệm $\operatorname{Null}(B) \subset \mathbb{R}^n$ có số chiều $\dim \operatorname{Null}(B) \ge n - k$. Xét không gian con $W = \operatorname{span}\{v_1, \dots, v_{k+1}\}$ có số chiều $k + 1$. Vì $(n - k) + (k + 1) = n + 1 > n$, giao $\operatorname{Null}(B) \cap W$ chứa ít nhất một vector đơn vị $x$ ($\|x\|_2 = 1$). Khi đó $Bx = 0$ và $x = \sum_{i=1}^{k+1} c_i v_i$ với $\sum c_i^2 = 1$, nên
 $$\|(A - B)x\|_2^2 = \|Ax\|_2^2 = \sum_{i=1}^{k+1} \sigma_i^2 c_i^2 \ge \sigma_{k+1}^2 \sum_{i=1}^{k+1} c_i^2 = \sigma_{k+1}^2.$$
 Do đó $\|A - B\|_2 \ge \|(A - B)x\|_2 \ge \sigma_{k+1}$.
 

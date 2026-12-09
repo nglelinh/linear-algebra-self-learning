@@ -7,7 +7,7 @@ lang: vi
 categories:
 - chapter09
 lesson_type: required
-excerpt: "Giải x′ = Ax bằng vectơ riêng: x(t) = Σ cᵢ e^{λᵢt} vᵢ; phân loại điểm cân bằng (nút, yên ngựa, xoáy, tâm) theo trị riêng."
+excerpt: "Giải x′ = Ax bằng vector riêng: x(t) = Σ cᵢ e^{λᵢt} vᵢ; phân loại điểm cân bằng (nút, yên ngựa, xoáy, tâm) theo trị riêng."
 ---
 
 <div class="textbook-objectives" markdown="1">
@@ -52,7 +52,7 @@ Nếu chuyển sang toạ độ riêng của $A$ (Bài 09-04), hệ ràng buộc
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1 (Nghiệm bằng vectơ riêng).** Nếu $Av = \lambda v$ thì $x(t) = e^{\lambda t}v$ là nghiệm của $x' = Ax$. Nếu $A$ chéo hoá được với các cặp riêng $(\lambda_i, v_i)$, mọi nghiệm có dạng
+**Định lý 1 (Nghiệm bằng vector riêng).** Nếu $Av = \lambda v$ thì $x(t) = e^{\lambda t}v$ là nghiệm của $x' = Ax$. Nếu $A$ chéo hoá được với các cặp riêng $(\lambda_i, v_i)$, mọi nghiệm có dạng
 
 $$
 x(t) = c_1e^{\lambda_1t}v_1 + \dots + c_ne^{\lambda_nt}v_n,
@@ -258,7 +258,7 @@ Lấy đạo hàm theo $t$: $\frac{d}{dt}(e^{At}) = \begin{bmatrix} -\sin t & -\
 
 </details>
 
-**Bài tập 9.** Đưa phương trình vi phân bậc hai $y'' - 5y' + 6y = 0$ về hệ bậc nhất $x' = Ax$ với $x = (y, y')^T$, rồi giải bằng trị riêng và vectơ riêng.
+**Bài tập 9.** Đưa phương trình vi phân bậc hai $y'' - 5y' + 6y = 0$ về hệ bậc nhất $x' = Ax$ với $x = (y, y')^T$, rồi giải bằng trị riêng và vector riêng.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -290,7 +290,7 @@ vì $e^{\lambda_i t}e^{\lambda_i s} = e^{\lambda_i(t+s)}$. Thay $s = -t$ đượ
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">
-- $Av = \lambda v$ cho nghiệm $e^{\lambda t}v$ của $x' = Ax$; với $A$ chéo hoá được, $x(t) = \sum c_ie^{\lambda_it}v_i$, các $c_i$ là toạ độ của $x(0)$ theo cơ sở vectơ riêng.
+- $Av = \lambda v$ cho nghiệm $e^{\lambda t}v$ của $x' = Ax$; với $A$ chéo hoá được, $x(t) = \sum c_ie^{\lambda_it}v_i$, các $c_i$ là toạ độ của $x(0)$ theo cơ sở vector riêng.
 - $x(t) = e^{At}x(0)$ với $e^{At} = Pe^{Dt}P^{-1}$.
 - Hệ $2 \times 2$: nút (thực cùng dấu), yên ngựa (thực trái dấu), xoáy (phức), tâm (thuần ảo).
 - Ổn định $\iff$ mọi $\operatorname{Re}\lambda_i < 0$; với $2 \times 2$: $\operatorname{tr} A < 0$ và $\det A > 0$.

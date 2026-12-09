@@ -16,7 +16,7 @@ excerpt: "Chứng minh |⟨u, v⟩| ≤ ‖u‖‖v‖, suy ra bất đẳng th�
 
 - phát biểu và chứng minh bất đẳng thức Cauchy–Schwarz, kể cả điều kiện xảy ra dấu bằng;
 - suy ra bất đẳng thức tam giác cho chuẩn và khoảng cách;
-- định nghĩa và tính góc giữa hai vectơ, giữa hai hàm, và áp dụng độ tương tự cosin.
+- định nghĩa và tính góc giữa hai vector, giữa hai hàm, và áp dụng độ tương tự cosin.
 
 </div>
 
@@ -28,7 +28,7 @@ Trong $\mathbb{R}^2$, ta biết $u \cdot v = \lVert u \rVert \lVert v \rVert \co
 
 ## 2. Trực giác và Khám phá
 
-Để nối hình học với đại số, hãy xét vectơ sai khác $u - tv$ khi $t$ chạy trên $\mathbb{R}$. Về mặt trực giác, $tv$ chạy dọc theo đường thẳng sinh bởi $v$, và khoảng cách từ đầu mút của $u$ tới đường thẳng đó đạt cực tiểu khi $u - tv$ vuông góc với $v$. Vì bình phương độ dài $\lVert u - tv \rVert^2$ luôn không âm với mọi $t$, tam thức bậc hai theo $t$ này không thể cắt trục hoành tại hai điểm phân biệt—tức biệt thức của nó phải không dương. Điều kiện không dương của biệt thức chính xác là bất đẳng thức Cauchy–Schwarz!
+Để nối hình học với đại số, hãy xét vector sai khác $u - tv$ khi $t$ chạy trên $\mathbb{R}$. Về mặt trực giác, $tv$ chạy dọc theo đường thẳng sinh bởi $v$, và khoảng cách từ đầu mút của $u$ tới đường thẳng đó đạt cực tiểu khi $u - tv$ vuông góc với $v$. Vì bình phương độ dài $\lVert u - tv \rVert^2$ luôn không âm với mọi $t$, tam thức bậc hai theo $t$ này không thể cắt trục hoành tại hai điểm phân biệt—tức biệt thức của nó phải không dương. Điều kiện không dương của biệt thức chính xác là bất đẳng thức Cauchy–Schwarz!
 
 Khi đã có Cauchy–Schwarz, tỉ số $\dfrac{\langle u, v \rangle}{\lVert u \rVert \lVert v \rVert}$ bị kẹp chặt trong $[-1, 1]$ bất kể không gian là $\mathbb{R}^{100}$, không gian đa thức hay không gian hàm liên tục. Nhờ đó ta định nghĩa được góc $\theta \in [0, \pi]$, mở rộng định lý Pythagore cho các đối tượng trừu tượng, và đảm bảo đường thẳng luôn là đường ngắn nhất (bất đẳng thức tam giác).
 
@@ -89,7 +89,7 @@ $$
 \cos\theta = \frac{\langle u, v \rangle}{\lVert u \rVert\, \lVert v \rVert}.
 $$
 
-Hai vectơ $u, v$ (có thể bằng $0$) *trực giao*, viết $u \perp v$, nếu $\langle u, v \rangle = 0$.
+Hai vector $u, v$ (có thể bằng $0$) *trực giao*, viết $u \perp v$, nếu $\langle u, v \rangle = 0$.
 </div>
 
 <div class="textbook-theorem" markdown="1">
@@ -128,7 +128,7 @@ Cùng một chứng minh từ ba tiên đề cho cả hai bất đẳng thức, 
 
 ## 5. Ứng dụng
 
-Trong tìm kiếm văn bản và xử lý ngôn ngữ tự nhiên, mỗi tài liệu được biểu diễn bằng một vectơ đếm từ $d \in \mathbb{R}^N$, với $N$ là kích thước từ điển. Hai tài liệu cùng chủ đề có vectơ "cùng hướng", dù một tài liệu dài gấp mười lần tài liệu kia. Vì vậy người ta so sánh bằng *độ tương tự cosin* $\cos\theta = \dfrac{d_1 \cdot d_2}{\lVert d_1 \rVert \lVert d_2 \rVert}$ thay vì khoảng cách Euclid: nhân một vectơ với hằng số dương không làm thay đổi cosin góc. Các hệ thống tìm kiếm ngữ nghĩa hiện đại và cơ chế attention trong Transformer đều dùng phép đo này trên các vectơ nhúng (embedding).
+Trong tìm kiếm văn bản và xử lý ngôn ngữ tự nhiên, mỗi tài liệu được biểu diễn bằng một vector đếm từ $d \in \mathbb{R}^N$, với $N$ là kích thước từ điển. Hai tài liệu cùng chủ đề có vector "cùng hướng", dù một tài liệu dài gấp mười lần tài liệu kia. Vì vậy người ta so sánh bằng *độ tương tự cosin* $\cos\theta = \dfrac{d_1 \cdot d_2}{\lVert d_1 \rVert \lVert d_2 \rVert}$ thay vì khoảng cách Euclid: nhân một vector với hằng số dương không làm thay đổi cosin góc. Các hệ thống tìm kiếm ngữ nghĩa hiện đại và cơ chế attention trong Transformer đều dùng phép đo này trên các vector nhúng (embedding).
 
 ## 6. Bài tập và mở rộng
 
@@ -217,7 +217,7 @@ Bất đẳng thức tam giác với $u = (u - v) + v$ cho $\lVert u \rVert - \l
 
 </details>
 
-**Bài tập 6 (cơ bản).** Tìm góc $\theta$ giữa hai vectơ $u = (1, -2, 2)$ và $v = (2, 2, -1)$ trong $\mathbb{R}^3$ với tích vô hướng chính tắc.
+**Bài tập 6 (cơ bản).** Tìm góc $\theta$ giữa hai vector $u = (1, -2, 2)$ và $v = (2, 2, -1)$ trong $\mathbb{R}^3$ với tích vô hướng chính tắc.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -235,12 +235,12 @@ $\langle 1, x \rangle = \int_0^1 x\,dx = \frac{1}{2}$, $\lVert 1 \rVert = 1$, $\
 
 </details>
 
-**Bài tập 8 (vận dụng).** Hai văn bản có vectơ tần suất từ là $d_1 = (3, 1, 0, 2)$ và $d_2 = (6, 2, 0, 4)$, còn văn bản thứ ba là $d_3 = (0, 1, 4, 0)$. Tính độ tương tự cosin giữa $(d_1, d_2)$ và giữa $(d_1, d_3)$, và giải thích vì sao độ dài văn bản không làm thay đổi độ tương tự cosin.
+**Bài tập 8 (vận dụng).** Hai văn bản có vector tần suất từ là $d_1 = (3, 1, 0, 2)$ và $d_2 = (6, 2, 0, 4)$, còn văn bản thứ ba là $d_3 = (0, 1, 4, 0)$. Tính độ tương tự cosin giữa $(d_1, d_2)$ và giữa $(d_1, d_3)$, và giải thích vì sao độ dài văn bản không làm thay đổi độ tương tự cosin.
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Vì $d_2 = 2d_1$, $\cos(d_1, d_2) = 1$ (giống hệt về tỉ lệ từ). Với $d_1, d_3$: $d_1 \cdot d_3 = 1$, $\lVert d_1 \rVert = \sqrt{14}$, $\lVert d_3 \rVert = \sqrt{17}$, nên $\cos(d_1, d_3) = \frac{1}{\sqrt{238}} \approx 0{,}065$. Vì công thức chia cho $\lVert d_i \rVert \lVert d_j \rVert$, nhân một vectơ với hằng số dương $c$ triệt tiêu hoàn toàn.
+Vì $d_2 = 2d_1$, $\cos(d_1, d_2) = 1$ (giống hệt về tỷ lệ từ). Với $d_1, d_3$: $d_1 \cdot d_3 = 1$, $\lVert d_1 \rVert = \sqrt{14}$, $\lVert d_3 \rVert = \sqrt{17}$, nên $\cos(d_1, d_3) = \frac{1}{\sqrt{238}} \approx 0{,}065$. Vì công thức chia cho $\lVert d_i \rVert \lVert d_j \rVert$, nhân một vector với hằng số dương $c$ triệt tiêu hoàn toàn.
 
 </details>
 
@@ -249,7 +249,7 @@ Vì $d_2 = 2d_1$, $\cos(d_1, d_2) = 1$ (giống hệt về tỉ lệ từ). Vớ
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Áp dụng Cauchy–Schwarz cho $u = (x_1, \dots, x_n)$ và $v = (1, \dots, 1)$ trong $\mathbb{R}^n$: $(u \cdot v)^2 \le \lVert u \rVert^2 \lVert v \rVert^2$, tức $\left(\sum x_i\right)^2 \le \left(\sum x_i^2\right) \cdot n$. Dấu bằng khi $u$ tỉ lệ với $v$, tức $x_1 = x_2 = \dots = x_n$.
+Áp dụng Cauchy–Schwarz cho $u = (x_1, \dots, x_n)$ và $v = (1, \dots, 1)$ trong $\mathbb{R}^n$: $(u \cdot v)^2 \le \lVert u \rVert^2 \lVert v \rVert^2$, tức $\left(\sum x_i\right)^2 \le \left(\sum x_i^2\right) \cdot n$. Dấu bằng khi $u$ tỷ lệ với $v$, tức $x_1 = x_2 = \dots = x_n$.
 
 </details>
 
@@ -262,7 +262,7 @@ $u + v = (8, -8)$ có $\lVert u + v \rVert = \sqrt{128} = 8\sqrt{2} \approx 11{,
 
 </details>
 
-**Bài tập 11 (nâng cao).** Cho $u, v$ là hai vectơ trong không gian tích vô hướng $V$. Chứng minh định lý Pythagore: $\lVert u + v \rVert^2 = \lVert u \rVert^2 + \lVert v \rVert^2$ khi và chỉ khi $u \perp v$.
+**Bài tập 11 (nâng cao).** Cho $u, v$ là hai vector trong không gian tích vô hướng $V$. Chứng minh định lý Pythagore: $\lVert u + v \rVert^2 = \lVert u \rVert^2 + \lVert v \rVert^2$ khi và chỉ khi $u \perp v$.
 
 <details markdown="1">
 <summary>Đáp án</summary>

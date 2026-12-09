@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Vectơ đặc trưng, ma trận dữ liệu và độ tương tự cosin"
+title: "Vector đặc trưng, ma trận dữ liệu và độ tương tự cosin"
 chapter: '14'
 order: 1
 lang: vi
@@ -16,15 +16,15 @@ excerpt: "Biểu diễn n mẫu dữ liệu bằng ma trận X cỡ n × d; ma t
 
 - biểu diễn dữ liệu bằng ma trận $X$ cỡ $n \times d$ (mỗi hàng là một mẫu, mỗi cột là một đặc trưng);
 - tính ma trận Gram $XX^T$ và ma trận độ tương tự cosin của các mẫu;
-- giải thích khi nào nên dùng cosin thay cho khoảng cách Euclid, và liên hệ với tìm kiếm bằng vectơ biểu diễn (embedding).
+- giải thích khi nào nên dùng cosin thay cho khoảng cách Euclid, và liên hệ với tìm kiếm bằng vector biểu diễn (embedding).
 
 </div>
 
 ## 1. Bài toán mở đầu
 
-Bốn văn bản ngắn được mô tả bằng số lần xuất hiện của ba từ "vectơ", "ma trận", "xác suất":
+Bốn văn bản ngắn được mô tả bằng số lần xuất hiện của ba từ "vector", "ma trận", "xác suất":
 
-| Văn bản | vectơ | ma trận | xác suất |
+| Văn bản | vector | ma trận | xác suất |
 |---|---|---|---|
 | $a$ | $1$ | $2$ | $0$ |
 | $b$ | $2$ | $4$ | $0$ |
@@ -39,41 +39,41 @@ Văn bản $b$ chính là $a$ viết lặp lại dài gấp đôi. Theo khoảng
 
 Khi xếp $n$ mẫu dữ liệu làm $n$ hàng của một ma trận $X \in \mathbb{R}^{n \times d}$, toàn bộ các thao tác thống kê hay so sánh theo cặp đều quy về phép nhân ma trận: $X^T X$ so sánh các **đặc trưng** (cột), còn $XX^T$ so sánh các **mẫu** (hàng) thông qua mọi tích vô hướng đôi một.
 
-Để loại bỏ ảnh hưởng của độ dài (như văn bản dài gấp đôi nhưng cùng chủ đề), ta chiếu mọi vectơ mẫu lên **mặt cầu đơn vị** bằng cách chia cho chuẩn Euclid của chúng. Lúc này, góc giữa hai vectơ chính là thước đo thuần túy nhất về sự giống nhau của chủ đề: hai vectơ cùng hướng có cosin bằng $1$, vuông góc có cosin bằng $0$.
+Để loại bỏ ảnh hưởng của độ dài (như văn bản dài gấp đôi nhưng cùng chủ đề), ta chiếu mọi vector mẫu lên **mặt cầu đơn vị** bằng cách chia cho chuẩn Euclid của chúng. Lúc này, góc giữa hai vector chính là thước đo thuần túy nhất về sự giống nhau của chủ đề: hai vector cùng hướng có cosin bằng $1$, vuông góc có cosin bằng $0$.
 
 {% include interactive-frame.html path="interactives/chapter14/cosin.html" title="Minh hoạ: độ tương tự cosin" description="Kéo các vectơ bài báo và truy vấn q, so sánh cosin với khoảng cách." height="640px" %}
 
-### Video ngắn: Độ tương tự cosin giữa các vectơ biểu diễn
+### Video ngắn: Độ tương tự cosin giữa các vector biểu diễn
 
 {% include reel.html src="cosine-embedding.mp4" caption="Văn bản a = (1; 2; 0), b = (2; 4; 0) = 2a, c = (0; 1; 1), d = (3; 0; 1). Theo khoảng cách Euclid, c gần a hơn b (√3 < √5), trái trực giác. Chuẩn hoá về mặt cầu đơn vị: a và b trùng nhau. Cosin: cos(a, b) = 1, cos(a, c) ≈ 0,63, cos(a, d) ≈ 0,42. Bản im lặng." %}
 
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Ma trận dữ liệu và ma trận Gram).** Với $n$ mẫu, mỗi mẫu là một **vectơ đặc trưng** $x_i \in \mathbb{R}^d$, **ma trận dữ liệu** là $X \in \mathbb{R}^{n \times d}$ có hàng thứ $i$ là $x_i^T$ (cột thứ $j$ chứa giá trị của đặc trưng $j$ trên mọi mẫu). **Ma trận Gram** của các mẫu là $K = XX^T \in \mathbb{R}^{n \times n}$, với $K_{ij} = x_i^Tx_j$.
+**Định nghĩa 1 (Ma trận dữ liệu và ma trận Gram).** Với $n$ mẫu, mỗi mẫu là một **vector đặc trưng** $x_i \in \mathbb{R}^d$, **ma trận dữ liệu** là $X \in \mathbb{R}^{n \times d}$ có hàng thứ $i$ là $x_i^T$ (cột thứ $j$ chứa giá trị của đặc trưng $j$ trên mọi mẫu). **Ma trận Gram** của các mẫu là $K = XX^T \in \mathbb{R}^{n \times n}$, với $K_{ij} = x_i^Tx_j$.
 </div>
 
 Quy ước "hàng là mẫu" là chuẩn trong NumPy, pandas, scikit-learn và PyTorch. Nhiều phép toán trên toàn bộ dữ liệu trở thành một phép nhân ma trận:
-- $Xw$ là vectơ gồm $n$ tích vô hướng $x_i^Tw$ (dự đoán của một mô hình tuyến tính trên mọi mẫu, Bài 14-02);
-- $\tfrac1n\mathbf{1}^TX$ là vectơ trung bình của các đặc trưng;
+- $Xw$ là vector gồm $n$ tích vô hướng $x_i^Tw$ (dự đoán của một mô hình tuyến tính trên mọi mẫu, Bài 14-02);
+- $\tfrac1n\mathbf{1}^TX$ là vector trung bình của các đặc trưng;
 - $X^TX$ ($d \times d$) so sánh các **đặc trưng**; sau khi trừ trung bình, chia $n - 1$ là ma trận hiệp phương sai (Bài 11-05);
 - $K = XX^T$ ($n \times n$) đối xứng, nửa xác định dương (Bài 10-04) và thoả $K_{ii} = \lVert x_i \rVert^2$.
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 2 (Độ tương tự cosin).** **Độ tương tự cosin** của hai vectơ khác $0$ là
+**Định nghĩa 2 (Độ tương tự cosin).** **Độ tương tự cosin** của hai vector khác $0$ là
 
 $$
 \cos(x, y) = \frac{x^Ty}{\lVert x \rVert\,\lVert y \rVert} \in [-1, 1].
 $$
 </div>
 
-Theo Bài 01-02, đây chính là cosin của góc giữa $x$ và $y$: bằng $1$ khi cùng hướng, $0$ khi vuông góc, $-1$ khi ngược hướng, và **không đổi khi nhân một vectơ với số dương**. Nếu chuẩn hoá mỗi hàng của $X$ thành vectơ đơn vị (được $\hat X$), ma trận độ tương tự cosin chính là ma trận Gram $\hat X\hat X^T$.
+Theo Bài 01-02, đây chính là cosin của góc giữa $x$ và $y$: bằng $1$ khi cùng hướng, $0$ khi vuông góc, $-1$ khi ngược hướng, và **không đổi khi nhân một vector với số dương**. Nếu chuẩn hoá mỗi hàng của $X$ thành vector đơn vị (được $\hat X$), ma trận độ tương tự cosin chính là ma trận Gram $\hat X\hat X^T$.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 1 (Liên hệ giữa Gram, khoảng cách và cosin).**
 1. Khoảng cách Euclid bình phương đọc trực tiếp từ ma trận Gram $K = XX^T$:
    $$\lVert x_i - x_j \rVert^2 = K_{ii} - 2K_{ij} + K_{jj}.$$
-2. Với hai vectơ đơn vị $\hat x, \hat y$, ta có $\lVert \hat x - \hat y \rVert^2 = 2 - 2\cos(x, y)$. Do đó, trên mặt cầu đơn vị, xếp hạng theo độ tương tự cosin lớn nhất và theo khoảng cách Euclid nhỏ nhất là trùng nhau.
+2. Với hai vector đơn vị $\hat x, \hat y$, ta có $\lVert \hat x - \hat y \rVert^2 = 2 - 2\cos(x, y)$. Do đó, trên mặt cầu đơn vị, xếp hạng theo độ tương tự cosin lớn nhất và theo khoảng cách Euclid nhỏ nhất là trùng nhau.
 </div>
 
 <div class="textbook-proof" markdown="1">
@@ -94,12 +94,12 @@ Chẳng hạn $\cos(a, c) = \tfrac{2}{\sqrt5\sqrt2} = \tfrac{2}{\sqrt{10}} \appr
 
 ## 5. Ứng dụng
 
-**Tìm kiếm ngữ nghĩa bằng embedding.** Các mô hình ngôn ngữ hiện đại biến mỗi câu, đoạn văn hay ảnh thành một vectơ **embedding** $e \in \mathbb{R}^d$ (thường $d$ từ vài trăm đến vài nghìn), sao cho nội dung giống nhau cho các vectơ gần cùng hướng. Tìm kiếm ngữ nghĩa (và hệ thống RAG cung cấp ngữ cảnh cho chatbot) hoạt động như sau: lập ma trận $\hat E$ gồm các embedding đã chuẩn hoá của mọi tài liệu, tính embedding $\hat q$ của câu hỏi, rồi lấy các tài liệu có giá trị lớn nhất trong vectơ $\hat E\hat q$, tức cosin lớn nhất. Một phép nhân ma trận–vectơ thay thế cho việc so khớp từ khoá. Cơ chế attention trong Transformer (khoá Học sâu, Chương 07) cũng dựa trên tích vô hướng giữa các vectơ truy vấn và khoá.
+**Tìm kiếm ngữ nghĩa bằng embedding.** Các mô hình ngôn ngữ hiện đại biến mỗi câu, đoạn văn hay ảnh thành một vector **embedding** $e \in \mathbb{R}^d$ (thường $d$ từ vài trăm đến vài nghìn), sao cho nội dung giống nhau cho các vector gần cùng hướng. Tìm kiếm ngữ nghĩa (và hệ thống RAG cung cấp ngữ cảnh cho chatbot) hoạt động như sau: lập ma trận $\hat E$ gồm các embedding đã chuẩn hoá của mọi tài liệu, tính embedding $\hat q$ của câu hỏi, rồi lấy các tài liệu có giá trị lớn nhất trong vector $\hat E\hat q$, tức cosin lớn nhất. Một phép nhân ma trận–vector thay thế cho việc so khớp từ khoá. Cơ chế attention trong Transformer (khoá Học sâu, Chương 07) cũng dựa trên tích vô hướng giữa các vector truy vấn và khoá.
 
 ## 6. Bài tập và mở rộng
 
 ### Bậc 1: Tính toán cơ bản
-**Bài 1.1.** Cho hai vectơ đặc trưng $u = (1, -2, 2)^T$ và $v = (2, 1, -2)^T$. Tính tích vô hướng $u^Tv$, chuẩn $\lVert u \rVert, \lVert v \rVert$ và độ tương tự cosin $\cos(u, v)$.
+**Bài 1.1.** Cho hai vector đặc trưng $u = (1, -2, 2)^T$ và $v = (2, 1, -2)^T$. Tính tích vô hướng $u^Tv$, chuẩn $\lVert u \rVert, \lVert v \rVert$ và độ tương tự cosin $\cos(u, v)$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -129,7 +129,7 @@ Mỗi hàng $\hat{x}_i$ của $\hat{X}$ có $\lVert \hat{x}_i \rVert = 1$, nên 
 </details>
 
 ### Bậc 4: So sánh và Tư duy phản biện
-**Bài 4.1.** Khi nào khoảng cách Euclid phù hợp hơn độ tương tự cosin? Hãy nêu một ví dụ thực tế trong phân tích dữ liệu mà độ lớn tuyệt đối của vectơ mang ý nghĩa quan trọng.
+**Bài 4.1.** Khi nào khoảng cách Euclid phù hợp hơn độ tương tự cosin? Hãy nêu một ví dụ thực tế trong phân tích dữ liệu mà độ lớn tuyệt đối của vector mang ý nghĩa quan trọng.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -139,7 +139,7 @@ Khoảng cách Euclid phù hợp hơn khi **độ lớn tuyệt đối** mang th
 </details>
 
 ### Bậc 5: Khám phá mở rộng
-**Bài 5.1.** Trong nhiều bài toán phân loại văn bản, người ta trừ đi vectơ trung bình $\mu = \tfrac{1}{n}\sum_{i=1}^n x_i$ khỏi mọi hàng trước khi tính cosin (gọi là *centered cosine similarity* hay **hệ số tương quan Pearson**). Hãy giải thích ý nghĩa hình học của phép biến đổi này đối với hai vectơ đặc trưng.
+**Bài 5.1.** Trong nhiều bài toán phân loại văn bản, người ta trừ đi vector trung bình $\mu = \tfrac{1}{n}\sum_{i=1}^n x_i$ khỏi mọi hàng trước khi tính cosin (gọi là *centered cosine similarity* hay **hệ số tương quan Pearson**). Hãy giải thích ý nghĩa hình học của phép biến đổi này đối với hai vector đặc trưng.
 
 ---
 
@@ -163,7 +163,7 @@ $\cos(tx, y) = \dfrac{t\,x^Ty}{\lvert t\rvert\,\lVert x \rVert\,\lVert y \rVert}
 
 </details>
 
-**Bài tập 3.** Chứng minh với $x, y$ đơn vị, $\lVert x - y \rVert^2 = 2 - 2\cos(x, y)$. Suy ra: trong các vectơ đơn vị, vectơ gần $q$ nhất theo Euclid cũng là vectơ có cosin lớn nhất với $q$.
+**Bài tập 3.** Chứng minh với $x, y$ đơn vị, $\lVert x - y \rVert^2 = 2 - 2\cos(x, y)$. Suy ra: trong các vector đơn vị, vector gần $q$ nhất theo Euclid cũng là vector có cosin lớn nhất với $q$.
 
 <details>
 <summary>Đáp án</summary>
@@ -172,7 +172,7 @@ $\lVert x - y \rVert^2 = \lVert x \rVert^2 - 2x^Ty + \lVert y \rVert^2 = 2 - 2x^
 
 </details>
 
-**Bài tập 4 (lập trình).** Với $X$ cỡ $n \times d$ trong NumPy, viết một dòng tính ma trận cosin $n \times n$, và một hàm trả về chỉ số $k$ mẫu giống vectơ truy vấn $q$ nhất.
+**Bài tập 4 (lập trình).** Với $X$ cỡ $n \times d$ trong NumPy, viết một dòng tính ma trận cosin $n \times n$, và một hàm trả về chỉ số $k$ mẫu giống vector truy vấn $q$ nhất.
 
 <details>
 <summary>Đáp án</summary>
@@ -200,7 +200,7 @@ Hai mẫu $1$ và $2$ giống nhau hoàn toàn theo hướng ($S_{12} = 1$) vì 
 
 - $\cos(x, y) = \frac{18 + 32}{5 \cdot 10} = 1$, còn $\|x - y\|_2 = \|(3, 4)\|_2 = 5$.
 - $\cos(x, z) = \frac{12 - 12}{5 \cdot 5} = 0$, còn $\|x - z\|_2 = \|(-1, 7)\|_2 = \sqrt{50} = 5\sqrt{2}$.
-Độ tương đồng cosin chỉ đo góc giữa hai vectơ nên không đổi khi nhân vectơ với hằng số dương, còn khoảng cách Euclid phụ thuộc cả vào độ dài.
+Độ tương đồng cosin chỉ đo góc giữa hai vector nên không đổi khi nhân vector với hằng số dương, còn khoảng cách Euclid phụ thuộc cả vào độ dài.
 
 </details>
 

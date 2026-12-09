@@ -100,7 +100,7 @@ Lớp ẩn đưa bốn điểm về ba điểm $(0, 0)$, $(1, 0)$, $(2, 1)$ tron
 
 ## 5. Ứng dụng
 
-**Lớp chiếu trong Transformer.** Trong một Transformer (khoá Học sâu, Chương 07), mỗi token là vectơ $x \in \mathbb{R}^d$ được nhân với ba ma trận học được $W_Q, W_K, W_V$ để tạo các vectơ truy vấn, khoá và giá trị. Điểm chú ý giữa hai token là tích vô hướng $q_i^Tk_j$ (Bài 14-01), và đầu ra là tổ hợp tuyến tính của các vectơ giá trị. Các mô hình ngôn ngữ lớn có hàng tỉ tham số nằm chủ yếu trong các ma trận $W$ như vậy; kỹ thuật tinh chỉnh LoRA chỉ học thêm một ma trận hạng thấp $\Delta W = BA$ (Bài 11-03) cho mỗi lớp.
+**Lớp chiếu trong Transformer.** Trong một Transformer (khoá Học sâu, Chương 07), mỗi token là vector $x \in \mathbb{R}^d$ được nhân với ba ma trận học được $W_Q, W_K, W_V$ để tạo các vector truy vấn, khoá và giá trị. Điểm chú ý giữa hai token là tích vô hướng $q_i^Tk_j$ (Bài 14-01), và đầu ra là tổ hợp tuyến tính của các vector giá trị. Các mô hình ngôn ngữ lớn có hàng tỉ tham số nằm chủ yếu trong các ma trận $W$ như vậy; kỹ thuật tinh chỉnh LoRA chỉ học thêm một ma trận hạng thấp $\Delta W = BA$ (Bài 11-03) cho mỗi lớp.
 
 ## 6. Bài tập và mở rộng
 
@@ -207,7 +207,7 @@ $W_2 W_1 = \begin{bmatrix} 2 & 1 \\ 1 & 3 \end{bmatrix}$, nên $W_{\text{eff}} =
 
 </details>
 
-**Bài tập 7.** Một mạng $2$ lớp xử lý theo lô kích thước $B = 32$, chiều đầu vào $d = 128$, lớp ẩn $h = 64$, đầu ra $m = 10$ theo công thức $H = \operatorname{ReLU}(XW_1^T + \mathbf{1}b_1^T)$ và $Y = HW_2^T + \mathbf{1}b_2^T$. Nêu kích thước của từng ma trận/vectơ $X, W_1, b_1, H, W_2, b_2, Y$ và tổng số tham số học được.
+**Bài tập 7.** Một mạng $2$ lớp xử lý theo lô kích thước $B = 32$, chiều đầu vào $d = 128$, lớp ẩn $h = 64$, đầu ra $m = 10$ theo công thức $H = \operatorname{ReLU}(XW_1^T + \mathbf{1}b_1^T)$ và $Y = HW_2^T + \mathbf{1}b_2^T$. Nêu kích thước của từng ma trận/vector $X, W_1, b_1, H, W_2, b_2, Y$ và tổng số tham số học được.
 
 <details markdown="1">
 <summary>Đáp án</summary>

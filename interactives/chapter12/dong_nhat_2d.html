@@ -18,7 +18,7 @@
       <div class="la-row"><label>t<sub>x</sub></label><input type="range" id="tx" min="-4" max="4" step="0.1" value="2"><output id="tx-o"></output></div>
       <div class="la-row"><label>t<sub>y</sub></label><input type="range" id="ty" min="-4" max="4" step="0.1" value="1"><output id="ty-o"></output></div>
       <div class="la-row"><label>góc θ</label><input type="range" id="th" min="-180" max="180" step="1" value="45"><output id="th-o"></output></div>
-      <div class="la-row"><label>tỉ lệ s</label><input type="range" id="sc" min="0.3" max="2" step="0.05" value="1"><output id="sc-o"></output></div>
+      <div class="la-row"><label>tỷ lệ s</label><input type="range" id="sc" min="0.3" max="2" step="0.05" value="1"><output id="sc-o"></output></div>
       <div class="la-row" id="orow"><label>M =</label><select id="ord"><option value="TRS">T · R · S</option><option value="RT">R · T</option><option value="TR">T · R</option><option value="ST">S · T</option></select></div>
       <div class="la-readout" id="out"></div>
       <div class="la-note" id="note"></div>
@@ -49,7 +49,7 @@
   const m3 = M => '<table class="la-mt">' + M.map(r => '<tr>' + r.map(x => '<td>' + LA.f(x, 2) + '</td>').join('') + '</tr>').join('') + '</table>';
   const notes = {
     one: '<p>Tịnh tiến x ↦ x + t không phải là phép biến đổi tuyến tính (gốc toạ độ bị dời đi), nên không viết được bằng ma trận 2 × 2. Thêm toạ độ thứ ba bằng 1 thì tịnh tiến trở thành ma trận 3 × 3 với t ở cột cuối. Khi đó mọi phép quay, co giãn, tịnh tiến đều ghép được bằng phép nhân. Ma trận bên phải được áp dụng trước: T·R·S nghĩa là co giãn, rồi quay, rồi tịnh tiến (các hình mờ là các bước giữa).</p>',
-    order: '<p>Phép nhân ma trận không giao hoán. T·R: quay quanh gốc rồi mới tịnh tiến (ngôi nhà quay tại chỗ rồi dời đi). R·T: tịnh tiến trước, rồi quay cả mặt phẳng quanh gốc, nên vectơ tịnh tiến cũng bị quay. Hai kết quả chỉ trùng nhau khi θ = 0 hoặc t = 0.</p>'
+    order: '<p>Phép nhân ma trận không giao hoán. T·R: quay quanh gốc rồi mới tịnh tiến (ngôi nhà quay tại chỗ rồi dời đi). R·T: tịnh tiến trước, rồi quay cả mặt phẳng quanh gốc, nên vector tịnh tiến cũng bị quay. Hai kết quả chỉ trùng nhau khi θ = 0 hoặc t = 0.</p>'
   };
   function update() {
     let h; if (mode === 'one') { const o = g('ord').value, M = build(o), p = ap(M, [1.2, 1]); h = 'M = ' + o.split('').join(' · ') + ' =' + m3(M) + 'đỉnh (1.2, 1, 1) ↦ (' + LA.f(p[0], 2) + ', ' + LA.f(p[1], 2) + ', 1)'; }

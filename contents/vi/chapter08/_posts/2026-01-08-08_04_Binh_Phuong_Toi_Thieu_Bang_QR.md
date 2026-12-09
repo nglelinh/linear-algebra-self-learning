@@ -216,7 +216,7 @@ Thay $A = QR$ vào phương trình chuẩn: $R^T Q^T Q R \hat{x} = R^T Q^T b$. V
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Mọi thông tin của $k$ phép đo cũ về hình chiếu và độ dài đã được tóm gọn trong ma trận tam giác $R_k$ cỡ $n \times n$ và vectơ $c_k$ độ dài $n$. Phép biến đổi trực giao bảo toàn chuẩn Euclid, nên cập nhật QR trên ma trận $(n+1) \times n$ cho đúng nghiệm tối thiểu mới mà bộ nhớ chỉ là $O(n^2)$ thay vì $O(kn)$.
+Mọi thông tin của $k$ phép đo cũ về hình chiếu và độ dài đã được tóm gọn trong ma trận tam giác $R_k$ cỡ $n \times n$ và vector $c_k$ độ dài $n$. Phép biến đổi trực giao bảo toàn chuẩn Euclid, nên cập nhật QR trên ma trận $(n+1) \times n$ cho đúng nghiệm tối thiểu mới mà bộ nhớ chỉ là $O(n^2)$ thay vì $O(kn)$.
 
 </details>
 

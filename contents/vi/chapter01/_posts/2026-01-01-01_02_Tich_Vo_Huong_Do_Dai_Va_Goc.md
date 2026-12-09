@@ -14,8 +14,8 @@ excerpt: "Tích vô hướng cho ta độ dài, góc và phép thử vuông góc
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- tính tích vô hướng, độ dài của vectơ và góc giữa hai vectơ trong $\mathbb{R}^n$;
-- kiểm tra hai vectơ vuông góc bằng tích vô hướng;
+- tính tích vô hướng, độ dài của vector và góc giữa hai vector trong $\mathbb{R}^n$;
+- kiểm tra hai vector vuông góc bằng tích vô hướng;
 - phát biểu và chứng minh bất đẳng thức Cauchy–Schwarz và bất đẳng thức tam giác;
 - dùng độ tương tự cosin để so sánh hai mẫu dữ liệu.
 
@@ -23,9 +23,9 @@ excerpt: "Tích vô hướng cho ta độ dài, góc và phép thử vuông góc
 
 ## 1. Bài toán mở đầu
 
-Hai vectơ $a = (3, 4)$ và $b = (4, -3)$ trên giấy kẻ ô trông như vuông góc với nhau.
+Hai vector $a = (3, 4)$ và $b = (4, -3)$ trên giấy kẻ ô trông như vuông góc với nhau.
 
-**Câu hỏi:** Làm sao kiểm tra hai vectơ có vuông góc hay không mà không cần thước đo góc, và làm sao mở rộng khái niệm độ dài và góc sang không gian nhiều chiều như $\mathbb{R}^{100}$?
+**Câu hỏi:** Làm sao kiểm tra hai vector có vuông góc hay không mà không cần thước đo góc, và làm sao mở rộng khái niệm độ dài và góc sang không gian nhiều chiều như $\mathbb{R}^{100}$?
 
 Tính $3 \cdot 4 + 4 \cdot (-3) = 12 - 12 = 0$. Con số $0$ này chính là dấu hiệu vuông góc. Tổng "nhân từng cặp thành phần rồi cộng lại" gọi là tích vô hướng. Từ nó ta có độ dài, góc, và một phép thử vuông góc dùng được cả trong $\mathbb{R}^{100}$, nơi không ai vẽ được hình.
 
@@ -33,7 +33,7 @@ Tính $3 \cdot 4 + 4 \cdot (-3) = 12 - 12 = 0$. Con số $0$ này chính là d�
 
 ### Từ định lý Pythagore đến hình chiếu
 
-Với $n = 2$, công thức độ dài $\lVert x \rVert = \sqrt{x_1^2 + x_2^2}$ chính là định lý Pythagore. Trong $\mathbb{R}^2$ và $\mathbb{R}^3$, góc giữa hai vectơ trùng với góc đo bằng thước nhờ định lý cosin: tam giác có hai cạnh $x, y$ thì cạnh thứ ba là $x - y$, và
+Với $n = 2$, công thức độ dài $\lVert x \rVert = \sqrt{x_1^2 + x_2^2}$ chính là định lý Pythagore. Trong $\mathbb{R}^2$ và $\mathbb{R}^3$, góc giữa hai vector trùng với góc đo bằng thước nhờ định lý cosin: tam giác có hai cạnh $x, y$ thì cạnh thứ ba là $x - y$, và
 
 $$
 \lVert x - y \rVert^2 = \lVert x \rVert^2 + \lVert y \rVert^2 - 2\, x\cdot y
@@ -74,16 +74,16 @@ $$
 </div>
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 2 (Độ dài, vectơ đơn vị, khoảng cách).** *Độ dài* (hay *chuẩn*) của $x$ là
+**Định nghĩa 2 (Độ dài, vector đơn vị, khoảng cách).** *Độ dài* (hay *chuẩn*) của $x$ là
 
 $$
 \lVert x \rVert = \sqrt{x \cdot x} = \sqrt{x_1^2 + \cdots + x_n^2}.
 $$
 
-Vectơ có độ dài 1 gọi là *vectơ đơn vị*. Với $x \ne 0$, vectơ $x / \lVert x \rVert$ là vectơ đơn vị cùng hướng với $x$. *Khoảng cách* giữa hai điểm $x, y$ là $\lVert x - y \rVert$.
+Vector có độ dài 1 gọi là *vector đơn vị*. Với $x \ne 0$, vector $x / \lVert x \rVert$ là vector đơn vị cùng hướng với $x$. *Khoảng cách* giữa hai điểm $x, y$ là $\lVert x - y \rVert$.
 </div>
 
-Từ định nghĩa, $\lVert c\,x \rVert = \lvert c \rvert\, \lVert x \rVert$: nhân vectơ với $c$ thì độ dài nhân với $\lvert c \rvert$.
+Từ định nghĩa, $\lVert c\,x \rVert = \lvert c \rvert\, \lVert x \rVert$: nhân vector với $c$ thì độ dài nhân với $\lvert c \rvert$.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 2 (Cauchy–Schwarz).** Với mọi $x, y \in \mathbb{R}^n$,
@@ -92,7 +92,7 @@ $$
 \lvert x \cdot y \rvert \le \lVert x \rVert\, \lVert y \rVert .
 $$
 
-Dấu bằng xảy ra khi và chỉ khi một trong hai vectơ là bội của vectơ kia.
+Dấu bằng xảy ra khi và chỉ khi một trong hai vector là bội của vector kia.
 </div>
 
 <div class="textbook-proof" markdown="1">
@@ -120,13 +120,13 @@ Về hình học: trong tam giác có hai cạnh là $x$ và $y$, cạnh thứ b
 Theo Cauchy–Schwarz, với $x, y \ne 0$ ta có $-1 \le \dfrac{x \cdot y}{\lVert x \rVert \lVert y \rVert} \le 1$. Vì vậy định nghĩa sau hợp lệ.
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 3 (Góc, vuông góc).** Góc $\theta \in [0, \pi]$ giữa hai vectơ khác không $x, y$ xác định bởi
+**Định nghĩa 3 (Góc, vuông góc).** Góc $\theta \in [0, \pi]$ giữa hai vector khác không $x, y$ xác định bởi
 
 $$
 \cos\theta = \frac{x \cdot y}{\lVert x \rVert\, \lVert y \rVert}.
 $$
 
-Hai vectơ $x, y$ gọi là *vuông góc* (hay *trực giao*), ký hiệu $x \perp y$, nếu $x \cdot y = 0$.
+Hai vector $x, y$ gọi là *vuông góc* (hay *trực giao*), ký hiệu $x \perp y$, nếu $x \cdot y = 0$.
 </div>
 
 <div class="textbook-theorem" markdown="1">
@@ -146,11 +146,11 @@ $$
 u \cdot v = 2 + 0 + 2 = 4, \quad \lVert u \rVert = \sqrt{1 + 4 + 4} = 3, \quad \lVert v \rVert = \sqrt{5}.
 $$
 
-Vậy $\cos\theta = \dfrac{4}{3\sqrt5} \approx 0.596$ và $\theta \approx 53.4^\circ$. Tích vô hướng dương nên góc nhọn, khớp với kết quả. Vectơ đơn vị cùng hướng với $u$ là $\tfrac13 (1, 2, 2)$.
+Vậy $\cos\theta = \dfrac{4}{3\sqrt5} \approx 0.596$ và $\theta \approx 53.4^\circ$. Tích vô hướng dương nên góc nhọn, khớp với kết quả. Vector đơn vị cùng hướng với $u$ là $\tfrac13 (1, 2, 2)$.
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2.** Tìm mọi vectơ trong $\mathbb{R}^2$ vuông góc với $a = (1, 2)$.
+**Ví dụ 2.** Tìm mọi vector trong $\mathbb{R}^2$ vuông góc với $a = (1, 2)$.
 
 Điều kiện $x_1 + 2x_2 = 0$ cho $x_1 = -2x_2$, tức là $x = t(-2, 1)$ với $t$ tuỳ ý. Tập này là một đường thẳng qua gốc. Mặt phẳng có đúng một hướng vuông góc với $a$.
 </div>
@@ -161,52 +161,52 @@ Vậy $\cos\theta = \dfrac{4}{3\sqrt5} \approx 0.596$ và $\theta \approx 53.4^\
 
 ## 5. Ứng dụng
 
-Một văn bản có thể biểu diễn bằng vectơ đếm từ. Chọn bốn từ khoá "ma trận", "vectơ", "mèo", "định thức". Ba văn bản cho ba vectơ:
+Một văn bản có thể biểu diễn bằng vector đếm từ. Chọn bốn từ khoá "ma trận", "vector", "mèo", "định thức". Ba văn bản cho ba vector:
 
 $$
 d_1 = (2, 1, 0, 1), \quad d_2 = (1, 1, 1, 0), \quad d_3 = (0, 0, 3, 1).
 $$
 
-*Độ tương tự cosin* là $\cos\theta$ giữa hai vectơ. Nó không phụ thuộc độ dài văn bản, chỉ phụ thuộc tỉ lệ các từ:
+*Độ tương tự cosin* là $\cos\theta$ giữa hai vector. Nó không phụ thuộc độ dài văn bản, chỉ phụ thuộc tỷ lệ các từ:
 
 - $\cos(d_1, d_2) = \dfrac{3}{\sqrt6 \cdot \sqrt3} \approx 0.71$;
 - $\cos(d_1, d_3) = \dfrac{1}{\sqrt6 \cdot \sqrt{10}} \approx 0.13$;
 - $\cos(d_2, d_3) = \dfrac{3}{\sqrt3 \cdot \sqrt{10}} \approx 0.55$.
 
-Văn bản 1 và 2 gần nhau nhất (cùng nói về đại số), văn bản 1 và 3 gần như "vuông góc". Các công cụ tìm kiếm và các mô hình ngôn ngữ dùng đúng phép đo này trên vectơ có hàng trăm thành phần; cơ chế attention trong Transformer cũng bắt đầu bằng các tích vô hướng.
+Văn bản 1 và 2 gần nhau nhất (cùng nói về đại số), văn bản 1 và 3 gần như "vuông góc". Các công cụ tìm kiếm và các mô hình ngôn ngữ dùng đúng phép đo này trên vector có hàng trăm thành phần; cơ chế attention trong Transformer cũng bắt đầu bằng các tích vô hướng.
 
 ## 6. Bài tập và mở rộng
 
 **Bậc 1: Tính toán cơ bản.**
 
 1. Cho $a = (2, -1, 2)$ và $b = (1, 4, -2)$. Tính $a \cdot b$, $\lVert a \rVert$, $\lVert b \rVert$, và khoảng cách $\lVert a - b \rVert$.
-2. Chuẩn hoá vectơ $v = (3, 0, -4)$ thành vectơ đơn vị cùng hướng với $v$.
+2. Chuẩn hoá vector $v = (3, 0, -4)$ thành vector đơn vị cùng hướng với $v$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 1)</summary>
 
 1. $a \cdot b = 2 - 4 - 4 = -6$; $\lVert a \rVert = \sqrt{4 + 1 + 4} = 3$; $\lVert b \rVert = \sqrt{1 + 16 + 4} = \sqrt{21}$; $\lVert a - b \rVert = \lVert (1, -5, 4) \rVert = \sqrt{1 + 25 + 16} = \sqrt{42}$.
-2. $\lVert v \rVert = 5$, nên vectơ đơn vị là $\hat{v} = \left(\dfrac{3}{5}, 0, -\dfrac{4}{5}\right)$.
+2. $\lVert v \rVert = 5$, nên vector đơn vị là $\hat{v} = \left(\dfrac{3}{5}, 0, -\dfrac{4}{5}\right)$.
 
 </details>
 
 **Bậc 2: Hiểu khái niệm.**
 
-3. Vectơ nào có độ dài bằng $0$? Có tồn tại hai vectơ khác không $u, v$ mà $u \cdot v = \lVert u \rVert \lVert v \rVert$ nhưng $u$ và $v$ ngược hướng nhau không?
-4. Hai văn bản có vectơ đếm từ là $d_1 = (1, 2, 0)$ và $d_2 = (10, 20, 0)$. Hãy tính độ tương tự cosin và khoảng cách Euclid $\lVert d_1 - d_2 \rVert$, rồi giải thích tại sao độ tương tự cosin được ưa chuộng hơn trong tìm kiếm văn bản.
+3. Vector nào có độ dài bằng $0$? Có tồn tại hai vector khác không $u, v$ mà $u \cdot v = \lVert u \rVert \lVert v \rVert$ nhưng $u$ và $v$ ngược hướng nhau không?
+4. Hai văn bản có vector đếm từ là $d_1 = (1, 2, 0)$ và $d_2 = (10, 20, 0)$. Hãy tính độ tương tự cosin và khoảng cách Euclid $\lVert d_1 - d_2 \rVert$, rồi giải thích tại sao độ tương tự cosin được ưa chuộng hơn trong tìm kiếm văn bản.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 2)</summary>
 
-3. Chỉ có vectơ không $0$ mới có độ dài bằng $0$. Không tồn tại: nếu $u, v$ ngược hướng thì góc giữa chúng là $180^\circ$ ($\cos\theta = -1$), nên $u \cdot v = -\lVert u \rVert \lVert v \rVert < 0$.
-4. Độ tương tự cosin là $1$ (hai văn bản có tỉ lệ chủ đề giống hệt nhau, chỉ khác độ dài), trong khi khoảng cách Euclid là $9\sqrt{5} \approx 20.1$ rất lớn. Độ tương tự cosin bất biến theo tỉ lệ (độ dài văn bản).
+3. Chỉ có vector không $0$ mới có độ dài bằng $0$. Không tồn tại: nếu $u, v$ ngược hướng thì góc giữa chúng là $180^\circ$ ($\cos\theta = -1$), nên $u \cdot v = -\lVert u \rVert \lVert v \rVert < 0$.
+4. Độ tương tự cosin là $1$ (hai văn bản có tỷ lệ chủ đề giống hệt nhau, chỉ khác độ dài), trong khi khoảng cách Euclid là $9\sqrt{5} \approx 20.1$ rất lớn. Độ tương tự cosin bất biến theo tỷ lệ (độ dài văn bản).
 
 </details>
 
 **Bậc 3: Phân tích và Chứng minh.**
 
 5. Chứng minh bất đẳng thức tam giác ngược: với mọi $x, y \in \mathbb{R}^n$, $\bigl\lvert \lVert x \rVert - \lVert y \rVert \bigr\rvert \le \lVert x - y \rVert$.
-6. Cho $u, v \in \mathbb{R}^n$ là hai vectơ đơn vị trực giao ($u \perp v$ và $\lVert u \rVert = \lVert v \rVert = 1$). Tính độ dài của $3u - 4v$.
+6. Cho $u, v \in \mathbb{R}^n$ là hai vector đơn vị trực giao ($u \perp v$ và $\lVert u \rVert = \lVert v \rVert = 1$). Tính độ dài của $3u - 4v$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 3)</summary>
@@ -229,7 +229,7 @@ Văn bản 1 và 2 gần nhau nhất (cùng nói về đại số), văn bản 1
 
 **Bậc 5: Khám phá mở rộng.**
 
-8. Trong $\mathbb{R}^n$, tập hợp các vectơ có $\lVert x \rVert_1 = |x_1| + \dots + |x_n| \le 1$ (chuẩn $L_1$) và $\lVert x \rVert_\infty = \max_i |x_i| \le 1$ (chuẩn $L_\infty$) tạo thành hình gì trong $\mathbb{R}^2$ so với hình tròn đơn vị chuẩn $L_2$ ($\lVert x \rVert_2 \le 1$)? Hãy vẽ chúng và kiểm tra xem bất đẳng thức tam giác có còn đúng cho hai chuẩn mới này không.
+8. Trong $\mathbb{R}^n$, tập hợp các vector có $\lVert x \rVert_1 = |x_1| + \dots + |x_n| \le 1$ (chuẩn $L_1$) và $\lVert x \rVert_\infty = \max_i |x_i| \le 1$ (chuẩn $L_\infty$) tạo thành hình gì trong $\mathbb{R}^2$ so với hình tròn đơn vị chuẩn $L_2$ ($\lVert x \rVert_2 \le 1$)? Hãy vẽ chúng và kiểm tra xem bất đẳng thức tam giác có còn đúng cho hai chuẩn mới này không.
 
 **Luyện tập thêm.**
 
@@ -238,7 +238,7 @@ Văn bản 1 và 2 gần nhau nhất (cùng nói về đại số), văn bản 1
 <details>
 <summary>Đáp án</summary>
 
-Tích vô hướng bằng 1, mỗi vectơ dài $\sqrt2$, nên $\cos\theta = 1/2$ và $\theta = 60^\circ$.
+Tích vô hướng bằng 1, mỗi vector dài $\sqrt2$, nên $\cos\theta = 1/2$ và $\theta = 60^\circ$.
 
 </details>
 
@@ -274,20 +274,20 @@ $\lVert 2x - y \rVert^2 = 4 \cdot 9 - 4 \cdot 6 + 16 = 28$, nên $\lVert 2x - y 
 <details>
 <summary>Đáp án</summary>
 
-Phần tử $(i, j)$ của `D.T @ D` là tích vô hướng của cột $i$ và cột $j$. Sau khi chuẩn hoá, tích vô hướng của hai vectơ đơn vị bằng cosin góc giữa chúng; một cột với chính nó cho $\cos 0 = 1$. Ma trận nhận được có các phần tử ngoài đường chéo xấp xỉ $0.71$, $0.13$, $0.55$.
+Phần tử $(i, j)$ của `D.T @ D` là tích vô hướng của cột $i$ và cột $j$. Sau khi chuẩn hoá, tích vô hướng của hai vector đơn vị bằng cosin góc giữa chúng; một cột với chính nó cho $\cos 0 = 1$. Ma trận nhận được có các phần tử ngoài đường chéo xấp xỉ $0.71$, $0.13$, $0.55$.
 
 </details>
 
 **Bài tập rèn luyện thêm: Tích vô hướng, Độ dài & Góc (10 bài)**
 
-1. Tính $\lVert u\rVert$ và vectơ đơn vị cùng hướng với $u = (2, -3, 6)$.
+1. Tính $\lVert u\rVert$ và vector đơn vị cùng hướng với $u = (2, -3, 6)$.
 2. Cho $u = (1, 2, -1)$ và $v = (2, -1, 0)$. Tính $u\cdot v$ và $\cos(u, v)$.
 3. Tìm tất cả các giá trị của $t$ để $(t, 2, -1)$ và $(1, t, 3)$ trực giao.
 4. Tính hình chiếu vô hướng của $a = (3, -4, 0)$ lên $b = (1, 0, 0)$ và lên $c = (1, 2, 2)$.
 5. Cho $\lVert u\rVert = 3$, $\lVert v\rVert = 4$ và góc giữa $u, v$ là $60^\circ$. Tính $\lVert u + v\rVert$ và $\lVert u - v\rVert$.
 6. Chứng minh định lý đường trung bình / hình bình hành: $\lVert u + v\rVert^2 + \lVert u - v\rVert^2 = 2\lVert u\rVert^2 + 2\lVert v\rVert^2$.
 7. Chứng minh nếu $\lVert u + v\rVert = \lVert u - v\rVert$ thì $u \perp v$.
-8. Tìm một vectơ đơn vị trong $\mathbb{R}^3$ vuông góc với cả $(1, 1, 0)$ và $(0, 1, 1)$.
+8. Tìm một vector đơn vị trong $\mathbb{R}^3$ vuông góc với cả $(1, 1, 0)$ và $(0, 1, 1)$.
 9. Chứng minh với mọi $a_i, b_i \in \mathbb{R}$, $\left(\sum_{i=1}^n a_i b_i\right)^2 \le \left(\sum_{i=1}^n a_i^2\right)\left(\sum_{i=1}^n b_i^2\right)$.
 10. Phân tích $v = (5, 3)$ thành tổng $v_\parallel + v_\perp$ với $v_\parallel$ song song $(2, 1)$ và $v_\perp \perp (2, 1)$.
 

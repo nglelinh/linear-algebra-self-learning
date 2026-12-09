@@ -7,7 +7,7 @@ lang: vi
 categories:
 - chapter03
 lesson_type: required
-excerpt: "Cộng ma trận, nhân với số, tích ma trận với vectơ và cách viết hệ Ax = b, nhân hai ma trận và chuyển vị; khi nào các phép toán xác định và các tính chất cơ bản."
+excerpt: "Cộng ma trận, nhân với số, tích ma trận với vector và cách viết hệ Ax = b, nhân hai ma trận và chuyển vị; khi nào các phép toán xác định và các tính chất cơ bản."
 ---
 
 <div class="textbook-objectives" markdown="1">
@@ -15,7 +15,7 @@ excerpt: "Cộng ma trận, nhân với số, tích ma trận với vectơ và c
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
 - cộng hai ma trận, nhân ma trận với một số, nhân hai ma trận và lấy chuyển vị;
-- tính tích ma trận với vectơ $Ax$ theo cột và theo hàng, và viết một hệ phương trình của Chương 2 dưới dạng $Ax = b$;
+- tính tích ma trận với vector $Ax$ theo cột và theo hàng, và viết một hệ phương trình của Chương 2 dưới dạng $Ax = b$;
 - kiểm tra cỡ của hai ma trận để biết phép nhân có xác định không và kết quả có cỡ nào;
 - dùng các tính chất kết hợp, phân phối của phép nhân ma trận, và giải thích vì sao phép nhân ma trận không giao hoán.
 
@@ -29,7 +29,7 @@ $$
 G = \begin{bmatrix} 8 & 7 & 9 \\ 6 & 9 & 7 \\ 10 & 8 & 6 \end{bmatrix}
 $$
 
-(mỗi hàng là một sinh viên). Trọng số của ba cột điểm là $20\%$, $30\%$, $50\%$, ghi thành vectơ $w = (0.2, 0.3, 0.5)$. Điểm tổng kết của sinh viên thứ nhất là $8 \cdot 0.2 + 7 \cdot 0.3 + 9 \cdot 0.5 = 8.2$, tức tích vô hướng của hàng 1 với $w$. Làm vậy cho cả ba hàng chính là tính $Gw = (8.2,\ 7.4,\ 7.4)$.
+(mỗi hàng là một sinh viên). Trọng số của ba cột điểm là $20\%$, $30\%$, $50\%$, ghi thành vector $w = (0.2, 0.3, 0.5)$. Điểm tổng kết của sinh viên thứ nhất là $8 \cdot 0.2 + 7 \cdot 0.3 + 9 \cdot 0.5 = 8.2$, tức tích vô hướng của hàng 1 với $w$. Làm vậy cho cả ba hàng chính là tính $Gw = (8.2,\ 7.4,\ 7.4)$.
 
 Nếu khoa muốn thử thêm một cách tính điểm thứ hai với bộ trọng số mới $w_2 = (0.1, 0.4, 0.5)$, làm thế nào để tính điểm của cả ba sinh viên theo cả hai phương án chỉ trong một phép toán duy nhất?
 
@@ -39,8 +39,8 @@ Nếu khoa muốn thử thêm một cách tính điểm thứ hai với bộ tr�
 
 Nếu xem mỗi bảng số là một đối tượng đại số gọi là *ma trận*, thì các phép toán trên chúng chia làm hai nhóm rất khác nhau:
 
-- **Nhóm "từng phần tử" (cộng và nhân với số):** Giống hệt phép toán trên vectơ ở Chương 1. Hai bảng cùng kích thước thì cộng từng ô tương ứng; nhân bảng với một số $c$ thì nhân mọi ô với $c$. Thực chất, một ma trận cỡ $m \times n$ khi cộng hay nhân với số chỉ là một vectơ dài có $mn$ thành phần.
-- **Nhóm "tích hợp tuyến tính" (nhân ma trận với vectơ và nhân hai ma trận):** Khi tính $Gw$, ta không nhân từng ô mà lấy *tích vô hướng* giữa từng hàng của $G$ với cột $w$. Cũng có thể nhìn ngược lại: $Ax$ là tổ hợp tuyến tính các cột của $A$ với trọng số là các thành phần của $x$. Khi ghép nhiều vectơ $w_1, w_2$ thành ma trận $W$, phép nhân $GW$ thực chất là tính song song nhiều tích ma trận–vectơ $[Gw_1 \ Gw_2]$.
+- **Nhóm "từng phần tử" (cộng và nhân với số):** Giống hệt phép toán trên vector ở Chương 1. Hai bảng cùng kích thước thì cộng từng ô tương ứng; nhân bảng với một số $c$ thì nhân mọi ô với $c$. Thực chất, một ma trận cỡ $m \times n$ khi cộng hay nhân với số chỉ là một vector dài có $mn$ thành phần.
+- **Nhóm "tích hợp tuyến tính" (nhân ma trận với vector và nhân hai ma trận):** Khi tính $Gw$, ta không nhân từng ô mà lấy *tích vô hướng* giữa từng hàng của $G$ với cột $w$. Cũng có thể nhìn ngược lại: $Ax$ là tổ hợp tuyến tính các cột của $A$ với trọng số là các thành phần của $x$. Khi ghép nhiều vector $w_1, w_2$ thành ma trận $W$, phép nhân $GW$ thực chất là tính song song nhiều tích ma trận–vector $[Gw_1 \ Gw_2]$.
 
 Vì tích $AB$ phụ thuộc vào ghép cặp hàng của $A$ với cột của $B$, kích thước phải khớp nhau theo quy tắc "số cột bên trái bằng số hàng bên phải": $(m \times n)(n \times p) = (m \times p)$. Cũng vì vai trò hàng (bên trái) và cột (bên phải) không đối xứng, $AB$ và $BA$ nói chung không bằng nhau, thậm chí có thể một tích xác định còn tích kia thì không.
 
@@ -64,12 +64,12 @@ $$
 Ma trận không $0$ có mọi phần tử bằng 0. *Ma trận đơn vị* $I_n$ là ma trận vuông cấp $n$ có các phần tử trên đường chéo chính bằng 1, các phần tử khác bằng 0.
 </div>
 
-Hai phép toán này làm theo từng phần tử, giống phép toán trên vectơ, nên chúng thoả đúng tám tính chất của Định lý 1, Bài 1.1.
+Hai phép toán này làm theo từng phần tử, giống phép toán trên vector, nên chúng thoả đúng tám tính chất của Định lý 1, Bài 1.1.
 
 Ở Chương 2, ma trận mở rộng $[A \mid b]$ chỉ là bảng ghi hệ số. Định nghĩa dưới đây biến vế trái của hệ phương trình thành một tích.
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 3 (Tích ma trận với vectơ).** Cho ma trận $A$ cỡ $m \times n$ với các cột $a_1, \dots, a_n \in \mathbb{R}^m$ và $x \in \mathbb{R}^n$. Ta định nghĩa
+**Định nghĩa 3 (Tích ma trận với vector).** Cho ma trận $A$ cỡ $m \times n$ với các cột $a_1, \dots, a_n \in \mathbb{R}^m$ và $x \in \mathbb{R}^n$. Ta định nghĩa
 
 $$
 Ax = x_1 a_1 + x_2 a_2 + \cdots + x_n a_n .
@@ -79,7 +79,7 @@ $$
 Thành phần thứ $i$ của $Ax$ là $a_{i1}x_1 + \cdots + a_{in}x_n$, tức tích vô hướng của hàng $i$ của $A$ với $x$. Vậy $Ax$ có hai cách tính: theo cột (tổ hợp các cột) và theo hàng (các tích vô hướng). Đây đúng là hai cách nhìn hệ phương trình ở [Bài 2.1]({{ site.baseurl }}/contents/vi/chapter02/02_01_He_Phuong_Trinh_Tuyen_Tinh/).
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1 (Hệ phương trình là $Ax = b$).** Hệ có ma trận mở rộng $[A \mid b]$ chính là phương trình $Ax = b$: vectơ $x$ là nghiệm của hệ khi và chỉ khi $Ax = b$. Đặc biệt, hệ thuần nhất ở [Bài 2.5]({{ site.baseurl }}/contents/vi/chapter02/02_05_He_Thuan_Nhat_Va_Nghiem_Tong_Quat/) là $Ax = 0$, và $\operatorname{Nul} A = \{x : Ax = 0\}$.
+**Định lý 1 (Hệ phương trình là $Ax = b$).** Hệ có ma trận mở rộng $[A \mid b]$ chính là phương trình $Ax = b$: vector $x$ là nghiệm của hệ khi và chỉ khi $Ax = b$. Đặc biệt, hệ thuần nhất ở [Bài 2.5]({{ site.baseurl }}/contents/vi/chapter02/02_05_He_Thuan_Nhat_Va_Nghiem_Tong_Quat/) là $Ax = 0$, và $\operatorname{Nul} A = \{x : Ax = 0\}$.
 </div>
 
 <div class="textbook-proof" markdown="1">
@@ -106,7 +106,7 @@ $$
 Nói cách khác, phần tử $(i, j)$ của $AB$ là tích vô hướng của hàng $i$ của $A$ với cột $j$ của $B$.
 </div>
 
-Phép nhân chỉ xác định khi **số cột của $A$ bằng số hàng của $B$**. Quy tắc nhớ: $(m \times n)(n \times p) = (m \times p)$; hai số ở giữa phải bằng nhau và "triệt tiêu". Với $p = 1$, $B$ là một vectơ cột và $AB$ chính là tích ma trận với vectơ ở Định nghĩa 3. Hơn nữa, cột $j$ của $AB$ bằng $A$ nhân với cột $j$ của $B$: $AB = [A b_1 \ \cdots \ A b_p]$ (Bài 3.2 khai thác điều này).
+Phép nhân chỉ xác định khi **số cột của $A$ bằng số hàng của $B$**. Quy tắc nhớ: $(m \times n)(n \times p) = (m \times p)$; hai số ở giữa phải bằng nhau và "triệt tiêu". Với $p = 1$, $B$ là một vector cột và $AB$ chính là tích ma trận với vector ở Định nghĩa 3. Hơn nữa, cột $j$ của $AB$ bằng $A$ nhân với cột $j$ của $B$: $AB = [A b_1 \ \cdots \ A b_p]$ (Bài 3.2 khai thác điều này).
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 3 (Tính chất của phép nhân).** Với các ma trận có cỡ phù hợp và số $c$:
@@ -140,12 +140,12 @@ còn phần tử $(i, l)$ của $A(BC)$ là $\sum_k a_{ik} (BC)_{kl} = \sum_k \s
 **Định nghĩa 5 (Chuyển vị).** *Chuyển vị* của $A$ cỡ $m \times n$ là ma trận $A^T$ cỡ $n \times m$ với $(A^T)_{ij} = a_{ji}$: hàng của $A$ thành cột của $A^T$.
 </div>
 
-Tích vô hướng viết được bằng chuyển vị: $x \cdot y = x^T y$ khi $x, y$ là vectơ cột. Các tính chất của chuyển vị, trong đó có $(AB)^T = B^T A^T$, sẽ được trình bày ở Bài 3.5.
+Tích vô hướng viết được bằng chuyển vị: $x \cdot y = x^T y$ khi $x, y$ là vector cột. Các tính chất của chuyển vị, trong đó có $(AB)^T = B^T A^T$, sẽ được trình bày ở Bài 3.5.
 
 ## 4. Ví dụ minh họa và Tính toán
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 1 (tích ma trận với vectơ).** Với $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \\ 0 & -1 \end{bmatrix}$ và $x = (2, -1)$: theo cột, $Ax = 2(1, 3, 0) - (2, 4, -1) = (0, 2, 1)$; theo hàng, $1\cdot 2 + 2 \cdot(-1) = 0$, $3 \cdot 2 + 4 \cdot (-1) = 2$, $0 \cdot 2 + (-1)(-1) = 1$. Hai cách cho cùng kết quả.
+**Ví dụ 1 (tích ma trận với vector).** Với $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \\ 0 & -1 \end{bmatrix}$ và $x = (2, -1)$: theo cột, $Ax = 2(1, 3, 0) - (2, 4, -1) = (0, 2, 1)$; theo hàng, $1\cdot 2 + 2 \cdot(-1) = 0$, $3 \cdot 2 + 4 \cdot (-1) = 2$, $0 \cdot 2 + (-1)(-1) = 1$. Hai cách cho cùng kết quả.
 </div>
 
 <div class="textbook-example" markdown="1">
@@ -199,12 +199,12 @@ Trong khoa học dữ liệu và học máy, phép nhân ma trận xuất hiện
 
 </details>
 
-**Tầng 2 — Hiểu bản chất & Giải thích.** Không nhân hết cả ma trận, chỉ từ ý nghĩa của tích ma trận với vectơ, hãy giải thích vì sao nếu hai cột của $A$ giống hệt nhau thì hệ $Ax = 0$ chắc chắn có nghiệm khác không, và viết ra một nghiệm như vậy.
+**Tầng 2 — Hiểu bản chất & Giải thích.** Không nhân hết cả ma trận, chỉ từ ý nghĩa của tích ma trận với vector, hãy giải thích vì sao nếu hai cột của $A$ giống hệt nhau thì hệ $Ax = 0$ chắc chắn có nghiệm khác không, và viết ra một nghiệm như vậy.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Nếu cột $i$ và cột $j$ ($i \ne j$) của $A$ bằng nhau ($a_i = a_j$), ta chọn vectơ $x$ có $x_i = 1$, $x_j = -1$ và mọi thành phần khác bằng $0$. Theo Định nghĩa 3, $Ax = 1\cdot a_i + (-1)\cdot a_j = 0$, nhưng $x \ne 0$.
+Nếu cột $i$ và cột $j$ ($i \ne j$) của $A$ bằng nhau ($a_i = a_j$), ta chọn vector $x$ có $x_i = 1$, $x_j = -1$ và mọi thành phần khác bằng $0$. Theo Định nghĩa 3, $Ax = 1\cdot a_i + (-1)\cdot a_j = 0$, nhưng $x \ne 0$.
 
 </details>
 
@@ -291,7 +291,7 @@ $N^2$ chỉ có phần tử $(1, 3)$ bằng 1; $N^3 = 0$. Vì $I$ giao hoán v�
 
 </details>
 
-**Bài tập 7 (cơ bản).** Tính tích ma trận với vectơ $Ax$ với $A = \begin{bmatrix} 2 & 0 & -1 \\ 1 & 3 & 2 \\ -1 & 1 & 4 \end{bmatrix}$ và $x = \begin{bmatrix} 1 \\ -2 \\ 3 \end{bmatrix}$.
+**Bài tập 7 (cơ bản).** Tính tích ma trận với vector $Ax$ với $A = \begin{bmatrix} 2 & 0 & -1 \\ 1 & 3 & 2 \\ -1 & 1 & 4 \end{bmatrix}$ và $x = \begin{bmatrix} 1 \\ -2 \\ 3 \end{bmatrix}$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>

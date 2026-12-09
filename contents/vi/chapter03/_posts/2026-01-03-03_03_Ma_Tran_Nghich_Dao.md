@@ -78,7 +78,7 @@ $$
 **Chứng minh.** Nhân trực tiếp: $\begin{bmatrix} a & b \\ c & d \end{bmatrix}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix} = (ad - bc) I$, và tương tự khi nhân theo thứ tự ngược lại. Nếu $ad - bc \ne 0$, chia cho nó được nghịch đảo. Nếu $ad - bc = 0$ thì hai cột $(a, c)$ và $(b, d)$ cùng phương (hoặc có một cột bằng 0), nên mọi $Ax$ nằm trên một đường thẳng qua gốc. Không có $B$ nào làm $AB = I$, vì cột $e_1, e_2$ của $I$ không cùng nằm trên một đường thẳng.
 </div>
 
-Số $ad - bc$ là *định thức* của $A$. Chương 04 mở rộng nó cho ma trận cấp $n$ và giải thích nó là tỉ lệ diện tích.
+Số $ad - bc$ là *định thức* của $A$. Chương 04 mở rộng nó cho ma trận cấp $n$ và giải thích nó là tỷ lệ diện tích.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 2 (Tính chất của nghịch đảo).** Cho $A, B$ khả nghịch cùng cấp. Khi đó
@@ -279,7 +279,7 @@ $A(3I - A) = 2I$, nên $A \cdot \tfrac12(3I - A) = I$. Theo Định lý 3 (đi�
 7. Lấy chuyển vị của $A A^{-1} = I$.
 8. $C^{-1} B A^{-1}$.
 9. $X = A^{-1} B = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}$.
-10. Với $e_j$ là vectơ đơn vị ứng với cột $0$, $A e_j = 0$ nên không đơn ánh.
+10. Với $e_j$ là vector đơn vị ứng với cột $0$, $A e_j = 0$ nên không đơn ánh.
 
 </details>
 

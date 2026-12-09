@@ -106,7 +106,7 @@ $$
 
 ## 5. Ứng dụng
 
-Muốn sinh vectơ ngẫu nhiên $x \in \mathbb{R}^n$ có phân phối chuẩn nhiều chiều với trung bình $\mu$ và ma trận hiệp phương sai $\Sigma$ (xác định dương) cho trước, máy tính dễ dàng sinh $z$ gồm $n$ biến chuẩn tắc độc lập, $\operatorname{Cov}(z) = I$. Với phân rã Cholesky $\Sigma = LL^T$, đặt
+Muốn sinh vector ngẫu nhiên $x \in \mathbb{R}^n$ có phân phối chuẩn nhiều chiều với trung bình $\mu$ và ma trận hiệp phương sai $\Sigma$ (xác định dương) cho trước, máy tính dễ dàng sinh $z$ gồm $n$ biến chuẩn tắc độc lập, $\operatorname{Cov}(z) = I$. Với phân rã Cholesky $\Sigma = LL^T$, đặt
 
 $$
 x = \mu + Lz \implies \operatorname{Cov}(x) = L\operatorname{Cov}(z)L^T = LL^T = \Sigma.

@@ -229,7 +229,7 @@ Khử $R_2 \to R_2 - 2R_1$ và $R_3 \to R_3 + R_1$ cho $\left[\begin{array}{rrr|
 
 ### Tầng 4: Phân tích & Chứng minh
 
-**Bài 4.1.** Cho $A$ là một ma trận cỡ $m \times n$ có $\operatorname{rank} A = m$. Chứng minh rằng hệ $[A \mid b]$ **luôn có nghiệm** với mọi vectơ vế phải $b \in \mathbb{R}^m$.
+**Bài 4.1.** Cho $A$ là một ma trận cỡ $m \times n$ có $\operatorname{rank} A = m$. Chứng minh rằng hệ $[A \mid b]$ **luôn có nghiệm** với mọi vector vế phải $b \in \mathbb{R}^m$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -249,7 +249,7 @@ Vì $\operatorname{rank} A = m$, ma trận $[A \mid b]$ có $m$ hàng nên $\ope
 <details>
 <summary>Đáp án</summary>
 
-Hạng 2 bằng hai lần hàng 1; hàng 1 và hàng 3 không tỉ lệ. Hạng bằng 2.
+Hạng 2 bằng hai lần hàng 1; hàng 1 và hàng 3 không tỷ lệ. Hạng bằng 2.
 
 </details>
 

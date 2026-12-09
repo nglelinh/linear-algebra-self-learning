@@ -22,19 +22,19 @@ excerpt: "Mọi ma trận là quay, co giãn theo các trục, rồi quay: A = U
 
 ## 1. Bài toán mở đầu
 
-Ma trận $A = \begin{bmatrix} 3 & 0 \\ 4 & 5 \end{bmatrix}$ không đối xứng, nên không có cơ sở trực chuẩn gồm các vectơ riêng. Tuy nhiên, nếu ta tác động $A$ lên toàn bộ đường tròn đơn vị $\lVert x \rVert = 1$ trong $\mathbb{R}^2$, ảnh thu được là một hình elip. Một hình elip luôn có hai bán trục vuông góc nhau.
+Ma trận $A = \begin{bmatrix} 3 & 0 \\ 4 & 5 \end{bmatrix}$ không đối xứng, nên không có cơ sở trực chuẩn gồm các vector riêng. Tuy nhiên, nếu ta tác động $A$ lên toàn bộ đường tròn đơn vị $\lVert x \rVert = 1$ trong $\mathbb{R}^2$, ảnh thu được là một hình elip. Một hình elip luôn có hai bán trục vuông góc nhau.
 
-**Câu hỏi:** Những vectơ đơn vị vuông góc nào trên đường tròn đơn vị được $A$ đưa tới đúng hai đầu bán trục vuông góc của elip ảnh, và tổng quát hơn, mọi ma trận chữ nhật $A$ bất kỳ có thể tách thành phép quay và co giãn theo trục hay không?
+**Câu hỏi:** Những vector đơn vị vuông góc nào trên đường tròn đơn vị được $A$ đưa tới đúng hai đầu bán trục vuông góc của elip ảnh, và tổng quát hơn, mọi ma trận chữ nhật $A$ bất kỳ có thể tách thành phép quay và co giãn theo trục hay không?
 
 ## 2. Trực giác và Khám phá
 
-Với $A = \begin{bmatrix} 3 & 0 \\ 4 & 5 \end{bmatrix}$, hai vectơ đơn vị vuông góc $v_1 = \tfrac{1}{\sqrt2}(1, 1)$ và $v_2 = \tfrac{1}{\sqrt2}(1, -1)$ được đưa tới:
+Với $A = \begin{bmatrix} 3 & 0 \\ 4 & 5 \end{bmatrix}$, hai vector đơn vị vuông góc $v_1 = \tfrac{1}{\sqrt2}(1, 1)$ và $v_2 = \tfrac{1}{\sqrt2}(1, -1)$ được đưa tới:
 
 $$
 Av_1 = \tfrac{1}{\sqrt2}(3, 9) = 3\sqrt5\cdot\tfrac{1}{\sqrt{10}}(1, 3), \qquad Av_2 = \tfrac{1}{\sqrt2}(3, -1) = \sqrt5\cdot\tfrac{1}{\sqrt{10}}(3, -1).
 $$
 
-Hai vectơ ảnh này cũng **vuông góc** nhau! Như vậy $A$ biến một cặp hướng vuông góc ở đầu vào thành một cặp hướng vuông góc ở đầu ra, đồng thời kéo dãn với hệ số $\sigma_1 = 3\sqrt5 \approx 6{,}71$ và $\sigma_2 = \sqrt5 \approx 2{,}24$.
+Hai vector ảnh này cũng **vuông góc** nhau! Như vậy $A$ biến một cặp hướng vuông góc ở đầu vào thành một cặp hướng vuông góc ở đầu ra, đồng thời kéo dãn với hệ số $\sigma_1 = 3\sqrt5 \approx 6{,}71$ và $\sigma_2 = \sqrt5 \approx 2{,}24$.
 
 Đọc $Ax = U(\Sigma(V^Tx))$ từ phải sang trái cho thấy hình học của mọi biến đổi tuyến tính:
 
@@ -61,14 +61,14 @@ $$
 A = U\Sigma V^T,
 $$
 
-với $U$ ($m \times m$) và $V$ ($n \times n$) trực giao, $\Sigma$ ($m \times n$) có các phần tử $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_r > 0$ ở vị trí $(i, i)$, còn lại bằng $0$. Các $\sigma_i$ là **giá trị kỳ dị**, các cột $v_i$ của $V$ và $u_i$ của $U$ là **vectơ kỳ dị phải** và **trái**, thoả
+với $U$ ($m \times m$) và $V$ ($n \times n$) trực giao, $\Sigma$ ($m \times n$) có các phần tử $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_r > 0$ ở vị trí $(i, i)$, còn lại bằng $0$. Các $\sigma_i$ là **giá trị kỳ dị**, các cột $v_i$ của $V$ và $u_i$ của $U$ là **vector kỳ dị phải** và **trái**, thoả
 
 $$
 Av_i = \sigma_iu_i \quad (i \le r), \qquad Av_i = 0 \quad (i > r).
 $$
 </div>
 
-Chứng minh (và cách tính) ở Bài 11-02: $v_i$ là vectơ riêng của ma trận đối xứng $A^TA$, $\sigma_i^2$ là trị riêng của nó.
+Chứng minh (và cách tính) ở Bài 11-02: $v_i$ là vector riêng của ma trận đối xứng $A^TA$, $\sigma_i^2$ là trị riêng của nó.
 
 Viết theo cột–hàng, SVD là tổng các ma trận hạng $1$:
 
@@ -142,13 +142,13 @@ Ta có thể viết trực tiếp $Q = Q \cdot I_n \cdot I_n^T$. Vì $Q$ và $I_
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Chéo hoá chỉ áp dụng cho ma trận vuông có đủ $n$ vectơ riêng độc lập tuyến tính (và $P$ thường không trực giao), dùng cùng một cơ sở cho cả đầu vào và đầu ra. SVD tồn tại cho **mọi** ma trận thực $m \times n$, luôn dùng **hai** cơ sở trực chuẩn ($V$ ở miền nguồn và $U$ ở miền đích), và luôn phân tích được biến đổi thành quay–co giãn–quay.
+Chéo hoá chỉ áp dụng cho ma trận vuông có đủ $n$ vector riêng độc lập tuyến tính (và $P$ thường không trực giao), dùng cùng một cơ sở cho cả đầu vào và đầu ra. SVD tồn tại cho **mọi** ma trận thực $m \times n$, luôn dùng **hai** cơ sở trực chuẩn ($V$ ở miền nguồn và $U$ ở miền đích), và luôn phân tích được biến đổi thành quay–co giãn–quay.
 
 </details>
 
 ### Bậc 5: Khám phá mở rộng
 
-5. Khi nhân một ma trận $A$ bất kỳ với một hệ số vô hướng $c \ne 0$, các giá trị kỳ dị và các vectơ kỳ dị trái, phải thay đổi như thế nào (đặc biệt xét khi $c < 0$)? Giải thích ý nghĩa hình học đối với elip ảnh.
+5. Khi nhân một ma trận $A$ bất kỳ với một hệ số vô hướng $c \ne 0$, các giá trị kỳ dị và các vector kỳ dị trái, phải thay đổi như thế nào (đặc biệt xét khi $c < 0$)? Giải thích ý nghĩa hình học đối với elip ảnh.
 
 ---
 
@@ -195,7 +195,7 @@ $\det A = \det U\det\Sigma\det V^T$, với $\det U, \det V = \pm1$ (ma trận tr
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Ta có $Ae_2 = 4e_1$ và $Ae_1 = -3e_2$. Do đó $\sigma_1 = 4$, $\sigma_2 = 3$, các vectơ kỳ dị phải $v_1 = e_2 = (0, 1)$, $v_2 = e_1 = (1, 0)$ và các vectơ kỳ dị trái $u_1 = e_1 = (1, 0)$, $u_2 = -e_2 = (0, -1)$. Vậy
+Ta có $Ae_2 = 4e_1$ và $Ae_1 = -3e_2$. Do đó $\sigma_1 = 4$, $\sigma_2 = 3$, các vector kỳ dị phải $v_1 = e_2 = (0, 1)$, $v_2 = e_1 = (1, 0)$ và các vector kỳ dị trái $u_1 = e_1 = (1, 0)$, $u_2 = -e_2 = (0, -1)$. Vậy
 $$U = \begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}, \quad \Sigma = \begin{bmatrix} 4 & 0 \\ 0 & 3 \end{bmatrix}, \quad V = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}.$$
 
 </details>

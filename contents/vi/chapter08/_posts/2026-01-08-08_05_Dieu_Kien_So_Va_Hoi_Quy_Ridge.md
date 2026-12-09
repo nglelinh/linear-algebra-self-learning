@@ -34,7 +34,7 @@ có hai cột gần bằng nhau. Với $b = (2;\ 2{,}001;\ 1{,}999)^T$, nghiệm
 
 ## 2. Trực giác và Khám phá
 
-Khi các cột của $A$ gần phụ thuộc tuyến tính, tồn tại một vectơ đơn vị $z$ ($\lVert z \rVert = 1$) sao cho $\lVert Az \rVert$ rất nhỏ. Ở ví dụ mở đầu, $z \approx \tfrac{1}{\sqrt{2}}(1, -1)^T$ và $Az = \tfrac{1}{\sqrt{2}}(0;\ -0{,}001;\ 0{,}001)^T$. Cộng thêm $tz$ vào nghiệm gần như không làm thay đổi $Ax$, nên dữ liệu hầu như không "phân biệt" được $\hat{x}$ với $\hat{x} + tz$. Chỉ một nhiễu nhỏ trong $b$ theo hướng $Az$ cũng đủ đẩy nghiệm đi rất xa theo hướng $z$. Về mặt đại số, $A^T A = \begin{bmatrix} 3 & 3 \\ 3 & 3{,}000002 \end{bmatrix}$ có định thức chỉ $6 \times 10^{-6}$; số điều kiện $\kappa(A) \approx 2{,}4 \times 10^3$, nên nhiễu tương đối $10^{-3}$ trong $b$ khuếch đại thành sai số tương đối cỡ $1$ trong $\hat{x}$.
+Khi các cột của $A$ gần phụ thuộc tuyến tính, tồn tại một vector đơn vị $z$ ($\lVert z \rVert = 1$) sao cho $\lVert Az \rVert$ rất nhỏ. Ở ví dụ mở đầu, $z \approx \tfrac{1}{\sqrt{2}}(1, -1)^T$ và $Az = \tfrac{1}{\sqrt{2}}(0;\ -0{,}001;\ 0{,}001)^T$. Cộng thêm $tz$ vào nghiệm gần như không làm thay đổi $Ax$, nên dữ liệu hầu như không "phân biệt" được $\hat{x}$ với $\hat{x} + tz$. Chỉ một nhiễu nhỏ trong $b$ theo hướng $Az$ cũng đủ đẩy nghiệm đi rất xa theo hướng $z$. Về mặt đại số, $A^T A = \begin{bmatrix} 3 & 3 \\ 3 & 3{,}000002 \end{bmatrix}$ có định thức chỉ $6 \times 10^{-6}$; số điều kiện $\kappa(A) \approx 2{,}4 \times 10^3$, nên nhiễu tương đối $10^{-3}$ trong $b$ khuếch đại thành sai số tương đối cỡ $1$ trong $\hat{x}$.
 
 Để chữa bệnh này, **hồi quy ridge** thêm một số hạng phạt $\lambda \lVert x \rVert^2$ ($\lambda > 0$) vào hàm mục tiêu: trong số các nghiệm khớp dữ liệu gần như nhau, ta ưu tiên nghiệm có chuẩn $\lVert x \rVert$ nhỏ. Nhờ vậy, thành phần không đáng tin theo hướng $z$ bị co mạnh về $0$, còn các hướng được dữ liệu xác định rõ gần như được giữ nguyên.
 
@@ -49,7 +49,7 @@ Khi chọn $\lambda$:
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Hồi quy ridge).** Với tham số chính quy hoá $\lambda > 0$, *nghiệm ridge* của $Ax \approx b$ là vectơ $x_\lambda \in \mathbb{R}^n$ cực tiểu hoá
+**Định nghĩa 1 (Hồi quy ridge).** Với tham số chính quy hoá $\lambda > 0$, *nghiệm ridge* của $Ax \approx b$ là vector $x_\lambda \in \mathbb{R}^n$ cực tiểu hoá
 
 $$
 \lVert Ax - b \rVert^2 + \lambda \lVert x \rVert^2.
@@ -133,7 +133,7 @@ $A^T A + \lambda I = \begin{bmatrix} 1 + 1 & 0 \\ 0 & 4 + 1 \end{bmatrix} = \beg
 
 </details>
 
-**Tầng 3 (Vận dụng).** Hai cảm biến đo gần giống nhau cho ma trận $A = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ và $b = (4, 6)^T$. Giải hệ ridge với $\lambda = 2$, và cho biết khi $\lambda \to 0^+$, nghiệm $x_\lambda$ hội tụ về vectơ nào trong tập vô số nghiệm bình phương tối thiểu?
+**Tầng 3 (Vận dụng).** Hai cảm biến đo gần giống nhau cho ma trận $A = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ và $b = (4, 6)^T$. Giải hệ ridge với $\lambda = 2$, và cho biết khi $\lambda \to 0^+$, nghiệm $x_\lambda$ hội tụ về vector nào trong tập vô số nghiệm bình phương tối thiểu?
 
 <details markdown="1">
 <summary>Đáp án</summary>

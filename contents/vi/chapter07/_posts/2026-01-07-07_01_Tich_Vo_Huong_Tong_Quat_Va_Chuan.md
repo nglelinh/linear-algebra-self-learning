@@ -29,9 +29,9 @@ Một cửa hàng đo hai đại lượng cho mỗi sản phẩm: giá (triệu 
 
 ## 2. Trực giác và Khám phá
 
-Tích vô hướng thông thường $u \cdot v = u_1 v_1 + \dots + u_n v_n$ trong $\mathbb{R}^n$ là nguồn gốc của mọi khái niệm độ dài ($\lVert v \rVert = \sqrt{v \cdot v}$), khoảng cách ($\lVert u - v \rVert$) và góc vuông ($u \cdot v = 0$). Để tổng quát hóa lên bất kỳ không gian vectơ thực $V$ nào, ta không giữ công thức tọa độ cứng nhắc mà giữ lại **ba tính chất đại số cốt lõi** của $u \cdot v$: đối xứng, tuyến tính và xác định dương.
+Tích vô hướng thông thường $u \cdot v = u_1 v_1 + \dots + u_n v_n$ trong $\mathbb{R}^n$ là nguồn gốc của mọi khái niệm độ dài ($\lVert v \rVert = \sqrt{v \cdot v}$), khoảng cách ($\lVert u - v \rVert$) và góc vuông ($u \cdot v = 0$). Để tổng quát hóa lên bất kỳ không gian vector thực $V$ nào, ta không giữ công thức tọa độ cứng nhắc mà giữ lại **ba tính chất đại số cốt lõi** của $u \cdot v$: đối xứng, tuyến tính và xác định dương.
 
-Khi thay tích vô hướng Euclid bằng một tích vô hướng có trọng số hoặc một ma trận $M$ đối xứng xác định dương ($\langle u, v \rangle = u^T M v$), hình tròn đơn vị $\lVert v \rVert = 1$ biến thành hình elip, và hai vectơ vốn vuông góc theo nghĩa Euclid có thể không còn vuông góc nữa—thay vào đó, ta có một "hình học" mới phù hợp với bài toán dữ liệu đang xét. Tương tự, trên không gian hàm liên tục $C[a, b]$, thay tổng hữu hạn bằng tích phân $\int_a^b f(x)g(x)\,dx$ cho phép ta nói đến "độ dài" và "khoảng cách trung bình bình phương" giữa hai hàm số.
+Khi thay tích vô hướng Euclid bằng một tích vô hướng có trọng số hoặc một ma trận $M$ đối xứng xác định dương ($\langle u, v \rangle = u^T M v$), hình tròn đơn vị $\lVert v \rVert = 1$ biến thành hình elip, và hai vector vốn vuông góc theo nghĩa Euclid có thể không còn vuông góc nữa—thay vào đó, ta có một "hình học" mới phù hợp với bài toán dữ liệu đang xét. Tương tự, trên không gian hàm liên tục $C[a, b]$, thay tổng hữu hạn bằng tích phân $\int_a^b f(x)g(x)\,dx$ cho phép ta nói đến "độ dài" và "khoảng cách trung bình bình phương" giữa hai hàm số.
 
 ### Minh hoạ tương tác
 
@@ -40,7 +40,7 @@ Khi thay tích vô hướng Euclid bằng một tích vô hướng có trọng s
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Tích vô hướng).** Cho $V$ là không gian vectơ thực. Một *tích vô hướng* trên $V$ là một quy tắc gán cho mỗi cặp $u, v \in V$ một số thực $\langle u, v \rangle$ sao cho với mọi $u, v, w \in V$ và $c \in \mathbb{R}$:
+**Định nghĩa 1 (Tích vô hướng).** Cho $V$ là không gian vector thực. Một *tích vô hướng* trên $V$ là một quy tắc gán cho mỗi cặp $u, v \in V$ một số thực $\langle u, v \rangle$ sao cho với mọi $u, v, w \in V$ và $c \in \mathbb{R}$:
 
 1. *đối xứng*: $\langle u, v \rangle = \langle v, u \rangle$;
 2. *tuyến tính theo biến thứ nhất*: $\langle u + w, v \rangle = \langle u, v \rangle + \langle w, v \rangle$ và $\langle cu, v \rangle = c\langle u, v \rangle$;
@@ -52,7 +52,7 @@ Không gian $V$ cùng một tích vô hướng là một *không gian tích vô 
 Từ đối xứng và tuyến tính theo biến thứ nhất suy ra tuyến tính theo cả biến thứ hai: $\langle u, v + w \rangle = \langle u, v \rangle + \langle u, w \rangle$ và $\langle u, cv \rangle = c\langle u, v \rangle$. Tích vô hướng thông thường $u \cdot v = u_1 v_1 + \dots + u_n v_n$ trên $\mathbb{R}^n$ (Chương 01) thoả cả ba tiên đề.
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 2 (Chuẩn và khoảng cách).** Trong không gian tích vô hướng, *chuẩn* (độ dài) của $v$ là $\lVert v \rVert = \sqrt{\langle v, v \rangle}$, và *khoảng cách* giữa $u$ và $v$ là $d(u, v) = \lVert u - v \rVert$. Vectơ có chuẩn $1$ gọi là *vectơ đơn vị*.
+**Định nghĩa 2 (Chuẩn và khoảng cách).** Trong không gian tích vô hướng, *chuẩn* (độ dài) của $v$ là $\lVert v \rVert = \sqrt{\langle v, v \rangle}$, và *khoảng cách* giữa $u$ và $v$ là $d(u, v) = \lVert u - v \rVert$. Vector có chuẩn $1$ gọi là *vector đơn vị*.
 </div>
 
 Chuẩn có các tính chất $\lVert cv \rVert = \lvert c \rvert\, \lVert v \rVert$ và $\lVert v \rVert = 0$ chỉ khi $v = 0$. Bất đẳng thức tam giác $\lVert u + v \rVert \le \lVert u \rVert + \lVert v \rVert$ cần bất đẳng thức Cauchy–Schwarz và được chứng minh ở Bài 07-02.
@@ -92,7 +92,7 @@ $$
 \langle u, v \rangle = 2u_1 v_1 + u_1 v_2 + u_2 v_1 + u_2 v_2 = u^T \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix} v.
 $$
 
-Ta có $\langle v, v \rangle = 2v_1^2 + 2v_1 v_2 + v_2^2 = v_1^2 + (v_1 + v_2)^2$, luôn $\ge 0$ và bằng $0$ chỉ khi $v_1 = 0$ và $v_1 + v_2 = 0$, tức $v = 0$. Vậy đây là tích vô hướng. Theo nó, $\lVert e_1 \rVert = \sqrt{2}$, $\lVert e_2 \rVert = 1$ và $\langle e_1, e_2 \rangle = 1 \ne 0$: hai vectơ chuẩn tắc không còn vuông góc.
+Ta có $\langle v, v \rangle = 2v_1^2 + 2v_1 v_2 + v_2^2 = v_1^2 + (v_1 + v_2)^2$, luôn $\ge 0$ và bằng $0$ chỉ khi $v_1 = 0$ và $v_1 + v_2 = 0$, tức $v = 0$. Vậy đây là tích vô hướng. Theo nó, $\lVert e_1 \rVert = \sqrt{2}$, $\lVert e_2 \rVert = 1$ và $\langle e_1, e_2 \rangle = 1 \ne 0$: hai vector chuẩn tắc không còn vuông góc.
 </div>
 
 <div class="textbook-example" markdown="1">
@@ -168,7 +168,7 @@ $\langle x - c, 1 \rangle = \int_0^1 (x - c)\,dx = \tfrac{1}{2} - c = 0 \implies
 <details>
 <summary>Đáp án</summary>
 
-$\langle (1,1), (1,1) \rangle = 2 + 1 + 1 + 1 = 5$, nên $\lVert (1, 1) \rVert = \sqrt{5}$. $\langle (1,0), (1,-2) \rangle = 2 \cdot 1 \cdot 1 + 1 \cdot (-2) + 0 + 0 = 0$: hai vectơ này vuông góc theo tích vô hướng mới.
+$\langle (1,1), (1,1) \rangle = 2 + 1 + 1 + 1 = 5$, nên $\lVert (1, 1) \rVert = \sqrt{5}$. $\langle (1,0), (1,-2) \rangle = 2 \cdot 1 \cdot 1 + 1 \cdot (-2) + 0 + 0 = 0$: hai vector này vuông góc theo tích vô hướng mới.
 
 </details>
 
@@ -195,7 +195,7 @@ $\lVert x^2 \rVert^2 = \int_0^1 x^4\, dx = \tfrac{1}{5}$, nên $\lVert x^2 \rVer
 <details>
 <summary>Đáp án</summary>
 
-$\operatorname{tr}(A^T B) = \sum_{i,j} a_{ij} b_{ij}$, chính là tích vô hướng thông thường khi xếp các phần tử thành một vectơ dài $mn$. Vì vậy ba tiên đề đúng, và $\langle A, A \rangle = \sum a_{ij}^2$. Chuẩn này gọi là chuẩn Frobenius.
+$\operatorname{tr}(A^T B) = \sum_{i,j} a_{ij} b_{ij}$, chính là tích vô hướng thông thường khi xếp các phần tử thành một vector dài $mn$. Vì vậy ba tiên đề đúng, và $\langle A, A \rangle = \sum a_{ij}^2$. Chuẩn này gọi là chuẩn Frobenius.
 
 </details>
 
@@ -213,7 +213,7 @@ Với $u = e_1$, $v = e_2$: $\lVert u + v \rVert_1^2 + \lVert u - v \rVert_1^2 =
 <details markdown="1">
 <summary>Đáp án</summary>
 
-$\langle (2, -1), (1, 3) \rangle = 3(2)(1) + 2(-1)(3) = 0$ (trực giao). $\lVert (2, -1) \rVert = \sqrt{3(4) + 2(1)} = \sqrt{14}$. Hiệu hai vectơ là $(1, -4)$, nên $d = \sqrt{3(1) + 2(16)} = \sqrt{35}$.
+$\langle (2, -1), (1, 3) \rangle = 3(2)(1) + 2(-1)(3) = 0$ (trực giao). $\lVert (2, -1) \rVert = \sqrt{3(4) + 2(1)} = \sqrt{14}$. Hiệu hai vector là $(1, -4)$, nên $d = \sqrt{3(1) + 2(16)} = \sqrt{35}$.
 
 </details>
 

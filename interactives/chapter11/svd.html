@@ -72,7 +72,7 @@
   const M2 = (M, d) => '[' + LA.f(M[0][0], d) + ' ' + LA.f(M[0][1], d) + '; ' + LA.f(M[1][0], d) + ' ' + LA.f(M[1][1], d) + ']';
   const notes = {
     geo: '<p>Kéo thanh “bước” từ 0 đến 3 để xem A làm ba việc liên tiếp: <b>0→1</b> quay bởi Vᵀ (đưa v₁, v₂ về trục toạ độ), <b>1→2</b> co giãn theo hai trục với hệ số σ₁, σ₂ (Σ), <b>2→3</b> quay (hoặc phản xạ) bởi U. Mọi ma trận đều chỉ là quay, giãn, quay.</p>',
-    comp: '<p>Cách tính tay: lập AᵀA (đối xứng), tìm trị riêng λ₁ ≥ λ₂ ≥ 0 và vectơ riêng trực chuẩn v₁, v₂. Khi đó σᵢ = √λᵢ và uᵢ = Avᵢ / σᵢ. Trên hình: v₁, v₂ vuông góc và ảnh của chúng σ₁u₁, σ₂u₂ là hai bán trục của elip, cũng vuông góc.</p>',
+    comp: '<p>Cách tính tay: lập AᵀA (đối xứng), tìm trị riêng λ₁ ≥ λ₂ ≥ 0 và vector riêng trực chuẩn v₁, v₂. Khi đó σᵢ = √λᵢ và uᵢ = Avᵢ / σᵢ. Trên hình: v₁, v₂ vuông góc và ảnh của chúng σ₁u₁, σ₂u₂ là hai bán trục của elip, cũng vuông góc.</p>',
     low: '<p>A = σ₁u₁v₁ᵀ + σ₂u₂v₂ᵀ. Giữ lại số hạng đầu ta được A₁ có hạng 1: elip bị dẹt thành đoạn thẳng màu xanh. Định lý Eckart–Young: A₁ là ma trận hạng 1 gần A nhất, sai số ‖A − A₁‖₂ = σ₂.</p>',
     pinv: '<p>Kéo b. Giả nghịch đảo A⁺ = Σ vᵢuᵢᵀ / σᵢ (bỏ các σᵢ ≤ ε). x⁺ = A⁺b là nghiệm bình phương tối thiểu có độ dài nhỏ nhất; Ax⁺ là hình chiếu của b lên không gian cột. Thử ví dụ “Hạng 1”, hoặc tăng ε để thấy A⁺ bỏ bớt hướng có σ nhỏ.</p>'
   };

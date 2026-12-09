@@ -7,7 +7,7 @@ lang: vi
 categories:
 - chapter06
 lesson_type: required
-excerpt: "Cột thứ j của ma trận là ảnh của vectơ cơ sở thứ j: ma trận chính tắc trên ℝⁿ và ma trận theo cặp cơ sở bất kỳ."
+excerpt: "Cột thứ j của ma trận là ảnh của vector cơ sở thứ j: ma trận chính tắc trên ℝⁿ và ma trận theo cặp cơ sở bất kỳ."
 ---
 
 <div class="textbook-objectives" markdown="1">
@@ -16,28 +16,28 @@ excerpt: "Cột thứ j của ma trận là ảnh của vectơ cơ sở thứ j:
 
 - viết ma trận chính tắc của một ánh xạ tuyến tính $\mathbb{R}^n \to \mathbb{R}^m$ từ ảnh của $e_1, \dots, e_n$;
 - viết ma trận của ánh xạ tuyến tính theo một cặp cơ sở bất kỳ;
-- dùng ma trận để tính ảnh của một vectơ;
+- dùng ma trận để tính ảnh của một vector;
 - đọc hình học của phép biến đổi từ các cột của ma trận.
 
 </div>
 
 ## 1. Bài toán mở đầu
 
-Phép quay $60^\circ$ biến $e_1 = (1, 0)$ thành $(\cos 60^\circ, \sin 60^\circ) = (\tfrac12, \tfrac{\sqrt3}{2})$ và $e_2 = (0, 1)$ thành $(-\sin 60^\circ, \cos 60^\circ) = (-\tfrac{\sqrt3}{2}, \tfrac12)$. Một vectơ bất kỳ $(x, y) = x e_1 + y e_2$ đi tới $x T(e_1) + y T(e_2)$ (Bài 6.1). Viết dưới dạng ma trận:
+Phép quay $60^\circ$ biến $e_1 = (1, 0)$ thành $(\cos 60^\circ, \sin 60^\circ) = (\tfrac12, \tfrac{\sqrt3}{2})$ và $e_2 = (0, 1)$ thành $(-\sin 60^\circ, \cos 60^\circ) = (-\tfrac{\sqrt3}{2}, \tfrac12)$. Một vector bất kỳ $(x, y) = x e_1 + y e_2$ đi tới $x T(e_1) + y T(e_2)$ (Bài 6.1). Viết dưới dạng ma trận:
 
 $$
 T(x, y) = \begin{bmatrix} 1/2 & -\sqrt3/2 \\ \sqrt3/2 & 1/2 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} .
 $$
 
-Hai cột của ma trận chính là hai vectơ ảnh $T(e_1)$, $T(e_2)$. Biết hai mũi tên đó đi đâu là biết cả lưới đi đâu.
+Hai cột của ma trận chính là hai vector ảnh $T(e_1)$, $T(e_2)$. Biết hai mũi tên đó đi đâu là biết cả lưới đi đâu.
 
 **Câu hỏi:** Làm thế nào để biểu diễn mọi ánh xạ tuyến tính giữa hai không gian hữu hạn chiều bất kỳ—kể cả không gian đa thức hay ma trận—bằng một bảng số (ma trận) duy nhất, và đọc được ngay hình học của phép biến đổi từ các cột của bảng số đó?
 
 ## 2. Trực giác và Khám phá
 
-Mỗi vectơ $x \in \mathbb{R}^n$ là tổ hợp tuyến tính $x = x_1 e_1 + \dots + x_n e_n$, nên ảnh $T(x) = x_1 T(e_1) + \dots + x_n T(e_n)$ chính là tổ hợp tuyến tính của các vectơ ảnh $T(e_j)$ với đúng các hệ số $x_j$. Khi xếp $T(e_1), \dots, T(e_n)$ thành các cột của ma trận $A$, phép nhân ma trận $Ax$ tự động thực hiện đúng tổ hợp đó.
+Mỗi vector $x \in \mathbb{R}^n$ là tổ hợp tuyến tính $x = x_1 e_1 + \dots + x_n e_n$, nên ảnh $T(x) = x_1 T(e_1) + \dots + x_n T(e_n)$ chính là tổ hợp tuyến tính của các vector ảnh $T(e_j)$ với đúng các hệ số $x_j$. Khi xếp $T(e_1), \dots, T(e_n)$ thành các cột của ma trận $A$, phép nhân ma trận $Ax$ tự động thực hiện đúng tổ hợp đó.
 
-Với các không gian trừu tượng $V, W$ không có cơ sở chuẩn sẵn, ta chỉ cần chọn cơ sở $B$ của $V$ và $C$ của $W$ để quy mọi vectơ về toạ độ $[v]_B$ và $[T(v)]_C$: ma trận $[T]_{C \leftarrow B}$ biến cột toạ độ đầu vào thành cột toạ độ đầu ra. Hãy kéo thử hai vectơ cơ sở $e_1, e_2$ và xem video dưới đây để thấy các cột ma trận điều khiển toàn bộ lưới như thế nào:
+Với các không gian trừu tượng $V, W$ không có cơ sở chuẩn sẵn, ta chỉ cần chọn cơ sở $B$ của $V$ và $C$ của $W$ để quy mọi vector về toạ độ $[v]_B$ và $[T(v)]_C$: ma trận $[T]_{C \leftarrow B}$ biến cột toạ độ đầu vào thành cột toạ độ đầu ra. Hãy kéo thử hai vector cơ sở $e_1, e_2$ và xem video dưới đây để thấy các cột ma trận điều khiển toàn bộ lưới như thế nào:
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=map" title="Minh hoạ: ma trận của ánh xạ tuyến tính" description="Hai cột của ma trận là ảnh của e₁, e₂; chọn ma trận mẫu: co giãn, quay, trượt, đối xứng, chiếu." height="660px" %}
 
@@ -74,7 +74,7 @@ $$
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Nếu $[v]_B = (c_1, \dots, c_n)$ thì $T(v) = \sum c_j T(b_j)$, nên theo Định lý 1 Bài 5.6, $[T(v)]_C = \sum c_j [T(b_j)]_C$, chính là tích ma trận - vectơ ở vế phải.
+**Chứng minh.** Nếu $[v]_B = (c_1, \dots, c_n)$ thì $T(v) = \sum c_j T(b_j)$, nên theo Định lý 1 Bài 5.6, $[T(v)]_C = \sum c_j [T(b_j)]_C$, chính là tích ma trận - vector ở vế phải.
 </div>
 
 Sơ đồ: đi từ $v$ sang $T(v)$ trong không gian gốc tương ứng với đi từ $[v]_B$ sang $[T(v)]_C$ bằng phép nhân ma trận. Ma trận chuyển cơ sở của Bài 5.6 là trường hợp riêng: $P_{C \leftarrow B} = [\operatorname{id}]_{C \leftarrow B}$.
@@ -137,7 +137,7 @@ Một trò chơi 2D vẽ hàng nghìn đỉnh của nhân vật mỗi khung hìn
 <details markdown="1">
 <summary>Đáp án</summary>
 
-$e_1 = (1, 0) \mapsto (0, -2)$ và $e_2 = (0, 1) \mapsto (2, 0)$. Cả hai vectơ đều bị quay $-90^\circ$ (cùng chiều kim đồng hồ) và kéo dài gấp $2$ lần. $\det A = 4 > 0$, nên định hướng được giữ nguyên và diện tích tăng gấp $4$.
+$e_1 = (1, 0) \mapsto (0, -2)$ và $e_2 = (0, 1) \mapsto (2, 0)$. Cả hai vector đều bị quay $-90^\circ$ (cùng chiều kim đồng hồ) và kéo dài gấp $2$ lần. $\det A = 4 > 0$, nên định hướng được giữ nguyên và diện tích tăng gấp $4$.
 
 </details>
 
@@ -159,7 +159,7 @@ $J(1) = x$ (toạ độ $(0, 1, 0)^T$ theo $C$) và $J(x) = \tfrac12 x^2$ (toạ
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-*Đơn ánh:* nếu $[T]_{C \leftarrow B} = [S]_{C \leftarrow B}$ thì $[T(b_j)]_C = [S(b_j)]_C$ với mọi $j$, suy ra $T(b_j) = S(b_j)$, nên $T = S$ theo Định lý 2 Bài 6.1. *Toàn ánh:* với mọi ma trận $A \in M_{m \times n}$, đặt $w_j$ là vectơ trong $W$ có toạ độ $[w_j]_C$ bằng cột $j$ của $A$. Theo Định lý 2 Bài 6.1 tồn tại ánh xạ tuyến tính $T$ với $T(b_j) = w_j$, khi đó $[T]_{C \leftarrow B} = A$.
+*Đơn ánh:* nếu $[T]_{C \leftarrow B} = [S]_{C \leftarrow B}$ thì $[T(b_j)]_C = [S(b_j)]_C$ với mọi $j$, suy ra $T(b_j) = S(b_j)$, nên $T = S$ theo Định lý 2 Bài 6.1. *Toàn ánh:* với mọi ma trận $A \in M_{m \times n}$, đặt $w_j$ là vector trong $W$ có toạ độ $[w_j]_C$ bằng cột $j$ của $A$. Theo Định lý 2 Bài 6.1 tồn tại ánh xạ tuyến tính $T$ với $T(b_j) = w_j$, khi đó $[T]_{C \leftarrow B} = A$.
 
 </details>
 

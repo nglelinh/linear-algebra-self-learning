@@ -14,7 +14,7 @@ excerpt: "Dùng NumPy và SymPy để kiểm tra kết quả tính tay; phân bi
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- tạo vectơ, ma trận và thực hiện các phép toán cơ bản bằng NumPy và SymPy;
+- tạo vector, ma trận và thực hiện các phép toán cơ bản bằng NumPy và SymPy;
 - dùng SymPy để kiểm tra một kết quả tính tay (khử Gauss, nghịch đảo, định thức) bằng phân số chính xác;
 - giải thích vì sao `0.1 + 0.2 == 0.3` trả về `False` và cách so sánh số thực dấu phẩy động cho đúng.
 
@@ -148,7 +148,7 @@ Trong khoa học dữ liệu và tính toán khoa học, ta kết hợp cả hai
 
 **Bậc 1: Tính toán cơ bản.**
 
-1. Dùng NumPy tạo ma trận $A = \begin{bmatrix} 1 & 3 \\ 2 & 4 \end{bmatrix}$ và vectơ $b = \begin{bmatrix} 5 \\ 6 \end{bmatrix}$. Tính `A @ b`, `A * b`, và giải $Ax = b$ bằng `np.linalg.solve(A, b)`.
+1. Dùng NumPy tạo ma trận $A = \begin{bmatrix} 1 & 3 \\ 2 & 4 \end{bmatrix}$ và vector $b = \begin{bmatrix} 5 \\ 6 \end{bmatrix}$. Tính `A @ b`, `A * b`, và giải $Ax = b$ bằng `np.linalg.solve(A, b)`.
 2. Dùng SymPy tính định thức, ma trận nghịch đảo và dạng bậc thang rút gọn `rref()` của $A = \begin{bmatrix} 1 & 2 \\ 3 & 5 \end{bmatrix}$.
 
 <details markdown="1">

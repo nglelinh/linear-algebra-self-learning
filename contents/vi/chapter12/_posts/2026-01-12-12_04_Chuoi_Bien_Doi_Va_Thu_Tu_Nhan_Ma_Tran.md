@@ -7,7 +7,7 @@ lang: vi
 categories:
 - chapter12
 lesson_type: required
-excerpt: "Ghép ma trận mô hình, nhìn và chiếu thành P·V·M theo đúng thứ tự; ma trận nhìn là nghịch đảo tư thế camera; quy ước vectơ cột và vectơ hàng; biến đổi pháp tuyến."
+excerpt: "Ghép ma trận mô hình, nhìn và chiếu thành P·V·M theo đúng thứ tự; ma trận nhìn là nghịch đảo tư thế camera; quy ước vector cột và vector hàng; biến đổi pháp tuyến."
 ---
 
 <div class="textbook-objectives" markdown="1">
@@ -16,7 +16,7 @@ excerpt: "Ghép ma trận mô hình, nhìn và chiếu thành P·V·M theo đún
 
 - sắp đúng thứ tự $M = TRS$ cho ma trận mô hình và chuỗi $PVM$ từ toạ độ vật tới màn hình;
 - dựng ma trận nhìn $V$ là nghịch đảo của tư thế camera, dùng $(AB)^{-1} = B^{-1}A^{-1}$;
-- chuyển giữa quy ước vectơ cột và vectơ hàng, và biến đổi pháp tuyến bằng $(M^{-1})^T$.
+- chuyển giữa quy ước vector cột và vector hàng, và biến đổi pháp tuyến bằng $(M^{-1})^T$.
 
 </div>
 
@@ -24,20 +24,20 @@ excerpt: "Ghép ma trận mô hình, nhìn và chiếu thành P·V·M theo đún
 
 Một lập trình viên muốn phóng to một chiếc ghế gấp đôi, xoay nó $90^\circ$ quanh trục đứng, rồi đặt nó tại vị trí $(3, 0, 0)$ trong phòng. Viết `M = S * R * T` thì chiếc ghế bay lơ lửng ở chỗ lạ và to gấp đôi khoảng cách mong muốn. Lỗi không nằm ở từng ma trận riêng lẻ mà ở **thứ tự nhân**. Đây là lỗi phổ biến nhất trong lập trình đồ họa.
 
-**Câu hỏi:** Phải sắp xếp thứ tự nhân các ma trận mô hình, ma trận nhìn và ma trận chiếu như thế nào từ vật thể tới màn hình, và tại sao vectơ pháp tuyến lại biến đổi khác với vị trí của điểm?
+**Câu hỏi:** Phải sắp xếp thứ tự nhân các ma trận mô hình, ma trận nhìn và ma trận chiếu như thế nào từ vật thể tới màn hình, và tại sao vector pháp tuyến lại biến đổi khác với vị trí của điểm?
 
 ## 2. Trực giác và Khám phá
 
-Với quy ước **vectơ cột** ($p' = Mp$), vectơ đứng ở ngoài cùng bên phải nên ma trận nằm sát nó nhất sẽ tác động đầu tiên. Để đặt một vật vào thế giới, ta luôn **co giãn** ($S$) quanh tâm của chính vật đó trước, rồi **quay** ($R$) nó tại chỗ, và cuối cùng mới **dời** ($T$) tới vị trí mong muốn trong phòng — tức $M = T R S$. Nếu dời trước rồi mới phóng to, khoảng cách tới gốc cũng bị nhân đôi theo!
+Với quy ước **vector cột** ($p' = Mp$), vector đứng ở ngoài cùng bên phải nên ma trận nằm sát nó nhất sẽ tác động đầu tiên. Để đặt một vật vào thế giới, ta luôn **co giãn** ($S$) quanh tâm của chính vật đó trước, rồi **quay** ($R$) nó tại chỗ, và cuối cùng mới **dời** ($T$) tới vị trí mong muốn trong phòng — tức $M = T R S$. Nếu dời trước rồi mới phóng to, khoảng cách tới gốc cũng bị nhân đôi theo!
 
-Tương tự, khi đặt camera vào cảnh tại tư thế $C = T(c) R_c$, ta không thể để camera di chuyển mà muốn "kéo cả thế giới" về sao cho camera nằm tại gốc toạ độ và nhìn đúng trục quy ước. Phép kéo đó chính là phép **hoàn tác** $V = C^{-1}$. Còn đối với vectơ pháp tuyến của bề mặt (dùng để tính ánh sáng), nếu vật bị kéo dãn theo một trục, pháp tuyến không thể kéo dãn cùng chiều với tiếp tuyến mà phải biến đổi ngược lại để giữ nguyên góc vuông.
+Tương tự, khi đặt camera vào cảnh tại tư thế $C = T(c) R_c$, ta không thể để camera di chuyển mà muốn "kéo cả thế giới" về sao cho camera nằm tại gốc toạ độ và nhìn đúng trục quy ước. Phép kéo đó chính là phép **hoàn tác** $V = C^{-1}$. Còn đối với vector pháp tuyến của bề mặt (dùng để tính ánh sáng), nếu vật bị kéo dãn theo một trục, pháp tuyến không thể kéo dãn cùng chiều với tiếp tuyến mà phải biến đổi ngược lại để giữ nguyên góc vuông.
 
 {% include interactive-frame.html path="interactives/chapter12/dong_nhat_2d.html?mode=order" title="Minh hoạ: T·R khác R·T" description="Cùng một phép quay và tịnh tiến, đổi thứ tự nhân cho ra hai kết quả khác nhau." height="640px" %}
 
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Ma trận mô hình và chuỗi $PVM$).** Với quy ước **vectơ cột** ($p' = Mp$), ma trận mô hình chuẩn là
+**Định nghĩa 1 (Ma trận mô hình và chuỗi $PVM$).** Với quy ước **vector cột** ($p' = Mp$), ma trận mô hình chuẩn là
 
 $$
 M = T\,R\,S,
@@ -65,7 +65,7 @@ $$
 
 Thứ tự đảo lại theo quy tắc $(AB)^{-1} = B^{-1}A^{-1}$ (Bài 03-04): trước hết dời thế giới để đưa camera về gốc, rồi quay ngược lại.
 
-**Quy ước vectơ hàng.** Một số thư viện viết điểm là **vectơ hàng** và nhân bên phải: $p'^T = p^TM^T$. Chuyển vị hai vế của $p' = TRSp$ cho
+**Quy ước vector hàng.** Một số thư viện viết điểm là **vector hàng** và nhân bên phải: $p'^T = p^TM^T$. Chuyển vị hai vế của $p' = TRSp$ cho
 
 $$
 p'^T = p^T\,S^T\,R^T\,T^T.
@@ -74,7 +74,7 @@ $$
 Thứ tự đọc trở thành từ trái sang phải theo thứ tự thực hiện, và mọi ma trận bị chuyển vị. Hai quy ước cho cùng kết quả hình học; lỗi chỉ xảy ra khi trộn lẫn chúng.
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1 (Biến đổi pháp tuyến).** Nếu các vectơ tiếp tuyến biến đổi theo $A$ (khối $3 \times 3$ khả nghịch của $M$), thì vectơ pháp tuyến phải biến đổi theo $(A^{-1})^T$ để giữ tính vuông góc.
+**Định lý 1 (Biến đổi pháp tuyến).** Nếu các vector tiếp tuyến biến đổi theo $A$ (khối $3 \times 3$ khả nghịch của $M$), thì vector pháp tuyến phải biến đổi theo $(A^{-1})^T$ để giữ tính vuông góc.
 </div>
 
 <div class="textbook-proof" markdown="1">
@@ -131,12 +131,12 @@ Toàn bộ Chương 12 từ toạ độ thuần nhất, phép quay 3D, phép chi
 </details>
 
 ### Bậc 2: Hiểu khái niệm
-**Bài 2.1.** Vì sao ma trận $4 \times 4$ dùng để biến đổi pháp tuyến thường chỉ lấy khối $3 \times 3$ trên trái $((VM)_{3 \times 3}^{-1})^T$ nhân với vectơ hướng $n$ (có $w = 0$)?
+**Bài 2.1.** Vì sao ma trận $4 \times 4$ dùng để biến đổi pháp tuyến thường chỉ lấy khối $3 \times 3$ trên trái $((VM)_{3 \times 3}^{-1})^T$ nhân với vector hướng $n$ (có $w = 0$)?
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Pháp tuyến là một vectơ hướng ($w = 0$), chỉ quan tâm đến hướng vuông góc với bề mặt chứ không phụ thuộc vị trí tịnh tiến. Khối $3 \times 3$ trên trái chứa toàn bộ phần quay và co giãn, đủ để tính $(A^{-1})^T n$.
+Pháp tuyến là một vector hướng ($w = 0$), chỉ quan tâm đến hướng vuông góc với bề mặt chứ không phụ thuộc vị trí tịnh tiến. Khối $3 \times 3$ trên trái chứa toàn bộ phần quay và co giãn, đủ để tính $(A^{-1})^T n$.
 
 </details>
 
@@ -167,7 +167,7 @@ Với co giãn đều $A = c R$, $(A^{-1})^T = \frac{1}{c} R = \frac{1}{c^2} A$,
 
 ---
 
-**Luyện tập thêm.** Các bài tập dưới đây giúp củng cố thứ tự nhân $PVM$, ma trận nhìn, quy ước vectơ hàng/cột và biến đổi pháp tuyến.
+**Luyện tập thêm.** Các bài tập dưới đây giúp củng cố thứ tự nhân $PVM$, ma trận nhìn, quy ước vector hàng/cột và biến đổi pháp tuyến.
 
 **Bài tập 1.** Viết ma trận $3 \times 3$ (2D, toạ độ thuần nhất) của chuỗi: co giãn hệ số $3$, quay $90^\circ$, dời tới $(1, 2)$. Ảnh của $(1, 1)$ là gì?
 
@@ -187,7 +187,7 @@ $V = R_c^TT(-c) = R_y(180^\circ)T(0, 0, -5)$ (vì $R_y(180^\circ)^T = R_y(180^\c
 
 </details>
 
-**Bài tập 3.** Với quy ước vectơ hàng, viết lại $p' = PVMp$.
+**Bài tập 3.** Với quy ước vector hàng, viết lại $p' = PVMp$.
 
 <details>
 <summary>Đáp án</summary>
@@ -215,7 +215,7 @@ $n' = (A^{-1})^Tn = (0, \tfrac13, 1)$, $t' = At = (0, 3, -1)$, $n' \cdot t' = 1 
 6. Tính tích $T(0, 0, -5) R_y(\pi/2)$ tác động lên điểm $(1, 0, 0, 1)^T$.
 7. Trong phép chiếu phối cảnh đơn giản $(x, y, z) \mapsto (d\cdot x/z, d\cdot y/z)$, viết ma trận $4\times 4$ tương ứng trước khi chia cho tọa độ thứ tư $w$.
 8. Chứng minh ma trận $R_z(\alpha) R_z(\beta) = R_z(\alpha + \beta)$.
-9. Tại sao vectơ hướng (như vectơ pháp tuyến) dùng tọa độ thuần nhất $w = 0$ thay vì $w = 1$?
+9. Tại sao vector hướng (như vector pháp tuyến) dùng tọa độ thuần nhất $w = 0$ thay vì $w = 1$?
 10. Tìm ma trận nghịch đảo của phép tịnh tiến $T(a, b, c)$.
 
 <details markdown="1">
@@ -229,7 +229,7 @@ $n' = (A^{-1})^Tn = (0, \tfrac13, 1)$, $t' = At = (0, 3, -1)$, $n' \cdot t' = 1 
 6. $(0, 0, -6, 1)^T$.
 7. Hàng cuối là $(0, 0, 1/d, 0)$ (hoặc $d$ ở đường chéo và $w = z$).
 8. Dùng công thức cộng $\sin, \cos$.
-9. Để phép tịnh tiến không làm thay đổi vectơ hướng.
+9. Để phép tịnh tiến không làm thay đổi vector hướng.
 10. $T(-a, -b, -c)$.
 
 </details>
@@ -237,9 +237,9 @@ $n' = (A^{-1})^Tn = (0, \tfrac13, 1)$, $t' = At = (0, 3, -1)$, $n' \cdot t' = 1 
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">
-- Vectơ cột: phép áp dụng trước đứng bên phải; ma trận mô hình $M = TRS$.
+- Vector cột: phép áp dụng trước đứng bên phải; ma trận mô hình $M = TRS$.
 - Chuỗi tới màn hình: $p \sim PVMp_{\text{vật}}$.
 - Ma trận nhìn $V = (T(c)R_c)^{-1} = R_c^TT(-c)$.
-- Vectơ hàng: $p'^T = p^TM^TV^TP^T$, mọi ma trận chuyển vị.
+- Vector hàng: $p'^T = p^TM^TV^TP^T$, mọi ma trận chuyển vị.
 - Pháp tuyến biến đổi theo $(A^{-1})^T$.
 </div>

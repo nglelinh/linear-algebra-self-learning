@@ -17,30 +17,30 @@ excerpt: "Ánh xạ bảo toàn phép cộng và phép nhân số; ví dụ tuy�
 - phát biểu định nghĩa ánh xạ tuyến tính và kiểm tra một ánh xạ có tuyến tính không;
 - đưa ví dụ ánh xạ tuyến tính trên $\mathbb{R}^n$, đa thức, ma trận và các ví dụ phi tuyến;
 - dùng tính chất $T(0) = 0$ để loại nhanh ánh xạ không tuyến tính;
-- tính $T(v)$ từ ảnh của các vectơ cơ sở.
+- tính $T(v)$ từ ảnh của các vector cơ sở.
 
 </div>
 
 ## 1. Bài toán mở đầu
 
-Phép quay mặt phẳng $90^\circ$ quanh gốc biến $(x, y)$ thành $(-y, x)$. Quay tổng hai vectơ cũng như quay từng vectơ rồi cộng: hình bình hành tạo bởi $u, v$ quay nguyên khối, nên đường chéo $u + v$ quay theo. Kéo dài một vectơ gấp đôi rồi quay cũng như quay rồi kéo dài. Lưới toạ độ sau khi quay vẫn là lưới: các đường thẳng song song và cách đều vẫn song song và cách đều.
+Phép quay mặt phẳng $90^\circ$ quanh gốc biến $(x, y)$ thành $(-y, x)$. Quay tổng hai vector cũng như quay từng vector rồi cộng: hình bình hành tạo bởi $u, v$ quay nguyên khối, nên đường chéo $u + v$ quay theo. Kéo dài một vector gấp đôi rồi quay cũng như quay rồi kéo dài. Lưới toạ độ sau khi quay vẫn là lưới: các đường thẳng song song và cách đều vẫn song song và cách đều.
 
 Ngược lại, phép $f(x, y) = (x^2, y)$ bẻ cong lưới: đường thẳng đứng $x = 1$ và $x = 2$ đi tới $x = 1$ và $x = 4$, không còn cách đều.
 
-**Câu hỏi:** Điều kiện đại số nào nắm bắt chính xác tính chất "giữ lưới thẳng, song song và cách đều" này, để ta có thể phân biệt ngay một ánh xạ tuyến tính với một ánh xạ phi tuyến và xác định toàn bộ ánh xạ chỉ từ vài vectơ mẫu?
+**Câu hỏi:** Điều kiện đại số nào nắm bắt chính xác tính chất "giữ lưới thẳng, song song và cách đều" này, để ta có thể phân biệt ngay một ánh xạ tuyến tính với một ánh xạ phi tuyến và xác định toàn bộ ánh xạ chỉ từ vài vector mẫu?
 
 ## 2. Trực giác và Khám phá
 
-Để một phép biến đổi $T$ giữ nguyên cấu trúc lưới của không gian vectơ, nó phải tôn trọng hai phép toán tạo nên lưới: phép cộng (quy tắc hình bình hành) và phép nhân vô hướng (kéo giãn theo tỉ lệ). Khi $T(u + v) = T(u) + T(v)$ và $T(cv) = c\,T(v)$, mọi đường thẳng đi qua gốc được biến thành đường thẳng (hoặc co về gốc), mọi hình bình hành biến thành hình bình hành, và các vạch chia cách đều trên trục vẫn cách đều nhau sau phép biến đổi.
+Để một phép biến đổi $T$ giữ nguyên cấu trúc lưới của không gian vector, nó phải tôn trọng hai phép toán tạo nên lưới: phép cộng (quy tắc hình bình hành) và phép nhân vô hướng (kéo giãn theo tỷ lệ). Khi $T(u + v) = T(u) + T(v)$ và $T(cv) = c\,T(v)$, mọi đường thẳng đi qua gốc được biến thành đường thẳng (hoặc co về gốc), mọi hình bình hành biến thành hình bình hành, và các vạch chia cách đều trên trục vẫn cách đều nhau sau phép biến đổi.
 
-Ngược lại, nếu $T$ làm dịch chuyển gốc toạ độ ($T(0) \ne 0$) hoặc làm cong tỉ lệ (như $x \mapsto x^2$), quy tắc hình bình hành hoặc tính đồng nhất sẽ bị phá vỡ ngay. Hãy thử nghiệm trực tiếp trên lưới toạ độ dưới đây:
+Ngược lại, nếu $T$ làm dịch chuyển gốc toạ độ ($T(0) \ne 0$) hoặc làm cong tỷ lệ (như $x \mapsto x^2$), quy tắc hình bình hành hoặc tính đồng nhất sẽ bị phá vỡ ngay. Hãy thử nghiệm trực tiếp trên lưới toạ độ dưới đây:
 
 {% include interactive-frame.html path="interactives/chapter06/tuyen_tinh_hay_khong.html" title="Minh hoạ: ánh xạ tuyến tính và phi tuyến" description="Chọn T, kéo u, v để kiểm tra T(u + v) = T(u) + T(v); xem ma trận Jacobi của ánh xạ phi tuyến." height="660px" %}
 
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Ánh xạ tuyến tính).** Cho $V, W$ là các không gian vectơ. Ánh xạ $T : V \to W$ gọi là *tuyến tính* nếu với mọi $u, v \in V$ và mọi $c \in \mathbb{R}$:
+**Định nghĩa 1 (Ánh xạ tuyến tính).** Cho $V, W$ là các không gian vector. Ánh xạ $T : V \to W$ gọi là *tuyến tính* nếu với mọi $u, v \in V$ và mọi $c \in \mathbb{R}$:
 
 1. $T(u + v) = T(u) + T(v)$;
 2. $T(cv) = c\,T(v)$.
@@ -59,13 +59,13 @@ Ngược lại, nếu $T(au + bv) = aT(u) + bT(v)$ với mọi $a, b, u, v$ thì
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** $T(0) = T(0 \cdot 0) = 0 \cdot T(0) = 0$ (Bài 5.1). $T(-v) = T((-1)v) = -T(v)$. Đẳng thức với $k$ vectơ chứng minh bằng quy nạp: $T(\sum_{i<k} c_i v_i + c_k v_k) = T(\sum_{i<k} c_i v_i) + c_k T(v_k)$. Chiều ngược lại: lấy $a = b = 1$ được điều kiện 1, lấy $b = 0$ được điều kiện 2.
+**Chứng minh.** $T(0) = T(0 \cdot 0) = 0 \cdot T(0) = 0$ (Bài 5.1). $T(-v) = T((-1)v) = -T(v)$. Đẳng thức với $k$ vector chứng minh bằng quy nạp: $T(\sum_{i<k} c_i v_i + c_k v_k) = T(\sum_{i<k} c_i v_i) + c_k T(v_k)$. Chiều ngược lại: lấy $a = b = 1$ được điều kiện 1, lấy $b = 0$ được điều kiện 2.
 </div>
 
 "Ánh xạ tuyến tính biến tổ hợp tuyến tính thành tổ hợp tuyến tính với cùng hệ số" là cách nhớ ngắn nhất.
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 2 (Xác định bởi ảnh của cơ sở).** Cho $\{b_1, \dots, b_n\}$ là cơ sở của $V$ và $w_1, \dots, w_n$ là các vectơ bất kỳ của $W$. Có đúng một ánh xạ tuyến tính $T : V \to W$ với $T(b_i) = w_i$ với mọi $i$.
+**Định lý 2 (Xác định bởi ảnh của cơ sở).** Cho $\{b_1, \dots, b_n\}$ là cơ sở của $V$ và $w_1, \dots, w_n$ là các vector bất kỳ của $W$. Có đúng một ánh xạ tuyến tính $T : V \to W$ với $T(b_i) = w_i$ với mọi $i$.
 </div>
 
 <div class="textbook-proof" markdown="1">
@@ -104,7 +104,7 @@ $$
 T(5, 1) = 3(2, 0, 1) + 2(0, 2, 1) = (6, 4, 5) .
 $$
 
-Chỉ hai vectơ ảnh đã quyết định toàn bộ $T$ trên cả mặt phẳng.
+Chỉ hai vector ảnh đã quyết định toàn bộ $T$ trên cả mặt phẳng.
 </div>
 
 ## 5. Ứng dụng
@@ -161,7 +161,7 @@ $0_V \in S \implies 0_W = T(0_V) \in T(S)$. Với mọi $w_1, w_2 \in T(S)$ và 
 
 **Bậc 5 — Thử thách & Mở rộng**
 
-6. Tập hợp tất cả các ánh xạ tuyến tính từ $\mathbb{R}^2$ vào $\mathbb{R}^3$, ký hiệu $\mathcal{L}(\mathbb{R}^2, \mathbb{R}^3)$, có lập thành một không gian vectơ với phép cộng từng điểm $(T + S)(v) = T(v) + S(v)$ và phép nhân vô hướng $(cT)(v) = c\,T(v)$ không? Nếu có, hãy dự đoán số chiều và tìm một cơ sở của nó.
+6. Tập hợp tất cả các ánh xạ tuyến tính từ $\mathbb{R}^2$ vào $\mathbb{R}^3$, ký hiệu $\mathcal{L}(\mathbb{R}^2, \mathbb{R}^3)$, có lập thành một không gian vector với phép cộng từng điểm $(T + S)(v) = T(v) + S(v)$ và phép nhân vô hướng $(cT)(v) = c\,T(v)$ không? Nếu có, hãy dự đoán số chiều và tìm một cơ sở của nó.
 
 **Luyện tập thêm.**
 
@@ -197,7 +197,7 @@ $(1, 0) = (1, 2) - 2(0, 1)$, nên $T(1, 0) = (1, -1)$. $T(x, y) = xT(1,0) + yT(0
 <details>
 <summary>Đáp án</summary>
 
-Không: phải có $T(2, 2) = 2T(1, 1) = (2, 0)$. Định lý 2 cần các vectơ $b_i$ là cơ sở.
+Không: phải có $T(2, 2) = 2T(1, 1) = (2, 0)$. Định lý 2 cần các vector $b_i$ là cơ sở.
 
 </details>
 
@@ -246,7 +246,7 @@ Theo tính tuyến tính, đầu ra là $3y_1 - 2y_2 = (6 + 2,\ 12 - 6,\ -6 - 10
 
 </details>
 
-**Bài tập 10 (vận dụng).** Cho $T : \mathbb{R}^n \to \mathbb{R}$ là một phiếm hàm tuyến tính. Chứng minh tồn tại duy nhất vectơ $a \in \mathbb{R}^n$ sao cho $T(x) = a \cdot x$ với mọi $x \in \mathbb{R}^n$.
+**Bài tập 10 (vận dụng).** Cho $T : \mathbb{R}^n \to \mathbb{R}$ là một phiếm hàm tuyến tính. Chứng minh tồn tại duy nhất vector $a \in \mathbb{R}^n$ sao cho $T(x) = a \cdot x$ với mọi $x \in \mathbb{R}^n$.
 
 <details markdown="1">
 <summary>Đáp án</summary>

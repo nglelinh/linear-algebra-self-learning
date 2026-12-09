@@ -16,7 +16,7 @@ excerpt: "Thêm toạ độ thứ ba bằng 1 để phép tịnh tiến trở th
 
 - giải thích vì sao phép tịnh tiến không phải ánh xạ tuyến tính trên $\mathbb{R}^2$;
 - viết phép tịnh tiến, quay, co giãn bằng ma trận $3 \times 3$ trong toạ độ thuần nhất;
-- hợp các phép biến đổi, chẳng hạn quay quanh một điểm bất kỳ, và phân biệt điểm ($w = 1$) với vectơ hướng ($w = 0$).
+- hợp các phép biến đổi, chẳng hạn quay quanh một điểm bất kỳ, và phân biệt điểm ($w = 1$) với vector hướng ($w = 0$).
 
 </div>
 
@@ -24,13 +24,13 @@ excerpt: "Thêm toạ độ thứ ba bằng 1 để phép tịnh tiến trở th
 
 Trong một trò chơi 2D, nhân vật cần được **quay** $90^\circ$ quanh tâm của nó rồi **dời** sang phải $3$ đơn vị. Phép quay là phép nhân ma trận $2 \times 2$ (Bài 06-02). Nhưng phép dời $x \mapsto x + t$ thì không: nó đưa $0$ tới $t \neq 0$, trong khi mọi ánh xạ tuyến tính đều giữ nguyên gốc toạ độ. Nếu muốn mọi phép biến đổi đều viết được thành phép nhân ma trận — để ghép nối, lưu trữ và chạy đồng nhất trên GPU — ta cần một biểu diễn mới.
 
-**Câu hỏi:** Làm thế nào biến phép tịnh tiến phi tuyến trong $\mathbb{R}^2$ thành một phép nhân ma trận, đồng thời vẫn phân biệt được vị trí của một điểm với hướng của một vectơ?
+**Câu hỏi:** Làm thế nào biến phép tịnh tiến phi tuyến trong $\mathbb{R}^2$ thành một phép nhân ma trận, đồng thời vẫn phân biệt được vị trí của một điểm với hướng của một vector?
 
 ## 2. Trực giác và Khám phá
 
 Ý tưởng cốt lõi là nhúng mặt phẳng $\mathbb{R}^2$ vào không gian ba chiều $\mathbb{R}^3$ ở độ cao $W = 1$. Khi đó, mỗi điểm $(x, y) \in \mathbb{R}^2$ ứng với điểm $(x, y, 1)$ trên mặt phẳng $W = 1$. Một phép **trượt** (shear) tuyến tính trong $\mathbb{R}^3$ giữ nguyên toạ độ $W = 1$ nhưng cộng thêm $t_x \cdot W$ vào $x$ và $t_y \cdot W$ vào $y$ — trên mặt phẳng $W = 1$, hiệu ứng đúng bằng phép tịnh tiến $(x, y) \mapsto (x + t_x, y + t_y)$!
 
-Ngược lại, một **vectơ hướng** (hiệu của hai điểm) nằm song song với mặt phẳng $W = 0$, nên thành phần thứ ba bằng $0$. Vì $0 \cdot t_x = 0$, phép trượt $3 \times 3$ tự động bỏ qua vectơ hướng: dời một mũi tên không làm thay đổi hướng hay độ dài của nó.
+Ngược lại, một **vector hướng** (hiệu của hai điểm) nằm song song với mặt phẳng $W = 0$, nên thành phần thứ ba bằng $0$. Vì $0 \cdot t_x = 0$, phép trượt $3 \times 3$ tự động bỏ qua vector hướng: dời một mũi tên không làm thay đổi hướng hay độ dài của nó.
 
 {% include interactive-frame.html path="interactives/chapter12/dong_nhat_2d.html?mode=one" title="Minh hoạ: tịnh tiến bằng ma trận 3 × 3" description="Kéo tịnh tiến, góc quay, tỉ lệ và xem ma trận thuần nhất M." height="640px" %}
 
@@ -41,10 +41,10 @@ Ngược lại, một **vectơ hướng** (hiệu của hai điểm) nằm song 
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Toạ độ thuần nhất).** Điểm $(x, y) \in \mathbb{R}^2$ có **toạ độ thuần nhất** chuẩn tắc là $(x, y, 1)$. Tổng quát hơn, bộ ba $(X, Y, W)$ với $W \neq 0$ biểu diễn điểm $(X/W, Y/W)$. Vectơ hướng (hiệu hai điểm) có toạ độ thuần nhất là $(x, y, 0)$.
+**Định nghĩa 1 (Toạ độ thuần nhất).** Điểm $(x, y) \in \mathbb{R}^2$ có **toạ độ thuần nhất** chuẩn tắc là $(x, y, 1)$. Tổng quát hơn, bộ ba $(X, Y, W)$ với $W \neq 0$ biểu diễn điểm $(X/W, Y/W)$. Vector hướng (hiệu hai điểm) có toạ độ thuần nhất là $(x, y, 0)$.
 </div>
 
-Với biểu diễn này, phép tịnh tiến theo vectơ $t = (t_x, t_y)$ trở thành phép nhân ma trận:
+Với biểu diễn này, phép tịnh tiến theo vector $t = (t_x, t_y)$ trở thành phép nhân ma trận:
 
 $$
 T(t) = \begin{bmatrix} 1 & 0 & t_x \\ 0 & 1 & t_y \\ 0 & 0 & 1 \end{bmatrix}, \qquad T(t)\begin{bmatrix} x \\ y \\ 1 \end{bmatrix} = \begin{bmatrix} x + t_x \\ y + t_y \\ 1 \end{bmatrix}.
@@ -65,14 +65,14 @@ $$
 </div>
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1 (Tính đóng và phân biệt điểm – vectơ).**
+**Định lý 1 (Tính đóng và phân biệt điểm – vector).**
 1. Tích của hai ma trận affine là một ma trận affine:
    $$\begin{bmatrix} M_1 & t_1 \\ 0^T & 1 \end{bmatrix}\begin{bmatrix} M_2 & t_2 \\ 0^T & 1 \end{bmatrix} = \begin{bmatrix} M_1M_2 & M_1t_2 + t_1 \\ 0^T & 1 \end{bmatrix}.$$
-2. Trên vectơ hướng $v = (x, y, 0)^T$, ma trận $A$ tác động như $Av = (Mx, 0)^T$ (không chịu ảnh hưởng của tịnh tiến $t$). Trên điểm $p = (x, y, 1)^T$, $Ap = (Mx + t, 1)^T$.
+2. Trên vector hướng $v = (x, y, 0)^T$, ma trận $A$ tác động như $Av = (Mx, 0)^T$ (không chịu ảnh hưởng của tịnh tiến $t$). Trên điểm $p = (x, y, 1)^T$, $Ap = (Mx + t, 1)^T$.
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Nhân khối trực tiếp cho hàng cuối của tích là $0^T M_2 + 1 \cdot 0^T = 0^T$ và phần tử góc dưới phải là $0^T t_2 + 1 \cdot 1 = 1$, còn khối trên trái là $M_1 M_2$ và cột phải trên là $M_1 t_2 + t_1$. Với vectơ hướng $v = (x, y, 0)^T$, cột cuối nhân với $0$ nên $t$ triệt tiêu hoàn toàn, chỉ còn $Mx$.
+**Chứng minh.** Nhân khối trực tiếp cho hàng cuối của tích là $0^T M_2 + 1 \cdot 0^T = 0^T$ và phần tử góc dưới phải là $0^T t_2 + 1 \cdot 1 = 1$, còn khối trên trái là $M_1 M_2$ và cột phải trên là $M_1 t_2 + t_1$. Với vector hướng $v = (x, y, 0)^T$, cột cuối nhân với $0$ nên $t$ triệt tiêu hoàn toàn, chỉ còn $Mx$.
 </div>
 
 Vì mọi phép biến đổi đều là ma trận, hợp các phép biến đổi chính là **nhân ma trận**, trong đó phép áp dụng **trước** đứng ở **bên phải**. Đây là lý do các thư viện đồ họa phân biệt `vec4(p, 1.0)` cho điểm và `vec4(d, 0.0)` cho hướng (pháp tuyến, vận tốc).
@@ -110,13 +110,13 @@ Khi chiếc xe di chuyển, lập trình viên chỉ cần cập nhật duy nh�
 ## 6. Bài tập và mở rộng
 
 ### Bậc 1: Tính toán cơ bản
-**Bài 1.1.** Viết ma trận thuần nhất $3 \times 3$ biểu diễn phép tịnh tiến theo $t = (-4, 5)$, rồi tính ảnh của điểm $p = (2, 1)$ và vectơ hướng $v = (2, 1, 0)^T$.
+**Bài 1.1.** Viết ma trận thuần nhất $3 \times 3$ biểu diễn phép tịnh tiến theo $t = (-4, 5)$, rồi tính ảnh của điểm $p = (2, 1)$ và vector hướng $v = (2, 1, 0)^T$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
 $$T(-4, 5) = \begin{bmatrix} 1 & 0 & -4 \\ 0 & 1 & 5 \\ 0 & 0 & 1 \end{bmatrix}.$$
-Ảnh của điểm $(2, 1, 1)^T$ là $(-2, 6, 1)^T$, tức điểm $(-2, 6)$. Ảnh của vectơ hướng $(2, 1, 0)^T$ vẫn là $(2, 1, 0)^T$.
+Ảnh của điểm $(2, 1, 1)^T$ là $(-2, 6, 1)^T$, tức điểm $(-2, 6)$. Ảnh của vector hướng $(2, 1, 0)^T$ vẫn là $(2, 1, 0)^T$.
 
 </details>
 
@@ -236,12 +236,12 @@ $S_k T(a, b) = \begin{bmatrix} 1 & k & a + kb \\ 0 & 1 & b \\ 0 & 0 & 1 \end{bma
 
 </details>
 
-**Bài tập 9.** Trong toạ độ thuần nhất, phân biệt tác động của ma trận afin $\begin{bmatrix} M & t \\ 0^T & 1 \end{bmatrix}$ lên một **điểm** $p = (x, y, 1)^T$ và một **vectơ hướng** $v = (dx, dy, 0)^T$. Chứng minh hiệu hai điểm $p_2 - p_1$ biến đổi như một vectơ hướng.
+**Bài tập 9.** Trong toạ độ thuần nhất, phân biệt tác động của ma trận afin $\begin{bmatrix} M & t \\ 0^T & 1 \end{bmatrix}$ lên một **điểm** $p = (x, y, 1)^T$ và một **vector hướng** $v = (dx, dy, 0)^T$. Chứng minh hiệu hai điểm $p_2 - p_1$ biến đổi như một vector hướng.
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Điểm $p$ biến thành $(Mx + t, 1)^T$ (có cộng $t$), còn vectơ hướng $v$ biến thành $(Mv, 0)^T$ (không bị tịnh tiến). Với hai điểm $p_1, p_2$, ta có $p_2 - p_1 = (x_2 - x_1, y_2 - y_1, 0)^T$ có thành phần thứ ba bằng $0$, và ảnh của hiệu bằng $(Mx_2 + t) - (Mx_1 + t) = M(x_2 - x_1)$: độc lập với $t$.
+Điểm $p$ biến thành $(Mx + t, 1)^T$ (có cộng $t$), còn vector hướng $v$ biến thành $(Mv, 0)^T$ (không bị tịnh tiến). Với hai điểm $p_1, p_2$, ta có $p_2 - p_1 = (x_2 - x_1, y_2 - y_1, 0)^T$ có thành phần thứ ba bằng $0$, và ảnh của hiệu bằng $(Mx_2 + t) - (Mx_1 + t) = M(x_2 - x_1)$: độc lập với $t$.
 
 </details>
 
@@ -259,7 +259,7 @@ Do đó $y - c = M(x - c)$, tức phép biến đổi chính là phép quay $90^
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">
-- Điểm $(x, y) \leftrightarrow (x, y, 1)$; vectơ hướng $\leftrightarrow (x, y, 0)$.
+- Điểm $(x, y) \leftrightarrow (x, y, 1)$; vector hướng $\leftrightarrow (x, y, 0)$.
 - Tịnh tiến $T(t) = \begin{bmatrix} I & t \\ 0^T & 1 \end{bmatrix}$ là phép trượt tuyến tính trong 3D; phép affine $x \mapsto Mx + t$ là $\begin{bmatrix} M & t \\ 0^T & 1 \end{bmatrix}$.
 - Hợp phép biến đổi là nhân ma trận, phép áp dụng trước đứng bên phải; quay quanh $c$ là $T(c)RT(-c)$.
 - Tịnh tiến và quay không giao hoán.

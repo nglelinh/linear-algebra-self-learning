@@ -7,17 +7,17 @@ lang: vi
 categories:
 - chapter02
 lesson_type: required
-excerpt: "Tập nghiệm của hệ thuần nhất là span của một số vectơ; nghiệm tổng quát của một hệ là một nghiệm riêng cộng nghiệm của hệ thuần nhất tương ứng."
+excerpt: "Tập nghiệm của hệ thuần nhất là span của một số vector; nghiệm tổng quát của một hệ là một nghiệm riêng cộng nghiệm của hệ thuần nhất tương ứng."
 ---
 
 <div class="textbook-objectives" markdown="1">
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- giải hệ thuần nhất $[A \mid 0]$ (mọi vế phải bằng 0) và biểu diễn tập nghiệm $\operatorname{Nul} A$ thành $\operatorname{span}$ của các vectơ cụ thể;
+- giải hệ thuần nhất $[A \mid 0]$ (mọi vế phải bằng 0) và biểu diễn tập nghiệm $\operatorname{Nul} A$ thành $\operatorname{span}$ của các vector cụ thể;
 - viết nghiệm tổng quát của một hệ tương thích $[A \mid b]$ dưới dạng $x_p + x_h$ (nghiệm riêng cộng nghiệm của hệ thuần nhất tương ứng);
 - chứng minh hệ thuần nhất có nhiều ẩn hơn phương trình ($m < n$) luôn có nghiệm khác không;
-- giải thích cấu trúc hình học của tập nghiệm: một không gian con qua gốc được tịnh tiến đi bởi một vectơ riêng.
+- giải thích cấu trúc hình học của tập nghiệm: một không gian con qua gốc được tịnh tiến đi bởi một vector riêng.
 
 </div>
 
@@ -29,7 +29,7 @@ $$
 (x, y, z) = (-3, 4, 0) + t\,(2, -1, 1), \qquad t \in \mathbb{R}.
 $$
 
-Hãy thử thay phần hướng $v = (2, -1, 1)$ vào vế trái của ba phương trình trên: $2 - 3 + 1 = 0$, $2 - 1 - 1 = 0$, $6 - 11 + 5 = 0$. Vectơ $(2, -1, 1)$ là nghiệm của hệ có cùng vế trái nhưng *vế phải toàn bằng 0*. Trong khi đó, $(-3, 4, 0)$ là một nghiệm cụ thể của hệ ban đầu. Nghiệm tổng quát mang cấu trúc: *"một nghiệm riêng cộng với mọi nghiệm của hệ thuần nhất"*.
+Hãy thử thay phần hướng $v = (2, -1, 1)$ vào vế trái của ba phương trình trên: $2 - 3 + 1 = 0$, $2 - 1 - 1 = 0$, $6 - 11 + 5 = 0$. Vector $(2, -1, 1)$ là nghiệm của hệ có cùng vế trái nhưng *vế phải toàn bằng 0*. Trong khi đó, $(-3, 4, 0)$ là một nghiệm cụ thể của hệ ban đầu. Nghiệm tổng quát mang cấu trúc: *"một nghiệm riêng cộng với mọi nghiệm của hệ thuần nhất"*.
 
 **Câu hỏi:** Tại sao tập nghiệm của hệ thuần nhất $[A \mid 0]$ luôn đóng với phép cộng và phép nhân vô hướng, và cấu trúc $x = x_p + x_h$ này có đúng cho mọi hệ phương trình tuyến tính bất kỳ hay không?
 
@@ -62,7 +62,7 @@ L_i(u + v) = L_i(u) + L_i(v) \qquad \text{và} \qquad L_i(cu) = c\,L_i(u).
 $$
 
 <div class="content-box insight-box textbook-block" markdown="1">
-**Ghi chú.** Ở [Bài 3.1]({{ site.baseurl }}/contents/vi/chapter03/03_01_Cac_Phep_Toan_Tren_Ma_Tran/), sau khi có tích ma trận với vectơ, hệ thuần nhất được viết gọn là $Ax = 0$ và hệ $[A \mid b]$ là $Ax = b$. Ở đây ta chỉ cần các phương trình.
+**Ghi chú.** Ở [Bài 3.1]({{ site.baseurl }}/contents/vi/chapter03/03_01_Cac_Phep_Toan_Tren_Ma_Tran/), sau khi có tích ma trận với vector, hệ thuần nhất được viết gọn là $Ax = 0$ và hệ $[A \mid b]$ là $Ax = b$. Ở đây ta chỉ cần các phương trình.
 </div>
 
 <div class="textbook-theorem" markdown="1">
@@ -77,7 +77,7 @@ $$
 Vậy cả $u + v$ và $cu$ đều thuộc $\operatorname{Nul} A$.
 </div>
 
-Như vậy $\operatorname{Nul} A$ chứa $0$ và đóng với cả hai phép toán vectơ: nó là một *không gian con* (sẽ học kỹ ở Chương 5). Thực tế, bằng cách đưa $A$ về dạng bậc thang rút gọn, biểu diễn mỗi biến chốt theo các biến tự do rồi tách riêng hệ số của từng biến tự do, ta luôn viết được $\operatorname{Nul} A$ thành $\operatorname{span}$ của đúng $n - \operatorname{rank} A$ vectơ độc lập tuyến tính.
+Như vậy $\operatorname{Nul} A$ chứa $0$ và đóng với cả hai phép toán vector: nó là một *không gian con* (sẽ học kỹ ở Chương 5). Thực tế, bằng cách đưa $A$ về dạng bậc thang rút gọn, biểu diễn mỗi biến chốt theo các biến tự do rồi tách riêng hệ số của từng biến tự do, ta luôn viết được $\operatorname{Nul} A$ thành $\operatorname{span}$ của đúng $n - \operatorname{rank} A$ vector độc lập tuyến tính.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 2 (Hệ thuần nhất có nhiều ẩn hơn phương trình).** Một hệ thuần nhất $[A \mid 0]$ gồm $m$ phương trình và $n$ ẩn với $m < n$ luôn có nghiệm khác không (nghiệm không tầm thường).
@@ -87,7 +87,7 @@ Như vậy $\operatorname{Nul} A$ chứa $0$ và đóng với cả hai phép to�
 **Chứng minh.** Hệ thuần nhất luôn có nghiệm (ít nhất có $x = 0$). Theo Hệ quả 1 của Bài 2.4, vì $m < n$ nên $\operatorname{rank} A \le m < n$, suy ra có ít nhất $n - \operatorname{rank} A \ge 1$ biến tự do. Chọn một biến tự do bằng $1$ và tất cả các biến tự do còn lại bằng $0$, ta tính được các biến chốt và thu được một nghiệm khác $0$.
 </div>
 
-Định lý 2 cũng hoàn thiện chứng minh của Định lý 3 ở Bài 1.5: $k > n$ vectơ trong $\mathbb{R}^n$ luôn phụ thuộc tuyến tính, bởi phương trình vectơ $c_1 v_1 + \cdots + c_k v_k = 0$ chính là một hệ thuần nhất $n$ phương trình với $k$ ẩn $(c_1, \dots, c_k)$.
+Định lý 2 cũng hoàn thiện chứng minh của Định lý 3 ở Bài 1.5: $k > n$ vector trong $\mathbb{R}^n$ luôn phụ thuộc tuyến tính, bởi phương trình vector $c_1 v_1 + \cdots + c_k v_k = 0$ chính là một hệ thuần nhất $n$ phương trình với $k$ ẩn $(c_1, \dots, c_k)$.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 3 (Cấu trúc tập nghiệm của hệ tổng quát).** Giả sử $x_p$ là một nghiệm bất kỳ của hệ $[A \mid b]$ (gọi là *nghiệm riêng*). Khi đó tập nghiệm của hệ $[A \mid b]$ chính là
@@ -121,7 +121,7 @@ x = s \begin{bmatrix} -2 \\ 1 \\ 0 \\ 0 \end{bmatrix} + t \begin{bmatrix} 1 \\ 0
 \qquad \operatorname{Nul} A = \operatorname{span}\{(-2, 1, 0, 0),\ (1, 0, -2, 1)\}.
 $$
 
-Hai vectơ sinh này độc lập tuyến tính: nhìn vào vị trí 2 và vị trí 4, chỉ vectơ đầu có số $1$ ở thành phần 2, và chỉ vectơ sau có số $1$ ở thành phần 4. Không gian nghiệm là một "mặt phẳng" đi qua gốc toạ độ trong $\mathbb{R}^4$.
+Hai vector sinh này độc lập tuyến tính: nhìn vào vị trí 2 và vị trí 4, chỉ vector đầu có số $1$ ở thành phần 2, và chỉ vector sau có số $1$ ở thành phần 4. Không gian nghiệm là một "mặt phẳng" đi qua gốc toạ độ trong $\mathbb{R}^4$.
 </div>
 
 <div class="textbook-example" markdown="1">
@@ -133,7 +133,7 @@ $$
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 3 (Hình học của phép tịnh tiến).** Hệ thuần nhất $x + y + z = 0$, $x - y + 2z = 0$ biểu diễn hai mặt phẳng cùng đi qua gốc $O$. Chọn $z = t$: cộng hai phương trình được $2x + 3z = 0$, suy ra $x = -\tfrac32 t$, $y = \tfrac12 t$. Không gian nghiệm là đường thẳng $\operatorname{span}\{(-3, 1, 2)\}$ (giao tuyến đi qua gốc). Nếu đổi vế phải thành $b = (1, 0)$, giao tuyến sẽ tịnh tiến ra khỏi gốc (ví dụ qua $x_p = (\tfrac12, \tfrac12, 0)$) nhưng vẫn hoàn toàn song song với vectơ chỉ phương $(-3, 1, 2)$.
+**Ví dụ 3 (Hình học của phép tịnh tiến).** Hệ thuần nhất $x + y + z = 0$, $x - y + 2z = 0$ biểu diễn hai mặt phẳng cùng đi qua gốc $O$. Chọn $z = t$: cộng hai phương trình được $2x + 3z = 0$, suy ra $x = -\tfrac32 t$, $y = \tfrac12 t$. Không gian nghiệm là đường thẳng $\operatorname{span}\{(-3, 1, 2)\}$ (giao tuyến đi qua gốc). Nếu đổi vế phải thành $b = (1, 0)$, giao tuyến sẽ tịnh tiến ra khỏi gốc (ví dụ qua $x_p = (\tfrac12, \tfrac12, 0)$) nhưng vẫn hoàn toàn song song với vector chỉ phương $(-3, 1, 2)$.
 </div>
 
 ## 5. Ứng dụng
@@ -176,12 +176,12 @@ Với $t = 1$: $(3, 1, -1)$; với $t = -1$: $(1, -3, 1)$.
 
 ### Tầng 2: Thông hiểu — Kết nối khái niệm
 
-**Bài 2.1.** Một hệ thuần nhất $[A \mid 0]$ gồm $4$ phương trình và $6$ ẩn có dạng bậc thang rút gọn với đúng $3$ hàng khác $0$. Hỏi $\operatorname{Nul} A$ được sinh bởi bao nhiêu vectơ độc lập tuyến tính?
+**Bài 2.1.** Một hệ thuần nhất $[A \mid 0]$ gồm $4$ phương trình và $6$ ẩn có dạng bậc thang rút gọn với đúng $3$ hàng khác $0$. Hỏi $\operatorname{Nul} A$ được sinh bởi bao nhiêu vector độc lập tuyến tính?
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Số hàng khác $0$ là $\operatorname{rank} A = 3$. Số biến tự do là $n - \operatorname{rank} A = 6 - 3 = 3$. Do đó $\operatorname{Nul} A$ là $\operatorname{span}$ của đúng $3$ vectơ độc lập tuyến tính.
+Số hàng khác $0$ là $\operatorname{rank} A = 3$. Số biến tự do là $n - \operatorname{rank} A = 6 - 3 = 3$. Do đó $\operatorname{Nul} A$ là $\operatorname{span}$ của đúng $3$ vector độc lập tuyến tính.
 
 </details>
 
@@ -238,7 +238,7 @@ $$L_i(\alpha u + \beta v) = \alpha L_i(u) + \beta L_i(v) = \alpha b_i + \beta b_
 
 ### Tầng 5: Mở rộng & Lập trình
 
-**Bài 5.1.** Dùng `sympy.Matrix(A).nullspace()` trong Python để tính cơ sở cho $\operatorname{Nul} A$ với một ma trận $A$ cỡ $3 \times 5$ tự chọn có hạng bằng $2$, rồi tìm một nghiệm riêng $x_p$ cho hệ $[A \mid b]$ tương thích bằng `sympy.linsolve((A, b))`. Kiểm tra bằng code rằng với mọi giá trị ngẫu nhiên $(s, t, r) \in \mathbb{R}^3$, vectơ $x_p + s v_1 + t v_2 + r v_3$ đều thoả mãn hệ ban đầu với sai số bằng $0$ (dùng `Fraction` hoặc kiểm tra sai số số thực $< 10^{-12}$).
+**Bài 5.1.** Dùng `sympy.Matrix(A).nullspace()` trong Python để tính cơ sở cho $\operatorname{Nul} A$ với một ma trận $A$ cỡ $3 \times 5$ tự chọn có hạng bằng $2$, rồi tìm một nghiệm riêng $x_p$ cho hệ $[A \mid b]$ tương thích bằng `sympy.linsolve((A, b))`. Kiểm tra bằng code rằng với mọi giá trị ngẫu nhiên $(s, t, r) \in \mathbb{R}^3$, vector $x_p + s v_1 + t v_2 + r v_3$ đều thoả mãn hệ ban đầu với sai số bằng $0$ (dùng `Fraction` hoặc kiểm tra sai số số thực $< 10^{-12}$).
 
 **Luyện tập thêm.**
 
@@ -283,7 +283,7 @@ Với mọi $i$: $L_i(x_1 - x_2) = b_i - b_i = 0$ và $L_i(x_1 + x_2) = 2b_i$. V
 <details>
 <summary>Đáp án</summary>
 
-SymPy trả về đúng $(-2, 1, 0, 0)$ và $(1, 0, -2, 1)$. SciPy trả về hai vectơ trực chuẩn khác (tính từ SVD, Chương 11). Mỗi vectơ của SciPy là tổ hợp tuyến tính của hai vectơ của SymPy và ngược lại; có thể kiểm tra bằng cách xem hạng của ma trận ghép bốn cột vẫn bằng 2.
+SymPy trả về đúng $(-2, 1, 0, 0)$ và $(1, 0, -2, 1)$. SciPy trả về hai vector trực chuẩn khác (tính từ SVD, Chương 11). Mỗi vector của SciPy là tổ hợp tuyến tính của hai vector của SymPy và ngược lại; có thể kiểm tra bằng cách xem hạng của ma trận ghép bốn cột vẫn bằng 2.
 
 </details>
 
@@ -354,7 +354,7 @@ Gọi $x_p$ là một nghiệm của $[A \mid b]$. Mọi nghiệm của $[A \mid
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">
-- $\operatorname{Nul} A$ là tập nghiệm của hệ thuần nhất $[A \mid 0]$; nó luôn chứa $0$, đóng với phép cộng và nhân vô hướng, và là $\operatorname{span}$ của $n - \operatorname{rank} A$ vectơ đọc ra từ dạng bậc thang rút gọn.
+- $\operatorname{Nul} A$ là tập nghiệm của hệ thuần nhất $[A \mid 0]$; nó luôn chứa $0$, đóng với phép cộng và nhân vô hướng, và là $\operatorname{span}$ của $n - \operatorname{rank} A$ vector đọc ra từ dạng bậc thang rút gọn.
 - Hệ thuần nhất có nhiều ẩn hơn phương trình ($m < n$) luôn có nghiệm khác không.
 - Nghiệm tổng quát của hệ tương thích $[A \mid b]$ là $x_p + x_h$ với $x_h \in \operatorname{Nul} A$: tập nghiệm là $\operatorname{Nul} A$ tịnh tiến đi bởi $x_p$.
 - Ở Bài 3.1, hai hệ này sẽ được viết gọn là $Ax = 0$ và $Ax = b$.

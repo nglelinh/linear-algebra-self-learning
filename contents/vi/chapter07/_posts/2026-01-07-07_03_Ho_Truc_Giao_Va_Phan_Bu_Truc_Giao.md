@@ -14,17 +14,17 @@ excerpt: "Họ trực giao luôn độc lập tuyến tính và cho toạ độ 
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- chứng minh một họ trực giao gồm các vectơ khác $0$ là độc lập tuyến tính;
-- tìm toạ độ của một vectơ theo cơ sở trực giao bằng tích vô hướng mà không cần giải hệ phương trình;
+- chứng minh một họ trực giao gồm các vector khác $0$ là độc lập tuyến tính;
+- tìm toạ độ của một vector theo cơ sở trực giao bằng tích vô hướng mà không cần giải hệ phương trình;
 - tìm phần bù trực giao $W^\perp$ của một không gian con và vận dụng $(\operatorname{Row} A)^\perp = \operatorname{Null} A$, $(\operatorname{Col} A)^\perp = \operatorname{Null} A^T$.
 
 </div>
 
 ## 1. Bài toán mở đầu
 
-Giả sử cần viết $x = (3, 1, 2)$ theo cơ sở $u_1 = (1, 1, 0)$, $u_2 = (1, -1, 0)$, $u_3 = (0, 0, 1)$. Cách làm ở Chương 05 là lập và giải một hệ phương trình tuyến tính $3 \times 3$. Nhưng ba vectơ này có một điểm đặc biệt: chúng đôi một vuông góc với nhau. Liệu ta có thể tận dụng tính vuông góc đó để tìm từng hệ số $c_1, c_2, c_3$ một cách độc lập, không cần khử Gauss?
+Giả sử cần viết $x = (3, 1, 2)$ theo cơ sở $u_1 = (1, 1, 0)$, $u_2 = (1, -1, 0)$, $u_3 = (0, 0, 1)$. Cách làm ở Chương 05 là lập và giải một hệ phương trình tuyến tính $3 \times 3$. Nhưng ba vector này có một điểm đặc biệt: chúng đôi một vuông góc với nhau. Liệu ta có thể tận dụng tính vuông góc đó để tìm từng hệ số $c_1, c_2, c_3$ một cách độc lập, không cần khử Gauss?
 
-**Câu hỏi:** Tính trực giao giúp đơn giản hóa việc tìm tọa độ như thế nào, và tập hợp tất cả các vectơ vuông góc với một không gian con $W$ có cấu trúc đại số và hình học ra sao?
+**Câu hỏi:** Tính trực giao giúp đơn giản hóa việc tìm tọa độ như thế nào, và tập hợp tất cả các vector vuông góc với một không gian con $W$ có cấu trúc đại số và hình học ra sao?
 
 ## 2. Trực giác và Khám phá
 
@@ -36,7 +36,7 @@ $$
 
 Tương tự, $c_2 = 2/2 = 1$ và $c_3 = 2/1 = 2$. Kiểm tra lại: $2(1,1,0) + (1,-1,0) + 2(0,0,1) = (3,1,2)$. Không có hệ phương trình nào bị trộn lẫn—mỗi trục tọa độ hoàn toàn độc lập với các trục khác!
 
-Mở rộng ý tưởng này, khi có một không gian con $W$ (như một đường thẳng hay một mặt phẳng qua gốc trong $\mathbb{R}^3$), tập hợp $W^\perp$ gồm mọi vectơ vuông góc với *toàn bộ* $W$ lập thành một không gian con bổ sung hoàn hảo cho $W$: hai không gian chỉ cắt nhau tại vectơ $0$, và tổng số chiều của chúng lấp đầy toàn bộ không gian chứa nó.
+Mở rộng ý tưởng này, khi có một không gian con $W$ (như một đường thẳng hay một mặt phẳng qua gốc trong $\mathbb{R}^3$), tập hợp $W^\perp$ gồm mọi vector vuông góc với *toàn bộ* $W$ lập thành một không gian con bổ sung hoàn hảo cho $W$: hai không gian chỉ cắt nhau tại vector $0$, và tổng số chiều của chúng lấp đầy toàn bộ không gian chứa nó.
 
 ### Minh hoạ tương tác
 
@@ -45,11 +45,11 @@ Mở rộng ý tưởng này, khi có một không gian con $W$ (như một đư
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Họ trực giao, trực chuẩn).** Một họ vectơ $u_1, \dots, u_k$ là *trực giao* nếu $\langle u_i, u_j \rangle = 0$ với mọi $i \ne j$. Họ là *trực chuẩn* nếu thêm vào đó mọi $\lVert u_i \rVert = 1$. Một cơ sở là họ trực giao (trực chuẩn) gọi là *cơ sở trực giao* (*trực chuẩn*).
+**Định nghĩa 1 (Họ trực giao, trực chuẩn).** Một họ vector $u_1, \dots, u_k$ là *trực giao* nếu $\langle u_i, u_j \rangle = 0$ với mọi $i \ne j$. Họ là *trực chuẩn* nếu thêm vào đó mọi $\lVert u_i \rVert = 1$. Một cơ sở là họ trực giao (trực chuẩn) gọi là *cơ sở trực giao* (*trực chuẩn*).
 </div>
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1.** Một họ trực giao gồm các vectơ khác $0$ là độc lập tuyến tính.
+**Định lý 1.** Một họ trực giao gồm các vector khác $0$ là độc lập tuyến tính.
 </div>
 
 <div class="textbook-proof" markdown="1">
@@ -67,7 +67,7 @@ Nếu cơ sở trực chuẩn thì $x = \sum_{i=1}^n \langle x, u_i \rangle\, u_
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Viết $x = \sum c_i u_i$ và lấy tích vô hướng với $u_j$ như ở mục mở đầu: $\langle x, u_j \rangle = c_j \langle u_j, u_j \rangle$. Với cơ sở trực chuẩn, định lý Pythagore áp dụng cho các vectơ trực giao $c_i u_i$ cho $\lVert x \rVert^2 = \sum c_i^2$.
+**Chứng minh.** Viết $x = \sum c_i u_i$ và lấy tích vô hướng với $u_j$ như ở mục mở đầu: $\langle x, u_j \rangle = c_j \langle u_j, u_j \rangle$. Với cơ sở trực chuẩn, định lý Pythagore áp dụng cho các vector trực giao $c_i u_i$ cho $\lVert x \rVert^2 = \sum c_i^2$.
 </div>
 
 Trong cơ sở trực chuẩn, việc "tìm toạ độ" chỉ là $n$ phép tính tích vô hướng, và độ dài tính như trong $\mathbb{R}^n$ thông thường. Đây là lý do ta luôn muốn có cơ sở trực chuẩn; Bài 07-05 sẽ chỉ cách dựng nó từ một cơ sở bất kỳ.
@@ -122,7 +122,7 @@ $$
 
 ## 6. Bài tập và mở rộng
 
-**Tầng 1 (Nhận biết).** Kiểm tra xem họ ba vectơ $u_1 = (1, 0, -1)$, $u_2 = (1, 2, 1)$, $u_3 = (1, -1, 1)$ có trực giao hay trực chuẩn trong $\mathbb{R}^3$ không.
+**Tầng 1 (Nhận biết).** Kiểm tra xem họ ba vector $u_1 = (1, 0, -1)$, $u_2 = (1, 2, 1)$, $u_3 = (1, -1, 1)$ có trực giao hay trực chuẩn trong $\mathbb{R}^3$ không.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -185,7 +185,7 @@ $W^\perp$ là nghiệm của $x_1 + x_3 = 0$, $x_2 + x_4 = 0$: cơ sở $(-1, 0,
 <details>
 <summary>Đáp án</summary>
 
-Nếu $v$ vuông góc với mọi vectơ của $W_2$ thì nó vuông góc với mọi vectơ của tập nhỏ hơn $W_1$.
+Nếu $v$ vuông góc với mọi vector của $W_2$ thì nó vuông góc với mọi vector của tập nhỏ hơn $W_1$.
 
 </details>
 
@@ -230,7 +230,7 @@ $W^\perp$ là không gian nghiệm của hệ $x_1 + 2x_2 - x_3 + x_4 = 0$ và $
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Cột 2 gấp đôi cột 1, nên $\operatorname{Col} A = \operatorname{span}\{(1, 2, -1)\}$ có chiều $1$. $(\operatorname{Col} A)^\perp$ gồm các vectơ $(y_1, y_2, y_3)$ thoả $y_1 + 2y_2 - y_3 = 0$, có cơ sở $(-2, 1, 0)$ và $(1, 0, 1)$, chiều $2$. Tổng số chiều $1 + 2 = 3$.
+Cột 2 gấp đôi cột 1, nên $\operatorname{Col} A = \operatorname{span}\{(1, 2, -1)\}$ có chiều $1$. $(\operatorname{Col} A)^\perp$ gồm các vector $(y_1, y_2, y_3)$ thoả $y_1 + 2y_2 - y_3 = 0$, có cơ sở $(-2, 1, 0)$ và $(1, 0, 1)$, chiều $2$. Tổng số chiều $1 + 2 = 3$.
 
 </details>
 
@@ -243,7 +243,7 @@ Từ Bài tập 8, $\operatorname{Nul} A^T = \operatorname{span}\{(-2, 1, 0), (1
 
 </details>
 
-**Bài tập 10 (vận dụng).** Chứng minh mọi họ trực giao gồm các vectơ khác $0$ là $\{u_1, \dots, u_k\}$ trong không gian tích vô hướng $V$ đều độc lập tuyến tính.
+**Bài tập 10 (vận dụng).** Chứng minh mọi họ trực giao gồm các vector khác $0$ là $\{u_1, \dots, u_k\}$ trong không gian tích vô hướng $V$ đều độc lập tuyến tính.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -264,7 +264,7 @@ Mọi $w \in W$ vuông góc với mọi $z \in W^\perp$, nên $W \subseteq (W^\p
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">
-- Họ trực giao các vectơ khác $0$ thì độc lập tuyến tính.
+- Họ trực giao các vector khác $0$ thì độc lập tuyến tính.
 - Theo cơ sở trực giao: $x = \sum_i \dfrac{\langle x, u_i \rangle}{\langle u_i, u_i \rangle} u_i$; theo cơ sở trực chuẩn, hệ số là $\langle x, u_i \rangle$.
 - $W^\perp$ là không gian con, $\dim W + \dim W^\perp = \dim V$, $(W^\perp)^\perp = W$.
 - $(\operatorname{Row} A)^\perp = \operatorname{Null} A$ và $(\operatorname{Col} A)^\perp = \operatorname{Null} A^T$.

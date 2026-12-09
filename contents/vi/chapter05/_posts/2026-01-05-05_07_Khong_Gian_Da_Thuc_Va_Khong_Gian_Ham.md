@@ -7,7 +7,7 @@ lang: vi
 categories:
 - chapter05
 lesson_type: optional
-excerpt: "Đa thức và hàm số như vectơ: kiểm tra độc lập tuyến tính của hàm, cơ sở Lagrange, và ma trận của phép đạo hàm trên P_n."
+excerpt: "Đa thức và hàm số như vector: kiểm tra độc lập tuyến tính của hàm, cơ sở Lagrange, và ma trận của phép đạo hàm trên P_n."
 ---
 
 <div class="textbook-objectives" markdown="1">
@@ -152,7 +152,7 @@ Theo Định nghĩa 1, các đa thức Lagrange $\{L_0, \dots, L_n\}$ lập thà
 
 </details>
 
-**Tầng 5 — Khám phá & Mở rộng (Tự nghiên cứu).** Với các số thực đôi một phân biệt $\lambda_1, \dots, \lambda_k$, hãy chứng minh họ hàm mũ $\{e^{\lambda_1 x}, \dots, e^{\lambda_k x}\}$ độc lập tuyến tính trong $F(\mathbb{R})$ (gợi ý: dùng quy nạp theo $k$ và phép đạo hàm, hoặc dùng định thức Vandermonde tại $x = 0, 1, \dots, k - 1$). Từ đó giải thích vì sao tập nghiệm của phương trình vi phân tuyến tính thuần nhất $y^{(k)} + a_{k-1} y^{(k-1)} + \dots + a_0 y = 0$ (khi phương trình đặc trưng có $k$ nghiệm thực phân biệt) là không gian vectơ đúng $k$ chiều.
+**Tầng 5 — Khám phá & Mở rộng (Tự nghiên cứu).** Với các số thực đôi một phân biệt $\lambda_1, \dots, \lambda_k$, hãy chứng minh họ hàm mũ $\{e^{\lambda_1 x}, \dots, e^{\lambda_k x}\}$ độc lập tuyến tính trong $F(\mathbb{R})$ (gợi ý: dùng quy nạp theo $k$ và phép đạo hàm, hoặc dùng định thức Vandermonde tại $x = 0, 1, \dots, k - 1$). Từ đó giải thích vì sao tập nghiệm của phương trình vi phân tuyến tính thuần nhất $y^{(k)} + a_{k-1} y^{(k-1)} + \dots + a_0 y = 0$ (khi phương trình đặc trưng có $k$ nghiệm thực phân biệt) là không gian vector đúng $k$ chiều.
 
 ---
 
@@ -213,7 +213,7 @@ Dùng `Poly(p, x).all_coeffs()` (đảo thứ tự) để lấy toạ độ. H�
 6. Tìm ma trận chuyển cơ sở từ $B = \{(1, 1), (1, -1)\}$ sang cơ sở chính tắc $E$.
 7. Xét tính độc lập tuyến tính của $\{1 + x, x + x^2, 1 + x^2\}$ trong $\mathcal{P}_2$.
 8. Tìm một cơ sở của không gian con $\{p \in \mathcal{P}_2 : p(1) = 0\}$.
-9. Chứng minh tập nghiệm của phương trình vi phân $y'' + y = 0$ là không gian vectơ $2$ chiều.
+9. Chứng minh tập nghiệm của phương trình vi phân $y'' + y = 0$ là không gian vector $2$ chiều.
 10. Nếu $U, W$ là hai không gian con của $V$, chứng minh $\dim(U + W) = \dim U + \dim W - \dim(U \cap W)$.
 
 <details markdown="1">
@@ -235,7 +235,7 @@ Dùng `Poly(p, x).all_coeffs()` (đảo thứ tự) để lấy toạ độ. H�
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">
-- Hàm số là vectơ; để chứng minh độc lập tuyến tính, chọn $k$ điểm và kiểm tra ma trận $[f_j(x_i)]$ khả nghịch.
+- Hàm số là vector; để chứng minh độc lập tuyến tính, chọn $k$ điểm và kiểm tra ma trận $[f_j(x_i)]$ khả nghịch.
 - Cơ sở Lagrange có toạ độ chính là giá trị tại các nút, cho đa thức nội suy duy nhất ngay lập tức.
 - Phép đạo hàm có ma trận trên $P_n$ (hạng $n$, luỹ linh $D^{n+1} = 0$) và trên $\operatorname{span}$ các hàm mũ hay lượng giác (khả nghịch, cho nguyên hàm trực tiếp).
 </div>

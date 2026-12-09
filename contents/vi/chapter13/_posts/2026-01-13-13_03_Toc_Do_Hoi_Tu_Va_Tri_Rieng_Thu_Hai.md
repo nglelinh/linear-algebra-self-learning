@@ -14,7 +14,7 @@ excerpt: "Sai số xₖ − π giảm như |λ₂|ᵏ, với λ₂ là trị ri�
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- viết $x_k - \pi$ theo các vectơ riêng của $P$ và chứng minh sai số giảm như $\lvert\lambda_2\rvert^k$;
+- viết $x_k - \pi$ theo các vector riêng của $P$ và chứng minh sai số giảm như $\lvert\lambda_2\rvert^k$;
 - tính $P^k$ bằng chéo hoá và ước lượng số bước cần để sai số nhỏ hơn một ngưỡng;
 - giải thích khoảng phổ $1 - \lvert\lambda_2\rvert$, thời gian trộn, và cách dùng chuỗi lười để khử chu kỳ.
 
@@ -28,19 +28,19 @@ Chuỗi thời tiết (Bài 13-01) gần như đạt phân phối dừng chỉ s
 
 ## 2. Trực giác và Khám phá: Trị riêng thứ hai điều khiển tốc độ tắt dần
 
-Khi khai triển $x_0$ theo các vectơ riêng của $P$, thành phần ứng với $\lambda_1 = 1$ chính là phân phối dừng $\pi$ (không đổi theo $k$), còn tất cả các thành phần sai số còn lại bị nhân với $\lambda_i^k$. Vì $\lvert\lambda_i\rvert < 1$ ở chuỗi chính quy, chúng tắt dần theo hàm mũ — và thành phần sống dai nhất chính là trị riêng có môđun lớn thứ hai $\lvert\lambda_2\rvert$.
+Khi khai triển $x_0$ theo các vector riêng của $P$, thành phần ứng với $\lambda_1 = 1$ chính là phân phối dừng $\pi$ (không đổi theo $k$), còn tất cả các thành phần sai số còn lại bị nhân với $\lambda_i^k$. Vì $\lvert\lambda_i\rvert < 1$ ở chuỗi chính quy, chúng tắt dần theo hàm mũ — và thành phần sống dai nhất chính là trị riêng có môđun lớn thứ hai $\lvert\lambda_2\rvert$.
 
 {% include interactive-frame.html path="interactives/chapter13/markov.html?mode=rate&preset=slow" title="Minh hoạ: |λ₂| quyết định tốc độ hội tụ" description="So sánh sai số ‖xₖ − π‖ với |λ₂|ᵏ cho các ma trận khác nhau." height="820px" %}
 
 ## 3. Định nghĩa chính thức và Kết quả chính
 
-Giả sử $P$ chéo hoá được với trị riêng $\lambda_1 = 1 > \lvert\lambda_2\rvert \ge \lvert\lambda_3\rvert \ge \dots$ và vectơ riêng $v_1 = \pi, v_2, \dots, v_n$. Viết $x_0 = c_1\pi + c_2v_2 + \dots + c_nv_n$. Khi đó (Bài 09-06):
+Giả sử $P$ chéo hoá được với trị riêng $\lambda_1 = 1 > \lvert\lambda_2\rvert \ge \lvert\lambda_3\rvert \ge \dots$ và vector riêng $v_1 = \pi, v_2, \dots, v_n$. Viết $x_0 = c_1\pi + c_2v_2 + \dots + c_nv_n$. Khi đó (Bài 09-06):
 
 $$
 x_k = P^kx_0 = c_1\pi + c_2\lambda_2^kv_2 + \dots + c_n\lambda_n^kv_n.
 $$
 
-Với $i \ge 2$: $\mathbf{1}^Tv_i = \mathbf{1}^TPv_i = \lambda_i\mathbf{1}^Tv_i$ (vì $\mathbf{1}^TP = \mathbf{1}^T$), nên $\mathbf{1}^Tv_i = 0$ khi $\lambda_i \neq 1$: các vectơ riêng khác có tổng thành phần bằng $0$. Lấy tổng các thành phần của $x_0$ được $c_1 = 1$.
+Với $i \ge 2$: $\mathbf{1}^Tv_i = \mathbf{1}^TPv_i = \lambda_i\mathbf{1}^Tv_i$ (vì $\mathbf{1}^TP = \mathbf{1}^T$), nên $\mathbf{1}^Tv_i = 0$ khi $\lambda_i \neq 1$: các vector riêng khác có tổng thành phần bằng $0$. Lấy tổng các thành phần của $x_0$ được $c_1 = 1$.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 1 (Tốc độ hội tụ và Khoảng phổ).** Với $P$ chính quy và chéo hoá được, tồn tại hằng số $C$ (phụ thuộc $x_0$) sao cho
@@ -65,7 +65,7 @@ Nếu $P$ không chéo hoá được, kết luận vẫn đúng với thêm mộ
 ## 4. Ví dụ minh họa và Tính toán
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 1 (Chuỗi thời tiết).** $P = \begin{bmatrix} 0{,}8 & 0{,}4 \\ 0{,}2 & 0{,}6 \end{bmatrix}$ có $\operatorname{tr} P = 1{,}4$, nên $\lambda_2 = 0{,}4$, với vectơ riêng $v_2 = (1, -1)$. Từ $x_0 = (1, 0) = \pi + \tfrac13(1, -1)$:
+**Ví dụ 1 (Chuỗi thời tiết).** $P = \begin{bmatrix} 0{,}8 & 0{,}4 \\ 0{,}2 & 0{,}6 \end{bmatrix}$ có $\operatorname{tr} P = 1{,}4$, nên $\lambda_2 = 0{,}4$, với vector riêng $v_2 = (1, -1)$. Từ $x_0 = (1, 0) = \pi + \tfrac13(1, -1)$:
 
 $$
 x_k = \begin{bmatrix} 2/3 \\ 1/3 \end{bmatrix} + \frac{0{,}4^k}{3}\begin{bmatrix} 1 \\ -1 \end{bmatrix}.

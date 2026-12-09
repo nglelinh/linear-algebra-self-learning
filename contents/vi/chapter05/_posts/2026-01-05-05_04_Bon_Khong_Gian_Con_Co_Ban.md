@@ -37,7 +37,7 @@ Với vế phải $b = (b_1, b_2, b_3)^T$ nào thì phương trình $Ax = b$ có
 
 Mỗi ma trận $A$ cỡ $m \times n$ tự nhiên sinh ra **bốn không gian con** — hai không gian nằm trong không gian đầu vào $\mathbb{R}^n$, và hai không gian nằm trong không gian đầu ra $\mathbb{R}^m$:
 
-- Trong $\mathbb{R}^n$: **không gian hàng** $\operatorname{Row} A$ chứa các tổ hợp hàng (các tổ hợp đóng góp vào đầu ra), còn **hạt nhân** $\operatorname{Nul} A$ chứa mọi vectơ $x$ bị $A$ triệt tiêu về $0$.
+- Trong $\mathbb{R}^n$: **không gian hàng** $\operatorname{Row} A$ chứa các tổ hợp hàng (các tổ hợp đóng góp vào đầu ra), còn **hạt nhân** $\operatorname{Nul} A$ chứa mọi vector $x$ bị $A$ triệt tiêu về $0$.
 - Trong $\mathbb{R}^m$: **không gian cột** $\operatorname{Col} A$ chứa mọi vế phải $b$ mà $Ax = b$ giải được, còn **hạt nhân trái** $\operatorname{Nul} A^T$ chứa mọi ràng buộc $y$ mà các thành phần của $Ax$ phải thoả ($y^T b = 0$).
 
 Khi khử Gauss $A \to U$, các phép biến đổi hàng giữ nguyên $\operatorname{Row} A$ và $\operatorname{Nul} A$, đồng thời bảo toàn mọi quan hệ tuyến tính giữa các cột (dù làm đổi chính các cột). Nhờ đó chỉ một lần khử Gauss đã cho cơ sở của cả ba không gian $\operatorname{Row} A$, $\operatorname{Col} A$, $\operatorname{Nul} A$ — và khử trên $[A \mid I]$ cho nốt $\operatorname{Nul} A^T$.
@@ -56,7 +56,7 @@ Khi khử Gauss $A \to U$, các phép biến đổi hàng giữ nguyên $\operat
 **Định nghĩa 1 (Bốn không gian con cơ bản).** Cho $A$ cỡ $m \times n$.
 
 - *Không gian cột* $\operatorname{Col} A$: $\operatorname{span}$ các cột của $A$, là không gian con của $\mathbb{R}^m$. Đó là tập các $b$ để $Ax = b$ có nghiệm.
-- *Không gian hàng* $\operatorname{Row} A$: $\operatorname{span}$ các hàng của $A$ (xem như vectơ trong $\mathbb{R}^n$); $\operatorname{Row} A = \operatorname{Col} A^T$.
+- *Không gian hàng* $\operatorname{Row} A$: $\operatorname{span}$ các hàng của $A$ (xem như vector trong $\mathbb{R}^n$); $\operatorname{Row} A = \operatorname{Col} A^T$.
 - *Hạt nhân* $\operatorname{Nul} A = \{x \in \mathbb{R}^n : Ax = 0\}$, là không gian con của $\mathbb{R}^n$.
 - *Hạt nhân trái* $\operatorname{Nul} A^T = \{y \in \mathbb{R}^m : A^T y = 0\}$, tức các $y \in \mathbb{R}^m$ với $y^T A = 0$.
 </div>
@@ -82,7 +82,7 @@ Khi khử Gauss $A \to U$, các phép biến đổi hàng giữ nguyên $\operat
 
 1. Các hàng khác $0$ của $U$ là cơ sở của $\operatorname{Row} A$.
 2. Các cột của $A$ (không phải của $U$) ở vị trí cột chốt là cơ sở của $\operatorname{Col} A$.
-3. Các vectơ nghiệm đặc biệt (mỗi biến tự do cho một vectơ) là cơ sở của $\operatorname{Nul} A$.
+3. Các vector nghiệm đặc biệt (mỗi biến tự do cho một vector) là cơ sở của $\operatorname{Nul} A$.
 
 Do đó $\dim \operatorname{Row} A = \dim \operatorname{Col} A = r = \operatorname{rank} A$, và $\dim \operatorname{Nul} A = n - r$.
 </div>
@@ -125,9 +125,9 @@ Một cách tìm tổng quát: khử trên $[A \mid I]$; các hàng của phần
 
 ## 5. Ứng dụng
 
-Trong một mạch điện, ma trận liên thuộc $A$ (hàng là dây dẫn, cột là nút) cho hiệu điện thế trên các dây theo điện thế tại các nút: $e = Av$. Một vectơ hiệu điện thế đo được $e$ hợp lệ khi và chỉ khi $e \in \operatorname{Col} A$, tức $y^T e = 0$ với mọi $y \in \operatorname{Nul} A^T$.
+Trong một mạch điện, ma trận liên thuộc $A$ (hàng là dây dẫn, cột là nút) cho hiệu điện thế trên các dây theo điện thế tại các nút: $e = Av$. Một vector hiệu điện thế đo được $e$ hợp lệ khi và chỉ khi $e \in \operatorname{Col} A$, tức $y^T e = 0$ với mọi $y \in \operatorname{Nul} A^T$.
 
-Mỗi vectơ $y \in \operatorname{Nul} A^T$ tương ứng với một vòng kín trong mạch, và điều kiện $y^T e = 0$ chính là **định luật Kirchhoff về điện áp**: tổng hiệu điện thế quanh một vòng kín bằng $0$. Như vậy hạt nhân trái cho ta đúng những "phép kiểm tra nhất quán" mà dữ liệu đo phải thoả mãn.
+Mỗi vector $y \in \operatorname{Nul} A^T$ tương ứng với một vòng kín trong mạch, và điều kiện $y^T e = 0$ chính là **định luật Kirchhoff về điện áp**: tổng hiệu điện thế quanh một vòng kín bằng $0$. Như vậy hạt nhân trái cho ta đúng những "phép kiểm tra nhất quán" mà dữ liệu đo phải thoả mãn.
 
 ## 6. Bài tập và mở rộng
 
@@ -167,12 +167,12 @@ Xét $A = \begin{bmatrix} 1 & 2 \\ 1 & 2 \end{bmatrix}$. Phép biến đổi $R_
 
 </details>
 
-**Tầng 4 — Chứng minh & Lập luận chặt chẽ.** Chứng minh rằng mọi vectơ $x \in \operatorname{Nul} A$ đều trực giao (tích vô hướng bằng $0$) với mọi vectơ $r \in \operatorname{Row} A$.
+**Tầng 4 — Chứng minh & Lập luận chặt chẽ.** Chứng minh rằng mọi vector $x \in \operatorname{Nul} A$ đều trực giao (tích vô hướng bằng $0$) với mọi vector $r \in \operatorname{Row} A$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Gọi các hàng của $A$ là $r_1^T, \dots, r_m^T$. Vì $x \in \operatorname{Nul} A$, ta có $Ax = 0$, nghĩa là $r_i \cdot x = 0$ với mọi $i = 1, \dots, m$. Mọi vectơ $r \in \operatorname{Row} A$ đều có dạng $r = \sum_{i=1}^m c_i r_i$, nên $r \cdot x = \sum_{i=1}^m c_i (r_i \cdot x) = 0$.
+Gọi các hàng của $A$ là $r_1^T, \dots, r_m^T$. Vì $x \in \operatorname{Nul} A$, ta có $Ax = 0$, nghĩa là $r_i \cdot x = 0$ với mọi $i = 1, \dots, m$. Mọi vector $r \in \operatorname{Row} A$ đều có dạng $r = \sum_{i=1}^m c_i r_i$, nên $r \cdot x = \sum_{i=1}^m c_i (r_i \cdot x) = 0$.
 
 </details>
 
@@ -196,7 +196,7 @@ $\operatorname{Col}$: $(1, 2)$. $\operatorname{Row}$: $(1, 3)$. $\operatorname{N
 <details>
 <summary>Đáp án</summary>
 
-Cả hai bằng 0. Mỗi vectơ của $\operatorname{Nul} A$ vuông góc với mọi hàng của $A$ (vì $Ax = 0$ nghĩa là từng hàng nhân vô hướng với $x$ bằng 0). Chương 7 phát triển điều này.
+Cả hai bằng 0. Mỗi vector của $\operatorname{Nul} A$ vuông góc với mọi hàng của $A$ (vì $Ax = 0$ nghĩa là từng hàng nhân vô hướng với $x$ bằng 0). Chương 7 phát triển điều này.
 
 </details>
 
@@ -237,7 +237,7 @@ SymPy trả về $(1, 2, 3)$, $(0, 1, 1)$; $(1, 2, 0, 1)$, $(0, 0, 1, 1)$; $(-2,
 6. Giải thích vì sao một hệ $Ax = b$ có nghiệm khi và chỉ khi $b \perp N(A^T)$.
 7. Cho $A = u v^T$ với $u \in \mathbb{R}^m \setminus \{0\}$, $v \in \mathbb{R}^n \setminus \{0\}$. Tìm số chiều của $4$ không gian con của $A$.
 8. Chứng minh $\text{rank}(A^T A) = \text{rank}(A)$.
-9. Nếu $C(A) = \mathbb{R}^3$ với $A$ cỡ $3\times 5$, hỏi $N(A^T)$ có những vectơ nào?
+9. Nếu $C(A) = \mathbb{R}^3$ với $A$ cỡ $3\times 5$, hỏi $N(A^T)$ có những vector nào?
 10. Với $A$ cỡ $m\times n$, chứng minh $\dim C(A) + \dim N(A) = n$ và $\dim C(A^T) + \dim N(A^T) = m$.
 
 <details markdown="1">
@@ -251,7 +251,7 @@ SymPy trả về $(1, 2, 3)$, $(0, 1, 1)$; $(1, 2, 0, 1)$, $(0, 0, 1, 1)$; $(-2,
 6. Định lý Fredholm: $C(A) = (N(A^T))^\perp$.
 7. $r = 1 \implies \dim C(A) = \dim C(A^T) = 1$, $\dim N(A) = n-1$, $\dim N(A^T) = m-1$.
 8. $A^T A x = 0 \iff \lVert Ax\rVert^2 = 0 \iff Ax = 0$, nên $N(A^T A) = N(A)$.
-9. Chỉ có vectơ $\vec{0}$.
+9. Chỉ có vector $\vec{0}$.
 10. Đếm số cột có pivot và cột tự do của $A$ và $A^T$.
 
 </details>
