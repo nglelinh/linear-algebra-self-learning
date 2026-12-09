@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:04.800
+Có thể nhân hai ma trận hai nhân hai chỉ với bảy phép nhân thay vì tám phép nhân như thông thường không?
+
+2
+00:00:04.900 --> 00:00:12.500
+Phần một: cách thuật toán Strassen phá vỡ giới hạn cổ điển bậc n lập phương.
+
+3
+00:00:12.600 --> 00:00:21.900
+Theo cách truyền thống, nhân hai khối hai nhân hai cần tám phép nhân. Đệ quy lên cỡ n bằng hai mũ k tốn tám mũ k, tức là n lập phương.
+
+4
+00:00:22.000 --> 00:00:31.300
+Năm một chín sáu chín, Volker Strassen dùng thêm vài phép cộng trừ để giảm từ tám xuống chỉ còn bảy tích phụ, kéo độ phức tạp xuống n mũ hai phẩy tám không bảy.
+
+5
+00:00:31.400 --> 00:00:41.500
+Khoảng cách đó phình to theo lũy thừa: ở cỡ một nghìn không trăm hai bốn, số phép nhân giảm gần ba phẩy tám lần.
+
+6
+00:00:41.600 --> 00:00:49.400
+Phần hai: quan sát đồ thị tăng tốc từ k bằng một đến k bằng mười.
+
+7
+00:00:49.500 --> 00:00:51.900
+Đường đỏ là n lập phương, đường xanh là Strassen với cơ số bảy mũ k.
+
+8
+00:00:52.000 --> 00:01:00.900
+Khi k tăng dần lên sáu, tương ứng cỡ sáu mươi tư, hai đường bắt đầu tách nhau rõ rệt.
+
+9
+00:01:01.000 --> 00:01:08.100
+Tiến tới k bằng mười, tức là ma trận cỡ một nghìn không trăm hai bốn nhân một nghìn không trăm hai bốn.
+
+10
+00:01:08.200 --> 00:01:15.400
+Lúc này số phép nhân giảm từ một phẩy không bảy tỷ xuống chỉ còn hai trăm tám mươi hai triệu, tiết kiệm gần bốn lần.
+
+11
+00:01:15.500 --> 00:01:22.600
+Phần ba: tự tay tính bảy tích Strassen với ví dụ hai nhân hai.
+
+12
+00:01:22.700 --> 00:01:32.000
+Bước một, tính bốn tích đầu M một đến M bốn bằng sáu mươi lăm, ba mươi lăm, trừ hai và tám.
+
+13
+00:01:32.100 --> 00:01:41.400
+Bước hai, tính tiếp ba tích M năm, M sáu, M bảy bằng hai mươi bốn, hai mươi hai và trừ ba mươi.
+
+14
+00:01:41.500 --> 00:01:51.600
+Bước ba, cộng trừ bảy tích đó để lắp ghép lại bốn ô kết quả mười chín, hai mươi hai, bốn mươi ba, năm mươi, khớp hoàn toàn.
+
+15
+00:01:51.700 --> 00:01:58.800
+Phần bốn: khi nào thực tế lập trình dùng thuật toán Strassen?
+
+16
+00:01:58.900 --> 00:02:08.200
+Với ma trận nhỏ dưới sáu mươi tư, chi phí cộng trừ phụ trội làm Strassen chậm hơn, nên thư viện chỉ dùng cho tầng ngoài rồi chuyển về nhân thường.
+
+17
+00:02:08.300 --> 00:02:17.600
+Ngoài ra, phép cộng trừ khối lớn có thể làm tăng nhẹ sai số dấu phẩy động nếu ma trận có số điều kiện cao.
+
+18
+00:02:17.700 --> 00:02:27.800
+Dù các thuật toán lý thuyết đạt số mũ hai phẩy ba bảy, hằng số ẩn quá lớn khiến Strassen vẫn là lựa chọn thực tế nhất.
+
+19
+00:02:27.900 --> 00:02:34.500
+Phần năm: câu hỏi tự kiểm nhanh.
+
+20
+00:02:34.600 --> 00:02:46.400
+Để nhân hai ma trận bốn nhân bốn bằng hai tầng đệ quy Strassen, ta cần bao nhiêu phép nhân so với sáu mươi tư của cách thường?
+
+21
+00:02:46.500 --> 00:03:04.755
+Đáp án là bảy bình phương bằng bốn mươi chín phép nhân, tiết kiệm ngay mười lăm phép nhân từ cỡ bốn nhân bốn.

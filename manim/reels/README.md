@@ -53,3 +53,6 @@ Khoá API ở `~/.config/gemini/tts.env` trên máy dựng: không in, không co
 | `la_0203_gauss_jordan.py` | `GaussJordanElimination` | `la-0203-gauss-jordan` | 02-03 |
 | `la_0204_rank_solutions.py` | `RankAndSolutions` | `la-0204-rank-solutions` | 02-04 |
 | `la_0205_homogeneous_general.py` | `HomogeneousGeneralSolution` | `la-0205-homogeneous-general` | 02-05 |
+| `la_0301_matrix_operations.py` | `MatrixOperations` | `la-0301-matrix-operations` | 03-01 |
+| `la_0305_transpose_symmetric_block.py` | `TransposeSymmetricBlock` | `la-0305-transpose-symmetric-block` | 03-05 |
+| `la_0306_strassen_fast_matmul.py` | `StrassenFastMatmul` | `la-0306-strassen-fast-matmul` | 03-06 |

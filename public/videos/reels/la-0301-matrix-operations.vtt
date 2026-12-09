@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:04.800
+Tại sao nhân hai ma trận lại không phải là nhân từng ô tương ứng với nhau?
+
+2
+00:00:04.900 --> 00:00:12.500
+Phần một: bốn phép toán cốt lõi trên ma trận và quy tắc kích thước.
+
+3
+00:00:12.600 --> 00:00:21.900
+Cộng và nhân vô hướng yêu cầu hai ma trận có cùng kích thước m nhân n, thực hiện trên từng phần tử tương ứng.
+
+4
+00:00:22.000 --> 00:00:31.300
+Nhân hai ma trận A cỡ m nhân k với B cỡ k nhân n: số cột của A bắt buộc bằng số hàng của B, mỗi ô kết quả là tích vô hướng hàng nhân cột.
+
+5
+00:00:31.400 --> 00:00:41.500
+Phép chuyển vị A T lật các hàng thành cột. Khi chuyển vị một tích, thứ tự bị đảo ngược: A B tất cả chuyển vị bằng B chuyển vị nhân A chuyển vị.
+
+6
+00:00:41.600 --> 00:00:48.200
+Phần hai: quan sát hoạt ảnh quét hàng nhân cột giữa ma trận C hai nhân ba và D ba nhân hai.
+
+7
+00:00:48.300 --> 00:00:51.400
+Ta xếp C bên trái và D bên phải. Kết quả C D sẽ có cỡ hai nhân hai.
+
+8
+00:00:51.500 --> 00:00:56.700
+Ô một, một: lấy hàng một của C nhân cột một của D: một nhân ba cộng không nhân hai cộng hai nhân một bằng năm.
+
+9
+00:00:56.800 --> 00:01:02.000
+Ô một, hai: hàng một của C nhân cột hai của D: một nhân một cộng không nhân một cộng hai nhân không bằng một.
+
+10
+00:01:02.100 --> 00:01:07.300
+Ô hai, một: hàng hai của C nhân cột một của D ra bốn.
+
+11
+00:01:07.400 --> 00:01:12.600
+Ô hai, hai: hàng hai của C nhân cột hai của D ra hai.
+
+12
+00:01:12.700 --> 00:01:19.800
+Chú ý nếu đảo thứ tự thành D nhân C, kết quả có cỡ ba nhân ba. Ngay cả khi cùng cỡ vuông, A B vẫn thường khác B A.
+
+13
+00:01:19.900 --> 00:01:27.000
+Phần ba: hai góc nhìn bổ sung cho tích ma trận với vectơ A x.
+
+14
+00:01:27.100 --> 00:01:36.400
+Cách một nhìn theo cột: A x là tổ hợp tuyến tính các cột của A với hệ số lấy từ x, ra không, hai, một.
+
+15
+00:01:36.500 --> 00:01:45.800
+Cách hai nhìn theo hàng: lấy từng hàng của A nhân vô hướng với x, cũng cho đúng kết quả không, hai, một.
+
+16
+00:01:45.900 --> 00:01:56.000
+Với hai ma trận vuông hai nhân hai, A B ra mười chín, hai hai, bốn ba, năm mươi, còn B A lại ra hai ba, ba bốn, ba mốt, bốn sáu.
+
+17
+00:01:56.100 --> 00:02:03.200
+Phần bốn: ba bẫy kinh điển và mẹo tối ưu khi tính toán.
+
+18
+00:02:03.300 --> 00:02:12.600
+Quy tắc cởi tất đi giày: A B chuyển vị bằng B chuyển vị nhân A chuyển vị thì kích thước hai bên mới khớp nhau.
+
+19
+00:02:12.700 --> 00:02:22.000
+Thứ hai, tích hai ma trận khác không vẫn có thể bằng ma trận không, nên tuyệt đối không được rút gọn hai vế.
+
+20
+00:02:22.100 --> 00:02:32.200
+Thứ ba, nhờ tính kết hợp, khi nhân chuỗi nhiều ma trận ta luôn đặt ngoặc sao cho kích thước trung gian nhỏ nhất.
+
+21
+00:02:32.300 --> 00:02:38.900
+Phần năm: câu hỏi tự kiểm nhanh.
+
+22
+00:02:39.000 --> 00:02:50.800
+Cho P cỡ ba nhân năm, Q cỡ năm nhân hai và R cỡ hai nhân ba. Tích P Q R có hợp lệ không và kết quả cỡ bao nhiêu?
+
+23
+00:02:50.900 --> 00:03:08.841
+Hợp lệ. P nhân Q ra ma trận ba nhân hai, nhân tiếp với R cỡ hai nhân ba cho kết quả là ma trận vuông cỡ ba nhân ba.

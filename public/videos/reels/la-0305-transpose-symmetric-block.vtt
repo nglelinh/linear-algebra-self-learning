@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:04.800
+Điều gì xảy ra khi ta lật một ma trận qua đường chéo chính của nó?
+
+2
+00:00:04.900 --> 00:00:12.500
+Phần một: ba cấu trúc ma trận đặc biệt gắn liền với phép chuyển vị.
+
+3
+00:00:12.600 --> 00:00:21.900
+Ma trận đối xứng có S chuyển vị bằng chính S. Mọi ma trận A T A trong thống kê và PCA đều luôn đối xứng.
+
+4
+00:00:22.000 --> 00:00:31.300
+Ma trận phản đối xứng có K chuyển vị bằng trừ K, đường chéo chính bằng không và mọi tích x T K x luôn bằng không.
+
+5
+00:00:31.400 --> 00:00:41.500
+Ma trận khối cho phép cắt ma trận lớn thành các khối con rồi nhân như phần tử thường, tiết kiệm rất nhiều phép tính.
+
+6
+00:00:41.600 --> 00:00:48.200
+Phần hai: hoạt ảnh lật qua đường chéo và tách một ma trận bất kỳ thành tổng đối xứng cộng phản đối xứng.
+
+7
+00:00:48.300 --> 00:00:52.100
+Lấy ma trận A gồm một, bốn, hai, ba. Đường chéo chính giữ nguyên là một và ba.
+
+8
+00:00:52.200 --> 00:00:58.400
+Đổi chỗ hai phần tử bốn và hai qua đường chéo, ta thu được ma trận chuyển vị A T.
+
+9
+00:00:58.500 --> 00:01:04.400
+Bây giờ lấy trung bình cộng của A và A T được ma trận đối xứng S gồm một, ba, ba, ba.
+
+10
+00:01:04.500 --> 00:01:13.100
+Lấy một nửa hiệu của A trừ A T được ma trận phản đối xứng K gồm không, một, trừ một, không. Cộng S và K lại ra đúng A ban đầu.
+
+11
+00:01:13.200 --> 00:01:20.300
+Phần ba: nhân và nghịch đảo theo khối cho ma trận bốn nhân bốn.
+
+12
+00:01:20.400 --> 00:01:29.700
+Chia A và B thành các khối hai nhân hai chứa ma trận không và ma trận đơn vị I.
+
+13
+00:01:29.800 --> 00:01:39.100
+Nhân theo khối chỉ cần tính A một một cộng C và hai lần C, thay vì sáu mươi bốn phép nhân số thông thường.
+
+14
+00:01:39.200 --> 00:01:49.300
+Với ma trận khối chéo, nghịch đảo của cả ma trận lớn chính là ghép các nghịch đảo của từng khối con trên đường chéo.
+
+15
+00:01:49.400 --> 00:01:56.500
+Phần bốn: tại sao ma trận đối xứng lại là vua trong học máy và vật lý?
+
+16
+00:01:56.600 --> 00:02:05.900
+Với mọi bảng dữ liệu A, tích A T A luôn vuông và đối xứng, đảm bảo trị riêng luôn thực.
+
+17
+00:02:06.000 --> 00:02:15.300
+Trong dạng toàn phương x T A x, phần phản đối xứng triệt tiêu hoàn toàn, chỉ còn phần đối xứng quyết định hình học.
+
+18
+00:02:15.400 --> 00:02:25.500
+Trên GPU hiện đại, phép nhân ma trận được chia thành từng khối nhỏ để vừa khít bộ nhớ siêu nhanh trên chip.
+
+19
+00:02:25.600 --> 00:02:32.200
+Phần năm: câu hỏi tự kiểm nhanh.
+
+20
+00:02:32.300 --> 00:02:44.100
+Cho ma trận A cỡ bốn nhân bảy bất kỳ. Tích A T A có kích thước bao nhiêu và có luôn đối xứng không?
+
+21
+00:02:44.200 --> 00:03:00.227
+A chuyển vị cỡ bảy nhân bốn nhân A cỡ bốn nhân bảy cho kết quả cỡ bảy nhân bảy, và luôn luôn đối xứng.

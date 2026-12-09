@@ -55,6 +55,10 @@ Còn khi ma trận có cấu trúc đặc biệt (nhiều khối $0$, khối đ�
 
 {% include interactive-frame.html path="interactives/chapter03/phep_toan_ma_tran.html?mode=T" title="Minh hoạ: chuyển vị và ma trận đối xứng" description="Bấm một ô của A để xem nó đi đâu trong Aᵀ; thẻ A + Aᵀ cho một ma trận đối xứng." height="560px" %}
 
+### Video ngắn: Chuyển vị, đối xứng và ma trận khối
+
+{% include reel.html src="la-0305-transpose-symmetric-block.mp4" caption="Phép lật qua đường chéo chính, tách mọi ma trận vuông thành phần đối xứng và phản đối xứng, quy tắc nhân ma trận khối và nghịch đảo ma trận khối đường chéo (3 phút 00 giây, có thuyết minh và phụ đề tiếng Việt)." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">

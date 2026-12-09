@@ -48,6 +48,10 @@ Vì tích $AB$ phụ thuộc vào ghép cặp hàng của $A$ với cột của 
 
 {% include interactive-frame.html path="interactives/chapter03/phep_toan_ma_tran.html?mode=add" title="Minh hoạ: các phép toán trên ma trận" description="Sửa A, B; chọn A + B, k·A, Aᵀ hoặc A·B và di chuột vào ô kết quả." height="560px" %}
 
+### Video ngắn: Phép toán ma trận — ghép hàng với cột
+
+{% include reel.html src="la-0301-matrix-operations.mp4" caption="Quy tắc kích thước, tích vô hướng hàng-cột với C(2×3)·D(3×2), nhân ma trận với vector, phép chứng minh AB ≠ BA và bẫy đảo thứ tự chuyển vị (AB)ᵀ = BᵀAᵀ (3 phút 09 giây, có thuyết minh và phụ đề tiếng Việt)." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">

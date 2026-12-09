@@ -44,6 +44,10 @@ Khi chia ma trận cỡ $n = 2^k$ thành 4 khối cỡ $n/2 \times n/2$:
 
 {% include interactive-frame.html path="interactives/chapter03/cannon.html" title="Minh hoạ: thuật toán Cannon nhân ma trận song song" description="Các khối của A dịch trái, khối của B dịch lên trên lưới bộ xử lý." height="760px" %}
 
+### Video ngắn: Thuật toán Strassen — 7 phép nhân thay vì 8
+
+{% include reel.html src="la-0306-strassen-fast-matmul.mp4" caption="So sánh độ phức tạp n³ và n^(log₂ 7), tính từng bước 7 tích phụ M₁ đến M₇ trên ví dụ cụ thể và lưu ý thực tế về điểm cắt lai trong thư viện BLAS/AI (3 phút 05 giây, có thuyết minh và phụ đề tiếng Việt)." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 Cho $A = \begin{bmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{bmatrix}$, $B = \begin{bmatrix} b_{11} & b_{12} \\ b_{21} & b_{22} \end{bmatrix}$. Đặt bảy tích trung gian:
