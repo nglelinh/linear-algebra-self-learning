@@ -46,6 +46,12 @@ Trong thực hành, ta vẽ các $\sigma_i$ (thường theo thang log) và chọ
 
 {% include interactive-frame.html path="interactives/chapter11/svd.html?mode=low" title="Minh hoạ: xấp xỉ hạng 1" description="Giữ σ₁u₁v₁ᵀ: elip dẹt thành đoạn thẳng, sai số bằng σ₂." height="640px" %}
 
+### Video ngắn: Xấp xỉ hạng thấp và định lý Eckart–Young
+
+{% include reel.html
+   src="la-1103-low-rank-eckart-young.mp4"
+   caption="Xếp lớp hạng một theo σᵢ giảm dần, hình học ép elip của định lý Eckart–Young, chọn hạng k tại mốc 95% năng lượng, ứng dụng hệ gợi ý – LoRA và khác biệt chuẩn phổ với Frobenius." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">

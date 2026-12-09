@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:13.335
+Biết rằng mọi ma trận đều tách được thành U Sigma V chuyển vị, nhưng làm sao tự tay tính ra ba ma trận đó? Bí mật nằm ở tích A chuyển vị A!
+
+00:00:04.600 --> 00:00:08.760
+Phần một: triệt tiêu ma trận U ở giữa.
+
+00:00:09.500 --> 00:00:27.503
+Khi nhân A chuyển vị với A, cặp U chuyển vị nhân U tự động biến mất thành ma trận đơn vị I. Phần còn lại V nhân Sigma bình nhân V chuyển vị chính là phép chéo hóa trực giao của ma trận đối xứng A chuyển vị A.
+
+00:00:25.000 --> 00:00:39.240
+Nhờ vậy, các cột của V chính là véc tơ riêng của A chuyển vị A, còn giá trị kỳ dị sigma i là căn bậc hai của các trị riêng đó.
+
+00:00:41.000 --> 00:00:48.346
+Phần hai: quy trình bốn bước tính tay SVD qua một ví dụ ma trận ba nhân hai.
+
+00:00:47.000 --> 00:00:59.803
+Đầu tiên, lập A chuyển vị A được ma trận hai, một và một, hai có hai trị riêng ba và một, cho sigma một bằng căn ba và sigma hai bằng một.
+
+00:01:00.000 --> 00:01:16.640
+Tiếp theo, lấy A nhân v một chia căn ba ra ngay u một; lấy A nhân v hai ra u hai. Cuối cùng bổ sung u ba vuông góc với cả hai để hoàn tất cơ sở trực chuẩn.
+
+00:01:23.000 --> 00:01:29.148
+Phần ba: cảnh báo sống còn — tuyệt đối không tính U và V độc lập nhau!
+
+00:01:29.000 --> 00:01:44.474
+Mỗi véc tơ riêng luôn có thể đảo dấu dương hay âm. Nếu tính U từ A A chuyển vị rồi tính V riêng từ A chuyển vị A, rất dễ bị ngược dấu khiến U Sigma V chuyển vị ra âm A.
+
+00:01:44.500 --> 00:02:01.178
+Hãy luôn tính một bên rồi suy bên kia bằng u i bằng A v i chia sigma i. Nếu ma trận nhiều cột hơn hàng, tính U từ A A chuyển vị nhỏ hơn rồi lấy v i bằng A chuyển vị u i chia sigma i.
+
+00:01:59.500 --> 00:02:04.620
+Phần bốn: đẳng thức bảo toàn năng lượng Frobenius.
+
+00:02:05.000 --> 00:02:22.440
+Tổng bình phương mọi phần tử của A trong ví dụ vừa rồi bằng bốn, đúng khít tổng bình phương các giá trị kỳ dị ba cộng một bằng bốn — vì các phép quay trực giao không làm đổi độ dài.
+
+00:02:32.500 --> 00:02:39.574
+Phần năm: lý do máy tính không bao giờ lập A chuyển vị A khi tính SVD.
+
+00:02:39.000 --> 00:03:01.240
+Số thực sáu mươi bốn bit chỉ có mười sáu chữ số chính xác. Lập A chuyển vị A làm bình phương chỉ số điều kiện lên mười mũ mười sáu, nuốt sạch chữ số nhỏ. Vì vậy NumPy dùng biến đổi Householder trực tiếp trên A!

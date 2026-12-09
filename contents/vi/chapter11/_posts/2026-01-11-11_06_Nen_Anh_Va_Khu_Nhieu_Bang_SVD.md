@@ -47,6 +47,12 @@ Vậy các giá trị kỳ dị của $\tilde A$ lớn hơn hẳn $s(\sqrt m + \
 
 {% include interactive-frame.html path="interactives/chapter11/nen_anh.html" title="Minh hoạ: nén ảnh và khử nhiễu bằng SVD" description="Kéo k để giữ k giá trị kỳ dị lớn nhất, thêm nhiễu để thấy SVD khử nhiễu." height="600px" %}
 
+### Video ngắn: Nén ảnh và khử nhiễu bằng cắt cụt SVD
+
+{% include reel.html
+   src="la-1106-svd-image-compression-denoising.mp4"
+   caption="Tỷ lệ nén ảnh xám bằng hạng k, cơ chế tách tín hiệu có cấu trúc khỏi nhiễu trắng phẳng dưới ngưỡng s(√m + √n), tách nền video giám sát và chọn ngưỡng k tối ưu." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 Theo định lý Eckart–Young (Bài 11-03), sai số tương đối khi nén ảnh bằng $A_k$ là:

@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:12.269
+Trên đường tròn đơn vị, hướng nào khiến một dạng toàn phương vươn cao nhất và thấp nhất? Thương Rayleigh gắn kết trực tiếp tối ưu hóa với trị riêng!
+
+00:00:04.600 --> 00:00:10.876
+Phần một: quét véc tơ đơn vị x quanh đường tròn và đo giá trị thương Rayleigh.
+
+00:00:10.000 --> 00:00:25.342
+Với ma trận năm, hai và hai, hai có trị riêng sáu và một, khi ta xoay x quanh đường tròn đơn vị, giá trị R x luôn dao động nằm gọn giữa trị riêng nhỏ nhất một và lớn nhất sáu.
+
+00:00:24.000 --> 00:00:34.240
+Nó chạm đỉnh sáu đúng lúc x trùng hướng riêng q một, và chạm đáy một khi đi qua hướng riêng vuông góc q hai.
+
+00:00:43.000 --> 00:00:48.120
+Phần hai: tại sao lại có giới hạn đẹp như vậy?
+
+00:00:48.500 --> 00:01:07.176
+Khi biểu diễn x trong cơ sở trực chuẩn các véc tơ riêng, x chuyển vị A x biến thành tổng lam đa i nhân y i bình. Vì tổng các y i bình luôn bằng một, thương Rayleigh thực chất là trung bình có trọng số của các trị riêng!
+
+00:01:04.000 --> 00:01:18.560
+Muốn đạt cực đại, ta dồn toàn bộ một trăm phần trăm trọng số vào trị riêng lớn nhất. Muốn đạt cực tiểu, ta dồn toàn bộ vào trị riêng nhỏ nhất.
+
+00:01:20.500 --> 00:01:26.255
+Phần ba: ràng buộc trực giao và định lý cho các trị riêng tiếp theo.
+
+00:01:26.500 --> 00:01:40.767
+Trong không gian ba chiều, nếu cấm không cho x đi theo hướng q một bằng ràng buộc x vuông góc q một, thì véc tơ x buộc phải nằm trên mặt phẳng xích đạo.
+
+00:01:41.000 --> 00:01:53.640
+Lúc này trọng số y một bị khóa bằng không, nên giá trị lớn nhất mới trên xích đạo rơi xuống đúng bằng trị riêng lớn thứ hai lam đa hai!
+
+00:01:58.000 --> 00:02:04.145
+Phần bốn: nền tảng của PCA và phép hội tụ bậc hai kỳ diệu.
+
+00:02:04.000 --> 00:02:19.474
+Trong phân tích thành phần chính PCA, trục đầu tiên tối đa hóa phương sai u chuyển vị C u chính là véc tơ riêng lớn nhất; trục thứ hai vuông góc với nó là trị riêng thứ hai.
+
+00:02:18.500 --> 00:02:35.043
+Đặc biệt, nếu véc tơ x chỉ xấp xỉ véc tơ riêng với sai số epsilon, thì thương Rayleigh chính xác tới bậc hai epsilon bình phương — sai số một phần trăm cho độ chính xác một phần vạn!
+
+00:02:35.000 --> 00:02:41.240
+Phần năm: cảnh báo quan trọng khi ma trận không đối xứng.
+
+00:02:42.000 --> 00:03:05.367
+Xét ma trận không, bốn và không, không có cả hai trị riêng đều bằng không. Nhưng tại hướng một phần căn hai, một phần căn hai, thương Rayleigh lại bằng hai, lớn hơn hẳn trị riêng! Đó là vì giả thiết đối xứng là bắt buộc; thực chất R x luôn đo trị riêng của phần đối xứng A cộng A chuyển vị chia hai.

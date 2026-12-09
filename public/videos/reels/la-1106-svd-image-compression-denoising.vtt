@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:12.276
+Chỉ giữ lại vài giá trị kỳ dị đầu tiên của một bức ảnh không chỉ giúp nén dung lượng gấp năm lần, mà còn tự động gột sạch nhiễu ngẫu nhiên!
+
+00:00:04.600 --> 00:00:09.720
+Phần một: nén ảnh xám bằng xấp xỉ hạng k.
+
+00:00:10.000 --> 00:00:22.262
+Mỗi bức ảnh xám thực chất là một ma trận điểm ảnh. Ảnh tự nhiên có nhiều vùng trơn và cạnh lặp, nên các giá trị kỳ dị giảm rất nhanh.
+
+00:00:22.500 --> 00:00:36.420
+Với ảnh năm trăm mười hai nhân năm trăm mười hai, giữ hạng năm mươi chỉ tốn khoảng mười chín phẩy sáu phần trăm dung lượng gốc mà ảnh tái tạo vẫn sắc nét.
+
+00:00:43.000 --> 00:00:48.755
+Phần hai: tại sao cắt cụt SVD lại khử được nhiễu?
+
+00:00:49.000 --> 00:01:02.280
+Vì nhiễu trắng ngẫu nhiên không có cấu trúc, năng lượng của nó trải đều trên mọi hướng và nằm phẳng bên dưới ngưỡng s nhân căn m cộng căn n.
+
+00:01:04.500 --> 00:01:19.860
+Ngược lại, tín hiệu thật có cấu trúc nên tập trung vọt hẳn lên ở vài giá trị kỳ dị đầu tiên. Cắt bỏ phần đuôi bên dưới ngưỡng là ta cắt đúng phần nhiễu!
+
+00:01:22.000 --> 00:01:27.764
+Phần ba: quan sát phép khử nhiễu trực quan trên lưới điểm ảnh.
+
+00:01:28.000 --> 00:01:43.765
+Bắt đầu từ ma trận bị nhiễu lốm đốm, khi ta cắt cụt và chỉ giữ lại hai giá trị kỳ dị lớn nhất vượt ngưỡng, các hạt nhiễu lập tức tan biến, trả lại hình chữ thập sạch sẽ.
+
+00:01:44.000 --> 00:01:57.280
+Về mặt định lượng, sai số sau cắt cụt tỷ lệ với căn k nhân chuẩn phổ của nhiễu, nhỏ hơn gấp bội so với tổng năng lượng nhiễu ban đầu.
+
+00:01:59.000 --> 00:02:04.869
+Phần bốn: tách nền video giám sát và cách chọn ngưỡng k tối ưu.
+
+00:02:05.000 --> 00:02:19.560
+Xếp mỗi khung hình camera thành một cột ma trận, phần nền tĩnh chỉ nằm ở hạng một đến ba, còn xe cộ di chuyển hiện rõ trong phần dư A trừ A k.
+
+00:02:20.500 --> 00:02:34.740
+Khi chọn k, đừng chọn quá nhỏ kẻo ảnh bị mờ nhòe, cũng đừng chọn quá lớn kẻo lọt nhiễu trở lại — điểm đáy tối ưu nằm ngay tại ngưỡng nhiễu.
+
+00:02:35.000 --> 00:02:41.756
+Phần năm: bài tự kiểm ước lượng ngưỡng cho ma trận nhiễu bốn trăm nhân bốn trăm.
+
+00:02:42.000 --> 00:03:00.198
+Với độ lệch chuẩn nhiễu s bằng hai, tổng năng lượng Frobenius lên tới tám trăm, nhưng trải đều trên bốn trăm hướng nên giá trị kỳ dị lớn nhất của nhiễu chỉ khoảng tám mươi. Ta chỉ cần giữ các giá trị vượt hẳn tám mươi!

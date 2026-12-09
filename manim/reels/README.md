@@ -71,3 +71,9 @@ Khoá API ở `~/.config/gemini/tts.env` trên máy dựng: không in, không co
 | `la-0706-qr-factorization` | `la_0706_qr_factorization.py` | `QRFactorization` | `07_06_Phan_Ra_QR.md` |
 | `la-0707-orthogonal-matrices-rotations-reflections` | `la_0707_orthogonal_matrices_rotations_reflections.py` | `OrthogonalMatricesRotationsReflections` | `07_07_Ma_Tran_Truc_Giao_Phep_Quay_Va_Phan_Xa.md` |
 | `la-0802-normal-equations` | `la_0802_normal_equations.py` | `NormalEquations` | `08_02_Phuong_Trinh_Chuan.md` |
+| `la_1006_rayleigh_quotient.py` | `RayleighQuotient` | `la-1006-rayleigh-quotient` | 10-06 |
+| `la_1102_computing_svd.py` | `ComputingSVD` | `la-1102-computing-svd` | 11-02 |
+| `la_1103_low_rank_eckart_young.py` | `LowRankEckartYoung` | `la-1103-low-rank-eckart-young` | 11-03 |
+| `la_1104_pseudoinverse.py` | `Pseudoinverse` | `la-1104-pseudoinverse` | 11-04 |
+| `la_1106_svd_image_compression_denoising.py` | `SVDImageCompressionDenoising` | `la-1106-svd-image-compression-denoising` | 11-06 |
+| `la_1202_rotations_in_r3.py` | `RotationsInR3` | `la-1202-rotations-in-r3` | 12-02 |

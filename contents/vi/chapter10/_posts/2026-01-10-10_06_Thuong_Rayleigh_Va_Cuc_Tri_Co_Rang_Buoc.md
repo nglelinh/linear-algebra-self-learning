@@ -44,6 +44,12 @@ Vì các trọng số $y_i^2 \ge 0$ có tổng bằng $1$, $x^T A x$ chẳng qua
 
 {% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=ray" title="Minh hoạ: Thương Rayleigh trên đường tròn đơn vị" description="Kéo x trên đường tròn, xem R(x) nằm giữa hai trị riêng" height="640px" %}
 
+### Video ngắn: Thương Rayleigh và cực trị có ràng buộc trực giao
+
+{% include reel.html
+   src="la-1006-rayleigh-quotient.mp4"
+   caption="Quét vector đơn vị trên đường tròn để thấy R(x) là trung bình có trọng số của các trị riêng, ràng buộc trực giao x ⊥ q₁, hội tụ bậc hai ε² trong PCA và bẫy ma trận không đối xứng." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
