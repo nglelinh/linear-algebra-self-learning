@@ -36,6 +36,10 @@ Thay vì nhảy thẳng xuống đáy bằng nghịch đảo ma trận, thuật 
 
 {% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=fit" title="Minh hoạ: hồi quy tuyến tính bằng ma trận" description="Kéo các điểm dữ liệu, đổi bậc đa thức, xem nghiệm của XᵀXβ = Xᵀy." height="680px" %}
 
+### Video ngắn: Hồi quy tuyến tính dưới dạng ma trận
+
+{% include reel.html src="la-1402-matrix-linear-regression.mp4" caption="Phương trình chuẩn, Hessian và điều kiện bước học Gradient Descent, chuẩn hóa đặc trưng giảm số điều kiện κ." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">

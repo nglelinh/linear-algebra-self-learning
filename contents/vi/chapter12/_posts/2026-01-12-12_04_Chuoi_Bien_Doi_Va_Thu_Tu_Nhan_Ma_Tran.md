@@ -34,6 +34,10 @@ Tương tự, khi đặt camera vào cảnh tại tư thế $C = T(c) R_c$, ta k
 
 {% include interactive-frame.html path="interactives/chapter12/dong_nhat_2d.html?mode=order" title="Minh hoạ: T·R khác R·T" description="Cùng một phép quay và tịnh tiến, đổi thứ tự nhân cho ra hai kết quả khác nhau." height="640px" %}
 
+### Video ngắn: Thứ tự nhân ma trận P·V·M và ma trận pháp tuyến
+
+{% include reel.html src="la-1204-transform-order-pvm.mp4" caption="Tại sao phải nhân theo thứ tự T·R·S, quy ước cột vs hàng và ma trận pháp tuyến (A⁻¹)ᵀ trong đồ họa 3D." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">

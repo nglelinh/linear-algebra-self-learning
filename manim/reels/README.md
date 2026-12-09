@@ -77,3 +77,9 @@ Khoá API ở `~/.config/gemini/tts.env` trên máy dựng: không in, không co
 | `la_1002_orthogonal_diagonalization.py` | `OrthogonalDiagonalization` | `la-1002-orthogonal-diagonalization` | 10-02 |
 | `la_1004_positive_definite.py` | `PositiveDefinite` | `la-1004-positive-definite` | 10-04 |
 | `la_1005_sylvester_cholesky.py` | `SylvesterCholesky` | `la-1005-sylvester-cholesky` | 10-05 |
+| `la-1204-transform-order-pvm` | `la_1204_transform_order_pvm.py` | `TransformOrderPVM` | `2026-01-12-12_04_Chuoi_Bien_Doi_Va_Thu_Tu_Nhan_Ma_Tran.md` |
+| `la-1301-markov-chains` | `la_1301_markov_chains.py` | `MarkovChains` | `2026-01-13-13_01_Chuoi_Markov_Va_Ma_Tran_Chuyen.md` |
+| `la-1303-markov-convergence-lambda2` | `la_1303_markov_convergence_lambda2.py` | `MarkovConvergenceLambda2` | `2026-01-13-13_03_Toc_Do_Hoi_Tu_Va_Tri_Rieng_Thu_Hai.md` |
+| `la-1402-matrix-linear-regression` | `la_1402_matrix_linear_regression.py` | `MatrixLinearRegression` | `2026-01-14-14_02_Hoi_Quy_Tuyen_Tinh_Duoi_Dang_Ma_Tran.md` |
+| `la-1404-matrix-factorization-recsys` | `la_1404_matrix_factorization_recsys.py` | `MatrixFactorizationRecsys` | `2026-01-14-14_04_He_Goi_Y_Bang_Phan_Ra_Ma_Tran.md` |
+| `la-1405-tensors-shapes-einsum` | `la_1405_tensors_shapes_einsum.py` | `TensorsShapesEinsum` | `2026-01-14-14_05_Tensor_Va_Hinh_Dang_Du_Lieu.md` |
