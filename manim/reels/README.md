@@ -71,3 +71,9 @@ Khoá API ở `~/.config/gemini/tts.env` trên máy dựng: không in, không co
 | `la-0706-qr-factorization` | `la_0706_qr_factorization.py` | `QRFactorization` | `07_06_Phan_Ra_QR.md` |
 | `la-0707-orthogonal-matrices-rotations-reflections` | `la_0707_orthogonal_matrices_rotations_reflections.py` | `OrthogonalMatricesRotationsReflections` | `07_07_Ma_Tran_Truc_Giao_Phep_Quay_Va_Phan_Xa.md` |
 | `la-0802-normal-equations` | `la_0802_normal_equations.py` | `NormalEquations` | `08_02_Phuong_Trinh_Chuan.md` |
+| `la_0907_linear_odes.py` | `LinearODEs` | `la-0907-linear-odes` | 09-07 |
+| `la_0908_cayley_hamilton_jordan.py` | `CayleyHamiltonJordan` | `la-0908-cayley-hamilton-jordan` | 09-08 |
+| `la_1001_spectral_theorem_symmetric.py` | `SpectralTheoremSymmetric` | `la-1001-spectral-theorem-symmetric` | 10-01 |
+| `la_1002_orthogonal_diagonalization.py` | `OrthogonalDiagonalization` | `la-1002-orthogonal-diagonalization` | 10-02 |
+| `la_1004_positive_definite.py` | `PositiveDefinite` | `la-1004-positive-definite` | 10-04 |
+| `la_1005_sylvester_cholesky.py` | `SylvesterCholesky` | `la-1005-sylvester-cholesky` | 10-05 |

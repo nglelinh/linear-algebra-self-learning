@@ -49,6 +49,12 @@ Nếu chuyển sang toạ độ riêng của $A$ (Bài 09-04), hệ ràng buộc
 
 {% include interactive-frame.html path="interactives/chapter09/pha.html?preset=saddle" title="Minh hoạ: bức tranh pha của x′ = Ax" description="Chọn nút, yên ngựa, xoáy, tâm; bấm vào hình để thả điểm ban đầu." height="640px" %}
 
+### Video ngắn: Hệ phương trình vi phân tuyến tính x′ = Ax và bức tranh pha
+
+{% include reel.html
+   src="la-0907-linear-odes.mp4"
+   caption="Tách hệ trao đổi nhiệt ghép đôi bằng vector riêng, bốn bức tranh pha quanh gốc tọa độ, hàm mũ ma trận eᴬᵗ, lò xo giảm chấn và điều kiện ổn định Re(λ) < 0." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">

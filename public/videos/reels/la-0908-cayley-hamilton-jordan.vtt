@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:12.139
+Một ma trận có thể tự triệt tiêu khi thay vào chính đa thức đặc trưng của nó không? Câu trả lời luôn là có — đó là Định lý Cayley Hamilton.
+
+00:00:04.600 --> 00:00:09.510
+Phần một: kiểm chứng trực tiếp Định lý Cayley Hamilton.
+
+00:00:09.500 --> 00:00:23.227
+Xét ma trận bốn, một và hai, ba với đa thức đặc trưng lam đa bình trừ bảy lam đa cộng mười. Thử thay lam đa bằng ma trận A và số mười bằng mười I.
+
+00:00:22.000 --> 00:00:41.200
+Cộng ba ma trận A bình, trừ bảy A và mười I lại, từng phần tử triệt tiêu chính xác về không! Khi A chéo hóa được, p của A chính là P nhân p của D nhân P nghịch đảo nên tự động bằng không.
+
+00:00:41.500 --> 00:00:46.759
+Phần hai: mẹo tính nghịch đảo và hạ bậc lũy thừa cực nhanh.
+
+00:00:47.000 --> 00:01:00.258
+Từ đẳng thức A bình bằng bảy A trừ mười I, nhân hai vế với A nghịch đảo ta rút ra ngay A nghịch đảo bằng bảy I trừ A chia mười mà không cần khử Gauss.
+
+00:01:00.500 --> 00:01:17.140
+Còn muốn tính A lập phương hay A mũ một nghìn, ta cứ thay dần A bình bằng bảy A trừ mười I. Nhờ đó mọi lũy thừa của ma trận cỡ n đều hạ về tổ hợp bậc nhỏ hơn n.
+
+00:01:18.500 --> 00:01:24.100
+Phần ba: điều gì xảy ra khi ma trận thiếu véc tơ riêng?
+
+00:01:24.500 --> 00:01:37.264
+Hãy nhìn khối Jordan hai, một và không, hai. Ta tách nó thành phép co giãn hai I cộng với ma trận trượt lũy linh N thỏa mãn N bình bằng không.
+
+00:01:37.500 --> 00:01:53.180
+Khi tác động lên hình vuông đơn vị, hai I phóng to gấp đôi trước, rồi N kéo nghiêng sang phải. Cả mặt phẳng chỉ còn đúng một hướng riêng nằm ngang, không thể chéo hóa được.
+
+00:01:57.000 --> 00:02:03.543
+Phần bốn: vì sao khối Jordan sinh ra thừa số k và t nhân e mũ trừ t?
+
+00:02:03.000 --> 00:02:15.766
+Vì hai I giao hoán với N và N bình bằng không, khai triển nhị thức của J mũ k và e mũ t J tự động cắt cụt chỉ còn đúng hai số hạng.
+
+00:02:16.000 --> 00:02:30.880
+Đó là lý do đường cong vàng t nhân e mũ trừ t vọt lên đạt đỉnh tại t bằng một rồi mới tắt dần — dấu ấn đặc trưng của ma trận thiếu hướng riêng.
+
+00:02:34.000 --> 00:02:40.720
+Phần năm: chuỗi véc tơ riêng tổng quát và bài tự kiểm dạng Jordan.
+
+00:02:41.000 --> 00:03:00.159
+Với ma trận có trị riêng kép hai, ta tìm véc tơ tổng quát v hai sao cho A trừ hai I nhân v hai bằng v một. Tổng quát, với đa thức lam đa trừ hai mũ bốn, năm phân hoạch của số bốn cho đúng năm cấu trúc dạng Jordan khác nhau!
