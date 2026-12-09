@@ -1,0 +1,29 @@
+Soạn mới hoặc nâng cấp bài giảng khóa học song ngữ Việt - Anh trên nền tảng Jekyll (Giải tích, Đại số tuyến tính, Toán đại học) theo quy trình sư phạm 8 bước và hệ thống bài tập 5 bậc. Dùng khi người dùng yêu cầu soạn bài giảng, chuẩn hóa/nâng cấp bài học hoặc đồng bộ VI-EN trong các kho khóa học tự học.
+
+Instructions
+Soạn bài giảng 8 bước và Bài tập 5 bậc
+Quy trình chuẩn hóa bài giảng song ngữ Việt - Anh cho các khóa học tự học trên Jekyll.
+
+Khi nào sử dụng
+Khi soạn bài giảng mới hoặc nâng cấp bài giảng hiện có trong contents/{vi,en}/chapterXX/_posts/.
+Khi đồng bộ cấu trúc sư phạm giữa bản tiếng Việt và bản tiếng Anh.
+Quy trình sư phạm 8 bước
+Mục tiêu học tập: Giữ nguyên khối <div class="textbook-objectives" markdown="1">.
+Bài toán mở đầu: ## 1. Bài toán mở đầu / ## 1. Opening Problem, dẫn nhập từ bài toán thực tế hoặc câu hỏi trực quan, kết thúc bằng **Câu hỏi:** / **Question:**.
+Trực giác và Khám phá: ## 2. Trực giác và Khám phá / ## 2. Intuition and Exploration, giải thích trực giác và đặt tự nhiên toàn bộ các mã nhúng {% include interactive-frame.html ... %} (Minh hoạ) và {% include reel.html ... %} (video ngắn).
+Định nghĩa và Kết quả chính: ## 3. Định nghĩa và Kết quả chính / ## 3. Formal Definitions and Main Results với các khối <div class="textbook-definition|textbook-theorem|textbook-lemma|textbook-proof|textbook-statement" markdown="1">.
+Ví dụ minh họa và Tính toán: ## 4. Ví dụ minh họa và Tính toán / ## 4. Worked Examples and Computation với <div class="textbook-example" markdown="1">, tính tay từng bước có kiểm tra số liệu.
+Ứng dụng: ## 5. Ứng dụng / ## 5. Applications gắn với kỹ thuật, đồ họa, học máy hoặc khoa học dữ liệu.
+Bài tập và mở rộng: ## 6. Bài tập và mở rộng / ## 6. Exercises and Extensions:
+### Bậc 1: Tính toán cơ bản / ### Tier 1: Computational (kèm <details markdown="1">)
+### Bậc 2: Hiểu khái niệm / ### Tier 2: Conceptual (kèm <details markdown="1">)
+### Bậc 3: Phân tích và Chứng minh / ### Tier 3: Analytical & Proofs (kèm <details markdown="1">)
+### Bậc 4: So sánh và Tư duy phản biện / ### Tier 4: Comparative & Critical Thinking (kèm <details markdown="1">)
+### Bậc 5: Khám phá mở rộng / ### Tier 5: Exploratory (câu hỏi mở, không đáp án)
+**Luyện tập thêm.** / **Additional Practice.**: giữ nguyên toàn bộ bài tập gốc và các bài tổng hợp chương cùng <details markdown="1"> đáp án.
+Tóm tắt: ## Tóm tắt / ## Summary trong <div class="content-box summary-box textbook-block" markdown="1">.
+Kiểm tra và bảo toàn
+Bảo toàn nguyên vẹn YAML frontmatter, mọi mã nhúng {% include ... %} và liên kết nội bộ {{ site.baseurl }}.
+Bản tiếng Anh sạch tiếng Việt, xóa mọi nhãn (Minh hoạ) còn sót.
+Không đưa thông tin IUH hay dữ liệu sinh viên vào kho.
+Kiểm tra công thức LaTeX bằng script của repo (như python3 tools/check_latex.py --no-src --quiet hoặc tools/fix_math.sh) đạt 0 lỗi trước khi commit.
