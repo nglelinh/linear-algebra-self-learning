@@ -43,6 +43,10 @@ Khi đó bước chuyển sang ngày mai chỉ là một phép nhân ma trận $
 
 {% include interactive-frame.html path="interactives/chapter13/markov.html?mode=chain" title="Minh hoạ: ma trận chuyển trạng thái" description="Sửa P, kéo bước k để xem xác suất ở mỗi trạng thái thay đổi." height="640px" %}
 
+### Video ngắn: Chuỗi Markov và ma trận chuyển trạng thái
+
+{% include reel.html src="la-1301-markov-chains.mp4" caption="Trực giác mô hình thời tiết 2 trạng thái, phân phối dừng π, tính chất tổng cột bằng 1 và bước đi chu kỳ." %}
+
 ## 3. Định nghĩa chính thức và Kết quả chính
 
 <div class="textbook-definition" markdown="1">

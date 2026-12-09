@@ -71,3 +71,9 @@ Khoá API ở `~/.config/gemini/tts.env` trên máy dựng: không in, không co
 | `la-0706-qr-factorization` | `la_0706_qr_factorization.py` | `QRFactorization` | `07_06_Phan_Ra_QR.md` |
 | `la-0707-orthogonal-matrices-rotations-reflections` | `la_0707_orthogonal_matrices_rotations_reflections.py` | `OrthogonalMatricesRotationsReflections` | `07_07_Ma_Tran_Truc_Giao_Phep_Quay_Va_Phan_Xa.md` |
 | `la-0802-normal-equations` | `la_0802_normal_equations.py` | `NormalEquations` | `08_02_Phuong_Trinh_Chuan.md` |
+| `la-1204-transform-order-pvm` | `la_1204_transform_order_pvm.py` | `TransformOrderPVM` | `2026-01-12-12_04_Chuoi_Bien_Doi_Va_Thu_Tu_Nhan_Ma_Tran.md` |
+| `la-1301-markov-chains` | `la_1301_markov_chains.py` | `MarkovChains` | `2026-01-13-13_01_Chuoi_Markov_Va_Ma_Tran_Chuyen.md` |
+| `la-1303-markov-convergence-lambda2` | `la_1303_markov_convergence_lambda2.py` | `MarkovConvergenceLambda2` | `2026-01-13-13_03_Toc_Do_Hoi_Tu_Va_Tri_Rieng_Thu_Hai.md` |
+| `la-1402-matrix-linear-regression` | `la_1402_matrix_linear_regression.py` | `MatrixLinearRegression` | `2026-01-14-14_02_Hoi_Quy_Tuyen_Tinh_Duoi_Dang_Ma_Tran.md` |
+| `la-1404-matrix-factorization-recsys` | `la_1404_matrix_factorization_recsys.py` | `MatrixFactorizationRecsys` | `2026-01-14-14_04_He_Goi_Y_Bang_Phan_Ra_Ma_Tran.md` |
+| `la-1405-tensors-shapes-einsum` | `la_1405_tensors_shapes_einsum.py` | `TensorsShapesEinsum` | `2026-01-14-14_05_Tensor_Va_Hinh_Dang_Du_Lieu.md` |
