@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:08.673
+Đằng sau bài toán khớp một đường thẳng vào dữ liệu là cả một hình học tuyệt đẹp của ma trận và trị riêng!
+
+00:00:04.600 --> 00:00:09.720
+Phần một: khớp bốn điểm dữ liệu bằng phương trình chuẩn.
+
+00:00:10.000 --> 00:00:23.760
+Với bốn điểm không một, một ba, hai bốn và ba sáu, ta lập ma trận X chuyển vị X bằng bốn sáu, sáu mười bốn và X chuyển vị y bằng mười bốn, hai mươi chín.
+
+00:00:24.000 --> 00:00:37.760
+Giải hệ ta tìm được nghiệm tối ưu w sao bằng một phẩy một, một phẩy sáu với sai số bình phương trung bình cực tiểu chỉ không phẩy không năm.
+
+00:00:42.500 --> 00:00:47.460
+Phần hai: Gradient Descent trên bề mặt hàm mất mát.
+
+00:00:48.500 --> 00:01:00.761
+Ma trận Hessian H bằng hai phần n X chuyển vị X có hai trị riêng là không phẩy năm chín năm và tám phẩy bốn không năm.
+
+00:01:01.000 --> 00:01:19.401
+Bước học tối ưu ê ta sao bằng không phẩy hai hai hai đưa điểm khởi tạo hội tụ đều đặn vào w sao. Nhưng chỉ cần tăng lên không phẩy hai năm, vượt ngưỡng hai chia lambda max, thuật toán sẽ văng ra và phân kỳ ngay!
+
+00:01:19.500 --> 00:01:24.761
+Phần ba: chuẩn hóa đặc trưng để giảm số điều kiện kappa.
+
+00:01:25.000 --> 00:01:39.400
+Khi các đặc trưng chênh lệch thang đo, đường đồng mức là hình elip rất dẹt với số điều kiện kappa lớn, làm Gradient Descent chạy zích zắc chậm chạp.
+
+00:01:41.000 --> 00:01:51.240
+Chuẩn hóa dữ liệu kéo hình elip về gần tròn hơn, giảm mạnh kappa và tăng tốc độ hội tụ lên nhiều lần.
+
+00:01:56.500 --> 00:02:01.940
+Phần bốn: mở rộng sang dữ liệu lớn và nhiều đầu ra.
+
+00:02:02.500 --> 00:02:27.460
+Khi có hàng triệu mẫu, Mini-batch SGD giảm chi phí mỗi bước xuống tỷ lệ với kích thước lô nhỏ. Còn khi dự đoán nhiều biến y cùng lúc, ta chỉ cần phân rã QR một lần cho X rồi giải đồng thời toàn bộ ma trận trọng số W.
+
+00:02:33.500 --> 00:02:38.620
+Phần năm: chọn đúng công cụ cho bài toán thực tế.
+
+00:02:39.500 --> 00:02:56.620
+Khi số chiều nhỏ hãy giải trực tiếp bằng QR hoặc SVD để ổn định số học; còn khi dữ liệu khổng lồ, hãy kết hợp chuẩn hóa đặc trưng với Gradient Descent!

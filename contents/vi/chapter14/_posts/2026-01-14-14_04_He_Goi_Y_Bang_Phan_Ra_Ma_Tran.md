@@ -44,6 +44,10 @@ Do $R \approx UV^T$ có tới $(m + n)k$ ẩn số nhân với nhau nên hàm m�
 
 {% include interactive-frame.html path="interactives/chapter14/goi_y.html" title="Minh hoạ: hệ gợi ý bằng phân rã ma trận" description="Bấm vào ô để sửa điểm, kéo hạng k và λ, xem các ô trống được dự đoán." height="820px" %}
 
+### Video ngắn: Hệ gợi ý bằng phân rã ma trận
+
+{% include reel.html src="la-1404-matrix-factorization-recsys.mp4" caption="Không gian gu ẩn 2 chiều, thuật toán luân phiên ALS, điều chuẩn L2 và quy mô Netflix Prize." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">

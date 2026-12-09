@@ -35,6 +35,10 @@ Hai thao tác dễ bị nhầm lẫn nhất trên tensor là **reshape** và **c
 
 {% include interactive-frame.html path="interactives/chapter14/tensor.html" title="Minh hoạ: tensor và hình dạng dữ liệu" description="Đổi kích thước, chọn phần tử, thớ hoặc lát cắt, xem vị trí trong bộ nhớ." height="760px" %}
 
+### Video ngắn: Tensor, hình dạng dữ liệu và Einsum
+
+{% include reel.html src="la-1405-tensors-shapes-einsum.mp4" caption="Lô ảnh 4D, bẫy reshape vs permute, quy tắc Broadcasting từ phải sang trái, Einsum và Transformer Attention." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
