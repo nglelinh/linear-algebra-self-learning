@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:14.014
+Với ma trận hàng nghìn chiều, tìm toàn bộ trị riêng chỉ để kiểm tra xác định dương quá tốn kém. Tiêu chuẩn Sylvester và phân rã Cholesky giải quyết việc đó cực nhanh!
+
+00:00:04.600 --> 00:00:10.477
+Phần một: tiêu chuẩn Sylvester — cắt góc trên trái tăng dần.
+
+00:00:10.000 --> 00:00:23.755
+Ta tính lần lượt các định thức con chính đầu ở góc trên trái. Với ma trận ba nhân ba này, D một bằng bốn, D hai bằng mười sáu, và D ba bằng sáu mươi bốn.
+
+00:00:24.000 --> 00:00:35.520
+Cả ba định thức đều dương, kết luận ngay ma trận xác định dương mà không cần giải phương trình bậc ba tìm trị riêng!
+
+00:00:41.500 --> 00:00:47.375
+Phần hai: liên hệ với trụ khử Gauss và bẫy nửa xác định dương.
+
+00:00:47.500 --> 00:01:01.250
+Khi mọi D k dương, phép khử Gauss chạy thẳng một mạch không cần đổi hàng với các phần tử trụ d k bằng D k chia D k trừ một đều dương.
+
+00:01:01.500 --> 00:01:17.754
+Nhưng cẩn thận: đừng đổi dấu lớn hơn không thành lớn hơn bằng không cho nửa xác định dương! Ma trận chéo không và âm một có D một và D hai đều bằng không, nhưng lại nhận giá trị âm.
+
+00:01:18.000 --> 00:01:24.153
+Phần ba: phân rã Cholesky A bằng L nhân L chuyển vị theo từng cột.
+
+00:01:24.000 --> 00:01:38.675
+Giống như lấy căn bậc hai tam giác, ta tính dần từng cột của ma trận tam giác dưới L. Cột một bắt đầu từ căn bốn bằng hai, kéo theo hai phần tử dưới là một và một.
+
+00:01:38.000 --> 00:01:56.720
+Sang cột hai, lấy căn năm trừ một bình bằng hai, rồi tính l ba hai bằng một. Cuối cùng l ba ba bằng căn sáu trừ một trừ một cũng bằng hai — và định thức L bình phương đúng bằng sáu mươi bốn!
+
+00:01:59.000 --> 00:02:04.749
+Phần bốn: tốc độ vượt trội và ổn định số tuyệt đối.
+
+00:02:05.000 --> 00:02:16.200
+Phân rã Cholesky chỉ tốn khoảng một phần ba n lập phương phép toán — nhanh gấp đôi phân rã LU và không cần đổi hàng.
+
+00:02:18.000 --> 00:02:34.934
+Khi giải hệ A x bằng b, ta chỉ cần thế tiến L y bằng b rồi thế lùi L chuyển vị x bằng y. Nếu giữa chừng gặp số không dương dưới căn, thuật toán dừng ngay và báo ma trận không xác định dương.
+
+00:02:34.500 --> 00:02:41.256
+Phần năm: ứng dụng sinh mẫu Gauss nhiều chiều trong mô phỏng Monte Carlo.
+
+00:02:41.500 --> 00:03:01.074
+Máy tính sinh đám mây điểm chuẩn tắc độc lập z, rồi nhân với nhân tử Cholesky L. Ngay lập tức đám mây tròn xoay kéo dãn thành elip có đúng ma trận hiệp phương sai Sigma bằng L L chuyển vị!

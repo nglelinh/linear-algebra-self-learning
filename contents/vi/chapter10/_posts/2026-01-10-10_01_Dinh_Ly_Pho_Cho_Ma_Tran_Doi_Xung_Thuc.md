@@ -46,6 +46,12 @@ Nói cách khác, $A$ có thể "nhảy" từ vế trái sang vế phải của 
 
 {% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=sym" title="Minh hoạ: vectơ riêng của ma trận đối xứng vuông góc" description="Sửa A sao cho a₁₂ = a₂₁: hai hướng riêng luôn vuông góc, trị riêng luôn thực." height="660px" %}
 
+### Video ngắn: Định lý phổ cho ma trận đối xứng thực
+
+{% include reel.html
+   src="la-1001-spectral-theorem-symmetric.mp4"
+   caption="Trực giác hình học không xoay, không trượt của ma trận đối xứng Aᵀ = A, chứng minh trực giao qua (Ax)·y = x·(Ay), trường hợp trị riêng lặp trong ℝ³ và ứng dụng trục chính PCA." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
