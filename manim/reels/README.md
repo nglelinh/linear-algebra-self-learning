@@ -71,3 +71,9 @@ Khoá API ở `~/.config/gemini/tts.env` trên máy dựng: không in, không co
 | `la-0706-qr-factorization` | `la_0706_qr_factorization.py` | `QRFactorization` | `07_06_Phan_Ra_QR.md` |
 | `la-0707-orthogonal-matrices-rotations-reflections` | `la_0707_orthogonal_matrices_rotations_reflections.py` | `OrthogonalMatricesRotationsReflections` | `07_07_Ma_Tran_Truc_Giao_Phep_Quay_Va_Phan_Xa.md` |
 | `la-0802-normal-equations` | `la_0802_normal_equations.py` | `NormalEquations` | `08_02_Phuong_Trinh_Chuan.md` |
+| `la_0803_linear_regression_poly_fit.py` | `LinearRegressionPolyFit` | `la-0803-linear-regression-poly-fit` | 08-03 |
+| `la_0804_qr_least_squares.py` | `QRLeastSquares` | `la-0804-qr-least-squares` | 08-04 |
+| `la_0805_condition_number_ridge.py` | `ConditionNumberRidge` | `la-0805-condition-number-ridge` | 08-05 |
+| `la_0902_characteristic_polynomial.py` | `CharacteristicPolynomial` | `la-0902-characteristic-polynomial` | 09-02 |
+| `la_0903_eigenspaces_and_multiplicity.py` | `EigenspacesAndMultiplicity` | `la-0903-eigenspaces-and-multiplicity` | 09-03 |
+| `la_0905_complex_eigenvalues_rotation.py` | `ComplexEigenvaluesRotation` | `la-0905-complex-eigenvalues-rotation` | 09-05 |

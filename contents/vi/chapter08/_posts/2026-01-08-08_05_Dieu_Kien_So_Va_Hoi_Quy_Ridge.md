@@ -46,6 +46,12 @@ Khi chọn $\lambda$:
 
 {% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=ridge" title="Minh hoạ: số điều kiện và hồi quy ridge" description="Tăng λ: đường cong mượt hơn, hệ số nhỏ lại và AᵀA + λI dễ giải hơn." height="680px" %}
 
+### Video ngắn: Chỉ số điều kiện và hồi quy Ridge
+
+{% include reel.html
+   src="la-0805-condition-number-ridge.mp4"
+   caption="Trực giác đa cộng tuyến làm nghiệm OLS nhảy vọt vì nhiễu nhỏ, hình học vòng tròn L² cắt elip sai số trong hồi quy Ridge và cơ chế bộ lọc σ²/(σ² + λ) ổn định hệ phương trình." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">

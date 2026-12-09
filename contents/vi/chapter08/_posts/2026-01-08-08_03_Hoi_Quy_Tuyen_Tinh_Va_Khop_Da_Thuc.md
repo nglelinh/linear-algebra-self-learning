@@ -42,6 +42,12 @@ Sau khi khớp, **đọc phần dư** cho biết mô hình đã nắm được g
 
 {% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=fit&deg=2" title="Minh hoạ: hồi quy tuyến tính và khớp đa thức" description="Đổi bậc đa thức để thấy sai số giảm và hiện tượng quá khớp." height="640px" %}
 
+### Video ngắn: Hồi quy tuyến tính, khớp đa thức và bẫy quá khớp
+
+{% include reel.html
+   src="la-0803-linear-regression-poly-fit.mp4"
+   caption="Từ khớp đường cong parabol và sóng tuần hoàn bằng ma trận thiết kế tuyến tính theo tham số, đến ý nghĩa hệ số xác định R² và cái bẫy quá khớp khi tăng bậc đa thức." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
