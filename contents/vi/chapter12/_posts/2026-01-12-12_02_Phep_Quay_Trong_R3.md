@@ -34,6 +34,12 @@ Vì có tới ba trục toạ độ độc lập ($x, y, z$), các phép quay qu
 
 {% include interactive-frame.html path="interactives/chapter12/khoi_lap_phuong_3d.html?mode=rot" title="Minh hoạ: quay khối lập phương trong R³" description="Kéo α, β, γ, xem ma trận quay R và so sánh hai thứ tự nhân." height="660px" %}
 
+### Video ngắn: Phép quay trong ℝ³, công thức Rodrigues và Quaternion
+
+{% include reel.html
+   src="la-1202-rotations-in-r3.mp4"
+   caption="Thí nghiệm hai cuốn sách chứng minh phép quay 3D không giao hoán, ba ma trận quay quanh trục tọa độ, công thức Rodrigues quay 120° quanh đường chéo, định lý Euler và khóa gimbal vs Quaternion." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 Quay góc $\theta$ quanh một trục toạ độ giữ trục đó cố định và quay mặt phẳng vuông góc như trong 2D:

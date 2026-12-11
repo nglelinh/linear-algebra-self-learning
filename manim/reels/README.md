@@ -83,6 +83,12 @@ Khoá API ở `~/.config/gemini/tts.env` trên máy dựng: không in, không co
 | `la_1002_orthogonal_diagonalization.py` | `OrthogonalDiagonalization` | `la-1002-orthogonal-diagonalization` | 10-02 |
 | `la_1004_positive_definite.py` | `PositiveDefinite` | `la-1004-positive-definite` | 10-04 |
 | `la_1005_sylvester_cholesky.py` | `SylvesterCholesky` | `la-1005-sylvester-cholesky` | 10-05 |
+| `la_1006_rayleigh_quotient.py` | `RayleighQuotient` | `la-1006-rayleigh-quotient` | 10-06 |
+| `la_1102_computing_svd.py` | `ComputingSVD` | `la-1102-computing-svd` | 11-02 |
+| `la_1103_low_rank_eckart_young.py` | `LowRankEckartYoung` | `la-1103-low-rank-eckart-young` | 11-03 |
+| `la_1104_pseudoinverse.py` | `Pseudoinverse` | `la-1104-pseudoinverse` | 11-04 |
+| `la_1106_svd_image_compression_denoising.py` | `SVDImageCompressionDenoising` | `la-1106-svd-image-compression-denoising` | 11-06 |
+| `la_1202_rotations_in_r3.py` | `RotationsInR3` | `la-1202-rotations-in-r3` | 12-02 |
 | `la-1204-transform-order-pvm` | `la_1204_transform_order_pvm.py` | `TransformOrderPVM` | `2026-01-12-12_04_Chuoi_Bien_Doi_Va_Thu_Tu_Nhan_Ma_Tran.md` |
 | `la-1301-markov-chains` | `la_1301_markov_chains.py` | `MarkovChains` | `2026-01-13-13_01_Chuoi_Markov_Va_Ma_Tran_Chuyen.md` |
 | `la-1303-markov-convergence-lambda2` | `la_1303_markov_convergence_lambda2.py` | `MarkovConvergenceLambda2` | `2026-01-13-13_03_Toc_Do_Hoi_Tu_Va_Tri_Rieng_Thu_Hai.md` |
