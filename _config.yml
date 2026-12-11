@@ -72,6 +72,8 @@ markdown: kramdown
 
 # Analytics
 google_analytics_id: ""
+# Cloudflare Web Analytics (site token, public)
+cloudflare_analytics_token: "9c13b63108194530a69456dd887c1479"
 
 # Not part of the site
 # Excluded from the site. "2026"/private hold student data and are also gitignored.
