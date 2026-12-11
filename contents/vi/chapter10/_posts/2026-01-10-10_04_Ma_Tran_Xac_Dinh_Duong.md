@@ -44,6 +44,12 @@ Nhờ Định lý trục chính, ta không cần kiểm tra $x^T A x$ trên mọ
 
 {% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=def&preset=saddle" title="Minh hoạ: Phân loại dạng toàn phương" description="Bát, yên ngựa hay máng: xem dấu của trị riêng và mặt 3D" height="900px" %}
 
+### Video ngắn: Ma trận xác định dương: từ chiếc bát đến ma trận Gram
+
+{% include reel.html
+   src="la-1004-positive-definite.mp4"
+   caption="Phân biệt cái bát, cái máng và yên ngựa theo dấu trị riêng, tiêu chuẩn nhanh 2×2 và bù bình phương, ma trận Gram AᵀA cùng cơ chế dịch chuyển Ridge và vai trò của Hessian." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">

@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:12.281
+Với ma trận đối xứng, phép chéo hóa trở nên đẹp đến mức không cần tính nghịch đảo — vì ma trận trực giao có nghịch đảo chính là chuyển vị của nó!
+
+00:00:04.600 --> 00:00:11.145
+Phần một: ba bước hình học của phép nhân A x bằng Q Lam đa Q chuyển vị x.
+
+00:00:10.000 --> 00:00:26.239
+Đầu tiên, Q chuyển vị xoay cả không gian đi âm bốn mươi lăm độ để căn thẳng hàng với hai trục chính. Tiếp theo, ma trận chéo Lam đa kéo dãn độc lập gấp ba lần dọc trục thứ nhất.
+
+00:00:26.500 --> 00:00:41.220
+Cuối cùng, Q xoay ngược lại dương bốn mươi lăm độ trả về hệ tọa độ cũ. Mọi ma trận đối xứng đều chỉ là xoay, kéo dãn, rồi xoay ngược lại.
+
+00:00:43.000 --> 00:00:48.876
+Phần hai: phân tích phổ — tách ma trận thành tổng các phép chiếu hạng một.
+
+00:00:49.000 --> 00:01:01.800
+Nhân Q Lam đa Q chuyển vị theo cột hàng, ta viết được A bằng ba nhân q một q một chuyển vị cộng một nhân q hai q hai chuyển vị.
+
+00:01:03.000 --> 00:01:17.720
+Để tính A x, ta chiếu vuông góc x lên từng trục chính, kéo dài hình chiếu theo trị riêng tương ứng, rồi cộng hình bình hành lại để thu đúng véc tơ A x.
+
+00:01:22.000 --> 00:01:27.120
+Phần ba: cỗ máy tính hàm của ma trận đối xứng.
+
+00:01:28.000 --> 00:01:40.764
+Vì các phép chiếu trực giao triệt tiêu chéo lẫn nhau, mọi hàm f tác động lên A chỉ việc áp dụng trực tiếp lên từng trị riêng lam đa i.
+
+00:01:41.000 --> 00:01:59.080
+Nhờ vậy ta đọc ngay A mũ k bằng cách nâng lũy thừa trị riêng, A nghịch đảo bằng cách lấy một phần lam đa, và thậm chí cả căn bậc hai ma trận bằng cách lấy căn từng trị riêng không âm.
+
+00:01:59.500 --> 00:02:05.259
+Phần bốn: ứng dụng làm trắng dữ liệu ZCA trong học máy.
+
+00:02:05.500 --> 00:02:21.761
+Đám mây dữ liệu lệch nghiêng có ma trận hiệp phương sai C đối xứng. Ta xoay về trục chính bằng Q chuyển vị, rồi co giãn mỗi trục theo một phần căn lam đa để biến elip thành hình tròn đều.
+
+00:02:22.000 --> 00:02:36.080
+Cuối cùng xoay trả lại bằng Q. Dữ liệu mới có hiệp phương sai bằng ma trận đơn vị, vừa hết tương quan vừa giữ nguyên định hướng ảnh ban đầu.
+
+00:02:36.500 --> 00:02:41.940
+Phần năm: ba tính chất cốt lõi cần nhớ ngay.
+
+00:02:42.500 --> 00:03:01.700
+Tổng tất cả các ma trận chiếu q i q i chuyển vị luôn bằng ma trận đơn vị I. A khả nghịch khi mọi trị riêng khác không, và có căn bậc hai thực khi mọi trị riêng lớn hơn hoặc bằng không!

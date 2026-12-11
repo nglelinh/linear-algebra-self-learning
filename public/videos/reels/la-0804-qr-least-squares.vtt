@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:07.569
+Cùng một bài toán bình phương tối thiểu trên máy tính 64-bit, tại sao giải bằng phương trình chuẩn có thể sai bét trong khi phân rã Q R vẫn chính xác tới sáu chữ số?
+
+2
+00:00:07.819 --> 00:00:10.207
+Phần một: cái giá của việc lập tích A chuyển vị A.
+
+3
+00:00:10.457 --> 00:00:19.110
+Máy tính 64-bit chỉ lưu được khoảng mười sáu chữ số thập phân chính xác. Khi lập A chuyển vị A, số điều kiện bị bình phương lên, khiến ta mất gấp đôi số chữ số đúng.
+
+4
+00:00:22.500 --> 00:00:31.223
+Khi số điều kiện của A chạm mốc mười mũ mười, phương trình Q R vẫn giữ lại được sáu chữ số đúng, còn phương trình chuẩn mất sạch toàn bộ độ chính xác và sụp đổ hoàn toàn.
+
+5
+00:00:42.500 --> 00:00:46.147
+Phần hai: rút gọn trực tiếp từ phương trình chuẩn sang R x mũ bằng Q chuyển vị b.
+
+6
+00:00:48.000 --> 00:00:53.200
+Thay A bằng Q nhân R vào phương trình chuẩn và tận dụng tính trực chuẩn Q chuyển vị nhân Q bằng ma trận đơn vị.
+
+7
+00:01:03.000 --> 00:01:11.625
+Khử tiếp R chuyển vị khả nghịch ở hai vế, ta thu được ngay hệ tam giác trên R x mũ bằng Q chuyển vị b mà không bao giờ phải đụng tới ma trận A chuyển vị A.
+
+8
+00:01:19.500 --> 00:01:23.049
+Phần ba: giải thế ngược và tính sai số tức thì bằng Pythagoras.
+
+9
+00:01:25.500 --> 00:01:31.037
+Với hệ tam giác trên, ta giải ngược từ dòng dưới lên cho ngay x hai bằng một phần ba và x một bằng một phần ba.
+
+10
+00:01:40.500 --> 00:01:48.850
+Thậm chí không cần nhân A x mũ: vì Q bảo toàn độ dài, bình phương sai số bằng đúng bình phương chuẩn của b trừ bình phương chuẩn của Q chuyển vị b, ra ngay một phần ba.
+
+11
+00:01:57.500 --> 00:02:00.192
+Phần bốn: mẹo dịch tâm dữ liệu để cứu số điều kiện.
+
+12
+00:02:03.500 --> 00:02:10.018
+Nếu đo tại t bằng năm trăm, năm trăm lẻ một, năm trăm lẻ hai, hai cột của ma trận thiết kế gần như song song với góc kẹp cực nhỏ.
+
+13
+00:02:18.000 --> 00:02:25.456
+Chỉ cần đổi biến dịch về tâm s bằng t trừ năm trăm lẻ một, góc giữa hai cột lập tức mở tung thành chín mươi độ trực giao hoàn hảo, giải cực kỳ ổn định.
+
+14
+00:02:35.500 --> 00:02:38.831
+Phần năm: câu hỏi tự kiểm với ma trận có số điều kiện mười mũ sáu.
+
+15
+00:02:41.500 --> 00:02:51.024
+Giải bằng Q R chỉ mất khoảng sáu chữ số nên còn tới mười chữ số đúng. Còn phương trình chuẩn có số điều kiện mười mũ mười hai, mất tới mười hai chữ số và chỉ còn vỏn vẹn bốn chữ số!
+

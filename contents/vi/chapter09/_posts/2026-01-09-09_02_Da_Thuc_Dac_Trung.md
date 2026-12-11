@@ -46,6 +46,12 @@ Khi ta thay đổi tham số $\lambda$, ma trận $A - \lambda I$ biến thiên 
 
 {% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=gen" title="Minh hoạ: đa thức đặc trưng" description="Chọn các ma trận mẫu; vết và định thức cho đa thức đặc trưng và hai trị riêng." height="660px" %}
 
+### Video ngắn: Đa thức đặc trưng và các bất biến trị riêng
+
+{% include reel.html
+   src="la-0902-characteristic-polynomial.mp4"
+   caption="Trực giác tìm trị riêng qua nghiệm của det(A − λI) = 0, liên hệ bất biến với vết và định thức của ma trận, cùng ứng dụng tìm hai tần số dao động riêng của hệ lò xo ghép đôi." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">

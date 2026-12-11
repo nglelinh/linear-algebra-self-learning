@@ -46,6 +46,12 @@ Trị riêng phức cho biết hệ *dao động*; môđun của chúng cho bi�
 
 {% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=rot" title="Minh hoạ: ma trận quay không có hướng riêng thực" description="Cho x quay một vòng: Ax không bao giờ cùng phương với x; trị riêng là số phức." height="660px" %}
 
+### Video ngắn: Trị riêng phức và động lực học quay — xoắn ốc
+
+{% include reel.html
+   src="la-0905-complex-eigenvalues-rotation.mp4"
+   caption="Vì sao phép quay không có phương bất biến thực mà mang cặp trị riêng phức liên hợp, phân loại ba quỹ đạo xoắn ốc theo mô-đun r, dạng chuẩn thực và chu kỳ dao động thú săn mồi." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 Mọi định nghĩa và định lý của Bài 09-01 đến 09-04 giữ nguyên khi cho phép số và vector phức: $\lambda \in \mathbb{C}$ là trị riêng nếu $Av = \lambda v$ với $v \in \mathbb{C}^n$, $v \ne 0$.

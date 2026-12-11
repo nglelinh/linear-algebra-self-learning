@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:07.120
+Khi hai cảm biến đo gần giống hệt nhau, chỉ một nhiễu nhỏ một phần nghìn cũng có thể làm nghiệm hồi quy nhảy vọt năm mươi phần trăm. Làm sao trị dứt điểm căn bệnh này?
+
+2
+00:00:07.370 --> 00:00:10.086
+Phần một: thảm họa khi các cột gần phụ thuộc tuyến tính.
+
+3
+00:00:10.336 --> 00:00:16.314
+Trong không gian tham số, các điểm dọc theo đường thẳng x một cộng x hai bằng hai cho kết quả khớp gần như y hệt nhau.
+
+4
+00:00:22.000 --> 00:00:30.064
+Vì đáy thung lũng sai số quá phẳng, chỉ cần dữ liệu b bị nhiễu một phần nghìn, nghiệm bình phương tối thiểu lập tức trượt phăng từ một, một sang không phẩy năm và một phẩy năm.
+
+5
+00:00:42.500 --> 00:00:45.269
+Phần hai: hình học của hồi quy Ridge với số hạng phạt L hai.
+
+6
+00:00:48.000 --> 00:00:55.097
+Hồi quy Ridge cộng thêm số hạng phạt lam đa nhân bình phương chuẩn của x vào hàm mục tiêu, tương đương việc kéo nghiệm về phía hình tròn tâm gốc tọa độ.
+
+7
+00:01:02.500 --> 00:01:09.073
+Nghiệm Ridge nằm đúng điểm tiếp xúc giữa đường mức elip sai số và hình tròn L hai, giúp khóa chặt nghiệm không cho trượt dài theo hướng bất ổn.
+
+8
+00:01:19.500 --> 00:01:22.544
+Phần ba: kiểm chứng sức mạnh của Ridge trên bài toán hai cảm biến.
+
+9
+00:01:25.500 --> 00:01:29.444
+Với bình phương tối thiểu thuần túy bên trái, nhiễu nhỏ đẩy nghiệm lệch tới năm mươi phần trăm.
+
+10
+00:01:40.500 --> 00:01:47.804
+Chỉ cần thêm lam đa bằng không phẩy không một vào đường chéo chính bên phải, hai nghiệm cho dữ liệu sạch và dữ liệu nhiễu trùng khít nhau ở không phẩy chín chín tám ba!
+
+11
+00:01:57.500 --> 00:02:00.976
+Phần bốn: cơ chế bộ lọc thông minh và sự đánh đổi sai lệch — phương sai.
+
+12
+00:02:03.500 --> 00:02:07.980
+Ridge nhân mỗi hướng kỳ dị với hệ số xích ma bình phương chia cho xích ma bình phương cộng lam đa.
+
+13
+00:02:18.000 --> 00:02:26.392
+Các hướng nhiễu có xích ma nhỏ bị nén mạnh về không, còn hướng tín hiệu lớn vẫn giữ gần bằng một. Chọn lam đa vừa khéo bằng kiểm định chéo sẽ cân bằng hoàn hảo giữa độ mượt và độ khớp.
+
+14
+00:02:35.500 --> 00:02:39.129
+Phần năm: tự kiểm nhanh với ma trận rộng ba nhân năm có ít phương trình hơn ẩn.
+
+15
+00:02:41.500 --> 00:02:51.350
+A chuyển vị A cỡ năm nhân năm có hạng tối đa là ba nên bị suy biến và có vô số nghiệm. Nhưng cộng thêm lam đa nhân I năm dương, ma trận luôn xác định dương nên nghiệm Ridge tồn tại duy nhất!
+

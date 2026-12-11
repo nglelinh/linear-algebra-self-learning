@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:05.987
+Làm sao biến bài toán hình học tìm các hướng không bị xoay thành một phương trình đại số giải được ngay? Chìa khóa chính là đa thức đặc trưng.
+
+2
+00:00:06.237 --> 00:00:09.018
+Phần một: từ điều kiện suy biến đến đa thức đặc trưng.
+
+3
+00:00:09.500 --> 00:00:18.015
+Lam đa là trị riêng khi và chỉ khi định thức của A trừ lam đa I bằng không. Với ma trận bốn, một và hai, ba, định thức này là parabol lam đa bình trừ bảy lam đa cộng mười.
+
+4
+00:00:22.500 --> 00:00:29.829
+Khi kéo lam đa trượt dọc trục số, parabol chạm không tại đúng hai nghiệm lam đa bằng hai và lam đa bằng năm — đó chính là hai trị riêng của ma trận.
+
+5
+00:00:42.500 --> 00:00:44.984
+Phần hai: dò tìm hai hướng riêng thật trên mặt phẳng.
+
+6
+00:00:48.000 --> 00:00:54.515
+Quay véc tơ đơn vị v quanh hình tròn, hầu hết các hướng đều bị A xoay lệch đi. Nhưng đúng hai lúc, A v chập thẳng hàng vào chính v.
+
+7
+00:01:02.000 --> 00:01:09.060
+Đó là véc tơ riêng một, một bị kéo dài năm lần ứng với trị riêng năm, và véc tơ một, âm hai bị kéo dài hai lần ứng với trị riêng hai.
+
+8
+00:01:19.500 --> 00:01:21.798
+Phần ba: mẹo kiểm tra nhanh bằng vết và định thức.
+
+9
+00:01:25.500 --> 00:01:31.684
+Với mọi ma trận vuông, tổng các trị riêng luôn bằng vết, tức tổng đường chéo chính: năm cộng hai bằng bảy, đúng bằng bốn cộng ba.
+
+10
+00:01:41.000 --> 00:01:48.011
+Còn tích các trị riêng luôn bằng định thức của ma trận: năm nhân hai bằng mười. Hệ quả ngay lập tức là A khả nghịch khi và chỉ khi không không phải trị riêng.
+
+11
+00:01:57.500 --> 00:02:01.056
+Phần bốn: ứng dụng tìm tần số dao động riêng của hệ hai vật nối lò xo.
+
+12
+00:02:03.500 --> 00:02:08.605
+Hệ ba lò xo hai vật tạo ra hai mode dao động riêng ứng với hai trị riêng một và ba của ma trận độ cứng K.
+
+13
+00:02:18.000 --> 00:02:25.530
+Ở mode một trên cùng, hai vật đu đưa cùng chiều nhịp chậm với tần số một. Ở mode hai bên dưới, chúng giật ngược chiều nhau với tần số nhanh hơn là căn ba.
+
+14
+00:02:35.500 --> 00:02:40.082
+Phần năm: câu hỏi tự kiểm với ma trận hai nhân hai có vết âm một và định thức âm sáu.
+
+15
+00:02:41.500 --> 00:02:49.832
+Áp dụng công thức lam đa bình trừ vết nhân lam đa cộng định thức, ta có lam đa bình cộng lam đa trừ sáu bằng không, phân tích ra ngay hai trị riêng là âm ba và hai!
+

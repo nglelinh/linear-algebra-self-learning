@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:06.551
+Tại sao hai ma trận có cùng một nghiệm kép trong đa thức đặc trưng nhưng một ma trận giữ nguyên mọi hướng còn ma trận kia chỉ giữ lại đúng một trục duy nhất?
+
+2
+00:00:06.801 --> 00:00:09.868
+Phần một: so sánh trực quan ma trận hai I với ma trận trượt.
+
+3
+00:00:10.118 --> 00:00:15.964
+Cả hai ma trận đều có đa thức đặc trưng lam đa trừ hai tất cả bình phương, tức trị riêng hai có bội đại số bằng hai.
+
+4
+00:00:22.000 --> 00:00:30.570
+Thế nhưng bên trái, hai I phóng đều mọi hướng nên không gian riêng rộng hai chiều. Còn bên phải, phép trượt bẻ nghiêng tất cả trừ đúng trục hoành, khiến bội hình học tụt xuống còn một.
+
+5
+00:00:42.500 --> 00:00:45.463
+Phần hai: không gian riêng E lam đa trong không gian ba chiều.
+
+6
+00:00:48.000 --> 00:00:53.632
+Gom mọi véc tơ riêng cùng trị riêng lam đa cộng véc tơ không tạo thành không gian con E lam đa bằng Null của A trừ lam đa I.
+
+7
+00:01:02.000 --> 00:01:12.086
+Với ma trận ba nhân ba đối xứng gồm hai trên đường chéo và một xung quanh, không gian riêng ứng với trị riêng một là cả mặt phẳng màu xanh hai chiều, còn trị riêng bốn là đường thẳng màu vàng xuyên vuông góc.
+
+8
+00:01:19.500 --> 00:01:21.599
+Phần ba: bất đẳng thức vàng giữa hai loại bội.
+
+9
+00:01:25.500 --> 00:01:31.915
+Bội hình học là số chiều không gian riêng, bằng n trừ hạng của A trừ lam đa I, và luôn bị kẹp giữa một và bội đại số.
+
+10
+00:01:41.000 --> 00:01:48.995
+Cùng có trị riêng hai bội đại số ba, một ma trận ba nhân ba có thể có bội hình học là ba, hai, hoặc tụt xuống tận một nếu có hai ô trượt nối tiếp.
+
+11
+00:01:57.500 --> 00:02:00.502
+Phần bốn: ứng dụng mức năng lượng suy biến trong cơ học lượng tử.
+
+12
+00:02:03.500 --> 00:02:09.226
+Khi một mức năng lượng có bội hình học lớn hơn một, nhiều trạng thái độc lập có cùng năng lượng nhờ tính đối xứng cao của nguyên tử.
+
+13
+00:02:18.000 --> 00:02:25.232
+Ngay khi bật từ trường ngoài B làm phá vỡ đối xứng, mức suy biến màu xanh lập tức tách đôi thành hai vạch phổ riêng biệt — đó chính là hiệu ứng Zeeman nổi tiếng.
+
+14
+00:02:35.500 --> 00:02:38.747
+Phần năm: tự kiểm nhanh bội hình học của trị riêng một với ma trận B.
+
+15
+00:02:41.500 --> 00:02:52.557
+Trừ đi ma trận đơn vị, B trừ I chỉ còn đúng một hàng khác không là không, hai, một nên có hạng bằng một. Suy ra bội hình học bằng ba trừ một bằng hai, với cơ sở một, không, không và không, một, âm hai!
+

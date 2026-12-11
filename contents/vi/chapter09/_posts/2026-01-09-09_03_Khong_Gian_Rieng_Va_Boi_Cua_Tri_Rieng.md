@@ -46,6 +46,12 @@ Khi trị riêng $\lambda$ lặp lại $m$ lần trong $p_A(\lambda)$, ta kỳ v
 
 {% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=shear" title="Minh hoạ: không gian riêng và bội của trị riêng" description="So sánh 2I (mọi vectơ đều riêng) với phép trượt (λ kép nhưng chỉ một hướng riêng)." height="660px" %}
 
+### Video ngắn: Không gian riêng và bội đại số — bội hình học
+
+{% include reel.html
+   src="la-0903-eigenspaces-and-multiplicity.mp4"
+   caption="Phân biệt phép co giãn đủ hướng riêng với phép trượt thiếu hướng riêng, trực quan không gian riêng 2D và 1D trong không gian ba chiều, bất đẳng thức 1 ≤ gm ≤ am và hiệu ứng tách mức lượng tử." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">

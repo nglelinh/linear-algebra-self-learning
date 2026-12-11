@@ -44,6 +44,12 @@ Ngược lại, khi mọi $D_k > 0$, phép khử Gauss chạy thẳng một mạ
 
 {% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=sylv" title="Minh hoạ: Tiêu chuẩn Sylvester và Cholesky" description="Kiểm tra định thức con chính và tính L với A = LLᵀ" height="640px" %}
 
+### Video ngắn: Tiêu chuẩn Sylvester và phân rã Cholesky A = LLᵀ
+
+{% include reel.html
+   src="la-1005-sylvester-cholesky.mp4"
+   caption="Kiểm tra xác định dương bằng các định thức con chính đầu D₁, D₂, D₃, cảnh báo bẫy nửa xác định, tính phân rã Cholesky theo từng cột nhanh gấp đôi LU và sinh mẫu Gauss nhiều chiều." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 Gọi $A_k$ là ma trận con ở góc trên trái cỡ $k \times k$ của $A$, và $D_k = \det A_k$ là **định thức con chính đầu** thứ $k$.
