@@ -183,7 +183,11 @@ $$
 <summary>Answer & Hint</summary>
 
 Swap $R_1 \leftrightarrow R_2$ first to avoid fractions:
-$\left[\begin{array}{rr|r} 1 & -1 & 2 \\ 2 & 4 & 10 \end{array}\right] \xrightarrow{R_2 \to R_2 - 2R_1} \left[\begin{array}{rr|r} 1 & -1 & 2 \\ 0 & 6 & 6 \end{array}\right]$.
+
+$$
+\left[\begin{array}{rr|r} 1 & -1 & 2 \\ 2 & 4 & 10 \end{array}\right] \xrightarrow{R_2 \to R_2 - 2R_1} \left[\begin{array}{rr|r} 1 & -1 & 2 \\ 0 & 6 & 6 \end{array}\right].
+$$
+
 Back substitution: $6y = 6 \implies y = 1$, $x - 1 = 2 \implies x = 3$.
 
 </details>
@@ -224,8 +228,18 @@ $$
 <details markdown="1">
 <summary>Answer & Hint</summary>
 
-Forward elimination: $\left[\begin{array}{rrr|r} 1 & 2 & -1 & 3 \\ 2 & 5 & 1 & 10 \\ 1 & 3 & 2 & 7 \end{array}\right] \xrightarrow[R_3 \to R_3 - R_1]{R_2 \to R_2 - 2R_1} \left[\begin{array}{rrr|r} 1 & 2 & -1 & 3 \\ 0 & 1 & 3 & 4 \\ 0 & 1 & 3 & 4 \end{array}\right] \xrightarrow{R_3 \to R_3 - R_2} \left[\begin{array}{rrr|r} 1 & 2 & -1 & 3 \\ 0 & 1 & 3 & 4 \\ 0 & 0 & 0 & 0 \end{array}\right]$.
-Backward phase ($R_1 \to R_1 - 2R_2$): $\left[\begin{array}{rrr|r} 1 & 0 & -7 & -5 \\ 0 & 1 & 3 & 4 \\ 0 & 0 & 0 & 0 \end{array}\right]$.
+Forward elimination:
+
+$$
+\left[\begin{array}{rrr|r} 1 & 2 & -1 & 3 \\ 2 & 5 & 1 & 10 \\ 1 & 3 & 2 & 7 \end{array}\right] \xrightarrow[R_3 \to R_3 - R_1]{R_2 \to R_2 - 2R_1} \left[\begin{array}{rrr|r} 1 & 2 & -1 & 3 \\ 0 & 1 & 3 & 4 \\ 0 & 1 & 3 & 4 \end{array}\right] \xrightarrow{R_3 \to R_3 - R_2} \left[\begin{array}{rrr|r} 1 & 2 & -1 & 3 \\ 0 & 1 & 3 & 4 \\ 0 & 0 & 0 & 0 \end{array}\right].
+$$
+
+Backward phase ($R_1 \to R_1 - 2R_2$):
+
+$$
+\left[\begin{array}{rrr|r} 1 & 0 & -7 & -5 \\ 0 & 1 & 3 & 4 \\ 0 & 0 & 0 & 0 \end{array}\right].
+$$
+
 General solution: $x_3 = t$, $x_2 = 4 - 3t$, $x_1 = -5 + 7t$ ($t \in \mathbb{R}$).
 
 </details>

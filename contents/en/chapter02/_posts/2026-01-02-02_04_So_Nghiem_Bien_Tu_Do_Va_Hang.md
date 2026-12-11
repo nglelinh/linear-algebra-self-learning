@@ -199,7 +199,12 @@ $$
 <details markdown="1">
 <summary>Answer & Hint</summary>
 
-Augmented matrix $\left[\begin{array}{rrr|r} 1 & 2 & 1 & 2 \\ 2 & 5 & 3 & 5 \\ 1 & 3 & k & k \end{array}\right] \xrightarrow[R_3 \to R_3 - R_1]{R_2 \to R_2 - 2R_1} \left[\begin{array}{rrr|r} 1 & 2 & 1 & 2 \\ 0 & 1 & 1 & 1 \\ 0 & 1 & k-1 & k-2 \end{array}\right] \xrightarrow{R_3 \to R_3 - R_2} \left[\begin{array}{rrr|r} 1 & 2 & 1 & 2 \\ 0 & 1 & 1 & 1 \\ 0 & 0 & k-2 & k-3 \end{array}\right]$.
+Augmented matrix
+
+$$
+\left[\begin{array}{rrr|r} 1 & 2 & 1 & 2 \\ 2 & 5 & 3 & 5 \\ 1 & 3 & k & k \end{array}\right] \xrightarrow[R_3 \to R_3 - R_1]{R_2 \to R_2 - 2R_1} \left[\begin{array}{rrr|r} 1 & 2 & 1 & 2 \\ 0 & 1 & 1 & 1 \\ 0 & 1 & k-1 & k-2 \end{array}\right] \xrightarrow{R_3 \to R_3 - R_2} \left[\begin{array}{rrr|r} 1 & 2 & 1 & 2 \\ 0 & 1 & 1 & 1 \\ 0 & 0 & k-2 & k-3 \end{array}\right].
+$$
+
 - If $k \ne 2$: $\operatorname{rank} A = \operatorname{rank}[A \mid b] = 3$, **unique solution**.
 - If $k = 2$: row 3 becomes $(0, 0, 0 \mid -1)$, so $\operatorname{rank} A = 2 < 3 = \operatorname{rank}[A \mid b]$, **no solution**.
 
@@ -217,7 +222,12 @@ $$
 <details markdown="1">
 <summary>Answer & Hint</summary>
 
-Applying $R_2 \to R_2 - 2R_1$ and $R_3 \to R_3 + R_1$ gives $\left[\begin{array}{rrr|r} 1 & -2 & 1 & b_1 \\ 0 & 0 & 0 & b_2 - 2b_1 \\ 0 & 0 & 0 & b_3 + b_1 \end{array}\right]$.
+Applying $R_2 \to R_2 - 2R_1$ and $R_3 \to R_3 + R_1$ gives
+
+$$
+\left[\begin{array}{rrr|r} 1 & -2 & 1 & b_1 \\ 0 & 0 & 0 & b_2 - 2b_1 \\ 0 & 0 & 0 & b_3 + b_1 \end{array}\right].
+$$
+
 - Consistency condition: $b_2 = 2b_1$ and $b_3 = -b_1$.
 - Then $\operatorname{rank} A = 1$, with $2$ free variables $x_2 = s$, $x_3 = t$, giving $(b_1 + 2s - t,\, s,\, t)$.
 
@@ -333,7 +343,12 @@ $$\begin{cases} x + y = 1, \\ 2x + ay = b. \end{cases}$$
 <details markdown="1">
 <summary>Answer & Hint</summary>
 
-Applying $R_2 \to R_2 - 2R_1$ gives $\left[\begin{array}{cc|c} 1 & 1 & 1 \\ 0 & a - 2 & b - 2 \end{array}\right]$.
+Applying $R_2 \to R_2 - 2R_1$ gives
+
+$$
+\left[\begin{array}{cc|c} 1 & 1 & 1 \\ 0 & a - 2 & b - 2 \end{array}\right].
+$$
+
 - $a \ne 2$: **unique solution**.
 - $a = 2, b \ne 2$: **no solution**.
 - $a = 2, b = 2$: **infinitely many solutions** ($1$ free variable).

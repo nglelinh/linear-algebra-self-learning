@@ -203,7 +203,12 @@ $$
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Ma trận mở rộng $\left[\begin{array}{rrr|r} 1 & 2 & 1 & 2 \\ 2 & 5 & 3 & 5 \\ 1 & 3 & k & k \end{array}\right] \xrightarrow[R_3 \to R_3 - R_1]{R_2 \to R_2 - 2R_1} \left[\begin{array}{rrr|r} 1 & 2 & 1 & 2 \\ 0 & 1 & 1 & 1 \\ 0 & 1 & k-1 & k-2 \end{array}\right] \xrightarrow{R_3 \to R_3 - R_2} \left[\begin{array}{rrr|r} 1 & 2 & 1 & 2 \\ 0 & 1 & 1 & 1 \\ 0 & 0 & k-2 & k-3 \end{array}\right]$.
+Ma trận mở rộng
+
+$$
+\left[\begin{array}{rrr|r} 1 & 2 & 1 & 2 \\ 2 & 5 & 3 & 5 \\ 1 & 3 & k & k \end{array}\right] \xrightarrow[R_3 \to R_3 - R_1]{R_2 \to R_2 - 2R_1} \left[\begin{array}{rrr|r} 1 & 2 & 1 & 2 \\ 0 & 1 & 1 & 1 \\ 0 & 1 & k-1 & k-2 \end{array}\right] \xrightarrow{R_3 \to R_3 - R_2} \left[\begin{array}{rrr|r} 1 & 2 & 1 & 2 \\ 0 & 1 & 1 & 1 \\ 0 & 0 & k-2 & k-3 \end{array}\right].
+$$
+
 - Nếu $k \ne 2$: $\operatorname{rank} A = \operatorname{rank}[A \mid b] = 3$, hệ có **nghiệm duy nhất**.
 - Nếu $k = 2$: hàng 3 thành $(0, 0, 0 \mid -1)$, nên $\operatorname{rank} A = 2 < 3 = \operatorname{rank}[A \mid b]$, hệ **vô nghiệm**.
 
@@ -221,7 +226,12 @@ $$
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Khử $R_2 \to R_2 - 2R_1$ và $R_3 \to R_3 + R_1$ cho $\left[\begin{array}{rrr|r} 1 & -2 & 1 & b_1 \\ 0 & 0 & 0 & b_2 - 2b_1 \\ 0 & 0 & 0 & b_3 + b_1 \end{array}\right]$.
+Khử $R_2 \to R_2 - 2R_1$ và $R_3 \to R_3 + R_1$ cho
+
+$$
+\left[\begin{array}{rrr|r} 1 & -2 & 1 & b_1 \\ 0 & 0 & 0 & b_2 - 2b_1 \\ 0 & 0 & 0 & b_3 + b_1 \end{array}\right].
+$$
+
 - Điều kiện có nghiệm: $b_2 = 2b_1$ và $b_3 = -b_1$.
 - Khi đó $\operatorname{rank} A = 1$, có $2$ biến tự do $x_2 = s$, $x_3 = t$, nghiệm tổng quát là $(b_1 + 2s - t,\, s,\, t)$.
 
@@ -337,7 +347,12 @@ $$\begin{cases} x + y = 1, \\ 2x + ay = b. \end{cases}$$
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Khử $R_2 \to R_2 - 2R_1$ trên ma trận mở rộng cho $\left[\begin{array}{cc|c} 1 & 1 & 1 \\ 0 & a - 2 & b - 2 \end{array}\right]$.
+Khử $R_2 \to R_2 - 2R_1$ trên ma trận mở rộng cho
+
+$$
+\left[\begin{array}{cc|c} 1 & 1 & 1 \\ 0 & a - 2 & b - 2 \end{array}\right].
+$$
+
 - Nếu $a \ne 2$: có $2$ chốt ở phần hệ số, hệ có **nghiệm duy nhất**.
 - Nếu $a = 2$ và $b \ne 2$: hàng $2$ là $[0\ 0 \mid b - 2]$ với $b - 2 \ne 0$, hệ **vô nghiệm**.
 - Nếu $a = 2$ và $b = 2$: hạng $1 < 2$, hệ có **vô số nghiệm** ($1$ biến tự do).

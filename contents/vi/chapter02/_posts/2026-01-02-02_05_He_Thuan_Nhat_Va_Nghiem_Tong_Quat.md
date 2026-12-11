@@ -207,7 +207,12 @@ $$
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Ma trận mở rộng $\left[\begin{array}{rrrr|r} 1 & 2 & -1 & 3 & 2 \\ 2 & 4 & 1 & 9 & 7 \end{array}\right] \xrightarrow{R_2 \to R_2 - 2R_1} \left[\begin{array}{rrrr|r} 1 & 2 & -1 & 3 & 2 \\ 0 & 0 & 3 & 3 & 3 \end{array}\right] \xrightarrow{R_2 \to \frac13 R_2} \left[\begin{array}{rrrr|r} 1 & 2 & -1 & 3 & 2 \\ 0 & 0 & 1 & 1 & 1 \end{array}\right] \xrightarrow{R_1 \to R_1 + R_2} \left[\begin{array}{rrrr|r} 1 & 2 & 0 & 4 & 3 \\ 0 & 0 & 1 & 1 & 1 \end{array}\right]$.
+Ma trận mở rộng
+
+$$
+\left[\begin{array}{rrrr|r} 1 & 2 & -1 & 3 & 2 \\ 2 & 4 & 1 & 9 & 7 \end{array}\right] \xrightarrow{R_2 \to R_2 - 2R_1} \left[\begin{array}{rrrr|r} 1 & 2 & -1 & 3 & 2 \\ 0 & 0 & 3 & 3 & 3 \end{array}\right] \xrightarrow{R_2 \to \frac13 R_2} \left[\begin{array}{rrrr|r} 1 & 2 & -1 & 3 & 2 \\ 0 & 0 & 1 & 1 & 1 \end{array}\right] \xrightarrow{R_1 \to R_1 + R_2} \left[\begin{array}{rrrr|r} 1 & 2 & 0 & 4 & 3 \\ 0 & 0 & 1 & 1 & 1 \end{array}\right].
+$$
+
 Biến tự do $x_2 = s$, $x_4 = t$. Suy ra $x_1 = 3 - 2s - 4t$, $x_3 = 1 - t$.
 Nghiệm tổng quát: $x = (3, 0, 1, 0) + s(-2, 1, 0, 0) + t(-4, 0, -1, 1)$.
 
@@ -325,7 +330,12 @@ $$\begin{cases} x_1 - 2x_2 + x_3 = 3, \\ 2x_1 - 4x_2 + 5x_3 = 9. \end{cases}$$
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Khử trên ma trận mở rộng $\left[\begin{array}{ccc|c} 1 & -2 & 1 & 3 \\ 2 & -4 & 5 & 9 \end{array}\right] \to \left[\begin{array}{ccc|c} 1 & -2 & 1 & 3 \\ 0 & 0 & 3 & 3 \end{array}\right] \to \left[\begin{array}{ccc|c} 1 & -2 & 0 & 2 \\ 0 & 0 & 1 & 1 \end{array}\right]$.
+Khử trên ma trận mở rộng
+
+$$
+\left[\begin{array}{ccc|c} 1 & -2 & 1 & 3 \\ 2 & -4 & 5 & 9 \end{array}\right] \to \left[\begin{array}{ccc|c} 1 & -2 & 1 & 3 \\ 0 & 0 & 3 & 3 \end{array}\right] \to \left[\begin{array}{ccc|c} 1 & -2 & 0 & 2 \\ 0 & 0 & 1 & 1 \end{array}\right].
+$$
+
 Biến tự do $x_2 = t$, ta được $x_3 = 1$, $x_1 = 2 + 2t$. Vậy:
 $$x = (2, 0, 1) + t(2, 1, 0),\quad t \in \mathbb{R}.$$
 

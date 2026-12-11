@@ -203,7 +203,12 @@ $$
 <details markdown="1">
 <summary>Answer & Hint</summary>
 
-Augmented matrix $\left[\begin{array}{rrrr|r} 1 & 2 & -1 & 3 & 2 \\ 2 & 4 & 1 & 9 & 7 \end{array}\right] \xrightarrow{R_2 \to R_2 - 2R_1} \left[\begin{array}{rrrr|r} 1 & 2 & -1 & 3 & 2 \\ 0 & 0 & 3 & 3 & 3 \end{array}\right] \xrightarrow{R_2 \to \frac13 R_2} \left[\begin{array}{rrrr|r} 1 & 2 & -1 & 3 & 2 \\ 0 & 0 & 1 & 1 & 1 \end{array}\right] \xrightarrow{R_1 \to R_1 + R_2} \left[\begin{array}{rrrr|r} 1 & 2 & 0 & 4 & 3 \\ 0 & 0 & 1 & 1 & 1 \end{array}\right]$.
+Augmented matrix
+
+$$
+\left[\begin{array}{rrrr|r} 1 & 2 & -1 & 3 & 2 \\ 2 & 4 & 1 & 9 & 7 \end{array}\right] \xrightarrow{R_2 \to R_2 - 2R_1} \left[\begin{array}{rrrr|r} 1 & 2 & -1 & 3 & 2 \\ 0 & 0 & 3 & 3 & 3 \end{array}\right] \xrightarrow{R_2 \to \frac13 R_2} \left[\begin{array}{rrrr|r} 1 & 2 & -1 & 3 & 2 \\ 0 & 0 & 1 & 1 & 1 \end{array}\right] \xrightarrow{R_1 \to R_1 + R_2} \left[\begin{array}{rrrr|r} 1 & 2 & 0 & 4 & 3 \\ 0 & 0 & 1 & 1 & 1 \end{array}\right].
+$$
+
 Free variables $x_2 = s$, $x_4 = t$ give $x_1 = 3 - 2s - 4t$ and $x_3 = 1 - t$.
 General solution: $x = (3, 0, 1, 0) + s(-2, 1, 0, 0) + t(-4, 0, -1, 1)$.
 
