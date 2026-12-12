@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 372">
+<defs>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#334155"/></marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#2563eb"/></marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#dc2626"/></marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#059669"/></marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#d97706"/></marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#7c3aed"/></marker>
+</defs>
+<rect x="1.5" y="1.5" width="877" height="369" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="24" y="26" fill="#0f172a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, sans-serif">Hình học của Đại số Tuyến tính: Phân rã Giá trị Kỳ dị biến Mọi Ma trận thành 3 Động tác</text>
+<rect x="788" y="10" width="68" height="22" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+<text x="822" y="25" fill="#1d4ed8" font-size="11" font-weight="700" text-anchor="middle" font-family="Georgia, serif">A = U Σ Vᵀ</text>
+<rect x="22" y="42" width="268" height="292" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="156.0" y="62" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">1. Không gian Đầu vào (ℝⁿ)</text>
+<text x="156.0" y="78" fill="#64748b" font-size="10.2" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Đường tròn đơn vị &amp; cơ sở trực giao V</text>
+<text x="156.0" y="321" fill="#2563eb" font-size="10.8" font-weight="700" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Xoay hệ trục bằng Vᵀ</text>
+<rect x="306" y="42" width="268" height="292" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="440.0" y="62" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">2. Co giãn Dọc Trục Chuẩn</text>
+<text x="440.0" y="78" fill="#64748b" font-size="10.2" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Ma trận đường chéo Σ = diag(σ₁, σ₂)</text>
+<text x="440.0" y="321" fill="#d97706" font-size="10.8" font-weight="700" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Kéo giãn độc lập theo giá trị kỳ dị</text>
+<rect x="590" y="42" width="268" height="292" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="724.0" y="62" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">3. Không gian Đích Col(A)</text>
+<text x="724.0" y="78" fill="#64748b" font-size="10.2" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Xoay sang cơ sở trực giao đích U</text>
+<text x="724.0" y="321" fill="#059669" font-size="10.8" font-weight="700" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Ax = σ₁⟨v₁,x⟩u₁ + σ₂⟨v₂,x⟩u₂</text>
+<line x1="60" y1="195" x2="252" y2="195" stroke="#cbd5e1" stroke-width="1.3"/>
+<line x1="156" y1="281" x2="156" y2="109" stroke="#cbd5e1" stroke-width="1.3"/>
+<line x1="344" y1="195" x2="536" y2="195" stroke="#cbd5e1" stroke-width="1.3"/>
+<line x1="440" y1="281" x2="440" y2="109" stroke="#cbd5e1" stroke-width="1.3"/>
+<line x1="628" y1="195" x2="820" y2="195" stroke="#cbd5e1" stroke-width="1.3"/>
+<line x1="724" y1="281" x2="724" y2="109" stroke="#cbd5e1" stroke-width="1.3"/>
+<circle cx="156" cy="195" r="56" fill="#eff6ff" fill-opacity="0.7" stroke="#2563eb" stroke-width="2.2"/>
+<line x1="156" y1="195" x2="203.5" y2="165.3" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+<line x1="156" y1="195" x2="126.3" y2="147.5" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arr-purple)"/>
+<text x="215.5" y="167.3" fill="#dc2626" font-size="12" font-weight="700" font-family="Georgia, serif">v₁</text>
+<text x="112.3" y="143.5" fill="#7c3aed" font-size="12" font-weight="700" font-family="Georgia, serif">v₂</text>
+<ellipse cx="440" cy="195" rx="82" ry="32" fill="#fef3c7" fill-opacity="0.65" stroke="#d97706" stroke-width="2.2"/>
+<line x1="440" y1="195" x2="522.0" y2="195" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+<line x1="440" y1="195" x2="440" y2="163.0" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arr-purple)"/>
+<text x="481.0" y="213" fill="#dc2626" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Georgia, serif">σ₁ = 1.8</text>
+<text x="468" y="157.0" fill="#7c3aed" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Georgia, serif">σ₂ = 0.6</text>
+<g transform="translate(724,195) rotate(-28)">
+  <ellipse cx="0" cy="0" rx="82" ry="32" fill="#ecfdf5" fill-opacity="0.75" stroke="#059669" stroke-width="2.2"/>
+  <line x1="0" y1="0" x2="82" y2="0" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+  <line x1="0" y1="0" x2="0" y2="-32" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arr-purple)"/>
+</g>
+<text x="806.4" y="152.5" fill="#dc2626" font-size="11.5" font-weight="700" font-family="Georgia, serif">σ₁u₁</text>
+<text x="691.0" y="160.7" fill="#7c3aed" font-size="11.5" font-weight="700" font-family="Georgia, serif">σ₂u₂</text>
+<text x="440.0" y="355" fill="#475569" font-size="10.8" font-weight="500" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Mọi phép biến đổi tuyến tính A (dù chữ nhật hay suy biến) đều quy về: Xoay (Vᵀ) → Co giãn dọc trục trực giao (Σ) → Xoay sang không gian đích (U)</text>
+</svg>
