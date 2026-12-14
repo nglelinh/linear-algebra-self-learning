@@ -9,7 +9,7 @@ chapter: home
 
 Nhiều người lần đầu gặp Đại số tuyến tính thường bị ngợp trước những bảng số vuông vức với hàng loạt quy tắc nhân dòng – nhân cột hay biến đổi sơ cấp tưởng như thuần túy cơ học. Nhưng nếu Giải tích là ngôn ngữ của sự biến thiên liên tục, thì **Đại số tuyến tính** chính là bộ khung hình học của mọi không gian nhiều chiều — từ đồ họa 3D, xử lý tín hiệu, cơ học lượng tử, thuật toán xếp hạng trang web cho tới các mô hình ngôn ngữ lớn hàng trăm tỷ tham số.
 
-Chìa khóa để thấy môn học này sáng rõ nằm ở một bước chuyển góc nhìn: **một ma trận $A$ không phải là một bảng số tĩnh, mà là một phép biến đổi hình học sống động**. Khi tác động lên không gian $\mathbb{R}^n$, ma trận $A$ xoay hệ trục, kéo giãn theo hướng này, nén phẳng theo hướng khác hoặc chiếu vuông góc toàn bộ dữ liệu xuống một không gian con ít chiều hơn. Giải hệ phương trình $Ax = b$, tìm trị riêng $Ax = \lambda x$ hay huấn luyện một tầng mạng nơ-ron thực chất đều là giải mã cấu trúc ẩn của phép biến hình đó.
+Cách để thấy môn học này sáng rõ nằm ở một bước chuyển cách nhìn: **một ma trận $A$ không phải là một bảng số tĩnh, mà là một phép biến đổi hình học sống động**. Khi tác động lên không gian $\mathbb{R}^n$, ma trận $A$ xoay hệ trục, kéo giãn theo hướng này, nén phẳng theo hướng khác hoặc chiếu vuông góc toàn bộ dữ liệu xuống một không gian con ít chiều hơn. Giải hệ phương trình $Ax = b$, tìm trị riêng $Ax = \lambda x$ hay huấn luyện một tầng mạng nơ-ron thực chất đều là giải mã cấu trúc ẩn của phép biến hình đó.
 
 <div class="content-box insight-box textbook-block" markdown="1">
 
@@ -48,7 +48,7 @@ Khóa học kết hợp chặt chẽ phong cách trực giác không gian cột 
 
 **Kiến thức cần biết trước:** Chỉ yêu cầu đại số và hình học tọa độ trung học phổ thông (tập hợp, ánh xạ và số phức cơ bản được ôn tập gọn tại [Chương 00]({{ site.baseurl }}/contents/vi/chapter00/)). Bạn có thể học khóa này ngay từ năm nhất đại học, trước hoặc song song với Giải tích.
 
-| Đối tượng người học | Lộ trình đề xuất | Trọng tâm cốt lõi cần nắm vững |
+| Đối tượng người học | Lộ trình đề xuất | Trọng tâm chính cần nắm vững |
 |---|---|---|
 | **Sinh viên Kỹ thuật, CNTT & Toán ứng dụng** | Học tuần tự **Chương 00 $\rightarrow$ Chương 11**, chọn đọc thêm Chương 12–14 | Khử Gauss, không gian con, cơ sở, trực giao, [Phương trình chuẩn]({{ site.baseurl }}/contents/vi/chapter08/08_02_Phuong_Trinh_Chuan/), chéo hóa, Định lý phổ và SVD |
 | **Người làm AI, Khoa học Dữ liệu & Học máy** | Chương 01–03 $\rightarrow$ Chương 05, 07–08 $\rightarrow$ Chương 10–11 $\rightarrow$ Chương 13–14 | Hồi quy bằng phân rã $QR$, ma trận xác định dương, [Định lý Eckart–Young & SVD]({{ site.baseurl }}/contents/vi/chapter11/11_03_Xap_Xi_Hang_Thap_Va_Dinh_Ly_Eckart_Young/), PCA, Markov/PageRank và [Hệ gợi ý ma trận]({{ site.baseurl }}/contents/vi/chapter14/14_04_He_Goi_Y_Bang_Phan_Ra_Ma_Tran/) |
@@ -78,4 +78,4 @@ Khóa học kết hợp chặt chẽ phong cách trực giác không gian cột 
 
 ---
 
-*English Overview: **Linear Algebra Self-Learning** is a complete bilingual course of **83 lessons across Chapters 00–14** in both Vietnamese and English, supported by **36 interactive visualizers** and **Manim animations**. Combining geometric intuition with rigorous proofs, it leads learners from Gaussian elimination, determinants as signed volume, and Strang's four fundamental subspaces to orthogonality, least squares, the Spectral Theorem, SVD ($A = U\Sigma V^T$), 3D graphics, Markov chains, and machine learning. Switch languages seamlessly on any lesson, starting at [Chapter 00 (EN)]({{ site.baseurl }}/contents/en/chapter00/).*
+*English Overview: **Linear Algebra Self-Learning** is a complete bilingual course of **83 lessons across Chapters 00–14** in both Vietnamese and English, supported by **36 interactive visualizers** and **Manim animations**. Combining geometric intuition with rigorous proofs, it leads learners from Gaussian elimination, determinants as signed volume, and Strang's four fundamental subspaces to orthogonality, least squares, the Spectral Theorem, SVD ($A = U\Sigma V^T$), 3D graphics, Markov chains, and machine learning. Switch languages smoothly on any lesson, starting at [Chapter 00 (EN)]({{ site.baseurl }}/contents/en/chapter00/).*

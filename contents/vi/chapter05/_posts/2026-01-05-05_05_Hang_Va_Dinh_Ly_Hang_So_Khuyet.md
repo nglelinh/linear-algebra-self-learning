@@ -95,7 +95,7 @@ $$
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 3 (Ma trận vuông).** Với $A$ vuông cấp $n$: $Ax = b$ có nghiệm với mọi $b$ $\iff \operatorname{rank} A = n \iff \dim \operatorname{Nul} A = 0 \iff$ nghiệm duy nhất. Hai tính chất "toàn ánh" và "đơn ánh" (Chương 6) trùng nhau đối với ma trận vuông — đó chính là Định lý 3 Bài 3.3 nhìn qua lăng kính số chiều.
+**Ví dụ 3 (Ma trận vuông).** Với $A$ vuông cấp $n$: $Ax = b$ có nghiệm với mọi $b$ $\iff \operatorname{rank} A = n \iff \dim \operatorname{Nul} A = 0 \iff$ nghiệm duy nhất. Hai tính chất "toàn ánh" và "đơn ánh" (Chương 6) trùng nhau đối với ma trận vuông — đó chính là Định lý 3 Bài 3.3 nhìn theo cách nhìn số chiều.
 </div>
 
 ## 5. Ứng dụng

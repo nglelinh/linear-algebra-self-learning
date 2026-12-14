@@ -36,7 +36,7 @@ When splitting an $n \times n$ matrix ($n = 2^k$) into four $n/2 \times n/2$ blo
 - The standard method spawns 8 subproblems of size $n/2$, giving $8^k = (2^k)^3 = n^3$ multiplications.
 - Strassen's method spawns only 7 subproblems of size $n/2$, so at depth $k$ the total number of multiplications is $7^k = (2^k)^{\log_2 7} = n^{\log_2 7} \approx n^{2.807}$.
 
-Crucially, for block recursion to remain valid, Strassen's formulas must **never swap** the order of $a_{ij} b_{kl}$ to $b_{kl} a_{ij}$, because matrix multiplication is not commutative!
+Importantly, for block recursion to remain valid, Strassen's formulas must **never swap** the order of $a_{ij} b_{kl}$ to $b_{kl} a_{ij}$, because matrix multiplication is not commutative!
 
 ### Interactive Exploration
 

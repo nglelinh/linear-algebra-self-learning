@@ -60,7 +60,7 @@ $$
 **Chứng minh.** Với hướng $h$ bất kỳ, $L(w + h) = \tfrac1n\lVert (Xw - y) + Xh \rVert^2 = L(w) + \tfrac2n (Xw - y)^TXh + \tfrac1n \lVert Xh \rVert^2$. Phần tuyến tính theo $h$ là $\big(\tfrac2n X^T(Xw - y)\big)^T h$, nên đó là gradient; phần bậc hai là $\tfrac12 h^T\big(\tfrac2n X^TX\big)h$, cho Hessian $H = \tfrac2n X^TX$. $\blacksquare$
 </div>
 
-Đặt $\nabla L = 0$ được $X^TXw = X^Ty$: đúng **phương trình chuẩn** của Bài 08-02. Hai góc nhìn (hình học: chiếu $y$ lên $\operatorname{Col}(X)$; giải tích: gradient bằng $0$) cho cùng một nghiệm.
+Đặt $\nabla L = 0$ được $X^TXw = X^Ty$: đúng **phương trình chuẩn** của Bài 08-02. Hai cách nhìn (hình học: chiếu $y$ lên $\operatorname{Col}(X)$; giải tích: gradient bằng $0$) cho cùng một nghiệm.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 2 (Hội tụ của hạ gradient).** Xuất phát từ $w_0$, xét lặp $w_{k+1} = w_k - \eta\,\nabla L(w_k) = w_k - \frac{2\eta}{n} X^T(Xw_k - y)$ với bước học $\eta > 0$. Gọi $w^{\star}$ là nghiệm, $0 < \lambda_{\min} \le \lambda_{\max}$ là trị riêng của Hessian $H$ (giả sử $X$ có hạng cột đầy đủ). Khi đó $w_{k+1} - w^{\star} = (I - \eta H)(w_k - w^{\star})$, và hạ gradient hội tụ khi và chỉ khi $0 < \eta < 2/\lambda_{\max}$. Sai số giảm ít nhất theo hệ số co $\rho = \max(\lvert 1 - \eta\lambda_{\min}\rvert, \lvert 1 - \eta\lambda_{\max}\rvert)$ mỗi bước.

@@ -235,7 +235,7 @@ $P_{C \leftarrow B} = \begin{bmatrix} 1 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{b
 
 </details>
 
-**Bài tập 9 (vận dụng).** Một robot di chuyển trên mặt phẳng có hệ trục gắn trên thân gồm vector tiến $b_1 = (\tfrac{3}{5}, \tfrac{4}{5})$ và vector sang trái $b_2 = (-\tfrac{4}{5}, \tfrac{3}{5})$. Một vật cản ở toạ độ thế giới $p = (5, 5)$. Tìm toạ độ $[p]_B$ để biết vật cản ở phía trước bao nhiêu và lệch trái bao nhiêu theo góc nhìn robot.
+**Bài tập 9 (vận dụng).** Một robot di chuyển trên mặt phẳng có hệ trục gắn trên thân gồm vector tiến $b_1 = (\tfrac{3}{5}, \tfrac{4}{5})$ và vector sang trái $b_2 = (-\tfrac{4}{5}, \tfrac{3}{5})$. Một vật cản ở toạ độ thế giới $p = (5, 5)$. Tìm toạ độ $[p]_B$ để biết vật cản ở phía trước bao nhiêu và lệch trái bao nhiêu theo cách nhìn robot.
 
 <details markdown="1">
 <summary>Đáp án</summary>

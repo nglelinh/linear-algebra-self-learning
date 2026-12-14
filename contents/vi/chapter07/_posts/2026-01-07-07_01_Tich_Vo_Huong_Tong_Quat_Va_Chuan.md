@@ -29,7 +29,7 @@ Một cửa hàng đo hai đại lượng cho mỗi sản phẩm: giá (triệu 
 
 ## 2. Trực giác và Khám phá
 
-Tích vô hướng thông thường $u \cdot v = u_1 v_1 + \dots + u_n v_n$ trong $\mathbb{R}^n$ là nguồn gốc của mọi khái niệm độ dài ($\lVert v \rVert = \sqrt{v \cdot v}$), khoảng cách ($\lVert u - v \rVert$) và góc vuông ($u \cdot v = 0$). Để tổng quát hóa lên bất kỳ không gian vector thực $V$ nào, ta không giữ công thức tọa độ cứng nhắc mà giữ lại **ba tính chất đại số cốt lõi** của $u \cdot v$: đối xứng, tuyến tính và xác định dương.
+Tích vô hướng thông thường $u \cdot v = u_1 v_1 + \dots + u_n v_n$ trong $\mathbb{R}^n$ là nguồn gốc của mọi khái niệm độ dài ($\lVert v \rVert = \sqrt{v \cdot v}$), khoảng cách ($\lVert u - v \rVert$) và góc vuông ($u \cdot v = 0$). Để tổng quát hóa lên bất kỳ không gian vector thực $V$ nào, ta không giữ công thức tọa độ cứng nhắc mà giữ lại **ba tính chất đại số chính** của $u \cdot v$: đối xứng, tuyến tính và xác định dương.
 
 Khi thay tích vô hướng Euclid bằng một tích vô hướng có trọng số hoặc một ma trận $M$ đối xứng xác định dương ($\langle u, v \rangle = u^T M v$), hình tròn đơn vị $\lVert v \rVert = 1$ biến thành hình elip, và hai vector vốn vuông góc theo nghĩa Euclid có thể không còn vuông góc nữa—thay vào đó, ta có một "hình học" mới phù hợp với bài toán dữ liệu đang xét. Tương tự, trên không gian hàm liên tục $C[a, b]$, thay tổng hữu hạn bằng tích phân $\int_a^b f(x)g(x)\,dx$ cho phép ta nói đến "độ dài" và "khoảng cách trung bình bình phương" giữa hai hàm số.
 

@@ -331,7 +331,7 @@ Tích vô hướng tổng quát, chuẩn, trực giao, hình chiếu vuông góc
 
 **Reel Manim đề xuất** (dọc 9:16, khoảng 3 phút, hình động là chính, công thức chỉ hiện ngắn)
 
-- `projection-3d`: **Hình chiếu là điểm gần nhất.** Cảnh 3D hộp góc: mặt phẳng là không gian cột, vectơ $b$ nằm ngoài. Điểm $p$ chạy trên mặt phẳng, đoạn $b - p$ co giãn, ngắn nhất khi vuông góc với mặt phẳng. Camera xoay sang góc nhìn dọc mặt phẳng để thấy góc vuông.
+- `projection-3d`: **Hình chiếu là điểm gần nhất.** Cảnh 3D hộp góc: mặt phẳng là không gian cột, vectơ $b$ nằm ngoài. Điểm $p$ chạy trên mặt phẳng, đoạn $b - p$ co giãn, ngắn nhất khi vuông góc với mặt phẳng. Camera xoay sang cách nhìn dọc mặt phẳng để thấy góc vuông.
 - `gram-schmidt-steps`: **Gram–Schmidt từng bước.** Ba vectơ $a_1, a_2, a_3$ lần lượt được trừ đi hình chiếu lên các vectơ trực chuẩn đã dựng, cho $q_1, q_2, q_3$. Mỗi bước hiện đoạn bị trừ như tia sáng. Cuối cùng $A = QR$ hiện ra: các phần tử của $R$ là các hệ số chiếu $q_i \cdot a_j$ và độ dài phần dư.
 
 **Minh hoạ**
@@ -373,7 +373,7 @@ Xấp xỉ nghiệm của hệ vô nghiệm, phương trình chuẩn, hồi quy 
 **Minh hoạ**
 
 - Dùng lại `optimization/least_squares_problems.html` và `machine-learning/linear_regression_demo.html` (cả hai đã tiếng Việt) cho bài 2, 3 và 5 (có hồi quy ridge).
-- Xây mới: góc nhìn hình chiếu trong không gian cột, đồng bộ với góc nhìn đường thẳng (bài 1).
+- Xây mới: cách nhìn hình chiếu trong không gian cột, đồng bộ với cách nhìn đường thẳng (bài 1).
 
 **Bài tập**
 
@@ -383,7 +383,7 @@ Xấp xỉ nghiệm của hệ vô nghiệm, phương trình chuẩn, hồi quy 
 
 **Liên kết sang khoá khác**
 
-- Tối ưu: Chương 05 mục Bình phương tối thiểu và Hồi quy tuyến tính (góc nhìn thống kê); Gradient Descent (Chương 06) giải cùng bài toán bằng lặp.
+- Tối ưu: Chương 05 mục Bình phương tối thiểu và Hồi quy tuyến tính (cách nhìn thống kê); Gradient Descent (Chương 06) giải cùng bài toán bằng lặp.
 - Xác suất và Thống kê: Chương 07 Hồi quy, nghiệm bình phương tối thiểu trùng ước lượng hợp lý cực đại khi nhiễu Gauss.
 - Học sâu: hàm mất mát MSE.
 
@@ -473,7 +473,7 @@ Phân rã giá trị kỳ dị, xấp xỉ hạng thấp, giả nghịch đảo 
 
 **Các bài**
 
-- **11-01 Phân rã giá trị kỳ dị: góc nhìn hình học**. Hiểu $A = U \Sigma V^T$ là quay, co giãn theo các trục, rồi quay: hình tròn thành elip.
+- **11-01 Phân rã giá trị kỳ dị: cách nhìn hình học**. Hiểu $A = U \Sigma V^T$ là quay, co giãn theo các trục, rồi quay: hình tròn thành elip.
 - **11-02 Tính SVD**. Tính SVD của ma trận nhỏ qua trị riêng của $A^T A$ và $A A^T$.
 - **11-03 Xấp xỉ hạng thấp và định lý Eckart–Young**. Dùng $k$ giá trị kỳ dị lớn nhất để xấp xỉ tốt nhất bằng ma trận hạng $k$.
 - **11-04 Giả nghịch đảo**. Tính $A^+$ qua SVD và dùng nó cho nghiệm bình phương tối thiểu có chuẩn nhỏ nhất.

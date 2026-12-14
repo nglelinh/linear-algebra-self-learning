@@ -40,7 +40,7 @@ Ta thấy ngay $v_2 = 2v_1$ và $v_4 = \tfrac12(v_1 - v_3)$, nên hai vector $v_
 - Nó phải **sinh ra $V$** (mọi điểm trong $V$ đều đi tới được).
 - Nó phải **không có vector thừa**, tức **độc lập tuyến tính** (không có cách đi vòng để viết $0$ hay một vector theo hai cách khác nhau).
 
-Nếu có thêm vector thừa, toạ độ không còn duy nhất; nếu thiếu vector, sẽ có điểm trong $V$ không biểu diễn được. Khi đạt đúng điểm cân bằng "vừa đủ sinh, vừa độc lập", ta thu được một *cơ sở*. Tính chất cốt lõi là dù chọn cơ sở nào, số lượng vector trong cơ sở luôn bất biến — đó chính là *số chiều* của không gian.
+Nếu có thêm vector thừa, toạ độ không còn duy nhất; nếu thiếu vector, sẽ có điểm trong $V$ không biểu diễn được. Khi đạt đúng điểm cân bằng "vừa đủ sinh, vừa độc lập", ta thu được một *cơ sở*. Tính chất chính là dù chọn cơ sở nào, số lượng vector trong cơ sở luôn bất biến — đó chính là *số chiều* của không gian.
 
 ### Minh hoạ tương tác
 

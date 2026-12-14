@@ -25,7 +25,7 @@ excerpt: "Mô hình hệ nhảy ngẫu nhiên giữa các trạng thái bằng m
 
 Một mô hình thời tiết đơn giản: mỗi ngày hoặc **nắng** hoặc **mưa**. Nếu hôm nay nắng, ngày mai nắng với xác suất $0{,}8$ và mưa với xác suất $0{,}2$. Nếu hôm nay mưa, ngày mai nắng với xác suất $0{,}4$ và mưa với xác suất $0{,}6$. Giả sử hôm nay (ngày $0$) trời nắng. Xác suất trời nắng sau $3$ ngày là bao nhiêu? Và sau $30$ ngày?
 
-Điểm mấu chốt của mô hình: thời tiết ngày mai **chỉ phụ thuộc vào hôm nay**, không phụ thuộc vào chuỗi những ngày trước đó.
+Điểm chính của mô hình: thời tiết ngày mai **chỉ phụ thuộc vào hôm nay**, không phụ thuộc vào chuỗi những ngày trước đó.
 
 **Câu hỏi:** Tính chất "không nhớ quá khứ" này — gọi là **tính chất Markov** — biến bài toán xác suất nhiều ngày thành phép toán đại số tuyến tính nào?
 

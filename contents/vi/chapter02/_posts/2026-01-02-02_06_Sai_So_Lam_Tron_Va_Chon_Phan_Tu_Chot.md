@@ -114,7 +114,7 @@ $$
 
 ## 5. Ứng dụng
 
-**Mô phỏng kỹ thuật và phương pháp phần tử hữu hạn.** Các phần mềm phân tích kết cấu (tính độ võng của cầu, khung nhà cao tầng, cánh máy bay) thường xuyên phải giải các hệ phương trình tuyến tính với hàng triệu ẩn. Kỹ sư tính toán cần nắm vững hai nguyên tắc cốt lõi từ bài học này: thứ nhất, các thư viện đại số tuyến tính chuẩn đều đã tích hợp chọn chốt để loại trừ lỗi do thuật toán; thứ hai, nếu kết quả mô phỏng vẫn dao động mạnh một cách bất thường khi dữ liệu đầu vào chỉ thay đổi rất ít, nguyên nhân nằm ở *mô hình vật lý* có số điều kiện $\kappa(A)$ quá lớn (chẳng hạn một cấu trúc gần như mất ổn định hoặc có thanh dầm liên kết lỏng lẻo), chứ không phải lỗi của máy tính.
+**Mô phỏng kỹ thuật và phương pháp phần tử hữu hạn.** Các phần mềm phân tích kết cấu (tính độ võng của cầu, khung nhà cao tầng, cánh máy bay) thường xuyên phải giải các hệ phương trình tuyến tính với hàng triệu ẩn. Kỹ sư tính toán cần nắm vững hai nguyên tắc chính từ bài học này: thứ nhất, các thư viện đại số tuyến tính chuẩn đều đã tích hợp chọn chốt để loại trừ lỗi do thuật toán; thứ hai, nếu kết quả mô phỏng vẫn dao động mạnh một cách bất thường khi dữ liệu đầu vào chỉ thay đổi rất ít, nguyên nhân nằm ở *mô hình vật lý* có số điều kiện $\kappa(A)$ quá lớn (chẳng hạn một cấu trúc gần như mất ổn định hoặc có thanh dầm liên kết lỏng lẻo), chứ không phải lỗi của máy tính.
 
 ## 6. Bài tập và mở rộng
 

@@ -29,7 +29,7 @@ $$
 [T]_B = \begin{bmatrix} 3 & 0 \\ 0 & 1 \end{bmatrix} .
 $$
 
-Cùng một phép biến đổi, nhưng chọn đúng hệ trục thì ma trận gần như không còn gì để tính.
+Cùng một phép biến đổi, nhưng chọn hệ trục thì ma trận gần như không còn gì để tính.
 
 **Câu hỏi:** Hai ma trận biểu diễn *cùng một* toán tử tuyến tính trong hai cơ sở khác nhau liên hệ với nhau bằng công thức nào, và những đại lượng nào của ma trận giữ nguyên bất chấp việc đổi cơ sở?
 
@@ -142,12 +142,12 @@ Kỹ sư phân tích ứng suất trong một tấm thép không dùng trục $x
 
 **Bậc 2 — Hiểu bản chất & Giải thích**
 
-3. Giải thích vì sao hai ma trận đồng dạng luôn có cùng hạng $\operatorname{rank} A' = \operatorname{rank} A$, cả theo góc nhìn nhân ma trận khả nghịch lẫn theo góc nhìn ánh xạ tuyến tính.
+3. Giải thích vì sao hai ma trận đồng dạng luôn có cùng hạng $\operatorname{rank} A' = \operatorname{rank} A$, cả theo cách nhìn nhân ma trận khả nghịch lẫn theo cách nhìn ánh xạ tuyến tính.
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Theo góc nhìn ánh xạ tuyến tính, $A$ và $A'$ là ma trận của cùng một toán tử $T$ trong hai cơ sở khác nhau, nên hạng của cả hai đều bằng $\dim \operatorname{im} T$. Theo góc nhìn ma trận, nhân trái hoặc phải với ma trận khả nghịch ($P^{-1}$ và $P$) là các phép biến đổi sơ cấp theo hàng và cột, không làm thay đổi hạng.
+Theo cách nhìn ánh xạ tuyến tính, $A$ và $A'$ là ma trận của cùng một toán tử $T$ trong hai cơ sở khác nhau, nên hạng của cả hai đều bằng $\dim \operatorname{im} T$. Theo cách nhìn ma trận, nhân trái hoặc phải với ma trận khả nghịch ($P^{-1}$ và $P$) là các phép biến đổi sơ cấp theo hàng và cột, không làm thay đổi hạng.
 
 </details>
 

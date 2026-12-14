@@ -34,7 +34,7 @@ Trượt trước rồi quay, hay quay trước rồi trượt: hình vuông đ�
 
 ## 2. Trực giác và Khám phá
 
-Một phép nhân ma trận $AB$ thực chất chỉ là một tổng ba tầng $\sum_{k} a_{ik} b_{kj}$ được tổ chức lại theo bốn góc nhìn khác nhau, tùy vào việc bạn muốn đọc **từng ô**, **từng cột**, **từng hàng**, hay **cả ma trận dưới dạng tổng các lớp hạng 1**:
+Một phép nhân ma trận $AB$ thực chất chỉ là một tổng ba tầng $\sum_{k} a_{ik} b_{kj}$ được tổ chức lại theo bốn cách nhìn khác nhau, tùy vào việc bạn muốn đọc **từng ô**, **từng cột**, **từng hàng**, hay **cả ma trận dưới dạng tổng các lớp hạng 1**:
 
 1. **Theo phần tử:** Lấy hàng $i$ của $A$ nhân vô hướng với cột $j$ của $B$. Tiện khi chỉ cần một vài ô cụ thể.
 2. **Theo cột:** Mỗi cột của $AB$ là $A b_j$ — tổ hợp tuyến tính các cột của $A$. Cách nhìn này cho thấy ngay không gian cột của $AB$ luôn nằm trong không gian cột của $A$.

@@ -38,7 +38,7 @@ $$
 
 Với $m = n = 512$, $k = 50$: $50 \cdot 1025 = 51\,250$ số, khoảng $19{,}6\%$ ảnh gốc. Nén chỉ có lợi khi $k(m + n + 1) < mn$, tức $k < 255{,}75$ ở đây.
 
-**Khử nhiễu bằng cắt cụt:** Giả sử ta quan sát $\tilde A = A + E$, với $A$ là ảnh sạch (hạng thấp hoặc gần hạng thấp) và $E$ là nhiễu ngẫu nhiên độc lập, độ lệch chuẩn $s$ ở mỗi điểm ảnh. Hai sự thật cốt lõi:
+**Khử nhiễu bằng cắt cụt:** Giả sử ta quan sát $\tilde A = A + E$, với $A$ là ảnh sạch (hạng thấp hoặc gần hạng thấp) và $E$ là nhiễu ngẫu nhiên độc lập, độ lệch chuẩn $s$ ở mỗi điểm ảnh. Hai sự thật chính:
 
 - Nhiễu **không có cấu trúc**: năng lượng của $E$ trải đều trên mọi hướng, nên mọi giá trị kỳ dị của $E$ cùng cỡ nhau. Lý thuyết ma trận ngẫu nhiên cho biết giá trị kỳ dị lớn nhất của $E$ (cỡ $m \times n$) xấp xỉ $s(\sqrt m + \sqrt n)$.
 - Tín hiệu **có cấu trúc**: năng lượng của $A$ tập trung ở vài giá trị kỳ dị lớn.

@@ -28,7 +28,7 @@ Trong một trò chơi 2D, nhân vật cần được **quay** $90^\circ$ quanh 
 
 ## 2. Trực giác và Khám phá
 
-Ý tưởng cốt lõi là nhúng mặt phẳng $\mathbb{R}^2$ vào không gian ba chiều $\mathbb{R}^3$ ở độ cao $W = 1$. Khi đó, mỗi điểm $(x, y) \in \mathbb{R}^2$ ứng với điểm $(x, y, 1)$ trên mặt phẳng $W = 1$. Một phép **trượt** (shear) tuyến tính trong $\mathbb{R}^3$ giữ nguyên toạ độ $W = 1$ nhưng cộng thêm $t_x \cdot W$ vào $x$ và $t_y \cdot W$ vào $y$ — trên mặt phẳng $W = 1$, hiệu ứng đúng bằng phép tịnh tiến $(x, y) \mapsto (x + t_x, y + t_y)$!
+Ý chính là nhúng mặt phẳng $\mathbb{R}^2$ vào không gian ba chiều $\mathbb{R}^3$ ở độ cao $W = 1$. Khi đó, mỗi điểm $(x, y) \in \mathbb{R}^2$ ứng với điểm $(x, y, 1)$ trên mặt phẳng $W = 1$. Một phép **trượt** (shear) tuyến tính trong $\mathbb{R}^3$ giữ nguyên toạ độ $W = 1$ nhưng cộng thêm $t_x \cdot W$ vào $x$ và $t_y \cdot W$ vào $y$ — trên mặt phẳng $W = 1$, hiệu ứng đúng bằng phép tịnh tiến $(x, y) \mapsto (x + t_x, y + t_y)$!
 
 Ngược lại, một **vector hướng** (hiệu của hai điểm) nằm song song với mặt phẳng $W = 0$, nên thành phần thứ ba bằng $0$. Vì $0 \cdot t_x = 0$, phép trượt $3 \times 3$ tự động bỏ qua vector hướng: dời một mũi tên không làm thay đổi hướng hay độ dài của nó.
 

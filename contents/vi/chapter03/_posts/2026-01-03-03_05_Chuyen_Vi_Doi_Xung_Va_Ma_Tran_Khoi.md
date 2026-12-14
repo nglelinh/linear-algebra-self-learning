@@ -41,7 +41,7 @@ Ma trận này đối xứng qua đường chéo chính.
 
 ## 2. Trực giác và Khám phá
 
-Phép chuyển vị $A \mapsto A^T$ lật ma trận qua đường chéo chính: hàng thành cột, cột thành hàng. Từ góc nhìn tích vô hướng, chuyển vị giúp "chuyển vế" một ma trận từ bên trái sang bên phải:
+Phép chuyển vị $A \mapsto A^T$ lật ma trận qua đường chéo chính: hàng thành cột, cột thành hàng. Từ cách nhìn tích vô hướng, chuyển vị giúp "chuyển vế" một ma trận từ bên trái sang bên phải:
 
 $$
 (Ax) \cdot y = x \cdot (A^T y).
@@ -187,7 +187,7 @@ Theo Định lý 2 (Bài 3.3), $(A^{-1})^T = (A^T)^{-1}$. Vì $A$ đối xứng 
 
 </details>
 
-**Tầng 5 — Mở rộng & Khám phá (Tự nghiên cứu).** Công thức nghịch đảo theo khối với *phần bù Schur* $S = D - CA^{-1}B$ (xem Bài tập 11 bên dưới) là công cụ cốt lõi trong lọc Kalman, quá trình Gauss (Gaussian Processes) và giải hệ thưa. Hãy thử viết lại phân rã khối $L D U$ của $M = \begin{bmatrix} A & B \\ C & D \end{bmatrix}$ khi $A$ khả nghịch:
+**Tầng 5 — Mở rộng & Khám phá (Tự nghiên cứu).** Công thức nghịch đảo theo khối với *phần bù Schur* $S = D - CA^{-1}B$ (xem Bài tập 11 bên dưới) là công cụ chính trong lọc Kalman, quá trình Gauss (Gaussian Processes) và giải hệ thưa. Hãy thử viết lại phân rã khối $L D U$ của $M = \begin{bmatrix} A & B \\ C & D \end{bmatrix}$ khi $A$ khả nghịch:
 $$M = \begin{bmatrix} I & 0 \\ CA^{-1} & I \end{bmatrix} \begin{bmatrix} A & 0 \\ 0 & S \end{bmatrix} \begin{bmatrix} I & A^{-1}B \\ 0 & I \end{bmatrix}$$
 và kiểm chứng bằng cách nhân ba ma trận khối này lại.
 

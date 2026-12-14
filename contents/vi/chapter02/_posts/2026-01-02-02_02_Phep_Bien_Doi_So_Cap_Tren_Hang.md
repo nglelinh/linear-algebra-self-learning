@@ -37,7 +37,7 @@ Theo cách nhìn theo hàng ở Bài 2.1, mỗi hàng của ma trận mở rộn
 - **Nhân một hàng với số $c \ne 0$ ($R_i \to c R_i$):** Phương trình mới mô tả chính đường thẳng (hoặc mặt phẳng) cũ. Điều kiện $c \ne 0$ là bắt buộc: nhân với $0$ biến đường thẳng thành $0 = 0$ (cả mặt phẳng), làm tập nghiệm phình to ra.
 - **Cộng bội của một hàng vào hàng khác ($R_i \to R_i + c R_j$):** Về hình học, đường thẳng mới là một đường thẳng khác *xoay quanh giao điểm cố định* của hai đường ban đầu. Sau khi biến đổi, hai đường mới cắt nhau vuông góc với các trục (như $x = 2$ và $y = 3$), giúp ta đọc ngay nghiệm.
 
-Điểm mấu chốt khiến tập nghiệm bất biến là **tính khả nghịch**: mọi phép biến đổi sơ cấp đều có thể đi ngược lại được bằng một phép biến đổi cùng loại, nên không có thông tin nào bị mất đi.
+Điểm chính khiến tập nghiệm bất biến là **tính khả nghịch**: mọi phép biến đổi sơ cấp đều có thể đi ngược lại được bằng một phép biến đổi cùng loại, nên không có thông tin nào bị mất đi.
 
 ### Video ngắn: 3 phép biến đổi sơ cấp trên hàng & Bảo toàn tập nghiệm
 

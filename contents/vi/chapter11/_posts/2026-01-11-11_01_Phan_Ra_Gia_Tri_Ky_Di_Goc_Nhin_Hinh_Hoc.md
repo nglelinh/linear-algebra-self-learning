@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Phân rã giá trị kỳ dị: góc nhìn hình học"
+title: "Phân rã giá trị kỳ dị: cách nhìn hình học"
 chapter: '11'
 order: 1
 lang: vi

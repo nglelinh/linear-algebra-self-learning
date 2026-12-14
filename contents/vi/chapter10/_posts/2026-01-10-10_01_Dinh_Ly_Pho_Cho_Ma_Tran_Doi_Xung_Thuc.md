@@ -32,7 +32,7 @@ Hiện tượng này không phải ngẫu nhiên: nó đúng với mọi ma tr�
 
 ### Không xoay, chỉ kéo dãn dọc theo các trục vuông góc
 
-Một biến đổi tuyến tính tổng quát $x \mapsto Mx$ có thể vừa kéo dãn, vừa xoay, vừa làm trượt không gian. Nhưng khi $A^T = A$, ma trận $A$ không tạo ra thành phần "xoay thuần" nào: nếu chọn đúng một hệ trục toạ độ vuông góc (xoay các trục chuẩn đi một góc thích hợp), tác động của $A$ chỉ đơn thuần là **kéo dãn hoặc nén độc lập** dọc theo từng trục đó.
+Một biến đổi tuyến tính tổng quát $x \mapsto Mx$ có thể vừa kéo dãn, vừa xoay, vừa làm trượt không gian. Nhưng khi $A^T = A$, ma trận $A$ không tạo ra thành phần "xoay thuần" nào: nếu chọn một hệ trục toạ độ vuông góc (xoay các trục chuẩn đi một góc thích hợp), tác động của $A$ chỉ đơn thuần là **kéo dãn hoặc nén độc lập** dọc theo từng trục đó.
 
 Chìa khoá đại số nằm ở tính chất đối xứng qua tích vô hướng: với mọi $x, y \in \mathbb{R}^n$,
 

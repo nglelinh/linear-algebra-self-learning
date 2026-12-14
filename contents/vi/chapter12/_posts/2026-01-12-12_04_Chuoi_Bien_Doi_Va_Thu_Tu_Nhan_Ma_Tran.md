@@ -114,7 +114,7 @@ với khối $3 \times 3$ trên trái là $RS$ và cột cuối là vị trí c�
 
 ## 5. Ứng dụng
 
-**Shader đỉnh trên GPU.** Trong mọi engine 3D (Unity, Unreal, three.js), chương trình chạy trên GPU cho mỗi đỉnh (vertex shader) về cơ bản chỉ gồm hai dòng cốt lõi:
+**Shader đỉnh trên GPU.** Trong mọi engine 3D (Unity, Unreal, three.js), chương trình chạy trên GPU cho mỗi đỉnh (vertex shader) về cơ bản chỉ gồm hai dòng chính:
 
 - `gl_Position = P * V * M * vec4(pos, 1.0);`
 - `normal = normalMatrix * n;` với `normalMatrix` chính là $((VM)_{3 \times 3}^{-1})^T$.

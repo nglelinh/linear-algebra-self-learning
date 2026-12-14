@@ -26,7 +26,7 @@ Trong các vector đơn vị $(x, y)$ trên đường tròn $x^2 + y^2 = 1$, vec
 
 **Câu hỏi:** Kết quả "cực trị trên mặt cầu đơn vị đúng bằng trị riêng lớn nhất và nhỏ nhất" có đúng với mọi ma trận đối xứng $n \times n$ không, và nếu ta áp đặt thêm ràng buộc trực giao với các vector riêng trước đó thì các trị riêng tiếp theo sẽ đóng vai trò gì?
 
-Đó chính là nội dung của **thương Rayleigh** và **định lý Courant–Fischer**, cầu nối trực tiếp giữa trị riêng và bài toán tối ưu có ràng buộc (như PCA).
+Đó chính là nội dung của **thương Rayleigh** và **định lý Courant–Fischer**, liên kết trực tiếp giữa trị riêng và bài toán tối ưu có ràng buộc (như PCA).
 
 ## 2. Trực giác và Khám phá
 

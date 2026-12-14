@@ -116,7 +116,7 @@ Các đa thức $1$, $x$, $x^2 - \tfrac{1}{3}$ (sai khác hằng số) là ba đ
 
 ## 5. Ứng dụng
 
-Trong $C[-\pi, \pi]$, các hàm $1, \cos x, \sin x, \cos 2x, \sin 2x, \dots$ đã trực giao sẵn (Bài tập 4, Bài 07-03), nên không cần Gram–Schmidt. Hình chiếu của $f$ lên không gian căng bởi $N$ hàm đầu là tổng Fourier riêng phần, với hệ số $\langle f, \cos kx \rangle / \langle \cos kx, \cos kx \rangle$. Ngược lại, khi một họ hàm cơ sở *không* trực giao (ví dụ $1, x, x^2, \dots$), Gram–Schmidt sinh ra các họ đa thức trực giao như đa thức Legendre ở Ví dụ 2 (trên $[-1, 1]$ với trọng số $1$), đa thức Chebyshev hay đa thức Hermite, là công cụ cốt lõi trong phương pháp số và cơ học lượng tử.
+Trong $C[-\pi, \pi]$, các hàm $1, \cos x, \sin x, \cos 2x, \sin 2x, \dots$ đã trực giao sẵn (Bài tập 4, Bài 07-03), nên không cần Gram–Schmidt. Hình chiếu của $f$ lên không gian căng bởi $N$ hàm đầu là tổng Fourier riêng phần, với hệ số $\langle f, \cos kx \rangle / \langle \cos kx, \cos kx \rangle$. Ngược lại, khi một họ hàm cơ sở *không* trực giao (ví dụ $1, x, x^2, \dots$), Gram–Schmidt sinh ra các họ đa thức trực giao như đa thức Legendre ở Ví dụ 2 (trên $[-1, 1]$ với trọng số $1$), đa thức Chebyshev hay đa thức Hermite, là công cụ chính trong phương pháp số và cơ học lượng tử.
 
 ## 6. Bài tập và mở rộng
 

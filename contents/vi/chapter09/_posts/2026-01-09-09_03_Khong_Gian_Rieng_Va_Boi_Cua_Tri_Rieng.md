@@ -198,7 +198,7 @@ $E_1 = W$ (bội $2$) và $E_0 = W^\perp$ (bội $1$). Bội đại số bằng 
 <details>
 <summary>Đáp án</summary>
 
-$A(Bv) = B(Av) = B(\lambda v) = \lambda (Bv)$. Kết quả này là bước then chốt để chéo hoá đồng thời các ma trận giao hoán.
+$A(Bv) = B(Av) = B(\lambda v) = \lambda (Bv)$. Kết quả này là bước quan trọng để chéo hoá đồng thời các ma trận giao hoán.
 
 </details>
 

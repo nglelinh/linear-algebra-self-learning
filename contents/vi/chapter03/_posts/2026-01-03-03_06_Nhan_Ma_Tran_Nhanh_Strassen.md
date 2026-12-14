@@ -29,7 +29,7 @@ Nhân hai ma trận $n \times n$ theo định nghĩa cần $n$ phép nhân cho m
 
 ## 2. Trực giác và Khám phá
 
-Với hai ma trận $n \times n$, phép cộng tốn $O(n^2)$ phép tính, còn phép nhân tốn $O(n^3)$ — đắt hơn hẳn khi $n$ lớn. Ý tưởng cốt lõi của Strassen là *đánh đổi*: chấp nhận thêm một số phép cộng/trừ $O(n^2)$ rẻ tiền để giảm số phép nhân khối đệ quy từ 8 xuống 7.
+Với hai ma trận $n \times n$, phép cộng tốn $O(n^2)$ phép tính, còn phép nhân tốn $O(n^3)$ — đắt hơn hẳn khi $n$ lớn. Ý chính của Strassen là *đánh đổi*: chấp nhận thêm một số phép cộng/trừ $O(n^2)$ rẻ tiền để giảm số phép nhân khối đệ quy từ 8 xuống 7.
 
 Khi chia ma trận cỡ $n = 2^k$ thành 4 khối cỡ $n/2 \times n/2$:
 

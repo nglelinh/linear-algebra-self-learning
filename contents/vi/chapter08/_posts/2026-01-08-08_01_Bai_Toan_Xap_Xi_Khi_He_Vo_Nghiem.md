@@ -78,7 +78,7 @@ Tên gọi đến từ việc $\lVert Ax - b \rVert^2 = \sum_{i=1}^m \left((Ax)_
 </div>
 
 <div class="content-box insight-box textbook-block" markdown="1">
-**Điểm cốt lõi:** Dù $\hat{x}$ có thể không duy nhất nếu các cột của $A$ phụ thuộc tuyến tính, hình chiếu $\hat{b} = A\hat{x} = \operatorname{proj}_{\operatorname{Col} A} b$ và phần dư $r = b - \hat{b}$ **luôn tồn tại và duy nhất** với mọi ma trận $A$ và mọi $b \in \mathbb{R}^m$.
+**Điểm chính:** Dù $\hat{x}$ có thể không duy nhất nếu các cột của $A$ phụ thuộc tuyến tính, hình chiếu $\hat{b} = A\hat{x} = \operatorname{proj}_{\operatorname{Col} A} b$ và phần dư $r = b - \hat{b}$ **luôn tồn tại và duy nhất** với mọi ma trận $A$ và mọi $b \in \mathbb{R}^m$.
 </div>
 
 ## 4. Ví dụ minh họa và Tính toán
