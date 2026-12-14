@@ -41,7 +41,7 @@ Ma trận này đối xứng qua đường chéo chính.
 
 ## 2. Trực giác và Khám phá
 
-Phép chuyển vị $A \mapsto A^T$ lật ma trận qua đường chéo chính: hàng thành cột, cột thành hàng. Từ cách nhìn tích vô hướng, chuyển vị giúp "chuyển vế" một ma trận từ bên trái sang bên phải:
+Phép chuyển vị $A \mapsto A^T$ lật ma trận qua đường chéo chính: hàng thành cột, cột thành hàng. Theo cách nhìn tích vô hướng, chuyển vị giúp "chuyển vế" một ma trận từ bên trái sang bên phải:
 
 $$
 (Ax) \cdot y = x \cdot (A^T y).
