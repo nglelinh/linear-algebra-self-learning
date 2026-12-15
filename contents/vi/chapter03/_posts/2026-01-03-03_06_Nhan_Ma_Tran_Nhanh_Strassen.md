@@ -121,6 +121,10 @@ Khi đó $c_{11} = 65 + 8 - 24 - 30 = 19$, $c_{12} = -2 + 24 = 22$, $c_{21} = 35
 - **Học sâu và phần cứng song song:** Nhân ma trận nhanh là lõi của học sâu: huấn luyện một mô hình ngôn ngữ lớn phần lớn là nhân các ma trận khổng lồ. Trên máy tính song song, thuật toán Cannon (nhân ma trận trên lưới bộ xử lý) giải quyết bài toán truyền thông giữa các khối.
 - **Kỷ lục lý thuyết và AlphaTensor:** Câu hỏi "cần tối thiểu bao nhiêu phép nhân" vẫn là bài toán mở. Số mũ lý thuyết tốt nhất hiện biết là khoảng $2.37$, nhưng các thuật toán đó chỉ có lợi với ma trận lớn tới mức phi thực tế. Năm 2022, hệ thống AlphaTensor của DeepMind tìm bằng học tăng cường một cách nhân hai ma trận $4 \times 4$ với 47 phép nhân trong số học modulo 2, ít hơn 49 của Strassen hai tầng.
 
+### Video ngắn: Nhân nhanh ma trận lớn — Từ Strassen, số mũ $\omega$ đến thực tế GPU
+
+{% include reel.html src="la-0306-large-matmul-omega-gpu.mp4" caption="Toàn cảnh phép nhân nhanh ma trận lớn: từ bức tường O(n³) và đột phá Strassen, cuộc đua hạ số mũ ω (1969–2024) cùng AlphaTensor đến thực tế chia ô Tiling, SRAM/Cache và Tensor Cores trên GPU (3 phút 35 giây, thuyết minh tiếng Việt)." %}
+
 ## 6. Bài tập và mở rộng
 
 **Tầng 1 — Nhận biết & Tính toán cơ bản.** Tính tất cả các tích trung gian $M_1, \dots, M_7$ của Strassen cho $A = \begin{bmatrix} 2 & 1 \\ 0 & 3 \end{bmatrix}$ và $B = \begin{bmatrix} 1 & -1 \\ 2 & 4 \end{bmatrix}$, rồi suy ra $C = AB$.
