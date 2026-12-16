@@ -89,6 +89,7 @@ $X^TX$ có trị riêng $18$ (hướng $(1, 1)$) và $2$ (hướng $(1, -1)$), n
 
 - **Trực quan hoá.** Chiếu dữ liệu nhiều chiều (ảnh, biểu hiện gen, embedding) lên hai thành phần chính đầu để vẽ trên mặt phẳng.
 - **Khuôn mặt riêng (eigenfaces).** Mỗi ảnh khuôn mặt $64 \times 64$ là một vector trong $\mathbb{R}^{4096}$; vài chục thành phần chính đã đủ để nhận dạng và tái tạo khá tốt.
+- **Phân tích dữ liệu bỏ phiếu đa chiều (Tòa án Tối cao Hoa Kỳ, 1994–2005).** Xét ma trận dữ liệu $A \in \mathbb{R}^{9 \times 911}$ ghi lại phiếu biểu quyết của $9$ thẩm phán trong $911$ vụ án ($+1$ nếu bỏ phiếu cùng đa số, $-1$ nếu thuộc thiểu số). Phân rã SVD của $A$ cho thấy chỉ hai thành phần kỳ dị đầu tiên ($\mathbf{u}_1, \mathbf{u}_2$) đã giải thích phần lớn cấu trúc dữ liệu: $\mathbf{u}_1$ đo mức độ đồng thuận chung (các vụ nhất trí cao), còn tọa độ trên $\mathbf{u}_2$ sắp xếp tự nhiên $9$ thẩm phán dọc theo một trục quan điểm một chiều (từ bảo thủ đến tự do) mà không cần bất kỳ nhãn chính trị nào từ trước.
 - **Liên hệ học sâu.** PCA là một *autoencoder tuyến tính*: mã hoá $z = V_k^T(x - \mu)$, giải mã $\hat x = \mu + V_kz$, và Định lý 1 nói đây là cặp mã hoá–giải mã tuyến tính có sai số tái tạo nhỏ nhất (khoá Học sâu, Chương 12).
 
 ```python
