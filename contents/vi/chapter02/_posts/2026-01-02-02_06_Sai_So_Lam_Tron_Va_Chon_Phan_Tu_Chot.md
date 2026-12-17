@@ -116,6 +116,8 @@ $$
 
 **Mô phỏng kỹ thuật và phương pháp phần tử hữu hạn.** Các phần mềm phân tích kết cấu (tính độ võng của cầu, khung nhà cao tầng, cánh máy bay) thường xuyên phải giải các hệ phương trình tuyến tính với hàng triệu ẩn. Kỹ sư tính toán cần nắm vững hai nguyên tắc chính từ bài học này: thứ nhất, các thư viện đại số tuyến tính chuẩn đều đã tích hợp chọn chốt để loại trừ lỗi do thuật toán; thứ hai, nếu kết quả mô phỏng vẫn dao động mạnh một cách bất thường khi dữ liệu đầu vào chỉ thay đổi rất ít, nguyên nhân nằm ở *mô hình vật lý* có số điều kiện $\kappa(A)$ quá lớn (chẳng hạn một cấu trúc gần như mất ổn định hoặc có thanh dầm liên kết lỏng lẻo), chứ không phải lỗi của máy tính.
 
+**Chi phí tính toán ($O(n^3)$ FLOPs).** Bên cạnh độ chính xác dấu phẩy động, tốc độ tính toán cũng quyết định lựa chọn thuật toán. Để đưa một ma trận vuông $n \times n$ về dạng bậc thang rút gọn (RREF), số phép nhân/cộng cần thiết xấp xỉ $2n^3 + n^2$ (với $n$ lớn, chủ yếu do khoảng $n^2$ phép khử hàng, mỗi phép tốn $2n$ phép toán). Trong khi đó, khử Gauss xuôi kèm thế ngược chỉ tốn khoảng $\frac{2}{3}n^3$ phép toán — nhanh gấp ba lần so với tính RREF đầy đủ hay nghịch đảo ma trận $A^{-1}$ rồi mới nhân $A^{-1}\mathbf{b}$. Vì bậc tăng $n^3$, tăng kích thước hệ lên $10$ lần khiến thời gian giải tăng khoảng $1000$ lần.
+
 ## 6. Bài tập và mở rộng
 
 ### Tầng 1: Cơ bản — Nhận biết & Tính toán trực tiếp

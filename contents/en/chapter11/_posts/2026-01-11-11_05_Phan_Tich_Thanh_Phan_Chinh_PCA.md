@@ -89,6 +89,7 @@ $X^TX$ has eigenvalues $18$ (direction $(1, 1)$) and $2$ (direction $(1, -1)$), 
 
 - **Visualization.** Project high-dimensional data (images, gene expression, embeddings) onto the first two principal components to plot it in the plane.
 - **Eigenfaces.** Each $64 \times 64$ face image is a vector in $\mathbb{R}^{4096}$; a few dozen principal components suffice for recognition and decent reconstruction.
+- **Analyzing multi-dimensional voting records (U.S. Supreme Court, 1994–2005).** Consider the $9 \times 911$ matrix $A$ recording how $9$ justices voted across $911$ cases ($+1$ with the majority, $-1$ in the minority). Its SVD reveals that just the first two left singular vectors ($\mathbf{u}_1, \mathbf{u}_2$) capture most of the structure: $\mathbf{u}_1$ reflects broad consensus, while projections onto $\mathbf{u}_2$ naturally order all $9$ justices along a one-dimensional ideological spectrum without any prior political labels.
 - **Link to deep learning.** PCA is a *linear autoencoder*: encode $z = V_k^T(x - \mu)$, decode $\hat x = \mu + V_kz$, and Theorem 1 says this is the linear encoder–decoder pair with the smallest reconstruction error (Deep Learning course, Chapter 12).
 
 ```python

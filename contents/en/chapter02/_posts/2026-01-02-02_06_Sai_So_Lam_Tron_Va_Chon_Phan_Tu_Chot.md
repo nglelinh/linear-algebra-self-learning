@@ -116,6 +116,8 @@ In column 1, since $\lvert 3 \rvert > \lvert 1 \rvert$, swap rows to place $(3, 
 
 **Engineering simulation and finite-element analysis.** Structural analysis software (computing stresses in bridges, high-rise frames, and aircraft wings) routinely solves linear systems with millions of unknowns. Engineers rely on two takeaways from this lesson: first, standard numerical libraries already apply pivoting to prevent algorithmic blow-up; second, if simulated deflections swing wildly under tiny changes to input loads, the fault lies in the *physical model* having a huge condition number $\kappa(A)$ (e.g. a nearly unstable truss or a poorly constrained beam), not in the computer.
 
+**Computational effort ($O(n^3)$ FLOPs).** Beyond floating-point accuracy, operation counts govern algorithm choice. Computing the full reduced row echelon form (RREF) of an $n \times n$ matrix takes roughly $2n^3 + n^2$ multiplications and additions (about $n^2$ row replacements at $2n$ operations each). By contrast, forward Gaussian elimination plus back-substitution requires only about $\frac{2}{3}n^3$ operations—three times faster than computing RREF or forming $A^{-1}$ explicitly to evaluate $A^{-1}\mathbf{b}$. Because of the $n^3$ scaling, enlarging a system by a factor of $10$ multiplies runtime by roughly $1000$.
+
 ## 6. Exercises and Extensions
 
 ### Tier 1: Basic — Recognition & Direct Computation
