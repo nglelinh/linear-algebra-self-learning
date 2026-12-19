@@ -90,6 +90,51 @@ Số hạng đầu là $\pi\mathbf{1}^T$, giới hạn của Định lý Perron�
 **Ví dụ 2 (Giải bài toán mở đầu).** Với $P = \begin{bmatrix} 0{,}99 & 0{,}01 \\ 0{,}01 & 0{,}99 \end{bmatrix}$, $\lambda_2 = 0{,}98$ và $x_k = (\tfrac12, \tfrac12) + \tfrac12 \cdot 0{,}98^k(1, -1)$. Sau $10$ bước, $0{,}98^{10} \approx 0{,}82$: $x_{10} \approx (0{,}91;\ 0{,}09)$. Để sai số dưới $1\%$ cần $0{,}98^k < 0{,}02$, tức $k \ge 194$. Khoảng phổ $0{,}02$ rất nhỏ: chuỗi có hai "cụm" gần như tách rời, và việc chuyển giữa hai cụm là nút thắt.
 </div>
 
+<div class="textbook-example" markdown="1">
+**Ví dụ 3 (Chuỗi $3$ trạng thái có trị riêng thứ hai âm — dao động tắt dần).** Xét ma trận chuyển xác suất (tổng mỗi cột bằng $1$):
+
+$$
+P = \begin{bmatrix} 0{,}2 & 0{,}4 & 0{,}4 \\ 0{,}4 & 0{,}2 & 0{,}4 \\ 0{,}4 & 0{,}4 & 0{,}2 \end{bmatrix}.
+$$
+
+Vì $P$ đối xứng và có tổng mỗi cột lẫn mỗi hàng đều bằng $1$, phân phối dừng là $\pi = (\tfrac{1}{3}, \tfrac{1}{3}, \tfrac{1}{3})^T$. Quan sát $P = 0{,}4\,\mathbf{1}\mathbf{1}^T - 0{,}2\,I$: với mọi vector $v \perp \mathbf{1}$, ta có $Pv = -0{,}2\,v$. Do đó ba trị riêng của $P$ là $\lambda_1 = 1$ và $\lambda_2 = \lambda_3 = -0{,}2$, với khoảng phổ lớn $1 - \lvert \lambda_2 \rvert = 0{,}8$.
+
+Xuất phát từ $x_0 = (1, 0, 0)^T = \pi + (\tfrac{2}{3}, -\tfrac{1}{3}, -\tfrac{1}{3})^T$, ta được công thức tường minh:
+
+$$
+x_k = \begin{bmatrix} 1/3 \\ 1/3 \\ 1/3 \end{bmatrix} + (-0{,}2)^k \begin{bmatrix} 2/3 \\ -1/3 \\ -1/3 \end{bmatrix}.
+$$
+
+Tính thử $4$ bước đầu cho thấy sai số $(x_k)_1 - \frac{1}{3}$ **đổi dấu luân phiên** nhưng co lại $5$ lần sau mỗi bước:
+
+| Bước $k$ | Phân phối $x_k$ | Sai số $(x_k)_1 - \frac{1}{3}$ |
+|---|---|---|
+| $1$ | $(0{,}2000;\; 0{,}4000;\; 0{,}4000)$ | $-0{,}133333$ |
+| $2$ | $(0{,}3600;\; 0{,}3200;\; 0{,}3200)$ | $+0{,}026667$ |
+| $3$ | $(0{,}3280;\; 0{,}3360;\; 0{,}3360)$ | $-0{,}005333$ |
+| $4$ | $(0{,}3344;\; 0{,}3328;\; 0{,}3328)$ | $+0{,}001067$ |
+
+</div>
+
+<div class="textbook-example" markdown="1">
+**Ví dụ 4 (Chuỗi lười tăng tốc hội tụ cho chuỗi gần tuần hoàn).** Xét chuỗi hai trạng thái gần như đổi chỗ qua lại mỗi bước:
+
+$$
+P = \begin{bmatrix} 0{,}05 & 0{,}95 \\ 0{,}95 & 0{,}05 \end{bmatrix}.
+$$
+
+Trị riêng của $P$ là $\lambda_1 = 1$ và $\lambda_2 = -0{,}9$. Vì $\lvert \lambda_2 \rvert = 0{,}9$ sát $1$, để giảm hệ số sai số xuống dưới $0{,}02$ ta cần $0{,}9^k < 0{,}02 \implies k \ge 38$ bước ($0{,}9^{38} \approx 0{,}01825$).
+
+Nếu thay bằng **chuỗi lười** $P_{\text{lười}} = \frac{1}{2}(I + P) = \begin{bmatrix} 0{,}525 & 0{,}475 \\ 0{,}475 & 0{,}525 \end{bmatrix}$, phân phối dừng $\pi = (\frac{1}{2}, \frac{1}{2})^T$ vẫn giữ nguyên, nhưng trị riêng thứ hai dịch chuyển từ $-0{,}9$ về $\frac{1 + (-0{,}9)}{2} = 0{,}05$. Lúc này chỉ cần $k = 2$ bước là $0{,}05^2 = 0{,}0025 < 0{,}02$ — nhanh hơn gần $19$ lần!
+</div>
+
+<div class="content-box insight-box textbook-block" markdown="1">
+**Những lỗi thường gặp khi tính tốc độ hội tụ Markov:**
+- **Chỉ nhìn $\lambda_2$ mà quên trị riêng âm gần $-1$:** tốc độ hội tụ do $\max_{i \ge 2} \lvert \lambda_i \rvert$ (môđun lớn nhất trong các trị riêng khác $1$) quyết định, không chỉ trị riêng dương lớn thứ hai.
+- **Nhầm quy ước hàng/cột của $P$:** khi $P$ ngẫu nhiên theo cột, phân phối dừng là vector riêng phải ($P\pi = \pi$) và $x_k = P^k x_0$; khi $P$ ngẫu nhiên theo hàng, phân phối dừng là vector riêng trái ($\pi^T P = \pi^T$).
+- **Đánh giá thời gian trộn chỉ từ một bước đầu:** hệ số góc ở $k$ nhỏ còn phụ thuộc độ lớn thành phần ban đầu $c_2$; về dài hạn mới là suy giảm mũ $\lvert \lambda_2 \rvert^k$.
+</div>
+
 ## 5. Ứng dụng: Xào bài bao nhiêu lần là đủ?
 
 Xào một bộ bài $52$ lá là một chuỗi Markov trên $52!$ hoán vị, với phân phối dừng là phân phối đều. Bayer và Diaconis (1992) phân tích kiểu xào "riffle" (chia đôi rồi đan xen) và chứng minh cần khoảng $7$ lần xào để bộ bài gần với ngẫu nhiên đều; ít hơn thì bộ bài còn giữ rõ dấu vết thứ tự ban đầu. Trong MCMC (Bài 13-02), khoảng phổ của chuỗi quyết định cần chạy bao lâu trước khi lấy mẫu, nên người ta thiết kế các bước chuyển để khoảng phổ lớn.
