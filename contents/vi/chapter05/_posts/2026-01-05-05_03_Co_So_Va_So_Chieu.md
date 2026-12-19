@@ -35,20 +35,20 @@ Ta thấy ngay $v_2 = 2v_1$ và $v_4 = \tfrac12(v_1 - v_3)$, nên hai vector $v_
 
 ## 2. Trực giác và Khám phá
 
-Để một họ vector đóng vai trò "hệ trục toạ độ" cho $V$:
+Để một họ vector đóng vai trò "hệ trục tọa độ" cho $V$:
 
 - Nó phải **sinh ra $V$** (mọi điểm trong $V$ đều đi tới được).
 - Nó phải **không có vector thừa**, tức **độc lập tuyến tính** (không có cách đi vòng để viết $0$ hay một vector theo hai cách khác nhau).
 
-Nếu có thêm vector thừa, toạ độ không còn duy nhất; nếu thiếu vector, sẽ có điểm trong $V$ không biểu diễn được. Khi đạt đúng điểm cân bằng "vừa đủ sinh, vừa độc lập", ta thu được một *cơ sở*. Tính chất chính là dù chọn cơ sở nào, số lượng vector trong cơ sở luôn bất biến — đó chính là *số chiều* của không gian.
+Nếu có thêm vector thừa, tọa độ không còn duy nhất; nếu thiếu vector, sẽ có điểm trong $V$ không biểu diễn được. Khi đạt đúng điểm cân bằng "vừa đủ sinh, vừa độc lập", ta thu được một *cơ sở*. Tính chất chính là dù chọn cơ sở nào, số lượng vector trong cơ sở luôn bất biến — đó chính là *số chiều* của không gian.
 
 ### Minh hoạ tương tác
 
-{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=coords" title="Minh hoạ: cơ sở và toạ độ duy nhất" description="Kéo a, b, w: khi {a, b} là cơ sở, w có đúng một cặp toạ độ; khi a, b cùng phương thì không." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=coords" title="Minh hoạ: cơ sở và tọa độ duy nhất" description="Kéo a, b, w: khi {a, b} là cơ sở, w có đúng một cặp tọa độ; khi a, b cùng phương thì không." height="640px" %}
 
 ### Video ngắn: Cơ sở và số chiều — Hệ quy chiếu tối giản
 
-{% include reel.html src="la-0503-basis-and-dimension.mp4" caption="Lưới cơ sở biến hình và toạ độ duy nhất, hai kịch bản thiếu sinh và dư vector, lọc 4 vector trong ℝ³ về cơ sở {v₁, v₃}, bậc tự do của ma trận đối xứng 3×3 và cánh tay robot 4 khớp (3 phút 04 giây, có thuyết minh và phụ đề tiếng Việt)." %}
+{% include reel.html src="la-0503-basis-and-dimension.mp4" caption="Lưới cơ sở biến hình và tọa độ duy nhất, hai kịch bản thiếu sinh và dư vector, lọc 4 vector trong ℝ³ về cơ sở {v₁, v₃}, bậc tự do của ma trận đối xứng 3×3 và cánh tay robot 4 khớp (3 phút 04 giây, có thuyết minh và phụ đề tiếng Việt)." %}
 
 ## 3. Định nghĩa và Kết quả chính
 
@@ -71,7 +71,7 @@ Các cơ sở chuẩn quen thuộc: $\{e_1, \dots, e_n\}$ của $\mathbb{R}^n$; 
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Giả sử $u_1, \dots, u_k \in V$ với $k > m$. Mỗi $u_j = \sum_i a_{ij} w_i$. Lập ma trận $A = [a_{ij}]$ cỡ $m \times k$. Hệ thuần nhất $Ac = 0$ có nhiều ẩn hơn phương trình nên có nghiệm $c \ne 0$ (Bài 2.5). Khi đó
+**Chứng minh.** Giả sử $u_1, \dots, u_k \in V$ với $k > m$. Mỗi $u_j = \sum_i a_{ij} w_i$. Lập ma trận $A = [a_{ij}]$ cỡ $m \times k$. Hệ thuần nhất $Ac = 0$ có nhiều ẩn hơn phương trình nên có nghiệm $c \ne 0$ (Bài 02-05). Khi đó
 
 $$
 \sum_j c_j u_j = \sum_j c_j \sum_i a_{ij} w_i = \sum_i \Big( \sum_j a_{ij} c_j \Big) w_i = \sum_i 0 \cdot w_i = 0,
@@ -100,7 +100,7 @@ Vậy $\dim \mathbb{R}^n = n$, $\dim P_n = n + 1$, $\dim M_{m \times n} = mn$. K
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** (1) Nếu hệ sinh phụ thuộc, có một vector là tổ hợp của các vector khác (Bài 1.5); bỏ nó đi span không đổi. Lặp lại tới khi độc lập.
+**Chứng minh.** (1) Nếu hệ sinh phụ thuộc, có một vector là tổ hợp của các vector khác (Bài 01-05); bỏ nó đi span không đổi. Lặp lại tới khi độc lập.
 
 (2) Nếu họ độc lập $S$ chưa sinh ra $V$, lấy $v \notin \operatorname{span} S$; khi đó $S \cup \{v\}$ vẫn độc lập (nếu không, $v$ là tổ hợp của $S$). Theo Bổ đề 1 quá trình dừng sau không quá $n$ vector.
 
@@ -118,7 +118,7 @@ $$
 \begin{bmatrix} 1 & 2 & 1 & 0 \\ 2 & 4 & 0 & 1 \\ 1 & 2 & 1 & 0 \end{bmatrix} \to \begin{bmatrix} 1 & 2 & 1 & 0 \\ 0 & 0 & -2 & 1 \\ 0 & 0 & 0 & 0 \end{bmatrix} .
 $$
 
-Cột chốt là cột $1$ và cột $3$. Các *cột tương ứng của ma trận ban đầu*, $v_1$ và $v_3$, là một cơ sở của $\operatorname{span}$; số chiều là $2$. (Bài 5.4 giải thích vì sao lấy cột của ma trận ban đầu chứ không phải của dạng bậc thang.)
+Cột chốt là cột $1$ và cột $3$. Các *cột tương ứng của ma trận ban đầu*, $v_1$ và $v_3$, là một cơ sở của $\operatorname{span}$; số chiều là $2$. (Bài 05-04 giải thích vì sao lấy cột của ma trận ban đầu chứ không phải của dạng bậc thang.)
 </div>
 
 <div class="textbook-example" markdown="1">
@@ -231,7 +231,7 @@ Có. Ba vector trong không gian chiều 3; chúng độc lập vì $a(1 + x) + 
 <details>
 <summary>Đáp án</summary>
 
-6 và 3. Tổng $6 + 3 = 9 = \dim M_{3 \times 3}$, khớp với phân tích $A = \tfrac12(A + A^T) + \tfrac12(A - A^T)$ ở Bài 3.5.
+6 và 3. Tổng $6 + 3 = 9 = \dim M_{3 \times 3}$, khớp với phân tích $A = \tfrac12(A + A^T) + \tfrac12(A - A^T)$ ở Bài 03-05.
 
 </details>
 
@@ -267,7 +267,7 @@ Không. Lập ma trận $[v_1\ v_2\ v_3] = \begin{bmatrix} 1 & 2 & 0 \\ 2 & 5 & 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Xếp 4 vector thành các cột của $A$ và khử Gauss: cột 1 và cột 2 có chốt, cột 3 bằng cột 1 trừ cột 2 (cũng đúng với toạ độ: $(1,1,0,1) - (2,0,1,-1) = (-1, 1, -1, 2)$? Kiểm tra lại: $2v_1 - v_2 = (0, 2, -1, 3) = v_3$, và $v_2 - v_1 = (1, -1, 1, -2) = v_4$). Vậy $\dim W = 2$, một cơ sở là $\{(1, 1, 0, 1), (2, 0, 1, -1)\}$.
+Xếp 4 vector thành các cột của $A$ và khử Gauss: cột 1 và cột 2 có chốt, cột 3 bằng cột 1 trừ cột 2 (cũng đúng với tọa độ: $(1,1,0,1) - (2,0,1,-1) = (-1, 1, -1, 2)$? Kiểm tra lại: $2v_1 - v_2 = (0, 2, -1, 3) = v_3$, và $v_2 - v_1 = (1, -1, 1, -2) = v_4$). Vậy $\dim W = 2$, một cơ sở là $\{(1, 1, 0, 1), (2, 0, 1, -1)\}$.
 
 </details>
 

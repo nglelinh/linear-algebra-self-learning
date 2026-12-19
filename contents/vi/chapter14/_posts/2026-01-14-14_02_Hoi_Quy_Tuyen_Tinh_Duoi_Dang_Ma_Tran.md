@@ -26,7 +26,7 @@ Chương 08 đã giải bình phương tối thiểu bằng phương trình chu�
 
 Dữ liệu minh họa dùng trong bài: bốn điểm $(x, y) = (0, 1), (1, 3), (2, 4), (3, 6)$.
 
-**Câu hỏi:** Làm thế nào viết bài toán hồi quy tuyến tính dưới dạng cực tiểu hoá một hàm mất mát ma trận, và đại số tuyến tính cho ta biết điều gì về tốc độ hội tụ của hạ gradient?
+**Câu hỏi:** Làm thế nào viết bài toán hồi quy tuyến tính dưới dạng cực tiểu hóa một hàm mất mát ma trận, và đại số tuyến tính cho ta biết điều gì về tốc độ hội tụ của hạ gradient?
 
 ## 2. Trực giác và Khám phá
 
@@ -67,10 +67,10 @@ $$
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Vì $\nabla L(w^{\star}) = 0$ và $\nabla L$ tuyến tính afin, $\nabla L(w_k) = H(w_k - w^{\star})$; thay vào công thức lặp được hệ thức đầu. $H$ đối xứng nên chéo hoá trực giao được (Bài 10-02); theo cơ sở trị riêng, mỗi thành phần của sai số nhân với $1 - \eta\lambda_i$ mỗi bước. Dãy tiến về $0$ với mọi điểm đầu khi và chỉ khi $\lvert 1 - \eta\lambda_i \rvert < 1$ với mọi $i$, tức $0 < \eta < 2/\lambda_{\max}$. $\blacksquare$
+**Chứng minh.** Vì $\nabla L(w^{\star}) = 0$ và $\nabla L$ tuyến tính afin, $\nabla L(w_k) = H(w_k - w^{\star})$; thay vào công thức lặp được hệ thức đầu. $H$ đối xứng nên chéo hóa trực giao được (Bài 10-02); theo cơ sở trị riêng, mỗi thành phần của sai số nhân với $1 - \eta\lambda_i$ mỗi bước. Dãy tiến về $0$ với mọi điểm đầu khi và chỉ khi $\lvert 1 - \eta\lambda_i \rvert < 1$ với mọi $i$, tức $0 < \eta < 2/\lambda_{\max}$. $\blacksquare$
 </div>
 
-Đây là cùng một lập luận như luỹ thừa ma trận (Bài 09-06) và chuỗi Markov (Bài 13-03). Chọn tối ưu $\eta = 2/(\lambda_{\min} + \lambda_{\max})$ cho $\rho = \dfrac{\kappa - 1}{\kappa + 1}$ với $\kappa = \lambda_{\max}/\lambda_{\min}$ là số điều kiện của $X^TX$ (Bài 08-05). Đặc trưng có thang đo rất khác nhau làm $\kappa$ lớn và hạ gradient chậm: đó là lý do người ta **chuẩn hoá đặc trưng** trước khi huấn luyện.
+Đây là cùng một lập luận như lũy thừa ma trận (Bài 09-06) và chuỗi Markov (Bài 13-03). Chọn tối ưu $\eta = 2/(\lambda_{\min} + \lambda_{\max})$ cho $\rho = \dfrac{\kappa - 1}{\kappa + 1}$ với $\kappa = \lambda_{\max}/\lambda_{\min}$ là số điều kiện của $X^TX$ (Bài 08-05). Đặc trưng có thang đo rất khác nhau làm $\kappa$ lớn và hạ gradient chậm: đó là lý do người ta **chuẩn hóa đặc trưng** trước khi huấn luyện.
 
 **Hạ gradient ngẫu nhiên (SGD).** Khi $n$ rất lớn, mỗi bước chỉ dùng một lô nhỏ $B$ gồm vài chục đến vài trăm hàng của $X$: $\nabla L \approx \tfrac{2}{\lvert B\rvert} X_B^T(X_Bw - y_B)$.
 
@@ -99,7 +99,7 @@ Với $\eta = 0{,}2$ và $w_0 = 0$: $\nabla L(w_0) = -\tfrac12 X^Ty = (-7;\ -14{
 ## 6. Bài tập và mở rộng
 
 ### Bậc 1: Tính toán cơ bản
-**Bài 1.1.** Cho $X = \begin{bmatrix} 1 & 1 \\ 1 & 2 \end{bmatrix}$ và $y = \begin{bmatrix} 2 \\ 4 \end{bmatrix}$. Tính gradient $\nabla L(w)$ tại $w_0 = (0, 0)^T$ và tìm $w_1$ sau một bước hạ gradient với $\eta = 0{,}1$.
+**Bài 01-01.** Cho $X = \begin{bmatrix} 1 & 1 \\ 1 & 2 \end{bmatrix}$ và $y = \begin{bmatrix} 2 \\ 4 \end{bmatrix}$. Tính gradient $\nabla L(w)$ tại $w_0 = (0, 0)^T$ và tìm $w_1$ sau một bước hạ gradient với $\eta = 0{,}1$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -110,7 +110,7 @@ Suy ra $w_1 = w_0 - 0{,}1(-6, -10)^T = (0{,}6;\ 1{,}0)^T$.
 </details>
 
 ### Bậc 2: Hiểu khái niệm
-**Bài 2.1.** Tại sao khi hai đặc trưng có đơn vị chênh lệch nhau lớn (ví dụ $x_1$ là diện tích nhà tính bằng $\text{m}^2$ từ $50$ đến $200$, còn $x_2$ là số phòng ngủ từ $1$ đến $4$), hạ gradient thường hội tụ chậm hơn nhiều so với khi đã chuẩn hoá hai đặc trưng?
+**Bài 02-01.** Tại sao khi hai đặc trưng có đơn vị chênh lệch nhau lớn (ví dụ $x_1$ là diện tích nhà tính bằng $\text{m}^2$ từ $50$ đến $200$, còn $x_2$ là số phòng ngủ từ $1$ đến $4$), hạ gradient thường hội tụ chậm hơn nhiều so với khi đã chuẩn hóa hai đặc trưng?
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -120,7 +120,7 @@ Suy ra $w_1 = w_0 - 0{,}1(-6, -10)^T = (0{,}6;\ 1{,}0)^T$.
 </details>
 
 ### Bậc 3: Phân tích và Chứng minh
-**Bài 3.1.** Chứng minh rằng với bước học tối ưu $\eta^{\star} = \frac{2}{\lambda_{\min} + \lambda_{\max}}$, hệ số co trong Định lý 2 đạt giá trị nhỏ nhất là $\rho^{\star} = \frac{\kappa - 1}{\kappa + 1}$ (với $\kappa = \lambda_{\max}/\lambda_{\min}$).
+**Bài 03-01.** Chứng minh rằng với bước học tối ưu $\eta^{\star} = \frac{2}{\lambda_{\min} + \lambda_{\max}}$, hệ số co trong Định lý 2 đạt giá trị nhỏ nhất là $\rho^{\star} = \frac{\kappa - 1}{\kappa + 1}$ (với $\kappa = \lambda_{\max}/\lambda_{\min}$).
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -130,7 +130,7 @@ Hàm $f(\eta) = \max(\lvert 1 - \eta\lambda_{\min}\rvert, \lvert 1 - \eta\lambda
 </details>
 
 ### Bậc 4: So sánh và Tư duy phản biện
-**Bài 4.1.** So sánh hai phương pháp giải hồi quy tuyến tính: **phương trình chuẩn** ($w = (X^TX)^{-1}X^Ty$) và **hạ gradient** về độ phức tạp tính toán khi $n = 10^6$ mẫu và (a) $d = 20$ đặc trưng, (b) $d = 50\,000$ đặc trưng.
+**Bài 04-01.** So sánh hai phương pháp giải hồi quy tuyến tính: **phương trình chuẩn** ($w = (X^TX)^{-1}X^Ty$) và **hạ gradient** về độ phức tạp tính toán khi $n = 10^6$ mẫu và (a) $d = 20$ đặc trưng, (b) $d = 50\,000$ đặc trưng.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -141,7 +141,7 @@ Hàm $f(\eta) = \max(\lvert 1 - \eta\lambda_{\min}\rvert, \lvert 1 - \eta\lambda
 </details>
 
 ### Bậc 5: Khám phá mở rộng
-**Bài 5.1.** Trong thực tế huấn luyện mạng nơ-ron, ngoài hạ gradient thuần túy, người ta hay thêm **động lượng** (momentum): $v_{k+1} = \beta v_k - \eta \nabla L(w_k)$, $w_{k+1} = w_k + v_{k+1}$. Hãy thử hình dung trong cái bát hẹp dài ($\kappa$ lớn), số hạng động lượng giúp triệt tiêu dao động ngang và tăng tốc dọc theo đáy hẻm núi như thế nào.
+**Bài 05-01.** Trong thực tế huấn luyện mạng nơ-ron, ngoài hạ gradient thuần túy, người ta hay thêm **động lượng** (momentum): $v_{k+1} = \beta v_k - \eta \nabla L(w_k)$, $w_{k+1} = w_k + v_{k+1}$. Hãy thử hình dung trong cái bát hẹp dài ($\kappa$ lớn), số hạng động lượng giúp triệt tiêu dao động ngang và tăng tốc dọc theo đáy hẻm núi như thế nào.
 
 ---
 

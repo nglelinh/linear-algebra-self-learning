@@ -109,14 +109,14 @@ Do đó, trên mặt cầu đơn vị:
 <div class="textbook-example" markdown="1">
 **Ví dụ 2 (Cực trị với ràng buộc trực giao).** Với $A = \begin{bmatrix} 4 & 1 & 0 \\ 1 & 4 & 0 \\ 0 & 0 & 2 \end{bmatrix}$, ta có các trị riêng $\lambda_1 = 5$ với $q_1 = \tfrac{1}{\sqrt2}(1, 1, 0)^T$, $\lambda_2 = 3$ với $q_2 = \tfrac{1}{\sqrt2}(1, -1, 0)^T$, và $\lambda_3 = 2$ với $q_3 = (0, 0, 1)^T$.
 
-Nếu cực đại hoá $x^T A x$ với $\lVert x \rVert = 1$ và $x \perp q_1$ (tức $x_1 + x_2 = 0$), theo Định lý 2 giá trị lớn nhất bằng $\lambda_2 = 3$, đạt tại $x = \pm q_2 = \pm\tfrac{1}{\sqrt2}(1, -1, 0)^T$.
+Nếu cực đại hóa $x^T A x$ với $\lVert x \rVert = 1$ và $x \perp q_1$ (tức $x_1 + x_2 = 0$), theo Định lý 2 giá trị lớn nhất bằng $\lambda_2 = 3$, đạt tại $x = \pm q_2 = \pm\tfrac{1}{\sqrt2}(1, -1, 0)^T$.
 </div>
 
 ## 5. Ứng dụng
 
 Cho dữ liệu đã trừ trung bình với ma trận hiệp phương sai $C$. Chiếu mọi điểm dữ liệu lên hướng đơn vị $u$; phương sai của các hình chiếu là $u^TCu$. Hướng giữ được nhiều "thông tin" (phương sai lớn nhất) nhất là nghiệm của bài toán $\max_{\lVert u \rVert = 1} u^TCu$: theo Định lý 1, đó là vector riêng ứng với trị riêng lớn nhất của $C$. Theo Định lý 2, hướng tốt thứ hai (trực giao với hướng thứ nhất) là vector riêng thứ hai. Đó chính là các **thành phần chính** của PCA (Chương 11).
 
-Thương Rayleigh còn là công cụ ước lượng trị riêng cực mạnh trong giải tích số: nếu $x$ gần một vector riêng với sai số $\varepsilon$ thì $R(x)$ gần trị riêng tương ứng với sai số chỉ cỡ $\varepsilon^2$ (bậc hai!). Phép lặp luỹ thừa kết hợp thương Rayleigh hội tụ rất nhanh.
+Thương Rayleigh còn là công cụ ước lượng trị riêng cực mạnh trong giải tích số: nếu $x$ gần một vector riêng với sai số $\varepsilon$ thì $R(x)$ gần trị riêng tương ứng với sai số chỉ cỡ $\varepsilon^2$ (bậc hai!). Phép lặp lũy thừa kết hợp thương Rayleigh hội tụ rất nhanh.
 
 ## 6. Bài tập và mở rộng
 
@@ -174,7 +174,7 @@ Với $A = \begin{bmatrix} 0 & 4 \\ 0 & 0 \end{bmatrix}$, cả hai trị riêng 
 
 ### Bậc 5: Khám phá mở rộng
 
-8. Định lý 2 tìm $\lambda_k$ bằng cách cực đại hoá $R(x)$ trên phần bù trực giao của $q_1, \dots, q_{k-1}$. Nếu ta không biết trước các vector riêng $q_1, \dots, q_{k-1}$, làm thế nào để đặc trưng hoá $\lambda_k$ chỉ bằng không gian con (Định lý Min-Max Courant–Fischer: $\lambda_k = \max_{\dim V = k} \min_{x \in V \setminus \{0\}} R(x)$)? Hãy thử kiểm chứng công thức này trên một ma trận chéo $3 \times 3$ với $k = 2$.
+8. Định lý 2 tìm $\lambda_k$ bằng cách cực đại hóa $R(x)$ trên phần bù trực giao của $q_1, \dots, q_{k-1}$. Nếu ta không biết trước các vector riêng $q_1, \dots, q_{k-1}$, làm thế nào để đặc trưng hóa $\lambda_k$ chỉ bằng không gian con (Định lý Min-Max Courant–Fischer: $\lambda_k = \max_{\dim V = k} \min_{x \in V \setminus \{0\}} R(x)$)? Hãy thử kiểm chứng công thức này trên một ma trận chéo $3 \times 3$ với $k = 2$.
 
 **Luyện tập thêm.**
 

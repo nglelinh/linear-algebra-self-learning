@@ -14,9 +14,9 @@ excerpt: "Aᵏ = PDᵏP⁻¹; công thức Binet cho dãy Fibonacci, hành vi d�
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- tính $A^k$ bằng chéo hoá $A^k = PD^kP^{-1}$;
+- tính $A^k$ bằng chéo hóa $A^k = PD^kP^{-1}$;
 - viết dãy truy hồi tuyến tính dưới dạng $x_{k+1} = Ax_k$ và tìm công thức tường minh, ví dụ công thức Binet cho dãy Fibonacci;
-- dự đoán hành vi dài hạn của $A^kx_0$ từ trị riêng trội, và cài đặt phép lặp luỹ thừa.
+- dự đoán hành vi dài hạn của $A^kx_0$ từ trị riêng trội, và cài đặt phép lặp lũy thừa.
 
 </div>
 
@@ -28,9 +28,9 @@ $$
 \begin{bmatrix} F_{k+2} \\ F_{k+1} \end{bmatrix} = \begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix} \begin{bmatrix} F_{k+1} \\ F_k \end{bmatrix}, \quad\text{nên}\quad \begin{bmatrix} F_{k+1} \\ F_k \end{bmatrix} = \begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix}^k \begin{bmatrix} 1 \\ 0 \end{bmatrix}.
 $$
 
-**Câu hỏi:** Làm thế nào tính nhanh luỹ thừa bậc $k$ của một ma trận $A$, và vì sao trị riêng lại quyết định cả công thức tường minh lẫn xu hướng dài hạn khi $k \to \infty$?
+**Câu hỏi:** Làm thế nào tính nhanh lũy thừa bậc $k$ của một ma trận $A$, và vì sao trị riêng lại quyết định cả công thức tường minh lẫn xu hướng dài hạn khi $k \to \infty$?
 
-Câu hỏi về dãy số đã biến thành câu hỏi về luỹ thừa ma trận $A^k$. Khi chéo hoá được $A = PDP^{-1}$, các cặp $P^{-1}P$ ở giữa triệt tiêu hàng loạt, biến phép nhân ma trận lặp lại thành luỹ thừa từng trị riêng riêng lẻ $\lambda_i^k$.
+Câu hỏi về dãy số đã biến thành câu hỏi về lũy thừa ma trận $A^k$. Khi chéo hóa được $A = PDP^{-1}$, các cặp $P^{-1}P$ ở giữa triệt tiêu hàng loạt, biến phép nhân ma trận lặp lại thành lũy thừa từng trị riêng riêng lẻ $\lambda_i^k$.
 
 ## 2. Trực giác và Khám phá
 
@@ -44,18 +44,18 @@ $$
 
 Mọi vector ban đầu (với $c_1 \ne 0$) đều bị kéo quay dần về hướng $v_1$, và độ dài tăng (hoặc giảm) theo $\lvert\lambda_1\rvert^k$. Tốc độ hội tụ về hướng $v_1$ phụ thuộc vào tỷ số $\lvert\lambda_2/\lambda_1\rvert$.
 
-### Tương tác: Luỹ thừa ma trận hội tụ về vector riêng trội
+### Tương tác: Lũy thừa ma trận hội tụ về vector riêng trội
 
-{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=power" title="Minh hoạ: luỹ thừa ma trận hội tụ về vectơ riêng trội" description="Bấm +1 nhiều lần: hướng của Aᵏx tiến về vectơ riêng có ∣λ∣ lớn nhất." height="660px" %}
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=power" title="Minh hoạ: lũy thừa ma trận hội tụ về vector riêng trội" description="Bấm +1 nhiều lần: hướng của Aᵏx tiến về vector riêng có ∣λ∣ lớn nhất." height="660px" %}
 
 ### Video ngắn: Lũy thừa ma trận và tỷ lệ vàng
 
-{% include reel.html src="fibonacci-power.mp4" caption="Dãy Fibonacci ghép thành vectơ (Fₖ₊₁; Fₖ) = Aᵏ (1; 0) với A = [1 1; 1 0]. Các điểm dồn về hướng riêng (φ; 1), nằm xen kẽ hai bên và ngày càng sát; tỷ số Fₖ₊₁/Fₖ → φ ≈ 1,618. Phương trình đặc trưng λ² − λ − 1 = 0; phép lặp luỹ thừa; công thức Binet Fₖ = (φᵏ − ψᵏ)/√5. Bản im lặng." %}
+{% include reel.html src="fibonacci-power.mp4" caption="Dãy Fibonacci ghép thành vector (Fₖ₊₁; Fₖ) = Aᵏ (1; 0) với A = [1 1; 1 0]. Các điểm dồn về hướng riêng (φ; 1), nằm xen kẽ hai bên và ngày càng sát; tỷ số Fₖ₊₁/Fₖ → φ ≈ 1,618. Phương trình đặc trưng λ² − λ − 1 = 0; phép lặp lũy thừa; công thức Binet Fₖ = (φᵏ − ψᵏ)/√5. Bản im lặng." %}
 
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1 (Luỹ thừa qua chéo hoá).** Nếu $A = PDP^{-1}$ với $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$ thì với mọi $k \ge 0$,
+**Định lý 1 (Lũy thừa qua chéo hóa).** Nếu $A = PDP^{-1}$ với $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$ thì với mọi $k \ge 0$,
 
 $$
 A^k = PD^kP^{-1}, \qquad D^k = \operatorname{diag}(\lambda_1^k, \dots, \lambda_n^k).
@@ -69,7 +69,7 @@ Tương đương: nếu $x_0 = c_1v_1 + \dots + c_nv_n$ theo cơ sở vector ri�
 </div>
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Phép lặp luỹ thừa).** Ý tưởng trội hoá dẫn đến thuật toán tìm trị riêng trội $\lambda_1$ và vector riêng $v_1$ chỉ bằng phép nhân ma trận với vector: bắt đầu từ $x_0$ bất kỳ, lặp $x_{k+1} = Ax_k / \lVert Ax_k \rVert$. Khi hội tụ, $x_k \approx v_1$ (đã chuẩn hoá) và thương Rayleigh $x_k^TAx_k \approx \lambda_1$.
+**Định nghĩa 1 (Phép lặp lũy thừa).** Ý tưởng trội hóa dẫn đến thuật toán tìm trị riêng trội $\lambda_1$ và vector riêng $v_1$ chỉ bằng phép nhân ma trận với vector: bắt đầu từ $x_0$ bất kỳ, lặp $x_{k+1} = Ax_k / \lVert Ax_k \rVert$. Khi hội tụ, $x_k \approx v_1$ (đã chuẩn hóa) và thương Rayleigh $x_k^TAx_k \approx \lambda_1$.
 </div>
 
 ```python
@@ -86,7 +86,7 @@ def power_iteration(A, steps=50):
 Với $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$, sáu bước từ $x_0 = e_1$ đã cho ước lượng $\lambda_1 \approx 5{,}003$; sai số giảm theo $(2/5)^k$.
 
 <div class="content-box insight-box textbook-block" markdown="1">
-**Tại sao phải chuẩn hoá ở mỗi bước?** Nếu không chia cho $\lVert Ax_k \rVert$ ở mỗi vòng lặp, khi $\lvert\lambda_1\rvert > 1$ các toạ độ sẽ tràn số (overflow), còn khi $\lvert\lambda_1\rvert < 1$ chúng sẽ tụt về $0$ (underflow) rất nhanh. Việc chuẩn hoá giữ $\lVert x_k \rVert = 1$ để chỉ theo dõi hướng hội tụ.
+**Tại sao phải chuẩn hóa ở mỗi bước?** Nếu không chia cho $\lVert Ax_k \rVert$ ở mỗi vòng lặp, khi $\lvert\lambda_1\rvert > 1$ các tọa độ sẽ tràn số (overflow), còn khi $\lvert\lambda_1\rvert < 1$ chúng sẽ tụt về $0$ (underflow) rất nhanh. Việc chuẩn hóa giữ $\lVert x_k \rVert = 1$ để chỉ theo dõi hướng hội tụ.
 </div>
 
 ## 4. Ví dụ minh họa và Tính toán
@@ -125,7 +125,7 @@ Vì $\lvert\psi\rvert < 1$, số hạng $\psi^k$ nhanh chóng không đáng kể
 
 ### Bậc 1: Tính toán cơ bản
 
-1. Tính $A^k$ với $A = \begin{bmatrix} 3 & 0 \\ 4 & 1 \end{bmatrix}$ bằng cách chéo hoá.
+1. Tính $A^k$ với $A = \begin{bmatrix} 3 & 0 \\ 4 & 1 \end{bmatrix}$ bằng cách chéo hóa.
 2. Viết dãy truy hồi $u_0 = 1$, $u_1 = 4$, $u_{k+2} = 4u_{k+1} - 3u_k$ dưới dạng ma trận và tìm công thức tường minh cho $u_k$.
 
 <details markdown="1">
@@ -139,7 +139,7 @@ Vì $\lvert\psi\rvert < 1$, số hạng $\psi^k$ nhanh chóng không đáng kể
 
 ### Bậc 2: Hiểu khái niệm
 
-3. Khi thực hiện phép lặp luỹ thừa trên ma trận $A$ có trị riêng $\lambda_1 = -6, \lambda_2 = 3, \lambda_3 = 1$, dãy vector $x_k = A^k x_0 / \lVert A^k x_0 \rVert$ có hội tụ không, hay đổi dấu qua lại ở mỗi bước? Thương Rayleigh $x_k^T A x_k$ có hội tụ về $-6$ không?
+3. Khi thực hiện phép lặp lũy thừa trên ma trận $A$ có trị riêng $\lambda_1 = -6, \lambda_2 = 3, \lambda_3 = 1$, dãy vector $x_k = A^k x_0 / \lVert A^k x_0 \rVert$ có hội tụ không, hay đổi dấu qua lại ở mỗi bước? Thương Rayleigh $x_k^T A x_k$ có hội tụ về $-6$ không?
 4. Trong bài toán phân bố dân cư $x_{k+1} = Mx_k$, tại sao tổng số dân $x_{k,1} + x_{k,2}$ không đổi qua mọi bước $k$, và điều đó liên quan gì đến trị riêng $\lambda = 1$?
 
 <details markdown="1">
@@ -152,25 +152,25 @@ Vì $\lvert\psi\rvert < 1$, số hạng $\psi^k$ nhanh chóng không đáng kể
 
 ### Bậc 3: Phân tích và Chứng minh
 
-5. Chứng minh rằng nếu $A = PDP^{-1}$ là ma trận đối xứng hoặc bất kỳ ma trận chéo hoá được nào thoả $\lvert \lambda_i \rvert < 1$ với mọi $i$, thì $\lim_{k \to \infty} A^k x_0 = 0$ với mọi $x_0 \in \mathbb{R}^n$.
-6. Cho $A$ có hai trị riêng thực $\lambda_1, \lambda_2$ với $\lvert \lambda_1 \rvert > \lvert \lambda_2 \rvert$. Nếu $A$ khả nghịch, phép lặp luỹ thừa áp dụng cho $A^{-1}$ sẽ hội tụ về trị riêng nào của $A$? Giải thích ý nghĩa (đây là nền tảng của *phép lặp nghịch đảo*).
+5. Chứng minh rằng nếu $A = PDP^{-1}$ là ma trận đối xứng hoặc bất kỳ ma trận chéo hóa được nào thoả $\lvert \lambda_i \rvert < 1$ với mọi $i$, thì $\lim_{k \to \infty} A^k x_0 = 0$ với mọi $x_0 \in \mathbb{R}^n$.
+6. Cho $A$ có hai trị riêng thực $\lambda_1, \lambda_2$ với $\lvert \lambda_1 \rvert > \lvert \lambda_2 \rvert$. Nếu $A$ khả nghịch, phép lặp lũy thừa áp dụng cho $A^{-1}$ sẽ hội tụ về trị riêng nào của $A$? Giải thích ý nghĩa (đây là nền tảng của *phép lặp nghịch đảo*).
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 3)</summary>
 
 5. Viết $x_0 = \sum_{i=1}^n c_i v_i$ theo cơ sở vector riêng. Khi đó $A^k x_0 = \sum_{i=1}^n c_i \lambda_i^k v_i$. Vì $\lvert\lambda_i\rvert < 1 \implies \lim_{k\to\infty} \lambda_i^k = 0$ với từng $i$, suy ra $\lim_{k\to\infty} A^k x_0 = 0$.
-6. Các trị riêng của $A^{-1}$ là $\lambda_1^{-1}$ và $\lambda_2^{-1}$ (với cùng vector riêng). Vì $\lvert\lambda_1\rvert > \lvert\lambda_2\rvert \implies \lvert\lambda_2^{-1}\rvert > \lvert\lambda_1^{-1}\rvert$, nên phép lặp luỹ thừa trên $A^{-1}$ sẽ hội tụ về $\lambda_2^{-1}$, tức tìm ra trị riêng **nhỏ nhất** theo trị tuyệt đối của $A$.
+6. Các trị riêng của $A^{-1}$ là $\lambda_1^{-1}$ và $\lambda_2^{-1}$ (với cùng vector riêng). Vì $\lvert\lambda_1\rvert > \lvert\lambda_2\rvert \implies \lvert\lambda_2^{-1}\rvert > \lvert\lambda_1^{-1}\rvert$, nên phép lặp lũy thừa trên $A^{-1}$ sẽ hội tụ về $\lambda_2^{-1}$, tức tìm ra trị riêng **nhỏ nhất** theo trị tuyệt đối của $A$.
 
 </details>
 
 ### Bậc 4: So sánh và Tư duy phản biện
 
-7. Hai ma trận $A$ và $B$ có cùng trị riêng trội $\lambda_1 = 10$. Trị riêng thứ hai của $A$ là $\lambda_2 = 9{,}9$, còn của $B$ là $\lambda_2 = 2$. Nếu dùng phép lặp luỹ thừa để tìm $\lambda_1$, ma trận nào hội tụ nhanh hơn hẳn, và khi tính $A^{100} x_0$ ta cần cẩn thận điều gì hơn?
+7. Hai ma trận $A$ và $B$ có cùng trị riêng trội $\lambda_1 = 10$. Trị riêng thứ hai của $A$ là $\lambda_2 = 9{,}9$, còn của $B$ là $\lambda_2 = 2$. Nếu dùng phép lặp lũy thừa để tìm $\lambda_1$, ma trận nào hội tụ nhanh hơn hẳn, và khi tính $A^{100} x_0$ ta cần cẩn thận điều gì hơn?
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 4)</summary>
 
-Ma trận $B$ hội tụ nhanh hơn hẳn: tỷ số hội tụ của $B$ là $\lvert 2/10 \rvert = 0{,}2$ (sau 10 bước sai số giảm $0{,}2^{10} \approx 10^{-7}$), trong khi của $A$ là $\lvert 9{,}9/10 \rvert = 0{,}99$ (sau 100 bước $0{,}99^{100} \approx 0{,}366$, hướng $v_2$ vẫn còn rất đáng kể!). Do đó với $A$, ngay cả khi $k = 100$, thành phần theo $v_2$ chưa tắt hẳn và phép lặp luỹ thừa đơn giản hội tụ rất chậm.
+Ma trận $B$ hội tụ nhanh hơn hẳn: tỷ số hội tụ của $B$ là $\lvert 2/10 \rvert = 0{,}2$ (sau 10 bước sai số giảm $0{,}2^{10} \approx 10^{-7}$), trong khi của $A$ là $\lvert 9{,}9/10 \rvert = 0{,}99$ (sau 100 bước $0{,}99^{100} \approx 0{,}366$, hướng $v_2$ vẫn còn rất đáng kể!). Do đó với $A$, ngay cả khi $k = 100$, thành phần theo $v_2$ chưa tắt hẳn và phép lặp lũy thừa đơn giản hội tụ rất chậm.
 
 </details>
 
@@ -207,7 +207,7 @@ Ma trận $\begin{bmatrix} 5 & -6 \\ 1 & 0 \end{bmatrix}$ có $p(\lambda) = \lam
 
 </details>
 
-**Bài tập 4 (lập trình).** Cài đặt phép lặp luỹ thừa và so với `numpy.linalg.eig` trên $\begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$. Thuật toán hội tụ nhanh cỡ nào, và vì sao?
+**Bài tập 4 (lập trình).** Cài đặt phép lặp lũy thừa và so với `numpy.linalg.eig` trên $\begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$. Thuật toán hội tụ nhanh cỡ nào, và vì sao?
 
 <details>
 <summary>Đáp án</summary>
@@ -225,7 +225,7 @@ Bằng quy nạp, $F^k = \begin{bmatrix} F_{k+1} & F_k \\ F_k & F_{k-1} \end{bma
 
 </details>
 
-**Bài tập 6.** Tính $A^k$ với $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$ bằng cách chéo hoá.
+**Bài tập 6.** Tính $A^k$ với $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$ bằng cách chéo hóa.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -254,7 +254,7 @@ $$x_k = 20\begin{bmatrix} 3 \\ 2 \end{bmatrix} + 40(0{,}5)^k\begin{bmatrix} 1 \\
 
 </details>
 
-**Bài tập 9.** Cho $A = \begin{bmatrix} 5 & 2 \\ 2 & 5 \end{bmatrix}$. Tìm trị riêng trội và tốc độ hội tụ $\lvert \lambda_2 / \lambda_1 \rvert$ của phép lặp luỹ thừa. Điều gì xảy ra nếu ta khởi tạo đúng vector $x_0 = (1, -1)$?
+**Bài tập 9.** Cho $A = \begin{bmatrix} 5 & 2 \\ 2 & 5 \end{bmatrix}$. Tìm trị riêng trội và tốc độ hội tụ $\lvert \lambda_2 / \lambda_1 \rvert$ của phép lặp lũy thừa. Điều gì xảy ra nếu ta khởi tạo đúng vector $x_0 = (1, -1)$?
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -272,7 +272,7 @@ $A = \begin{bmatrix} 2 & 3 \\ 1 & 4 \end{bmatrix}$ có $\operatorname{tr} A = 6$
 
 </details>
 
-**Bài tập 11 (nâng cao).** Giả sử $A$ chéo hoá được và mọi trị riêng $\lambda_i$ đều thoả $\lvert \lambda_i \rvert < 1$. Chứng minh $\lim_{k \to \infty} A^k = 0$ và chuỗi ma trận $\sum_{k=0}^\infty A^k$ hội tụ về $(I - A)^{-1}$.
+**Bài tập 11 (nâng cao).** Giả sử $A$ chéo hóa được và mọi trị riêng $\lambda_i$ đều thoả $\lvert \lambda_i \rvert < 1$. Chứng minh $\lim_{k \to \infty} A^k = 0$ và chuỗi ma trận $\sum_{k=0}^\infty A^k$ hội tụ về $(I - A)^{-1}$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -288,5 +288,5 @@ $$\sum_{k=0}^{m-1} A^k = P\left(\sum_{k=0}^{m-1} D^k\right)P^{-1} \xrightarrow{m
 - $A^k = PD^kP^{-1}$; theo cơ sở vector riêng, $A^kx_0 = \sum c_i\lambda_i^kv_i$.
 - Dãy truy hồi tuyến tính viết được thành $x_{k+1} = Ax_k$; Fibonacci cho công thức Binet $F_k = (\varphi^k - \psi^k)/\sqrt5$.
 - Dài hạn, $A^kx_0$ quay về hướng vector riêng trội với tốc độ $\lvert\lambda_2/\lambda_1\rvert^k$.
-- Phép lặp luỹ thừa tìm trị riêng trội chỉ bằng phép nhân ma trận với vector.
+- Phép lặp lũy thừa tìm trị riêng trội chỉ bằng phép nhân ma trận với vector.
 </div>

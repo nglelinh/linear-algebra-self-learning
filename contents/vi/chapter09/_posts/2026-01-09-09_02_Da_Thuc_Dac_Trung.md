@@ -26,7 +26,7 @@ excerpt: "Trị riêng là nghiệm của det(A − λI) = 0; tổng trị riên
 
 **Câu hỏi:** Làm thế nào để biến bài toán hình học "tìm hướng không bị xoay" thành một phương trình đại số giải được một cách hệ thống?
 
-Định lý 1 của Bài 09-01 cho ta chiếc chìa khoá: $\lambda$ là trị riêng khi và chỉ khi $\det(A - \lambda I) = 0$. Ở đây
+Định lý 1 của Bài 09-01 cho ta chiếc chìa khóa: $\lambda$ là trị riêng khi và chỉ khi $\det(A - \lambda I) = 0$. Ở đây
 
 $$
 \det\begin{bmatrix} 4 - \lambda & 1 \\ 2 & 3 - \lambda \end{bmatrix} = (4 - \lambda)(3 - \lambda) - 2 = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2).

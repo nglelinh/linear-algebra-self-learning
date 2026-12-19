@@ -95,7 +95,7 @@ Sau khi đưa $[A \mid b]$ về dạng bậc thang, quá trình giải lần lư
 **Định lý 2 (Tính duy nhất của dạng bậc thang rút gọn).** Mỗi ma trận tương đương hàng với đúng một ma trận dạng bậc thang rút gọn duy nhất.
 </div>
 
-Ta công nhận định lý này. (Ý tưởng chứng minh: hai ma trận rút gọn tương đương hàng có cùng tập nghiệm cho hệ thuần nhất $[A \mid 0]$; từ tập nghiệm đó đọc ngược ra được duy nhất vị trí các cột chốt và các phần tử ngoài chốt.) Hệ quả cực kỳ quan trọng: vị trí các cột chốt chỉ phụ thuộc vào ma trận ban đầu, không phụ thuộc vào cách khử. Số cột chốt chính là *hạng* của ma trận ở Bài 2.4. Ngược lại, dạng bậc thang (chưa rút gọn) thì *không* duy nhất: nhân một hàng với $2$ vẫn cho ra một dạng bậc thang hợp lệ.
+Ta công nhận định lý này. (Ý tưởng chứng minh: hai ma trận rút gọn tương đương hàng có cùng tập nghiệm cho hệ thuần nhất $[A \mid 0]$; từ tập nghiệm đó đọc ngược ra được duy nhất vị trí các cột chốt và các phần tử ngoài chốt.) Hệ quả cực kỳ quan trọng: vị trí các cột chốt chỉ phụ thuộc vào ma trận ban đầu, không phụ thuộc vào cách khử. Số cột chốt chính là *hạng* của ma trận ở Bài 02-04. Ngược lại, dạng bậc thang (chưa rút gọn) thì *không* duy nhất: nhân một hàng với $2$ vẫn cho ra một dạng bậc thang hợp lệ.
 
 ### Chi phí tính toán của khử Gauss
 
@@ -153,19 +153,19 @@ Thế ngược: $z = -1$; $\tfrac12 y - \tfrac12 = 1 \implies y = 3$; $2x + 3 + 
 
 ## 5. Ứng dụng
 
-**Cân bằng phương trình phản ứng hoá học.** Cân bằng phản ứng đốt cháy propan: $a\,\mathrm{C_3H_8} + b\,\mathrm{O_2} \to c\,\mathrm{CO_2} + d\,\mathrm{H_2O}$. Bảo toàn số nguyên tử của từng nguyên tố ở hai vế cho ta một hệ phương trình tuyến tính thuần nhất gồm 3 phương trình và 4 ẩn $(a, b, c, d)$:
+**Cân bằng phương trình phản ứng hóa học.** Cân bằng phản ứng đốt cháy propan: $a\,\mathrm{C_3H_8} + b\,\mathrm{O_2} \to c\,\mathrm{CO_2} + d\,\mathrm{H_2O}$. Bảo toàn số nguyên tử của từng nguyên tố ở hai vế cho ta một hệ phương trình tuyến tính thuần nhất gồm 3 phương trình và 4 ẩn $(a, b, c, d)$:
 
 $$
 \text{C: } 3a - c = 0, \qquad \text{H: } 8a - 2d = 0, \qquad \text{O: } 2b - 2c - d = 0 .
 $$
 
-Đưa ma trận hệ số về dạng bậc thang rút gọn với $d$ là biến tự do, ta thu được $a = \tfrac14 d$, $b = \tfrac54 d$, $c = \tfrac34 d$. Chọn $d = 4$ để thu được bộ số nguyên dương nhỏ nhất: $\mathrm{C_3H_8} + 5\,\mathrm{O_2} \to 3\,\mathrm{CO_2} + 4\,\mathrm{H_2O}$. Các phần mềm hoá học chuyên dụng cân bằng phản ứng phức tạp theo đúng quy trình này.
+Đưa ma trận hệ số về dạng bậc thang rút gọn với $d$ là biến tự do, ta thu được $a = \tfrac14 d$, $b = \tfrac54 d$, $c = \tfrac34 d$. Chọn $d = 4$ để thu được bộ số nguyên dương nhỏ nhất: $\mathrm{C_3H_8} + 5\,\mathrm{O_2} \to 3\,\mathrm{CO_2} + 4\,\mathrm{H_2O}$. Các phần mềm hóa học chuyên dụng cân bằng phản ứng phức tạp theo đúng quy trình này.
 
 ## 6. Bài tập và mở rộng
 
 ### Tầng 1: Cơ bản — Nhận biết & Tính toán trực tiếp
 
-**Bài 1.1.** Trong các ma trận sau, ma trận nào ở dạng bậc thang (REF), ma trận nào ở dạng bậc thang rút gọn (RREF), và ma trận nào không thuộc cả hai? Chỉ rõ các phần tử chốt.
+**Bài 01-01.** Trong các ma trận sau, ma trận nào ở dạng bậc thang (REF), ma trận nào ở dạng bậc thang rút gọn (RREF), và ma trận nào không thuộc cả hai? Chỉ rõ các phần tử chốt.
 $$
 M_1 = \begin{bmatrix} 1 & 2 & 0 & 5 \\ 0 & 0 & 1 & -1 \\ 0 & 0 & 0 & 0 \end{bmatrix}, \quad
 M_2 = \begin{bmatrix} 1 & 0 & 3 \\ 0 & 2 & 4 \\ 0 & 0 & 1 \end{bmatrix}, \quad
@@ -181,7 +181,7 @@ $$
 
 </details>
 
-**Bài 1.2.** Đưa ma trận mở rộng $\left[\begin{array}{rr|r} 2 & 4 & 10 \\ 1 & -1 & 2 \end{array}\right]$ về dạng bậc thang rồi giải bằng thế ngược.
+**Bài 01-02.** Đưa ma trận mở rộng $\left[\begin{array}{rr|r} 2 & 4 & 10 \\ 1 & -1 & 2 \end{array}\right]$ về dạng bậc thang rồi giải bằng thế ngược.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -198,7 +198,7 @@ Thế ngược: $6y = 6 \implies y = 1$, $x - 1 = 2 \implies x = 3$.
 
 ### Tầng 2: Thông hiểu — Kết nối khái niệm
 
-**Bài 2.1.** Cho ma trận $A = \begin{bmatrix} 1 & 2 & 3 \\ 2 & 5 & 8 \end{bmatrix}$. Tìm hai ma trận dạng bậc thang (REF) *khác nhau* cùng tương đương hàng với $A$, rồi kiểm tra rằng cả hai đều đưa về *cùng một* dạng bậc thang rút gọn (RREF).
+**Bài 02-01.** Cho ma trận $A = \begin{bmatrix} 1 & 2 & 3 \\ 2 & 5 & 8 \end{bmatrix}$. Tìm hai ma trận dạng bậc thang (REF) *khác nhau* cùng tương đương hàng với $A$, rồi kiểm tra rằng cả hai đều đưa về *cùng một* dạng bậc thang rút gọn (RREF).
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -209,7 +209,7 @@ Cả $U_1$ và $U_2$ khi đưa về RREF đều cho duy nhất $\begin{bmatrix} 
 
 </details>
 
-**Bài 2.2.** Một máy chủ mất $0{,}2\text{ giây}$ để giải một hệ $1000 \times 1000$ bằng khử Gauss. Ước lượng thời gian để giải một hệ $3000 \times 3000$ bằng cùng thuật toán.
+**Bài 02-02.** Một máy chủ mất $0{,}2\text{ giây}$ để giải một hệ $1000 \times 1000$ bằng khử Gauss. Ước lượng thời gian để giải một hệ $3000 \times 3000$ bằng cùng thuật toán.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -220,7 +220,7 @@ Vì số phép tính xấp xỉ $\tfrac13 n^3$, khi kích thước $n$ tăng g�
 
 ### Tầng 3: Vận dụng — Giải quyết vấn đề
 
-**Bài 3.1.** Giải hệ sau bằng thuật toán Gauss–Jordan:
+**Bài 03-01.** Giải hệ sau bằng thuật toán Gauss–Jordan:
 $$
 \begin{cases}
 x_1 + 2x_2 - x_3 = 3, \\
@@ -248,7 +248,7 @@ Nghiệm tổng quát: $x_3 = t$, $x_2 = 4 - 3t$, $x_1 = -5 + 7t$ ($t \in \mathb
 
 </details>
 
-**Bài 3.2.** Cân bằng phương trình phản ứng $a\,\mathrm{FeS_2} + b\,\mathrm{O_2} \to c\,\mathrm{Fe_2O_3} + d\,\mathrm{SO_2}$ bằng cách lập hệ phương trình và khử Gauss.
+**Bài 03-02.** Cân bằng phương trình phản ứng $a\,\mathrm{FeS_2} + b\,\mathrm{O_2} \to c\,\mathrm{Fe_2O_3} + d\,\mathrm{SO_2}$ bằng cách lập hệ phương trình và khử Gauss.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -261,7 +261,7 @@ $4\,\mathrm{FeS_2} + 11\,\mathrm{O_2} \to 2\,\mathrm{Fe_2O_3} + 8\,\mathrm{SO_2}
 
 ### Tầng 4: Phân tích & Chứng minh
 
-**Bài 4.1.** Chứng minh rằng trong pha *thế ngược* cho một hệ $n \times n$ đã có dạng bậc thang (với $n$ phần tử chốt khác $0$ trên đường chéo chính), tổng số phép cộng/trừ và phép nhân/chia cần thực hiện là đúng $n^2$ (hoặc $\approx n^2/2$ phép nhân/chia và $\approx n^2/2$ phép cộng/trừ).
+**Bài 04-01.** Chứng minh rằng trong pha *thế ngược* cho một hệ $n \times n$ đã có dạng bậc thang (với $n$ phần tử chốt khác $0$ trên đường chéo chính), tổng số phép cộng/trừ và phép nhân/chia cần thực hiện là đúng $n^2$ (hoặc $\approx n^2/2$ phép nhân/chia và $\approx n^2/2$ phép cộng/trừ).
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -272,7 +272,7 @@ $4\,\mathrm{FeS_2} + 11\,\mathrm{O_2} \to 2\,\mathrm{Fe_2O_3} + 8\,\mathrm{SO_2}
 
 ### Tầng 5: Mở rộng & Lập trình
 
-**Bài 5.1.** Viết một hàm Python `gauss_solve_count(A, b)` tự cài đặt khử Gauss và thế ngược trên mảng NumPy, đồng thời đếm chính xác tổng số phép nhân/chia thực tế mà hàm thực hiện cho kích thước $n \in \{10, 50, 100, 200\}$. Vẽ đồ thị log-log giữa thời gian chạy (hoặc số phép tính) theo $n$ để kiểm chứng độ dốc xấp xỉ $3$ (tức $O(n^3)$).
+**Bài 05-01.** Viết một hàm Python `gauss_solve_count(A, b)` tự cài đặt khử Gauss và thế ngược trên mảng NumPy, đồng thời đếm chính xác tổng số phép nhân/chia thực tế mà hàm thực hiện cho kích thước $n \in \{10, 50, 100, 200\}$. Vẽ đồ thị log-log giữa thời gian chạy (hoặc số phép tính) theo $n$ để kiểm chứng độ dốc xấp xỉ $3$ (tức $O(n^3)$).
 
 **Luyện tập thêm.**
 

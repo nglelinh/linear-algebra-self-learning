@@ -68,7 +68,7 @@ $$
 Ma trận không $0$ có mọi phần tử bằng 0. *Ma trận đơn vị* $I_n$ là ma trận vuông cấp $n$ có các phần tử trên đường chéo chính bằng 1, các phần tử khác bằng 0.
 </div>
 
-Hai phép toán này làm theo từng phần tử, giống phép toán trên vector, nên chúng thoả đúng tám tính chất của Định lý 1, Bài 1.1.
+Hai phép toán này làm theo từng phần tử, giống phép toán trên vector, nên chúng thoả đúng tám tính chất của Định lý 1, Bài 01-01.
 
 Ở Chương 2, ma trận mở rộng $[A \mid b]$ chỉ là bảng ghi hệ số. Định nghĩa dưới đây biến vế trái của hệ phương trình thành một tích.
 
@@ -80,10 +80,10 @@ Ax = x_1 a_1 + x_2 a_2 + \cdots + x_n a_n .
 $$
 </div>
 
-Thành phần thứ $i$ của $Ax$ là $a_{i1}x_1 + \cdots + a_{in}x_n$, tức tích vô hướng của hàng $i$ của $A$ với $x$. Vậy $Ax$ có hai cách tính: theo cột (tổ hợp các cột) và theo hàng (các tích vô hướng). Đây đúng là hai cách nhìn hệ phương trình ở [Bài 2.1]({{ site.baseurl }}/contents/vi/chapter02/02_01_He_Phuong_Trinh_Tuyen_Tinh/).
+Thành phần thứ $i$ của $Ax$ là $a_{i1}x_1 + \cdots + a_{in}x_n$, tức tích vô hướng của hàng $i$ của $A$ với $x$. Vậy $Ax$ có hai cách tính: theo cột (tổ hợp các cột) và theo hàng (các tích vô hướng). Đây đúng là hai cách nhìn hệ phương trình ở [Bài 02-01]({{ site.baseurl }}/contents/vi/chapter02/02_01_He_Phuong_Trinh_Tuyen_Tinh/).
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1 (Hệ phương trình là $Ax = b$).** Hệ có ma trận mở rộng $[A \mid b]$ chính là phương trình $Ax = b$: vector $x$ là nghiệm của hệ khi và chỉ khi $Ax = b$. Đặc biệt, hệ thuần nhất ở [Bài 2.5]({{ site.baseurl }}/contents/vi/chapter02/02_05_He_Thuan_Nhat_Va_Nghiem_Tong_Quat/) là $Ax = 0$, và $\operatorname{Nul} A = \{x : Ax = 0\}$.
+**Định lý 1 (Hệ phương trình là $Ax = b$).** Hệ có ma trận mở rộng $[A \mid b]$ chính là phương trình $Ax = b$: vector $x$ là nghiệm của hệ khi và chỉ khi $Ax = b$. Đặc biệt, hệ thuần nhất ở [Bài 02-05]({{ site.baseurl }}/contents/vi/chapter02/02_05_He_Thuan_Nhat_Va_Nghiem_Tong_Quat/) là $Ax = 0$, và $\operatorname{Nul} A = \{x : Ax = 0\}$.
 </div>
 
 <div class="textbook-proof" markdown="1">
@@ -95,10 +95,10 @@ Thành phần thứ $i$ của $Ax$ là $a_{i1}x_1 + \cdots + a_{in}x_n$, tức t
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Theo Định nghĩa 3, $A(cx + dy) = \sum_j (c x_j + d y_j) a_j = c \sum_j x_j a_j + d \sum_j y_j a_j$, dùng Định lý 1 của Bài 1.1.
+**Chứng minh.** Theo Định nghĩa 3, $A(cx + dy) = \sum_j (c x_j + d y_j) a_j = c \sum_j x_j a_j + d \sum_j y_j a_j$, dùng Định lý 1 của Bài 01-01.
 </div>
 
-Với cách viết mới, các kết quả của Chương 2 gọn hơn nhiều. Định lý 2 của Bài 2.1 (không có đúng hai nghiệm) chỉ còn một dòng: nếu $Au = Av = b$ thì $A\big((1 - t)u + tv\big) = (1 - t)b + tb = b$. Định lý 3 của Bài 2.5 thành: nếu $Ax_p = b$ thì mọi nghiệm của $Ax = b$ có dạng $x_p + x_h$ với $Ax_h = 0$. Từ đây về sau, khoá học viết hệ phương trình là $Ax = b$.
+Với cách viết mới, các kết quả của Chương 2 gọn hơn nhiều. Định lý 2 của Bài 02-01 (không có đúng hai nghiệm) chỉ còn một dòng: nếu $Au = Av = b$ thì $A\big((1 - t)u + tv\big) = (1 - t)b + tb = b$. Định lý 3 của Bài 02-05 thành: nếu $Ax_p = b$ thì mọi nghiệm của $Ax = b$ có dạng $x_p + x_h$ với $Ax_h = 0$. Từ đây về sau, khóa học viết hệ phương trình là $Ax = b$.
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 4 (Tích hai ma trận).** Cho $A$ cỡ $m \times n$ và $B$ cỡ $n \times p$. Tích $AB$ là ma trận cỡ $m \times p$ với
@@ -110,7 +110,7 @@ $$
 Nói cách khác, phần tử $(i, j)$ của $AB$ là tích vô hướng của hàng $i$ của $A$ với cột $j$ của $B$.
 </div>
 
-Phép nhân chỉ xác định khi **số cột của $A$ bằng số hàng của $B$**. Quy tắc nhớ: $(m \times n)(n \times p) = (m \times p)$; hai số ở giữa phải bằng nhau và "triệt tiêu". Với $p = 1$, $B$ là một vector cột và $AB$ chính là tích ma trận với vector ở Định nghĩa 3. Hơn nữa, cột $j$ của $AB$ bằng $A$ nhân với cột $j$ của $B$: $AB = [A b_1 \ \cdots \ A b_p]$ (Bài 3.2 khai thác điều này).
+Phép nhân chỉ xác định khi **số cột của $A$ bằng số hàng của $B$**. Quy tắc nhớ: $(m \times n)(n \times p) = (m \times p)$; hai số ở giữa phải bằng nhau và "triệt tiêu". Với $p = 1$, $B$ là một vector cột và $AB$ chính là tích ma trận với vector ở Định nghĩa 3. Hơn nữa, cột $j$ của $AB$ bằng $A$ nhân với cột $j$ của $B$: $AB = [A b_1 \ \cdots \ A b_p]$ (Bài 03-02 khai thác điều này).
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 3 (Tính chất của phép nhân).** Với các ma trận có cỡ phù hợp và số $c$:
@@ -144,7 +144,7 @@ còn phần tử $(i, l)$ của $A(BC)$ là $\sum_k a_{ik} (BC)_{kl} = \sum_k \s
 **Định nghĩa 5 (Chuyển vị).** *Chuyển vị* của $A$ cỡ $m \times n$ là ma trận $A^T$ cỡ $n \times m$ với $(A^T)_{ij} = a_{ji}$: hàng của $A$ thành cột của $A^T$.
 </div>
 
-Tích vô hướng viết được bằng chuyển vị: $x \cdot y = x^T y$ khi $x, y$ là vector cột. Các tính chất của chuyển vị, trong đó có $(AB)^T = B^T A^T$, sẽ được trình bày ở Bài 3.5.
+Tích vô hướng viết được bằng chuyển vị: $x \cdot y = x^T y$ khi $x, y$ là vector cột. Các tính chất của chuyển vị, trong đó có $(AB)^T = B^T A^T$, sẽ được trình bày ở Bài 03-05.
 
 ## 4. Ví dụ minh họa và Tính toán
 
@@ -175,7 +175,7 @@ $$
 AB = \begin{bmatrix} 19 & 22 \\ 43 & 50 \end{bmatrix}, \qquad BA = \begin{bmatrix} 23 & 34 \\ 31 & 46 \end{bmatrix}.
 $$
 
-Hai ma trận vuông cùng cấp nhưng $AB \ne BA$. Bài 3.2 giải thích bằng hình học: nhân ma trận là làm hai phép biến đổi nối tiếp nhau, và thứ tự làm quan trọng.
+Hai ma trận vuông cùng cấp nhưng $AB \ne BA$. Bài 03-02 giải thích bằng hình học: nhân ma trận là làm hai phép biến đổi nối tiếp nhau, và thứ tự làm quan trọng.
 </div>
 
 ## 5. Ứng dụng
@@ -189,7 +189,7 @@ $$
 Trong khoa học dữ liệu và học máy, phép nhân ma trận xuất hiện ở quy mô lớn:
 
 - **Hệ thống gợi ý phim:** Ma trận "người dùng × đặc điểm" (thích hành động bao nhiêu, thích hài bao nhiêu, ...) nhân với ma trận "đặc điểm × phim" cho ma trận "người dùng × phim" dự đoán mức yêu thích.
-- **Mạng nơ-ron sâu:** Một lớp kết nối đầy đủ (fully connected layer) biến đổi một lô dữ liệu đầu vào $X$ bằng phép nhân ma trận $XW + b$ (xem khoá Học sâu, Chương 02).
+- **Mạng nơ-ron sâu:** Một lớp kết nối đầy đủ (fully connected layer) biến đổi một lô dữ liệu đầu vào $X$ bằng phép nhân ma trận $XW + b$ (xem khóa Học sâu, Chương 02).
 
 ## 6. Bài tập và mở rộng
 

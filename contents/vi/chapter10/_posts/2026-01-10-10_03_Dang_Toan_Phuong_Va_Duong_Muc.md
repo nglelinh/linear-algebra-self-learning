@@ -22,23 +22,23 @@ excerpt: "Viết dạng toàn phương q(x) = xᵀAx bằng ma trận đối x�
 
 ## 1. Bài toán mở đầu
 
-Đường cong $5x^2 + 4xy + 2y^2 = 1$ là hình gì? Nếu không có số hạng $xy$ thì rất dễ: $5x^2 + 2y^2 = 1$ là một elip có hai trục nằm dọc theo các trục toạ độ. Nhưng số hạng chéo $4xy$ làm cho elip bị **xoay nghiêng** đi, khiến ta không đọc ngay được hướng trục hay độ dài nửa trục.
+Đường cong $5x^2 + 4xy + 2y^2 = 1$ là hình gì? Nếu không có số hạng $xy$ thì rất dễ: $5x^2 + 2y^2 = 1$ là một elip có hai trục nằm dọc theo các trục tọa độ. Nhưng số hạng chéo $4xy$ làm cho elip bị **xoay nghiêng** đi, khiến ta không đọc ngay được hướng trục hay độ dài nửa trục.
 
-**Câu hỏi:** Làm thế nào để xoay hệ trục toạ độ nhằm khử hoàn toàn số hạng chéo $4xy$, nhận biết chính xác hình dạng của đường cong $q(x, y) = 1$, và đọc ra các trục đối xứng cùng độ dài nửa trục của nó?
+**Câu hỏi:** Làm thế nào để xoay hệ trục tọa độ nhằm khử hoàn toàn số hạng chéo $4xy$, nhận biết chính xác hình dạng của đường cong $q(x, y) = 1$, và đọc ra các trục đối xứng cùng độ dài nửa trục của nó?
 
-Bài học này chỉ ra rằng mọi đa thức bậc hai thuần nhất đều viết được dưới dạng $q(x) = x^TAx$ với $A$ đối xứng. Khi chéo hoá trực giao $A = Q\Lambda Q^T$, các trục chính của đường đồng mức chính là các vector riêng của $A$, và độ dài nửa trục đọc trực tiếp từ các trị riêng.
+Bài học này chỉ ra rằng mọi đa thức bậc hai thuần nhất đều viết được dưới dạng $q(x) = x^TAx$ với $A$ đối xứng. Khi chéo hóa trực giao $A = Q\Lambda Q^T$, các trục chính của đường đồng mức chính là các vector riêng của $A$, và độ dài nửa trục đọc trực tiếp từ các trị riêng.
 
 ## 2. Trực giác và Khám phá
 
 ### Xoay hệ trục để làm biến mất số hạng chéo
 
-Đổi biến $x = Qy$ (với $Q$ trực giao) thực chất chỉ là **xoay tờ giấy** (hoặc xoay kèm phản xạ) sao cho hai trục toạ độ mới $y_1, y_2$ trùng khít với hai trục đối xứng tự nhiên của đường cong. Bản thân đường cong không hề thay đổi hình dạng hay kích thước, nhưng trong hệ toạ độ mới $y$, mọi số hạng chéo $y_i y_j$ ($i \neq j$) đều triệt tiêu, chỉ còn lại tổng các bình phương $\lambda_1 y_1^2 + \dots + \lambda_n y_n^2$.
+Đổi biến $x = Qy$ (với $Q$ trực giao) thực chất chỉ là **xoay tờ giấy** (hoặc xoay kèm phản xạ) sao cho hai trục tọa độ mới $y_1, y_2$ trùng khít với hai trục đối xứng tự nhiên của đường cong. Bản thân đường cong không hề thay đổi hình dạng hay kích thước, nhưng trong hệ tọa độ mới $y$, mọi số hạng chéo $y_i y_j$ ($i \neq j$) đều triệt tiêu, chỉ còn lại tổng các bình phương $\lambda_1 y_1^2 + \dots + \lambda_n y_n^2$.
 
 Bức tranh 3D cũng rất trực quan: mặt $z = q(x)$ là một cái **bát** (paraboloid elliptic) khi hai trị riêng cùng dương, và là một **yên ngựa** (paraboloid hyperbolic) khi hai trị riêng trái dấu. Đường đồng mức $q(x) = 1$ chính là lát cắt ngang của mặt này ở độ cao $z = 1$.
 
 ### Video ngắn: Elip, hyperbol và hướng chính của dạng toàn phương
 
-{% include reel.html src="quadratic-form-ellipse.mp4" caption="5x² + 2y² = 1 là elip trên các trục; thêm 4xy làm elip xoay nghiêng. Trục của elip là vectơ riêng của A = [5 2; 2 2]: trị riêng 6 (hướng (2; 1), nửa trục 1/√6) và 1 (hướng (1; −2), nửa trục 1). Xoay hệ trục: q = 6y₁² + y₂². Đổi dấu một trị riêng thì elip thành hyperbol. Bản im lặng." %}
+{% include reel.html src="quadratic-form-ellipse.mp4" caption="5x² + 2y² = 1 là elip trên các trục; thêm 4xy làm elip xoay nghiêng. Trục của elip là vector riêng của A = [5 2; 2 2]: trị riêng 6 (hướng (2; 1), nửa trục 1/√6) và 1 (hướng (1; −2), nửa trục 1). Xoay hệ trục: q = 6y₁² + y₂². Đổi dấu một trị riêng thì elip thành hyperbol. Bản im lặng." %}
 
 ### Tương tác: Dạng toàn phương và đường đồng mức
 
@@ -55,7 +55,7 @@ Với $n = 2$: $q(x, y) = ax^2 + 2bxy + cy^2$ ứng với $A = \begin{bmatrix} a
 Mọi ma trận vuông $M$ cho một dạng toàn phương $x^TMx$, nhưng $x^TMx = x^T\tfrac{M + M^T}{2}x$, nên luôn có thể giả sử ma trận đối xứng; khi đó ma trận đối xứng $A$ là duy nhất.
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1 (Định lý trục chính).** Cho $A = Q\Lambda Q^T$ là chéo hoá trực giao của $A$ đối xứng. Với phép đổi biến $x = Qy$ (tức $y = Q^Tx$),
+**Định lý 1 (Định lý trục chính).** Cho $A = Q\Lambda Q^T$ là chéo hóa trực giao của $A$ đối xứng. Với phép đổi biến $x = Qy$ (tức $y = Q^Tx$),
 
 $$
 q(x) = x^TAx = y^T\Lambda y = \lambda_1y_1^2 + \dots + \lambda_ny_n^2.
@@ -68,7 +68,7 @@ Các cột $q_1, \dots, q_n$ của $Q$ gọi là các **trục chính** của $q
 **Chứng minh.** $x^TAx = (Qy)^TQ\Lambda Q^T(Qy) = y^T(Q^TQ)\Lambda(Q^TQ)y = y^T\Lambda y$.
 </div>
 
-Trong toạ độ $y$ với $n = 2$, đường đồng mức $q = 1$ là $\lambda_1y_1^2 + \lambda_2y_2^2 = 1$:
+Trong tọa độ $y$ với $n = 2$, đường đồng mức $q = 1$ là $\lambda_1y_1^2 + \lambda_2y_2^2 = 1$:
 
 - $\lambda_1, \lambda_2 > 0$: **elip** với nửa trục $1/\sqrt{\lambda_1}$ theo hướng $q_1$ và $1/\sqrt{\lambda_2}$ theo hướng $q_2$. Trị riêng lớn ứng với trục ngắn.
 - $\lambda_1 > 0 > \lambda_2$: **hyperbol**, cắt trục $q_1$ tại $\pm 1/\sqrt{\lambda_1}$.
@@ -97,7 +97,7 @@ $$
 f(x) \approx f(x^\ast) + \frac{1}{2}(x - x^\ast)^T H(x - x^\ast),
 $$
 
-với $H$ là ma trận Hessian (đối xứng). Vì vậy các đường đồng mức của hàm mất mát gần cực tiểu là những **elip** (hoặc ellipsoid trong $\mathbb{R}^n$), với các trục chính là vector riêng của $H$. Khi tỉ số điều kiện $\lambda_{\max}/\lambda_{\min}$ lớn, các elip rất dẹt và phương pháp gradient descent đi zig-zag chậm chạp dọc theo thung lũng hẹp; đây chính là lý do các phương pháp tiền điều kiện và thuật toán Adam cố gắng "làm tròn" các đường đồng mức này.
+với $H$ là ma trận Hessian (đối xứng). Vì vậy các đường đồng mức của hàm mất mát gần cực tiểu là những **elip** (hoặc ellipsoid trong $\mathbb{R}^n$), với các trục chính là vector riêng của $H$. Khi tỷ số điều kiện $\lambda_{\max}/\lambda_{\min}$ lớn, các elip rất dẹt và phương pháp gradient descent đi zig-zag chậm chạp dọc theo thung lũng hẹp; đây chính là lý do các phương pháp tiền điều kiện và thuật toán Adam cố gắng "làm tròn" các đường đồng mức này.
 
 ## 6. Bài tập và mở rộng
 
@@ -122,7 +122,7 @@ với $H$ là ma trận Hessian (đối xứng). Vì vậy các đường đồn
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 2)</summary>
 
-3. Tuy $x^T M x = 5x^2 + 4xy + 2y^2$ cho cùng giá trị hàm, nhưng $M$ không đối xứng nên không chéo hoá trực giao được, và các vector riêng của $M$ không cho các trục vuông góc của elip. Phải đối xứng hoá thành $A = \tfrac{M + M^T}{2} = \begin{bmatrix} 5 & 2 \\ 2 & 2 \end{bmatrix}$ để áp dụng Định lý trục chính.
+3. Tuy $x^T M x = 5x^2 + 4xy + 2y^2$ cho cùng giá trị hàm, nhưng $M$ không đối xứng nên không chéo hóa trực giao được, và các vector riêng của $M$ không cho các trục vuông góc của elip. Phải đối xứng hóa thành $A = \tfrac{M + M^T}{2} = \begin{bmatrix} 5 & 2 \\ 2 & 2 \end{bmatrix}$ để áp dụng Định lý trục chính.
 4. Trên đường đồng mức $q = 1$, độ dài nửa trục dọc theo $q_i$ thoả $\lambda_i y_i^2 = 1 \implies \lvert y_i \rvert = 1/\sqrt{\lambda_i}$. Vì $\lambda_i$ nằm ở mẫu, $\lambda_i$ càng lớn thì giá trị $q(x)$ tăng càng nhanh theo hướng $q_i$, nên đường đồng mức chạm $q = 1$ sớm hơn (nửa trục ngắn hơn).
 
 </details>
@@ -147,7 +147,7 @@ với $H$ là ma trận Hessian (đối xứng). Vì vậy các đường đồn
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 4)</summary>
 
-Ma trận $H_2$ có $\operatorname{tr} H_2 = 101$ và $\det H_2 = 50{,}5^2 - 49{,}5^2 = 100 \cdot 1 = 100$, nên $H_2$ có đúng hai trị riêng $\lambda_1 = 100$ và $\lambda_2 = 1$, giống hệt $H_1$! Về hình học, đường đồng mức của $H_2$ chính là đường đồng mức của $H_1$ xoay đi $45^\circ$. Tỉ số điều kiện $\lambda_{\max}/\lambda_{\min} = 100$ như nhau làm thung lũng dẹt như nhau, nên gradient descent bị dao động zig-zag y hệt nhau—sự hiện diện của số hạng chéo chỉ phản ánh góc xoay của hệ trục, không làm thay đổi hình dạng nội tại của hàm mất mát.
+Ma trận $H_2$ có $\operatorname{tr} H_2 = 101$ và $\det H_2 = 50{,}5^2 - 49{,}5^2 = 100 \cdot 1 = 100$, nên $H_2$ có đúng hai trị riêng $\lambda_1 = 100$ và $\lambda_2 = 1$, giống hệt $H_1$! Về hình học, đường đồng mức của $H_2$ chính là đường đồng mức của $H_1$ xoay đi $45^\circ$. Tỷ số điều kiện $\lambda_{\max}/\lambda_{\min} = 100$ như nhau làm thung lũng dẹt như nhau, nên gradient descent bị dao động zig-zag y hệt nhau—sự hiện diện của số hạng chéo chỉ phản ánh góc xoay của hệ trục, không làm thay đổi hình dạng nội tại của hàm mất mát.
 
 </details>
 

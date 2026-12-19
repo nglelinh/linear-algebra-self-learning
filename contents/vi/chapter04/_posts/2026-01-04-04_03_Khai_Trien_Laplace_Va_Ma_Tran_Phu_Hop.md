@@ -23,7 +23,7 @@ excerpt: "Tính định thức bằng khai triển theo hàng hoặc cột, ph�
 
 ## 1. Bài toán mở đầu
 
-Công thức định thức cấp 3 ở Bài 4.1 có dạng:
+Công thức định thức cấp 3 ở Bài 04-01 có dạng:
 
 $$
 \det A = a_{11} \begin{vmatrix} a_{22} & a_{23} \\ a_{32} & a_{33} \end{vmatrix} - a_{12} \begin{vmatrix} a_{21} & a_{23} \\ a_{31} & a_{33} \end{vmatrix} + a_{13} \begin{vmatrix} a_{21} & a_{22} \\ a_{31} & a_{32} \end{vmatrix} .
@@ -37,7 +37,7 @@ Mỗi phần tử ở hàng 1 được nhân với định thức cấp 2 thu đ
 
 Để hình dung khai triển Laplace, hãy nghĩ đến hai ý tưởng:
 
-- **Tách nhỏ bài toán theo một hàng (hoặc cột):** Nhờ tính chất tuyến tính theo từng hàng (Bài 4.2), ta có thể tách một hàng thành tổng của $n$ vector đơn vị cơ sở. Mỗi thành phần giữ lại một hệ số $a_{ij}$ và phần còn lại chỉ phụ thuộc vào ma trận con cỡ $(n-1) \times (n-1)$ sau khi xoá hàng $i$, cột $j$. Dấu $(-1)^{i+j}$ theo kiểu bàn cờ xuất hiện tự nhiên khi ta đổi chỗ hàng $i$ lên đầu và cột $j$ sang trái.
+- **Tách nhỏ bài toán theo một hàng (hoặc cột):** Nhờ tính chất tuyến tính theo từng hàng (Bài 04-02), ta có thể tách một hàng thành tổng của $n$ vector đơn vị cơ sở. Mỗi thành phần giữ lại một hệ số $a_{ij}$ và phần còn lại chỉ phụ thuộc vào ma trận con cỡ $(n-1) \times (n-1)$ sau khi xoá hàng $i$, cột $j$. Dấu $(-1)^{i+j}$ theo kiểu bàn cờ xuất hiện tự nhiên khi ta đổi chỗ hàng $i$ lên đầu và cột $j$ sang trái.
 - **Công thức nghịch đảo không dùng phép chia:** Khi ghép tất cả các phần bù đại số thành ma trận và chuyển vị thành $\operatorname{adj}(A)$, phép nhân $A \operatorname{adj}(A)$ tự động thực hiện khai triển Laplace trên đường chéo (cho $\det A$) và khai triển của ma trận có hai hàng trùng nhau ở ngoài đường chéo (cho $0$). Điều này cho $A^{-1} = \frac{1}{\det A} \operatorname{adj}(A)$ — đặc biệt quý giá khi làm việc với số nguyên hoặc tham số chữ.
 
 Hãy chọn hàng hoặc cột trong khung tương tác dưới đây để quan sát bảng dấu bàn cờ, từng định thức con và tổng khai triển:
@@ -74,7 +74,7 @@ và với mọi cột $j$, $\det A = a_{1j} C_{1j} + a_{2j} C_{2j} + \dots + a_{
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh (phác thảo, cho hàng 1).** Viết hàng 1 là $\sum_j a_{1j} e_j^T$. Theo tính chất tuyến tính (Bài 4.2), $\det A = \sum_j a_{1j} \det A^{(j)}$, trong đó $A^{(j)}$ có hàng 1 là $e_j^T$. Trong $A^{(j)}$, trừ bội của hàng 1 khỏi các hàng khác để làm $0$ cột $j$ ở dưới (định thức không đổi). Đổi chỗ cột $j$ lần lượt với các cột $j-1, \dots, 1$: mất $j - 1$ lần đổi chỗ cột, mỗi lần đổi dấu (đổi cột cũng đổi dấu, vì $\det A^T = \det A$, Bài 4.5). Ta được ma trận khối $\begin{bmatrix} 1 & 0 \\ 0 & A_{1j} \end{bmatrix}$ với $A_{1j}$ là ma trận xoá hàng 1 cột $j$; định thức của nó là $M_{1j}$ (khử theo hàng như Định lý 3 Bài 4.2). Vậy $\det A^{(j)} = (-1)^{j-1} M_{1j} = (-1)^{1+j} M_{1j} = C_{1j}$. Với hàng $i$, trước hết đưa hàng $i$ lên đầu bằng $i - 1$ lần đổi chỗ hàng liền kề; với cột, áp dụng cho $A^T$.
+**Chứng minh (phác thảo, cho hàng 1).** Viết hàng 1 là $\sum_j a_{1j} e_j^T$. Theo tính chất tuyến tính (Bài 04-02), $\det A = \sum_j a_{1j} \det A^{(j)}$, trong đó $A^{(j)}$ có hàng 1 là $e_j^T$. Trong $A^{(j)}$, trừ bội của hàng 1 khỏi các hàng khác để làm $0$ cột $j$ ở dưới (định thức không đổi). Đổi chỗ cột $j$ lần lượt với các cột $j-1, \dots, 1$: mất $j - 1$ lần đổi chỗ cột, mỗi lần đổi dấu (đổi cột cũng đổi dấu, vì $\det A^T = \det A$, Bài 04-05). Ta được ma trận khối $\begin{bmatrix} 1 & 0 \\ 0 & A_{1j} \end{bmatrix}$ với $A_{1j}$ là ma trận xoá hàng 1 cột $j$; định thức của nó là $M_{1j}$ (khử theo hàng như Định lý 3 Bài 04-02). Vậy $\det A^{(j)} = (-1)^{j-1} M_{1j} = (-1)^{1+j} M_{1j} = C_{1j}$. Với hàng $i$, trước hết đưa hàng $i$ lên đầu bằng $i - 1$ lần đổi chỗ hàng liền kề; với cột, áp dụng cho $A^T$.
 </div>
 
 <div class="textbook-definition" markdown="1">
@@ -94,10 +94,10 @@ $$
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Phần tử $(i, k)$ của $A \operatorname{adj}(A)$ là $\sum_j a_{ij} C_{kj}$. Khi $k = i$, đây là khai triển Laplace theo hàng $i$, bằng $\det A$. Khi $k \ne i$, đây là khai triển theo hàng $k$ của ma trận $A'$ thu được từ $A$ bằng cách thay hàng $k$ bởi hàng $i$ (các phần bù $C_{kj}$ không phụ thuộc hàng $k$ nên không đổi). $A'$ có hai hàng bằng nhau nên $\det A' = 0$ (Bổ đề 1, Bài 4.2). Đẳng thức $\operatorname{adj}(A) A = (\det A) I$ chứng minh tương tự bằng khai triển theo cột.
+**Chứng minh.** Phần tử $(i, k)$ của $A \operatorname{adj}(A)$ là $\sum_j a_{ij} C_{kj}$. Khi $k = i$, đây là khai triển Laplace theo hàng $i$, bằng $\det A$. Khi $k \ne i$, đây là khai triển theo hàng $k$ của ma trận $A'$ thu được từ $A$ bằng cách thay hàng $k$ bởi hàng $i$ (các phần bù $C_{kj}$ không phụ thuộc hàng $k$ nên không đổi). $A'$ có hai hàng bằng nhau nên $\det A' = 0$ (Bổ đề 1, Bài 04-02). Đẳng thức $\operatorname{adj}(A) A = (\det A) I$ chứng minh tương tự bằng khai triển theo cột.
 </div>
 
-Với cấp 2, $\operatorname{adj} \begin{bmatrix} a & b \\ c & d \end{bmatrix} = \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$, và ta thu lại công thức của Bài 3.3.
+Với cấp 2, $\operatorname{adj} \begin{bmatrix} a & b \\ c & d \end{bmatrix} = \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$, và ta thu lại công thức của Bài 03-03.
 
 ## 4. Ví dụ minh họa và Tính toán
 
@@ -149,7 +149,7 @@ Kiểm tra hàng 1 nhân cột 1: $\frac{1}{8}(2 \cdot 5 + 1 \cdot (-2) + 0) = 1
 
 ## 5. Ứng dụng
 
-- **Nghịch đảo ma trận số nguyên trong mật mã Hill:** Ở Bài 3.3 ta giải mã Hill $2 \times 2$ modulo $26$. Với khoá $3 \times 3$, công thức $K^{-1} = (\det K)^{-1} \operatorname{adj}(K)$ vẫn đúng khi làm modulo $26$, vì $\operatorname{adj}(K)$ chỉ gồm các phép nhân và cộng số nguyên, không có phép chia. Điều kiện để giải mã được là $\det K$ nguyên tố cùng nhau với $26$, tức $\det K$ lẻ và không chia hết cho $13$. Khử Gauss thông thường thì cần chia ở mỗi bước, nên công thức phụ hợp tiện hơn nhiều trong trường hợp này.
+- **Nghịch đảo ma trận số nguyên trong mật mã Hill:** Ở Bài 03-03 ta giải mã Hill $2 \times 2$ modulo $26$. Với khóa $3 \times 3$, công thức $K^{-1} = (\det K)^{-1} \operatorname{adj}(K)$ vẫn đúng khi làm modulo $26$, vì $\operatorname{adj}(K)$ chỉ gồm các phép nhân và cộng số nguyên, không có phép chia. Điều kiện để giải mã được là $\det K$ nguyên tố cùng nhau với $26$, tức $\det K$ lẻ và không chia hết cho $13$. Khử Gauss thông thường thì cần chia ở mỗi bước, nên công thức phụ hợp tiện hơn nhiều trong trường hợp này.
 - **Lựa chọn thuật toán:** Ngoài các tình huống trên, khai triển Laplace tốn khoảng $n!$ phép tính, nên chỉ dùng cho $n \le 3$, cho ma trận thưa (có nhiều số $0$), hoặc cho ma trận có tham số chữ như Ví dụ 2. Với ma trận đặc cỡ lớn, luôn dùng khử Gauss.
 
 ## 6. Bài tập và mở rộng
@@ -202,12 +202,12 @@ Vậy $\operatorname{adj}(A) = \begin{bmatrix} 3 & -6 & 3 \\ 0 & 3 & -2 \\ 0 & 0
 
 ### Tầng 3: Vận dụng & Mô hình hóa
 
-**Câu 5.** Một khoá mật mã Hill $3 \times 3$ là $K = \begin{bmatrix} 1 & 0 & 2 \\ 0 & 1 & 0 \\ 1 & 0 & 5 \end{bmatrix}$. Khoá này có giải mã được modulo $26$ không? Nếu có, hãy tìm $K^{-1} \pmod{26}$.
+**Câu 5.** Một khóa mật mã Hill $3 \times 3$ là $K = \begin{bmatrix} 1 & 0 & 2 \\ 0 & 1 & 0 \\ 1 & 0 & 5 \end{bmatrix}$. Khóa này có giải mã được modulo $26$ không? Nếu có, hãy tìm $K^{-1} \pmod{26}$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-$\det K = 1(5) - 0 + 2(0 - 1) = 3$. Vì $\gcd(3, 26) = 1$, khoá giải mã được, và $3 \cdot 9 = 27 \equiv 1 \pmod{26}$ nên $3^{-1} \equiv 9 \pmod{26}$.
+$\det K = 1(5) - 0 + 2(0 - 1) = 3$. Vì $\gcd(3, 26) = 1$, khóa giải mã được, và $3 \cdot 9 = 27 \equiv 1 \pmod{26}$ nên $3^{-1} \equiv 9 \pmod{26}$.
 $\operatorname{adj}(K) = \begin{bmatrix} 5 & 0 & -2 \\ 0 & 3 & 0 \\ -1 & 0 & 1 \end{bmatrix}$.
 Nhân với $9 \pmod{26}$: $K^{-1} \equiv \begin{bmatrix} 45 & 0 & -18 \\ 0 & 27 & 0 \\ -9 & 0 & 9 \end{bmatrix} \equiv \begin{bmatrix} 19 & 0 & 8 \\ 0 & 1 & 0 \\ 17 & 0 & 9 \end{bmatrix} \pmod{26}$.
 
@@ -243,7 +243,7 @@ Chỉ có phần tử $5$ ở vị trí $(4, 4)$, dấu $+$: $5 \begin{vmatrix} 
 
 </details>
 
-**Bài tập 2 (cơ bản).** Tìm nghịch đảo của $\begin{bmatrix} 1 & 2 & 0 \\ 0 & 1 & 3 \\ 2 & 0 & 1 \end{bmatrix}$ (định thức bằng 13, Ví dụ 1 Bài 4.1) bằng ma trận phụ hợp.
+**Bài tập 2 (cơ bản).** Tìm nghịch đảo của $\begin{bmatrix} 1 & 2 & 0 \\ 0 & 1 & 3 \\ 2 & 0 & 1 \end{bmatrix}$ (định thức bằng 13, Ví dụ 1 Bài 04-01) bằng ma trận phụ hợp.
 
 <details>
 <summary>Đáp án</summary>
@@ -257,7 +257,7 @@ $\dfrac{1}{13} \begin{bmatrix} 1 & -2 & 6 \\ 6 & 1 & -3 \\ -2 & 4 & 1 \end{bmatr
 <details>
 <summary>Đáp án</summary>
 
-Lấy định thức hai vế $A \operatorname{adj}(A) = (\det A) I$ và dùng $\det(AB) = \det A \det B$ (Bài 4.5): $\det A \cdot \det(\operatorname{adj} A) = (\det A)^n$, rồi chia cho $\det A$.
+Lấy định thức hai vế $A \operatorname{adj}(A) = (\det A) I$ và dùng $\det(AB) = \det A \det B$ (Bài 04-05): $\det A \cdot \det(\operatorname{adj} A) = (\det A)^n$, rồi chia cho $\det A$.
 
 </details>
 
@@ -311,7 +311,7 @@ Kiểm tra: $A (\operatorname{adj} A) = \begin{bmatrix} -3 & 0 & 0 \\ 0 & -3 & 0
 
 </details>
 
-**Bài tập 9 (vận dụng).** Trong mật mã Hill modulo $26$, ma trận khoá $K = \begin{bmatrix} 3 & 3 \\ 2 & 5 \end{bmatrix}$ có $\det K = 9$. Tìm $K^{-1} \pmod{26}$ bằng công thức $K^{-1} \equiv (\det K)^{-1} \operatorname{adj} K \pmod{26}$.
+**Bài tập 9 (vận dụng).** Trong mật mã Hill modulo $26$, ma trận khóa $K = \begin{bmatrix} 3 & 3 \\ 2 & 5 \end{bmatrix}$ có $\det K = 9$. Tìm $K^{-1} \pmod{26}$ bằng công thức $K^{-1} \equiv (\det K)^{-1} \operatorname{adj} K \pmod{26}$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>

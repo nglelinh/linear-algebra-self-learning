@@ -35,19 +35,19 @@ Cùng một phép biến đổi, nhưng chọn hệ trục thì ma trận gần 
 
 ## 2. Trực giác và Khám phá
 
-Hãy hình dung bạn đang mô tả một phép biến đổi $T$ trên mặt phẳng. Trong hệ trục mới $B = \{b_1, b_2\}$, một vector được cho bởi toạ độ $[v]_B$. Để biết $T$ tác động lên toạ độ đó như thế nào bằng ma trận chuẩn $A$, ta đi một vòng ba bước:
+Hãy hình dung bạn đang mô tả một phép biến đổi $T$ trên mặt phẳng. Trong hệ trục mới $B = \{b_1, b_2\}$, một vector được cho bởi tọa độ $[v]_B$. Để biết $T$ tác động lên tọa độ đó như thế nào bằng ma trận chuẩn $A$, ta đi một vòng ba bước:
 
-1. Nhân với $P = [b_1\ \ b_2]$ để đổi toạ độ $B$ về toạ độ chuẩn.
-2. Nhân với $A$ để thực hiện phép biến đổi trong toạ độ chuẩn.
-3. Nhân với $P^{-1}$ để đổi kết quả từ toạ độ chuẩn về lại toạ độ $B$.
+1. Nhân với $P = [b_1\ \ b_2]$ để đổi tọa độ $B$ về tọa độ chuẩn.
+2. Nhân với $A$ để thực hiện phép biến đổi trong tọa độ chuẩn.
+3. Nhân với $P^{-1}$ để đổi kết quả từ tọa độ chuẩn về lại tọa độ $B$.
 
 Tích $P^{-1} A P$ chính là ma trận $[T]_B$ viết trong hệ trục mới. Vì đây vẫn là *cùng một* phép biến đổi hình học, hệ số co giãn diện tích ($\det$), vết ($\operatorname{tr}$) và số chiều ảnh ($\operatorname{rank}$) không thể thay đổi theo hệ trục! Hãy quan sát hai khung đồng bộ trong minh hoạ tương tác và video dưới đây:
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=similar" title="Minh hoạ: ma trận đồng dạng P⁻¹AP" description="Cùng một phép biến đổi viết trong cơ sở {p₁, p₂}; vết và định thức không đổi." height="660px" %}
 
-### Video ngắn: Một phép biến đổi, hai hệ toạ độ: ma trận đồng dạng
+### Video ngắn: Một phép biến đổi, hai hệ tọa độ: ma trận đồng dạng
 
-{% include reel.html src="similar-matrices.mp4" caption="Hai khung đồng bộ: toạ độ chuẩn và toạ độ theo cơ sở B, công thức P⁻¹AP, chiếu, phản xạ, luỹ thừa A¹⁰, vết bằng nhau và trục chính của ứng suất." %}
+{% include reel.html src="similar-matrices.mp4" caption="Hai khung đồng bộ: tọa độ chuẩn và tọa độ theo cơ sở B, công thức P⁻¹AP, chiếu, phản xạ, lũy thừa A¹⁰, vết bằng nhau và trục chính của ứng suất." %}
 
 ## 3. Định nghĩa và Kết quả chính
 
@@ -62,16 +62,16 @@ Tổng quát hơn, với toán tử $T$ trên $V$ và hai cơ sở $B, C$: $[T]_
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Viết $T = \operatorname{id} \circ T \circ \operatorname{id}$ và áp dụng Định lý 1 Bài 6.4 với các cơ sở $B \to C \to C \to B$:
+**Chứng minh.** Viết $T = \operatorname{id} \circ T \circ \operatorname{id}$ và áp dụng Định lý 1 Bài 06-04 với các cơ sở $B \to C \to C \to B$:
 
 $$
 [T]_{B \leftarrow B} = [\operatorname{id}]_{B \leftarrow C}\, [T]_{C \leftarrow C}\, [\operatorname{id}]_{C \leftarrow B} = P_{B \leftarrow C}\, [T]_C\, P_{C \leftarrow B} = P^{-1} [T]_C P,
 $$
 
-vì $P_{B \leftarrow C} = (P_{C \leftarrow B})^{-1}$ (Bài 5.6). Với $C$ là cơ sở chuẩn, $P_{C \leftarrow B}$ là ma trận có cột $b_i$.
+vì $P_{B \leftarrow C} = (P_{C \leftarrow B})^{-1}$ (Bài 05-06). Với $C$ là cơ sở chuẩn, $P_{C \leftarrow B}$ là ma trận có cột $b_i$.
 </div>
 
-Đọc từ phải sang trái: $P$ đổi toạ độ theo $B$ sang toạ độ chuẩn, $A$ thực hiện phép biến đổi, $P^{-1}$ đổi về toạ độ theo $B$.
+Đọc từ phải sang trái: $P$ đổi tọa độ theo $B$ sang tọa độ chuẩn, $A$ thực hiện phép biến đổi, $P^{-1}$ đổi về tọa độ theo $B$.
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 1 (Ma trận đồng dạng).** Hai ma trận vuông $A$, $A'$ cùng cấp gọi là *đồng dạng* nếu có $P$ khả nghịch với $A' = P^{-1} A P$.
@@ -84,10 +84,10 @@ Theo Định lý 1, hai ma trận đồng dạng là hai ma trận của *cùng 
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Định thức: Hệ quả 1 Bài 4.5. Vết: với mọi $X, Y$ cùng cấp, $\operatorname{tr}(XY) = \sum_{i,k} x_{ik} y_{ki} = \operatorname{tr}(YX)$; lấy $X = P^{-1}$, $Y = AP$ được $\operatorname{tr}(P^{-1}AP) = \operatorname{tr}(APP^{-1}) = \operatorname{tr} A$. Hạng: $A$ và $A'$ là ma trận của cùng một toán tử $T$, và hạng bằng $\dim \operatorname{im} T$, không phụ thuộc cơ sở.
+**Chứng minh.** Định thức: Hệ quả 1 Bài 04-05. Vết: với mọi $X, Y$ cùng cấp, $\operatorname{tr}(XY) = \sum_{i,k} x_{ik} y_{ki} = \operatorname{tr}(YX)$; lấy $X = P^{-1}$, $Y = AP$ được $\operatorname{tr}(P^{-1}AP) = \operatorname{tr}(APP^{-1}) = \operatorname{tr} A$. Hạng: $A$ và $A'$ là ma trận của cùng một toán tử $T$, và hạng bằng $\dim \operatorname{im} T$, không phụ thuộc cơ sở.
 </div>
 
-Những đại lượng không đổi khi đổi cơ sở là thuộc tính của *phép biến đổi*, không phải của cách ghi toạ độ. Định thức là hệ số co giãn thể tích, nên đương nhiên không phụ thuộc hệ trục.
+Những đại lượng không đổi khi đổi cơ sở là thuộc tính của *phép biến đổi*, không phải của cách ghi tọa độ. Định thức là hệ số co giãn thể tích, nên đương nhiên không phụ thuộc hệ trục.
 
 ## 4. Ví dụ minh họa và Tính toán
 
@@ -202,7 +202,7 @@ Không: vết đều bằng 4 nhưng định thức là 3 và 4. (Ngoài ra $P^{
 <details>
 <summary>Đáp án</summary>
 
-Chiếu: $\tfrac12 \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$. Phản xạ: $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$ (khớp Bài 6.2).
+Chiếu: $\tfrac12 \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$. Phản xạ: $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$ (khớp Bài 06-02).
 
 </details>
 
@@ -283,5 +283,5 @@ Phản xạ: $A = I^{-1} A I$. Đối xứng: $B = P^{-1} A P \implies A = (P^{-
 <div class="content-box summary-box textbook-block" markdown="1">
 - Trong cơ sở $B$ (cột của $P$): $[T]_B = P^{-1} A P$, và $A = P [T]_B P^{-1}$.
 - Ma trận đồng dạng là ma trận của cùng một toán tử trong hai cơ sở; chúng có cùng định thức, vết, hạng.
-- Chọn cơ sở phù hợp (hướng được giữ, hướng bị triệt tiêu) làm ma trận thành đường chéo; đây là ý tưởng của chéo hoá ở Chương 9.
+- Chọn cơ sở phù hợp (hướng được giữ, hướng bị triệt tiêu) làm ma trận thành đường chéo; đây là ý tưởng của chéo hóa ở Chương 9.
 </div>

@@ -23,7 +23,7 @@ excerpt: "Cột thứ j của ma trận là ảnh của vector cơ sở thứ j:
 
 ## 1. Bài toán mở đầu
 
-Phép quay $60^\circ$ biến $e_1 = (1, 0)$ thành $(\cos 60^\circ, \sin 60^\circ) = (\tfrac12, \tfrac{\sqrt3}{2})$ và $e_2 = (0, 1)$ thành $(-\sin 60^\circ, \cos 60^\circ) = (-\tfrac{\sqrt3}{2}, \tfrac12)$. Một vector bất kỳ $(x, y) = x e_1 + y e_2$ đi tới $x T(e_1) + y T(e_2)$ (Bài 6.1). Viết dưới dạng ma trận:
+Phép quay $60^\circ$ biến $e_1 = (1, 0)$ thành $(\cos 60^\circ, \sin 60^\circ) = (\tfrac12, \tfrac{\sqrt3}{2})$ và $e_2 = (0, 1)$ thành $(-\sin 60^\circ, \cos 60^\circ) = (-\tfrac{\sqrt3}{2}, \tfrac12)$. Một vector bất kỳ $(x, y) = x e_1 + y e_2$ đi tới $x T(e_1) + y T(e_2)$ (Bài 06-01). Viết dưới dạng ma trận:
 
 $$
 T(x, y) = \begin{bmatrix} 1/2 & -\sqrt3/2 \\ \sqrt3/2 & 1/2 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} .
@@ -37,7 +37,7 @@ Hai cột của ma trận chính là hai vector ảnh $T(e_1)$, $T(e_2)$. Biết
 
 Mỗi vector $x \in \mathbb{R}^n$ là tổ hợp tuyến tính $x = x_1 e_1 + \dots + x_n e_n$, nên ảnh $T(x) = x_1 T(e_1) + \dots + x_n T(e_n)$ chính là tổ hợp tuyến tính của các vector ảnh $T(e_j)$ với đúng các hệ số $x_j$. Khi xếp $T(e_1), \dots, T(e_n)$ thành các cột của ma trận $A$, phép nhân ma trận $Ax$ tự động thực hiện đúng tổ hợp đó.
 
-Với các không gian trừu tượng $V, W$ không có cơ sở chuẩn sẵn, ta chỉ cần chọn cơ sở $B$ của $V$ và $C$ của $W$ để quy mọi vector về toạ độ $[v]_B$ và $[T(v)]_C$: ma trận $[T]_{C \leftarrow B}$ biến cột toạ độ đầu vào thành cột toạ độ đầu ra. Hãy kéo thử hai vector cơ sở $e_1, e_2$ và xem video dưới đây để thấy các cột ma trận điều khiển toàn bộ lưới như thế nào:
+Với các không gian trừu tượng $V, W$ không có cơ sở chuẩn sẵn, ta chỉ cần chọn cơ sở $B$ của $V$ và $C$ của $W$ để quy mọi vector về tọa độ $[v]_B$ và $[T(v)]_C$: ma trận $[T]_{C \leftarrow B}$ biến cột tọa độ đầu vào thành cột tọa độ đầu ra. Hãy kéo thử hai vector cơ sở $e_1, e_2$ và xem video dưới đây để thấy các cột ma trận điều khiển toàn bộ lưới như thế nào:
 
 {% include interactive-frame.html path="interactives/chapter03/bien_doi_luoi.html?mode=map" title="Minh hoạ: ma trận của ánh xạ tuyến tính" description="Hai cột của ma trận là ảnh của e₁, e₂; chọn ma trận mẫu: co giãn, quay, trượt, đối xứng, chiếu." height="660px" %}
 
@@ -56,10 +56,10 @@ $$
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Với $x = \sum x_j e_j$, $T(x) = \sum x_j T(e_j)$, và đây là $Ax$ theo cách nhìn "tổ hợp các cột" của Bài 3.2. Nếu $Bx = T(x)$ với mọi $x$ thì $Be_j = T(e_j)$, tức cột $j$ của $B$ trùng cột $j$ của $A$.
+**Chứng minh.** Với $x = \sum x_j e_j$, $T(x) = \sum x_j T(e_j)$, và đây là $Ax$ theo cách nhìn "tổ hợp các cột" của Bài 03-02. Nếu $Bx = T(x)$ với mọi $x$ thì $Be_j = T(e_j)$, tức cột $j$ của $B$ trùng cột $j$ của $A$.
 </div>
 
-Với không gian bất kỳ, ta không có "toạ độ chuẩn", nên cần chọn cơ sở.
+Với không gian bất kỳ, ta không có "tọa độ chuẩn", nên cần chọn cơ sở.
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 1 (Ma trận theo cặp cơ sở).** Cho $T : V \to W$ tuyến tính, $B = \{b_1, \dots, b_n\}$ là cơ sở của $V$ và $C$ là cơ sở của $W$. *Ma trận của $T$ theo $B$ và $C$* là
@@ -74,31 +74,31 @@ $$
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Nếu $[v]_B = (c_1, \dots, c_n)$ thì $T(v) = \sum c_j T(b_j)$, nên theo Định lý 1 Bài 5.6, $[T(v)]_C = \sum c_j [T(b_j)]_C$, chính là tích ma trận - vector ở vế phải.
+**Chứng minh.** Nếu $[v]_B = (c_1, \dots, c_n)$ thì $T(v) = \sum c_j T(b_j)$, nên theo Định lý 1 Bài 05-06, $[T(v)]_C = \sum c_j [T(b_j)]_C$, chính là tích ma trận - vector ở vế phải.
 </div>
 
-Sơ đồ: đi từ $v$ sang $T(v)$ trong không gian gốc tương ứng với đi từ $[v]_B$ sang $[T(v)]_C$ bằng phép nhân ma trận. Ma trận chuyển cơ sở của Bài 5.6 là trường hợp riêng: $P_{C \leftarrow B} = [\operatorname{id}]_{C \leftarrow B}$.
+Sơ đồ: đi từ $v$ sang $T(v)$ trong không gian gốc tương ứng với đi từ $[v]_B$ sang $[T(v)]_C$ bằng phép nhân ma trận. Ma trận chuyển cơ sở của Bài 05-06 là trường hợp riêng: $P_{C \leftarrow B} = [\operatorname{id}]_{C \leftarrow B}$.
 
 ## 4. Ví dụ minh họa và Tính toán
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 1.** Phản xạ qua đường $y = x$ đổi chỗ hai toạ độ: $e_1 \mapsto e_2$, $e_2 \mapsto e_1$, nên ma trận là $F = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$. Phép "quay $60^\circ$ rồi phản xạ" có ma trận $FR$ (làm $R$ trước, nên $R$ đứng bên phải):
+**Ví dụ 1.** Phản xạ qua đường $y = x$ đổi chỗ hai tọa độ: $e_1 \mapsto e_2$, $e_2 \mapsto e_1$, nên ma trận là $F = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$. Phép "quay $60^\circ$ rồi phản xạ" có ma trận $FR$ (làm $R$ trước, nên $R$ đứng bên phải):
 
 $$
 FR = \begin{bmatrix} \sqrt3/2 & 1/2 \\ 1/2 & -\sqrt3/2 \end{bmatrix} .
 $$
 
-Định thức bằng $-1$: diện tích giữ nguyên, định hướng bị lật (Bài 4.5). Thực ra đây là phản xạ qua một đường thẳng khác (Bài 6.6).
+Định thức bằng $-1$: diện tích giữ nguyên, định hướng bị lật (Bài 04-05). Thực ra đây là phản xạ qua một đường thẳng khác (Bài 06-06).
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2.** Với $T$ ở Ví dụ 3 Bài 6.1 ($T(1, 1) = (2, 0, 1)$, $T(1, -1) = (0, 2, 1)$): $e_1 = \tfrac12[(1, 1) + (1, -1)]$ nên $T(e_1) = (1, 1, 1)$; $e_2 = \tfrac12[(1, 1) - (1, -1)]$ nên $T(e_2) = (1, -1, 0)$. Vậy
+**Ví dụ 2.** Với $T$ ở Ví dụ 3 Bài 06-01 ($T(1, 1) = (2, 0, 1)$, $T(1, -1) = (0, 2, 1)$): $e_1 = \tfrac12[(1, 1) + (1, -1)]$ nên $T(e_1) = (1, 1, 1)$; $e_2 = \tfrac12[(1, 1) - (1, -1)]$ nên $T(e_2) = (1, -1, 0)$. Vậy
 
 $$
 A = \begin{bmatrix} 1 & 1 \\ 1 & -1 \\ 1 & 0 \end{bmatrix}, \qquad A \begin{bmatrix} 5 \\ 1 \end{bmatrix} = \begin{bmatrix} 6 \\ 4 \\ 5 \end{bmatrix},
 $$
 
-khớp với kết quả của Bài 6.1.
+khớp với kết quả của Bài 06-01.
 </div>
 
 <div class="textbook-example" markdown="1">
@@ -148,7 +148,7 @@ $e_1 = (1, 0) \mapsto (0, -2)$ và $e_2 = (0, 1) \mapsto (2, 0)$. Cả hai vecto
 <details markdown="1">
 <summary>Đáp án</summary>
 
-$J(1) = x$ (toạ độ $(0, 1, 0)^T$ theo $C$) và $J(x) = \tfrac12 x^2$ (toạ độ $(0, 0, \tfrac12)^T$ theo $C$). Vậy $[J]_{C \leftarrow B} = \begin{bmatrix} 0 & 0 \\ 1 & 0 \\ 0 & 1/2 \end{bmatrix}$. Nhân với $[4 - 6x]_B = \begin{bmatrix} 4 \\ -6 \end{bmatrix}$ cho $\begin{bmatrix} 0 \\ 4 \\ -3 \end{bmatrix}$, tức $4x - 3x^2$.
+$J(1) = x$ (tọa độ $(0, 1, 0)^T$ theo $C$) và $J(x) = \tfrac12 x^2$ (tọa độ $(0, 0, \tfrac12)^T$ theo $C$). Vậy $[J]_{C \leftarrow B} = \begin{bmatrix} 0 & 0 \\ 1 & 0 \\ 0 & 1/2 \end{bmatrix}$. Nhân với $[4 - 6x]_B = \begin{bmatrix} 4 \\ -6 \end{bmatrix}$ cho $\begin{bmatrix} 0 \\ 4 \\ -3 \end{bmatrix}$, tức $4x - 3x^2$.
 
 </details>
 
@@ -159,13 +159,13 @@ $J(1) = x$ (toạ độ $(0, 1, 0)^T$ theo $C$) và $J(x) = \tfrac12 x^2$ (toạ
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-*Đơn ánh:* nếu $[T]_{C \leftarrow B} = [S]_{C \leftarrow B}$ thì $[T(b_j)]_C = [S(b_j)]_C$ với mọi $j$, suy ra $T(b_j) = S(b_j)$, nên $T = S$ theo Định lý 2 Bài 6.1. *Toàn ánh:* với mọi ma trận $A \in M_{m \times n}$, đặt $w_j$ là vector trong $W$ có toạ độ $[w_j]_C$ bằng cột $j$ của $A$. Theo Định lý 2 Bài 6.1 tồn tại ánh xạ tuyến tính $T$ với $T(b_j) = w_j$, khi đó $[T]_{C \leftarrow B} = A$.
+*Đơn ánh:* nếu $[T]_{C \leftarrow B} = [S]_{C \leftarrow B}$ thì $[T(b_j)]_C = [S(b_j)]_C$ với mọi $j$, suy ra $T(b_j) = S(b_j)$, nên $T = S$ theo Định lý 2 Bài 06-01. *Toàn ánh:* với mọi ma trận $A \in M_{m \times n}$, đặt $w_j$ là vector trong $W$ có tọa độ $[w_j]_C$ bằng cột $j$ của $A$. Theo Định lý 2 Bài 06-01 tồn tại ánh xạ tuyến tính $T$ với $T(b_j) = w_j$, khi đó $[T]_{C \leftarrow B} = A$.
 
 </details>
 
 **Bậc 5 — Thử thách & Mở rộng**
 
-6. Cho $T : P_2 \to P_2$ định nghĩa bởi $T(p)(x) = p(x + 1)$. Tìm ma trận $[T]_B$ theo cơ sở chuẩn $B = \{1, x, x^2\}$, từ đó dự đoán công thức của $T^k(p)(x) = p(x + k)$ dưới dạng luỹ thừa ma trận $[T]_B^k$ và kiểm chứng với $k = 2$.
+6. Cho $T : P_2 \to P_2$ định nghĩa bởi $T(p)(x) = p(x + 1)$. Tìm ma trận $[T]_B$ theo cơ sở chuẩn $B = \{1, x, x^2\}$, từ đó dự đoán công thức của $T^k(p)(x) = p(x + k)$ dưới dạng lũy thừa ma trận $[T]_B^k$ và kiểm chứng với $k = 2$.
 
 **Luyện tập thêm.**
 
@@ -228,7 +228,7 @@ $A = \begin{bmatrix} 2 & -1 & 4 \\ 0 & 1 & -3 \\ 5 & 0 & 0 \end{bmatrix}$. Nhân
 <details markdown="1">
 <summary>Đáp án</summary>
 
-$D(1) = 0$, $D(x) = 1$, $D(x^2) = 2x$. Xếp toạ độ các ảnh thành cột theo cơ sở $B$: $[D]_B = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{bmatrix}$.
+$D(1) = 0$, $D(x) = 1$, $D(x^2) = 2x$. Xếp tọa độ các ảnh thành cột theo cơ sở $B$: $[D]_B = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{bmatrix}$.
 
 </details>
 

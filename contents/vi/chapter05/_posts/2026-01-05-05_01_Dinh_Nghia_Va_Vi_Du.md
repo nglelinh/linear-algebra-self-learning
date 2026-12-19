@@ -44,7 +44,7 @@ Nhìn sâu hơn, mọi lập luận ở các chương trước về tổ hợp t
 
 ### Minh hoạ tương tác
 
-{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=add" title="Minh hoạ: hai phép toán của không gian vectơ ℝ²" description="Phép cộng và phép nhân với số luôn cho kết quả nằm lại trong ℝ²; thử các thẻ u + v và k·u." height="620px" %}
+{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=add" title="Minh hoạ: hai phép toán của không gian vector ℝ²" description="Phép cộng và phép nhân với số luôn cho kết quả nằm lại trong ℝ²; thử các thẻ u + v và k·u." height="620px" %}
 
 ### Video ngắn: Không gian vector — Vượt khỏi mũi tên
 
@@ -99,8 +99,8 @@ Các hệ quả này trông hiển nhiên với $\mathbb{R}^n$, nhưng với nh�
 <div class="textbook-example" markdown="1">
 **Ví dụ 1 (Bốn không gian quen thuộc).**
 
-- $\mathbb{R}^n$ với phép cộng và nhân số theo từng thành phần. Tám tiên đề suy ra trực tiếp từ tính chất của số thực (Bài 1.1).
-- $M_{m \times n}$, tập các ma trận cỡ $m \times n$, với phép cộng ma trận và nhân số (Bài 3.1). Vector $0$ là ma trận không $O_{m \times n}$.
+- $\mathbb{R}^n$ với phép cộng và nhân số theo từng thành phần. Tám tiên đề suy ra trực tiếp từ tính chất của số thực (Bài 01-01).
+- $M_{m \times n}$, tập các ma trận cỡ $m \times n$, với phép cộng ma trận và nhân số (Bài 03-01). Vector $0$ là ma trận không $O_{m \times n}$.
 - $P_n$, tập các đa thức bậc không quá $n$ (kèm đa thức $0$). Tổng hai đa thức bậc $\le n$ vẫn có bậc $\le n$, và nhân số không làm tăng bậc, nên hai phép toán đóng.
 - $F(\mathbb{R})$, tập mọi hàm $f : \mathbb{R} \to \mathbb{R}$, với $(f + g)(x) = f(x) + g(x)$ và $(cf)(x) = c f(x)$. Vector $0$ là hàm hằng $0$. Mỗi tiên đề kiểm tra tại từng điểm $x$, nên quy về số thực.
 </div>

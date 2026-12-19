@@ -26,18 +26,18 @@ Xét ma trận thực $A = \begin{bmatrix} 1 & -1 \\ 1 & 1 \end{bmatrix}$ biến
 
 **Câu hỏi:** Khi đa thức đặc trưng không có nghiệm thực, liệu ma trận có "mất hẳn" trị riêng không, hay các nghiệm phức $\lambda = 1 \pm i$ đang ẩn chứa một ý nghĩa hình học cụ thể nào đó?
 
-Trong $\mathbb{C}$, $\lambda = 1 \pm i = \sqrt{2}\, e^{\pm i\pi/4}$: môđun $\sqrt{2}$ đúng là hệ số co giãn, còn argument $\pi/4$ đúng là góc quay $45^\circ$. Trị riêng phức không phải là "nghiệm vô nghĩa" — chúng chính là cách đại số tuyến tính mã hoá phép quay kèm co giãn.
+Trong $\mathbb{C}$, $\lambda = 1 \pm i = \sqrt{2}\, e^{\pm i\pi/4}$: môđun $\sqrt{2}$ đúng là hệ số co giãn, còn argument $\pi/4$ đúng là góc quay $45^\circ$. Trị riêng phức không phải là "nghiệm vô nghĩa" — chúng chính là cách đại số tuyến tính mã hóa phép quay kèm co giãn.
 
 ## 2. Trực giác và Khám phá
 
 ### Từ phép quay đến cặp trị riêng liên hợp và hành vi xoắn ốc
 
-Mối liên hệ với Bài 00-02 rất trực tiếp: ma trận $C = \begin{bmatrix} a & -b \\ b & a \end{bmatrix}$ chính là phép nhân với số phức $a + bi$ trên mặt phẳng. Với bất kỳ ma trận thực $2 \times 2$ nào có cặp trị riêng phức $a \pm bi$, khi đổi sang hệ toạ độ của $\operatorname{Re} v$ và $\operatorname{Im} v$, tác động của $A$ trở thành phép quay thuần tuý kèm co giãn theo hệ số $r = \lvert\lambda\rvert = \sqrt{a^2 + b^2}$.
+Mối liên hệ với Bài 00-02 rất trực tiếp: ma trận $C = \begin{bmatrix} a & -b \\ b & a \end{bmatrix}$ chính là phép nhân với số phức $a + bi$ trên mặt phẳng. Với bất kỳ ma trận thực $2 \times 2$ nào có cặp trị riêng phức $a \pm bi$, khi đổi sang hệ tọa độ của $\operatorname{Re} v$ và $\operatorname{Im} v$, tác động của $A$ trở thành phép quay thuần tuý kèm co giãn theo hệ số $r = \lvert\lambda\rvert = \sqrt{a^2 + b^2}$.
 
 Nhờ đó, ta đọc được ngay hành vi dài hạn của dãy $x_{k+1} = Ax_k$:
 
 - $r < 1$: các điểm xoắn ốc đi vào gốc;
-- $r = 1$: các điểm chạy quanh một đường elip (quay thuần tuý trong hệ toạ độ $P$);
+- $r = 1$: các điểm chạy quanh một đường elip (quay thuần tuý trong hệ tọa độ $P$);
 - $r > 1$: các điểm xoắn ốc đi ra xa gốc.
 
 Trị riêng phức cho biết hệ *dao động*; môđun của chúng cho biết dao động tắt dần hay tăng dần.
@@ -103,12 +103,12 @@ $$
 P = \begin{bmatrix} -1 & -1 \\ 1 & 0 \end{bmatrix}, \qquad C = \begin{bmatrix} 2 & -1 \\ 1 & 2 \end{bmatrix} = \sqrt{5}\begin{bmatrix} \cos\varphi & -\sin\varphi \\ \sin\varphi & \cos\varphi \end{bmatrix},\ \varphi = \arctan\tfrac{1}{2} \approx 26{,}6^\circ.
 $$
 
-Trong hệ toạ độ cho bởi các cột của $P$, $A$ là phép quay $26{,}6^\circ$ kèm co giãn $\sqrt{5}$ lần. Trong toạ độ chuẩn, các điểm $A^k x$ chạy trên một đường xoắn ốc dạng elip đi ra xa gốc.
+Trong hệ tọa độ cho bởi các cột của $P$, $A$ là phép quay $26{,}6^\circ$ kèm co giãn $\sqrt{5}$ lần. Trong tọa độ chuẩn, các điểm $A^k x$ chạy trên một đường xoắn ốc dạng elip đi ra xa gốc.
 </div>
 
 ## 5. Ứng dụng
 
-**Chu kỳ thú mồi – kẻ săn mồi.** Mô hình tuyến tính hoá quanh điểm cân bằng của số lượng thỏ và cáo thường có ma trận với trị riêng phức. Số lượng hai loài khi đó dao động lệch pha: thỏ nhiều thì cáo tăng, cáo nhiều thì thỏ giảm. Góc $\varphi$ cho biết mỗi năm hệ đi được bao nhiêu phần của một chu kỳ (chu kỳ khoảng $2\pi/\varphi$ năm), và $r$ cho biết dao động tắt dần về cân bằng hay ngày càng mạnh. Các chu kỳ khoảng 10 năm của linh miêu và thỏ rừng ở Canada là ví dụ nổi tiếng.
+**Chu kỳ thú mồi – kẻ săn mồi.** Mô hình tuyến tính hóa quanh điểm cân bằng của số lượng thỏ và cáo thường có ma trận với trị riêng phức. Số lượng hai loài khi đó dao động lệch pha: thỏ nhiều thì cáo tăng, cáo nhiều thì thỏ giảm. Góc $\varphi$ cho biết mỗi năm hệ đi được bao nhiêu phần của một chu kỳ (chu kỳ khoảng $2\pi/\varphi$ năm), và $r$ cho biết dao động tắt dần về cân bằng hay ngày càng mạnh. Các chu kỳ khoảng 10 năm của linh miêu và thỏ rừng ở Canada là ví dụ nổi tiếng.
 
 ## 6. Bài tập và mở rộng
 
@@ -127,14 +127,14 @@ Trong hệ toạ độ cho bởi các cột của $P$, $A$ là phép quay $26{,}
 
 ### Bậc 2: Hiểu khái niệm
 
-3. Nếu $A$ là ma trận $2 \times 2$ thực có trị riêng phức $a \pm bi$ ($b \ne 0$), liệu $A$ có chéo hoá được trên $\mathbb{R}$ không? Còn trên $\mathbb{C}$ thì sao?
+3. Nếu $A$ là ma trận $2 \times 2$ thực có trị riêng phức $a \pm bi$ ($b \ne 0$), liệu $A$ có chéo hóa được trên $\mathbb{R}$ không? Còn trên $\mathbb{C}$ thì sao?
 4. Cho một ma trận thực $2 \times 2$ có $\det A = 1$ và $\lvert\operatorname{tr} A\rvert < 2$. Hãy giải thích tại sao các điểm $A^k x_0$ luôn nằm trên một elip đóng (không xoắn vào gốc cũng không xoắn ra vô cực).
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 2)</summary>
 
 3. Trên $\mathbb{R}$: **không**, vì $p_A(\lambda)$ không có nghiệm thực. Trên $\mathbb{C}$: **có**, vì $A$ có hai trị riêng phức phân biệt $a + bi \ne a - bi$, nên có hai vector riêng độc lập trong $\mathbb{C}^2$.
-4. Vì $(\operatorname{tr} A)^2 < 4 = 4\det A$, $A$ có cặp trị riêng phức liên hợp $\lambda, \bar{\lambda}$. Tích của chúng là $\lvert\lambda\rvert^2 = \lambda\bar{\lambda} = \det A = 1$, nên $r = \lvert\lambda\rvert = 1$. Do đó trong hệ toạ độ $P$, $A$ là phép quay thuần tuý bảo toàn khoảng cách, và trong toạ độ chuẩn quỹ đạo nằm trên một đường elip.
+4. Vì $(\operatorname{tr} A)^2 < 4 = 4\det A$, $A$ có cặp trị riêng phức liên hợp $\lambda, \bar{\lambda}$. Tích của chúng là $\lvert\lambda\rvert^2 = \lambda\bar{\lambda} = \det A = 1$, nên $r = \lvert\lambda\rvert = 1$. Do đó trong hệ tọa độ $P$, $A$ là phép quay thuần tuý bảo toàn khoảng cách, và trong tọa độ chuẩn quỹ đạo nằm trên một đường elip.
 
 </details>
 
@@ -153,12 +153,12 @@ Trong hệ toạ độ cho bởi các cột của $P$, $A$ là phép quay $26{,}
 
 ### Bậc 4: So sánh và Tư duy phản biện
 
-7. Bạn Bình tính trị riêng của $A = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ được $\pm i$ và kết luận: *"Vì $\lambda = \pm i$ đều là nghiệm đơn, nên ma trận $A$ có thể viết được thành $A = PDP^{-1}$ với $D = \operatorname{diag}(i, -i)$, nghĩa là $A$ chéo hoá được theo nghĩa thực."* Nhận xét của Bình đúng chỗ nào và sai chỗ nào?
+7. Bạn Bình tính trị riêng của $A = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ được $\pm i$ và kết luận: *"Vì $\lambda = \pm i$ đều là nghiệm đơn, nên ma trận $A$ có thể viết được thành $A = PDP^{-1}$ với $D = \operatorname{diag}(i, -i)$, nghĩa là $A$ chéo hóa được theo nghĩa thực."* Nhận xét của Bình đúng chỗ nào và sai chỗ nào?
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 4)</summary>
 
-Bình **đúng** ở chỗ $A$ chéo hoá được trên $\mathbb{C}$ với $D = \operatorname{diag}(i, -i)$. Nhưng Bình **sai** khi kết luận đó là chéo hoá *thực*: ma trận $P$ và $D$ buộc phải chứa số phức, không tồn tại ma trận thực $P$ và ma trận chéo thực $D$ nào thoả $A = PDP^{-1}$ (vì $A$ không có hướng riêng thực nào). Dạng thực gần nhất với chéo hoá của $A$ chính là $A = PCP^{-1}$ với khối quay $C$.
+Bình **đúng** ở chỗ $A$ chéo hóa được trên $\mathbb{C}$ với $D = \operatorname{diag}(i, -i)$. Nhưng Bình **sai** khi kết luận đó là chéo hóa *thực*: ma trận $P$ và $D$ buộc phải chứa số phức, không tồn tại ma trận thực $P$ và ma trận chéo thực $D$ nào thoả $A = PDP^{-1}$ (vì $A$ không có hướng riêng thực nào). Dạng thực gần nhất với chéo hóa của $A$ chính là $A = PCP^{-1}$ với khối quay $C$.
 
 </details>
 
@@ -182,7 +182,7 @@ $p(\lambda) = \lambda^2 + 1$, $\lambda = \pm i$. Với $\lambda = i$: $(A - iI)v
 <details>
 <summary>Đáp án</summary>
 
-$\operatorname{tr} A = 2$, $\det A = -3 + 5 = 2$, $\lambda^2 - 2\lambda + 2 = 0$, $\lambda = 1 \pm i$. Hệ số co giãn $r = \sqrt{2}$, góc $\varphi = 45^\circ$ (trong hệ toạ độ $P$ thích hợp).
+$\operatorname{tr} A = 2$, $\det A = -3 + 5 = 2$, $\lambda^2 - 2\lambda + 2 = 0$, $\lambda = 1 \pm i$. Hệ số co giãn $r = \sqrt{2}$, góc $\varphi = 45^\circ$ (trong hệ tọa độ $P$ thích hợp).
 
 </details>
 
@@ -230,7 +230,7 @@ $\operatorname{tr} A = 4$, $\det A = 5$, nên $\lambda^2 - 4\lambda + 5 = 0 \imp
 <details markdown="1">
 <summary>Đáp án</summary>
 
-$A = \frac{1}{\sqrt{2}} R_{45^\circ}$, có trị riêng $\lambda = 0{,}5 \pm 0{,}5i$, môđun $\lvert\lambda\rvert = \frac{1}{\sqrt{2}} < 1$ và góc $\varphi = 45^\circ$. Ở mỗi bước, $x_k$ quay $45^\circ$ ngược chiều kim đồng hồ và co ngắn còn $1/\sqrt{2}$ lần, nên quỹ đạo xoắn ốc hội tụ về gốc toạ độ $(0, 0)$.
+$A = \frac{1}{\sqrt{2}} R_{45^\circ}$, có trị riêng $\lambda = 0{,}5 \pm 0{,}5i$, môđun $\lvert\lambda\rvert = \frac{1}{\sqrt{2}} < 1$ và góc $\varphi = 45^\circ$. Ở mỗi bước, $x_k$ quay $45^\circ$ ngược chiều kim đồng hồ và co ngắn còn $1/\sqrt{2}$ lần, nên quỹ đạo xoắn ốc hội tụ về gốc tọa độ $(0, 0)$.
 
 </details>
 

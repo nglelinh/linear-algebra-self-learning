@@ -81,7 +81,7 @@ $$
 rút gọn còn $a_{11}b_{11} + a_{12}b_{21}$. Hai phần tử còn lại làm tương tự. Trong mọi bước ta không đổi chỗ hai thừa số của một tích, nên lập luận vẫn đúng khi các phần tử là ma trận.
 </div>
 
-Với $n = 2^k$, chia $A, B$ thành bốn khối $n/2 \times n/2$ (Bài 3.5) và áp dụng Định lý 1: cần 7 tích khối cỡ $n/2$ và 18 phép cộng/trừ khối. Mỗi tích khối lại được tính bằng chính cách này.
+Với $n = 2^k$, chia $A, B$ thành bốn khối $n/2 \times n/2$ (Bài 03-05) và áp dụng Định lý 1: cần 7 tích khối cỡ $n/2$ và 18 phép cộng/trừ khối. Mỗi tích khối lại được tính bằng chính cách này.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 2 (Độ phức tạp của Strassen).** Thuật toán Strassen đệ quy tới cỡ $1 \times 1$ dùng đúng $7^k = n^{\log_2 7}$ phép nhân số để nhân hai ma trận $n \times n$ với $n = 2^k$. Tổng số phép tính (kể cả phép cộng) là $O(n^{\log_2 7})$, với $\log_2 7 \approx 2.807$.
@@ -108,7 +108,7 @@ $$
 M_1 = 5 \cdot 13 = 65,\ M_2 = 7 \cdot 5 = 35,\ M_3 = 1 \cdot (-2) = -2,\ M_4 = 4 \cdot 2 = 8,\ M_5 = 3 \cdot 8 = 24,\ M_6 = 2 \cdot 11 = 22,\ M_7 = (-2) \cdot 15 = -30.
 $$
 
-Khi đó $c_{11} = 65 + 8 - 24 - 30 = 19$, $c_{12} = -2 + 24 = 22$, $c_{21} = 35 + 8 = 43$, $c_{22} = 65 - 35 - 2 + 22 = 50$. Khớp với $AB$ ở Bài 3.2.
+Khi đó $c_{11} = 65 + 8 - 24 - 30 = 19$, $c_{12} = -2 + 24 = 22$, $c_{21} = 35 + 8 = 43$, $c_{22} = 65 - 35 - 2 + 22 = 50$. Khớp với $AB$ ở Bài 03-02.
 </div>
 
 <div class="textbook-example" markdown="1">

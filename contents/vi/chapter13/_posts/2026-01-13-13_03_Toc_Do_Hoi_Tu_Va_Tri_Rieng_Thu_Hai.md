@@ -15,7 +15,7 @@ excerpt: "Sai số xₖ − π giảm như |λ₂|ᵏ, với λ₂ là trị ri�
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
 - viết $x_k - \pi$ theo các vector riêng của $P$ và chứng minh sai số giảm như $\lvert\lambda_2\rvert^k$;
-- tính $P^k$ bằng chéo hoá và ước lượng số bước cần để sai số nhỏ hơn một ngưỡng;
+- tính $P^k$ bằng chéo hóa và ước lượng số bước cần để sai số nhỏ hơn một ngưỡng;
 - giải thích khoảng phổ $1 - \lvert\lambda_2\rvert$, thời gian trộn, và cách dùng chuỗi lười để khử chu kỳ.
 
 </div>
@@ -38,7 +38,7 @@ Khi khai triển $x_0$ theo các vector riêng của $P$, thành phần ứng v�
 
 ## 3. Định nghĩa chính thức và Kết quả chính
 
-Giả sử $P$ chéo hoá được với trị riêng $\lambda_1 = 1 > \lvert\lambda_2\rvert \ge \lvert\lambda_3\rvert \ge \dots$ và vector riêng $v_1 = \pi, v_2, \dots, v_n$. Viết $x_0 = c_1\pi + c_2v_2 + \dots + c_nv_n$. Khi đó (Bài 09-06):
+Giả sử $P$ chéo hóa được với trị riêng $\lambda_1 = 1 > \lvert\lambda_2\rvert \ge \lvert\lambda_3\rvert \ge \dots$ và vector riêng $v_1 = \pi, v_2, \dots, v_n$. Viết $x_0 = c_1\pi + c_2v_2 + \dots + c_nv_n$. Khi đó (Bài 09-06):
 
 $$
 x_k = P^kx_0 = c_1\pi + c_2\lambda_2^kv_2 + \dots + c_n\lambda_n^kv_n.
@@ -47,7 +47,7 @@ $$
 Với $i \ge 2$: $\mathbf{1}^Tv_i = \mathbf{1}^TPv_i = \lambda_i\mathbf{1}^Tv_i$ (vì $\mathbf{1}^TP = \mathbf{1}^T$), nên $\mathbf{1}^Tv_i = 0$ khi $\lambda_i \neq 1$: các vector riêng khác có tổng thành phần bằng $0$. Lấy tổng các thành phần của $x_0$ được $c_1 = 1$.
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1 (Tốc độ hội tụ và Khoảng phổ).** Với $P$ chính quy và chéo hoá được, tồn tại hằng số $C$ (phụ thuộc $x_0$) sao cho
+**Định lý 1 (Tốc độ hội tụ và Khoảng phổ).** Với $P$ chính quy và chéo hóa được, tồn tại hằng số $C$ (phụ thuộc $x_0$) sao cho
 
 $$
 \lVert x_k - \pi \rVert \le C\,\lvert\lambda_2\rvert^k \quad\text{với mọi } k.
@@ -60,7 +60,7 @@ Số $1 - \lvert\lambda_2\rvert$ gọi là **khoảng phổ** (spectral gap). Kh
 **Chứng minh.** $x_k - \pi = \sum_{i \ge 2}c_i\lambda_i^kv_i$, nên $\lVert x_k - \pi \rVert \le \sum_{i \ge 2}\lvert c_i\rvert\lvert\lambda_i\rvert^k\lVert v_i \rVert \le \Big(\sum_{i \ge 2}\lvert c_i\rvert\lVert v_i \rVert\Big)\lvert\lambda_2\rvert^k$.
 </div>
 
-Nếu $P$ không chéo hoá được, kết luận vẫn đúng với thêm một nhân tử đa thức theo $k$ (dạng Jordan, Bài 09-08), không làm thay đổi tốc độ mũ.
+Nếu $P$ không chéo hóa được, kết luận vẫn đúng với thêm một nhân tử đa thức theo $k$ (dạng Jordan, Bài 09-08), không làm thay đổi tốc độ mũ.
 
 **Thời gian trộn (mixing time) và Chuỗi lười:**
 - Số bước để sai số giảm $e$ lần xấp xỉ $1/\ln(1/\lvert\lambda_2\rvert) \approx 1/(1 - \lvert\lambda_2\rvert)$ khi $\lvert\lambda_2\rvert$ gần $1$.
@@ -111,7 +111,7 @@ Xào một bộ bài $52$ lá là một chuỗi Markov trên $52!$ hoán vị, v
 
 **Tầng 2 – Hiểu bản chất (Conceptual).**
 
-3. Chéo hoá $P = \begin{bmatrix} 0{,}5 & 0{,}25 \\ 0{,}5 & 0{,}75 \end{bmatrix}$ để viết $P^k$ dưới dạng $\pi \mathbf{1}^T + \lambda_2^k E_2$.
+3. Chéo hóa $P = \begin{bmatrix} 0{,}5 & 0{,}25 \\ 0{,}5 & 0{,}75 \end{bmatrix}$ để viết $P^k$ dưới dạng $\pi \mathbf{1}^T + \lambda_2^k E_2$.
 4. Tìm trị riêng của bước ngẫu nhiên lười $\tfrac12(I + P)$ trên đường $1 - 2 - 3$ và tốc độ hội tụ của nó.
 {: start="3"}
 
@@ -127,7 +127,7 @@ Xào một bộ bài $52$ lá là một chuỗi Markov trên $52!$ hoán vị, v
 **Tầng 3 – Phân tích & Chứng minh (Analytical).**
 
 5. Chứng minh với chuỗi hai trạng thái $P = \begin{bmatrix} 1 - a & b \\ a & 1 - b \end{bmatrix}$, $\lambda_2 = 1 - a - b$. Khi nào chuỗi hội tụ nhanh nhất?
-6. Cho ma trận ngẫu nhiên theo cột $P$ cỡ $3 \times 3$ chéo hoá được với các trị riêng $1, \lambda_2, \lambda_3$ thoả $\lvert\lambda_2\rvert, \lvert\lambda_3\rvert < 1$. Chứng minh $\lim_{k \to \infty} P^k = \pi \mathbf{1}^T$, trong đó $\pi$ là phân phối dừng duy nhất ($P\pi = \pi$, $\mathbf{1}^T\pi = 1$).
+6. Cho ma trận ngẫu nhiên theo cột $P$ cỡ $3 \times 3$ chéo hóa được với các trị riêng $1, \lambda_2, \lambda_3$ thoả $\lvert\lambda_2\rvert, \lvert\lambda_3\rvert < 1$. Chứng minh $\lim_{k \to \infty} P^k = \pi \mathbf{1}^T$, trong đó $\pi$ là phân phối dừng duy nhất ($P\pi = \pi$, $\mathbf{1}^T\pi = 1$).
 {: start="5"}
 
 <details markdown="1">
@@ -181,6 +181,6 @@ Xào một bộ bài $52$ lá là một chuỗi Markov trên $52!$ hoán vị, v
 <div class="content-box summary-box textbook-block" markdown="1">
 - $x_k - \pi = \sum_{i \ge 2}c_i\lambda_i^kv_i$; sai số giảm như $\lvert\lambda_2\rvert^k$.
 - Khoảng phổ $1 - \lvert\lambda_2\rvert$; thời gian trộn cỡ $1/(1 - \lvert\lambda_2\rvert)$.
-- $P^k = \pi\mathbf{1}^T + \sum_{i \ge 2}\lambda_i^k(\dots)$; tính bằng chéo hoá.
+- $P^k = \pi\mathbf{1}^T + \sum_{i \ge 2}\lambda_i^k(\dots)$; tính bằng chéo hóa.
 - Trị riêng môđun $1$ khác $1$ ngăn hội tụ; chuỗi lười $\tfrac12(I + P)$ khắc phục.
 </div>

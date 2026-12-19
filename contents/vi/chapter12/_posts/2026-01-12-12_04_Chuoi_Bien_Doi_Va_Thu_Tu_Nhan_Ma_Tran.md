@@ -14,7 +14,7 @@ excerpt: "Ghép ma trận mô hình, nhìn và chiếu thành P·V·M theo đún
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- sắp đúng thứ tự $M = TRS$ cho ma trận mô hình và chuỗi $PVM$ từ toạ độ vật tới màn hình;
+- sắp đúng thứ tự $M = TRS$ cho ma trận mô hình và chuỗi $PVM$ từ tọa độ vật tới màn hình;
 - dựng ma trận nhìn $V$ là nghịch đảo của tư thế camera, dùng $(AB)^{-1} = B^{-1}A^{-1}$;
 - chuyển giữa quy ước vector cột và vector hàng, và biến đổi pháp tuyến bằng $(M^{-1})^T$.
 
@@ -30,7 +30,7 @@ Một lập trình viên muốn phóng to một chiếc ghế gấp đôi, xoay 
 
 Với quy ước **vector cột** ($p' = Mp$), vector đứng ở ngoài cùng bên phải nên ma trận nằm sát nó nhất sẽ tác động đầu tiên. Để đặt một vật vào thế giới, ta luôn **co giãn** ($S$) quanh tâm của chính vật đó trước, rồi **quay** ($R$) nó tại chỗ, và cuối cùng mới **dời** ($T$) tới vị trí mong muốn trong phòng — tức $M = T R S$. Nếu dời trước rồi mới phóng to, khoảng cách tới gốc cũng bị nhân đôi theo!
 
-Tương tự, khi đặt camera vào cảnh tại tư thế $C = T(c) R_c$, ta không thể để camera di chuyển mà muốn "kéo cả thế giới" về sao cho camera nằm tại gốc toạ độ và nhìn đúng trục quy ước. Phép kéo đó chính là phép **hoàn tác** $V = C^{-1}$. Còn đối với vector pháp tuyến của bề mặt (dùng để tính ánh sáng), nếu vật bị kéo dãn theo một trục, pháp tuyến không thể kéo dãn cùng chiều với tiếp tuyến mà phải biến đổi ngược lại để giữ nguyên góc vuông.
+Tương tự, khi đặt camera vào cảnh tại tư thế $C = T(c) R_c$, ta không thể để camera di chuyển mà muốn "kéo cả thế giới" về sao cho camera nằm tại gốc tọa độ và nhìn đúng trục quy ước. Phép kéo đó chính là phép **hoàn tác** $V = C^{-1}$. Còn đối với vector pháp tuyến của bề mặt (dùng để tính ánh sáng), nếu vật bị kéo dãn theo một trục, pháp tuyến không thể kéo dãn cùng chiều với tiếp tuyến mà phải biến đổi ngược lại để giữ nguyên góc vuông.
 
 {% include interactive-frame.html path="interactives/chapter12/dong_nhat_2d.html?mode=order" title="Minh hoạ: T·R khác R·T" description="Cùng một phép quay và tịnh tiến, đổi thứ tự nhân cho ra hai kết quả khác nhau." height="640px" %}
 
@@ -54,9 +54,9 @@ p_{\text{màn hình}} \sim P\,V\,M\,p_{\text{vật}},
 $$
 
 trong đó:
-- $M$ (model): toạ độ vật $\to$ toạ độ thế giới;
-- $V$ (view): toạ độ thế giới $\to$ toạ độ camera;
-- $P$ (projection): toạ độ camera $\to$ toạ độ ảnh, kèm phép chia phối cảnh (Bài 12-03).
+- $M$ (model): tọa độ vật $\to$ tọa độ thế giới;
+- $V$ (view): tọa độ thế giới $\to$ tọa độ camera;
+- $P$ (projection): tọa độ camera $\to$ tọa độ ảnh, kèm phép chia phối cảnh (Bài 12-03).
 </div>
 
 <div class="textbook-definition" markdown="1">
@@ -108,7 +108,7 @@ với khối $3 \times 3$ trên trái là $RS$ và cột cuối là vị trí c�
 
 <div class="textbook-example" markdown="1">
 **Ví dụ 2 (Ma trận nhìn và pháp tuyến).**
-- **Ma trận nhìn:** Camera ở $c = (0, 0, -5)$, không quay ($R_c = I$), nhìn theo chiều dương trục $z$. Khi đó $V = T(0, 0, 5)$. Điểm thế giới $(3, 2, 0)$ của Ví dụ 1 có toạ độ camera $(3, 2, 5)$, và với tiêu cự $f = 1$ chiếu thành $(0{,}6;\ 0{,}4)$ trên màn hình.
+- **Ma trận nhìn:** Camera ở $c = (0, 0, -5)$, không quay ($R_c = I$), nhìn theo chiều dương trục $z$. Khi đó $V = T(0, 0, 5)$. Điểm thế giới $(3, 2, 0)$ của Ví dụ 1 có tọa độ camera $(3, 2, 5)$, và với tiêu cự $f = 1$ chiếu thành $(0{,}6;\ 0{,}4)$ trên màn hình.
 - **Biến đổi pháp tuyến:** Với $A = \operatorname{diag}(2, 1, 1)$, mặt phẳng $x + y = 0$ có pháp tuyến $n = (1, 1, 0)^T$ và tiếp tuyến $t = (1, -1, 0)^T$. Sau biến đổi, $t' = (2, -1, 0)^T$. Nếu biến đổi pháp tuyến "như điểm", $An = (2, 1, 0)^T$ cho $(2, 1, 0) \cdot (2, -1, 0) = 3 \neq 0$ (sai). Còn $(A^{-1})^Tn = (\tfrac12, 1, 0)^T$ cho tích vô hướng $1 - 1 = 0$ (đúng). Với phép quay thuần túy, $(R^{-1})^T = R$ nên không có sự khác biệt.
 </div>
 
@@ -119,12 +119,12 @@ với khối $3 \times 3$ trên trái là $RS$ và cột cuối là vị trí c�
 - `gl_Position = P * V * M * vec4(pos, 1.0);`
 - `normal = normalMatrix * n;` với `normalMatrix` chính là $((VM)_{3 \times 3}^{-1})^T$.
 
-Toàn bộ Chương 12 từ toạ độ thuần nhất, phép quay 3D, phép chiếu phối cảnh cho tới thứ tự nhân ma trận đều hội tụ vào hai dòng lệnh đó.
+Toàn bộ Chương 12 từ tọa độ thuần nhất, phép quay 3D, phép chiếu phối cảnh cho tới thứ tự nhân ma trận đều hội tụ vào hai dòng lệnh đó.
 
 ## 6. Bài tập và mở rộng
 
 ### Bậc 1: Tính toán cơ bản
-**Bài 1.1.** Cho điểm vật $p = (2, 0, 1)^T$, phép co giãn $S = \operatorname{diag}(2, 2, 2, 1)$ và phép tịnh tiến $T(1, -3, 0)$. Tính $TSp$ và $STp$.
+**Bài 01-01.** Cho điểm vật $p = (2, 0, 1)^T$, phép co giãn $S = \operatorname{diag}(2, 2, 2, 1)$ và phép tịnh tiến $T(1, -3, 0)$. Tính $TSp$ và $STp$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -135,7 +135,7 @@ Toàn bộ Chương 12 từ toạ độ thuần nhất, phép quay 3D, phép chi
 </details>
 
 ### Bậc 2: Hiểu khái niệm
-**Bài 2.1.** Vì sao ma trận $4 \times 4$ dùng để biến đổi pháp tuyến thường chỉ lấy khối $3 \times 3$ trên trái $((VM)_{3 \times 3}^{-1})^T$ nhân với vector hướng $n$ (có $w = 0$)?
+**Bài 02-01.** Vì sao ma trận $4 \times 4$ dùng để biến đổi pháp tuyến thường chỉ lấy khối $3 \times 3$ trên trái $((VM)_{3 \times 3}^{-1})^T$ nhân với vector hướng $n$ (có $w = 0$)?
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -145,7 +145,7 @@ Pháp tuyến là một vector hướng ($w = 0$), chỉ quan tâm đến hướ
 </details>
 
 ### Bậc 3: Phân tích và Chứng minh
-**Bài 3.1.** Chứng minh rằng nếu $M = RS$ với $R \in SO(3)$ và $S = \operatorname{diag}(s_x, s_y, s_z)$ ($s_x, s_y, s_z > 0$), thì ma trận biến đổi pháp tuyến bằng $(M^{-1})^T = R S^{-1}$.
+**Bài 03-01.** Chứng minh rằng nếu $M = RS$ với $R \in SO(3)$ và $S = \operatorname{diag}(s_x, s_y, s_z)$ ($s_x, s_y, s_z > 0$), thì ma trận biến đổi pháp tuyến bằng $(M^{-1})^T = R S^{-1}$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -157,23 +157,23 @@ vì $S^{-1}$ là ma trận đường chéo nên đối xứng. Điều này cho 
 </details>
 
 ### Bậc 4: So sánh và Tư duy phản biện
-**Bài 4.1.** So sánh hai trường hợp co giãn: (a) co giãn đều $S = cI_3$ ($c > 0$) và (b) co giãn không đều $S = \operatorname{diag}(1, 2, 1)$. Trong trường hợp nào ta có thể dùng trực tiếp $M_{3\times 3}$ cho pháp tuyến (sau khi chuẩn hoá độ dài) mà không làm sai hướng?
+**Bài 04-01.** So sánh hai trường hợp co giãn: (a) co giãn đều $S = cI_3$ ($c > 0$) và (b) co giãn không đều $S = \operatorname{diag}(1, 2, 1)$. Trong trường hợp nào ta có thể dùng trực tiếp $M_{3\times 3}$ cho pháp tuyến (sau khi chuẩn hóa độ dài) mà không làm sai hướng?
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Với co giãn đều $A = c R$, $(A^{-1})^T = \frac{1}{c} R = \frac{1}{c^2} A$, chỉ khác một hằng số dương nên sau khi chuẩn hoá độ dài sẽ cho **cùng một hướng**. Với co giãn không đều, phương của $An$ khác phương của $(A^{-1})^T n$, nên bắt buộc phải dùng $(A^{-1})^T$.
+Với co giãn đều $A = c R$, $(A^{-1})^T = \frac{1}{c} R = \frac{1}{c^2} A$, chỉ khác một hằng số dương nên sau khi chuẩn hóa độ dài sẽ cho **cùng một hướng**. Với co giãn không đều, phương của $An$ khác phương của $(A^{-1})^T n$, nên bắt buộc phải dùng $(A^{-1})^T$.
 
 </details>
 
 ### Bậc 5: Khám phá mở rộng
-**Bài 5.1.** Một robot có cánh tay gồm hai khớp nối liên tiếp: vai xoay góc $\theta_1$ và dời dọc cánh tay dài $L_1$, khuỷu tay xoay góc $\theta_2$ và dời dọc cẳng tay dài $L_2$. Hãy viết biểu thức tích các ma trận thuần nhất $3 \times 3$ cho vị trí đầu bàn tay robot trong hệ toạ độ thân robot (bài toán động học thuận).
+**Bài 05-01.** Một robot có cánh tay gồm hai khớp nối liên tiếp: vai xoay góc $\theta_1$ và dời dọc cánh tay dài $L_1$, khuỷu tay xoay góc $\theta_2$ và dời dọc cẳng tay dài $L_2$. Hãy viết biểu thức tích các ma trận thuần nhất $3 \times 3$ cho vị trí đầu bàn tay robot trong hệ tọa độ thân robot (bài toán động học thuận).
 
 ---
 
 **Luyện tập thêm.** Các bài tập dưới đây giúp củng cố thứ tự nhân $PVM$, ma trận nhìn, quy ước vector hàng/cột và biến đổi pháp tuyến.
 
-**Bài tập 1.** Viết ma trận $3 \times 3$ (2D, toạ độ thuần nhất) của chuỗi: co giãn hệ số $3$, quay $90^\circ$, dời tới $(1, 2)$. Ảnh của $(1, 1)$ là gì?
+**Bài tập 1.** Viết ma trận $3 \times 3$ (2D, tọa độ thuần nhất) của chuỗi: co giãn hệ số $3$, quay $90^\circ$, dời tới $(1, 2)$. Ảnh của $(1, 1)$ là gì?
 
 <details>
 <summary>Đáp án</summary>
@@ -182,7 +182,7 @@ $TRS = \begin{bmatrix} 0 & -3 & 1 \\ 3 & 0 & 2 \\ 0 & 0 & 1 \end{bmatrix}$. $(1,
 
 </details>
 
-**Bài tập 2.** Camera đặt bằng $R_c = R_y(180^\circ)$ rồi dời tới $c = (0, 0, 5)$ (đứng ở $z = 5$ nhìn về gốc). Viết $V$ và tính toạ độ camera của gốc thế giới.
+**Bài tập 2.** Camera đặt bằng $R_c = R_y(180^\circ)$ rồi dời tới $c = (0, 0, 5)$ (đứng ở $z = 5$ nhìn về gốc). Viết $V$ và tính tọa độ camera của gốc thế giới.
 
 <details>
 <summary>Đáp án</summary>

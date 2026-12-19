@@ -41,11 +41,11 @@ Khi xếp $n$ mẫu dữ liệu làm $n$ hàng của một ma trận $X \in \mat
 
 Để loại bỏ ảnh hưởng của độ dài (như văn bản dài gấp đôi nhưng cùng chủ đề), ta chiếu mọi vector mẫu lên **mặt cầu đơn vị** bằng cách chia cho chuẩn Euclid của chúng. Lúc này, góc giữa hai vector chính là thước đo thuần túy nhất về sự giống nhau của chủ đề: hai vector cùng hướng có cosin bằng $1$, vuông góc có cosin bằng $0$.
 
-{% include interactive-frame.html path="interactives/chapter14/cosin.html" title="Minh hoạ: độ tương tự cosin" description="Kéo các vectơ bài báo và truy vấn q, so sánh cosin với khoảng cách." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter14/cosin.html" title="Minh hoạ: độ tương tự cosin" description="Kéo các vector bài báo và truy vấn q, so sánh cosin với khoảng cách." height="640px" %}
 
 ### Video ngắn: Độ tương tự cosin giữa các vector biểu diễn
 
-{% include reel.html src="cosine-embedding.mp4" caption="Văn bản a = (1; 2; 0), b = (2; 4; 0) = 2a, c = (0; 1; 1), d = (3; 0; 1). Theo khoảng cách Euclid, c gần a hơn b (√3 < √5), trái trực giác. Chuẩn hoá về mặt cầu đơn vị: a và b trùng nhau. Cosin: cos(a, b) = 1, cos(a, c) ≈ 0,63, cos(a, d) ≈ 0,42. Bản im lặng." %}
+{% include reel.html src="cosine-embedding.mp4" caption="Văn bản a = (1; 2; 0), b = (2; 4; 0) = 2a, c = (0; 1; 1), d = (3; 0; 1). Theo khoảng cách Euclid, c gần a hơn b (√3 < √5), trái trực giác. Chuẩn hóa về mặt cầu đơn vị: a và b trùng nhau. Cosin: cos(a, b) = 1, cos(a, c) ≈ 0,63, cos(a, d) ≈ 0,42. Bản im lặng." %}
 
 ## 3. Định nghĩa và Kết quả chính
 
@@ -67,7 +67,7 @@ $$
 $$
 </div>
 
-Theo Bài 01-02, đây chính là cosin của góc giữa $x$ và $y$: bằng $1$ khi cùng hướng, $0$ khi vuông góc, $-1$ khi ngược hướng, và **không đổi khi nhân một vector với số dương**. Nếu chuẩn hoá mỗi hàng của $X$ thành vector đơn vị (được $\hat X$), ma trận độ tương tự cosin chính là ma trận Gram $\hat X\hat X^T$.
+Theo Bài 01-02, đây chính là cosin của góc giữa $x$ và $y$: bằng $1$ khi cùng hướng, $0$ khi vuông góc, $-1$ khi ngược hướng, và **không đổi khi nhân một vector với số dương**. Nếu chuẩn hóa mỗi hàng của $X$ thành vector đơn vị (được $\hat X$), ma trận độ tương tự cosin chính là ma trận Gram $\hat X\hat X^T$.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 1 (Liên hệ giữa Gram, khoảng cách và cosin).**
@@ -94,12 +94,12 @@ Chẳng hạn $\cos(a, c) = \tfrac{2}{\sqrt5\sqrt2} = \tfrac{2}{\sqrt{10}} \appr
 
 ## 5. Ứng dụng
 
-**Tìm kiếm ngữ nghĩa bằng embedding.** Các mô hình ngôn ngữ hiện đại biến mỗi câu, đoạn văn hay ảnh thành một vector **embedding** $e \in \mathbb{R}^d$ (thường $d$ từ vài trăm đến vài nghìn), sao cho nội dung giống nhau cho các vector gần cùng hướng. Tìm kiếm ngữ nghĩa (và hệ thống RAG cung cấp ngữ cảnh cho chatbot) hoạt động như sau: lập ma trận $\hat E$ gồm các embedding đã chuẩn hoá của mọi tài liệu, tính embedding $\hat q$ của câu hỏi, rồi lấy các tài liệu có giá trị lớn nhất trong vector $\hat E\hat q$, tức cosin lớn nhất. Một phép nhân ma trận–vector thay thế cho việc so khớp từ khoá. Cơ chế attention trong Transformer (khoá Học sâu, Chương 07) cũng dựa trên tích vô hướng giữa các vector truy vấn và khoá.
+**Tìm kiếm ngữ nghĩa bằng embedding.** Các mô hình ngôn ngữ hiện đại biến mỗi câu, đoạn văn hay ảnh thành một vector **embedding** $e \in \mathbb{R}^d$ (thường $d$ từ vài trăm đến vài nghìn), sao cho nội dung giống nhau cho các vector gần cùng hướng. Tìm kiếm ngữ nghĩa (và hệ thống RAG cung cấp ngữ cảnh cho chatbot) hoạt động như sau: lập ma trận $\hat E$ gồm các embedding đã chuẩn hóa của mọi tài liệu, tính embedding $\hat q$ của câu hỏi, rồi lấy các tài liệu có giá trị lớn nhất trong vector $\hat E\hat q$, tức cosin lớn nhất. Một phép nhân ma trận–vector thay thế cho việc so khớp từ khóa. Cơ chế attention trong Transformer (khóa Học sâu, Chương 07) cũng dựa trên tích vô hướng giữa các vector truy vấn và khóa.
 
 ## 6. Bài tập và mở rộng
 
 ### Bậc 1: Tính toán cơ bản
-**Bài 1.1.** Cho hai vector đặc trưng $u = (1, -2, 2)^T$ và $v = (2, 1, -2)^T$. Tính tích vô hướng $u^Tv$, chuẩn $\lVert u \rVert, \lVert v \rVert$ và độ tương tự cosin $\cos(u, v)$.
+**Bài 01-01.** Cho hai vector đặc trưng $u = (1, -2, 2)^T$ và $v = (2, 1, -2)^T$. Tính tích vô hướng $u^Tv$, chuẩn $\lVert u \rVert, \lVert v \rVert$ và độ tương tự cosin $\cos(u, v)$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -109,17 +109,17 @@ $u^Tv = 1(2) + (-2)(1) + 2(-2) = -4$. $\lVert u \rVert = \sqrt{1 + 4 + 4} = 3$, 
 </details>
 
 ### Bậc 2: Hiểu khái niệm
-**Bài 2.1.** Nếu một ma trận dữ liệu $X \in \mathbb{R}^{1000 \times 50}$ có $1000$ văn bản và $50$ từ khoá, kích thước của ma trận Gram $XX^T$ và ma trận hiệp phương sai (từ $X^TX$) lần lượt là bao nhiêu? Mỗi ma trận đo mối quan hệ giữa đối tượng nào?
+**Bài 02-01.** Nếu một ma trận dữ liệu $X \in \mathbb{R}^{1000 \times 50}$ có $1000$ văn bản và $50$ từ khóa, kích thước của ma trận Gram $XX^T$ và ma trận hiệp phương sai (từ $X^TX$) lần lượt là bao nhiêu? Mỗi ma trận đo mối quan hệ giữa đối tượng nào?
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-$XX^T$ có kích thước $1000 \times 1000$, chứa tích vô hướng giữa mọi cặp **văn bản (mẫu)**. $X^TX$ có kích thước $50 \times 50$, đo mối liên hệ giữa mọi cặp **từ khoá (đặc trưng)**.
+$XX^T$ có kích thước $1000 \times 1000$, chứa tích vô hướng giữa mọi cặp **văn bản (mẫu)**. $X^TX$ có kích thước $50 \times 50$, đo mối liên hệ giữa mọi cặp **từ khóa (đặc trưng)**.
 
 </details>
 
 ### Bậc 3: Phân tích và Chứng minh
-**Bài 3.1.** Chứng minh rằng mọi phần tử trên đường chéo chính của ma trận độ tương tự cosin $S = \hat{X}\hat{X}^T$ luôn bằng $1$, và mọi phần tử ngoài đường chéo luôn nằm trong $[-1, 1]$.
+**Bài 03-01.** Chứng minh rằng mọi phần tử trên đường chéo chính của ma trận độ tương tự cosin $S = \hat{X}\hat{X}^T$ luôn bằng $1$, và mọi phần tử ngoài đường chéo luôn nằm trong $[-1, 1]$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -129,21 +129,21 @@ Mỗi hàng $\hat{x}_i$ của $\hat{X}$ có $\lVert \hat{x}_i \rVert = 1$, nên 
 </details>
 
 ### Bậc 4: So sánh và Tư duy phản biện
-**Bài 4.1.** Khi nào khoảng cách Euclid phù hợp hơn độ tương tự cosin? Hãy nêu một ví dụ thực tế trong phân tích dữ liệu mà độ lớn tuyệt đối của vector mang ý nghĩa quan trọng.
+**Bài 04-01.** Khi nào khoảng cách Euclid phù hợp hơn độ tương tự cosin? Hãy nêu một ví dụ thực tế trong phân tích dữ liệu mà độ lớn tuyệt đối của vector mang ý nghĩa quan trọng.
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Khoảng cách Euclid phù hợp hơn khi **độ lớn tuyệt đối** mang thông tin thiết yếu — ví dụ phân loại khách hàng theo lịch sử chi tiêu (`(100k, 200k)` và `(10M, 20M)` có cùng tỷ lệ nhưng sức mua khác nhau 100 lần), hoặc so sánh toạ độ vật lý/cảm biến (nhiệt độ, áp suất) mà không nên bị đồng nhất khi nhân hệ số.
+Khoảng cách Euclid phù hợp hơn khi **độ lớn tuyệt đối** mang thông tin thiết yếu — ví dụ phân loại khách hàng theo lịch sử chi tiêu (`(100k, 200k)` và `(10M, 20M)` có cùng tỷ lệ nhưng sức mua khác nhau 100 lần), hoặc so sánh tọa độ vật lý/cảm biến (nhiệt độ, áp suất) mà không nên bị đồng nhất khi nhân hệ số.
 
 </details>
 
 ### Bậc 5: Khám phá mở rộng
-**Bài 5.1.** Trong nhiều bài toán phân loại văn bản, người ta trừ đi vector trung bình $\mu = \tfrac{1}{n}\sum_{i=1}^n x_i$ khỏi mọi hàng trước khi tính cosin (gọi là *centered cosine similarity* hay **hệ số tương quan Pearson**). Hãy giải thích ý nghĩa hình học của phép biến đổi này đối với hai vector đặc trưng.
+**Bài 05-01.** Trong nhiều bài toán phân loại văn bản, người ta trừ đi vector trung bình $\mu = \tfrac{1}{n}\sum_{i=1}^n x_i$ khỏi mọi hàng trước khi tính cosin (gọi là *centered cosine similarity* hay **hệ số tương quan Pearson**). Hãy giải thích ý nghĩa hình học của phép biến đổi này đối với hai vector đặc trưng.
 
 ---
 
-**Luyện tập thêm.** Các bài tập dưới đây rèn luyện tính toán ma trận Gram, chuẩn hoá embedding và các tính chất của độ tương tự cosin.
+**Luyện tập thêm.** Các bài tập dưới đây rèn luyện tính toán ma trận Gram, chuẩn hóa embedding và các tính chất của độ tương tự cosin.
 
 **Bài tập 1.** Với $X$ của Ví dụ 1, dùng ma trận Gram tính $\lVert c - d \rVert$.
 
@@ -214,7 +214,7 @@ Hai mẫu $1$ và $2$ giống nhau hoàn toàn theo hướng ($S_{12} = 1$) vì 
 
 </details>
 
-**Bài tập 8.** Có ba tài liệu đã chuẩn hoá trong cơ sở dữ liệu: $\hat{e}_1 = (1, 0, 0)$, $\hat{e}_2 = (\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}, 0)$, $\hat{e}_3 = (0, 0, 1)$. Với truy vấn $q = (3, 1, 2)$, hãy xếp hạng mức độ giống từ cao đến thấp mà không cần chuẩn hoá $q$, và giải thích vì sao vẫn đúng.
+**Bài tập 8.** Có ba tài liệu đã chuẩn hóa trong cơ sở dữ liệu: $\hat{e}_1 = (1, 0, 0)$, $\hat{e}_2 = (\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}, 0)$, $\hat{e}_3 = (0, 0, 1)$. Với truy vấn $q = (3, 1, 2)$, hãy xếp hạng mức độ giống từ cao đến thấp mà không cần chuẩn hóa $q$, và giải thích vì sao vẫn đúng.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -246,6 +246,6 @@ Với mọi $u \in \mathbb{R}^n$, $u^T K u = \|X^T u\|_2^2 \ge 0$; với mọi $
 <div class="content-box summary-box textbook-block" markdown="1">
 - Ma trận dữ liệu $X \in \mathbb{R}^{n \times d}$: hàng là mẫu, cột là đặc trưng.
 - Ma trận Gram $XX^T$ chứa mọi tích vô hướng giữa các mẫu; $\lVert x_i - x_j \rVert^2 = K_{ii} - 2K_{ij} + K_{jj}$.
-- Cosin $x^Ty/(\lVert x \rVert\lVert y \rVert)$ so sánh hướng, không phụ thuộc độ dài; với hàng đã chuẩn hoá, ma trận cosin là $\hat X\hat X^T$.
+- Cosin $x^Ty/(\lVert x \rVert\lVert y \rVert)$ so sánh hướng, không phụ thuộc độ dài; với hàng đã chuẩn hóa, ma trận cosin là $\hat X\hat X^T$.
 - Tìm kiếm bằng embedding: một phép nhân $\hat E\hat q$ rồi lấy các giá trị lớn nhất.
 </div>

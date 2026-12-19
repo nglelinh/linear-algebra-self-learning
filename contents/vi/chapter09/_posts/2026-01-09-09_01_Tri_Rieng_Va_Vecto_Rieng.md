@@ -36,20 +36,20 @@ Trên đường chéo $y = x$, $A$ chỉ kéo giãn gấp $3$; trên đường $
 
 ### Hướng không bị xoay dưới tác động của ma trận
 
-Khi một ma trận $A$ biến đổi không gian, thông thường một vector $x$ vừa bị **đổi hướng** (quay đi một góc) vừa bị **đổi độ dài**. Một vector khác $0$ gọi là *vector riêng* nếu $Ax$ vẫn nằm trên đúng đường thẳng đi qua gốc toạ độ và $x$: phép biến đổi không làm xoay hướng đó, mà chỉ nhân nó với một hằng số $\lambda$:
+Khi một ma trận $A$ biến đổi không gian, thông thường một vector $x$ vừa bị **đổi hướng** (quay đi một góc) vừa bị **đổi độ dài**. Một vector khác $0$ gọi là *vector riêng* nếu $Ax$ vẫn nằm trên đúng đường thẳng đi qua gốc tọa độ và $x$: phép biến đổi không làm xoay hướng đó, mà chỉ nhân nó với một hằng số $\lambda$:
 
 - $\lambda > 1$: kéo dài ra trên cùng hướng;
 - $0 < \lambda < 1$: co ngắn lại trên cùng hướng;
 - $\lambda < 0$: lật ngược hướng và co giãn theo $|\lambda|$;
-- $\lambda = 0$: ép vector đó về gốc toạ độ (thuộc không gian hạch $\operatorname{Null} A$).
+- $\lambda = 0$: ép vector đó về gốc tọa độ (thuộc không gian hạch $\operatorname{Null} A$).
 
-### Tương tác: Trực quan hoá trị riêng và vector riêng
+### Tương tác: Trực quan hóa trị riêng và vector riêng
 
-{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig" title="Minh hoạ: trị riêng và vectơ riêng" description="Kéo x quanh đường tròn đơn vị: khi Ax cùng phương với x, đó là vectơ riêng." height="660px" %}
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig" title="Minh hoạ: trị riêng và vector riêng" description="Kéo x quanh đường tròn đơn vị: khi Ax cùng phương với x, đó là vector riêng." height="660px" %}
 
 ### Video ngắn: Hướng nào không bị xoay?
 
-{% include reel.html src="eigen-directions.mp4" caption="24 vectơ đơn vị dưới tác động của A = [2 1; 1 2]: hầu hết bị xoay, chỉ hai hướng (1; 1) và (1; −1) giữ nguyên hướng, giãn 3 lần và 1 lần. Tìm trị riêng bằng det(A − λ I) = λ² − 4λ + 3 = 0. Phép trượt chỉ có một hướng riêng; phép quay 60° không có hướng riêng thực. Bản im lặng." %}
+{% include reel.html src="eigen-directions.mp4" caption="24 vector đơn vị dưới tác động của A = [2 1; 1 2]: hầu hết bị xoay, chỉ hai hướng (1; 1) và (1; −1) giữ nguyên hướng, giãn 3 lần và 1 lần. Tìm trị riêng bằng det(A − λ I) = λ² − 4λ + 3 = 0. Phép trượt chỉ có một hướng riêng; phép quay 60° không có hướng riêng thực. Bản im lặng." %}
 
 ## 3. Định nghĩa và Kết quả chính
 
@@ -125,9 +125,9 @@ nên $v$ là vector riêng ứng với $\lambda = -1$.
 
 ## 5. Ứng dụng
 
-**PageRank của Google.** Google xếp hạng trang web bằng cách coi mạng là một ma trận $M$: phần tử $m_{ij}$ là xác suất một người lướt web đi từ trang $j$ sang trang $i$. Vector "độ quan trọng" $r$ của các trang thoả $Mr = r$: nó là vector riêng ứng với trị riêng $1$. Ma trận có hàng tỷ hàng, nhưng chỉ cần một vector riêng, tìm bằng phép lặp luỹ thừa (Bài 09-06). Chương 13 trình bày chi tiết.
+**PageRank của Google.** Google xếp hạng trang web bằng cách coi mạng là một ma trận $M$: phần tử $m_{ij}$ là xác suất một người lướt web đi từ trang $j$ sang trang $i$. Vector "độ quan trọng" $r$ của các trang thoả $Mr = r$: nó là vector riêng ứng với trị riêng $1$. Ma trận có hàng tỷ hàng, nhưng chỉ cần một vector riêng, tìm bằng phép lặp lũy thừa (Bài 09-06). Chương 13 trình bày chi tiết.
 
-**Dao động cơ học và trục chính.** Trong kỹ thuật cơ khí và kết cấu, các vector riêng của ma trận độ cứng mô tả những *mode dao động riêng* (hướng mà toàn bộ hệ dao động điều hoà cùng tần số mà không bị xoắn lệch pha), còn trị riêng cho biết bình phương tần số dao động riêng — yếu tố quyết định để tránh cộng hưởng phá huỷ công trình.
+**Dao động cơ học và trục chính.** Trong kỹ thuật cơ khí và kết cấu, các vector riêng của ma trận độ cứng mô tả những *mode dao động riêng* (hướng mà toàn bộ hệ dao động điều hòa cùng tần số mà không bị xoắn lệch pha), còn trị riêng cho biết bình phương tần số dao động riêng — yếu tố quyết định để tránh cộng hưởng phá huỷ công trình.
 
 ## 6. Bài tập và mở rộng
 

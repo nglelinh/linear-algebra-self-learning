@@ -30,15 +30,15 @@ Trong $\mathbb{R}^2$, ta biết $u \cdot v = \lVert u \rVert \lVert v \rVert \co
 
 Để nối hình học với đại số, hãy xét vector sai khác $u - tv$ khi $t$ chạy trên $\mathbb{R}$. Về mặt trực giác, $tv$ chạy dọc theo đường thẳng sinh bởi $v$, và khoảng cách từ đầu mút của $u$ tới đường thẳng đó đạt cực tiểu khi $u - tv$ vuông góc với $v$. Vì bình phương độ dài $\lVert u - tv \rVert^2$ luôn không âm với mọi $t$, tam thức bậc hai theo $t$ này không thể cắt trục hoành tại hai điểm phân biệt—tức biệt thức của nó phải không dương. Điều kiện không dương của biệt thức chính xác là bất đẳng thức Cauchy–Schwarz!
 
-Khi đã có Cauchy–Schwarz, tỉ số $\dfrac{\langle u, v \rangle}{\lVert u \rVert \lVert v \rVert}$ bị kẹp chặt trong $[-1, 1]$ bất kể không gian là $\mathbb{R}^{100}$, không gian đa thức hay không gian hàm liên tục. Nhờ đó ta định nghĩa được góc $\theta \in [0, \pi]$, mở rộng định lý Pythagore cho các đối tượng trừu tượng, và đảm bảo đường thẳng luôn là đường ngắn nhất (bất đẳng thức tam giác).
+Khi đã có Cauchy–Schwarz, tỷ số $\dfrac{\langle u, v \rangle}{\lVert u \rVert \lVert v \rVert}$ bị kẹp chặt trong $[-1, 1]$ bất kể không gian là $\mathbb{R}^{100}$, không gian đa thức hay không gian hàm liên tục. Nhờ đó ta định nghĩa được góc $\theta \in [0, \pi]$, mở rộng định lý Pythagore cho các đối tượng trừu tượng, và đảm bảo đường thẳng luôn là đường ngắn nhất (bất đẳng thức tam giác).
 
 ### Minh hoạ tương tác
 
-{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=cs" title="Minh hoạ: bất đẳng thức Cauchy–Schwarz" description="Tỉ số ∣u·v∣ / (‖u‖‖v‖) không bao giờ vượt quá 1, và bằng 1 khi u, v cùng phương." height="620px" %}
+{% include interactive-frame.html path="interactives/chapter01/vecto_2d.html?mode=cs" title="Minh hoạ: bất đẳng thức Cauchy–Schwarz" description="Tỷ số ∣u·v∣ / (‖u‖‖v‖) không bao giờ vượt quá 1, và bằng 1 khi u, v cùng phương." height="620px" %}
 
 ### Video ngắn: Bất đẳng thức Cauchy–Schwarz và khái niệm góc
 
-{% include reel.html src="la-0702-cauchy-schwarz-and-angle.mp4" caption="Chứng minh hình học từ parabol ‖u − tv‖² ≥ 0, thanh đo góc cos θ ∈ [−1, 1] và bất đẳng thức tam giác, trực giao giữa sin(x) và cos(x), độ tương tự cosin trong AI và tối ưu hoá trên mặt cầu (3 phút 05 giây, có thuyết minh và phụ đề tiếng Việt)." %}
+{% include reel.html src="la-0702-cauchy-schwarz-and-angle.mp4" caption="Chứng minh hình học từ parabol ‖u − tv‖² ≥ 0, thanh đo góc cos θ ∈ [−1, 1] và bất đẳng thức tam giác, trực giao giữa sin(x) và cos(x), độ tương tự cosin trong AI và tối ưu hóa trên mặt cầu (3 phút 05 giây, có thuyết minh và phụ đề tiếng Việt)." %}
 
 ## 3. Định nghĩa và Kết quả chính
 

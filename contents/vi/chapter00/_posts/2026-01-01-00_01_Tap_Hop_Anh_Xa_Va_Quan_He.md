@@ -43,11 +43,11 @@ Một *tập hợp* là một bộ sưu tập các đối tượng, gọi là *p
 - liệt kê: $S = \{1, 2, 3\}$;
 - mô tả bằng tính chất: $S = \{x \in \mathbb{Z} : 1 \le x \le 3\}$, đọc là "tập các số nguyên $x$ sao cho $1 \le x \le 3$".
 
-Các tập số dùng trong khoá: $\mathbb{N} = \{0, 1, 2, \dots\}$, $\mathbb{Z}$ (số nguyên), $\mathbb{Q}$ (số hữu tỉ), $\mathbb{R}$ (số thực), $\mathbb{C}$ (số phức, Bài 00-02).
+Các tập số dùng trong khóa: $\mathbb{N} = \{0, 1, 2, \dots\}$, $\mathbb{Z}$ (số nguyên), $\mathbb{Q}$ (số hữu tỷ), $\mathbb{R}$ (số thực), $\mathbb{C}$ (số phức, Bài 00-02).
 
 Tích Descartes $A \times B$ là nơi $\mathbb{R}^n$ ra đời: $\mathbb{R}^2 = \mathbb{R} \times \mathbb{R}$ là tập các cặp $(x_1, x_2)$, và $\mathbb{R}^n$ là tập các bộ $n$ số thực.
 
-### Trực quan hoá ánh xạ và quan hệ tương đương
+### Trực quan hóa ánh xạ và quan hệ tương đương
 
 Ta có thể hình dung một ánh xạ $f : X \to Y$ như một sơ đồ mũi tên xuất phát từ mỗi phần tử ở tập nguồn $X$ đến đúng một phần tử ở tập đích $Y$. Nói theo phương trình: $f$ là đơn ánh khi phương trình $f(x) = y$ có *nhiều nhất* một nghiệm với mọi $y$; toàn ánh khi nó có *ít nhất* một nghiệm với mọi $y$; song ánh khi nó có *đúng* một nghiệm.
 
@@ -158,7 +158,7 @@ Với $A = \{1, 2, 3\}$ và $B = \{2, 3, 4\}$: $A \cup B = \{1, 2, 3, 4\}$, $A \
 
 Quan hệ tương đương là cách toán học nói "coi như giống nhau". Khi giải hệ phương trình $Ax = b$, ta thay hệ bằng một hệ tương đương đơn giản hơn thông qua các phép biến đổi sơ cấp; mọi hệ trong cùng lớp tương đương đều có cùng tập nghiệm.
 
-Tương tự, khi nghiên cứu ánh xạ tuyến tính và các phép biến đổi hình học, ta phân loại các ma trận vuông theo quan hệ đồng dạng $B = P^{-1}AP$ và chọn trong mỗi lớp một đại diện đơn giản nhất (như ma trận đường chéo ở Chương 09). Tư duy "chọn đại diện tốt cho mỗi lớp" cùng với ngôn ngữ đơn ánh, toàn ánh và song ánh xuất hiện xuyên suốt khoá học.
+Tương tự, khi nghiên cứu ánh xạ tuyến tính và các phép biến đổi hình học, ta phân loại các ma trận vuông theo quan hệ đồng dạng $B = P^{-1}AP$ và chọn trong mỗi lớp một đại diện đơn giản nhất (như ma trận đường chéo ở Chương 09). Tư duy "chọn đại diện tốt cho mỗi lớp" cùng với ngôn ngữ đơn ánh, toàn ánh và song ánh xuất hiện xuyên suốt khóa học.
 
 ## 6. Bài tập và mở rộng
 

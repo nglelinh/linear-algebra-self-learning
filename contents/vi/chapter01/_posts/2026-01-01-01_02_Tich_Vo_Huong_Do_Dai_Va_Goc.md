@@ -161,7 +161,7 @@ Vậy $\cos\theta = \dfrac{4}{3\sqrt5} \approx 0.596$ và $\theta \approx 53.4^\
 
 ## 5. Ứng dụng
 
-Một văn bản có thể biểu diễn bằng vector đếm từ. Chọn bốn từ khoá "ma trận", "vector", "mèo", "định thức". Ba văn bản cho ba vector:
+Một văn bản có thể biểu diễn bằng vector đếm từ. Chọn bốn từ khóa "ma trận", "vector", "mèo", "định thức". Ba văn bản cho ba vector:
 
 $$
 d_1 = (2, 1, 0, 1), \quad d_2 = (1, 1, 1, 0), \quad d_3 = (0, 0, 3, 1).
@@ -180,7 +180,7 @@ Văn bản 1 và 2 gần nhau nhất (cùng nói về đại số), văn bản 1
 **Bậc 1: Tính toán cơ bản.**
 
 1. Cho $a = (2, -1, 2)$ và $b = (1, 4, -2)$. Tính $a \cdot b$, $\lVert a \rVert$, $\lVert b \rVert$, và khoảng cách $\lVert a - b \rVert$.
-2. Chuẩn hoá vector $v = (3, 0, -4)$ thành vector đơn vị cùng hướng với $v$.
+2. Chuẩn hóa vector $v = (3, 0, -4)$ thành vector đơn vị cùng hướng với $v$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 1)</summary>
@@ -269,12 +269,12 @@ $\lVert 2x - y \rVert^2 = 4 \cdot 9 - 4 \cdot 6 + 16 = 28$, nên $\lVert 2x - y 
 
 </details>
 
-**Bài tập 5 (nâng cao / lập trình).** Cho ma trận dữ liệu NumPy có các cột là $d_1, d_2, d_3$ ở mục Ứng dụng. Chuẩn hoá từng cột về độ dài 1 rồi tính `D.T @ D`. Giải thích vì sao các phần tử trên đường chéo bằng 1 và các phần tử còn lại là độ tương tự cosin.
+**Bài tập 5 (nâng cao / lập trình).** Cho ma trận dữ liệu NumPy có các cột là $d_1, d_2, d_3$ ở mục Ứng dụng. Chuẩn hóa từng cột về độ dài 1 rồi tính `D.T @ D`. Giải thích vì sao các phần tử trên đường chéo bằng 1 và các phần tử còn lại là độ tương tự cosin.
 
 <details>
 <summary>Đáp án</summary>
 
-Phần tử $(i, j)$ của `D.T @ D` là tích vô hướng của cột $i$ và cột $j$. Sau khi chuẩn hoá, tích vô hướng của hai vector đơn vị bằng cosin góc giữa chúng; một cột với chính nó cho $\cos 0 = 1$. Ma trận nhận được có các phần tử ngoài đường chéo xấp xỉ $0.71$, $0.13$, $0.55$.
+Phần tử $(i, j)$ của `D.T @ D` là tích vô hướng của cột $i$ và cột $j$. Sau khi chuẩn hóa, tích vô hướng của hai vector đơn vị bằng cosin góc giữa chúng; một cột với chính nó cho $\cos 0 = 1$. Ma trận nhận được có các phần tử ngoài đường chéo xấp xỉ $0.71$, $0.13$, $0.55$.
 
 </details>
 

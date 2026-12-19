@@ -38,19 +38,19 @@ Hai vector ảnh này cũng **vuông góc** nhau! Như vậy $A$ biến một c�
 
 Đọc $Ax = U(\Sigma(V^Tx))$ từ phải sang trái cho thấy hình học của mọi biến đổi tuyến tính:
 
-1. **$V^Tx$ (quay/phản xạ ở miền nguồn):** xoay để các hướng đặc biệt $v_1, \dots, v_n$ trùng với các trục toạ độ chuẩn $e_1, \dots, e_n$.
+1. **$V^Tx$ (quay/phản xạ ở miền nguồn):** xoay để các hướng đặc biệt $v_1, \dots, v_n$ trùng với các trục tọa độ chuẩn $e_1, \dots, e_n$.
 2. **$\Sigma$ (co giãn theo trục):** kéo dãn dọc trục thứ $i$ với hệ số $\sigma_i$ (và xoá các trục $i > r$, đổi số chiều từ $n$ sang $m$).
-3. **$U$ (quay/phản xạ ở miền đích):** xoay các trục toạ độ $e_i$ về các hướng đích $u_i$.
+3. **$U$ (quay/phản xạ ở miền đích):** xoay các trục tọa độ $e_i$ về các hướng đích $u_i$.
 
 Vì vậy ảnh của hình cầu đơn vị qua $A$ luôn là một **elip** (ellipsoid) với các nửa trục $\sigma_1u_1, \dots, \sigma_ru_r$. Với ma trận hạng $1$, elip dẹt thành một đoạn thẳng.
 
-So sánh với chéo hoá: $A = PDP^{-1}$ dùng **một** cơ sở (thường không trực giao) cho cả đầu vào và đầu ra, và không phải lúc nào cũng tồn tại. SVD dùng **hai** cơ sở trực chuẩn khác nhau, và luôn tồn tại, kể cả với ma trận chữ nhật.
+So sánh với chéo hóa: $A = PDP^{-1}$ dùng **một** cơ sở (thường không trực giao) cho cả đầu vào và đầu ra, và không phải lúc nào cũng tồn tại. SVD dùng **hai** cơ sở trực chuẩn khác nhau, và luôn tồn tại, kể cả với ma trận chữ nhật.
 
 {% include interactive-frame.html path="interactives/chapter11/svd.html?mode=geo&t=0" title="Minh hoạ: SVD là quay, giãn, quay" description="Kéo thanh bước để xem Vᵀ, Σ, U lần lượt biến đường tròn thành elip." height="640px" %}
 
 ### Video ngắn: SVD: từ hình tròn đến elip trong ba bước
 
-{% include reel.html src="svd-three-steps.mp4" caption="A = [3 0; 4 5] = U Σ Vᵀ. Bước 1: Vᵀ quay −45°, đưa v₁, v₂ về hai trục toạ độ. Bước 2: Σ co giãn dọc hai trục với hệ số 3√5 và √5. Bước 3: U quay khoảng 71,6°, đưa hai trục elip về hướng u₁, u₂. Nửa trục của elip là các giá trị kỳ dị. Bản im lặng." %}
+{% include reel.html src="svd-three-steps.mp4" caption="A = [3 0; 4 5] = U Σ Vᵀ. Bước 1: Vᵀ quay −45°, đưa v₁, v₂ về hai trục tọa độ. Bước 2: Σ co giãn dọc hai trục với hệ số 3√5 và √5. Bước 3: U quay khoảng 71,6°, đưa hai trục elip về hướng u₁, u₂. Nửa trục của elip là các giá trị kỳ dị. Bản im lặng." %}
 
 ## 3. Định nghĩa và Kết quả chính
 
@@ -137,12 +137,12 @@ Ta có thể viết trực tiếp $Q = Q \cdot I_n \cdot I_n^T$. Vì $Q$ và $I_
 
 ### Bậc 4: So sánh và Tư duy phản biện
 
-4. So sánh phân rã chéo hoá $A = PDP^{-1}$ và phân rã giá trị kỳ dị $A = U\Sigma V^T$ về: điều kiện tồn tại, cỡ ma trận áp dụng, tính trực giao của các cơ sở, và ý nghĩa hình học.
+4. So sánh phân rã chéo hóa $A = PDP^{-1}$ và phân rã giá trị kỳ dị $A = U\Sigma V^T$ về: điều kiện tồn tại, cỡ ma trận áp dụng, tính trực giao của các cơ sở, và ý nghĩa hình học.
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Chéo hoá chỉ áp dụng cho ma trận vuông có đủ $n$ vector riêng độc lập tuyến tính (và $P$ thường không trực giao), dùng cùng một cơ sở cho cả đầu vào và đầu ra. SVD tồn tại cho **mọi** ma trận thực $m \times n$, luôn dùng **hai** cơ sở trực chuẩn ($V$ ở miền nguồn và $U$ ở miền đích), và luôn phân tích được biến đổi thành quay–co giãn–quay.
+Chéo hóa chỉ áp dụng cho ma trận vuông có đủ $n$ vector riêng độc lập tuyến tính (và $P$ thường không trực giao), dùng cùng một cơ sở cho cả đầu vào và đầu ra. SVD tồn tại cho **mọi** ma trận thực $m \times n$, luôn dùng **hai** cơ sở trực chuẩn ($V$ ở miền nguồn và $U$ ở miền đích), và luôn phân tích được biến đổi thành quay–co giãn–quay.
 
 </details>
 
@@ -172,7 +172,7 @@ $A = (2, 1)(1, 1)^T$, nên $\sigma_1 = \lVert(2, 1)\rVert\,\lVert(1, 1)\rVert = 
 
 </details>
 
-**Bài tập 3.** Với $A$ đối xứng xác định dương, chứng minh SVD trùng với chéo hoá trực giao $A = Q\Lambda Q^T$. Nếu $A$ đối xứng nhưng có trị riêng âm thì sao?
+**Bài tập 3.** Với $A$ đối xứng xác định dương, chứng minh SVD trùng với chéo hóa trực giao $A = Q\Lambda Q^T$. Nếu $A$ đối xứng nhưng có trị riêng âm thì sao?
 
 <details>
 <summary>Đáp án</summary>

@@ -81,7 +81,7 @@ Quy ước $\operatorname{span}\varnothing = \{0\}$. Nếu $\operatorname{span}\
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Viết $x = \sum a_i v_i$ và $y = \sum b_i v_i$. Theo Định lý 1 của Bài 1.1, $x + y = \sum (a_i + b_i) v_i$ và $c\,x = \sum (c a_i) v_i$. Cả hai đều là tổ hợp tuyến tính của $v_1, \dots, v_k$, nên thuộc $S$.
+**Chứng minh.** Viết $x = \sum a_i v_i$ và $y = \sum b_i v_i$. Theo Định lý 1 của Bài 01-01, $x + y = \sum (a_i + b_i) v_i$ và $c\,x = \sum (c a_i) v_i$. Cả hai đều là tổ hợp tuyến tính của $v_1, \dots, v_k$, nên thuộc $S$.
 </div>
 
 Một tập con của $\mathbb{R}^n$ chứa $0$ và đóng với hai phép toán gọi là *không gian con*. Chương 05 sẽ nghiên cứu khái niệm này kỹ hơn.
@@ -121,7 +121,7 @@ $$
 c_2 = \frac{2b_1 - b_2}{5}, \qquad c_1 = b_1 - 3c_2 = \frac{3b_2 - b_1}{5}.
 $$
 
-Hệ luôn có nghiệm, nên mọi $b$ đều thuộc span. Với $b = (7, 4)$ ta được lại $c_1 = 1$, $c_2 = 2$ như ở Bài 1.1. Hình học: hai họ đường thẳng song song với $u$ và $w$ tạo thành một lưới xiên phủ kín mặt phẳng.
+Hệ luôn có nghiệm, nên mọi $b$ đều thuộc span. Với $b = (7, 4)$ ta được lại $c_1 = 1$, $c_2 = 2$ như ở Bài 01-01. Hình học: hai họ đường thẳng song song với $u$ và $w$ tạo thành một lưới xiên phủ kín mặt phẳng.
 </div>
 
 <div class="textbook-example" markdown="1">
@@ -130,9 +130,9 @@ Hệ luôn có nghiệm, nên mọi $b$ đều thuộc span. Với $b = (7, 4)$ 
 
 ## 5. Ứng dụng
 
-Quay lại bài toán mở đầu. Hai vector $(20, 5)$ và $(10, 10)$ không cùng phương, nên span của chúng là cả $\mathbb{R}^2$: mọi cặp (đạm, chất béo) đều đạt được *nếu cho phép hệ số âm*. Trong thực tế số kg không thể âm, nên chỉ đạt được các khẩu phần nằm trong góc giữa hai vector, tức các tổ hợp với $a, b \ge 0$. Ví dụ khẩu phần $(10, 20)$ đòi hỏi $a = -2/3 < 0$, không trộn được. Tập các tổ hợp với hệ số không âm gọi là *nón*; nó là đối tượng chính của quy hoạch tuyến tính trong khoá Tối ưu.
+Quay lại bài toán mở đầu. Hai vector $(20, 5)$ và $(10, 10)$ không cùng phương, nên span của chúng là cả $\mathbb{R}^2$: mọi cặp (đạm, chất béo) đều đạt được *nếu cho phép hệ số âm*. Trong thực tế số kg không thể âm, nên chỉ đạt được các khẩu phần nằm trong góc giữa hai vector, tức các tổ hợp với $a, b \ge 0$. Ví dụ khẩu phần $(10, 20)$ đòi hỏi $a = -2/3 < 0$, không trộn được. Tập các tổ hợp với hệ số không âm gọi là *nón*; nó là đối tượng chính của quy hoạch tuyến tính trong khóa Tối ưu.
 
-Cùng ý đó xuất hiện trong pha màu (màn hình trộn đỏ, lục, lam với cường độ không âm), trong hoá học (cân bằng phương trình phản ứng), và trong học máy (lớp tuyến tính của mạng nơ-ron tính tổ hợp tuyến tính của các đặc trưng).
+Cùng ý đó xuất hiện trong pha màu (màn hình trộn đỏ, lục, lam với cường độ không âm), trong hóa học (cân bằng phương trình phản ứng), và trong học máy (lớp tuyến tính của mạng nơ-ron tính tổ hợp tuyến tính của các đặc trưng).
 
 ## 6. Bài tập và mở rộng
 
@@ -152,7 +152,7 @@ Cùng ý đó xuất hiện trong pha màu (màn hình trộn đỏ, lục, lam 
 **Bậc 2: Hiểu khái niệm.**
 
 3. Tập $L = \{(1, 2) + t(3, -1) : t \in \mathbb{R}\}$ có thể là $\operatorname{span}(S)$ của một tập $S$ nào đó không? Vì sao?
-4. Nếu $v_1, v_2 \in \mathbb{R}^3$ thoả mãn $\operatorname{span}\{v_1, v_2\}$ chỉ là một đường thẳng đi qua gốc toạ độ, thì mối quan hệ giữa $v_1$ và $v_2$ là gì?
+4. Nếu $v_1, v_2 \in \mathbb{R}^3$ thoả mãn $\operatorname{span}\{v_1, v_2\}$ chỉ là một đường thẳng đi qua gốc tọa độ, thì mối quan hệ giữa $v_1$ và $v_2$ là gì?
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 2)</summary>
@@ -188,7 +188,7 @@ Cùng ý đó xuất hiện trong pha màu (màn hình trộn đỏ, lục, lam 
 
 **Bậc 5: Khám phá mở rộng.**
 
-8. Trong đồ hoạ máy tính, một tam giác có ba đỉnh $A, B, C \in \mathbb{R}^3$. Tập hợp các tổ hợp $c_1 A + c_2 B + c_3 C$ với $c_1, c_2, c_3 \ge 0$ và $c_1 + c_2 + c_3 = 1$ (gọi là *toạ độ trọng tâm* hay *tổ hợp lồi*) tạo thành hình gì? Tại sao điều kiện $c_1 + c_2 + c_3 = 1$ lại xuất hiện khi ta chuyển từ không gian sinh (gắn với gốc $O$) sang hình học của các điểm?
+8. Trong đồ hoạ máy tính, một tam giác có ba đỉnh $A, B, C \in \mathbb{R}^3$. Tập hợp các tổ hợp $c_1 A + c_2 B + c_3 C$ với $c_1, c_2, c_3 \ge 0$ và $c_1 + c_2 + c_3 = 1$ (gọi là *tọa độ trọng tâm* hay *tổ hợp lồi*) tạo thành hình gì? Tại sao điều kiện $c_1 + c_2 + c_3 = 1$ lại xuất hiện khi ta chuyển từ không gian sinh (gắn với gốc $O$) sang hình học của các điểm?
 
 **Luyện tập thêm.**
 
@@ -251,7 +251,7 @@ Giải $c_1(2, -1) + c_2(1, 2) = (5, 1)$: ta có $2c_1 + c_2 = 5$ và $-c_1 + 2c
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Để ý $v_3 = v_1 + v_2$, nên $v_3$ là tổ hợp tuyến tính của $v_1, v_2$. Do đó $\operatorname{span}\{v_1, v_2, v_3\} = \operatorname{span}\{v_1, v_2\}$. Vì $v_1, v_2$ không cùng phương, tập sinh là một **mặt phẳng** qua gốc toạ độ (có phương trình $x + y - z = 0$).
+Để ý $v_3 = v_1 + v_2$, nên $v_3$ là tổ hợp tuyến tính của $v_1, v_2$. Do đó $\operatorname{span}\{v_1, v_2, v_3\} = \operatorname{span}\{v_1, v_2\}$. Vì $v_1, v_2$ không cùng phương, tập sinh là một **mặt phẳng** qua gốc tọa độ (có phương trình $x + y - z = 0$).
 
 </details>
 

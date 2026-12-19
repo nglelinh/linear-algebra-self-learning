@@ -14,9 +14,9 @@ excerpt: "Trừ trung bình, lấy SVD của ma trận dữ liệu: các vector 
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- thực hiện PCA: trừ trung bình, tính SVD (hoặc chéo hoá hiệp phương sai), chiếu dữ liệu lên $k$ thành phần chính;
+- thực hiện PCA: trừ trung bình, tính SVD (hoặc chéo hóa hiệp phương sai), chiếu dữ liệu lên $k$ thành phần chính;
 - giải thích thành phần chính là hướng có phương sai lớn nhất và tính tỷ lệ phương sai giải thích;
-- nhận biết khi nào cần chuẩn hoá các đặc trưng trước khi làm PCA.
+- nhận biết khi nào cần chuẩn hóa các đặc trưng trước khi làm PCA.
 
 </div>
 
@@ -24,7 +24,7 @@ excerpt: "Trừ trung bình, lấy SVD của ma trận dữ liệu: các vector 
 
 Cho bốn điểm dữ liệu trong mặt phẳng: $(3, 2)$, $(2, 3)$, $(0, -1)$, $(-1, 0)$. Chúng nằm gần đường thẳng hướng $(1, 1)$ đi qua tâm $(1, 1)$.
 
-**Câu hỏi:** Nếu chỉ được giữ **một** con số cho mỗi điểm, ta nên giữ toạ độ theo hướng nào để mất ít thông tin nhất, và thuật toán SVD giúp tính hướng đó như thế nào?
+**Câu hỏi:** Nếu chỉ được giữ **một** con số cho mỗi điểm, ta nên giữ tọa độ theo hướng nào để mất ít thông tin nhất, và thuật toán SVD giúp tính hướng đó như thế nào?
 
 ## 2. Trực giác và Khám phá
 
@@ -35,9 +35,9 @@ Bài 10-06 đã trả lời: hướng giữ lại nhiều thông tin nhất là 
 1. **Trừ trung bình**: $\mu = \tfrac1n\sum x_j$; lập ma trận $X$ cỡ $n \times d$ có hàng thứ $j$ là $(x_j - \mu)^T$.
 2. **Hiệp phương sai**: $C = \dfrac{1}{n - 1}X^TX$ (đối xứng, nửa xác định dương).
 3. **SVD**: $X = U\Sigma V^T$. Khi đó $C = V\dfrac{\Sigma^T\Sigma}{n - 1}V^T$: các cột $v_1, \dots, v_d$ của $V$ là **thành phần chính**, và phương sai dọc $v_i$ là $\lambda_i = \dfrac{\sigma_i^2}{n - 1}$.
-4. **Chiếu**: toạ độ mới (điểm số) là $Z_k = XV_k = U_k\Sigma_k$, cỡ $n \times k$.
+4. **Chiếu**: tọa độ mới (điểm số) là $Z_k = XV_k = U_k\Sigma_k$, cỡ $n \times k$.
 
-**Chuẩn hoá:** PCA nhạy với đơn vị đo: một đặc trưng đo bằng mét và một đặc trưng đo bằng milimét sẽ cho kết quả rất khác. Khi các đặc trưng có đơn vị khác nhau, chia mỗi cột của $X$ cho độ lệch chuẩn của nó trước khi làm PCA (tương đương làm PCA trên ma trận tương quan).
+**Chuẩn hóa:** PCA nhạy với đơn vị đo: một đặc trưng đo bằng mét và một đặc trưng đo bằng milimét sẽ cho kết quả rất khác. Khi các đặc trưng có đơn vị khác nhau, chia mỗi cột của $X$ cho độ lệch chuẩn của nó trước khi làm PCA (tương đương làm PCA trên ma trận tương quan).
 
 {% include interactive-frame.html path="interactives/chapter11/pca.html" title="Minh hoạ: PCA với đám mây điểm" description="Kéo các điểm, xem trục chính PC1, PC2 và phần trăm phương sai giữ lại." height="660px" %}
 
@@ -47,7 +47,7 @@ Bài 10-06 đã trả lời: hướng giữ lại nhiều thông tin nhất là 
 
 ### Video ngắn: PCA là vector riêng của ma trận hiệp phương sai
 
-{% include reel.html src="pca-covariance-eigen.mp4" caption="200 điểm có ma trận hiệp phương sai Σ = [10 6; 6 5]. Quay trục thử: phương sai hình chiếu uᵀΣu lớn nhất bằng 14 ở 33,7° và nhỏ nhất bằng 1 ở hướng vuông góc. Σ biến đường tròn đơn vị thành elip; chỉ hai hướng (3; 2) và (2; −3) không bị lệch: đó là vectơ riêng. λ² − 15λ + 14 = 0 cho λ = 14 và 1, trục chính giữ 14/15 ≈ 93,3% phương sai. So sánh hồi quy y theo x (hệ số góc 0,6), x theo y (5/6) và trục chính (2/3). Đổi đơn vị y × 10 làm trục chính quay tới 83° (giữ 99,5%), nên cần chuẩn hoá. Bản im lặng." %}
+{% include reel.html src="pca-covariance-eigen.mp4" caption="200 điểm có ma trận hiệp phương sai Σ = [10 6; 6 5]. Quay trục thử: phương sai hình chiếu uᵀΣu lớn nhất bằng 14 ở 33,7° và nhỏ nhất bằng 1 ở hướng vuông góc. Σ biến đường tròn đơn vị thành elip; chỉ hai hướng (3; 2) và (2; −3) không bị lệch: đó là vector riêng. λ² − 15λ + 14 = 0 cho λ = 14 và 1, trục chính giữ 14/15 ≈ 93,3% phương sai. So sánh hồi quy y theo x (hệ số góc 0,6), x theo y (5/6) và trục chính (2/3). Đổi đơn vị y × 10 làm trục chính quay tới 83° (giữ 99,5%), nên cần chuẩn hóa. Bản im lặng." %}
 
 ## 3. Định nghĩa và Kết quả chính
 
@@ -87,10 +87,10 @@ $X^TX$ có trị riêng $18$ (hướng $(1, 1)$) và $2$ (hướng $(1, -1)$), n
 
 ## 5. Ứng dụng
 
-- **Trực quan hoá.** Chiếu dữ liệu nhiều chiều (ảnh, biểu hiện gen, embedding) lên hai thành phần chính đầu để vẽ trên mặt phẳng.
+- **Trực quan hóa.** Chiếu dữ liệu nhiều chiều (ảnh, biểu hiện gen, embedding) lên hai thành phần chính đầu để vẽ trên mặt phẳng.
 - **Khuôn mặt riêng (eigenfaces).** Mỗi ảnh khuôn mặt $64 \times 64$ là một vector trong $\mathbb{R}^{4096}$; vài chục thành phần chính đã đủ để nhận dạng và tái tạo khá tốt.
 - **Phân tích dữ liệu bỏ phiếu đa chiều (Tòa án Tối cao Hoa Kỳ, 1994–2005).** Xét ma trận dữ liệu $A \in \mathbb{R}^{9 \times 911}$ ghi lại phiếu biểu quyết của $9$ thẩm phán trong $911$ vụ án ($+1$ nếu bỏ phiếu cùng đa số, $-1$ nếu thuộc thiểu số). Phân rã SVD của $A$ cho thấy chỉ hai thành phần kỳ dị đầu tiên ($\mathbf{u}_1, \mathbf{u}_2$) đã giải thích phần lớn cấu trúc dữ liệu: $\mathbf{u}_1$ đo mức độ đồng thuận chung (các vụ nhất trí cao), còn tọa độ trên $\mathbf{u}_2$ sắp xếp tự nhiên $9$ thẩm phán dọc theo một trục quan điểm một chiều (từ bảo thủ đến tự do) mà không cần bất kỳ nhãn chính trị nào từ trước.
-- **Liên hệ học sâu.** PCA là một *autoencoder tuyến tính*: mã hoá $z = V_k^T(x - \mu)$, giải mã $\hat x = \mu + V_kz$, và Định lý 1 nói đây là cặp mã hoá–giải mã tuyến tính có sai số tái tạo nhỏ nhất (khoá Học sâu, Chương 12).
+- **Liên hệ học sâu.** PCA là một *autoencoder tuyến tính*: mã hóa $z = V_k^T(x - \mu)$, giải mã $\hat x = \mu + V_kz$, và Định lý 1 nói đây là cặp mã hóa–giải mã tuyến tính có sai số tái tạo nhỏ nhất (khóa Học sâu, Chương 12).
 
 ```python
 import numpy as np
@@ -115,12 +115,12 @@ Trung bình $\mu = \left(\frac{2+4+6}{3}, \frac{4+2+6}{3}\right) = (4, 4)$. Tr�
 
 ### Bậc 2: Hiểu khái niệm
 
-2. Tại sao trước khi chạy PCA ta bắt buộc phải trừ trung bình $\mu$ (quy tâm dữ liệu về gốc toạ độ)? Điều gì xảy ra nếu ta chạy SVD trực tiếp lên ma trận dữ liệu chưa trừ trung bình khi đám mây điểm nằm rất xa gốc toạ độ?
+2. Tại sao trước khi chạy PCA ta bắt buộc phải trừ trung bình $\mu$ (quy tâm dữ liệu về gốc tọa độ)? Điều gì xảy ra nếu ta chạy SVD trực tiếp lên ma trận dữ liệu chưa trừ trung bình khi đám mây điểm nằm rất xa gốc tọa độ?
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Nếu không trừ trung bình, $v_1$ của SVD sẽ cố gắng tìm đường thẳng đi qua **gốc toạ độ** $(0, 0)$ gần đám mây điểm nhất, tức là hướng từ gốc toạ độ tới tâm $\mu$ của đám mây, chứ không phải hướng trải dài (phương sai lớn nhất) bên trong đám mây dữ liệu.
+Nếu không trừ trung bình, $v_1$ của SVD sẽ cố gắng tìm đường thẳng đi qua **gốc tọa độ** $(0, 0)$ gần đám mây điểm nhất, tức là hướng từ gốc tọa độ tới tâm $\mu$ của đám mây, chứ không phải hướng trải dài (phương sai lớn nhất) bên trong đám mây dữ liệu.
 
 </details>
 
@@ -137,12 +137,12 @@ Vì $X = U \Sigma V^T$ và $V$ là ma trận trực giao, các cột $v_1, \dots
 
 ### Bậc 4: So sánh và Tư duy phản biện
 
-4. So sánh đường thẳng hồi quy tuyến tính (tối thiểu hoá tổng bình phương sai số theo phương thẳng đứng $y$) và thành phần chính thứ nhất PC1 (tối thiểu hoá tổng bình phương khoảng cách vuông góc tới đường thẳng) trên cùng một tập điểm 2D $(x, y)$. Khi nào hai đường thẳng này khác nhau đáng kể?
+4. So sánh đường thẳng hồi quy tuyến tính (tối thiểu hóa tổng bình phương sai số theo phương thẳng đứng $y$) và thành phần chính thứ nhất PC1 (tối thiểu hóa tổng bình phương khoảng cách vuông góc tới đường thẳng) trên cùng một tập điểm 2D $(x, y)$. Khi nào hai đường thẳng này khác nhau đáng kể?
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Hồi quy tuyến tính tối thiểu hoá $\sum (y_i - \hat y_i)^2$ theo phương thẳng đứng, coi $x$ là biến không có nhiễu và không đối xứng giữa $x, y$. PC1 tối thiểu hoá $\sum d_\perp(x_i, y_i)^2$ vuông góc với đường thẳng, hoàn toàn đối xứng giữa các trục (nhưng phụ thuộc tỷ lệ đơn vị đo). Khi dữ liệu có độ phân tán lớn và hai trục không chuẩn hoá giống nhau (hoặc khi hệ số góc không quá nhỏ), hai đường thẳng sẽ lệch nhau rõ rệt.
+Hồi quy tuyến tính tối thiểu hóa $\sum (y_i - \hat y_i)^2$ theo phương thẳng đứng, coi $x$ là biến không có nhiễu và không đối xứng giữa $x, y$. PC1 tối thiểu hóa $\sum d_\perp(x_i, y_i)^2$ vuông góc với đường thẳng, hoàn toàn đối xứng giữa các trục (nhưng phụ thuộc tỷ lệ đơn vị đo). Khi dữ liệu có độ phân tán lớn và hai trục không chuẩn hóa giống nhau (hoặc khi hệ số góc không quá nhỏ), hai đường thẳng sẽ lệch nhau rõ rệt.
 
 </details>
 
@@ -172,12 +172,12 @@ $\operatorname{tr} C = \sum_i C_{ii}$ là tổng phương sai của từng đặ
 
 </details>
 
-**Bài tập 3.** Hai đặc trưng: chiều cao (m, phương sai $0{,}01$) và cân nặng (kg, phương sai $100$), tương quan $0{,}7$. PCA không chuẩn hoá cho thành phần chính thứ nhất gần như trùng hướng nào? Vì sao nên chuẩn hoá?
+**Bài tập 3.** Hai đặc trưng: chiều cao (m, phương sai $0{,}01$) và cân nặng (kg, phương sai $100$), tương quan $0{,}7$. PCA không chuẩn hóa cho thành phần chính thứ nhất gần như trùng hướng nào? Vì sao nên chuẩn hóa?
 
 <details>
 <summary>Đáp án</summary>
 
-Gần như trùng trục cân nặng, vì phương sai cân nặng lớn hơn $10^4$ lần: kết quả phản ánh đơn vị đo chứ không phản ánh cấu trúc. Sau chuẩn hoá, ma trận tương quan $\begin{bmatrix} 1 & 0{,}7 \\ 0{,}7 & 1 \end{bmatrix}$ cho $v_1 = \tfrac{1}{\sqrt2}(1, 1)$ với tỷ lệ $85\%$.
+Gần như trùng trục cân nặng, vì phương sai cân nặng lớn hơn $10^4$ lần: kết quả phản ánh đơn vị đo chứ không phản ánh cấu trúc. Sau chuẩn hóa, ma trận tương quan $\begin{bmatrix} 1 & 0{,}7 \\ 0{,}7 & 1 \end{bmatrix}$ cho $v_1 = \tfrac{1}{\sqrt2}(1, 1)$ với tỷ lệ $85\%$.
 
 </details>
 
@@ -186,7 +186,7 @@ Gần như trùng trục cân nặng, vì phương sai cân nặng lớn hơn $1
 <details>
 <summary>Đáp án</summary>
 
-Không chuẩn hoá, tỷ lệ phương sai giải thích xấp xỉ $92\%, 5\%, 2\%, 0{,}5\%$: hai thành phần đầu giữ khoảng $98\%$. Trên hình chiếu, loài *setosa* tách hẳn, hai loài còn lại chồng lên nhau một phần.
+Không chuẩn hóa, tỷ lệ phương sai giải thích xấp xỉ $92\%, 5\%, 2\%, 0{,}5\%$: hai thành phần đầu giữ khoảng $98\%$. Trên hình chiếu, loài *setosa* tách hẳn, hai loài còn lại chồng lên nhau một phần.
 
 </details>
 
@@ -217,7 +217,7 @@ $\operatorname{tr} C = 7$, $\det C = 6$, nên trị riêng của $C$ là $\lambd
 
 </details>
 
-**Bài tập 8.** Với $4$ điểm trong Bài tập 5, hãy tính toạ độ chiếu $1$ chiều $z = Xv_1$, điểm tái tạo $2$ chiều $\hat{X} = z v_1^T$ và tổng bình phương sai số tái tạo $\|X - \hat{X}\|_F^2$.
+**Bài tập 8.** Với $4$ điểm trong Bài tập 5, hãy tính tọa độ chiếu $1$ chiều $z = Xv_1$, điểm tái tạo $2$ chiều $\hat{X} = z v_1^T$ và tổng bình phương sai số tái tạo $\|X - \hat{X}\|_F^2$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -226,7 +226,7 @@ Với $v_1 = \frac{1}{\sqrt{2}}(1, 1)^T$, ta có $z = Xv_1 = (-2\sqrt{2},\, 0,\,
 
 </details>
 
-**Bài tập 9.** Giả sử trong một bộ dữ liệu có $2$ đặc trưng $(x_1, x_2)$ với phương sai bằng nhau, ta vô tình nhân bản thêm một cột giống hệt $x_1$ (thành $(x_1, x_2, x_1)$) mà không chuẩn hoá lại. Điều này ảnh hưởng thế nào đến tổng phương sai và hướng thành phần chính thứ nhất?
+**Bài tập 9.** Giả sử trong một bộ dữ liệu có $2$ đặc trưng $(x_1, x_2)$ với phương sai bằng nhau, ta vô tình nhân bản thêm một cột giống hệt $x_1$ (thành $(x_1, x_2, x_1)$) mà không chuẩn hóa lại. Điều này ảnh hưởng thế nào đến tổng phương sai và hướng thành phần chính thứ nhất?
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -235,7 +235,7 @@ Tổng phương sai tăng thêm đúng bằng $\operatorname{Var}(x_1)$, và hư
 
 </details>
 
-**Bài tập 10 (nâng cao).** Chứng minh rằng trong mọi vector đơn vị $v \in \mathbb{R}^d$, hướng tối đa hoá phương sai chiếu $\frac{1}{n-1}\|Xv\|_2^2$ chính là vector kỳ dị phải thứ nhất $v_1$ của ma trận dữ liệu đã quy tâm $X$, với giá trị lớn nhất bằng $\frac{\sigma_1^2}{n-1}$.
+**Bài tập 10 (nâng cao).** Chứng minh rằng trong mọi vector đơn vị $v \in \mathbb{R}^d$, hướng tối đa hóa phương sai chiếu $\frac{1}{n-1}\|Xv\|_2^2$ chính là vector kỳ dị phải thứ nhất $v_1$ của ma trận dữ liệu đã quy tâm $X$, với giá trị lớn nhất bằng $\frac{\sigma_1^2}{n-1}$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -251,6 +251,6 @@ Dấu bằng đạt được khi $c = (\pm 1, 0, \dots, 0)^T$, tức $v = \pm v_
 <div class="content-box summary-box textbook-block" markdown="1">
 - PCA: trừ trung bình, $X = U\Sigma V^T$; thành phần chính là các cột của $V$, phương sai là $\sigma_i^2/(n - 1)$.
 - $v_1$ là hướng phương sai lớn nhất; $\operatorname{span}(v_1, \dots, v_k)$ là không gian $k$ chiều khớp tốt nhất theo khoảng cách vuông góc.
-- Tỷ lệ phương sai giải thích $\sum_{i \le k}\sigma_i^2/\sum\sigma_i^2$; chuẩn hoá khi các đặc trưng có đơn vị khác nhau.
+- Tỷ lệ phương sai giải thích $\sum_{i \le k}\sigma_i^2/\sum\sigma_i^2$; chuẩn hóa khi các đặc trưng có đơn vị khác nhau.
 - PCA là autoencoder tuyến tính tối ưu.
 </div>

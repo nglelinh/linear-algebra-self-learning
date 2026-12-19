@@ -44,11 +44,11 @@ Hãy ghép hai phép biến đổi $B$ rồi $A$ trong khung tương tác và xe
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-lemma" markdown="1">
-**Bổ đề 1.** Nếu $E$ là ma trận sơ cấp (Bài 3.4) thì $\det(EM) = \det E \cdot \det M$ với mọi $M$ cùng cấp.
+**Bổ đề 1.** Nếu $E$ là ma trận sơ cấp (Bài 03-04) thì $\det(EM) = \det E \cdot \det M$ với mọi $M$ cùng cấp.
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** $EM$ là $M$ sau một phép biến đổi hàng. Theo Định lý 2 Bài 4.2, $\det(EM) = c \det M$, với $c = -1$ (đổi chỗ hàng), $c$ (nhân hàng với $c$) hoặc $1$ (cộng bội hàng). Lấy $M = I$ thấy $\det E = c$.
+**Chứng minh.** $EM$ là $M$ sau một phép biến đổi hàng. Theo Định lý 2 Bài 04-02, $\det(EM) = c \det M$, với $c = -1$ (đổi chỗ hàng), $c$ (nhân hàng với $c$) hoặc $1$ (cộng bội hàng). Lấy $M = I$ thấy $\det E = c$.
 </div>
 
 <div class="textbook-theorem" markdown="1">
@@ -56,7 +56,7 @@ Hãy ghép hai phép biến đổi $B$ rồi $A$ trong khung tương tác và xe
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Nếu $A$ không khả nghịch thì $AB$ cũng không khả nghịch (nếu $AB$ khả nghịch thì $A \cdot B(AB)^{-1} = I$, nên $A$ khả nghịch theo Định lý 3 Bài 3.3), nên cả hai vế bằng $0$. Nếu $A$ khả nghịch thì $A = E_1 E_2 \cdots E_k$ là tích các ma trận sơ cấp: Gauss–Jordan cho $F_k \cdots F_1 A = I$ (Bài 3.3), nên $A = F_1^{-1} \cdots F_k^{-1}$, và nghịch đảo của ma trận sơ cấp lại là ma trận sơ cấp (Bài 3.4). Áp dụng Bổ đề 1 nhiều lần:
+**Chứng minh.** Nếu $A$ không khả nghịch thì $AB$ cũng không khả nghịch (nếu $AB$ khả nghịch thì $A \cdot B(AB)^{-1} = I$, nên $A$ khả nghịch theo Định lý 3 Bài 03-03), nên cả hai vế bằng $0$. Nếu $A$ khả nghịch thì $A = E_1 E_2 \cdots E_k$ là tích các ma trận sơ cấp: Gauss–Jordan cho $F_k \cdots F_1 A = I$ (Bài 03-03), nên $A = F_1^{-1} \cdots F_k^{-1}$, và nghịch đảo của ma trận sơ cấp lại là ma trận sơ cấp (Bài 03-04). Áp dụng Bổ đề 1 nhiều lần:
 
 $$
 \det(AB) = \det E_1 \det(E_2 \cdots E_k B) = \dots = \det E_1 \cdots \det E_k \det B,
@@ -74,7 +74,7 @@ và cũng theo cách đó $\det A = \det E_1 \cdots \det E_k$.
 </div>
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 2 (Định thức của chuyển vị).** $\det A^T = \det A$. Do đó mọi tính chất theo hàng ở Bài 4.2 cũng đúng theo cột.
+**Định lý 2 (Định thức của chuyển vị).** $\det A^T = \det A$. Do đó mọi tính chất theo hàng ở Bài 04-02 cũng đúng theo cột.
 </div>
 
 <div class="textbook-proof" markdown="1">
@@ -86,7 +86,7 @@ và cũng theo cách đó $\det A = \det E_1 \cdots \det E_k$.
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh (phác thảo).** Với hình vuông cạnh $h$ đặt tại điểm $p$, ảnh là hình bình hành dựng trên $hAe_1, hAe_2$ (tịnh tiến theo $Ap$), có diện tích $h^2 \lvert \det A \rvert$ theo Bài 4.1. Phủ $R$ bằng lưới ô vuông nhỏ, ảnh của lưới phủ $A(R)$, và cho $h \to 0$. Định nghĩa chặt chẽ của diện tích thuộc về Giải tích (tích phân bội).
+**Chứng minh (phác thảo).** Với hình vuông cạnh $h$ đặt tại điểm $p$, ảnh là hình bình hành dựng trên $hAe_1, hAe_2$ (tịnh tiến theo $Ap$), có diện tích $h^2 \lvert \det A \rvert$ theo Bài 04-01. Phủ $R$ bằng lưới ô vuông nhỏ, ảnh của lưới phủ $A(R)$, và cho $h \to 0$. Định nghĩa chặt chẽ của diện tích thuộc về Giải tích (tích phân bội).
 </div>
 
 ## 4. Ví dụ minh họa và Tính toán
@@ -105,12 +105,12 @@ và cũng theo cách đó $\det A = \det E_1 \cdots \det E_k$.
 
 ## 5. Ứng dụng
 
-- **Định thức Jacobi và đổi biến tích phân:** Một ánh xạ trơn $F : \mathbb{R}^2 \to \mathbb{R}^2$ gần một điểm thì giống phép biến đổi tuyến tính $x \mapsto J x$, với $J$ là ma trận Jacobi (ma trận các đạo hàm riêng). Theo Định lý 3, một ô nhỏ có diện tích $dA$ bị biến thành ô có diện tích xấp xỉ $\lvert \det J \rvert\, dA$. Đó là lý do có thừa số $\lvert \det J \rvert$ trong công thức đổi biến tích phân bội ở khoá Giải tích. Chẳng hạn với toạ độ cực $x = r\cos\theta$, $y = r\sin\theta$:
+- **Định thức Jacobi và đổi biến tích phân:** Một ánh xạ trơn $F : \mathbb{R}^2 \to \mathbb{R}^2$ gần một điểm thì giống phép biến đổi tuyến tính $x \mapsto J x$, với $J$ là ma trận Jacobi (ma trận các đạo hàm riêng). Theo Định lý 3, một ô nhỏ có diện tích $dA$ bị biến thành ô có diện tích xấp xỉ $\lvert \det J \rvert\, dA$. Đó là lý do có thừa số $\lvert \det J \rvert$ trong công thức đổi biến tích phân bội ở khóa Giải tích. Chẳng hạn với tọa độ cực $x = r\cos\theta$, $y = r\sin\theta$:
   $$
   \det J = \begin{vmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{vmatrix} = r,
   $$
   nên $dx\,dy = r\, dr\, d\theta$: một ô nhỏ $dr \times d\theta$ ở xa gốc thì to hơn ô gần gốc, tỷ lệ với $r$.
-- **Xác suất nhiều chiều:** Mật độ chuẩn nhiều chiều có thừa số chuẩn hoá $1/\sqrt{\det \Sigma}$, với $\Sigma$ là ma trận hiệp phương sai: $\sqrt{\det \Sigma}$ đo "thể tích" của đám mây dữ liệu (Chương 10).
+- **Xác suất nhiều chiều:** Mật độ chuẩn nhiều chiều có thừa số chuẩn hóa $1/\sqrt{\det \Sigma}$, với $\Sigma$ là ma trận hiệp phương sai: $\sqrt{\det \Sigma}$ đo "thể tích" của đám mây dữ liệu (Chương 10).
 
 ## 6. Bài tập và mở rộng
 
@@ -159,7 +159,7 @@ Diện tích mới là $6 \cdot \lvert -12 \rvert = 72$. Vì $\det(AB) < 0$, đ�
 
 ### Tầng 3: Vận dụng & Mô hình hóa
 
-**Câu 5.** Xét phép đổi biến sang toạ độ cầu trong $\mathbb{R}^3$: $x = \rho\sin\phi\cos\theta$, $y = \rho\sin\phi\sin\theta$, $z = \rho\cos\phi$. Tính định thức Jacobi $\det J = \frac{\partial(x, y, z)}{\partial(\rho, \phi, \theta)}$ để tìm yếu tố thể tích $dx\,dy\,dz$.
+**Câu 5.** Xét phép đổi biến sang tọa độ cầu trong $\mathbb{R}^3$: $x = \rho\sin\phi\cos\theta$, $y = \rho\sin\phi\sin\theta$, $z = \rho\cos\phi$. Tính định thức Jacobi $\det J = \frac{\partial(x, y, z)}{\partial(\rho, \phi, \theta)}$ để tìm yếu tố thể tích $dx\,dy\,dz$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>

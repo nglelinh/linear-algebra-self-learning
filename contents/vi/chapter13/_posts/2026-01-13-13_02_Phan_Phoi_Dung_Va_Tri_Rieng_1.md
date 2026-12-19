@@ -41,7 +41,7 @@ Thử nghiệm kéo điểm xuất phát $x_0$ trong tam giác xác suất bên 
 
 ### Video ngắn: Chuỗi Markov hội tụ về phân phối dừng
 
-{% include reel.html src="markov-stationary.mp4" caption="Thời tiết: P = [0,8 0,4; 0,2 0,6]. Bắt đầu từ nắng chắc chắn hay mưa chắc chắn, xác suất nắng đều tiến về 2/3: phân phối dừng π = (2/3; 1/3), vectơ riêng ứng với trị riêng 1. Sai số co lại 0,4 lần mỗi ngày. Mô phỏng 60 ngày: tỷ lệ ngày nắng ≈ 0,67. Bản im lặng." %}
+{% include reel.html src="markov-stationary.mp4" caption="Thời tiết: P = [0,8 0,4; 0,2 0,6]. Bắt đầu từ nắng chắc chắn hay mưa chắc chắn, xác suất nắng đều tiến về 2/3: phân phối dừng π = (2/3; 1/3), vector riêng ứng với trị riêng 1. Sai số co lại 0,4 lần mỗi ngày. Mô phỏng 60 ngày: tỷ lệ ngày nắng ≈ 0,67. Bản im lặng." %}
 
 Tuy nhiên, hai hiện tượng có thể phá hỏng sự hội tụ đẹp đẽ này:
 - **Không duy nhất:** Với $P = I$ (không ai di chuyển), mọi phân phối đều dừng! Tổng quát, nếu chuỗi tách thành hai nhóm trạng thái không liên lạc với nhau, mỗi nhóm có phân phối dừng riêng, và trị riêng $1$ có bội lớn hơn $1$.
@@ -63,7 +63,7 @@ Tuy nhiên, hai hiện tượng có thể phá hỏng sự hội tụ đẹp đ�
 Với $P^Ty = \lambda y$, $y \neq 0$, chọn $i$ có $\lvert y_i\rvert$ lớn nhất. Khi đó $\lvert\lambda\rvert\lvert y_i\rvert = \lvert\sum_jp_{ji}y_j\rvert \le \sum_jp_{ji}\lvert y_i\rvert = \lvert y_i\rvert$, nên $\lvert\lambda\rvert \le 1$. Lại dùng $P$ và $P^T$ có cùng trị riêng.
 </div>
 
-Trị riêng $1$ có vector riêng; người ta chứng minh được luôn chọn được một vector riêng không âm (định lý Perron–Frobenius dạng yếu), và chuẩn hoá cho tổng bằng $1$ được một phân phối dừng. Vậy **mọi chuỗi Markov hữu hạn trạng thái có ít nhất một phân phối dừng**.
+Trị riêng $1$ có vector riêng; người ta chứng minh được luôn chọn được một vector riêng không âm (định lý Perron–Frobenius dạng yếu), và chuẩn hóa cho tổng bằng $1$ được một phân phối dừng. Vậy **mọi chuỗi Markov hữu hạn trạng thái có ít nhất một phân phối dừng**.
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa (Chuỗi chính quy).** Ma trận ngẫu nhiên $P$ là **chính quy** (regular) nếu có $k$ sao cho mọi phần tử của $P^k$ đều dương: từ mọi trạng thái có thể tới mọi trạng thái trong đúng $k$ bước.
@@ -110,7 +110,7 @@ Trong thống kê Bayes và vật lý thống kê, ta cần lấy mẫu từ m�
 <summary>Đáp án Tầng 1</summary>
 
 1. $a = 0{,}3$, $b = 0{,}1$: $\pi = (\tfrac{0{,}1}{0{,}4}, \tfrac{0{,}3}{0{,}4}) = (0{,}25;\ 0{,}75)$. Về lâu dài nhãn B chiếm $75\%$ thị phần.
-2. Từ hàng 1: $0{,}5\pi_1 = 0{,}25\pi_2 \implies \pi_2 = 2\pi_1$; từ hàng 3: $0{,}5\pi_3 = 0{,}25\pi_2 \implies \pi_3 = \pi_1$. Chuẩn hoá: $\pi = (\tfrac14, \tfrac12, \tfrac14)$ (bước ngẫu nhiên "lười" trên đường $1 - 2 - 3$).
+2. Từ hàng 1: $0{,}5\pi_1 = 0{,}25\pi_2 \implies \pi_2 = 2\pi_1$; từ hàng 3: $0{,}5\pi_3 = 0{,}25\pi_2 \implies \pi_3 = \pi_1$. Chuẩn hóa: $\pi = (\tfrac14, \tfrac12, \tfrac14)$ (bước ngẫu nhiên "lười" trên đường $1 - 2 - 3$).
 
 </details>
 
@@ -139,7 +139,7 @@ Trong thống kê Bayes và vật lý thống kê, ta cần lấy mẫu từ m�
 <summary>Gợi ý Tầng 3</summary>
 
 5. $P = \begin{bmatrix} A & 0 \\ 0 & B \end{bmatrix}$ với $A$, $B$ ngẫu nhiên $2 \times 2$. Nếu $\alpha$, $\beta$ là phân phối dừng của $A$, $B$ thì $(\alpha, 0)$, $(0, \beta)$ và mọi tổ hợp lồi $t(\alpha, 0) + (1 - t)(0, \beta)$ đều dừng.
-6. Không chính quy: $P^3 = I$, mọi luỹ thừa của $P$ luôn có số $0$. Trị riêng là ba căn bậc ba của $1$: $1$, $e^{\pm 2\pi i/3}$ (đều có môđun $1$). Phân phối dừng duy nhất $(\tfrac13, \tfrac13, \tfrac13)$, nhưng $P^kx_0$ không hội tụ nếu $x_0 \ne \pi$.
+6. Không chính quy: $P^3 = I$, mọi lũy thừa của $P$ luôn có số $0$. Trị riêng là ba căn bậc ba của $1$: $1$, $e^{\pm 2\pi i/3}$ (đều có môđun $1$). Phân phối dừng duy nhất $(\tfrac13, \tfrac13, \tfrac13)$, nhưng $P^kx_0$ không hội tụ nếu $x_0 \ne \pi$.
 {: start="5"}
 
 </details>

@@ -89,7 +89,7 @@ Số $ad - bc$ là *định thức* của $A$. Chương 04 mở rộng nó cho m
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** (1) Đẳng thức $AA^{-1} = A^{-1}A = I$ cũng nói rằng $A$ là nghịch đảo của $A^{-1}$. (2) $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AA^{-1} = I$, và tương tự $(B^{-1}A^{-1})(AB) = I$. (3) Dùng $(XY)^T = Y^T X^T$ (Bài 3.5): $A^T (A^{-1})^T = (A^{-1}A)^T = I^T = I$, và tương tự theo thứ tự kia.
+**Chứng minh.** (1) Đẳng thức $AA^{-1} = A^{-1}A = I$ cũng nói rằng $A$ là nghịch đảo của $A^{-1}$. (2) $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AA^{-1} = I$, và tương tự $(B^{-1}A^{-1})(AB) = I$. (3) Dùng $(XY)^T = Y^T X^T$ (Bài 03-05): $A^T (A^{-1})^T = (A^{-1}A)^T = I^T = I$, và tương tự theo thứ tự kia.
 </div>
 
 Thứ tự đảo ngược ở (2) có lý do trực quan: mang tất rồi mang giày, thì muốn tháo phải tháo giày trước rồi mới tháo tất.
@@ -116,7 +116,7 @@ Nếu trong quá trình khử, phần bên trái xuất hiện một hàng toàn
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** (1) ⇒ (2): $x = A^{-1}b$ là nghiệm, và nếu $Ax = b$ thì nhân trái với $A^{-1}$ được $x = A^{-1}b$. (2) ⇒ (3): lấy $b = 0$. (3) ⇒ (4): theo Bài 2.4, không có biến tự do nên có $n$ chốt. (4) ⇔ (5): ma trận vuông có $n$ chốt thì dạng rút gọn là $I$. (5) ⇒ (1): Gauss–Jordan trên $[A \mid I]$ chạy tới $[I \mid X]$, nên $AX = I$; các phép biến đổi sơ cấp đảo ngược được (Bài 3.4 viết chúng thành ma trận $E_k$ với $E_k \cdots E_1 A = I$), suy ra $XA = I$ với $X = E_k \cdots E_1$. (3) ⇔ (6): $Ax = 0$ là $\sum x_j a_j = 0$, đúng định nghĩa độc lập tuyến tính. (4) ⇔ (7): $n$ chốt nghĩa là cột cuối của $[A \mid b]$ không bao giờ có chốt, tức mọi $b$ thuộc span các cột. (1) ⇒ (8) hiển nhiên; (8) ⇒ (3): nếu $Ax = 0$ thì $x = BAx = 0$.
+**Chứng minh.** (1) ⇒ (2): $x = A^{-1}b$ là nghiệm, và nếu $Ax = b$ thì nhân trái với $A^{-1}$ được $x = A^{-1}b$. (2) ⇒ (3): lấy $b = 0$. (3) ⇒ (4): theo Bài 02-04, không có biến tự do nên có $n$ chốt. (4) ⇔ (5): ma trận vuông có $n$ chốt thì dạng rút gọn là $I$. (5) ⇒ (1): Gauss–Jordan trên $[A \mid I]$ chạy tới $[I \mid X]$, nên $AX = I$; các phép biến đổi sơ cấp đảo ngược được (Bài 03-04 viết chúng thành ma trận $E_k$ với $E_k \cdots E_1 A = I$), suy ra $XA = I$ với $X = E_k \cdots E_1$. (3) ⇔ (6): $Ax = 0$ là $\sum x_j a_j = 0$, đúng định nghĩa độc lập tuyến tính. (4) ⇔ (7): $n$ chốt nghĩa là cột cuối của $[A \mid b]$ không bao giờ có chốt, tức mọi $b$ thuộc span các cột. (1) ⇒ (8) hiển nhiên; (8) ⇒ (3): nếu $Ax = 0$ thì $x = BAx = 0$.
 </div>
 
 Điều (8) nói rằng với ma trận vuông, nghịch đảo một phía tự động là nghịch đảo hai phía. Với ma trận không vuông thì không đúng.
@@ -153,13 +153,13 @@ Kiểm tra một phần tử: hàng 1 của $A$ nhân cột 1 của $A^{-1}$ là
 
 ## 5. Ứng dụng
 
-Mật mã Hill (1929) mã hoá từng cặp chữ cái bằng một ma trận khả nghịch. Đánh số $A = 0, B = 1, \dots, Z = 25$ và làm mọi phép tính theo modulo 26. Chọn khoá $K = \begin{bmatrix} 3 & 3 \\ 2 & 5 \end{bmatrix}$.
+Mật mã Hill (1929) mã hóa từng cặp chữ cái bằng một ma trận khả nghịch. Đánh số $A = 0, B = 1, \dots, Z = 25$ và làm mọi phép tính theo modulo 26. Chọn khóa $K = \begin{bmatrix} 3 & 3 \\ 2 & 5 \end{bmatrix}$.
 
-- Mã hoá "HI" $= (7, 8)$: $K(7, 8) = (45, 54) \equiv (19, 2)$, tức "TC".
+- Mã hóa "HI" $= (7, 8)$: $K(7, 8) = (45, 54) \equiv (19, 2)$, tức "TC".
 - Giải mã cần $K^{-1}$ modulo 26. Ở đây $ad - bc = 9$, và $9 \cdot 3 = 27 \equiv 1$, nên $9^{-1} \equiv 3$. Công thức của Định lý 1 cho $K^{-1} \equiv 3\begin{bmatrix} 5 & -3 \\ -2 & 3 \end{bmatrix} \equiv \begin{bmatrix} 15 & 17 \\ 20 & 9 \end{bmatrix}$.
 - Kiểm tra: $K^{-1}(19, 2) = (319, 398) \equiv (7, 8)$, đúng "HI".
 
-Khoá chỉ dùng được khi $ad - bc$ khả nghịch modulo 26, tức nguyên tố cùng nhau với 26. Mật mã Hill ngày nay không còn an toàn (biết vài cặp bản rõ–bản mã là giải được $K$ bằng một hệ tuyến tính), nhưng các thuật toán mã khối hiện đại như AES vẫn có một bước trộn bằng nhân ma trận khả nghịch.
+Khóa chỉ dùng được khi $ad - bc$ khả nghịch modulo 26, tức nguyên tố cùng nhau với 26. Mật mã Hill ngày nay không còn an toàn (biết vài cặp bản rõ–bản mã là giải được $K$ bằng một hệ tuyến tính), nhưng các thuật toán mã khối hiện đại như AES vẫn có một bước trộn bằng nhân ma trận khả nghịch.
 
 ## 6. Bài tập và mở rộng
 
@@ -183,7 +183,7 @@ Gọi $v = (1, 1, 1)^T \ne 0$. Thành phần thứ $i$ của $Av$ là tổng cá
 
 </details>
 
-**Tầng 3 — Vận dụng tổng hợp.** Trong mật mã Hill modulo 26, khoá $K = \begin{bmatrix} 5 & 2 \\ 3 & 3 \end{bmatrix}$ có dùng để mã hoá được không? Nếu có, tìm $K^{-1} \pmod{26}$ và giải mã bản mã "BC" $= (1, 2)$.
+**Tầng 3 — Vận dụng tổng hợp.** Trong mật mã Hill modulo 26, khóa $K = \begin{bmatrix} 5 & 2 \\ 3 & 3 \end{bmatrix}$ có dùng để mã hóa được không? Nếu có, tìm $K^{-1} \pmod{26}$ và giải mã bản mã "BC" $= (1, 2)$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -232,7 +232,7 @@ $\dfrac12 \begin{bmatrix} 1 & 1 & -1 \\ -1 & 1 & 1 \\ 1 & -1 & 1 \end{bmatrix}$.
 <details>
 <summary>Đáp án</summary>
 
-Chứng minh như Định lý 2. Ví dụ $A = R$ (quay $90^\circ$), $B = S$ (trượt) ở Bài 3.2: $B^{-1}A^{-1} = S^{-1}R^{-1}$ và $A^{-1}B^{-1} = R^{-1}S^{-1}$ là nghịch đảo của $SR \ne RS$.
+Chứng minh như Định lý 2. Ví dụ $A = R$ (quay $90^\circ$), $B = S$ (trượt) ở Bài 03-02: $B^{-1}A^{-1} = S^{-1}R^{-1}$ và $A^{-1}B^{-1} = R^{-1}S^{-1}$ là nghịch đảo của $SR \ne RS$.
 
 </details>
 

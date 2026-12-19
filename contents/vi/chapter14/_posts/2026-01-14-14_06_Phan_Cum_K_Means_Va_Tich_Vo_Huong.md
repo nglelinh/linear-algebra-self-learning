@@ -67,11 +67,11 @@ J(C_1, \dots, C_k; \mu_1, \dots, \mu_k) = \sum_{j=1}^{k} \sum_{x_i \in C_j} \lVe
 $$
 </div>
 
-Lưu ý rằng một số tài liệu (chẳng hạn *Understanding Linear Algebra*) chuẩn hoá hàm mục tiêu bằng cách chia cho $n$, tức là xét $\frac{1}{n} J$, biểu thị **trung bình bình phương khoảng cách** từ mỗi điểm đến tâm cụm của nó. Vì $n$ là hằng số cố định của tập dữ liệu, cực tiểu hoá $J$ và cực tiểu hoá $\frac{1}{n} J$ là hoàn toàn tương đương.
+Lưu ý rằng một số tài liệu (chẳng hạn *Understanding Linear Algebra*) chuẩn hóa hàm mục tiêu bằng cách chia cho $n$, tức là xét $\frac{1}{n} J$, biểu thị **trung bình bình phương khoảng cách** từ mỗi điểm đến tâm cụm của nó. Vì $n$ là hằng số cố định của tập dữ liệu, cực tiểu hóa $J$ và cực tiểu hóa $\frac{1}{n} J$ là hoàn toàn tương đương.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 1 (Hình học tích vô hướng của phép gán cụm và tính tối ưu của tâm cụm).**
-1. **Quy tắc gán cụm qua tích vô hướng:** Với các tâm $\mu_1, \dots, \mu_k$ cố định, việc chọn $j$ sao cho $\lVert x_i - \mu_j \rVert^2$ nhỏ nhất tương đương với việc chọn $j$ cực tiểu hoá $\lVert \mu_j \rVert^2 - 2\mu_j^T x_i$. Ranh giới giữa hai cụm $j$ và $\ell$ là siêu phẳng $(\mu_j - \mu_\ell)^T x = \tfrac{1}{2}(\lVert \mu_j \rVert^2 - \lVert \mu_\ell \rVert^2)$.
+1. **Quy tắc gán cụm qua tích vô hướng:** Với các tâm $\mu_1, \dots, \mu_k$ cố định, việc chọn $j$ sao cho $\lVert x_i - \mu_j \rVert^2$ nhỏ nhất tương đương với việc chọn $j$ cực tiểu hóa $\lVert \mu_j \rVert^2 - 2\mu_j^T x_i$. Ranh giới giữa hai cụm $j$ và $\ell$ là siêu phẳng $(\mu_j - \mu_\ell)^T x = \tfrac{1}{2}(\lVert \mu_j \rVert^2 - \lVert \mu_\ell \rVert^2)$.
 2. **Tính tối ưu duy nhất của tâm cụm:** Với một cụm $C_j$ cố định và tâm $\mu_j = \tfrac{1}{\lvert C_j \rvert} \sum_{x_i \in C_j} x_i$, mọi vector $c \in \mathbb{R}^d$ đều thoả mãn
 
 $$
@@ -89,7 +89,7 @@ $$
 \lVert x_i - \mu_j \rVert^2 = (x_i - \mu_j)^T(x_i - \mu_j) = \lVert x_i \rVert^2 - 2\mu_j^T x_i + \lVert \mu_j \rVert^2.
 $$
 
-Vì $\lVert x_i \rVert^2$ không phụ thuộc vào $j$, cực tiểu hoá theo $j$ chỉ còn phụ thuộc vào $\lVert \mu_j \rVert^2 - 2\mu_j^T x_i$. Cho $\lVert x - \mu_j \rVert^2 = \lVert x - \mu_\ell \rVert^2$ ta thu được $2(\mu_j - \mu_\ell)^T x = \lVert \mu_j \rVert^2 - \lVert \mu_\ell \rVert^2$, đúng là phương trình siêu phẳng vuông góc với $\mu_j - \mu_\ell$ đi qua trung điểm của $\mu_j$ và $\mu_\ell$.
+Vì $\lVert x_i \rVert^2$ không phụ thuộc vào $j$, cực tiểu hóa theo $j$ chỉ còn phụ thuộc vào $\lVert \mu_j \rVert^2 - 2\mu_j^T x_i$. Cho $\lVert x - \mu_j \rVert^2 = \lVert x - \mu_\ell \rVert^2$ ta thu được $2(\mu_j - \mu_\ell)^T x = \lVert \mu_j \rVert^2 - \lVert \mu_\ell \rVert^2$, đúng là phương trình siêu phẳng vuông góc với $\mu_j - \mu_\ell$ đi qua trung điểm của $\mu_j$ và $\mu_\ell$.
 
 2. Viết $x_i - c = (x_i - \mu_j) + (\mu_j - c)$ rồi khai triển tích vô hướng:
 
@@ -179,7 +179,7 @@ Vì $J < J'$, phân cụm thứ nhất gom nhóm ba điểm $(1,1), (1,2), (3,2)
 ## 6. Bài tập và mở rộng
 
 ### Bậc 1: Tính toán cơ bản
-**Bài 1.1.** Cho cụm gồm ba vector $u_1 = (2, 0, 1)^T$, $u_2 = (4, 3, -1)^T$, $u_3 = (0, 3, 3)^T$. Tính tâm cụm $\mu$ và tổng bình phương khoảng cách $\sum_{i=1}^3 \lVert u_i - \mu \rVert^2$.
+**Bài 01-01.** Cho cụm gồm ba vector $u_1 = (2, 0, 1)^T$, $u_2 = (4, 3, -1)^T$, $u_3 = (0, 3, 3)^T$. Tính tâm cụm $\mu$ và tổng bình phương khoảng cách $\sum_{i=1}^3 \lVert u_i - \mu \rVert^2$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -194,7 +194,7 @@ Tổng: $4 + 9 + 9 = 22$.
 </details>
 
 ### Bậc 2: Hiểu khái niệm
-**Bài 2.1.** Tại sao khi tăng số cụm $k$ từ $1$ đến $n$ (số điểm dữ liệu), hàm mục tiêu $J_{\min}(k)$ luôn giảm đơn điệu và đạt $0$ tại $k = n$? Vì sao ta không chọn $k = n$?
+**Bài 02-01.** Tại sao khi tăng số cụm $k$ từ $1$ đến $n$ (số điểm dữ liệu), hàm mục tiêu $J_{\min}(k)$ luôn giảm đơn điệu và đạt $0$ tại $k = n$? Vì sao ta không chọn $k = n$?
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -204,7 +204,7 @@ Khi thêm một tâm cụm mới, ta luôn có thể tách một điểm ra làm
 </details>
 
 ### Bậc 3: Phân tích và Chứng minh
-**Bài 3.1.** Chứng minh rằng tổng bình phương khoảng cách tới tâm cụm $\mu_j$ có thể viết lại qua trung bình của mọi bình phương khoảng cách đôi một trong cụm:
+**Bài 03-01.** Chứng minh rằng tổng bình phương khoảng cách tới tâm cụm $\mu_j$ có thể viết lại qua trung bình của mọi bình phương khoảng cách đôi một trong cụm:
 
 $$
 \sum_{x \in C_j} \lVert x - \mu_j \rVert^2 = \frac{1}{2\lvert C_j \rvert} \sum_{x \in C_j} \sum_{y \in C_j} \lVert x - y \rVert^2.
@@ -224,17 +224,17 @@ Chia cho $2m$ thu được $\sum_{x \in C_j} \lVert x \rVert^2 - m \lVert \mu_j 
 </details>
 
 ### Bậc 4: So sánh và Tư duy phản biện
-**Bài 4.1.** Giả sử dữ liệu khách hàng có hai đặc trưng: tuổi (từ $18$ đến $70$) và thu nhập năm tính bằng đồng (từ $10^8$ đến $10^9$). Điều gì xảy ra nếu chạy $k$-means trực tiếp bằng khoảng cách Euclid mà không chuẩn hoá (standardize) các đặc trưng trước?
+**Bài 04-01.** Giả sử dữ liệu khách hàng có hai đặc trưng: tuổi (từ $18$ đến $70$) và thu nhập năm tính bằng đồng (từ $10^8$ đến $10^9$). Điều gì xảy ra nếu chạy $k$-means trực tiếp bằng khoảng cách Euclid mà không chuẩn hóa (standardize) các đặc trưng trước?
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Chênh lệch theo trục thu nhập cỡ $10^8$ áp đảo hoàn toàn chênh lệch tuổi (cỡ $10^1$), khiến $\lVert x - \mu \rVert^2$ gần như chỉ đo khoảng cách theo thu nhập và bỏ qua thông tin tuổi. Do đó, trước khi chạy $k$-means trên các đặc trưng khác đơn vị đo, ta cần chuẩn hoá (ví dụ đưa mỗi cột về trung bình $0$ và độ lệch chuẩn $1$).
+Chênh lệch theo trục thu nhập cỡ $10^8$ áp đảo hoàn toàn chênh lệch tuổi (cỡ $10^1$), khiến $\lVert x - \mu \rVert^2$ gần như chỉ đo khoảng cách theo thu nhập và bỏ qua thông tin tuổi. Do đó, trước khi chạy $k$-means trên các đặc trưng khác đơn vị đo, ta cần chuẩn hóa (ví dụ đưa mỗi cột về trung bình $0$ và độ lệch chuẩn $1$).
 
 </details>
 
 ### Bậc 5: Khám phá mở rộng
-**Bài 5.1.** Nếu mọi điểm dữ liệu được chuẩn hoá về độ dài $1$ ($\lVert x_i \rVert = 1$) và mỗi tâm cụm sau khi cập nhật cũng được chuẩn hoá về độ dài $1$, thuật toán **spherical $k$-means** ra đời. Dựa trên công thức $\lVert \hat{x} - \hat{\mu} \rVert^2 = 2 - 2\hat{x}^T \hat{\mu}$, hãy phân tích bước gán cụm và bước cập nhật tâm của thuật toán này tương ứng với việc cực đại hoá đại lượng nào, và nó phù hợp với loại dữ liệu nào (ví dụ văn bản hay embedding)?
+**Bài 05-01.** Nếu mọi điểm dữ liệu được chuẩn hóa về độ dài $1$ ($\lVert x_i \rVert = 1$) và mỗi tâm cụm sau khi cập nhật cũng được chuẩn hóa về độ dài $1$, thuật toán **spherical $k$-means** ra đời. Dựa trên công thức $\lVert \hat{x} - \hat{\mu} \rVert^2 = 2 - 2\hat{x}^T \hat{\mu}$, hãy phân tích bước gán cụm và bước cập nhật tâm của thuật toán này tương ứng với việc cực đại hóa đại lượng nào, và nó phù hợp với loại dữ liệu nào (ví dụ văn bản hay embedding)?
 
 ---
 
@@ -295,6 +295,6 @@ labels = np.argmin(dist_sq, axis=1)            # (n,)
 
 <div class="content-box summary-box textbook-block" markdown="1">
 - Khoảng cách bình phương trong $k$-means khai triển trực tiếp qua tích vô hướng: $\lVert x - \mu \rVert^2 = \lVert x \rVert^2 - 2\mu^T x + \lVert \mu \rVert^2$, chia không gian thành các ô Voronoi ngăn cách bởi siêu phẳng trung trực.
-- Tâm cụm (trung bình cộng $\mu_j = \frac{1}{\lvert C_j \rvert}\sum_{x_i \in C_j} x_i$) là điểm đại diện duy nhất cực tiểu hoá tổng bình phương khoảng cách trong cụm (WCSS / inertia).
+- Tâm cụm (trung bình cộng $\mu_j = \frac{1}{\lvert C_j \rvert}\sum_{x_i \in C_j} x_i$) là điểm đại diện duy nhất cực tiểu hóa tổng bình phương khoảng cách trong cụm (WCSS / inertia).
 - Thuật toán $k$-means lặp luân phiên **gán cụm** và **cập nhật tâm cụm**; hàm mục tiêu giảm đơn điệu và dừng sau hữu hạn bước, nhưng kết quả phụ thuộc khởi tạo nên cần chạy nhiều lần (hoặc dùng $k$-means++) và chọn $k$ theo phương pháp khuỷu tay.
 </div>

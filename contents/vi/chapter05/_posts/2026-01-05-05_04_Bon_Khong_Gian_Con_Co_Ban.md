@@ -29,7 +29,7 @@ $$
 A = \begin{bmatrix} 1 & 2 & 0 & 1 \\ 2 & 4 & 1 & 3 \\ 3 & 6 & 1 & 4 \end{bmatrix} .
 $$
 
-Với vế phải $b = (b_1, b_2, b_3)^T$ nào thì phương trình $Ax = b$ có nghiệm? Ta biết $Ax$ là tổ hợp tuyến tính các cột của $A$ (Bài 3.2), nên câu hỏi tương đương với việc $b$ có nằm trong $\operatorname{span}$ các cột của $A$ hay không. Quan sát nhanh thấy hàng $3$ của $A$ đúng bằng hàng $1$ cộng hàng $2$. Do đó với mọi $x$, thành phần thứ ba của $Ax$ luôn bằng tổng hai thành phần đầu, kéo theo điều kiện cần $b_3 = b_1 + b_2$.
+Với vế phải $b = (b_1, b_2, b_3)^T$ nào thì phương trình $Ax = b$ có nghiệm? Ta biết $Ax$ là tổ hợp tuyến tính các cột của $A$ (Bài 03-02), nên câu hỏi tương đương với việc $b$ có nằm trong $\operatorname{span}$ các cột của $A$ hay không. Quan sát nhanh thấy hàng $3$ của $A$ đúng bằng hàng $1$ cộng hàng $2$. Do đó với mọi $x$, thành phần thứ ba của $Ax$ luôn bằng tổng hai thành phần đầu, kéo theo điều kiện cần $b_3 = b_1 + b_2$.
 
 **Câu hỏi:** Điều kiện $b_3 = b_1 + b_2$ có đồng thời là điều kiện đủ để $Ax = b$ có nghiệm hay không, và làm thế nào để đọc trực tiếp từ dạng bậc thang của $A$ toàn bộ cấu trúc nghiệm (trong $\mathbb{R}^n$) lẫn điều kiện có nghiệm (trong $\mathbb{R}^m$)?
 
@@ -72,7 +72,7 @@ Khi khử Gauss $A \to U$, các phép biến đổi hàng giữ nguyên $\operat
 <div class="textbook-proof" markdown="1">
 **Chứng minh.** (1) Mỗi hàng mới là tổ hợp của các hàng cũ, nên $\operatorname{Row} U \subseteq \operatorname{Row} A$; các phép biến đổi đảo ngược được nên có chiều ngược lại.
 
-(2) Hệ tương đương có cùng tập nghiệm (Bài 2.2).
+(2) Hệ tương đương có cùng tập nghiệm (Bài 02-02).
 
 (3) $\sum c_j a_j = 0$ nghĩa là $c \in \operatorname{Nul} A$, và $\sum c_j u_j = 0$ nghĩa là $c \in \operatorname{Nul} U$; áp dụng (2).
 </div>
@@ -92,7 +92,7 @@ Do đó $\dim \operatorname{Row} A = \dim \operatorname{Col} A = r = \operatorna
 
 (2) Trong $U$, các cột chốt độc lập và mọi cột khác là tổ hợp của chúng (đọc từ dạng bậc thang rút gọn). Theo Bổ đề 1(3), các quan hệ này giữ nguyên với cột của $A$.
 
-(3) Nghiệm tổng quát của $Ax = 0$ là tổ hợp của các nghiệm đặc biệt (Bài 2.5), và chúng độc lập vì nghiệm đặc biệt thứ $k$ có số $1$ ở vị trí biến tự do thứ $k$, còn các nghiệm đặc biệt khác có số $0$ ở đó.
+(3) Nghiệm tổng quát của $Ax = 0$ là tổ hợp của các nghiệm đặc biệt (Bài 02-05), và chúng độc lập vì nghiệm đặc biệt thứ $k$ có số $1$ ở vị trí biến tự do thứ $k$, còn các nghiệm đặc biệt khác có số $0$ ở đó.
 </div>
 
 Chú ý: các cột của $U$ thường *không* nằm trong $\operatorname{Col} A$. Phép biến đổi hàng làm thay đổi không gian cột, chỉ giữ nguyên quan hệ giữa các cột.
@@ -114,7 +114,7 @@ Chốt ở cột $1$ và $3$, $r = 2$, biến tự do $x_2 = s$, $x_4 = t$.
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2 (Hạt nhân trái).** Tìm $y$ với $A^T y = 0$. Quan hệ "hàng $3$ = hàng $1$ + hàng $2$" viết là $-r_1 - r_2 + r_3 = 0$, tức $y = (-1, -1, 1)$. Vì $m - r = 3 - 2 = 1$ (Bài 5.5), đây là cơ sở của $\operatorname{Nul} A^T$.
+**Ví dụ 2 (Hạt nhân trái).** Tìm $y$ với $A^T y = 0$. Quan hệ "hàng $3$ = hàng $1$ + hàng $2$" viết là $-r_1 - r_2 + r_3 = 0$, tức $y = (-1, -1, 1)$. Vì $m - r = 3 - 2 = 1$ (Bài 05-05), đây là cơ sở của $\operatorname{Nul} A^T$.
 
 Một cách tìm tổng quát: khử trên $[A \mid I]$; các hàng của phần bên phải đứng cạnh hàng $0$ của $U$ cho cơ sở của $\operatorname{Nul} A^T$.
 </div>
@@ -214,7 +214,7 @@ Hàng 1 trừ hàng 2 bằng hàng 3, nên $b_1 - b_2 - b_3 = 0$.
 <details>
 <summary>Đáp án</summary>
 
-$ABx = A(Bx)$ là tổ hợp các cột của $A$. Nếu $Bx = 0$ thì $ABx = 0$. Không gian con có chiều không quá không gian chứa nó (Định lý 3, Bài 5.3).
+$ABx = A(Bx)$ là tổ hợp các cột của $A$. Nếu $Bx = 0$ thì $ABx = 0$. Không gian con có chiều không quá không gian chứa nó (Định lý 3, Bài 05-03).
 
 </details>
 

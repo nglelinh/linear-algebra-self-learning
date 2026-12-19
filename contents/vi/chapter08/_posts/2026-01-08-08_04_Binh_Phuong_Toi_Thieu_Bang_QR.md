@@ -34,7 +34,7 @@ Khi lập tích $A^T A$, ta đã **bình phương số điều kiện**: $\kappa
 - Giải bằng QR làm việc trực tiếp trên $A$ và chỉ nhân với ma trận trực giao $Q^T$ (vốn bảo toàn độ dài và không khuếch đại sai số, Bài 07-07), nên mất khoảng $\log_{10}(3 \times 10^{10}) \approx 10$ chữ số, còn lại khoảng 6 chữ số đúng (sai số $\approx 10^{-6}$).
 - Giải bằng phương trình chuẩn phải đối mặt với $\kappa(A^T A) \approx 10^{17}$, vượt quá giới hạn 16 chữ số của máy tính: mất *toàn bộ* chữ số chính xác!
 
-Về mặt hình học, $QQ^T b$ là hình chiếu của $b$ lên $\operatorname{Col} A$, và $Q^T b$ chính là toạ độ của hình chiếu đó theo cơ sở trực chuẩn $q_1, \dots, q_n$. Hệ tam giác trên $R\hat{x} = Q^T b$ chỉ đơn giản là bước đổi toạ độ từ cơ sở trực chuẩn $Q$ về cơ sở các cột của $A$.
+Về mặt hình học, $QQ^T b$ là hình chiếu của $b$ lên $\operatorname{Col} A$, và $Q^T b$ chính là tọa độ của hình chiếu đó theo cơ sở trực chuẩn $q_1, \dots, q_n$. Hệ tam giác trên $R\hat{x} = Q^T b$ chỉ đơn giản là bước đổi tọa độ từ cơ sở trực chuẩn $Q$ về cơ sở các cột của $A$.
 
 {% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=qr" title="Minh hoạ: phương trình chuẩn hay QR" description="Làm tròn ít chữ số và tăng bậc: phương trình chuẩn mất chính xác nhanh hơn QR vì cond(AᵀA) = cond(A)²." height="680px" %}
 
@@ -72,7 +72,7 @@ $$
 - **SVD (`numpy.linalg.lstsq`):** Chậm nhất, nhưng xử lý được cả trường hợp các cột gần phụ thuộc hoặc phụ thuộc hoàn toàn (trả về nghiệm chuẩn nhỏ nhất, Chương 11).
 
 <div class="content-box insight-box textbook-block" markdown="1">
-**Mẹo giảm số điều kiện cho mọi phương pháp:** Chuẩn hoá dữ liệu (trừ trung bình và chia cho độ lệch chuẩn của từng cột) trước khi khớp. Với đa thức trên $[a, b]$, hãy đổi biến về $[-1, 1]$ (ví dụ $s = 2t - 1$ khi $t \in [0, 1]$) hoặc dùng đa thức trực giao (Legendre, Chebyshev) để giảm mạnh $\kappa(A)$.
+**Mẹo giảm số điều kiện cho mọi phương pháp:** Chuẩn hóa dữ liệu (trừ trung bình và chia cho độ lệch chuẩn của từng cột) trước khi khớp. Với đa thức trên $[a, b]$, hãy đổi biến về $[-1, 1]$ (ví dụ $s = 2t - 1$ khi $t \in [0, 1]$) hoặc dùng đa thức trực giao (Legendre, Chebyshev) để giảm mạnh $\kappa(A)$.
 </div>
 
 ## 4. Ví dụ minh họa và Tính toán
@@ -148,7 +148,7 @@ $$
 
 </details>
 
-**Tầng 5 (Mở rộng và Thách thức).** Trong phân rã *QR đầy đủ*, $Q_{\text{full}} = [Q \;\; Q_\perp]$ là ma trận vuông trực giao $m \times m$ và $\begin{bmatrix} R \\ 0 \end{bmatrix}$ cỡ $m \times n$. Chứng minh rằng $\lVert Ax - b \rVert^2 = \lVert Q_{\text{full}}^T (Ax - b) \rVert^2 = \lVert Rx - Q^T b \rVert^2 + \lVert Q_\perp^T b \rVert^2$, từ đó thấy ngay vì sao $R\hat{x} = Q^T b$ cực tiểu hoá sai số mà không cần đi qua phương trình chuẩn!
+**Tầng 5 (Mở rộng và Thách thức).** Trong phân rã *QR đầy đủ*, $Q_{\text{full}} = [Q \;\; Q_\perp]$ là ma trận vuông trực giao $m \times m$ và $\begin{bmatrix} R \\ 0 \end{bmatrix}$ cỡ $m \times n$. Chứng minh rằng $\lVert Ax - b \rVert^2 = \lVert Q_{\text{full}}^T (Ax - b) \rVert^2 = \lVert Rx - Q^T b \rVert^2 + \lVert Q_\perp^T b \rVert^2$, từ đó thấy ngay vì sao $R\hat{x} = Q^T b$ cực tiểu hóa sai số mà không cần đi qua phương trình chuẩn!
 
 ---
 
@@ -159,7 +159,7 @@ $$
 <details>
 <summary>Đáp án</summary>
 
-$q_1 = (\tfrac35, \tfrac45, 0)$, $q_2 = (-\tfrac45, \tfrac35, 0)$, $R = \begin{bmatrix} 5 & 4 \\ 0 & 3 \end{bmatrix}$ (như Ví dụ 2, Bài 07-06). $Q^Tb = (9, 3)$, nên $\hat{x} = (1, 1)$. Phần dư $(0, 0, 2)$ vuông góc với mặt phẳng toạ độ $x_3 = 0$ chứa $\operatorname{Col} A$.
+$q_1 = (\tfrac35, \tfrac45, 0)$, $q_2 = (-\tfrac45, \tfrac35, 0)$, $R = \begin{bmatrix} 5 & 4 \\ 0 & 3 \end{bmatrix}$ (như Ví dụ 2, Bài 07-06). $Q^Tb = (9, 3)$, nên $\hat{x} = (1, 1)$. Phần dư $(0, 0, 2)$ vuông góc với mặt phẳng tọa độ $x_3 = 0$ chứa $\operatorname{Col} A$.
 
 </details>
 
@@ -247,8 +247,8 @@ Nếu $A$ có các giá trị kỳ dị $\sigma_1 \ge \dots \ge \sigma_n > 0$ th
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">
-- Với $A = QR$, nghiệm bình phương tối thiểu thoả $R\hat{x} = Q^Tb$, giải bằng thế ngược; $Q^Tb$ là toạ độ của hình chiếu theo cơ sở trực chuẩn.
+- Với $A = QR$, nghiệm bình phương tối thiểu thoả $R\hat{x} = Q^Tb$, giải bằng thế ngược; $Q^Tb$ là tọa độ của hình chiếu theo cơ sở trực chuẩn.
 - $\kappa(A^TA) = \kappa(A)^2$: phương trình chuẩn mất gấp đôi số chữ số chính xác so với QR.
 - Phương trình chuẩn nhanh, dùng khi $A$ có điều kiện tốt; QR là mặc định ổn định; SVD xử lý cột gần phụ thuộc.
-- Chuẩn hoá dữ liệu và dùng cơ sở trực giao làm giảm số điều kiện.
+- Chuẩn hóa dữ liệu và dùng cơ sở trực giao làm giảm số điều kiện.
 </div>

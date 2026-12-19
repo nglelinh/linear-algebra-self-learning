@@ -23,7 +23,7 @@ excerpt: "Ánh xạ bảo toàn phép cộng và phép nhân số; ví dụ tuy�
 
 ## 1. Bài toán mở đầu
 
-Phép quay mặt phẳng $90^\circ$ quanh gốc biến $(x, y)$ thành $(-y, x)$. Quay tổng hai vector cũng như quay từng vector rồi cộng: hình bình hành tạo bởi $u, v$ quay nguyên khối, nên đường chéo $u + v$ quay theo. Kéo dài một vector gấp đôi rồi quay cũng như quay rồi kéo dài. Lưới toạ độ sau khi quay vẫn là lưới: các đường thẳng song song và cách đều vẫn song song và cách đều.
+Phép quay mặt phẳng $90^\circ$ quanh gốc biến $(x, y)$ thành $(-y, x)$. Quay tổng hai vector cũng như quay từng vector rồi cộng: hình bình hành tạo bởi $u, v$ quay nguyên khối, nên đường chéo $u + v$ quay theo. Kéo dài một vector gấp đôi rồi quay cũng như quay rồi kéo dài. Lưới tọa độ sau khi quay vẫn là lưới: các đường thẳng song song và cách đều vẫn song song và cách đều.
 
 Ngược lại, phép $f(x, y) = (x^2, y)$ bẻ cong lưới: đường thẳng đứng $x = 1$ và $x = 2$ đi tới $x = 1$ và $x = 4$, không còn cách đều.
 
@@ -33,7 +33,7 @@ Ngược lại, phép $f(x, y) = (x^2, y)$ bẻ cong lưới: đường thẳng 
 
 Để một phép biến đổi $T$ giữ nguyên cấu trúc lưới của không gian vector, nó phải tôn trọng hai phép toán tạo nên lưới: phép cộng (quy tắc hình bình hành) và phép nhân vô hướng (kéo giãn theo tỷ lệ). Khi $T(u + v) = T(u) + T(v)$ và $T(cv) = c\,T(v)$, mọi đường thẳng đi qua gốc được biến thành đường thẳng (hoặc co về gốc), mọi hình bình hành biến thành hình bình hành, và các vạch chia cách đều trên trục vẫn cách đều nhau sau phép biến đổi.
 
-Ngược lại, nếu $T$ làm dịch chuyển gốc toạ độ ($T(0) \ne 0$) hoặc làm cong tỷ lệ (như $x \mapsto x^2$), quy tắc hình bình hành hoặc tính đồng nhất sẽ bị phá vỡ ngay. Hãy thử nghiệm trực tiếp trên lưới toạ độ dưới đây:
+Ngược lại, nếu $T$ làm dịch chuyển gốc tọa độ ($T(0) \ne 0$) hoặc làm cong tỷ lệ (như $x \mapsto x^2$), quy tắc hình bình hành hoặc tính đồng nhất sẽ bị phá vỡ ngay. Hãy thử nghiệm trực tiếp trên lưới tọa độ dưới đây:
 
 {% include interactive-frame.html path="interactives/chapter06/tuyen_tinh_hay_khong.html" title="Minh hoạ: ánh xạ tuyến tính và phi tuyến" description="Chọn T, kéo u, v để kiểm tra T(u + v) = T(u) + T(v); xem ma trận Jacobi của ánh xạ phi tuyến." height="660px" %}
 
@@ -63,7 +63,7 @@ Ngược lại, nếu $T(au + bv) = aT(u) + bT(v)$ với mọi $a, b, u, v$ thì
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** $T(0) = T(0 \cdot 0) = 0 \cdot T(0) = 0$ (Bài 5.1). $T(-v) = T((-1)v) = -T(v)$. Đẳng thức với $k$ vector chứng minh bằng quy nạp: $T(\sum_{i<k} c_i v_i + c_k v_k) = T(\sum_{i<k} c_i v_i) + c_k T(v_k)$. Chiều ngược lại: lấy $a = b = 1$ được điều kiện 1, lấy $b = 0$ được điều kiện 2.
+**Chứng minh.** $T(0) = T(0 \cdot 0) = 0 \cdot T(0) = 0$ (Bài 05-01). $T(-v) = T((-1)v) = -T(v)$. Đẳng thức với $k$ vector chứng minh bằng quy nạp: $T(\sum_{i<k} c_i v_i + c_k v_k) = T(\sum_{i<k} c_i v_i) + c_k T(v_k)$. Chiều ngược lại: lấy $a = b = 1$ được điều kiện 1, lấy $b = 0$ được điều kiện 2.
 </div>
 
 "Ánh xạ tuyến tính biến tổ hợp tuyến tính thành tổ hợp tuyến tính với cùng hệ số" là cách nhớ ngắn nhất.
@@ -73,7 +73,7 @@ Ngược lại, nếu $T(au + bv) = aT(u) + bT(v)$ với mọi $a, b, u, v$ thì
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** *Duy nhất:* mỗi $v = \sum c_i b_i$, nên theo Định lý 1 buộc phải có $T(v) = \sum c_i w_i$. *Tồn tại:* định nghĩa $T(v) = \sum c_i w_i$ với $(c_i) = [v]_B$. Vì $[u + v]_B = [u]_B + [v]_B$ và $[cv]_B = c[v]_B$ (Bài 5.6), $T$ tuyến tính, và $T(b_i) = w_i$ vì $[b_i]_B = e_i$.
+**Chứng minh.** *Duy nhất:* mỗi $v = \sum c_i b_i$, nên theo Định lý 1 buộc phải có $T(v) = \sum c_i w_i$. *Tồn tại:* định nghĩa $T(v) = \sum c_i w_i$ với $(c_i) = [v]_B$. Vì $[u + v]_B = [u]_B + [v]_B$ và $[cv]_B = c[v]_B$ (Bài 05-06), $T$ tuyến tính, và $T(b_i) = w_i$ vì $[b_i]_B = e_i$.
 </div>
 
 ## 4. Ví dụ minh họa và Tính toán
@@ -81,7 +81,7 @@ Ngược lại, nếu $T(au + bv) = aT(u) + bT(v)$ với mọi $a, b, u, v$ thì
 <div class="textbook-example" markdown="1">
 **Ví dụ 1 (tuyến tính).**
 
-- Mọi ma trận $A$ cỡ $m \times n$ cho ánh xạ $T(x) = Ax$ từ $\mathbb{R}^n$ vào $\mathbb{R}^m$: $A(u + v) = Au + Av$, $A(cv) = cAv$ (Bài 3.1).
+- Mọi ma trận $A$ cỡ $m \times n$ cho ánh xạ $T(x) = Ax$ từ $\mathbb{R}^n$ vào $\mathbb{R}^m$: $A(u + v) = Au + Av$, $A(cv) = cAv$ (Bài 03-01).
 - Đạo hàm $D : P_3 \to P_2$, $D(p) = p'$.
 - Tích phân $I : P_2 \to \mathbb{R}$, $I(p) = \int_0^1 p(x)\,dx$.
 - Vết $\operatorname{tr} : M_{n \times n} \to \mathbb{R}$ và chuyển vị $A \mapsto A^T$ trên $M_{m \times n}$.
@@ -94,7 +94,7 @@ Ngược lại, nếu $T(au + bv) = aT(u) + bT(v)$ với mọi $a, b, u, v$ thì
 - Tịnh tiến $T(x, y) = (x + 1, y)$: $T(0, 0) = (1, 0) \ne 0$. Loại ngay.
 - $f(x, y) = (x^2, y)$: $f(0) = 0$ nhưng $f(2 \cdot (1, 0)) = (4, 0) \ne 2 f(1, 0) = (2, 0)$.
 - $g(x, y) = (xy, x)$: $g(1, 1) + g(1, 1) = (2, 2)$ nhưng $g(2, 2) = (4, 2)$.
-- Định thức $\det : M_{2 \times 2} \to \mathbb{R}$: $\det(2I) = 4 \ne 2 \det I$. Định thức tuyến tính theo từng hàng (Bài 4.2) nhưng không tuyến tính theo cả ma trận.
+- Định thức $\det : M_{2 \times 2} \to \mathbb{R}$: $\det(2I) = 4 \ne 2 \det I$. Định thức tuyến tính theo từng hàng (Bài 04-02) nhưng không tuyến tính theo cả ma trận.
 
 Điều kiện $T(0) = 0$ là cần nhưng không đủ: $f$ và $g$ đều giữ gốc.
 </div>
@@ -102,7 +102,7 @@ Ngược lại, nếu $T(au + bv) = aT(u) + bT(v)$ với mọi $a, b, u, v$ thì
 <div class="textbook-example" markdown="1">
 **Ví dụ 3 (tính $T(v)$ từ ảnh của cơ sở).** Ánh xạ tuyến tính $T : \mathbb{R}^2 \to \mathbb{R}^3$ có $T(1, 1) = (2, 0, 1)$ và $T(1, -1) = (0, 2, 1)$. Tính $T(5, 1)$.
 
-Theo Bài 5.6, $(5, 1) = 3(1, 1) + 2(1, -1)$. Vậy
+Theo Bài 05-06, $(5, 1) = 3(1, 1) + 2(1, -1)$. Vậy
 
 $$
 T(5, 1) = 3(2, 0, 1) + 2(0, 2, 1) = (6, 4, 5) .
@@ -113,7 +113,7 @@ Chỉ hai vector ảnh đã quyết định toàn bộ $T$ trên cả mặt ph�
 
 ## 5. Ứng dụng
 
-Một hệ vật lý tuyến tính (mạch RLC, dầm đàn hồi biến dạng nhỏ, bộ lọc âm thanh) là một ánh xạ tuyến tính từ "đầu vào" sang "đầu ra". Tính tuyến tính chính là *nguyên lý chồng chất*: đáp ứng với tổng hai tín hiệu bằng tổng hai đáp ứng; tăng gấp đôi lực thì độ võng tăng gấp đôi. Nhờ đó kỹ sư chỉ cần đo đáp ứng với vài tín hiệu cơ bản (một cơ sở, như các sóng sin hoặc xung đơn vị) rồi suy ra đáp ứng với mọi tín hiệu, đúng như Định lý 2. Khi hệ bị đẩy quá xa (dầm võng lớn, loa bị méo tiếng), tính tuyến tính mất đi; khi đó người ta xấp xỉ hệ gần một điểm làm việc bằng ma trận Jacobi (khoá Giải tích).
+Một hệ vật lý tuyến tính (mạch RLC, dầm đàn hồi biến dạng nhỏ, bộ lọc âm thanh) là một ánh xạ tuyến tính từ "đầu vào" sang "đầu ra". Tính tuyến tính chính là *nguyên lý chồng chất*: đáp ứng với tổng hai tín hiệu bằng tổng hai đáp ứng; tăng gấp đôi lực thì độ võng tăng gấp đôi. Nhờ đó kỹ sư chỉ cần đo đáp ứng với vài tín hiệu cơ bản (một cơ sở, như các sóng sin hoặc xung đơn vị) rồi suy ra đáp ứng với mọi tín hiệu, đúng như Định lý 2. Khi hệ bị đẩy quá xa (dầm võng lớn, loa bị méo tiếng), tính tuyến tính mất đi; khi đó người ta xấp xỉ hệ gần một điểm làm việc bằng ma trận Jacobi (khóa Giải tích).
 
 ## 6. Bài tập và mở rộng
 

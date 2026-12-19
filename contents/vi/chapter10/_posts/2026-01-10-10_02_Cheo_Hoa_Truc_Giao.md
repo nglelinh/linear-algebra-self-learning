@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Chéo hoá trực giao"
+title: "Chéo hóa trực giao"
 chapter: '10'
 order: 2
 lang: vi
@@ -14,7 +14,7 @@ excerpt: "A = QΛQᵀ với Q trực giao; phân tích phổ A = Σ λᵢ qᵢq�
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- chéo hoá trực giao ma trận đối xứng: $A = Q\Lambda Q^T$;
+- chéo hóa trực giao ma trận đối xứng: $A = Q\Lambda Q^T$;
 - viết phân tích phổ $A = \sum\lambda_iq_iq_i^T$ thành tổng các phép chiếu;
 - tính $A^k$, $A^{-1}$ và $\sqrt{A}$ của ma trận đối xứng.
 
@@ -22,7 +22,7 @@ excerpt: "A = QΛQᵀ với Q trực giao; phân tích phổ A = Σ λᵢ qᵢq�
 
 ## 1. Bài toán mở đầu
 
-Chéo hoá thông thường $A = PDP^{-1}$ (Bài 09-04) đòi hỏi phải tính ma trận nghịch đảo $P^{-1}$—một bước tốn công và dễ mất chính xác số khi $n$ lớn. Với ma trận đối xứng, định lý phổ (Bài 10-01) cho phép ta chọn $P = Q$ có các cột trực chuẩn, khi đó $Q^{-1} = Q^T$: nghịch đảo đến "miễn phí".
+Chéo hóa thông thường $A = PDP^{-1}$ (Bài 09-04) đòi hỏi phải tính ma trận nghịch đảo $P^{-1}$—một bước tốn công và dễ mất chính xác số khi $n$ lớn. Với ma trận đối xứng, định lý phổ (Bài 10-01) cho phép ta chọn $P = Q$ có các cột trực chuẩn, khi đó $Q^{-1} = Q^T$: nghịch đảo đến "miễn phí".
 
 Chẳng hạn với $A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, ta có $q_1 = \tfrac{1}{\sqrt2}(1, 1)$ (trị riêng $3$) và $q_2 = \tfrac{1}{\sqrt2}(1, -1)$ (trị riêng $1$), nên
 
@@ -40,17 +40,17 @@ Khi nhân $Q\Lambda Q^T$ theo cột–hàng, ta tách được tác động củ
 
 Phép nhân $Ax = Q(\Lambda (Q^T x))$ gồm ba bước hình học rõ ràng:
 
-1. **$Q^T x$ (xoay về hệ trục chính):** đổi toạ độ của $x$ sang cơ sở trực chuẩn $q_1, \dots, q_n$.
-2. **$\Lambda(Q^T x)$ (kéo dãn độc lập):** nhân toạ độ thứ $i$ với $\lambda_i$ mà không làm xáo trộn các trục khác.
-3. **$Q(\dots)$ (xoay trả về hệ toạ độ ban đầu):** đưa kết quả về hệ trục chuẩn.
+1. **$Q^T x$ (xoay về hệ trục chính):** đổi tọa độ của $x$ sang cơ sở trực chuẩn $q_1, \dots, q_n$.
+2. **$\Lambda(Q^T x)$ (kéo dãn độc lập):** nhân tọa độ thứ $i$ với $\lambda_i$ mà không làm xáo trộn các trục khác.
+3. **$Q(\dots)$ (xoay trả về hệ tọa độ ban đầu):** đưa kết quả về hệ trục chuẩn.
 
 Còn nếu nhìn theo từng thành phần, $A = \sum_{i=1}^n \lambda_i q_i q_i^T$: để tính $Ax$, ta chiếu $x$ lên từng trục chính $q_i$ (được $q_i q_i^T x$), kéo dãn mỗi hình chiếu theo hệ số $\lambda_i$, rồi cộng tất cả lại. Vì $q_i \perp q_j$ nên các phép chiếu $P_i = q_i q_i^T$ thoả mãn $P_i^2 = P_i$ và $P_i P_j = 0$ khi $i \neq j$. Nhờ tính chất triệt tiêu chéo này, mọi hàm $f$ tác động lên $A$ chỉ đơn giản là tác động lên từng $\lambda_i$.
 
-### Tương tác: Chéo hoá trực giao
+### Tương tác: Chéo hóa trực giao
 
-{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=diag&preset=sym" title="Minh hoạ: chéo hoá trực giao A = QΛQᵀ" description="Với A đối xứng, P là phép quay (trực giao): quay về trục chính, kéo dãn theo Λ, quay lại." height="660px" %}
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=diag&preset=sym" title="Minh hoạ: chéo hóa trực giao A = QΛQᵀ" description="Với A đối xứng, P là phép quay (trực giao): quay về trục chính, kéo dãn theo Λ, quay lại." height="660px" %}
 
-### Video ngắn: Chéo hoá trực giao và phân tích phổ
+### Video ngắn: Chéo hóa trực giao và phân tích phổ
 
 {% include reel.html
    src="la-1002-orthogonal-diagonalization.mp4"
@@ -59,17 +59,17 @@ Còn nếu nhìn theo từng thành phần, $A = \sum_{i=1}^n \lambda_i q_i q_i^
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Chéo hoá trực giao).** Ma trận $A \in \mathbb{R}^{n \times n}$ **chéo hoá trực giao được** nếu tồn tại ma trận trực giao $Q$ ($Q^TQ = I$) và ma trận đường chéo $\Lambda$ sao cho
+**Định nghĩa 1 (Chéo hóa trực giao).** Ma trận $A \in \mathbb{R}^{n \times n}$ **chéo hóa trực giao được** nếu tồn tại ma trận trực giao $Q$ ($Q^TQ = I$) và ma trận đường chéo $\Lambda$ sao cho
 
 $$
 A = Q\Lambda Q^T.
 $$
 </div>
 
-Theo định lý phổ (Bài 10-01), $A$ chéo hoá trực giao được khi và chỉ khi $A$ đối xứng. Quy trình thực hành gồm ba bước:
+Theo định lý phổ (Bài 10-01), $A$ chéo hóa trực giao được khi và chỉ khi $A$ đối xứng. Quy trình thực hành gồm ba bước:
 
 1. Tìm các trị riêng (thực) của $A$.
-2. Với mỗi trị riêng, tìm cơ sở của không gian riêng rồi trực chuẩn hoá bằng Gram–Schmidt.
+2. Với mỗi trị riêng, tìm cơ sở của không gian riêng rồi trực chuẩn hóa bằng Gram–Schmidt.
 3. Ghép các vector đơn vị thành cột của $Q$, trị riêng tương ứng thành đường chéo của $\Lambda$.
 
 Nhân ra $Q\Lambda Q^T$ theo cột–hàng ta thu được dạng phân tích phổ:
@@ -117,7 +117,7 @@ Do đó phân tích phổ của $A$ là $3q_1q_1^T + 1\cdot q_2q_2^T = \tfrac{1}
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2 (Luỹ thừa và căn bậc hai ma trận).** Vẫn với $A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, áp dụng $f(A) = \sum f(\lambda_i) q_i q_i^T$:
+**Ví dụ 2 (Lũy thừa và căn bậc hai ma trận).** Vẫn với $A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, áp dụng $f(A) = \sum f(\lambda_i) q_i q_i^T$:
 
 $$
 A^k = \frac{3^k}{2}\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix} + \frac{1}{2}\begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix}, \qquad \sqrt{A} = \frac{1}{2}\begin{bmatrix} \sqrt3 + 1 & \sqrt3 - 1 \\ \sqrt3 - 1 & \sqrt3 + 1 \end{bmatrix}.
@@ -140,7 +140,7 @@ Dữ liệu mới có hiệp phương sai $C^{-1/2} C C^{-1/2} = I$: các đặc
 
 ### Bậc 1: Tính toán cơ bản
 
-1. Chéo hoá trực giao ma trận $A = \begin{bmatrix} 3 & 4 \\ 4 & -3 \end{bmatrix}$ thành $Q\Lambda Q^T$ và viết phân tích phổ của $A$.
+1. Chéo hóa trực giao ma trận $A = \begin{bmatrix} 3 & 4 \\ 4 & -3 \end{bmatrix}$ thành $Q\Lambda Q^T$ và viết phân tích phổ của $A$.
 2. Dùng phân tích phổ của $A = \begin{bmatrix} 5 & 2 \\ 2 & 2 \end{bmatrix}$ (có $\lambda_1 = 6$, $\lambda_2 = 1$) để tính $A^{-1}$ và $A^2$.
 
 <details markdown="1">
@@ -186,7 +186,7 @@ Dữ liệu mới có hiệp phương sai $C^{-1/2} C C^{-1/2} = I$: các đặc
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 4)</summary>
 
-Cả hai đều cho hiệp phương sai bằng $I$: $W_{\text{PCA}} C W_{\text{PCA}}^T = \Lambda^{-1/2} Q^T (Q\Lambda Q^T) Q \Lambda^{-1/2} = I$, và $W_{\text{ZCA}} C W_{\text{ZCA}}^T = Q \Lambda^{-1/2} \Lambda \Lambda^{-1/2} Q^T = I$. Tuy nhiên, $W_{\text{PCA}}$ giữ dữ liệu trong hệ trục chính đã xoay, làm các điểm ảnh bị trộn lẫn mất cấu trúc không gian; còn $W_{\text{ZCA}}$ xoay trả lại về hệ toạ độ ban đầu ($Q$ ở bên trái), nên dữ liệu làm trắng vẫn gần với ảnh gốc nhất theo chuẩn bình phương trung bình.
+Cả hai đều cho hiệp phương sai bằng $I$: $W_{\text{PCA}} C W_{\text{PCA}}^T = \Lambda^{-1/2} Q^T (Q\Lambda Q^T) Q \Lambda^{-1/2} = I$, và $W_{\text{ZCA}} C W_{\text{ZCA}}^T = Q \Lambda^{-1/2} \Lambda \Lambda^{-1/2} Q^T = I$. Tuy nhiên, $W_{\text{PCA}}$ giữ dữ liệu trong hệ trục chính đã xoay, làm các điểm ảnh bị trộn lẫn mất cấu trúc không gian; còn $W_{\text{ZCA}}$ xoay trả lại về hệ tọa độ ban đầu ($Q$ ở bên trái), nên dữ liệu làm trắng vẫn gần với ảnh gốc nhất theo chuẩn bình phương trung bình.
 
 </details>
 
@@ -196,7 +196,7 @@ Cả hai đều cho hiệp phương sai bằng $I$: $W_{\text{PCA}} C W_{\text{P
 
 **Luyện tập thêm.**
 
-**Bài tập 1.** Chéo hoá trực giao $A = \begin{bmatrix} 5 & 2 \\ 2 & 2 \end{bmatrix}$ và viết phân tích phổ.
+**Bài tập 1.** Chéo hóa trực giao $A = \begin{bmatrix} 5 & 2 \\ 2 & 2 \end{bmatrix}$ và viết phân tích phổ.
 
 <details>
 <summary>Đáp án</summary>
@@ -214,7 +214,7 @@ $A^{-1} = \tfrac13 q_1q_1^T + q_2q_2^T = \tfrac16\begin{bmatrix} 1 & 1 \\ 1 & 1 
 
 </details>
 
-**Bài tập 3.** Chéo hoá trực giao $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$ (Ví dụ 2, Bài 10-01) và tính $A^k$.
+**Bài tập 3.** Chéo hóa trực giao $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$ (Ví dụ 2, Bài 10-01) và tính $A^k$.
 
 <details>
 <summary>Đáp án</summary>
@@ -232,7 +232,7 @@ Trị riêng thoả $\lambda^2 = \lambda$, nên $\lambda \in \{0, 1\}$. Phân t�
 
 </details>
 
-**Bài tập 5.** Chéo hoá trực giao $A = \begin{bmatrix} 7 & 2 \\ 2 & 4 \end{bmatrix}$ dưới dạng $A = Q\Lambda Q^T$ và viết phân tích phổ.
+**Bài tập 5.** Chéo hóa trực giao $A = \begin{bmatrix} 7 & 2 \\ 2 & 4 \end{bmatrix}$ dưới dạng $A = Q\Lambda Q^T$ và viết phân tích phổ.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -253,7 +253,7 @@ Kiểm tra: $\begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}^2 = \begin{bmatrix} 5 
 
 </details>
 
-**Bài tập 7.** Dùng chéo hoá trực giao để tính $e^{tA}$ với $A = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$.
+**Bài tập 7.** Dùng chéo hóa trực giao để tính $e^{tA}$ với $A = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -263,7 +263,7 @@ $$e^{tA} = e^{2t}q_1 q_1^T + e^0 q_2 q_2^T = \frac{e^{2t}}{2}\begin{bmatrix} 1 &
 
 </details>
 
-**Bài tập 8.** Chéo hoá trực giao ma trận $A = \begin{bmatrix} 1 & 0 & 1 \\ 0 & 2 & 0 \\ 1 & 0 & 1 \end{bmatrix}$.
+**Bài tập 8.** Chéo hóa trực giao ma trận $A = \begin{bmatrix} 1 & 0 & 1 \\ 0 & 2 & 0 \\ 1 & 0 & 1 \end{bmatrix}$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -275,7 +275,7 @@ Vậy $Q = \begin{bmatrix} 0 & 1/\sqrt{2} & -1/\sqrt{2} \\ 1 & 0 & 0 \\ 0 & 1/\s
 
 </details>
 
-**Bài tập 9.** Chứng minh rằng nếu $A$ chéo hoá trực giao được thành $A = Q\Lambda Q^T$, thì $\sum_{i,j} a_{ij}^2 = \operatorname{tr}(A^2) = \sum_{i=1}^n \lambda_i^2$.
+**Bài tập 9.** Chứng minh rằng nếu $A$ chéo hóa trực giao được thành $A = Q\Lambda Q^T$, thì $\sum_{i,j} a_{ij}^2 = \operatorname{tr}(A^2) = \sum_{i=1}^n \lambda_i^2$.
 
 <details markdown="1">
 <summary>Đáp án</summary>

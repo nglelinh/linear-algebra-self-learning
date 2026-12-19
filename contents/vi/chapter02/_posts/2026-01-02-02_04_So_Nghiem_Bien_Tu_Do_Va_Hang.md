@@ -40,7 +40,7 @@ Hãy hình dung mỗi phương trình độc lập như một ràng buộc cắt
 - **Số ràng buộc thực sự (Hạng $\operatorname{rank} A$):** Một ma trận có thể có nhiều hàng, nhưng một số hàng chỉ là hệ quả của các hàng khác (như hàng cuối biến thành $0 = 0$ sau khi khử). Số hàng khác $0$ còn lại ở dạng bậc thang—cũng chính là số phần tử chốt—đo *số ràng buộc độc lập thực sự*.
 - **Khi cột vế phải $b$ có chốt ($\operatorname{rank}[A \mid b] > \operatorname{rank} A$):** Điều này chỉ xảy ra khi xuất hiện hàng dạng $(0, \dots, 0 \mid 1)$, tức $0 = 1$. Hệ bị mâu thuẫn và **vô nghiệm**.
 - **Khi hệ tương thích ($\operatorname{rank}[A \mid b] = \operatorname{rank} A = r$):** Ta có $r$ biến tương ứng với $r$ cột chốt (*biến chốt*) được xác định duy nhất một khi ta chọn giá trị cho $n - r$ ẩn còn lại (*biến tự do*).
-  - Nếu $r = n$: không còn biến tự do nào ($n - r = 0$), mọi ẩn đều bị khoá chặt $\implies$ **nghiệm duy nhất**.
+  - Nếu $r = n$: không còn biến tự do nào ($n - r = 0$), mọi ẩn đều bị khóa chặt $\implies$ **nghiệm duy nhất**.
   - Nếu $r < n$: có $n - r \ge 1$ biến tự do tha hồ nhận giá trị tuỳ ý $\implies$ **vô số nghiệm** với đúng $n - r$ tham số.
 
 ### Video ngắn: Hạng ma trận (Rank), Biến tự do & Định lý 3 trường hợp số nghiệm
@@ -55,7 +55,7 @@ Hãy hình dung mỗi phương trình độc lập như một ràng buộc cắt
 **Định nghĩa 1 (Hạng của ma trận).** *Hạng* của ma trận $A$, ký hiệu $\operatorname{rank} A$, là số phần tử chốt (tức số hàng khác $0$) trong một dạng bậc thang của $A$.
 </div>
 
-Theo Định lý 2 của Bài 2.3, dạng bậc thang rút gọn là duy nhất nên vị trí các cột chốt không phụ thuộc vào cách khử. Do đó $\operatorname{rank} A$ được xác định hoàn toàn rõ ràng. Vì mỗi hàng và mỗi cột chứa tối đa một phần tử chốt, ta luôn có $\operatorname{rank} A \le \min(m, n)$ với ma trận $A$ cỡ $m \times n$.
+Theo Định lý 2 của Bài 02-03, dạng bậc thang rút gọn là duy nhất nên vị trí các cột chốt không phụ thuộc vào cách khử. Do đó $\operatorname{rank} A$ được xác định hoàn toàn rõ ràng. Vì mỗi hàng và mỗi cột chứa tối đa một phần tử chốt, ta luôn có $\operatorname{rank} A \le \min(m, n)$ với ma trận $A$ cỡ $m \times n$.
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 2 (Biến chốt và biến tự do).** Xét hệ có ma trận mở rộng $[A \mid b]$ và một dạng bậc thang của nó. Ẩn $x_j$ tương ứng với một cột chốt của phần hệ số $A$ gọi là *biến chốt* (hay *biến cơ sở*). Các ẩn còn lại (không ứng với cột chốt nào của $A$) gọi là *biến tự do*.
@@ -73,7 +73,7 @@ Theo Định lý 2 của Bài 2.3, dạng bậc thang rút gọn là duy nhất 
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Theo Bài 2.2, ta có thể thay hệ ban đầu bằng hệ tương ứng với dạng bậc thang rút gọn của $[A \mid b]$ mà không đổi tập nghiệm.
+**Chứng minh.** Theo Bài 02-02, ta có thể thay hệ ban đầu bằng hệ tương ứng với dạng bậc thang rút gọn của $[A \mid b]$ mà không đổi tập nghiệm.
 
 *Phần 1.* Nếu cột cuối $b$ có phần tử chốt, hàng chứa chốt đó có dạng $(0, \dots, 0 \mid 1)$, ứng với phương trình vô lý $0 = 1$, nên hệ vô nghiệm; lúc này $\operatorname{rank}[A \mid b] = \operatorname{rank} A + 1$. Ngược lại, nếu cột cuối không có chốt thì mọi chốt của $[A \mid b]$ đều nằm ở phần $A$, tức $\operatorname{rank}[A \mid b] = \operatorname{rank} A$. Gán cho mỗi biến tự do một giá trị tuỳ ý; khi đó mỗi hàng khác $0$ của dạng rút gọn có dạng "biến chốt $+$ (tổ hợp các biến tự do) $=$ hằng số", từ đó giải được duy nhất từng biến chốt. Vậy tồn tại ít nhất một nghiệm.
 
@@ -132,7 +132,7 @@ $$
 (x, y, z) = (-3 + 2t,\, 4 - t,\, t) = (-3, 4, 0) + t\,(2, -1, 1), \qquad t \in \mathbb{R}.
 $$
 
-Đây chính là phương trình tham số của một đường thẳng trong $\mathbb{R}^3$ (Bài 1.3): giao tuyến chung của ba mặt phẳng.
+Đây chính là phương trình tham số của một đường thẳng trong $\mathbb{R}^3$ (Bài 01-03): giao tuyến chung của ba mặt phẳng.
 </div>
 
 ## 5. Ứng dụng
@@ -149,7 +149,7 @@ Ma trận hệ số có hạng bằng $2$ (phương trình tại $C$ là hệ qu
 
 ### Tầng 1: Cơ bản — Nhận biết & Tính toán trực tiếp
 
-**Bài 1.1.** Cho ma trận dạng bậc thang $U = \begin{bmatrix} 2 & -1 & 4 & 0 & 3 \\ 0 & 0 & 5 & 1 & -2 \\ 0 & 0 & 0 & 0 & 0 \end{bmatrix}$. Hãy xác định $\operatorname{rank} U$, các cột chốt, các biến chốt và các biến tự do nếu $U$ là ma trận hệ số của một hệ thuần nhất $[U \mid 0]$.
+**Bài 01-01.** Cho ma trận dạng bậc thang $U = \begin{bmatrix} 2 & -1 & 4 & 0 & 3 \\ 0 & 0 & 5 & 1 & -2 \\ 0 & 0 & 0 & 0 & 0 \end{bmatrix}$. Hãy xác định $\operatorname{rank} U$, các cột chốt, các biến chốt và các biến tự do nếu $U$ là ma trận hệ số của một hệ thuần nhất $[U \mid 0]$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -159,7 +159,7 @@ Ma trận hệ số có hạng bằng $2$ (phương trình tại $C$ là hệ qu
 
 </details>
 
-**Bài 1.2.** Một hệ gồm $6$ phương trình và $4$ ẩn có nghiệm, với ma trận hệ số hạng $4$. Hệ có bao nhiêu biến tự do và có bao nhiêu nghiệm?
+**Bài 01-02.** Một hệ gồm $6$ phương trình và $4$ ẩn có nghiệm, với ma trận hệ số hạng $4$. Hệ có bao nhiêu biến tự do và có bao nhiêu nghiệm?
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -170,7 +170,7 @@ Số biến tự do là $n - r = 4 - 4 = 0$. Vì hệ có nghiệm và không c�
 
 ### Tầng 2: Thông hiểu — Kết nối khái niệm
 
-**Bài 2.1.** Cho hệ $3$ phương trình $3$ ẩn có ma trận hệ số $A$ thoả $\operatorname{rank} A = 2$. Liệu hệ có thể có nghiệm duy nhất với một vế phải $b$ nào đó không? Hệ có thể vô nghiệm không? Giải thích.
+**Bài 02-01.** Cho hệ $3$ phương trình $3$ ẩn có ma trận hệ số $A$ thoả $\operatorname{rank} A = 2$. Liệu hệ có thể có nghiệm duy nhất với một vế phải $b$ nào đó không? Hệ có thể vô nghiệm không? Giải thích.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -180,7 +180,7 @@ Số biến tự do là $n - r = 4 - 4 = 0$. Vì hệ có nghiệm và không c�
 
 </details>
 
-**Bài 2.2.** Giải thích vì sao một ma trận kích thước $3 \times 5$ không thể có hạng bằng $4$.
+**Bài 02-02.** Giải thích vì sao một ma trận kích thước $3 \times 5$ không thể có hạng bằng $4$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -191,7 +191,7 @@ Mỗi hàng chứa tối đa một phần tử chốt. Vì ma trận chỉ có $
 
 ### Tầng 3: Vận dụng — Giải quyết vấn đề
 
-**Bài 3.1.** Biện luận số nghiệm theo tham số $k$ cho hệ:
+**Bài 03-01.** Biện luận số nghiệm theo tham số $k$ cho hệ:
 $$
 \begin{cases}
 x + 2y + z = 2, \\
@@ -214,7 +214,7 @@ $$
 
 </details>
 
-**Bài 3.2.** Tìm tất cả các giá trị của $b_1, b_2, b_3$ sao cho hệ sau tương thích, và viết nghiệm tổng quát khi điều kiện đó thoả mãn:
+**Bài 03-02.** Tìm tất cả các giá trị của $b_1, b_2, b_3$ sao cho hệ sau tương thích, và viết nghiệm tổng quát khi điều kiện đó thoả mãn:
 $$
 \begin{cases}
 x_1 - 2x_2 + x_3 = b_1, \\
@@ -239,7 +239,7 @@ $$
 
 ### Tầng 4: Phân tích & Chứng minh
 
-**Bài 4.1.** Cho $A$ là một ma trận cỡ $m \times n$ có $\operatorname{rank} A = m$. Chứng minh rằng hệ $[A \mid b]$ **luôn có nghiệm** với mọi vector vế phải $b \in \mathbb{R}^m$.
+**Bài 04-01.** Cho $A$ là một ma trận cỡ $m \times n$ có $\operatorname{rank} A = m$. Chứng minh rằng hệ $[A \mid b]$ **luôn có nghiệm** với mọi vector vế phải $b \in \mathbb{R}^m$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -250,7 +250,7 @@ Vì $\operatorname{rank} A = m$, ma trận $[A \mid b]$ có $m$ hàng nên $\ope
 
 ### Tầng 5: Mở rộng & Lập trình
 
-**Bài 5.1.** Trong Python, tạo một ma trận ngẫu nhiên $A$ cỡ $5 \times 3$ (hoặc một ma trận cỡ $4 \times 5$ có hạng $2$ bằng cách ghép các hàng là tổ hợp tuyến tính của 2 hàng đầu) và dùng `numpy.linalg.matrix_rank(A)` cùng `sympy.Matrix(A).rref()` để kiểm tra xem số phần tử chốt trong RREF có khớp đúng với `matrix_rank` hay không. Sau đó thử tạo một hệ có sai số rất nhỏ $10^{-15}$ ở hàng phụ thuộc và quan sát `matrix_rank` thay đổi thế nào khi chỉnh tham số ngưỡng `tol`.
+**Bài 05-01.** Trong Python, tạo một ma trận ngẫu nhiên $A$ cỡ $5 \times 3$ (hoặc một ma trận cỡ $4 \times 5$ có hạng $2$ bằng cách ghép các hàng là tổ hợp tuyến tính của 2 hàng đầu) và dùng `numpy.linalg.matrix_rank(A)` cùng `sympy.Matrix(A).rref()` để kiểm tra xem số phần tử chốt trong RREF có khớp đúng với `matrix_rank` hay không. Sau đó thử tạo một hệ có sai số rất nhỏ $10^{-15}$ ở hàng phụ thuộc và quan sát `matrix_rank` thay đổi thế nào khi chỉnh tham số ngưỡng `tol`.
 
 **Luyện tập thêm.**
 
