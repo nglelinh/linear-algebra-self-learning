@@ -51,6 +51,8 @@ Bài toán phân cụm $k$-means xoay quanh hai ý tưởng luân phiên rất t
 
 Nếu lặp đi lặp lại hai bước này (gán cụm theo tâm, rồi cập nhật tâm theo cụm), các cụm sẽ ngày càng chặt chẽ hơn cho tới khi không còn điểm nào đổi cụm nữa. Tuy nhiên, kết quả cuối cùng có thể phụ thuộc vào vị trí $k$ tâm khởi tạo ban đầu, và việc chọn số cụm $k$ cần cân bằng giữa độ gọn của cụm và tính đơn giản của mô hình (khi $k$ tăng đến $n$, mỗi điểm thành một cụm riêng thì sai số bằng $0$ nhưng vô nghĩa).
 
+{% include reel.html src="la-1406-kmeans-dot.mp4" caption="Hình học tích vô hướng của phân cụm k-means, chứng minh tâm cụm tối ưu, chạy tay 2 vòng lặp, WCSS và đồ thị khuỷu tay." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
