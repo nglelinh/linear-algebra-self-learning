@@ -13,14 +13,10 @@
     </div>
     <div style="display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0;">
       <button type="button"
-        onclick="(function(btn){var card=btn.closest('.interactive-frame');var ifr=card&&card.querySelector('iframe');if(!ifr)return;if(document.fullscreenElement){document.exitFullscreen();}else if(ifr.requestFullscreen){ifr.requestFullscreen().catch(function(){window.open(ifr.src,'_blank','noopener');});}else{window.open(ifr.src,'_blank','noopener');}})(this)"
+        onclick="(function(btn){var card=btn.closest('.interactive-frame');var ifr=card&&card.querySelector('iframe');if(!ifr)return;if(document.fullscreenElement){document.exitFullscreen();}else if(ifr.requestFullscreen){ifr.requestFullscreen();}else if(ifr.webkitRequestFullscreen){ifr.webkitRequestFullscreen();}})(this)"
         style="font-size: 0.82rem; font-weight: 600; color: #0f172a; background: #ffffff; border: 1px solid #cbd5e1; padding: 0.35rem 0.75rem; border-radius: 9px; cursor: pointer; white-space: nowrap;">
         ⛶ {% if frame_lang == 'en' %}Fullscreen{% else %}Toàn màn hình{% endif %}
       </button>
-      <a href="{{ '/' | append: include.path | relative_url }}" target="_blank" rel="noopener noreferrer"
-        style="font-size: 0.82rem; font-weight: 600; color: #1d4ed8; background: #ffffff; border: 1px solid #bfdbfe; padding: 0.35rem 0.75rem; border-radius: 9px; text-decoration: none; white-space: nowrap;">
-        ↗ {{ site.t[frame_lang].open_interactive }}
-      </a>
     </div>
   </div>
   <iframe src="{{ '/' | append: include.path | relative_url }}" title="{{ include.title | escape }}" loading="lazy" allowfullscreen style="width: 100%; height: {{ include.height | default: '520px' }};"></iframe>
