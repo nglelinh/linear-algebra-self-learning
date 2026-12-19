@@ -48,7 +48,7 @@ Nếu có thêm vector thừa, tọa độ không còn duy nhất; nếu thiếu
 
 ### Video ngắn: Cơ sở và số chiều — Hệ quy chiếu tối giản
 
-{% include reel.html src="la-0503-basis-and-dimension.mp4" caption="Lưới cơ sở biến hình và tọa độ duy nhất, hai kịch bản thiếu sinh và dư vector, lọc 4 vector trong ℝ³ về cơ sở {v₁, v₃}, bậc tự do của ma trận đối xứng 3×3 và cánh tay robot 4 khớp (3 phút 04 giây, có thuyết minh và phụ đề tiếng Việt)." %}
+{% include reel.html src="la-0503-basis-and-dimension.mp4" caption="Lưới cơ sở biến hình và tọa độ duy nhất, hai trường hợp thiếu sinh và dư vector, lọc 4 vector trong ℝ³ về cơ sở {v₁, v₃}, bậc tự do của ma trận đối xứng 3×3 và cánh tay robot 4 khớp (3 phút 04 giây, có thuyết minh và phụ đề tiếng Việt)." %}
 
 ## 3. Định nghĩa và Kết quả chính
 
