@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:14.810
+Ma trận 10.000×10.000: giải det(A − λI) = 0 quá đắt và mất ổn định số học.
+
+00:00:20.050 --> 00:00:36.250
+A = [[2,1],[1,2]], x₀ = [1,0]ᵀ → [2,1], [5,4], [14,13], [41,40]: tỉ số tiến về 1.
+
+00:00:39.200 --> 00:00:54.140
+Aᵏx₀ = λ₁ᵏ[c₁v₁ + Σ cᵢ(λᵢ/λ₁)ᵏvᵢ]: thành phần phụ tắt dần theo cấp số nhân.
+
+00:00:58.350 --> 00:01:11.780
+Chuẩn hóa ℓ∞ sau mỗi bước: mₖ = max|yₖ|, x̄ₖ = yₖ / mₖ để tránh tràn số.
+
+00:01:17.300 --> 00:01:29.530
+Thương Rayleigh R(x) = (xᵀAx)/(xᵀx): ma trận đối xứng đạt sai số O(ε²).
+
+00:01:36.250 --> 00:01:49.680
+Sau 3 bước: R(x̄₁) = 2,8 → R(x̄₂) ≈ 2,9756 → R(x̄₃) ≈ 2,9973 (sai số < 0,1% so với λ₁ = 3).
+
+00:01:55.400 --> 00:02:08.390
+Lũy thừa nghịch đảo: giải Ayₖ = x̄ₖ₋₁ mỗi bước để tìm trị riêng |λ| nhỏ nhất.
+
+00:02:14.550 --> 00:02:30.050
+Dịch chuyển (A − σI)yₖ = x̄ₖ₋₁: với σ = 1,8, sai số giảm 16 lần mỗi vòng lặp.
+
+00:02:33.900 --> 00:02:44.210
+Mẹo: phân tích PA = LU một lần, mỗi vòng lặp sau chỉ tốn O(n²) phép tính.
+
+00:02:52.850 --> 00:03:06.120
+Ứng dụng: PageRank, dao động kết cấu FEM, PCA dữ liệu lớn và Lanczos/Arnoldi.

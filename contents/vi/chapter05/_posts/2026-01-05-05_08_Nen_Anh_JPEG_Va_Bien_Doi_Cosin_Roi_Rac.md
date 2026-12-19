@@ -44,6 +44,8 @@ Nếu lưu hoặc gửi hàng trăm bức ảnh như vậy ở dạng thô, bộ
 
 Khi ta **lượng tử hóa** — làm tròn các hệ số về số nguyên và gán những hệ số có trị tuyệt đối nhỏ về $0$ — phần lớn bảng $8 \times 8$ biến thành số $0$. Ta chỉ cần lưu vài hệ số khác $0$ là đủ tái tạo lại khối ảnh rất sát bản gốc.
 
+{% include reel.html src="la-0508-jpeg-dct.mp4" caption="Đổi cơ sở màu RGB sang YCbCr, biến đổi cosin rời rạc DCT trực giao trên khối 8×8, lượng tử hóa và so sánh với SVD." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 ### Đổi cơ sở màu $RGB \leftrightarrow YC_bC_r$

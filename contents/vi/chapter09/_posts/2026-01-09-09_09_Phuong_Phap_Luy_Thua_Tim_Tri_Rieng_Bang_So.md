@@ -86,6 +86,8 @@ Làm sao tìm các trị riêng còn lại mà không giải đa thức đặc t
 1. **Nghịch đảo ($A^{-1}$):** Nếu $A$ khả nghịch và $A\vec{v} = \lambda\vec{v}$ ($\lambda \neq 0$), thì $A^{-1}\vec{v} = \frac{1}{\lambda}\vec{v}$. Trị riêng có $\lvert \lambda \rvert$ *nhỏ nhất* của $A$ (gần $0$ nhất) chính là trị riêng có $\left\lvert \frac{1}{\lambda} \right\rvert$ *lớn nhất* (trị riêng trội) của $A^{-1}$!
 2. **Dịch chuyển ($A - \sigma I$):** Với hằng số dịch chuyển (shift) $\sigma \in \mathbb{R}$, nếu $A\vec{v} = \lambda\vec{v}$ thì $(A - \sigma I)\vec{v} = (\lambda - \sigma)\vec{v}$. Do đó $(A - \sigma I)^{-1}\vec{v} = \frac{1}{\lambda - \sigma}\vec{v}$. Trị riêng $\lambda$ của $A$ *gần $\sigma$ nhất* chính là trị riêng ứng với trị riêng trội $\frac{1}{\lambda - \sigma}$ của $(A - \sigma I)^{-1}$!
 
+{% include reel.html src="la-0909-power-method.mp4" caption="Phương pháp lũy thừa, chuẩn hóa tránh tràn số, thương Rayleigh, lũy thừa nghịch đảo dịch chuyển và mẹo phân tích LU." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">

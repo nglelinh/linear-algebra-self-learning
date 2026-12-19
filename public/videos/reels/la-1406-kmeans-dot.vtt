@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:15.640
+4 điểm chưa nhãn: v₁=(-2,1), v₂=(1,1), v₃=(1,2), v₄=(3,2). Tách k = 2 cụm thế nào?
+
+00:00:20.050 --> 00:00:32.200
+k-means lặp 2 bước: (1) Gán mỗi điểm vào tâm gần nhất; (2) Cập nhật tâm = trung bình cụm.
+
+00:00:39.000 --> 00:00:53.310
+‖x − μⱼ‖² = ‖x‖² − 2μⱼᵀx + ‖μⱼ‖² → ranh giới giữa hai cụm là siêu phẳng trung trực (Voronoi).
+
+00:00:58.150 --> 00:01:11.820
+Số hạng chéo = 0 vì Σ(xᵢ − μⱼ) = 0 → tâm μⱼ cực tiểu hóa duy nhất tổng bình phương khoảng cách.
+
+00:01:17.300 --> 00:01:31.110
+Vòng 1: C₁ = {v₁, v₂}, C₂ = {v₃, v₄} → tâm mới c₁ = (-0,5; 1), c₂ = (2; 2).
+
+00:01:35.850 --> 00:01:47.840
+Vòng 2: v₂ đổi sang C₂ (2 < 2,25) → C₁ = {v₁}, C₂ = {v₂, v₃, v₄}, tâm c₂ = (5/3; 5/3).
+
+00:01:55.000 --> 00:02:05.310
+Hội tụ sau 2 vòng! Hàm mục tiêu WCSS: J = 10/3 ≈ 3,33 (trung bình J/4 ≈ 0,83).
+
+00:02:13.950 --> 00:02:28.380
+Khởi tạo khác (v₃, v₄) → J' = 20/3 ≈ 6,67 (gấp đôi!). Cần k-means++ hoặc chạy nhiều lần.
+
+00:02:33.100 --> 00:02:44.290
+WCSS đơn điệu giảm → luôn dừng hữu hạn. Chọn k tại điểm gập góc trên đồ thị khuỷu tay.
+
+00:02:52.250 --> 00:03:03.120
+Ứng dụng: nén màu ảnh (RGB), phân nhóm khách hàng RFM, kết hợp PCA giảm chiều.
