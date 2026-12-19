@@ -71,10 +71,10 @@ Khóa học kết hợp chặt chẽ phong cách trực giác không gian cột 
 - **Lý thuyết đồ thị phổ (*Spectral Graph Theory*):** Đọc trực tiếp tính liên thông, nút thắt cổ chai và cấu trúc cộng đồng của mạng rời rạc thông qua trị riêng của ma trận kề và ma trận Laplacian.
 
 ### Liên thông trực tiếp trong hệ sinh thái khóa học
-- **[Giải tích 1 và 2](https://nglelinh.github.io/calculus-self-learning/):** Mọi phép tính vi phân nhiều biến thực chất là "tuyến tính hóa cục bộ" qua ma trận Jacobi, phân loại điểm yên ngựa/cực trị qua trị riêng của ma trận đối xứng Hessian, và đổi biến tích phân bội qua định thức $\lvert\det J\rvert$.
-- **[Phương trình vi phân](https://nglelinh.github.io/differential-equation-self-learning/):** Giải hệ phương trình vi phân tuyến tính $\mathbf{x}\' = A\mathbf{x}$ bằng chéo hóa, hàm mũ ma trận $e^{At}$ và phân tích độ ổn định điểm cân bằng theo phần thực của trị riêng.
-- **[Tối ưu hóa trong Khoa học Dữ liệu](https://nglelinh.github.io/optimization-for-data-science-self-learning/):** Xây dựng trực tiếp trên hình học không gian con, ma trận nửa xác định dương $\mathbb{S}_+^n$ (quy hoạch bán xác định SDP), số điều kiện $\kappa(A)$ quyết định tốc độ hội tụ của Gradient Descent và giải hệ KKT.
-- **[Hình học vi phân](https://nglelinh.github.io/differential-geometry-self-learning/), [Xác suất & Thống kê](https://nglelinh.github.io/probability-and-statistics-self-learning/) & [Toán rời rạc](https://nglelinh.github.io/discrete-mathematics-self-learning/):** Dùng không gian đối ngẫu (covector), dạng cơ bản bậc hai, nhóm quay $SO(3)$, ma trận hiệp phương sai và phép chiếu trực giao trong mô hình hồi quy tuyến tính.
+- **[Giải tích 1 và 2](https://calculus-self-learning.pages.dev/):** Mọi phép tính vi phân nhiều biến thực chất là "tuyến tính hóa cục bộ" qua ma trận Jacobi, phân loại điểm yên ngựa/cực trị qua trị riêng của ma trận đối xứng Hessian, và đổi biến tích phân bội qua định thức $\lvert\det J\rvert$.
+- **[Phương trình vi phân](https://differential-equation-self-learning.pages.dev/):** Giải hệ phương trình vi phân tuyến tính $\mathbf{x}\' = A\mathbf{x}$ bằng chéo hóa, hàm mũ ma trận $e^{At}$ và phân tích độ ổn định điểm cân bằng theo phần thực của trị riêng.
+- **[Tối ưu hóa trong Khoa học Dữ liệu](https://optimization-for-data-science-self-learning.pages.dev/):** Xây dựng trực tiếp trên hình học không gian con, ma trận nửa xác định dương $\mathbb{S}_+^n$ (quy hoạch bán xác định SDP), số điều kiện $\kappa(A)$ quyết định tốc độ hội tụ của Gradient Descent và giải hệ KKT.
+- **[Hình học vi phân](https://differential-geometry-self-learning.pages.dev/), [Xác suất & Thống kê](https://probability-and-statistics-self-learning.pages.dev/) & [Toán rời rạc](https://discrete-mathematics-for-computer-science-iuh.pages.dev/):** Dùng không gian đối ngẫu (covector), dạng cơ bản bậc hai, nhóm quay $SO(3)$, ma trận hiệp phương sai và phép chiếu trực giao trong mô hình hồi quy tuyến tính.
 
 ---
 
