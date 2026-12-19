@@ -14,7 +14,7 @@ excerpt: "Ma trận đánh giá người dùng × sản phẩm thường gần h
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- mô hình hoá ma trận đánh giá bằng phân rã hạng thấp $R \approx UV^T$ và giải thích ý nghĩa các vector ẩn;
+- mô hình hóa ma trận đánh giá bằng phân rã hạng thấp $R \approx UV^T$ và giải thích ý nghĩa các vector ẩn;
 - dùng giả thiết hạng thấp để điền ô thiếu trong ví dụ nhỏ;
 - viết bài toán tối ưu trên các ô đã quan sát và thuật toán bình phương tối thiểu xen kẽ (ALS), nhận ra mỗi bước là một bài hồi quy ridge;
 - liên hệ với SVD rút gọn và định lý Eckart–Young.
@@ -60,7 +60,7 @@ $$
 
 Ma trận $UV^T$ luôn có hạng $\le k$ (Bài 14-03, Định lý 1). Mô hình chỉ cần $(m + n)k$ tham số thay vì $mn$ ô, nhỏ hơn rất nhiều khi $k \ll m, n$.
 
-**Học từ dữ liệu thiếu.** Gọi $\Omega$ là tập các ô đã quan sát. Ta cực tiểu hoá:
+**Học từ dữ liệu thiếu.** Gọi $\Omega$ là tập các ô đã quan sát. Ta cực tiểu hóa:
 
 $$
 \min_{U, V}\ \sum_{(i, j) \in \Omega} \left(r_{ij} - u_i^Tv_j\right)^2 + \lambda\left(\lVert U \rVert_F^2 + \lVert V \rVert_F^2\right).
@@ -113,7 +113,7 @@ Dự đoán Phim 2: $4 \cdot \tfrac{23}{24} + 2 \cdot \tfrac{5}{24} = 4{,}25$; P
 ## 6. Bài tập và mở rộng
 
 ### Bậc 1: Tính toán cơ bản
-**Bài 1.1.** Cho $U = \begin{bmatrix} 1 & 2 \\ 3 & 0 \end{bmatrix}$ và $V = \begin{bmatrix} 2 & 1 \\ 0 & 4 \end{bmatrix}$. Tính ma trận dự đoán $\hat R = UV^T$.
+**Bài 01-01.** Cho $U = \begin{bmatrix} 1 & 2 \\ 3 & 0 \end{bmatrix}$ và $V = \begin{bmatrix} 2 & 1 \\ 0 & 4 \end{bmatrix}$. Tính ma trận dự đoán $\hat R = UV^T$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -123,7 +123,7 @@ $$\hat R = \begin{bmatrix} 1 & 2 \\ 3 & 0 \end{bmatrix}\begin{bmatrix} 2 & 0 \\ 
 </details>
 
 ### Bậc 2: Hiểu khái niệm
-**Bài 2.1.** Tại sao trong thực tế, khi $m = 100\,000$ người dùng và $n = 20\,000$ sản phẩm, việc đặt $k = 50$ lại giúp tránh ghi nhớ nhiễu (overfitting) so với việc học một ma trận đầy đủ hạng cao?
+**Bài 02-01.** Tại sao trong thực tế, khi $m = 100\,000$ người dùng và $n = 20\,000$ sản phẩm, việc đặt $k = 50$ lại giúp tránh ghi nhớ nhiễu (overfitting) so với việc học một ma trận đầy đủ hạng cao?
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -133,7 +133,7 @@ Ma trận đầy đủ có $2 \times 10^9$ ô tự do — nhiều hơn hẳn s�
 </details>
 
 ### Bậc 3: Phân tích và Chứng minh
-**Bài 3.1.** Chứng minh rằng với mỗi bước của thuật toán ALS, giá trị của hàm mục tiêu $J(U, V) = \sum_{(i,j)\in\Omega}(r_{ij} - u_i^T v_j)^2 + \lambda(\|U\|_F^2 + \|V\|_F^2)$ **không bao giờ tăng**.
+**Bài 03-01.** Chứng minh rằng với mỗi bước của thuật toán ALS, giá trị của hàm mục tiêu $J(U, V) = \sum_{(i,j)\in\Omega}(r_{ij} - u_i^T v_j)^2 + \lambda(\|U\|_F^2 + \|V\|_F^2)$ **không bao giờ tăng**.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -143,18 +143,18 @@ Ma trận đầy đủ có $2 \times 10^9$ ô tự do — nhiều hơn hẳn s�
 </details>
 
 ### Bậc 4: So sánh và Tư duy phản biện
-**Bài 4.1.** So sánh hai cách huấn luyện phân rã ma trận trên tập dữ liệu thưa khổng lồ: **ALS** và **SGD** (hạ gradient ngẫu nhiên trên từng ô $(i, j) \in \Omega$). Cách nào dễ chạy song song theo từng người dùng hơn, và cách nào nhẹ bộ nhớ hơn cho mỗi bước?
+**Bài 04-01.** So sánh hai cách huấn luyện phân rã ma trận trên tập dữ liệu thưa khổng lồ: **ALS** và **SGD** (hạ gradient ngẫu nhiên trên từng ô $(i, j) \in \Omega$). Cách nào dễ chạy song song theo từng người dùng hơn, và cách nào nhẹ bộ nhớ hơn cho mỗi bước?
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
 - **ALS** cho phép tính độc lập mọi $u_i$ trên nhiều CPU/máy song song hoàn toàn khi $V$ cố định, và thường hội tụ sau ít vòng lặp lớn hơn, nhưng cần giải hệ $k \times k$ cho từng người dùng.
-- **SGD** nhẹ hơn ở mỗi bước cập nhật (chỉ tốn $O(k)$ phép tính cho một ô $(i, j)$), dễ triển khai cho dữ liệu streaming, nhưng khó song song hoá khi nhiều ô chạm chung một hàng/cột và nhạy cảm với bước học $\eta$.
+- **SGD** nhẹ hơn ở mỗi bước cập nhật (chỉ tốn $O(k)$ phép tính cho một ô $(i, j)$), dễ triển khai cho dữ liệu streaming, nhưng khó song song hóa khi nhiều ô chạm chung một hàng/cột và nhạy cảm với bước học $\eta$.
 
 </details>
 
 ### Bậc 5: Khám phá mở rộng
-**Bài 5.1.** Trong thực tế, một số người dùng chấm điểm rất "khắt khe" (trung bình $2{,}5$) còn một số người khác rất "dễ tính" (trung bình $4{,}5$). Làm thế nào sửa công thức dự đoán $\hat r_{ij} = u_i^T v_j$ bằng cách thêm hệ số thiên lệch $\mu + b_i + c_j$ để phân rã ma trận tập trung vào *sở thích tương đối* thay vì mức chấm trung bình?
+**Bài 05-01.** Trong thực tế, một số người dùng chấm điểm rất "khắt khe" (trung bình $2{,}5$) còn một số người khác rất "dễ tính" (trung bình $4{,}5$). Làm thế nào sửa công thức dự đoán $\hat r_{ij} = u_i^T v_j$ bằng cách thêm hệ số thiên lệch $\mu + b_i + c_j$ để phân rã ma trận tập trung vào *sở thích tương đối* thay vì mức chấm trung bình?
 
 ---
 
@@ -223,15 +223,15 @@ $V_i^T V_i + I = \begin{bmatrix} 4 & 0 \\ 0 & 1 \end{bmatrix} + \begin{bmatrix} 
 
 </details>
 
-**Bài tập 8.** So sánh nghiệm $u_i$ ở Bài tập 7 ($\lambda = 1$) với trường hợp không hiệu chỉnh ($\lambda = 0$). Toạ độ nào bị co về $0$ mạnh hơn, và vì sao?
+**Bài tập 8.** So sánh nghiệm $u_i$ ở Bài tập 7 ($\lambda = 1$) với trường hợp không hiệu chỉnh ($\lambda = 0$). Tọa độ nào bị co về $0$ mạnh hơn, và vì sao?
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
 Khi $\lambda = 0$, $(V_i^T V_i)u_i = V_i^T r_i$ cho $u_i = (2, 3)^T$. Với $\lambda = 1$:
-- Toạ độ thứ nhất giảm từ $2$ xuống $1{,}6$ (giữ $80\% = \frac{4}{4+1}$).
-- Toạ độ thứ hai giảm từ $3$ xuống $1{,}5$ (chỉ giữ $50\% = \frac{1}{1+1}$).
-Toạ độ thứ hai bị co mạnh hơn vì dữ liệu dọc theo trục thứ hai yếu hơn ($1$ so với $4$ trong $V_i^T V_i$), nên hiệu chỉnh $\lambda$ kéo các hướng ít thông tin về $0$ mạnh hơn.
+- Tọa độ thứ nhất giảm từ $2$ xuống $1{,}6$ (giữ $80\% = \frac{4}{4+1}$).
+- Tọa độ thứ hai giảm từ $3$ xuống $1{,}5$ (chỉ giữ $50\% = \frac{1}{1+1}$).
+Tọa độ thứ hai bị co mạnh hơn vì dữ liệu dọc theo trục thứ hai yếu hơn ($1$ so với $4$ trong $V_i^T V_i$), nên hiệu chỉnh $\lambda$ kéo các hướng ít thông tin về $0$ mạnh hơn.
 
 </details>
 

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Toạ độ và đổi cơ sở"
+title: "Tọa độ và đổi cơ sở"
 chapter: '05'
 order: 6
 lang: vi
@@ -14,10 +14,10 @@ excerpt: "Toạ độ của một vector trong một cơ sở, ma trận chuyể
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- tính toạ độ $[v]_B$ của một vector trong cơ sở $B$;
-- lập ma trận chuyển cơ sở $P_{C \leftarrow B}$ và dùng nó để đổi toạ độ;
+- tính tọa độ $[v]_B$ của một vector trong cơ sở $B$;
+- lập ma trận chuyển cơ sở $P_{C \leftarrow B}$ và dùng nó để đổi tọa độ;
 - giải thích vì sao $P_{B \leftarrow C} = (P_{C \leftarrow B})^{-1}$;
-- áp dụng toạ độ cho không gian đa thức và bài toán chuyển hệ quy chiếu.
+- áp dụng tọa độ cho không gian đa thức và bài toán chuyển hệ quy chiếu.
 
 </div>
 
@@ -25,32 +25,32 @@ excerpt: "Toạ độ của một vector trong một cơ sở, ma trận chuyể
 
 Xét điểm $v = (5, 1)$ trên mặt phẳng. Trong lưới chuẩn $\{e_1, e_2\}$, ta đi $5$ bước theo $e_1$ và $1$ bước theo $e_2$. Giờ vẽ một lưới mới tạo bởi hai vector $b_1 = (1, 1)$ và $b_2 = (1, -1)$ (xoay $45^\circ$ và giãn ra). Để tới đúng điểm $v$ trên lưới mới, ta giải $c_1 (1, 1) + c_2 (1, -1) = (5, 1)$: hệ $c_1 + c_2 = 5$, $c_1 - c_2 = 1$ cho $c_1 = 3$, $c_2 = 2$. Điểm $v$ hoàn toàn đứng yên; chỉ có "địa chỉ" của nó thay đổi từ $(5, 1)$ sang $(3, 2)$.
 
-**Câu hỏi:** Làm thế nào biểu diễn phép chuyển đổi giữa hai hệ toạ độ bất kỳ $B$ và $C$ của một không gian $n$ chiều $V$ bằng một phép nhân ma trận duy nhất, và phép ánh xạ $v \mapsto [v]_B$ có giúp đưa mọi không gian $n$ chiều trừu tượng về $\mathbb{R}^n$ hay không?
+**Câu hỏi:** Làm thế nào biểu diễn phép chuyển đổi giữa hai hệ tọa độ bất kỳ $B$ và $C$ của một không gian $n$ chiều $V$ bằng một phép nhân ma trận duy nhất, và phép ánh xạ $v \mapsto [v]_B$ có giúp đưa mọi không gian $n$ chiều trừu tượng về $\mathbb{R}^n$ hay không?
 
 ## 2. Trực giác và Khám phá
 
-Khi chọn một cơ sở có thứ tự $B = \{b_1, \dots, b_n\}$ cho $V$, mỗi vector $v \in V$ chỉ có duy nhất một bộ hệ số $(c_1, \dots, c_n) \in \mathbb{R}^n$ sao cho $v = c_1 b_1 + \dots + c_n b_n$. Bộ hệ số đó — gọi là **toạ độ** $[v]_B$ — biến mọi bài toán cộng, nhân số hay kiểm tra độc lập tuyến tính trong $V$ (dù $V$ là không gian đa thức hay ma trận) thành bài toán tương ứng trên các cột số trong $\mathbb{R}^n$.
+Khi chọn một cơ sở có thứ tự $B = \{b_1, \dots, b_n\}$ cho $V$, mỗi vector $v \in V$ chỉ có duy nhất một bộ hệ số $(c_1, \dots, c_n) \in \mathbb{R}^n$ sao cho $v = c_1 b_1 + \dots + c_n b_n$. Bộ hệ số đó — gọi là **tọa độ** $[v]_B$ — biến mọi bài toán cộng, nhân số hay kiểm tra độc lập tuyến tính trong $V$ (dù $V$ là không gian đa thức hay ma trận) thành bài toán tương ứng trên các cột số trong $\mathbb{R}^n$.
 
-Khi đổi từ cơ sở $B$ sang cơ sở $C$, ta chỉ cần biết mỗi vector cơ sở cũ $b_j$ có toạ độ $[b_j]_C$ là gì trong cơ sở mới. Nhờ tính tuyến tính, toạ độ mới $[v]_C$ của mọi vector $v$ đơn giản là tổ hợp tuyến tính của các cột $[b_j]_C$ với trọng số $[v]_B$ — tức phép nhân ma trận $[v]_C = P_{C \leftarrow B} [v]_B$.
+Khi đổi từ cơ sở $B$ sang cơ sở $C$, ta chỉ cần biết mỗi vector cơ sở cũ $b_j$ có tọa độ $[b_j]_C$ là gì trong cơ sở mới. Nhờ tính tuyến tính, tọa độ mới $[v]_C$ của mọi vector $v$ đơn giản là tổ hợp tuyến tính của các cột $[b_j]_C$ với trọng số $[v]_B$ — tức phép nhân ma trận $[v]_C = P_{C \leftarrow B} [v]_B$.
 
 ### Minh hoạ tương tác
 
-{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=coords" title="Minh hoạ: toạ độ và đổi cơ sở trong ℝ²" description="Kéo b₁ = a, b₂ = b và điểm w; đọc toạ độ chính tắc và toạ độ theo cơ sở mới." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter01/to_hop_tuyen_tinh.html?mode=coords" title="Minh hoạ: tọa độ và đổi cơ sở trong ℝ²" description="Kéo b₁ = a, b₂ = b và điểm w; đọc tọa độ chính tắc và tọa độ theo cơ sở mới." height="640px" %}
 
-### Video ngắn: Một điểm, hai bộ toạ độ
+### Video ngắn: Một điểm, hai bộ tọa độ
 
-{% include reel.html src="change-of-basis.mp4" caption="Điểm x đứng yên; theo e₁, e₂ nó là (3; 3), theo b₁, b₂ nó là (2; 1). Kéo vectơ cơ sở thì toạ độ đổi theo, còn x = B [x]_B và [x]_B = B⁻¹ x. Bản im lặng." %}
+{% include reel.html src="change-of-basis.mp4" caption="Điểm x đứng yên; theo e₁, e₂ nó là (3; 3), theo b₁, b₂ nó là (2; 1). Kéo vector cơ sở thì tọa độ đổi theo, còn x = B [x]_B và [x]_B = B⁻¹ x. Bản im lặng." %}
 
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Toạ độ).** Cho $B = \{b_1, \dots, b_n\}$ là một cơ sở có thứ tự của $V$. Với $v = c_1 b_1 + \dots + c_n b_n$ (biểu diễn duy nhất theo Bài 5.3), vector
+**Định nghĩa 1 (Tọa độ).** Cho $B = \{b_1, \dots, b_n\}$ là một cơ sở có thứ tự của $V$. Với $v = c_1 b_1 + \dots + c_n b_n$ (biểu diễn duy nhất theo Bài 05-03), vector
 
 $$
 [v]_B = (c_1, \dots, c_n) \in \mathbb{R}^n
 $$
 
-gọi là *vector toạ độ* của $v$ trong cơ sở $B$.
+gọi là *vector tọa độ* của $v$ trong cơ sở $B$.
 </div>
 
 Trong $\mathbb{R}^n$, gọi $B$ cũng là ma trận có các cột $b_1, \dots, b_n$. Khi đó $v = B[v]_B$, nên $[v]_B = B^{-1} v$. Ma trận $B$ khả nghịch vì các cột của nó lập thành một cơ sở.
@@ -100,19 +100,19 @@ Với $v = (5, 1)$, ta biết $[v]_B = (3, 2)$ nên $[v]_C = (0 \cdot 3 + 2 \cdo
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2 (Cơ sở trực chuẩn).** Hai vector $u_1 = \tfrac{1}{\sqrt2}(1, 1)$, $u_2 = \tfrac{1}{\sqrt2}(-1, 1)$ lập thành cơ sở chuẩn xoay $45^\circ$. Ma trận $Q = [u_1\ u_2]$ có $Q^{-1} = Q^T$ (Bài 4.5, Ví dụ 2), nên $[v]_U = Q^T v = (u_1 \cdot v, u_2 \cdot v)$: toạ độ lúc này chỉ là các tích vô hướng. Với $v = (2, 0)$ ta được $[v]_U = (\sqrt2, -\sqrt2)$.
+**Ví dụ 2 (Cơ sở trực chuẩn).** Hai vector $u_1 = \tfrac{1}{\sqrt2}(1, 1)$, $u_2 = \tfrac{1}{\sqrt2}(-1, 1)$ lập thành cơ sở chuẩn xoay $45^\circ$. Ma trận $Q = [u_1\ u_2]$ có $Q^{-1} = Q^T$ (Bài 04-05, Ví dụ 2), nên $[v]_U = Q^T v = (u_1 \cdot v, u_2 \cdot v)$: tọa độ lúc này chỉ là các tích vô hướng. Với $v = (2, 0)$ ta được $[v]_U = (\sqrt2, -\sqrt2)$.
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 3 (Toạ độ trong không gian đa thức).** Trong $P_2$, tìm toạ độ của $p(x) = 3 + 2x + x^2$ theo cơ sở $\{1,\ x - 1,\ (x - 1)^2\}$. Khai triển Taylor tại $x = 1$: $p(1) = 6$, $p'(1) = 4$, $p''(1)/2 = 1$, nên $p = 6 + 4(x - 1) + (x - 1)^2$ và toạ độ là $(6, 4, 1)$. Kiểm tra: $6 + 4x - 4 + x^2 - 2x + 1 = 3 + 2x + x^2$.
+**Ví dụ 3 (Tọa độ trong không gian đa thức).** Trong $P_2$, tìm tọa độ của $p(x) = 3 + 2x + x^2$ theo cơ sở $\{1,\ x - 1,\ (x - 1)^2\}$. Khai triển Taylor tại $x = 1$: $p(1) = 6$, $p'(1) = 4$, $p''(1)/2 = 1$, nên $p = 6 + 4(x - 1) + (x - 1)^2$ và tọa độ là $(6, 4, 1)$. Kiểm tra: $6 + 4x - 4 + x^2 - 2x + 1 = 3 + 2x + x^2$.
 </div>
 
 ## 5. Ứng dụng
 
 Trong kỹ thuật robot và đồ hoạ máy tính, phép đổi cơ sở xuất hiện liên tục:
 
-- **Cánh tay robot:** Mỗi khớp của robot mang một hệ toạ độ riêng. Camera phát hiện vật thể ở toạ độ $[v]_{\text{camera}}$; để điều khiển tay gắp, bộ điều khiển phải nhân với ma trận chuyển cơ sở (kèm một phép tịnh tiến) để đổi sang $[v]_{\text{đế}}$.
-- **Đồ hoạ 3D và xử lý ảnh:** Trong đồ hoạ 3D, mỗi vật có "toạ độ địa phương"; các ma trận `model` và `view` chuyển chúng lần lượt sang toạ độ thế giới và toạ độ camera. Trong nén ảnh JPEG, chuyển đổi không gian màu từ RGB sang YCbCr (độ sáng và hai thành phần màu) thực chất là một phép đổi cơ sở trong $\mathbb{R}^3$, giúp tách riêng thông tin màu mà mắt người ít nhạy cảm để nén mạnh hơn.
+- **Cánh tay robot:** Mỗi khớp của robot mang một hệ tọa độ riêng. Camera phát hiện vật thể ở tọa độ $[v]_{\text{camera}}$; để điều khiển tay gắp, bộ điều khiển phải nhân với ma trận chuyển cơ sở (kèm một phép tịnh tiến) để đổi sang $[v]_{\text{đế}}$.
+- **Đồ hoạ 3D và xử lý ảnh:** Trong đồ hoạ 3D, mỗi vật có "tọa độ địa phương"; các ma trận `model` và `view` chuyển chúng lần lượt sang tọa độ thế giới và tọa độ camera. Trong nén ảnh JPEG, chuyển đổi không gian màu từ RGB sang YCbCr (độ sáng và hai thành phần màu) thực chất là một phép đổi cơ sở trong $\mathbb{R}^3$, giúp tách riêng thông tin màu mà mắt người ít nhạy cảm để nén mạnh hơn.
 
 ## 6. Bài tập và mở rộng
 
@@ -123,7 +123,7 @@ Trong kỹ thuật robot và đồ hoạ máy tính, phép đổi cơ sở xuấ
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Vì toạ độ của mỗi vector $b_j$ trong cơ sở chính tắc $E$ chính là bản thân vector cột $b_j$, nên các cột của $P_{E \leftarrow B}$ chính là $b_1, \dots, b_n$ (tức $P_{E \leftarrow B} = B$).
+Vì tọa độ của mỗi vector $b_j$ trong cơ sở chính tắc $E$ chính là bản thân vector cột $b_j$, nên các cột của $P_{E \leftarrow B}$ chính là $b_1, \dots, b_n$ (tức $P_{E \leftarrow B} = B$).
 
 </details>
 
@@ -144,11 +144,11 @@ Vậy $P_{C \leftarrow B} = \begin{bmatrix} -1 & -1 \\ 2 & 3 \end{bmatrix}$. Khi
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Trong cơ sở chuẩn $E = \{1, x, x^2\}$ của $P_2$, ba đa thức có vector toạ độ lần lượt là $[p_1]_E = (1, 1, 0)$, $[p_2]_E = (0, 1, 1)$, $[p_3]_E = (1, 2, 1)$. Nhận thấy $[p_1]_E + [p_2]_E = (1, 2, 1) = [p_3]_E$, nên ba vector toạ độ phụ thuộc tuyến tính trong $\mathbb{R}^3$. Theo Định lý 1, $\{p_1, p_2, p_3\}$ phụ thuộc tuyến tính trong $P_2$ và không phải là cơ sở.
+Trong cơ sở chuẩn $E = \{1, x, x^2\}$ của $P_2$, ba đa thức có vector tọa độ lần lượt là $[p_1]_E = (1, 1, 0)$, $[p_2]_E = (0, 1, 1)$, $[p_3]_E = (1, 2, 1)$. Nhận thấy $[p_1]_E + [p_2]_E = (1, 2, 1) = [p_3]_E$, nên ba vector tọa độ phụ thuộc tuyến tính trong $\mathbb{R}^3$. Theo Định lý 1, $\{p_1, p_2, p_3\}$ phụ thuộc tuyến tính trong $P_2$ và không phải là cơ sở.
 
 </details>
 
-**Tầng 4 — Chứng minh & Lập luận chặt chẽ.** Cho $B$ là một cơ sở của không gian vector $n$ chiều $V$, và $W$ là một không gian con của $V$. Chứng minh rằng ảnh của $W$ qua ánh xạ toạ độ, tức $[W]_B = \{[w]_B : w \in W\}$, là một không gian con của $\mathbb{R}^n$ có cùng số chiều với $W$.
+**Tầng 4 — Chứng minh & Lập luận chặt chẽ.** Cho $B$ là một cơ sở của không gian vector $n$ chiều $V$, và $W$ là một không gian con của $V$. Chứng minh rằng ảnh của $W$ qua ánh xạ tọa độ, tức $[W]_B = \{[w]_B : w \in W\}$, là một không gian con của $\mathbb{R}^n$ có cùng số chiều với $W$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -208,7 +208,7 @@ $P_{D \leftarrow C} P_{C \leftarrow B} [v]_B = P_{D \leftarrow C} [v]_C = [v]_D$
 
 </details>
 
-**Bài tập 6 (cơ bản).** Trong $\mathbb{R}^2$, cho cơ sở $B = \{(1, 2), (3, 5)\}$. Tìm toạ độ $[v]_B$ của vector $v = (4, 7)$.
+**Bài tập 6 (cơ bản).** Trong $\mathbb{R}^2$, cho cơ sở $B = \{(1, 2), (3, 5)\}$. Tìm tọa độ $[v]_B$ của vector $v = (4, 7)$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -226,7 +226,7 @@ $P_{E \leftarrow B} = \begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 1 & 1 & 0 \end{b
 
 </details>
 
-**Bài tập 8 (vận dụng).** Trong $P_2$, cho $B = \{1, 1 + t, 1 + t + t^2\}$ và $C = \{1, t, t^2\}$. Tìm $P_{C \leftarrow B}$, $P_{B \leftarrow C}$ và toạ độ $[3 - t + 2t^2]_B$.
+**Bài tập 8 (vận dụng).** Trong $P_2$, cho $B = \{1, 1 + t, 1 + t + t^2\}$ và $C = \{1, t, t^2\}$. Tìm $P_{C \leftarrow B}$, $P_{B \leftarrow C}$ và tọa độ $[3 - t + 2t^2]_B$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -235,7 +235,7 @@ $P_{C \leftarrow B} = \begin{bmatrix} 1 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{b
 
 </details>
 
-**Bài tập 9 (vận dụng).** Một robot di chuyển trên mặt phẳng có hệ trục gắn trên thân gồm vector tiến $b_1 = (\tfrac{3}{5}, \tfrac{4}{5})$ và vector sang trái $b_2 = (-\tfrac{4}{5}, \tfrac{3}{5})$. Một vật cản ở toạ độ thế giới $p = (5, 5)$. Tìm toạ độ $[p]_B$ để biết vật cản ở phía trước bao nhiêu và lệch trái bao nhiêu theo cách nhìn robot.
+**Bài tập 9 (vận dụng).** Một robot di chuyển trên mặt phẳng có hệ trục gắn trên thân gồm vector tiến $b_1 = (\tfrac{3}{5}, \tfrac{4}{5})$ và vector sang trái $b_2 = (-\tfrac{4}{5}, \tfrac{3}{5})$. Một vật cản ở tọa độ thế giới $p = (5, 5)$. Tìm tọa độ $[p]_B$ để biết vật cản ở phía trước bao nhiêu và lệch trái bao nhiêu theo cách nhìn robot.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -268,5 +268,5 @@ Với mọi $v \in V$, $[v]_B = P_{B \leftarrow C} [v]_C = P_{B \leftarrow C} P_
 - $[v]_B$: các hệ số khi viết $v$ theo cơ sở $B$; trong $\mathbb{R}^n$, $[v]_B = B^{-1} v$.
 - $P_{C \leftarrow B}$ có cột là $[b_i]_C$, thoả $[v]_C = P_{C \leftarrow B} [v]_B$; trong $\mathbb{R}^n$, $P_{C \leftarrow B} = C^{-1} B$.
 - $P_{B \leftarrow C} = (P_{C \leftarrow B})^{-1}$ và ma trận chuyển ghép được theo chuỗi: $P_{D \leftarrow B} = P_{D \leftarrow C} P_{C \leftarrow B}$.
-- Ánh xạ toạ độ bảo toàn phép cộng, nhân số và độc lập tuyến tính, đưa mọi không gian $n$ chiều về $\mathbb{R}^n$.
+- Ánh xạ tọa độ bảo toàn phép cộng, nhân số và độc lập tuyến tính, đưa mọi không gian $n$ chiều về $\mathbb{R}^n$.
 </div>

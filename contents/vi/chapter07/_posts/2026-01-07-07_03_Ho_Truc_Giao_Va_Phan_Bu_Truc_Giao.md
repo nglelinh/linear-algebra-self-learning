@@ -15,7 +15,7 @@ excerpt: "Họ trực giao luôn độc lập tuyến tính và cho toạ độ 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
 - chứng minh một họ trực giao gồm các vector khác $0$ là độc lập tuyến tính;
-- tìm toạ độ của một vector theo cơ sở trực giao bằng tích vô hướng mà không cần giải hệ phương trình;
+- tìm tọa độ của một vector theo cơ sở trực giao bằng tích vô hướng mà không cần giải hệ phương trình;
 - tìm phần bù trực giao $W^\perp$ của một không gian con và vận dụng $(\operatorname{Row} A)^\perp = \operatorname{Null} A$, $(\operatorname{Col} A)^\perp = \operatorname{Null} A^T$.
 
 </div>
@@ -61,7 +61,7 @@ Mở rộng ý tưởng này, khi có một không gian con $W$ (như một đư
 </div>
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 2 (Toạ độ theo cơ sở trực giao).** Nếu $u_1, \dots, u_n$ là cơ sở trực giao của $V$ thì với mọi $x \in V$,
+**Định lý 2 (Tọa độ theo cơ sở trực giao).** Nếu $u_1, \dots, u_n$ là cơ sở trực giao của $V$ thì với mọi $x \in V$,
 
 $$
 x = \sum_{i=1}^n \frac{\langle x, u_i \rangle}{\langle u_i, u_i \rangle}\, u_i.
@@ -74,7 +74,7 @@ Nếu cơ sở trực chuẩn thì $x = \sum_{i=1}^n \langle x, u_i \rangle\, u_
 **Chứng minh.** Viết $x = \sum c_i u_i$ và lấy tích vô hướng với $u_j$ như ở mục mở đầu: $\langle x, u_j \rangle = c_j \langle u_j, u_j \rangle$. Với cơ sở trực chuẩn, định lý Pythagore áp dụng cho các vector trực giao $c_i u_i$ cho $\lVert x \rVert^2 = \sum c_i^2$.
 </div>
 
-Trong cơ sở trực chuẩn, việc "tìm toạ độ" chỉ là $n$ phép tính tích vô hướng, và độ dài tính như trong $\mathbb{R}^n$ thông thường. Đây là lý do ta luôn muốn có cơ sở trực chuẩn; Bài 07-05 sẽ chỉ cách dựng nó từ một cơ sở bất kỳ.
+Trong cơ sở trực chuẩn, việc "tìm tọa độ" chỉ là $n$ phép tính tích vô hướng, và độ dài tính như trong $\mathbb{R}^n$ thông thường. Đây là lý do ta luôn muốn có cơ sở trực chuẩn; Bài 07-05 sẽ chỉ cách dựng nó từ một cơ sở bất kỳ.
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 2 (Phần bù trực giao).** Cho $W$ là không gian con của không gian tích vô hướng $V$. *Phần bù trực giao* của $W$ là
@@ -211,7 +211,7 @@ Nếu $Ax = 0$ thì $A^T A x = 0$. Ngược lại, nếu $A^T A x = 0$ thì $0 =
 
 </details>
 
-**Bài tập 6 (cơ bản).** Kiểm tra $u_1 = (1, 1, 1)$, $u_2 = (1, -1, 0)$, $u_3 = (1, 1, -2)$ lập thành một cơ sở trực giao của $\mathbb{R}^3$, rồi tìm toạ độ của $x = (4, 1, -2)$ theo cơ sở này mà không giải hệ phương trình.
+**Bài tập 6 (cơ bản).** Kiểm tra $u_1 = (1, 1, 1)$, $u_2 = (1, -1, 0)$, $u_3 = (1, 1, -2)$ lập thành một cơ sở trực giao của $\mathbb{R}^3$, rồi tìm tọa độ của $x = (4, 1, -2)$ theo cơ sở này mà không giải hệ phương trình.
 
 <details markdown="1">
 <summary>Đáp án</summary>

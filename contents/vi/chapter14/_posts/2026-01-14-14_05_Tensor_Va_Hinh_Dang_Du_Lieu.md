@@ -45,7 +45,7 @@ Hai thao tác dễ bị nhầm lẫn nhất trên tensor là **reshape** và **c
 **Định nghĩa 1 (Tensor và hình dạng).** Trong học máy, một **tensor** cấp $p$ là một mảng số $T$ được đánh chỉ số bởi $p$ chỉ số $T_{i_1 i_2 \dots i_p}$, với $1 \le i_k \le n_k$. Bộ $(n_1, \dots, n_p)$ là **hình dạng** (shape) của nó, và mỗi chỉ số là một **trục** (axis). Số $0$ chiều là tensor cấp $0$, vector cấp $1$, ma trận cấp $2$.
 </div>
 
-*(Trong vật lý và hình học vi phân, "tensor" còn mang nghĩa ánh xạ đa tuyến tính kèm quy tắc đổi toạ độ; ở đây ta chỉ dùng nghĩa mảng dữ liệu.)*
+*(Trong vật lý và hình học vi phân, "tensor" còn mang nghĩa ánh xạ đa tuyến tính kèm quy tắc đổi tọa độ; ở đây ta chỉ dùng nghĩa mảng dữ liệu.)*
 
 | Dữ liệu | Hình dạng điển hình | Ý nghĩa các trục |
 |---|---|---|
@@ -58,7 +58,7 @@ Hai thao tác dễ bị nhầm lẫn nhất trên tensor là **reshape** và **c
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 2 (Reshape, chuyển trục và Broadcasting).**
 - **Reshape:** sắp lại các phần tử theo thứ tự lưu trữ trong bộ nhớ (theo hàng trong NumPy, PyTorch) thành hình dạng mới có cùng tổng số phần tử — tương ứng đẳng cấu $\mathbb{R}^{28 \times 28} \cong \mathbb{R}^{784}$ (Bài 06-04).
-- **Chuyển trục (permute/transpose):** tổng quát hoá phép chuyển vị bằng cách hoán đổi thứ tự các trục, ví dụ $(N, H, W, 3) \to (N, 3, H, W)$.
+- **Chuyển trục (permute/transpose):** tổng quát hóa phép chuyển vị bằng cách hoán đổi thứ tự các trục, ví dụ $(N, H, W, 3) \to (N, 3, H, W)$.
 - **Broadcasting:** khi cộng hai tensor khác hình dạng, đối chiếu từ trục cuối ngược lên; hai trục tương thích nếu bằng nhau hoặc một trong hai bằng $1$ (hoặc vắng mặt), và trục cỡ $1$ được lặp lại cho khớp. Về đại số, đây là cộng tích ngoài với vector toàn số $1$: $A + \mathbf{1}b^T$ và $A + c\mathbf{1}^T$.
 </div>
 
@@ -98,7 +98,7 @@ Với $B = 8$, $T = 1024$, tensor điểm số có $8 \cdot 1024^2 = 8\,388\,608
 ## 6. Bài tập và mở rộng
 
 ### Bậc 1: Tính toán cơ bản
-**Bài 1.1.** Một lô $32$ ảnh RGB $224 \times 224$ trong PyTorch có hình dạng $(32, 3, 224, 224)$. Tensor này chứa bao nhiêu số thực? Nếu lưu mỗi số bằng kiểu `float32` ($4$ byte), lô ảnh này chiếm khoảng bao nhiêu MB?
+**Bài 01-01.** Một lô $32$ ảnh RGB $224 \times 224$ trong PyTorch có hình dạng $(32, 3, 224, 224)$. Tensor này chứa bao nhiêu số thực? Nếu lưu mỗi số bằng kiểu `float32` ($4$ byte), lô ảnh này chiếm khoảng bao nhiêu MB?
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -108,7 +108,7 @@ Số phần tử: $32 \cdot 3 \cdot 224 \cdot 224 = 4\,816\,896$. Dung lượng:
 </details>
 
 ### Bậc 2: Hiểu khái niệm
-**Bài 2.1.** Cho $M$ có hình dạng $(8, 1, 6, 1)$ và $N$ có hình dạng $(7, 1, 5)$. Hai tensor này có thể broadcast để cộng $M + N$ được không? Nếu có, hình dạng kết quả là gì?
+**Bài 02-01.** Cho $M$ có hình dạng $(8, 1, 6, 1)$ và $N$ có hình dạng $(7, 1, 5)$. Hai tensor này có thể broadcast để cộng $M + N$ được không? Nếu có, hình dạng kết quả là gì?
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -123,7 +123,7 @@ Hình dạng kết quả là $(8, 7, 6, 5)$.
 </details>
 
 ### Bậc 3: Phân tích và Chứng minh
-**Bài 3.1.** Viết biểu thức `einsum` tương ứng với phép tính bình phương khoảng cách Frobenius $\lVert A - B \rVert_F^2$, và chứng minh bằng chỉ số `einsum` rằng $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ với mọi $A \in \mathbb{R}^{m \times n}, B \in \mathbb{R}^{n \times m}$.
+**Bài 03-01.** Viết biểu thức `einsum` tương ứng với phép tính bình phương khoảng cách Frobenius $\lVert A - B \rVert_F^2$, và chứng minh bằng chỉ số `einsum` rằng $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ với mọi $A \in \mathbb{R}^{m \times n}, B \in \mathbb{R}^{n \times m}$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -134,17 +134,17 @@ Hình dạng kết quả là $(8, 7, 6, 5)$.
 </details>
 
 ### Bậc 4: So sánh và Tư duy phản biện
-**Bài 4.1.** Một học viên muốn chuyển lô ảnh màu từ định dạng PyTorch $(N, C, H, W)$ sang định dạng TensorFlow $(N, H, W, C)$ và gọi lệnh `X.reshape(N, H, W, C)` thay vì `X.permute(0, 2, 3, 1)`. Hãy giải thích hậu quả trên hình ảnh sau khi chuyển đổi.
+**Bài 04-01.** Một học viên muốn chuyển lô ảnh màu từ định dạng PyTorch $(N, C, H, W)$ sang định dạng TensorFlow $(N, H, W, C)$ và gọi lệnh `X.reshape(N, H, W, C)` thay vì `X.permute(0, 2, 3, 1)`. Hãy giải thích hậu quả trên hình ảnh sau khi chuyển đổi.
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Tổng số phần tử không đổi nên `reshape` không báo lỗi, nhưng nó xáo trộn hoàn toàn các kênh màu với toạ độ không gian (lấy liên tiếp 3 điểm ảnh cùng kênh màu đỏ ghép thành $(R, G, B)$ của một điểm ảnh mới!), tạo ra bức ảnh bị nhiễu sọc nát bét. Phải dùng `permute(0, 2, 3, 1)` để đổi đúng thứ tự các trục chỉ số.
+Tổng số phần tử không đổi nên `reshape` không báo lỗi, nhưng nó xáo trộn hoàn toàn các kênh màu với tọa độ không gian (lấy liên tiếp 3 điểm ảnh cùng kênh màu đỏ ghép thành $(R, G, B)$ của một điểm ảnh mới!), tạo ra bức ảnh bị nhiễu sọc nát bét. Phải dùng `permute(0, 2, 3, 1)` để đổi đúng thứ tự các trục chỉ số.
 
 </details>
 
 ### Bậc 5: Khám phá mở rộng
-**Bài 5.1.** Trong **Multi-Head Attention** của Transformer, thay vì giữ $(B, T, d)$, người ta tách chiều $d = h \cdot d_k$ thành $h$ đầu song song bằng cách `reshape` thành $(B, T, h, d_k)$ rồi `permute` sang $(B, h, T, d_k)$. Hãy viết lệnh `einsum` tính ma trận điểm số $(B, h, T, T)$ cho toàn bộ $h$ đầu chỉ trong một phép gọi.
+**Bài 05-01.** Trong **Multi-Head Attention** của Transformer, thay vì giữ $(B, T, d)$, người ta tách chiều $d = h \cdot d_k$ thành $h$ đầu song song bằng cách `reshape` thành $(B, T, h, d_k)$ rồi `permute` sang $(B, h, T, d_k)$. Hãy viết lệnh `einsum` tính ma trận điểm số $(B, h, T, T)$ cho toàn bộ $h$ đầu chỉ trong một phép gọi.
 
 ---
 

@@ -24,13 +24,13 @@ excerpt: "Ma trận quay quanh các trục toạ độ, công thức Rodrigues c
 
 Cầm một cuốn sách nằm ngửa trên bàn. Quay nó $90^\circ$ quanh trục hướng về phía bạn, rồi $90^\circ$ quanh trục thẳng đứng. Lấy cuốn sách thứ hai và làm hai bước đó theo thứ tự ngược lại. Hai cuốn sách kết thúc ở hai tư thế hoàn toàn khác nhau. Trong 2D, mọi phép quay quanh gốc giao hoán ($R(\alpha)R(\beta) = R(\alpha + \beta)$); trong 3D thì không.
 
-**Câu hỏi:** Ma trận quay trong $\mathbb{R}^3$ được viết như thế nào cho các trục toạ độ và cho một trục bất kỳ, và làm sao đọc lại trục quay cùng góc quay từ một ma trận quay?
+**Câu hỏi:** Ma trận quay trong $\mathbb{R}^3$ được viết như thế nào cho các trục tọa độ và cho một trục bất kỳ, và làm sao đọc lại trục quay cùng góc quay từ một ma trận quay?
 
 ## 2. Trực giác và Khám phá
 
 Mỗi phép quay trong $\mathbb{R}^3$ giữ nguyên một đường thẳng (trục quay) và quay mặt phẳng vuông góc với trục đó đúng như một phép quay 2D. Theo quy tắc bàn tay phải, khi ngón cái chỉ theo chiều dương của trục, bốn ngón tay khum lại chỉ chiều quay dương.
 
-Vì có tới ba trục toạ độ độc lập ($x, y, z$), các phép quay quanh những trục khác nhau làm xáo trộn các thành phần không gian khác nhau, dẫn đến tích hai ma trận quay phụ thuộc vào thứ tự thực hiện. Hơn nữa, ngay cả khi ghép nhiều phép quay liên tiếp, kết quả cuối cùng luôn tương đương với **một** phép quay duy nhất quanh một trục mới nào đó (định lý Euler).
+Vì có tới ba trục tọa độ độc lập ($x, y, z$), các phép quay quanh những trục khác nhau làm xáo trộn các thành phần không gian khác nhau, dẫn đến tích hai ma trận quay phụ thuộc vào thứ tự thực hiện. Hơn nữa, ngay cả khi ghép nhiều phép quay liên tiếp, kết quả cuối cùng luôn tương đương với **một** phép quay duy nhất quanh một trục mới nào đó (định lý Euler).
 
 {% include interactive-frame.html path="interactives/chapter12/khoi_lap_phuong_3d.html?mode=rot" title="Minh hoạ: quay khối lập phương trong R³" description="Kéo α, β, γ, xem ma trận quay R và so sánh hai thứ tự nhân." height="660px" %}
 
@@ -42,7 +42,7 @@ Vì có tới ba trục toạ độ độc lập ($x, y, z$), các phép quay qu
 
 ## 3. Định nghĩa và Kết quả chính
 
-Quay góc $\theta$ quanh một trục toạ độ giữ trục đó cố định và quay mặt phẳng vuông góc như trong 2D:
+Quay góc $\theta$ quanh một trục tọa độ giữ trục đó cố định và quay mặt phẳng vuông góc như trong 2D:
 
 $$
 R_x(\theta) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{bmatrix}, \quad R_y(\theta) = \begin{bmatrix} \cos\theta & 0 & \sin\theta \\ 0 & 1 & 0 \\ -\sin\theta & 0 & \cos\theta \end{bmatrix}, \quad R_z(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}.
@@ -91,17 +91,17 @@ $$
 R = \begin{bmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix},
 $$
 
-phép hoán vị $e_1 \to e_2 \to e_3 \to e_1$. Đây chính là $BA$ của Ví dụ 1: tích của hai phép quay $90^\circ$ quanh hai trục toạ độ là phép quay $120^\circ$ quanh đường chéo. Kiểm tra ngược lại: $\operatorname{tr} R = 0$, nên $1 + 2\cos\theta = 0 \implies \cos\theta = -\tfrac12 \implies \theta = 120^\circ$.
+phép hoán vị $e_1 \to e_2 \to e_3 \to e_1$. Đây chính là $BA$ của Ví dụ 1: tích của hai phép quay $90^\circ$ quanh hai trục tọa độ là phép quay $120^\circ$ quanh đường chéo. Kiểm tra ngược lại: $\operatorname{tr} R = 0$, nên $1 + 2\cos\theta = 0 \implies \cos\theta = -\tfrac12 \implies \theta = 120^\circ$.
 </div>
 
 ## 5. Ứng dụng
 
-**Góc Euler, khoá gimbal và quaternion.** Máy bay và camera thường mô tả tư thế bằng ba góc **yaw–pitch–roll**: $R = R_z(\psi)R_y(\vartheta)R_x(\varphi)$. Cách này trực quan nhưng có điểm kỳ dị: khi $\vartheta = \pm 90^\circ$, hai trục quay còn lại trùng phương nhau và mất một bậc tự do (**khoá gimbal**, tình huống mà các phi hành gia chương trình Apollo phải chủ động tránh). Vì vậy các engine đồ họa và hệ điều khiển dùng **quaternion** đơn vị $q = (\cos\tfrac\theta2, \sin\tfrac\theta2\,k)$ để lưu và nội suy phép quay, rồi chuyển sang ma trận Rodrigues khi cần nhân với điểm.
+**Góc Euler, khóa gimbal và quaternion.** Máy bay và camera thường mô tả tư thế bằng ba góc **yaw–pitch–roll**: $R = R_z(\psi)R_y(\vartheta)R_x(\varphi)$. Cách này trực quan nhưng có điểm kỳ dị: khi $\vartheta = \pm 90^\circ$, hai trục quay còn lại trùng phương nhau và mất một bậc tự do (**khóa gimbal**, tình huống mà các phi hành gia chương trình Apollo phải chủ động tránh). Vì vậy các engine đồ họa và hệ điều khiển dùng **quaternion** đơn vị $q = (\cos\tfrac\theta2, \sin\tfrac\theta2\,k)$ để lưu và nội suy phép quay, rồi chuyển sang ma trận Rodrigues khi cần nhân với điểm.
 
 ## 6. Bài tập và mở rộng
 
 ### Bậc 1: Tính toán cơ bản
-**Bài 1.1.** Tính ảnh của vector $v = (1, 2, 0)^T$ qua phép quay $R_x(90^\circ)$ và qua phép quay $R_z(-90^\circ)$.
+**Bài 01-01.** Tính ảnh của vector $v = (1, 2, 0)^T$ qua phép quay $R_x(90^\circ)$ và qua phép quay $R_z(-90^\circ)$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -111,7 +111,7 @@ $R_x(90^\circ)(1, 2, 0)^T = (1, 0, 2)^T$; $R_z(-90^\circ)(1, 2, 0)^T = (2, -1, 0
 </details>
 
 ### Bậc 2: Hiểu khái niệm
-**Bài 2.1.** Ma trận $A = \operatorname{diag}(1, -1, -1)$ có thuộc $SO(3)$ không? Nếu có, nó là phép quay quanh trục nào và góc bao nhiêu?
+**Bài 02-01.** Ma trận $A = \operatorname{diag}(1, -1, -1)$ có thuộc $SO(3)$ không? Nếu có, nó là phép quay quanh trục nào và góc bao nhiêu?
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -121,7 +121,7 @@ Có: $A^T A = I$ và $\det A = 1 \cdot (-1) \cdot (-1) = 1$. Đây là phép qua
 </details>
 
 ### Bậc 3: Phân tích và Chứng minh
-**Bài 3.1.** Với $K$ là ma trận đối xứng lệch ($K^T = -K$) tương ứng với vector đơn vị $k$, chứng minh $K^3 = -K$.
+**Bài 03-01.** Với $K$ là ma trận đối xứng lệch ($K^T = -K$) tương ứng với vector đơn vị $k$, chứng minh $K^3 = -K$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -131,7 +131,7 @@ Với mọi $v$, $Kv = k \times v$ vuông góc với $k$, nên $K^2 v = k \times
 </details>
 
 ### Bậc 4: So sánh và Tư duy phản biện
-**Bài 4.1.** Một bạn giải thích rằng "vì $R_x(\alpha)$ giao hoán với $R_x(\beta)$, nên mọi phép quay trong $\mathbb{R}^3$ đều giao hoán với nhau miễn là tính đủ góc". Nhận định này sai ở đâu?
+**Bài 04-01.** Một bạn giải thích rằng "vì $R_x(\alpha)$ giao hoán với $R_x(\beta)$, nên mọi phép quay trong $\mathbb{R}^3$ đều giao hoán với nhau miễn là tính đủ góc". Nhận định này sai ở đâu?
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -141,7 +141,7 @@ Các phép quay quanh **cùng một trục cố định** thì giao hoán (tươ
 </details>
 
 ### Bậc 5: Khám phá mở rộng
-**Bài 5.1.** Tìm tập các điểm bất động của phép biến đổi trực giao $Q = \operatorname{diag}(-1, 1, 1)$ ($\det Q = -1$). So sánh hình học của $Q$ với một phép quay trong $SO(3)$.
+**Bài 05-01.** Tìm tập các điểm bất động của phép biến đổi trực giao $Q = \operatorname{diag}(-1, 1, 1)$ ($\det Q = -1$). So sánh hình học của $Q$ với một phép quay trong $SO(3)$.
 
 ---
 
@@ -179,7 +179,7 @@ $\operatorname{tr} R = 0$, nên $\theta = 120^\circ$. Giải $Rv = v$: $-v_2 = v
 <details>
 <summary>Đáp án</summary>
 
-Lập mảng $8 \times 3$ các đỉnh $(\pm1, \pm1, \pm1)$; cạnh nối hai đỉnh khác nhau đúng một toạ độ. Tính `P = V @ R.T` (mỗi hàng là một đỉnh, nên nhân với $R^T$ bên phải) và vẽ `plt.plot` cho hai cột đầu của mỗi cặp đỉnh.
+Lập mảng $8 \times 3$ các đỉnh $(\pm1, \pm1, \pm1)$; cạnh nối hai đỉnh khác nhau đúng một tọa độ. Tính `P = V @ R.T` (mỗi hàng là một đỉnh, nên nhân với $R^T$ bên phải) và vẽ `plt.plot` cho hai cột đầu của mỗi cặp đỉnh.
 
 </details>
 
@@ -218,5 +218,5 @@ Lập mảng $8 \times 3$ các đỉnh $(\pm1, \pm1, \pm1)$; cạnh nối hai đ
 - $R_x$, $R_y$, $R_z$ giữ một trục và quay mặt phẳng vuông góc; chú ý dấu trong $R_y$.
 - Ma trận quay: $R^TR = I$, $\det R = 1$; tích các phép quay là phép quay.
 - Rodrigues: $R = I + \sin\theta\,K + (1 - \cos\theta)K^2$; trục là vector riêng ứng với $1$, $\operatorname{tr} R = 1 + 2\cos\theta$.
-- Phép quay 3D không giao hoán; góc Euler có khoá gimbal, nên thực tế dùng quaternion.
+- Phép quay 3D không giao hoán; góc Euler có khóa gimbal, nên thực tế dùng quaternion.
 </div>

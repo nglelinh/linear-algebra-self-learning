@@ -15,15 +15,15 @@ excerpt: "Ma trận của phép quay, phản xạ, co giãn, trượt và chiế
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
 - viết ma trận của phép quay, phản xạ qua đường thẳng, co giãn, trượt và chiếu trong $\mathbb{R}^2$;
-- viết ma trận của phép quay quanh trục toạ độ, phép chiếu và phản xạ qua mặt phẳng trong $\mathbb{R}^3$;
+- viết ma trận của phép quay quanh trục tọa độ, phép chiếu và phản xạ qua mặt phẳng trong $\mathbb{R}^3$;
 - nhận ra loại phép biến đổi từ định thức và từ $A^2$;
-- dùng toạ độ thuần nhất để biểu diễn phép tịnh tiến bằng ma trận.
+- dùng tọa độ thuần nhất để biểu diễn phép tịnh tiến bằng ma trận.
 
 </div>
 
 ## 1. Bài toán mở đầu
 
-Ở Bài 6.2, phép "quay $60^\circ$ rồi phản xạ qua $y = x$" có ma trận $\begin{bmatrix} \sqrt3/2 & 1/2 \\ 1/2 & -\sqrt3/2 \end{bmatrix}$ với định thức $-1$. Nó giữ độ dài và lật hình. Có phải nó là một phép phản xạ qua đường thẳng nào đó? Bài này cho công thức chung của phép phản xạ qua đường thẳng làm góc $\theta$ với trục $x$, và ta sẽ thấy câu trả lời là có, với $\theta = 15^\circ$.
+Ở Bài 06-02, phép "quay $60^\circ$ rồi phản xạ qua $y = x$" có ma trận $\begin{bmatrix} \sqrt3/2 & 1/2 \\ 1/2 & -\sqrt3/2 \end{bmatrix}$ với định thức $-1$. Nó giữ độ dài và lật hình. Có phải nó là một phép phản xạ qua đường thẳng nào đó? Bài này cho công thức chung của phép phản xạ qua đường thẳng làm góc $\theta$ với trục $x$, và ta sẽ thấy câu trả lời là có, với $\theta = 15^\circ$.
 
 **Câu hỏi:** Làm thế nào viết được ma trận cho từng phép biến đổi hình học quen thuộc trong $\mathbb{R}^2$ và $\mathbb{R}^3$ (quay, phản xạ, co giãn, trượt, chiếu), nhận diện nhanh chúng qua $\det A$ và $A^2$, và đưa cả phép tịnh tiến vào phép nhân ma trận?
 
@@ -44,7 +44,7 @@ Hãy thử chọn từng ma trận mẫu và kéo thanh trượt $t$ trong minh 
 
 ## 3. Định nghĩa và Kết quả chính
 
-Mỗi ma trận dưới đây được viết bằng cách hỏi: $e_1$ và $e_2$ đi đâu (Bài 6.2).
+Mỗi ma trận dưới đây được viết bằng cách hỏi: $e_1$ và $e_2$ đi đâu (Bài 06-02).
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 1 (Các phép biến đổi cơ bản của $\mathbb{R}^2$).**
@@ -81,7 +81,7 @@ Mỗi ma trận dưới đây được viết bằng cách hỏi: $e_1$ và $e_2
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Quay: $e_1 \mapsto (\cos\theta, \sin\theta)$, $e_2$ đi tới vector vuông góc tiếp theo $(-\sin\theta, \cos\theta)$. Chiếu: hình chiếu của $x$ lên hướng $u$ là $(u \cdot x) u = u(u^T x) = (uu^T) x$ (Bài 1.2). Phản xạ: điểm phản xạ $x'$ thoả $x' = 2p - x$ với $p = uu^T x$ là hình chiếu, nên $H = 2uu^T - I$. Với $u = (\cos\theta, \sin\theta)$:
+**Chứng minh.** Quay: $e_1 \mapsto (\cos\theta, \sin\theta)$, $e_2$ đi tới vector vuông góc tiếp theo $(-\sin\theta, \cos\theta)$. Chiếu: hình chiếu của $x$ lên hướng $u$ là $(u \cdot x) u = u(u^T x) = (uu^T) x$ (Bài 01-02). Phản xạ: điểm phản xạ $x'$ thoả $x' = 2p - x$ với $p = uu^T x$ là hình chiếu, nên $H = 2uu^T - I$. Với $u = (\cos\theta, \sin\theta)$:
 
 $$
 2uu^T - I = \begin{bmatrix} 2\cos^2\theta - 1 & 2\sin\theta\cos\theta \\ 2\sin\theta\cos\theta & 2\sin^2\theta - 1 \end{bmatrix} = \begin{bmatrix} \cos 2\theta & \sin 2\theta \\ \sin 2\theta & -\cos 2\theta \end{bmatrix} .
@@ -107,7 +107,7 @@ $$
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2.** Chiếu lên đường $y = 2x$: $u = \tfrac{1}{\sqrt5}(1, 2)$, $uu^T = \tfrac15 \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$, khớp với Ví dụ 2 Bài 6.5. Phản xạ: $2uu^T - I = \tfrac15 \begin{bmatrix} -3 & 4 \\ 4 & 3 \end{bmatrix}$, khớp với Ví dụ 3 Bài 6.5. Hai cách (công thức và đổi cơ sở) cho cùng kết quả.
+**Ví dụ 2.** Chiếu lên đường $y = 2x$: $u = \tfrac{1}{\sqrt5}(1, 2)$, $uu^T = \tfrac15 \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$, khớp với Ví dụ 2 Bài 06-05. Phản xạ: $2uu^T - I = \tfrac15 \begin{bmatrix} -3 & 4 \\ 4 & 3 \end{bmatrix}$, khớp với Ví dụ 3 Bài 06-05. Hai cách (công thức và đổi cơ sở) cho cùng kết quả.
 </div>
 
 <div class="textbook-example" markdown="1">
@@ -117,7 +117,7 @@ $$
 R_z(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix} .
 $$
 
-Quay quanh trục $x$ hay $y$ viết tương tự, đặt khối $2 \times 2$ vào hai toạ độ còn lại.
+Quay quanh trục $x$ hay $y$ viết tương tự, đặt khối $2 \times 2$ vào hai tọa độ còn lại.
 </div>
 
 <div class="textbook-example" markdown="1">
@@ -132,7 +132,7 @@ Kiểm tra: phép chiếu đưa $(1, 1, 1)$ về 0 và giữ $(1, -1, 0)$. Hạn
 
 ## 5. Ứng dụng
 
-Tịnh tiến $x \mapsto x + t$ không tuyến tính (Bài 6.1), nhưng đồ hoạ máy tính cần nó liên tục. Mẹo: dùng *toạ độ thuần nhất*, ghi điểm $(x, y)$ thành $(x, y, 1)$ trong $\mathbb{R}^3$. Khi đó
+Tịnh tiến $x \mapsto x + t$ không tuyến tính (Bài 06-01), nhưng đồ hoạ máy tính cần nó liên tục. Mẹo: dùng *tọa độ thuần nhất*, ghi điểm $(x, y)$ thành $(x, y, 1)$ trong $\mathbb{R}^3$. Khi đó
 
 $$
 \begin{bmatrix} 1 & 0 & t_1 \\ 0 & 1 & t_2 \\ 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} x \\ y \\ 1 \end{bmatrix} = \begin{bmatrix} x + t_1 \\ y + t_2 \\ 1 \end{bmatrix} .
@@ -191,7 +191,7 @@ $P^2 = (I - nn^T)(I - nn^T) = I - 2nn^T + n(n^T n)n^T = I - 2nn^T + nn^T = P$. T
 
 **Bậc 5 — Thử thách & Mở rộng**
 
-6. Trong đồ hoạ 2D dùng toạ độ thuần nhất $3 \times 3$, viết ma trận biến đổi duy nhất $M$ thực hiện chuỗi thao tác: co giãn quanh điểm $c = (2, 1)$ với hệ số $(3, 2)$, sau đó quay $90^\circ$ quanh gốc toạ độ. Kiểm tra điểm $(2, 1)$ đi về đâu và giải thích vì sao điểm $c$ chỉ chịu tác động của phép quay cuối cùng.
+6. Trong đồ hoạ 2D dùng tọa độ thuần nhất $3 \times 3$, viết ma trận biến đổi duy nhất $M$ thực hiện chuỗi thao tác: co giãn quanh điểm $c = (2, 1)$ với hệ số $(3, 2)$, sau đó quay $90^\circ$ quanh gốc tọa độ. Kiểm tra điểm $(2, 1)$ đi về đâu và giải thích vì sao điểm $c$ chỉ chịu tác động của phép quay cuối cùng.
 
 **Luyện tập thêm.**
 
@@ -273,7 +273,7 @@ $M = T(c)\, R(\theta)\, T(-c)$ với $T(c)$ là ma trận tịnh tiến. $M(c_1,
 
 <div class="content-box summary-box textbook-block" markdown="1">
 - $\mathbb{R}^2$: quay $R_\theta$ ($\det 1$), phản xạ $H_\theta = 2uu^T - I$ ($\det -1$), co giãn, trượt ($\det 1$), chiếu $uu^T$ ($\det 0$).
-- $\mathbb{R}^3$: quay quanh trục toạ độ là khối $2 \times 2$ cộng một số 1; chiếu và phản xạ qua mặt phẳng: $I - nn^T$, $I - 2nn^T$.
+- $\mathbb{R}^3$: quay quanh trục tọa độ là khối $2 \times 2$ cộng một số 1; chiếu và phản xạ qua mặt phẳng: $I - nn^T$, $I - 2nn^T$.
 - Chiếu: $A^2 = A$; phản xạ: $A^2 = I$; quay và phản xạ giữ độ dài.
-- Toạ độ thuần nhất biến tịnh tiến thành phép nhân ma trận.
+- Tọa độ thuần nhất biến tịnh tiến thành phép nhân ma trận.
 </div>

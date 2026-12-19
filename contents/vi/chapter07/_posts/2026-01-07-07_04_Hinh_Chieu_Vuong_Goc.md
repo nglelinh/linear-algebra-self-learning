@@ -176,7 +176,7 @@ Ta có $(I - P)^T = I - P^T = I - P$, và $(I - P)^2 = I - 2P + P^2 = I - 2P + P
 
 </details>
 
-**Tầng 5 (Thử thách / Mở rộng).** Cho ma trận $A$ cỡ $m \times k$ có các cột độc lập tuyến tính và $P = A(A^T A)^{-1} A^T$. Hãy chứng minh các giá trị riêng thực của $P$ chỉ có thể là $0$ hoặc $1$, từ đó giải thích vì sao hạng của $P$ bằng $\operatorname{tr}(P) = k$. Điều gì xảy ra với $P$ khi ta thay các cột của $A$ bằng một cơ sở khác của cùng không gian cột $\operatorname{Col} A$?
+**Tầng 5 (Thử thách / Mở rộng).** Cho ma trận $A$ cỡ $m \times k$ có các cột độc lập tuyến tính và $P = A(A^T A)^{-1} A^T$. Hãy chứng minh các trị riêng thực của $P$ chỉ có thể là $0$ hoặc $1$, từ đó giải thích vì sao hạng của $P$ bằng $\operatorname{tr}(P) = k$. Điều gì xảy ra với $P$ khi ta thay các cột của $A$ bằng một cơ sở khác của cùng không gian cột $\operatorname{Col} A$?
 
 **Luyện tập thêm.**
 

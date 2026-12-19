@@ -55,7 +55,7 @@ Khi đó bước chuyển sang ngày mai chỉ là một phép nhân ma trận $
 
 Mỗi cột của $P$ là một phân phối xác suất, nên $p_{ij} \ge 0$ và **tổng mỗi cột bằng $1$**. Ma trận như vậy gọi là **ma trận ngẫu nhiên theo cột** (column-stochastic).
 
-**Lưu ý quy ước.** Nhiều sách xác suất dùng **ma trận ngẫu nhiên theo hàng** $Q = P^T$ (hàng $i$ là phân phối của bước tiếp theo khi đang ở $i$) và viết phân phối là vector hàng: $\pi_{k+1} = \pi_kQ$. Khoá này dùng quy ước cột, khớp với $x_{k+1} = Mx_k$ ở Bài 09-06. Hai quy ước chỉ khác nhau một phép chuyển vị.
+**Lưu ý quy ước.** Nhiều sách xác suất dùng **ma trận ngẫu nhiên theo hàng** $Q = P^T$ (hàng $i$ là phân phối của bước tiếp theo khi đang ở $i$) và viết phân phối là vector hàng: $\pi_{k+1} = \pi_kQ$. Khóa này dùng quy ước cột, khớp với $x_{k+1} = Mx_k$ ở Bài 09-06. Hai quy ước chỉ khác nhau một phép chuyển vị.
 
 Gọi $x_k$ là vector phân phối tại bước $k$: $(x_k)_i = \Pr(S_k = i)$, với $x_k \ge 0$ và tổng các thành phần bằng $1$.
 

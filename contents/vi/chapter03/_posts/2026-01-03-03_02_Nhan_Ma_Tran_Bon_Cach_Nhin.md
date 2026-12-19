@@ -55,14 +55,14 @@ Về mặt hình học, mỗi ma trận $A$ cỡ $m \times n$ định nghĩa m�
 
 ## 3. Định nghĩa và Kết quả chính
 
-**Cách 1 (theo phần tử).** Đây là định nghĩa ở Bài 3.1: $(AB)_{ij}$ là tích vô hướng của hàng $i$ của $A$ với cột $j$ của $B$. Dùng khi chỉ cần một vài phần tử, hoặc khi tính tay ma trận nhỏ.
+**Cách 1 (theo phần tử).** Đây là định nghĩa ở Bài 03-01: $(AB)_{ij}$ là tích vô hướng của hàng $i$ của $A$ với cột $j$ của $B$. Dùng khi chỉ cần một vài phần tử, hoặc khi tính tay ma trận nhỏ.
 
 <div class="textbook-theorem" markdown="1">
 **Mệnh đề 1 (Cách 2 — theo cột).** Nếu $B = [b_1 \ \cdots \ b_p]$ thì $AB = [A b_1 \ \cdots \ A b_p]$. Mỗi cột của $AB$ là một tổ hợp tuyến tính các cột của $A$, với hệ số lấy từ cột tương ứng của $B$.
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Phần tử thứ $i$ của cột $j$ của $AB$ là $\sum_k a_{ik} b_{kj}$, cũng là phần tử thứ $i$ của $A b_j$. Theo Định nghĩa 3 của Bài 3.1, $A b_j = \sum_k b_{kj} a_k$ là tổ hợp các cột $a_k$ của $A$.
+**Chứng minh.** Phần tử thứ $i$ của cột $j$ của $AB$ là $\sum_k a_{ik} b_{kj}$, cũng là phần tử thứ $i$ của $A b_j$. Theo Định nghĩa 3 của Bài 03-01, $A b_j = \sum_k b_{kj} a_k$ là tổ hợp các cột $a_k$ của $A$.
 </div>
 
 Hệ quả: mọi cột của $AB$ nằm trong span các cột của $A$. Dùng cách này khi hỏi về *không gian cột*, hoặc khi giải nhiều hệ $Ax = b_j$ cùng lúc.
@@ -75,7 +75,7 @@ Hệ quả: mọi cột của $AB$ nằm trong span các cột của $A$. Dùng 
 **Chứng minh.** Phần tử thứ $j$ của hàng $i$ của $AB$ là $\sum_k a_{ik} b_{kj}$. Đây là thành phần thứ $j$ của vector hàng $\sum_k a_{ik}\,(\text{hàng } k \text{ của } B)$.
 </div>
 
-Phép biến đổi sơ cấp trên hàng là phép nhân bên trái bằng một ma trận (Bài 3.4) chính vì cách nhìn này.
+Phép biến đổi sơ cấp trên hàng là phép nhân bên trái bằng một ma trận (Bài 03-04) chính vì cách nhìn này.
 
 <div class="textbook-theorem" markdown="1">
 **Mệnh đề 3 (Cách 4 — tổng các tích cột–hàng / tích ngoài).** Gọi $a_k$ là cột $k$ của $A$ và $r_k$ là hàng $k$ của $B$. Khi đó
@@ -100,7 +100,7 @@ Mỗi ma trận $A$ cỡ $m \times n$ cho một phép biến đổi $x \mapsto A
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Xem $x$ là ma trận một cột và dùng tính kết hợp (Định lý 3, Bài 3.1).
+**Chứng minh.** Xem $x$ là ma trận một cột và dùng tính kết hợp (Định lý 3, Bài 03-01).
 </div>
 
 Chú ý thứ tự: trong $AB$, phép $B$ đứng bên phải nên được làm **trước**. Đọc từ phải sang trái, như khi viết hợp hàm $f(g(x))$.
@@ -133,13 +133,13 @@ $$
 \cos\alpha\cos\beta - \sin\alpha\sin\beta = \cos(\alpha + \beta).
 $$
 
-Công thức cộng lượng giác hoá ra là một phép nhân ma trận. Ở đây $R_\alpha R_\beta = R_\beta R_\alpha$: hai phép quay quanh cùng một gốc giao hoán với nhau.
+Công thức cộng lượng giác hóa ra là một phép nhân ma trận. Ở đây $R_\alpha R_\beta = R_\beta R_\alpha$: hai phép quay quanh cùng một gốc giao hoán với nhau.
 </div>
 
 ## 5. Ứng dụng
 
 - **Mạng nơ-ron và hàm kích hoạt phi tuyến:** Một mạng nơ-ron tuyến tính hai lớp tính $y = W_2 (W_1 x)$. Theo Định lý 1, nó tương đương với một lớp duy nhất có ma trận $W = W_2 W_1$. Vì vậy mạng sâu bắt buộc phải có hàm kích hoạt phi tuyến giữa các lớp; nếu không, thêm lớp không làm mô hình mạnh hơn.
-- **Quy tắc dây chuyền và lan truyền ngược:** Khi huấn luyện mạng, đạo hàm của hợp các phép biến đổi là tích các ma trận Jacobi (quy tắc dây chuyền trong khoá Giải tích), và thư viện học sâu tính các tích đó theo đúng thứ tự từ phải sang trái hoặc ngược lại tuỳ chi phí tính toán.
+- **Quy tắc dây chuyền và lan truyền ngược:** Khi huấn luyện mạng, đạo hàm của hợp các phép biến đổi là tích các ma trận Jacobi (quy tắc dây chuyền trong khóa Giải tích), và thư viện học sâu tính các tích đó theo đúng thứ tự từ phải sang trái hoặc ngược lại tuỳ chi phí tính toán.
 - **Nén dữ liệu bằng tổng hạng 1 (Cách 4):** Một ảnh xám kích thước $1000 \times 1000$ có thể xấp xỉ bởi tổng của chỉ vài chục tích ngoài $a_k r_k$ thay vì lưu cả $10^6$ điểm ảnh (nền tảng của SVD ở Chương 11).
 
 ## 6. Bài tập và mở rộng

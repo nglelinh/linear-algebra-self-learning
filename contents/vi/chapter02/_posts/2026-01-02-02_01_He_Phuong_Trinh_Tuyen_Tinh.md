@@ -38,9 +38,9 @@ Cộng hai phương trình lại ta được $3x = 6$, suy ra $x = 2$ và $y = 3
 
 ## 2. Trực giác và Khám phá
 
-Để hiểu sâu một hệ phương trình tuyến tính, ta không vội đi ngay vào thuật toán giải (đó là nội dung của Bài 2.3) mà cần học cách *nhìn* hệ dưới hai góc độ bổ sung cho nhau:
+Để hiểu sâu một hệ phương trình tuyến tính, ta không vội đi ngay vào thuật toán giải (đó là nội dung của Bài 02-03) mà cần học cách *nhìn* hệ dưới hai góc độ bổ sung cho nhau:
 
-1. **Cách nhìn theo hàng (Hình học giao điểm).** Mỗi phương trình là một ràng buộc. Với 2 ẩn, mỗi phương trình vẽ nên một đường thẳng trên mặt phẳng; với 3 ẩn, mỗi phương trình là một mặt phẳng trong không gian $\mathbb{R}^3$ (Bài 1.3). Nghiệm của hệ chính là tập hợp các điểm nằm đồng thời trên *tất cả* các đường thẳng hoặc mặt phẳng đó.
+1. **Cách nhìn theo hàng (Hình học giao điểm).** Mỗi phương trình là một ràng buộc. Với 2 ẩn, mỗi phương trình vẽ nên một đường thẳng trên mặt phẳng; với 3 ẩn, mỗi phương trình là một mặt phẳng trong không gian $\mathbb{R}^3$ (Bài 01-03). Nghiệm của hệ chính là tập hợp các điểm nằm đồng thời trên *tất cả* các đường thẳng hoặc mặt phẳng đó.
    - Ở bài toán mở đầu, đường thẳng $2x - y = 1$ đi qua $(0, -1)$ và $(1, 1)$ (dốc lên), còn đường thẳng $x + y = 5$ đi qua $(5, 0)$ và $(0, 5)$ (dốc xuống). Hai đường cắt nhau tại đúng một điểm $(2, 3)$.
    - Trong mặt phẳng, hai đường thẳng chỉ có ba vị trí tương đối: cắt nhau tại một điểm (một nghiệm), song song phân biệt (vô nghiệm), hoặc trùng nhau (vô số nghiệm).
 
@@ -50,7 +50,7 @@ $$
 x \begin{bmatrix} 2 \\ 1 \end{bmatrix} + y \begin{bmatrix} -1 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 5 \end{bmatrix}.
 $$
 
-Câu hỏi bây giờ trở thành: cần lấy $x$ lần cột thứ nhất và $y$ lần cột thứ hai để tổ hợp thành vế phải $b = (1, 5)$? Đây chính là câu hỏi $b \in \operatorname{span}\{a_1, a_2\}$ của Bài 1.4. Với $x = 2$, $y = 3$, ta đi hai bước theo mũi tên $(2, 1)$ tới $(4, 2)$, rồi ba bước theo mũi tên $(-1, 1)$ để chạm đúng $(1, 5)$.
+Câu hỏi bây giờ trở thành: cần lấy $x$ lần cột thứ nhất và $y$ lần cột thứ hai để tổ hợp thành vế phải $b = (1, 5)$? Đây chính là câu hỏi $b \in \operatorname{span}\{a_1, a_2\}$ của Bài 01-04. Với $x = 2$, $y = 3$, ta đi hai bước theo mũi tên $(2, 1)$ tới $(4, 2)$, rồi ba bước theo mũi tên $(-1, 1)$ để chạm đúng $(1, 5)$.
 
 ### Video ngắn: Một hệ phương trình, hai cách nhìn
 
@@ -77,7 +77,7 @@ Bảng hệ số $A = [a_{ij}]$ cỡ $m \times n$ gọi là *ma trận hệ số
 </div>
 
 <div class="content-box insight-box textbook-block" markdown="1">
-**Ghi chú.** Ở Chương 2, ma trận chỉ là **bảng ghi hệ số** để làm phép biến đổi trên hàng. Ta chưa cộng hay nhân ma trận. Nhiều sách viết gọn hệ là $Ax = b$; cách viết này cần phép nhân ma trận với vector, sẽ học ở [Bài 3.1]({{ site.baseurl }}/contents/vi/chapter03/03_01_Cac_Phep_Toan_Tren_Ma_Tran/).
+**Ghi chú.** Ở Chương 2, ma trận chỉ là **bảng ghi hệ số** để làm phép biến đổi trên hàng. Ta chưa cộng hay nhân ma trận. Nhiều sách viết gọn hệ là $Ax = b$; cách viết này cần phép nhân ma trận với vector, sẽ học ở [Bài 03-01]({{ site.baseurl }}/contents/vi/chapter03/03_01_Cac_Phep_Toan_Tren_Ma_Tran/).
 </div>
 
 Gọi $a_1, \dots, a_n \in \mathbb{R}^m$ là các cột của ma trận hệ số $A$ ($a_j$ chứa toàn bộ hệ số của ẩn $x_j$). Định lý sau khẳng định cách nhìn theo hàng và cách nhìn theo cột là hai mặt của cùng một phương trình.
@@ -93,7 +93,7 @@ Do đó hệ $[A \mid b]$ tương thích khi và chỉ khi $b \in \operatorname{
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Phép cộng vector và phép nhân vector với số thực hiện theo từng thành phần (Bài 1.1), nên thành phần thứ $i$ của vế trái $x_1 a_1 + \cdots + x_n a_n$ là $a_{i1}x_1 + a_{i2}x_2 + \cdots + a_{in}x_n$. Hai vector trong $\mathbb{R}^m$ bằng nhau khi và chỉ khi mọi thành phần tương ứng bằng nhau. So sánh thành phần thứ $i$ của hai vế ta thu được đúng phương trình thứ $i$ của hệ. Vậy hai điều kiện hoàn toàn trùng nhau.
+**Chứng minh.** Phép cộng vector và phép nhân vector với số thực hiện theo từng thành phần (Bài 01-01), nên thành phần thứ $i$ của vế trái $x_1 a_1 + \cdots + x_n a_n$ là $a_{i1}x_1 + a_{i2}x_2 + \cdots + a_{in}x_n$. Hai vector trong $\mathbb{R}^m$ bằng nhau khi và chỉ khi mọi thành phần tương ứng bằng nhau. So sánh thành phần thứ $i$ của hai vế ta thu được đúng phương trình thứ $i$ của hệ. Vậy hai điều kiện hoàn toàn trùng nhau.
 </div>
 
 Từ cấu trúc tuyến tính của các phương trình, ta rút ra một định lý nền tảng giải thích vì sao tập nghiệm không thể chỉ có đúng 2 hay 3 phần tử rời rạc.
@@ -159,7 +159,7 @@ Trừ phương trình đầu khỏi hai phương trình sau được $3a + b = 1
 
 ### Tầng 1: Cơ bản — Nhận biết & Tính toán trực tiếp
 
-**Bài 1.1.** Viết ma trận hệ số $A$, ma trận mở rộng $[A \mid b]$ và phương trình vector dạng $x_1 a_1 + \cdots + x_n a_n = b$ cho hệ:
+**Bài 01-01.** Viết ma trận hệ số $A$, ma trận mở rộng $[A \mid b]$ và phương trình vector dạng $x_1 a_1 + \cdots + x_n a_n = b$ cho hệ:
 $$
 \begin{cases}
 2x_1 - x_2 + 3x_3 = 4, \\
@@ -175,7 +175,7 @@ $$
 
 </details>
 
-**Bài 1.2.** Cho ma trận mở rộng $\left[\begin{array}{rr|r} 1 & -3 & 2 \\ 2 & 1 & 11 \end{array}\right]$. Viết lại thành hệ phương trình tuyến tính và kiểm tra xem $(x_1, x_2) = (5, 1)$ có phải là nghiệm hay không.
+**Bài 01-02.** Cho ma trận mở rộng $\left[\begin{array}{rr|r} 1 & -3 & 2 \\ 2 & 1 & 11 \end{array}\right]$. Viết lại thành hệ phương trình tuyến tính và kiểm tra xem $(x_1, x_2) = (5, 1)$ có phải là nghiệm hay không.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -186,7 +186,7 @@ Hệ là $x_1 - 3x_2 = 2$ và $2x_1 + x_2 = 11$. Thay $(5, 1)$ vào: $5 - 3(1) =
 
 ### Tầng 2: Thông hiểu — Kết nối khái niệm
 
-**Bài 2.1.** Cho $a_1 = \begin{bmatrix} 1 \\ 3 \end{bmatrix}$ và $a_2 = \begin{bmatrix} -2 \\ -6 \end{bmatrix}$. Không cần giải phương trình, hãy giải thích bằng cách nhìn cột khi nào hệ $x_1 a_1 + x_2 a_2 = b$ có nghiệm với $b = (b_1, b_2) \in \mathbb{R}^2$.
+**Bài 02-01.** Cho $a_1 = \begin{bmatrix} 1 \\ 3 \end{bmatrix}$ và $a_2 = \begin{bmatrix} -2 \\ -6 \end{bmatrix}$. Không cần giải phương trình, hãy giải thích bằng cách nhìn cột khi nào hệ $x_1 a_1 + x_2 a_2 = b$ có nghiệm với $b = (b_1, b_2) \in \mathbb{R}^2$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -195,7 +195,7 @@ Vì $a_2 = -2a_1$, tập $\operatorname{span}\{a_1, a_2\}$ chính là đường 
 
 </details>
 
-**Bài 2.2.** Ba mặt phẳng trong $\mathbb{R}^3$ có thể có tập nghiệm là những hình dạng nào? Hãy liệt kê theo Định lý 2 và giải thích ngắn gọn.
+**Bài 02-02.** Ba mặt phẳng trong $\mathbb{R}^3$ có thể có tập nghiệm là những hình dạng nào? Hãy liệt kê theo Định lý 2 và giải thích ngắn gọn.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -206,7 +206,7 @@ Tập nghiệm chỉ có thể là: rỗng (vô nghiệm, ví dụ ba mặt ph�
 
 ### Tầng 3: Vận dụng — Giải quyết vấn đề
 
-**Bài 3.1.** Một xưởng sản xuất ba hợp kim $A, B, C$ từ đồng và kẽm. Mỗi kg hợp kim $A$ chứa $0{,}6\text{ kg}$ đồng và $0{,}4\text{ kg}$ kẽm; hợp kim $B$ chứa $0{,}3\text{ kg}$ đồng và $0{,}7\text{ kg}$ kẽm. Cần lấy $x$ kg hợp kim $A$ và $y$ kg hợp kim $B$ để thu được hỗn hợp gồm $3{,}6\text{ kg}$ đồng và $4{,}4\text{ kg}$ kẽm. Hãy viết bài toán dưới dạng phương trình vector theo cột và tìm $(x, y)$.
+**Bài 03-01.** Một xưởng sản xuất ba hợp kim $A, B, C$ từ đồng và kẽm. Mỗi kg hợp kim $A$ chứa $0{,}6\text{ kg}$ đồng và $0{,}4\text{ kg}$ kẽm; hợp kim $B$ chứa $0{,}3\text{ kg}$ đồng và $0{,}7\text{ kg}$ kẽm. Cần lấy $x$ kg hợp kim $A$ và $y$ kg hợp kim $B$ để thu được hỗn hợp gồm $3{,}6\text{ kg}$ đồng và $4{,}4\text{ kg}$ kẽm. Hãy viết bài toán dưới dạng phương trình vector theo cột và tìm $(x, y)$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -215,7 +215,7 @@ Phương trình vector: $x\begin{bmatrix}0.6\\0.4\end{bmatrix} + y\begin{bmatrix
 
 </details>
 
-**Bài 3.2.** Tìm tất cả các giá trị của $k$ sao cho hệ $2x - y = 4$, $-6x + 3y = k$ có nghiệm, và mô tả tập nghiệm theo cả cách nhìn hàng lẫn cách nhìn cột.
+**Bài 03-02.** Tìm tất cả các giá trị của $k$ sao cho hệ $2x - y = 4$, $-6x + 3y = k$ có nghiệm, và mô tả tập nghiệm theo cả cách nhìn hàng lẫn cách nhìn cột.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -226,7 +226,7 @@ Nhân phương trình đầu với $-3$ được $-6x + 3y = -12$. Do đó hệ 
 
 ### Tầng 4: Phân tích & Chứng minh
 
-**Bài 4.1.** Giả sử một hệ tuyến tính $[A \mid b]$ có hai nghiệm $u$ và $v$, trong khi $[A \mid b']$ là hệ thu được bằng cách giữ nguyên các cột của $A$ và thay vế phải bằng $b' = 2b$. Chứng minh rằng $u + v$ luôn là một nghiệm của hệ $[A \mid b']$.
+**Bài 04-01.** Giả sử một hệ tuyến tính $[A \mid b]$ có hai nghiệm $u$ và $v$, trong khi $[A \mid b']$ là hệ thu được bằng cách giữ nguyên các cột của $A$ và thay vế phải bằng $b' = 2b$. Chứng minh rằng $u + v$ luôn là một nghiệm của hệ $[A \mid b']$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -239,7 +239,7 @@ Vậy $u + v$ là nghiệm của $[A \mid b']$.
 
 ### Tầng 5: Mở rộng & Lập trình
 
-**Bài 5.1.** Viết một đoạn mã Python nhỏ dùng `matplotlib` (hoặc tính toán bằng NumPy) để vẽ hai hình đặt cạnh nhau cho hệ $x + 2y = 5$, $3x - y = 1$: hình bên trái vẽ hai đường thẳng và giao điểm của chúng (cách nhìn hàng); hình bên phải vẽ các mũi tên cột $a_1 = (1, 3)$, $a_2 = (2, -1)$, vector $b = (5, 1)$ và minh hoạ phép cộng $x a_1 + y a_2 = b$ (cách nhìn cột). Thử thay đổi $b$ thành $(2, 6)$ và quan sát nghiệm thay đổi thế nào trên cả hai hình.
+**Bài 05-01.** Viết một đoạn mã Python nhỏ dùng `matplotlib` (hoặc tính toán bằng NumPy) để vẽ hai hình đặt cạnh nhau cho hệ $x + 2y = 5$, $3x - y = 1$: hình bên trái vẽ hai đường thẳng và giao điểm của chúng (cách nhìn hàng); hình bên phải vẽ các mũi tên cột $a_1 = (1, 3)$, $a_2 = (2, -1)$, vector $b = (5, 1)$ và minh hoạ phép cộng $x a_1 + y a_2 = b$ (cách nhìn cột). Thử thay đổi $b$ thành $(2, 6)$ và quan sát nghiệm thay đổi thế nào trên cả hai hình.
 
 **Luyện tập thêm.**
 
@@ -353,6 +353,6 @@ Trừ $a + c = 1$ cho $3a = 3 \implies a = 1$, $c = 0$. Vậy $p(x) = x^3 + 1$.
 - Hệ $m$ phương trình $n$ ẩn được ghi bằng ma trận mở rộng $[A \mid b]$, một bảng hệ số để làm phép biến đổi trên hàng.
 - Theo hàng: nghiệm là giao của các đường thẳng hoặc mặt phẳng.
 - Theo cột: hệ chính là phương trình vector $x_1 a_1 + \cdots + x_n a_n = b$, và hệ có nghiệm khi và chỉ khi $b$ thuộc span các cột.
-- Cách viết gọn $Ax = b$ (tích ma trận với vector) học ở Bài 3.1.
+- Cách viết gọn $Ax = b$ (tích ma trận với vector) học ở Bài 03-01.
 - Một hệ tuyến tính chỉ có thể vô nghiệm, có đúng một nghiệm, hoặc có vô số nghiệm.
 </div>

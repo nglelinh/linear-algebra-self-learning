@@ -23,7 +23,7 @@ excerpt: "Tính chất của chuyển vị, (AB)ᵀ = BᵀAᵀ, ma trận đối
 
 ## 1. Bài toán mở đầu
 
-Bốn sinh viên được đo hai đặc trưng (đã chuẩn hoá): số giờ tự học và số bài tập đã nộp. Ghi thành ma trận dữ liệu $X$ cỡ $4 \times 2$, mỗi cột là một đặc trưng:
+Bốn sinh viên được đo hai đặc trưng (đã chuẩn hóa): số giờ tự học và số bài tập đã nộp. Ghi thành ma trận dữ liệu $X$ cỡ $4 \times 2$, mỗi cột là một đặc trưng:
 
 $$
 X = \begin{bmatrix} 1 & 2 \\ 0 & 1 \\ 1 & 0 \\ 2 & 1 \end{bmatrix}.
@@ -81,7 +81,7 @@ $$
 (Ax) \cdot y = (Ax)^T y = x^T A^T y = x \cdot (A^T y).
 $$
 
-Đẳng thức này là cách định nghĩa chuyển vị "không cần toạ độ", và sẽ dùng nhiều ở Chương 07 và 10.
+Đẳng thức này là cách định nghĩa chuyển vị "không cần tọa độ", và sẽ dùng nhiều ở Chương 07 và 10.
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 1 (Ma trận đối xứng, phản đối xứng).** Ma trận vuông $A$ gọi là *đối xứng* nếu $A^T = A$, tức $a_{ij} = a_{ji}$ với mọi $i, j$. $A$ gọi là *phản đối xứng* nếu $A^T = -A$.
@@ -183,7 +183,7 @@ $X^T X = \begin{bmatrix} 8 & 0 \\ 0 & 6 \end{bmatrix}$, suy ra $\Sigma = \begin{
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Theo Định lý 2 (Bài 3.3), $(A^{-1})^T = (A^T)^{-1}$. Vì $A$ đối xứng nên $A^T = A$, suy ra $(A^{-1})^T = A^{-1}$. Vậy $A^{-1}$ đối xứng.
+Theo Định lý 2 (Bài 03-03), $(A^{-1})^T = (A^T)^{-1}$. Vì $A$ đối xứng nên $A^T = A$, suy ra $(A^{-1})^T = A^{-1}$. Vậy $A^{-1}$ đối xứng.
 
 </details>
 

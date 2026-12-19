@@ -53,7 +53,7 @@ Hai cách nhìn mô tả cùng một bài toán: ba sai lệch $e_1, e_2, e_3$ t
 
 ### Video ngắn: Bình phương tối thiểu: đường thẳng và hình chiếu
 
-{% include reel.html src="least-squares-two-views.mp4" caption="Bốn điểm (0; 1), (1; 2), (2; 2), (3; 4). Bình phương khoảng hở dọc thành hình vuông; trượt đường thẳng cho tổng diện tích nhỏ nhất, được y = 0,9 + 0,9 t. Nhìn theo vectơ: bốn số y thành b trong R⁴, mỗi đường thẳng là một điểm Ax trên mặt phẳng C(A), gần nhất khi phần dư vuông góc với mặt phẳng: AᵀA x̂ = Aᵀb. Một điểm ngoại lai kéo cả đường đi. Bản im lặng." %}
+{% include reel.html src="least-squares-two-views.mp4" caption="Bốn điểm (0; 1), (1; 2), (2; 2), (3; 4). Bình phương khoảng hở dọc thành hình vuông; trượt đường thẳng cho tổng diện tích nhỏ nhất, được y = 0,9 + 0,9 t. Nhìn theo vector: bốn số y thành b trong R⁴, mỗi đường thẳng là một điểm Ax trên mặt phẳng C(A), gần nhất khi phần dư vuông góc với mặt phẳng: AᵀA x̂ = Aᵀb. Một điểm ngoại lai kéo cả đường đi. Bản im lặng." %}
 
 ## 3. Định nghĩa và Kết quả chính
 
@@ -115,7 +115,7 @@ Phần dư là $r = (-1, 1, -2, 2)^T$ có tổng các thành phần bằng $0$ (
 
 ## 5. Ứng dụng
 
-- **Định vị GPS:** Máy thu GPS đo khoảng cách đến bốn vệ tinh trở lên để tìm bốn ẩn (ba toạ độ không gian và sai lệch đồng hồ). Sau khi tuyến tính hoá, mỗi vệ tinh cho một phương trình tuyến tính. Với 8 đến 12 vệ tinh nhìn thấy cùng lúc, ta có hệ 8–12 phương trình, 4 ẩn, và do nhiễu truyền sóng nên vô nghiệm. Máy thu giải bài toán bình phương tối thiểu nhiều lần mỗi giây; càng nhiều vệ tinh, nhiễu càng được "trung bình hoá" và vị trí càng chính xác.
+- **Định vị GPS:** Máy thu GPS đo khoảng cách đến bốn vệ tinh trở lên để tìm bốn ẩn (ba tọa độ không gian và sai lệch đồng hồ). Sau khi tuyến tính hóa, mỗi vệ tinh cho một phương trình tuyến tính. Với 8 đến 12 vệ tinh nhìn thấy cùng lúc, ta có hệ 8–12 phương trình, 4 ẩn, và do nhiễu truyền sóng nên vô nghiệm. Máy thu giải bài toán bình phương tối thiểu nhiều lần mỗi giây; càng nhiều vệ tinh, nhiễu càng được "trung bình hóa" và vị trí càng chính xác.
 - **Trắc địa và đo đạc mạng lưới:** Khi đo chênh lệch độ cao giữa nhiều điểm mốc địa hình, các vòng khép kín thường không cộng về $0$ do sai số dụng cụ. Các kỹ sư trắc địa dùng bình phương tối thiểu để hiệu chỉnh đồng thời toàn bộ mạng lưới sao cho tổng bình phương các hiệu chỉnh là nhỏ nhất.
 
 ## 6. Bài tập và mở rộng
@@ -156,7 +156,7 @@ $\operatorname{Col}(cA) = \operatorname{Col} A$, nên hình chiếu $\hat{b} = \
 
 </details>
 
-**Tầng 5 (Mở rộng và Thách thức).** Trong định nghĩa bình phương tối thiểu, ta cực tiểu hoá $\lVert Ax - b \rVert_2 = \sqrt{\sum e_i^2}$. Nếu thay bằng chuẩn $\ell_1$ ($\sum \lvert e_i \rvert$) hoặc chuẩn $\ell_\infty$ ($\max \lvert e_i \rvert$), kết quả cho Bài tập 2 (khớp hằng số cho $(b_1, b_2, b_3)$) thay đổi thành đại lượng thống kê quen thuộc nào? Vì sao bình phương tối thiểu nhạy với điểm ngoại lai (outlier) hơn chuẩn $\ell_1$?
+**Tầng 5 (Mở rộng và Thách thức).** Trong định nghĩa bình phương tối thiểu, ta cực tiểu hóa $\lVert Ax - b \rVert_2 = \sqrt{\sum e_i^2}$. Nếu thay bằng chuẩn $\ell_1$ ($\sum \lvert e_i \rvert$) hoặc chuẩn $\ell_\infty$ ($\max \lvert e_i \rvert$), kết quả cho Bài tập 2 (khớp hằng số cho $(b_1, b_2, b_3)$) thay đổi thành đại lượng thống kê quen thuộc nào? Vì sao bình phương tối thiểu nhạy với điểm ngoại lai (outlier) hơn chuẩn $\ell_1$?
 
 ---
 
@@ -252,7 +252,7 @@ Hình chiếu vuông góc $\hat{b}$ của $b$ lên không gian con $\operatornam
 
 </details>
 
-**Bài tập 11 (nâng cao).** Chứng minh rằng nếu $\hat{x}$ thoả $A^T(b - A\hat{x}) = 0$ thì với mọi $x \in \mathbb{R}^n$, $\lVert b - Ax \rVert^2 = \lVert b - A\hat{x} \rVert^2 + \lVert A(\hat{x} - x) \rVert^2$, và suy ra $\hat{x}$ cực tiểu hoá $\lVert b - Ax \rVert$.
+**Bài tập 11 (nâng cao).** Chứng minh rằng nếu $\hat{x}$ thoả $A^T(b - A\hat{x}) = 0$ thì với mọi $x \in \mathbb{R}^n$, $\lVert b - Ax \rVert^2 = \lVert b - A\hat{x} \rVert^2 + \lVert A(\hat{x} - x) \rVert^2$, và suy ra $\hat{x}$ cực tiểu hóa $\lVert b - Ax \rVert$.
 
 <details markdown="1">
 <summary>Đáp án</summary>

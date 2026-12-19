@@ -23,7 +23,7 @@ excerpt: "Đa thức và hàm số như vector: kiểm tra độc lập tuyến 
 
 ## 1. Bài toán mở đầu
 
-Phép đạo hàm biến đa thức $p(x) = 2 - x + 4x^2 + x^3 \in P_3$ thành $p'(x) = -1 + 8x + 3x^2$. Nếu ghi toạ độ trong cơ sở chuẩn $\{1, x, x^2, x^3\}$, phép đạo hàm biến $(2, -1, 4, 1) \mapsto (-1, 8, 3, 0)$. Hơn nữa, quy tắc giải tích $(ap + bq)' = ap' + bq'$ có dạng tuyến tính giống hệt phép nhân ma trận.
+Phép đạo hàm biến đa thức $p(x) = 2 - x + 4x^2 + x^3 \in P_3$ thành $p'(x) = -1 + 8x + 3x^2$. Nếu ghi tọa độ trong cơ sở chuẩn $\{1, x, x^2, x^3\}$, phép đạo hàm biến $(2, -1, 4, 1) \mapsto (-1, 8, 3, 0)$. Hơn nữa, quy tắc giải tích $(ap + bq)' = ap' + bq'$ có dạng tuyến tính giống hệt phép nhân ma trận.
 
 **Câu hỏi:** Phép đạo hàm trên một không gian hàm hữu hạn chiều có thực sự biểu diễn được bằng một ma trận $D$ hay không, và khi nào ta có thể dùng ma trận nghịch đảo $D^{-1}$ để tính nguyên hàm thay cho tích phân từng phần?
 
@@ -36,7 +36,7 @@ Phép đạo hàm biến đa thức $p(x) = 2 - x + 4x^2 + x^3 \in P_3$ thành $
 
 ### Minh hoạ tương tác
 
-{% include interactive-frame.html path="interactives/chapter05/lagrange.html" title="Minh hoạ: cơ sở Lagrange của P₂" description="Kéo p(0), p(1), p(2); xem đa thức nội suy và toạ độ của nó theo hai cơ sở." height="620px" %}
+{% include interactive-frame.html path="interactives/chapter05/lagrange.html" title="Minh hoạ: cơ sở Lagrange của P₂" description="Kéo p(0), p(1), p(2); xem đa thức nội suy và tọa độ của nó theo hai cơ sở." height="620px" %}
 
 ### Video ngắn: Đa thức và hàm số — Khi đạo hàm là ma trận
 
@@ -64,7 +64,7 @@ $$
 thoả $L_i(x_i) = 1$ và $L_i(x_j) = 0$ với mọi $j \ne i$. Theo Định lý 1 (ma trận $M = I_{n+1}$), $\{L_0, \dots, L_n\}$ là một cơ sở của $P_n$.
 </div>
 
-Trong cơ sở Lagrange, toạ độ của mọi đa thức $p \in P_n$ chính là bộ giá trị $(p(x_0), p(x_1), \dots, p(x_n))$.
+Trong cơ sở Lagrange, tọa độ của mọi đa thức $p \in P_n$ chính là bộ giá trị $(p(x_0), p(x_1), \dots, p(x_n))$.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 2 (Ma trận của phép đạo hàm).** Nếu $V$ là không gian con hữu hạn chiều của các hàm khả vi có cơ sở $B = \{b_1, \dots, b_n\}$ và $b_j' \in V$ với mọi $j$, thì với mọi $f \in V$,
@@ -75,7 +75,7 @@ $$
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Viết $f = \sum c_j b_j$ với $[f]_B = (c_1, \dots, c_n)^T$. Theo tính tuyến tính của đạo hàm, $f' = \sum c_j b_j'$, nên theo Định lý 1 Bài 5.6 ta có $[f']_B = \sum c_j [b_j']_B = D [f]_B$.
+**Chứng minh.** Viết $f = \sum c_j b_j$ với $[f]_B = (c_1, \dots, c_n)^T$. Theo tính tuyến tính của đạo hàm, $f' = \sum c_j b_j'$, nên theo Định lý 1 Bài 05-06 ta có $[f']_B = \sum c_j [b_j']_B = D [f]_B$.
 </div>
 
 ## 4. Ví dụ minh họa và Tính toán
@@ -91,11 +91,11 @@ $$
 L_0 = \tfrac12 (x - 1)(x - 2), \qquad L_1 = -x(x - 2), \qquad L_2 = \tfrac12 x(x - 1) .
 $$
 
-Mỗi $L_i$ bằng $1$ tại điểm $i$ và bằng $0$ tại hai điểm còn lại. Parabol đi qua $(0, 1)$, $(1, 2)$, $(2, 5)$ là $L_0 + 2L_1 + 5L_2 = 1 + x^2$, khớp với Bài tập 4 Bài 4.3, nhưng không cần giải hệ.
+Mỗi $L_i$ bằng $1$ tại điểm $i$ và bằng $0$ tại hai điểm còn lại. Parabol đi qua $(0, 1)$, $(1, 2)$, $(2, 5)$ là $L_0 + 2L_1 + 5L_2 = 1 + x^2$, khớp với Bài tập 4 Bài 04-03, nhưng không cần giải hệ.
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 3 (Ma trận đạo hàm trên $P_3$ và trên hàm mũ).** Trên $P_3$ với cơ sở $\{1, x, x^2, x^3\}$: $D(1) = 0$, $D(x) = 1$, $D(x^2) = 2x$, $D(x^3) = 3x^2$. Ghi toạ độ các ảnh làm cột:
+**Ví dụ 3 (Ma trận đạo hàm trên $P_3$ và trên hàm mũ).** Trên $P_3$ với cơ sở $\{1, x, x^2, x^3\}$: $D(1) = 0$, $D(x) = 1$, $D(x^2) = 2x$, $D(x^3) = 3x^2$. Ghi tọa độ các ảnh làm cột:
 
 $$
 D = \begin{bmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \\ 0 & 0 & 0 & 0 \end{bmatrix} .
@@ -103,25 +103,25 @@ $$
 
 Kiểm tra: $D(2, -1, 4, 1) = (-1, 8, 3, 0)$. Từ ma trận đọc được ngay: $D$ có hạng $3$, hạt nhân $1$ chiều là các hằng số (đạo hàm bằng $0$); $D^4 = 0$ vì đạo hàm bốn lần đa thức bậc $3$ cho $0$; $D$ không khả nghịch, phản ánh việc nguyên hàm chỉ xác định sai khác một hằng số.
 
-Ngược lại, trên $\operatorname{span}\{e^x, xe^x\}$: $D(e^x) = e^x$ và $D(xe^x) = e^x + xe^x$, nên ma trận là $\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$, khả nghịch! Nghịch đảo $\begin{bmatrix} 1 & -1 \\ 0 & 1 \end{bmatrix}$ cho nguyên hàm ngay: toạ độ $(0, 1)$ của $xe^x$ biến thành $(-1, 1)$, tức $\int x e^x\,dx = xe^x - e^x + C$, không cần tích phân từng phần.
+Ngược lại, trên $\operatorname{span}\{e^x, xe^x\}$: $D(e^x) = e^x$ và $D(xe^x) = e^x + xe^x$, nên ma trận là $\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$, khả nghịch! Nghịch đảo $\begin{bmatrix} 1 & -1 \\ 0 & 1 \end{bmatrix}$ cho nguyên hàm ngay: tọa độ $(0, 1)$ của $xe^x$ biến thành $(-1, 1)$, tức $\int x e^x\,dx = xe^x - e^x + C$, không cần tích phân từng phần.
 </div>
 
 ## 5. Ứng dụng
 
-Không gian các đa thức lượng giác $\operatorname{span}\{1, \cos x, \sin x, \dots, \cos Nx, \sin Nx\}$ có chiều $2N + 1$. Xấp xỉ một tín hiệu tuần hoàn (âm thanh, nhịp tim điện tâm đồ) bằng một phần tử của không gian này chính là ý tưởng của **chuỗi Fourier**: mỗi tín hiệu phức tạp được nén thành $2N + 1$ toạ độ.
+Không gian các đa thức lượng giác $\operatorname{span}\{1, \cos x, \sin x, \dots, \cos Nx, \sin Nx\}$ có chiều $2N + 1$. Xấp xỉ một tín hiệu tuần hoàn (âm thanh, nhịp tim điện tâm đồ) bằng một phần tử của không gian này chính là ý tưởng của **chuỗi Fourier**: mỗi tín hiệu phức tạp được nén thành $2N + 1$ tọa độ.
 
-Trên không gian này, phép đạo hàm biến $\cos kx \mapsto -k \sin kx$ và $\sin kx \mapsto k \cos kx$, nên ma trận của nó gồm các khối $2 \times 2$ dạng $\begin{bmatrix} 0 & k \\ -k & 0 \end{bmatrix}$ trên đường chéo. Chương 7 sẽ bổ sung tích vô hướng để tính nhanh $2N + 1$ toạ độ đó bằng tích phân.
+Trên không gian này, phép đạo hàm biến $\cos kx \mapsto -k \sin kx$ và $\sin kx \mapsto k \cos kx$, nên ma trận của nó gồm các khối $2 \times 2$ dạng $\begin{bmatrix} 0 & k \\ -k & 0 \end{bmatrix}$ trên đường chéo. Chương 7 sẽ bổ sung tích vô hướng để tính nhanh $2N + 1$ tọa độ đó bằng tích phân.
 
 ## 6. Bài tập và mở rộng
 
 ### Hệ thống bài tập 5 tầng
 
-**Tầng 1 — Nhận diện & Kiểm tra nhanh.** Trong $P_2$ với cơ sở Lagrange $\{L_0, L_1, L_2\}$ tại ba nút $x_0 = -1, x_1 = 0, x_2 = 1$, đa thức $p(x) = 3 - 2x + 5x^2$ có toạ độ là gì theo cơ sở $\{L_0, L_1, L_2\}$?
+**Tầng 1 — Nhận diện & Kiểm tra nhanh.** Trong $P_2$ với cơ sở Lagrange $\{L_0, L_1, L_2\}$ tại ba nút $x_0 = -1, x_1 = 0, x_2 = 1$, đa thức $p(x) = 3 - 2x + 5x^2$ có tọa độ là gì theo cơ sở $\{L_0, L_1, L_2\}$?
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Toạ độ trong cơ sở Lagrange chính là $(p(-1), p(0), p(1)) = (10, 3, 6)$.
+Tọa độ trong cơ sở Lagrange chính là $(p(-1), p(0), p(1)) = (10, 3, 6)$.
 
 </details>
 
@@ -134,7 +134,7 @@ Ta có $(e^{-x}\cos x)' = -e^{-x}\cos x - e^{-x}\sin x$ và $(e^{-x}\sin x)' = e
 $$
 D = \begin{bmatrix} -1 & 1 \\ -1 & -1 \end{bmatrix}, \qquad D^{-1} = \frac{1}{2} \begin{bmatrix} -1 & -1 \\ 1 & -1 \end{bmatrix}.
 $$
-Toạ độ của $e^{-x}\cos x$ là $(1, 0)$, nên $D^{-1}(1, 0) = (-\tfrac{1}{2}, \tfrac{1}{2})$, tức $\int e^{-x}\cos x\,dx = \tfrac{1}{2} e^{-x}(\sin x - \cos x) + C$.
+Tọa độ của $e^{-x}\cos x$ là $(1, 0)$, nên $D^{-1}(1, 0) = (-\tfrac{1}{2}, \tfrac{1}{2})$, tức $\int e^{-x}\cos x\,dx = \tfrac{1}{2} e^{-x}(\sin x - \cos x) + C$.
 
 </details>
 
@@ -152,7 +152,7 @@ Trên $P_n$, mỗi lần lấy đạo hàm làm giảm bậc đi ít nhất $1$,
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Theo Định nghĩa 1, các đa thức Lagrange $\{L_0, \dots, L_n\}$ lập thành một cơ sở của $P_n$. Đa thức $p(x) = \sum_{i=0}^n y_i L_i(x) \in P_n$ thoả $p(x_k) = \sum_{i=0}^n y_i L_i(x_k) = y_k$ với mọi $k$ (tính tồn tại). Nếu $q \in P_n$ cũng thoả $q(x_k) = y_k$ thì $p - q \in P_n$ có toạ độ trong cơ sở Lagrange là $(0, \dots, 0)$, nên $p - q = 0$ theo tính duy nhất của biểu diễn theo cơ sở (tính duy nhất).
+Theo Định nghĩa 1, các đa thức Lagrange $\{L_0, \dots, L_n\}$ lập thành một cơ sở của $P_n$. Đa thức $p(x) = \sum_{i=0}^n y_i L_i(x) \in P_n$ thoả $p(x_k) = \sum_{i=0}^n y_i L_i(x_k) = y_k$ với mọi $k$ (tính tồn tại). Nếu $q \in P_n$ cũng thoả $q(x_k) = y_k$ thì $p - q \in P_n$ có tọa độ trong cơ sở Lagrange là $(0, \dots, 0)$, nên $p - q = 0$ theo tính duy nhất của biểu diễn theo cơ sở (tính duy nhất).
 
 </details>
 
@@ -194,16 +194,16 @@ Không: $\cos^2 x + \sin^2 x - 1 = 0$ với mọi $x$.
 <details>
 <summary>Đáp án</summary>
 
-$D = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$, $D^{-1} = \tfrac14 \begin{bmatrix} 2 & -1 \\ 0 & 2 \end{bmatrix}$. Toạ độ $(0, 1) \mapsto (-\tfrac14, \tfrac12)$: $\int x e^{2x}\,dx = \tfrac12 x e^{2x} - \tfrac14 e^{2x} + C$.
+$D = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$, $D^{-1} = \tfrac14 \begin{bmatrix} 2 & -1 \\ 0 & 2 \end{bmatrix}$. Tọa độ $(0, 1) \mapsto (-\tfrac14, \tfrac12)$: $\int x e^{2x}\,dx = \tfrac12 x e^{2x} - \tfrac14 e^{2x} + C$.
 
 </details>
 
-**Bài tập 5 (lập trình).** Dùng SymPy, viết hàm nhận một danh sách đa thức trong $P_n$, trả về ma trận toạ độ và hạng của họ. Thử với $\{1 + x, x + x^2, 1 - x^2\}$.
+**Bài tập 5 (lập trình).** Dùng SymPy, viết hàm nhận một danh sách đa thức trong $P_n$, trả về ma trận tọa độ và hạng của họ. Thử với $\{1 + x, x + x^2, 1 - x^2\}$.
 
 <details>
 <summary>Đáp án</summary>
 
-Dùng `Poly(p, x).all_coeffs()` (đảo thứ tự) để lấy toạ độ. Họ này phụ thuộc: $(1 + x) - (x + x^2) = 1 - x^2$, hạng 2.
+Dùng `Poly(p, x).all_coeffs()` (đảo thứ tự) để lấy tọa độ. Họ này phụ thuộc: $(1 + x) - (x + x^2) = 1 - x^2$, hạng 2.
 
 </details>
 
@@ -240,6 +240,6 @@ Dùng `Poly(p, x).all_coeffs()` (đảo thứ tự) để lấy toạ độ. H�
 
 <div class="content-box summary-box textbook-block" markdown="1">
 - Hàm số là vector; để chứng minh độc lập tuyến tính, chọn $k$ điểm và kiểm tra ma trận $[f_j(x_i)]$ khả nghịch.
-- Cơ sở Lagrange có toạ độ chính là giá trị tại các nút, cho đa thức nội suy duy nhất ngay lập tức.
+- Cơ sở Lagrange có tọa độ chính là giá trị tại các nút, cho đa thức nội suy duy nhất ngay lập tức.
 - Phép đạo hàm có ma trận trên $P_n$ (hạng $n$, luỹ linh $D^{n+1} = 0$) và trên $\operatorname{span}$ các hàm mũ hay lượng giác (khả nghịch, cho nguyên hàm trực tiếp).
 </div>

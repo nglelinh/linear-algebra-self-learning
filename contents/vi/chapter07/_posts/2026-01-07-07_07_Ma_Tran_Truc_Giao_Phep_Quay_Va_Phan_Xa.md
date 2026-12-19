@@ -120,7 +120,7 @@ Kiểm tra: $Hx = (\tfrac{9 + 16}{5}, \tfrac{12 - 12}{5}) = (5, 0)$, và $\det H
 
 ## 5. Ứng dụng
 
-Nếu $x$ có sai số $\delta x$ thì $Q(x + \delta x) = Qx + Q\,\delta x$ và $\lVert Q\,\delta x \rVert = \lVert \delta x \rVert$: nhân với ma trận trực giao không bao giờ làm sai số lớn lên. Ngược lại, nhân với một ma trận bất kỳ có thể khuếch đại sai số theo số điều kiện của nó (Chương 11). Vì vậy các thuật toán số hiện đại (phân rã QR bằng Householder trong `numpy.linalg.qr`, thuật toán QR tìm trị riêng, SVD) đều được xây từ các phép quay và phản xạ. Trong đồ hoạ máy tính và robot (Chương 12), ma trận quay được tái trực chuẩn hoá định kỳ để chống tích luỹ sai số qua hàng nghìn khung hình, đúng như camera ở bài toán mở đầu.
+Nếu $x$ có sai số $\delta x$ thì $Q(x + \delta x) = Qx + Q\,\delta x$ và $\lVert Q\,\delta x \rVert = \lVert \delta x \rVert$: nhân với ma trận trực giao không bao giờ làm sai số lớn lên. Ngược lại, nhân với một ma trận bất kỳ có thể khuếch đại sai số theo số điều kiện của nó (Chương 11). Vì vậy các thuật toán số hiện đại (phân rã QR bằng Householder trong `numpy.linalg.qr`, thuật toán QR tìm trị riêng, SVD) đều được xây từ các phép quay và phản xạ. Trong đồ hoạ máy tính và robot (Chương 12), ma trận quay được tái trực chuẩn hóa định kỳ để chống tích luỹ sai số qua hàng nghìn khung hình, đúng như camera ở bài toán mở đầu.
 
 ## 6. Bài tập và mở rộng
 
@@ -251,5 +251,5 @@ Cột thứ nhất là vector đơn vị nên có dạng $(\cos\theta, \sin\thet
 - $Q$ trực giao khi $Q^TQ = I$ (cột trực chuẩn); khi đó $Q^{-1} = Q^T$ và các hàng cũng trực chuẩn.
 - Ma trận trực giao bảo toàn tích vô hướng, độ dài, góc; $\det Q = \pm 1$; tích và nghịch đảo của ma trận trực giao vẫn trực giao.
 - Phép quay $R_\theta$ có định thức $1$; phản xạ Householder $H = I - 2uu^T$ đối xứng, $H^2 = I$, định thức $-1$.
-- Phản xạ Householder đưa một vector về trục toạ độ, là nền tảng của phân rã QR ổn định.
+- Phản xạ Householder đưa một vector về trục tọa độ, là nền tảng của phân rã QR ổn định.
 </div>

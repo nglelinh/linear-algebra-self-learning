@@ -77,7 +77,7 @@ $$
 
 ## 5. Ứng dụng
 
-- **Nén ảnh và trọng số mạng nơ-ron.** Trong thực tế, JPEG nén tốt hơn SVD nhiều (dùng biến đổi cosin rời rạc trên từng khối $8 \times 8$ và mã hoá entropy). Tuy vậy, SVD vẫn là nền tảng của nén trong các bối cảnh ma trận lớn như trọng số mạng nơ-ron và dữ liệu khoa học.
+- **Nén ảnh và trọng số mạng nơ-ron.** Trong thực tế, JPEG nén tốt hơn SVD nhiều (dùng biến đổi cosin rời rạc trên từng khối $8 \times 8$ và mã hóa entropy). Tuy vậy, SVD vẫn là nền tảng của nén trong các bối cảnh ma trận lớn như trọng số mạng nơ-ron và dữ liệu khoa học.
 - **Tách nền trong video giám sát.** Xếp mỗi khung hình của một camera cố định thành một cột của ma trận. Nền tĩnh gần như giống nhau ở mọi khung, nên phần nền là xấp xỉ hạng rất thấp (thường hạng $1$ đến $3$); phần dư $\tilde A - \tilde A_k$ chứa người và xe di chuyển.
 - **Khử nhiễu ảnh hiển vi điện tử, MRI, dữ liệu phổ.** Các phương pháp như ngưỡng cứng tối ưu của Gavish và Donoho (2014) chọn ngưỡng cắt tự động từ kích thước ma trận và mức nhiễu ước lượng.
 

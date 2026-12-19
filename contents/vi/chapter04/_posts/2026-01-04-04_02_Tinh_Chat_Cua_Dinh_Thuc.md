@@ -40,7 +40,7 @@ Hãy hình dung định thức như **thể tích có dấu** của khối hộp
 - **Tuyến tính theo từng hàng:** Nếu bạn kéo dài một cạnh của khối hộp lên $\alpha$ lần (giữ nguyên các cạnh kia), thể tích tăng lên đúng $\alpha$ lần. Tương tự, thể tích phân phối đối với phép cộng hai cạnh.
 - **Đổi dấu khi đổi chỗ hai hàng:** Đổi thứ tự hai cạnh làm đảo ngược định hướng (như soi gương), nên thể tích giữ nguyên độ lớn nhưng đổi dấu.
 - **Phép trượt (cộng $k$ lần hàng này vào hàng khác):** Đẩy một cạnh dọc theo hướng song song với một cạnh khác giống như làm nghiêng một chồng bài — đáy và chiều cao không đổi, nên **định thức hoàn toàn không đổi**.
-- **Chuẩn hoá:** Khối lập phương đơn vị $I$ có thể tích bằng $1$.
+- **Chuẩn hóa:** Khối lập phương đơn vị $I$ có thể tích bằng $1$.
 
 Hãy kéo thanh trượt $k$ trong khung tương tác và xem video ngắn dưới đây để quan sát trực quan tác động của các phép biến đổi hàng lên diện tích hình bình hành:
 
@@ -57,12 +57,12 @@ Ta ký hiệu $r_1, \dots, r_n$ là các hàng của $A$ và viết $\det A = D(
 
 1. **Tuyến tính theo từng hàng.** Khi giữ cố định các hàng khác, $D(\dots, \alpha r + \beta r', \dots) = \alpha D(\dots, r, \dots) + \beta D(\dots, r', \dots)$.
 2. **Đổi dấu khi đổi chỗ.** Đổi chỗ hai hàng thì $D$ đổi dấu.
-3. **Chuẩn hoá.** $D(I) = 1$.
+3. **Chuẩn hóa.** $D(I) = 1$.
 
-Hàm này gọi là *định thức*. Với $n = 2, 3$, nó trùng với công thức ở Bài 4.1.
+Hàm này gọi là *định thức*. Với $n = 2, 3$, nó trùng với công thức ở Bài 04-01.
 </div>
 
-Ta công nhận sự tồn tại và duy nhất (một cách chứng minh dùng công thức theo hoán vị; Bài 4.3 cho một công thức tường minh khác). Với $n = 2$, bạn có thể kiểm tra trực tiếp ba tính chất cho $ad - bc$.
+Ta công nhận sự tồn tại và duy nhất (một cách chứng minh dùng công thức theo hoán vị; Bài 04-03 cho một công thức tường minh khác). Với $n = 2$, bạn có thể kiểm tra trực tiếp ba tính chất cho $ad - bc$.
 
 <div class="textbook-lemma" markdown="1">
 **Bổ đề 1.** Nếu $A$ có hai hàng bằng nhau thì $\det A = 0$.
@@ -103,7 +103,7 @@ và số hạng sau bằng $0$ theo Bổ đề 1.
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Khử Gauss đưa $A$ về dạng bậc thang $U$. Mỗi bước chỉ nhân định thức với một số khác $0$ (đổi dấu, hoặc nhân với $c \ne 0$, hoặc giữ nguyên), nên $\det A \ne 0 \iff \det U \ne 0$. $U$ là tam giác trên, nên $\det U \ne 0 \iff$ mọi phần tử đường chéo khác $0$ $\iff$ có $n$ phần tử chốt $\iff A$ khả nghịch (Định lý 3 của Bài 3.3).
+**Chứng minh.** Khử Gauss đưa $A$ về dạng bậc thang $U$. Mỗi bước chỉ nhân định thức với một số khác $0$ (đổi dấu, hoặc nhân với $c \ne 0$, hoặc giữ nguyên), nên $\det A \ne 0 \iff \det U \ne 0$. $U$ là tam giác trên, nên $\det U \ne 0 \iff$ mọi phần tử đường chéo khác $0$ $\iff$ có $n$ phần tử chốt $\iff A$ khả nghịch (Định lý 3 của Bài 03-03).
 </div>
 
 ### Quy trình tính định thức bằng khử Gauss
@@ -160,7 +160,7 @@ Khử: $R_2 - R_1 = (0, -2, -1)$, $R_3 - 2R_1 = (0, -3, -5)$, rồi $R_3 - \frac
 
 ## 5. Ứng dụng
 
-- **Chi phí tính toán trong thư viện số:** Khử Gauss cần khoảng $\frac{2}{3} n^3$ phép tính, trong khi công thức khai triển đầy đủ có $n!$ số hạng. Với $n = 20$: $\frac{2}{3} \cdot 8000 \approx 5300$ phép tính so với $20! \approx 2{,}4 \cdot 10^{18}$ số hạng. Hàm `numpy.linalg.det` thực chất làm đúng việc này: phân rã $PA = LU$ (Bài 3.4) rồi nhân các phần tử đường chéo của $U$, kèm dấu của $P$.
+- **Chi phí tính toán trong thư viện số:** Khử Gauss cần khoảng $\frac{2}{3} n^3$ phép tính, trong khi công thức khai triển đầy đủ có $n!$ số hạng. Với $n = 20$: $\frac{2}{3} \cdot 8000 \approx 5300$ phép tính so với $20! \approx 2{,}4 \cdot 10^{18}$ số hạng. Hàm `numpy.linalg.det` thực chất làm đúng việc này: phân rã $PA = LU$ (Bài 03-04) rồi nhân các phần tử đường chéo của $U$, kèm dấu của $P$.
 - **Lưu ý thực tế về "gần suy biến":** Định thức không phải thước đo tốt để đánh giá một ma trận có gần suy biến hay không. Ma trận $0{,}1 I$ cấp $20$ có định thức $10^{-20}$ nhưng lại cực kỳ dễ nghịch đảo ($10 I$). Muốn đo mức độ nhạy cảm và gần suy biến trong tính toán số, người ta dùng *số điều kiện* (Chương 11).
 
 ## 6. Bài tập và mở rộng
@@ -278,7 +278,7 @@ Trừ hàng 1 khỏi hai hàng còn lại: đường chéo $1, x - 1, x - 1$. Đ
 
 </details>
 
-**Bài tập 5 (lập trình).** Viết hàm tính định thức bằng khử Gauss có chọn phần tử chốt theo cột (Bài 2.6) và so với `numpy.linalg.det` trên ma trận ngẫu nhiên $100 \times 100$.
+**Bài tập 5 (lập trình).** Viết hàm tính định thức bằng khử Gauss có chọn phần tử chốt theo cột (Bài 02-06) và so với `numpy.linalg.det` trên ma trận ngẫu nhiên $100 \times 100$.
 
 <details>
 <summary>Đáp án</summary>

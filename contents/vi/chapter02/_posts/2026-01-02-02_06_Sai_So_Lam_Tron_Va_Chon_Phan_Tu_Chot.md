@@ -122,7 +122,7 @@ $$
 
 ### Tầng 1: Cơ bản — Nhận biết & Tính toán trực tiếp
 
-**Bài 1.1.** Trong số học dấu phẩy động làm tròn $3$ chữ số có nghĩa, hãy tính giá trị của:
+**Bài 01-01.** Trong số học dấu phẩy động làm tròn $3$ chữ số có nghĩa, hãy tính giá trị của:
 (a) $\operatorname{fl}(500 + 0.24)$;
 (b) $\operatorname{fl}(\operatorname{fl}(500 + 0.24) - 500)$.
 
@@ -134,7 +134,7 @@ $$
 
 </details>
 
-**Bài 1.2.** Khi áp dụng chiến lược chọn chốt từng phần ở bước $k = 1$ cho ma trận $\begin{bmatrix} 2 & -1 & 4 \\ -9 & 3 & 1 \\ 6 & 5 & -2 \end{bmatrix}$, hàng nào được chọn đưa lên làm hàng chốt, và các hệ số nhân $\ell_{21}, \ell_{31}$ là bao nhiêu?
+**Bài 01-02.** Khi áp dụng chiến lược chọn chốt từng phần ở bước $k = 1$ cho ma trận $\begin{bmatrix} 2 & -1 & 4 \\ -9 & 3 & 1 \\ 6 & 5 & -2 \end{bmatrix}$, hàng nào được chọn đưa lên làm hàng chốt, và các hệ số nhân $\ell_{21}, \ell_{31}$ là bao nhiêu?
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -146,7 +146,7 @@ Các hệ số nhân: $\ell_{21} = \dfrac{2}{-9} = -\tfrac29$ và $\ell_{31} = \
 
 ### Tầng 2: Thông hiểu — Kết nối khái niệm
 
-**Bài 2.1.** Một hệ phương trình $2 \times 2$ được giải trên máy tính `float64` (bằng thuật toán có chọn chốt từng phần) cho sai số ở nghiệm khoảng $10^{-5}$. Biết dữ liệu đầu vào chính xác ở mức $10^{-16}$, hãy ước lượng bậc độ lớn của số điều kiện $\kappa(A)$.
+**Bài 02-01.** Một hệ phương trình $2 \times 2$ được giải trên máy tính `float64` (bằng thuật toán có chọn chốt từng phần) cho sai số ở nghiệm khoảng $10^{-5}$. Biết dữ liệu đầu vào chính xác ở mức $10^{-16}$, hãy ước lượng bậc độ lớn của số điều kiện $\kappa(A)$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -155,7 +155,7 @@ Trên `float64` có khoảng $16$ chữ số chính xác. Kết quả còn chín
 
 </details>
 
-**Bài 2.2.** Nếu nhân cả hai vế của phương trình đầu tiên trong hệ mở đầu $10^{-20} x + y = 1$, $x + y = 2$ với $10^{20}$ để được hệ mới $x + 10^{20} y = 10^{20}$, $x + y = 2$, liệu việc chọn chốt từng phần có còn chọn hàng 1 làm chốt không, và tại sao điều đó lại nguy hiểm nếu không chuẩn hoá tỷ lệ hàng (row scaling)?
+**Bài 02-02.** Nếu nhân cả hai vế của phương trình đầu tiên trong hệ mở đầu $10^{-20} x + y = 1$, $x + y = 2$ với $10^{20}$ để được hệ mới $x + 10^{20} y = 10^{20}$, $x + y = 2$, liệu việc chọn chốt từng phần có còn chọn hàng 1 làm chốt không, và tại sao điều đó lại nguy hiểm nếu không chuẩn hóa tỷ lệ hàng (row scaling)?
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -166,7 +166,7 @@ Trên `float64` có khoảng $16$ chữ số chính xác. Kết quả còn chín
 
 ### Tầng 3: Vận dụng — Giải quyết vấn đề
 
-**Bài 3.1.** Giải hệ sau trong số học $3$ chữ số có nghĩa theo hai cách (không đổi hàng và có chọn chốt từng phần), rồi so sánh với nghiệm đúng:
+**Bài 03-01.** Giải hệ sau trong số học $3$ chữ số có nghĩa theo hai cách (không đổi hàng và có chọn chốt từng phần), rồi so sánh với nghiệm đúng:
 $$
 \begin{cases}
 0.002\,x + y = 1.00, \\
@@ -183,7 +183,7 @@ Nghiệm đúng: $y \approx 0.998$, $x \approx 1.003$.
 
 </details>
 
-**Bài 3.2.** Dùng chọn chốt từng phần (tính chính xác bằng phân số) để giải hệ:
+**Bài 03-02.** Dùng chọn chốt từng phần (tính chính xác bằng phân số) để giải hệ:
 $$
 \left[\begin{array}{rrr|r}
 1 & 2 & 1 & 4 \\
@@ -204,7 +204,7 @@ $$
 
 ### Tầng 4: Phân tích & Chứng minh
 
-**Bài 4.1.** Giả sử trong quá trình khử Gauss không có sai số làm tròn, với một ma trận $A$ cỡ $n \times n$, định nghĩa hệ số tăng trưởng phần tử là $g = \dfrac{\max_{i,j,k} \lvert a_{ij}^{(k)} \rvert}{\max_{i,j} \lvert a_{ij} \rvert}$ (tỉ số giữa phần tử lớn nhất xuất hiện trong quá trình khử và phần tử lớn nhất ban đầu). Chứng minh rằng với chọn chốt từng phần, sau bước khử đầu tiên ($k = 1$), mọi phần tử mới đều thoả mãn $\lvert a_{ij}^{(1)} \rvert \le 2 \max_{p,q} \lvert a_{pq} \rvert$. (Và suy ra qua $n-1$ bước, $g \le 2^{n-1}$.)
+**Bài 04-01.** Giả sử trong quá trình khử Gauss không có sai số làm tròn, với một ma trận $A$ cỡ $n \times n$, định nghĩa hệ số tăng trưởng phần tử là $g = \dfrac{\max_{i,j,k} \lvert a_{ij}^{(k)} \rvert}{\max_{i,j} \lvert a_{ij} \rvert}$ (tỷ số giữa phần tử lớn nhất xuất hiện trong quá trình khử và phần tử lớn nhất ban đầu). Chứng minh rằng với chọn chốt từng phần, sau bước khử đầu tiên ($k = 1$), mọi phần tử mới đều thoả mãn $\lvert a_{ij}^{(1)} \rvert \le 2 \max_{p,q} \lvert a_{pq} \rvert$. (Và suy ra qua $n-1$ bước, $g \le 2^{n-1}$.)
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -219,7 +219,7 @@ Lặp lại lập luận này qua $n - 1$ bước khử, mỗi bước phần t�
 
 ### Tầng 5: Mở rộng & Lập trình
 
-**Bài 5.1.** Viết một đoạn mã Python thí nghiệm với ma trận Hilbert $H_n$ (`scipy.linalg.hilbert(n)`) cho $n = 2, 4, 6, 8, 10, 12$. Với mỗi $n$, đặt nghiệm đúng $x_{\text{true}} = \mathbf{1}$ (vector toàn 1), tính $b = H_n x_{\text{true}}$ (bằng tổng các hàng của $H_n$), giải $\hat{x}$ bằng `numpy.linalg.solve(H_n, b)`, rồi in ra bảng gồm $n$, $\kappa(H_n)$ (`numpy.linalg.cond(H_n)`), $\log_{10} \kappa(H_n)$ và sai số thực tế $\max_i \lvert \hat{x}_i - 1 \rvert$. Kiểm chứng quy tắc thực nghiệm mất khoảng $\log_{10} \kappa(H_n)$ chữ số chính xác.
+**Bài 05-01.** Viết một đoạn mã Python thí nghiệm với ma trận Hilbert $H_n$ (`scipy.linalg.hilbert(n)`) cho $n = 2, 4, 6, 8, 10, 12$. Với mỗi $n$, đặt nghiệm đúng $x_{\text{true}} = \mathbf{1}$ (vector toàn 1), tính $b = H_n x_{\text{true}}$ (bằng tổng các hàng của $H_n$), giải $\hat{x}$ bằng `numpy.linalg.solve(H_n, b)`, rồi in ra bảng gồm $n$, $\kappa(H_n)$ (`numpy.linalg.cond(H_n)`), $\log_{10} \kappa(H_n)$ và sai số thực tế $\max_i \lvert \hat{x}_i - 1 \rvert$. Kiểm chứng quy tắc thực nghiệm mất khoảng $\log_{10} \kappa(H_n)$ chữ số chính xác.
 
 **Luyện tập thêm.**
 

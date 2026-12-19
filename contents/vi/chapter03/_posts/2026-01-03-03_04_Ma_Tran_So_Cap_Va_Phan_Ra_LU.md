@@ -29,7 +29,7 @@ Một kỹ sư kết cấu phải tính độ võng của cùng một khung thé
 
 ## 2. Trực giác và Khám phá
 
-Theo cách nhìn theo hàng ở Bài 3.2, hàng $i$ của $EA$ là tổ hợp tuyến tính các hàng của $A$ với hệ số lấy từ hàng $i$ của $E$. Do đó, muốn thực hiện một phép biến đổi sơ cấp trên hàng của $A$, ta chỉ cần thực hiện phép biến đổi đó trên ma trận đơn vị $I$ để thu được một *ma trận sơ cấp* $E$, rồi nhân $E$ vào bên trái của $A$.
+Theo cách nhìn theo hàng ở Bài 03-02, hàng $i$ của $EA$ là tổ hợp tuyến tính các hàng của $A$ với hệ số lấy từ hàng $i$ của $E$. Do đó, muốn thực hiện một phép biến đổi sơ cấp trên hàng của $A$, ta chỉ cần thực hiện phép biến đổi đó trên ma trận đơn vị $I$ để thu được một *ma trận sơ cấp* $E$, rồi nhân $E$ vào bên trái của $A$.
 
 Khi khử Gauss không cần đổi hàng, mỗi bước khử là nhân bên trái với $E_{ij}(-\ell_{ij})$ (trừ $\ell_{ij}$ lần hàng $j$ khỏi hàng $i$ bên dưới). Chuỗi phép nhân đó đưa $A$ thành ma trận bậc thang tam giác trên $U$:
 
@@ -65,7 +65,7 @@ $$
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Theo cách nhìn hàng (Bài 3.2), hàng $i$ của $EA$ là tổ hợp các hàng của $A$ với hệ số lấy từ hàng $i$ của $E$. Với $E = E_{ij}(c)$, hàng $i$ của $E$ là $e_i^T + c\, e_j^T$, nên hàng $i$ của $EA$ là (hàng $i$) $+ c$ (hàng $j$) của $A$; các hàng khác của $E$ là hàng của $I$ nên giữ nguyên các hàng khác của $A$. Hai loại còn lại kiểm tra giống vậy. Gọi $E'$ là ma trận của phép ngược (Bổ đề 1, Bài 2.2); áp dụng phép rồi phép ngược cho $I$ được $I$, tức $E'E = I$, và tương tự $EE' = I$.
+**Chứng minh.** Theo cách nhìn hàng (Bài 03-02), hàng $i$ của $EA$ là tổ hợp các hàng của $A$ với hệ số lấy từ hàng $i$ của $E$. Với $E = E_{ij}(c)$, hàng $i$ của $E$ là $e_i^T + c\, e_j^T$, nên hàng $i$ của $EA$ là (hàng $i$) $+ c$ (hàng $j$) của $A$; các hàng khác của $E$ là hàng của $I$ nên giữ nguyên các hàng khác của $A$. Hai loại còn lại kiểm tra giống vậy. Gọi $E'$ là ma trận của phép ngược (Bổ đề 1, Bài 02-02); áp dụng phép rồi phép ngược cho $I$ được $I$, tức $E'E = I$, và tương tự $EE' = I$.
 </div>
 
 Ví dụ, $E_{21}(-2)^{-1} = E_{21}(2)$: trừ hai lần hàng 1 thì muốn hoàn tác phải cộng lại hai lần hàng 1.
@@ -87,7 +87,7 @@ Khi khử Gauss *không cần đổi hàng*, ta chỉ dùng các phép $R_i \to 
 
 Mỗi bước tốn khoảng $n^2/2$ phép nhân.
 
-Nếu có lúc phần tử ở vị trí chốt bằng 0 (hoặc ta chọn chốt từng phần như Bài 2.6), ta phải đổi hàng. Gom tất cả các phép đổi hàng vào một *ma trận hoán vị* $P$ (một hoán vị các hàng của $I$) và làm chúng trước.
+Nếu có lúc phần tử ở vị trí chốt bằng 0 (hoặc ta chọn chốt từng phần như Bài 02-06), ta phải đổi hàng. Gom tất cả các phép đổi hàng vào một *ma trận hoán vị* $P$ (một hoán vị các hàng của $I$) và làm chúng trước.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 3 (Phân rã $PA = LU$).** Với mọi ma trận vuông khả nghịch $A$, có ma trận hoán vị $P$ sao cho $PA = LU$, với $L$ tam giác dưới có đường chéo 1 và $U$ tam giác trên có đường chéo khác 0.
@@ -175,7 +175,7 @@ Mỗi hàng của $P$ là một vector cơ sở $e_{\pi(i)}^T$ phân biệt. Do 
 
 </details>
 
-**Tầng 5 — Mở rộng & Khám phá (Tự nghiên cứu).** Với ma trận *đối xứng xác định dương* (như $X^T X$ ở Bài 3.5), phân rã $LU$ có dạng đặc biệt là *phân rã Cholesky* $A = L L^T$ (tiết kiệm thêm một nửa bộ nhớ và số phép tính). Hãy viết hàm Python thực hiện phân rã Cholesky cho ma trận $3 \times 3$, sau đó so sánh thời gian chạy của `scipy.linalg.lu_solve` với `numpy.linalg.solve` khi giải 100 hệ có cùng ma trận $A$ cỡ $500 \times 500$.
+**Tầng 5 — Mở rộng & Khám phá (Tự nghiên cứu).** Với ma trận *đối xứng xác định dương* (như $X^T X$ ở Bài 03-05), phân rã $LU$ có dạng đặc biệt là *phân rã Cholesky* $A = L L^T$ (tiết kiệm thêm một nửa bộ nhớ và số phép tính). Hãy viết hàm Python thực hiện phân rã Cholesky cho ma trận $3 \times 3$, sau đó so sánh thời gian chạy của `scipy.linalg.lu_solve` với `numpy.linalg.solve` khi giải 100 hệ có cùng ma trận $A$ cỡ $500 \times 500$.
 
 ---
 

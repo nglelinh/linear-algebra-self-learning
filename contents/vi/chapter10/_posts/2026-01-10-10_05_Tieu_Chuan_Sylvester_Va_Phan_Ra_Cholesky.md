@@ -36,7 +36,7 @@ Câu trả lời là có: tiêu chuẩn Sylvester kiểm tra dấu qua $n$ đị
 
 ### Cắt góc tăng dần và lấy căn của khử Gauss
 
-Ý tưởng của tiêu chuẩn Sylvester rất tự nhiên: nếu $A$ xác định dương trên toàn không gian $\mathbb{R}^n$, thì khi ta "đóng băng" các toạ độ sau bằng $0$—tức chỉ xét trên $x_1$, rồi $(x_1, x_2)$, rồi $(x_1, x_2, x_3)$—dạng toàn phương thu gọn lên từng ma trận con góc trên trái $A_k$ vẫn phải xác định dương! Vì $\det A_k$ là tích các trị riêng dương của $A_k$, mọi $D_k = \det A_k$ đều phải dương.
+Ý tưởng của tiêu chuẩn Sylvester rất tự nhiên: nếu $A$ xác định dương trên toàn không gian $\mathbb{R}^n$, thì khi ta "đóng băng" các tọa độ sau bằng $0$—tức chỉ xét trên $x_1$, rồi $(x_1, x_2)$, rồi $(x_1, x_2, x_3)$—dạng toàn phương thu gọn lên từng ma trận con góc trên trái $A_k$ vẫn phải xác định dương! Vì $\det A_k$ là tích các trị riêng dương của $A_k$, mọi $D_k = \det A_k$ đều phải dương.
 
 Ngược lại, khi mọi $D_k > 0$, phép khử Gauss chạy thẳng một mạch không cần đổi hàng, tạo ra các phần tử trụ đều dương ($d_k = D_k/D_{k-1} > 0$) và cho phép tách $A = LDL^T$. Lấy căn bậc hai của $D$ rồi gộp vào $L$, ta thu được **phân rã Cholesky** $A = \tilde{L}\tilde{L}^T$—giống như "căn bậc hai tam giác" của một ma trận xác định dương.
 

@@ -151,7 +151,7 @@ Vì $(A^T A)^{-1}$ đối xứng, $P^T = (A^T)^T ((A^T A)^{-1})^T A^T = A(A^T A)
 
 </details>
 
-**Tầng 5 (Mở rộng và Thách thức).** Giả sử ta giải hệ $Ax = b$ bằng bình phương tối thiểu nhưng gắn *trọng số* $w_i > 0$ cho từng phương trình (ví dụ các phép đo có độ tin cậy khác nhau), tức cực tiểu hoá $\sum_{i=1}^m w_i \left((Ax)_i - b_i\right)^2$. Hãy đặt $W = \operatorname{diag}(w_1, \dots, w_m)$ và suy ra **phương trình chuẩn có trọng số** $A^T W A \hat{x} = A^T W b$ bằng cách đưa về bình phương tối thiểu thông thường cho ma trận $W^{1/2} A$.
+**Tầng 5 (Mở rộng và Thách thức).** Giả sử ta giải hệ $Ax = b$ bằng bình phương tối thiểu nhưng gắn *trọng số* $w_i > 0$ cho từng phương trình (ví dụ các phép đo có độ tin cậy khác nhau), tức cực tiểu hóa $\sum_{i=1}^m w_i \left((Ax)_i - b_i\right)^2$. Hãy đặt $W = \operatorname{diag}(w_1, \dots, w_m)$ và suy ra **phương trình chuẩn có trọng số** $A^T W A \hat{x} = A^T W b$ bằng cách đưa về bình phương tối thiểu thông thường cho ma trận $W^{1/2} A$.
 
 ---
 

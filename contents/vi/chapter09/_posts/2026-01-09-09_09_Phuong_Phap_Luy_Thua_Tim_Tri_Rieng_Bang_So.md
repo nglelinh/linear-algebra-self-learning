@@ -33,7 +33,7 @@ $$
 \vec{x}_1 = \begin{bmatrix} 2 \\ 1 \end{bmatrix}, \quad \vec{x}_2 = \begin{bmatrix} 5 \\ 4 \end{bmatrix}, \quad \vec{x}_3 = \begin{bmatrix} 14 \\ 13 \end{bmatrix}, \quad \vec{x}_4 = \begin{bmatrix} 41 \\ 40 \end{bmatrix}.
 $$
 
-Quan sát tỉ số hai tọa độ của $\vec{x}_k$: $\frac{2}{1}, \frac{5}{4}, \frac{14}{13}, \frac{41}{40}$ — chúng tiến rất nhanh về $1$, tức hướng của $\vec{x}_k$ đang hội tụ về vector riêng $\vec{v}_1 = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$ ứng với trị riêng $\lambda_1 = 3$!
+Quan sát tỷ số hai tọa độ của $\vec{x}_k$: $\frac{2}{1}, \frac{5}{4}, \frac{14}{13}, \frac{41}{40}$ — chúng tiến rất nhanh về $1$, tức hướng của $\vec{x}_k$ đang hội tụ về vector riêng $\vec{v}_1 = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$ ứng với trị riêng $\lambda_1 = 3$!
 
 **Câu hỏi:** Tại sao phép nhân lặp $A^k\vec{x}_0$ lại tự động "lọc" ra đúng vector riêng ứng với trị riêng lớn nhất, và làm thế nào để ta khống chế độ dài vector khỏi tràn số cũng như tìm được *tất cả* các trị riêng khác chứ không chỉ trị riêng lớn nhất?
 
@@ -102,7 +102,7 @@ Khi hội tụ, $\overline{\vec{x}}_k \to \overline{\vec{v}}_1$ (vector riêng t
 
 <div class="textbook-theorem" markdown="1">
 
-**Định lý 1 (Điều kiện và tốc độ hội tụ).** Giả sử $A \in \mathbb{R}^{n \times n}$ chéo hóa được với các trị riêng thỏa mãn $\lvert \lambda_1 \rvert > \lvert \lambda_2 \rvert \ge \dots \ge \lvert \lambda_n \rvert$. Nếu vector khởi tạo $\vec{x}_0 = \sum_{i=1}^n c_i\vec{v}_i$ có $c_1 \neq 0$, thì dãy $\overline{\vec{x}}_k$ hội tụ về phương của $\vec{v}_1$ với tốc độ hình học tỉ lệ theo $\left\lvert \dfrac{\lambda_2}{\lambda_1} \right\rvert^k$.
+**Định lý 1 (Điều kiện và tốc độ hội tụ).** Giả sử $A \in \mathbb{R}^{n \times n}$ chéo hóa được với các trị riêng thỏa mãn $\lvert \lambda_1 \rvert > \lvert \lambda_2 \rvert \ge \dots \ge \lvert \lambda_n \rvert$. Nếu vector khởi tạo $\vec{x}_0 = \sum_{i=1}^n c_i\vec{v}_i$ có $c_1 \neq 0$, thì dãy $\overline{\vec{x}}_k$ hội tụ về phương của $\vec{v}_1$ với tốc độ hình học tỷ lệ theo $\left\lvert \dfrac{\lambda_2}{\lambda_1} \right\rvert^k$.
 
 </div>
 
@@ -200,7 +200,7 @@ Tốc độ hội tụ cực nhanh vì $\left\lvert \frac{2 - 1.8}{5 - 1.8} \rig
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 2)</summary>
 
-3. Ma trận $A$ cần nhiều vòng lặp hơn. Tốc độ hội tụ của phương pháp lũy thừa phụ thuộc vào tỉ số $\lvert \lambda_2 / \lambda_1 \rvert$. Với $A$, tỉ số là $\lvert -3 / 4 \rvert = 0.75$; với $B$, tỉ số là $\lvert 1 / 4 \rvert = 0.25$. Vì $0.75^k$ giảm chậm hơn nhiều so với $0.25^k$, $A$ hội tụ chậm hơn.
+3. Ma trận $A$ cần nhiều vòng lặp hơn. Tốc độ hội tụ của phương pháp lũy thừa phụ thuộc vào tỷ số $\lvert \lambda_2 / \lambda_1 \rvert$. Với $A$, tỷ số là $\lvert -3 / 4 \rvert = 0.75$; với $B$, tỷ số là $\lvert 1 / 4 \rvert = 0.25$. Vì $0.75^k$ giảm chậm hơn nhiều so với $0.25^k$, $A$ hội tụ chậm hơn.
 4. Nếu $\lambda$ là trị riêng của $A$ thì $1/\lambda$ là trị riêng của $A^{-1}$. Do đó $\lvert \lambda \rvert$ nhỏ nhất tương ứng với $\lvert 1/\lambda \rvert$ lớn nhất (trị riêng trội của $A^{-1}$). Nếu $A$ không khả nghịch thì $0$ chính là trị riêng của $A$, nên trị riêng có giá trị tuyệt đối nhỏ nhất bằng $0$.
 
 </details>

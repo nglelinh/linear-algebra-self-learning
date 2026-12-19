@@ -113,7 +113,7 @@ $$
 ## 5. Ứng dụng
 
 - **Định luật Hooke trong vật lý:** Một kỹ sư đo độ giãn của lò xo dưới các khối lượng khác nhau, khớp đường thẳng $F = kx$ hoặc $F = F_0 + kx$ và đọc hệ số góc để xác định độ cứng $k$.
-- **Hồi quy nhiều biến trong kinh tế:** Giá nhà được mô hình hoá bằng $y = x_0 + x_1 \cdot \text{diện tích} + x_2 \cdot \text{số phòng} + x_3 \cdot \text{khoảng cách đến trung tâm}$. Ma trận thiết kế có bốn cột, mỗi căn nhà là một hàng. Mọi phần mềm thống kê (R, `statsmodels`, `scikit-learn`) giải đúng bài toán bình phương tối thiểu này, thường bằng phân rã QR (Bài 08-04).
+- **Hồi quy nhiều biến trong kinh tế:** Giá nhà được mô hình hóa bằng $y = x_0 + x_1 \cdot \text{diện tích} + x_2 \cdot \text{số phòng} + x_3 \cdot \text{khoảng cách đến trung tâm}$. Ma trận thiết kế có bốn cột, mỗi căn nhà là một hàng. Mọi phần mềm thống kê (R, `statsmodels`, `scikit-learn`) giải đúng bài toán bình phương tối thiểu này, thường bằng phân rã QR (Bài 08-04).
 
 ## 6. Bài tập và mở rộng
 
@@ -155,7 +155,7 @@ Viết $y - \bar{y}\mathbf{1} = (\hat{y} - \bar{y}\mathbf{1}) + (y - \hat{y})$. 
 
 </details>
 
-**Tầng 5 (Mở rộng và Thách thức).** Để chống quá khớp mà vẫn giữ mô hình đủ linh hoạt, người ta dùng *chuẩn hoá chéo* (k-fold cross-validation) hoặc thêm tiêu chí *điều chỉnh* như $R^2_{\text{adj}} = 1 - \frac{\lVert r \rVert^2 / (m - n)}{\lVert y - \bar{y}\mathbf{1} \rVert^2 / (m - 1)}$. Giải thích vì sao $R^2_{\text{adj}}$ có thể *giảm* khi thêm một biến không hữu ích, khác với $R^2$ thông thường.
+**Tầng 5 (Mở rộng và Thách thức).** Để chống quá khớp mà vẫn giữ mô hình đủ linh hoạt, người ta dùng *chuẩn hóa chéo* (k-fold cross-validation) hoặc thêm tiêu chí *điều chỉnh* như $R^2_{\text{adj}} = 1 - \frac{\lVert r \rVert^2 / (m - n)}{\lVert y - \bar{y}\mathbf{1} \rVert^2 / (m - 1)}$. Giải thích vì sao $R^2_{\text{adj}}$ có thể *giảm* khi thêm một biến không hữu ích, khác với $R^2$ thông thường.
 
 ---
 
@@ -242,7 +242,7 @@ $A = \begin{bmatrix} 1 & 1 & 0 \\ 1 & 0 & 1 \\ 1 & 1 & 1 \\ 1 & 2 & 1 \end{bmatr
 
 </details>
 
-**Bài tập 10 (vận dụng).** Giải thích vì sao việc quy tâm biến dự báo $t$ quanh trung bình $\bar{t}$ (dùng $t - \bar{t}$ thay cho $t$) làm hai cột của ma trận thiết kế hồi quy đơn trở nên trực giao, và điều đó giúp đơn giản hoá việc tính hệ số góc và tung độ gốc như thế nào.
+**Bài tập 10 (vận dụng).** Giải thích vì sao việc quy tâm biến dự báo $t$ quanh trung bình $\bar{t}$ (dùng $t - \bar{t}$ thay cho $t$) làm hai cột của ma trận thiết kế hồi quy đơn trở nên trực giao, và điều đó giúp đơn giản hóa việc tính hệ số góc và tung độ gốc như thế nào.
 
 <details markdown="1">
 <summary>Đáp án</summary>

@@ -110,7 +110,7 @@ Tại điểm dừng $x^\ast$ ($\nabla f(x^\ast) = 0$) của hàm trơn $f$, g�
 - $H$ không xác định $\Rightarrow$ điểm yên ngựa;
 - $H$ chỉ nửa xác định: chưa kết luận được từ bậc hai.
 
-Trong tối ưu hoá, một hàm có Hessian xác định dương ở mọi nơi là **lồi chặt**, và có tối đa một cực tiểu toàn cục; đây là nền tảng của khoá Tối ưu. Trong xác suất thống kê, ma trận hiệp phương sai $\operatorname{Cov}(X) = \mathbb{E}[(X - \mu)(X - \mu)^T]$ luôn nửa xác định dương, vì với mọi vector $v$,
+Trong tối ưu hóa, một hàm có Hessian xác định dương ở mọi nơi là **lồi chặt**, và có tối đa một cực tiểu toàn cục; đây là nền tảng của khóa Tối ưu. Trong xác suất thống kê, ma trận hiệp phương sai $\operatorname{Cov}(X) = \mathbb{E}[(X - \mu)(X - \mu)^T]$ luôn nửa xác định dương, vì với mọi vector $v$,
 
 $$
 v^T\operatorname{Cov}(X)v = \operatorname{Var}(v^TX) \ge 0.
@@ -159,7 +159,7 @@ $$
 
 ### Bậc 4: So sánh và Tư duy phản biện
 
-7. Trong bài toán hồi quy tuyến tính có chính quy hoá (Ridge regression), ta thay phương trình chuẩn $X^T X \hat{\beta} = X^T y$ bằng $(X^T X + \lambda I)\hat{\beta} = X^T y$ với $\lambda > 0$. Hãy giải thích dưới góc độ tính xác định dương tại sao $X^T X$ có thể không khả nghịch (nhất là khi số đặc trưng $p > n$), trong khi $X^T X + \lambda I$ luôn xác định dương và khả nghịch.
+7. Trong bài toán hồi quy tuyến tính có chính quy hóa (Ridge regression), ta thay phương trình chuẩn $X^T X \hat{\beta} = X^T y$ bằng $(X^T X + \lambda I)\hat{\beta} = X^T y$ với $\lambda > 0$. Hãy giải thích dưới góc độ tính xác định dương tại sao $X^T X$ có thể không khả nghịch (nhất là khi số đặc trưng $p > n$), trong khi $X^T X + \lambda I$ luôn xác định dương và khả nghịch.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 4)</summary>

@@ -14,13 +14,13 @@ excerpt: "Mỗi ma trận thoả đa thức đặc trưng của chính nó; ma t
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- phát biểu định lý Cayley–Hamilton và dùng nó để tính $A^{-1}$ và luỹ thừa của $A$;
-- nhận ra khối Jordan và tính luỹ thừa, hàm mũ của nó;
+- phát biểu định lý Cayley–Hamilton và dùng nó để tính $A^{-1}$ và lũy thừa của $A$;
+- nhận ra khối Jordan và tính lũy thừa, hàm mũ của nó;
 - tìm dạng Jordan của ma trận $2 \times 2$ có trị riêng kép.
 
 </div>
 
-Đây là bài **tùy chọn**: các chương sau không dùng trực tiếp, nhưng bài giải thích điều gì xảy ra khi ma trận *không* chéo hoá được (Bài 09-04).
+Đây là bài **tùy chọn**: các chương sau không dùng trực tiếp, nhưng bài giải thích điều gì xảy ra khi ma trận *không* chéo hóa được (Bài 09-04).
 
 ## 1. Bài toán mở đầu
 
@@ -30,15 +30,15 @@ $$
 A^2 = \begin{bmatrix} 18 & 7 \\ 14 & 11 \end{bmatrix}, \qquad A^2 - 7A + 10I = \begin{bmatrix} 18 - 28 + 10 & 7 - 7 \\ 14 - 14 & 11 - 21 + 10 \end{bmatrix} = 0.
 $$
 
-**Câu hỏi:** Tại sao một ma trận lại tự triệt tiêu khi thay vào đa thức đặc trưng của chính nó, và khi ma trận *thiếu* vector riêng để chéo hoá, dạng gần chéo nhất mà nó có thể đạt tới là gì?
+**Câu hỏi:** Tại sao một ma trận lại tự triệt tiêu khi thay vào đa thức đặc trưng của chính nó, và khi ma trận *thiếu* vector riêng để chéo hóa, dạng gần chéo nhất mà nó có thể đạt tới là gì?
 
-Kết quả $p(A) = 0$ không phải sự trùng hợp mà là Định lý Cayley–Hamilton, đúng cho mọi ma trận vuông bất kể có chéo hoá được hay không. Và khi $A$ không chéo hoá được, ta luôn đưa được nó về *dạng Jordan* — gồm các khối tam giác gần chéo chứa trị riêng trên đường chéo và số $1$ ngay phía trên.
+Kết quả $p(A) = 0$ không phải sự trùng hợp mà là Định lý Cayley–Hamilton, đúng cho mọi ma trận vuông bất kể có chéo hóa được hay không. Và khi $A$ không chéo hóa được, ta luôn đưa được nó về *dạng Jordan* — gồm các khối tam giác gần chéo chứa trị riêng trên đường chéo và số $1$ ngay phía trên.
 
 ## 2. Trực giác và Khám phá
 
 ### Vì sao $p(A) = 0$ và khối Jordan xuất hiện thế nào?
 
-Khi $A$ chéo hoá được ($A = PDP^{-1}$), mọi đa thức theo $A$ đều biến thành đa thức theo từng trị riêng $\lambda_i$ trên đường chéo. Vì mỗi $\lambda_i$ là nghiệm của $p(\lambda)$, mọi phần tử trên đường chéo của $p(D)$ đều bằng $0$, kéo theo $p(A) = Pp(D)P^{-1} = 0$.
+Khi $A$ chéo hóa được ($A = PDP^{-1}$), mọi đa thức theo $A$ đều biến thành đa thức theo từng trị riêng $\lambda_i$ trên đường chéo. Vì mỗi $\lambda_i$ là nghiệm của $p(\lambda)$, mọi phần tử trên đường chéo của $p(D)$ đều bằng $0$, kéo theo $p(A) = Pp(D)P^{-1} = 0$.
 
 Nhưng ngay cả khi thiếu vector riêng — như ma trận trượt $J = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$ chỉ có một hướng riêng $(1, 0)$ — ta vẫn có thể tách $J = 2I + N$ thành tổng của phép co giãn thuần tuý $2I$ và phần trượt luỹ linh $N = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$ ($N^2 = 0$). Vì $2I$ giao hoán với $N$, khai triển nhị thức $(2I + N)^k$ tự động cắt cụt chỉ còn hai số hạng:
 
@@ -46,7 +46,7 @@ $$
 J^k = 2^kI + k2^{k-1}N = \begin{bmatrix} 2^k & k2^{k-1} \\ 0 & 2^k \end{bmatrix}, \qquad e^{tJ} = e^{2t}(I + tN) = e^{2t}\begin{bmatrix} 1 & t \\ 0 & 1 \end{bmatrix}.
 $$
 
-Các thừa số $k$ và $t$ chính là dấu hiệu đặc trưng của ma trận không chéo hoá được, đúng như số hạng $te^{-t}$ trong Bài tập 5 của Bài 09-07.
+Các thừa số $k$ và $t$ chính là dấu hiệu đặc trưng của ma trận không chéo hóa được, đúng như số hạng $te^{-t}$ trong Bài tập 5 của Bài 09-07.
 
 ### Video ngắn: Định lý Cayley–Hamilton và khối Jordan
 
@@ -61,7 +61,7 @@ Các thừa số $k$ và $t$ chính là dấu hiệu đặc trưng của ma tr�
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh (trường hợp chéo hoá được).** Với $A = PDP^{-1}$, ta có $A^k = PD^kP^{-1}$ nên $p(A) = Pp(D)P^{-1}$, với $p(D) = \operatorname{diag}(p(\lambda_1), \dots, p(\lambda_n)) = 0$ vì mỗi $\lambda_i$ là nghiệm của $p$. Trường hợp tổng quát được chứng minh qua dạng Jordan (bên dưới) hoặc qua ma trận phụ hợp; ta không trình bày ở đây.
+**Chứng minh (trường hợp chéo hóa được).** Với $A = PDP^{-1}$, ta có $A^k = PD^kP^{-1}$ nên $p(A) = Pp(D)P^{-1}$, với $p(D) = \operatorname{diag}(p(\lambda_1), \dots, p(\lambda_n)) = 0$ vì mỗi $\lambda_i$ là nghiệm của $p$. Trường hợp tổng quát được chứng minh qua dạng Jordan (bên dưới) hoặc qua ma trận phụ hợp; ta không trình bày ở đây.
 </div>
 
 <div class="textbook-theorem" markdown="1">
@@ -69,14 +69,14 @@ Các thừa số $k$ và $t$ chính là dấu hiệu đặc trưng của ma tr�
 </div>
 
 - *Nghịch đảo.* Nếu $\det A \neq 0$, nhân hai vế với $A^{-1}$: $A^{-1} = \dfrac{(\operatorname{tr} A)I - A}{\det A}$.
-- *Luỹ thừa.* Mọi $A^k$ đều viết được dưới dạng $\alpha_kA + \beta_kI$, vì có thể liên tục thay $A^2$ bằng $(\operatorname{tr} A)A - (\det A)I$.
+- *Lũy thừa.* Mọi $A^k$ đều viết được dưới dạng $\alpha_kA + \beta_kI$, vì có thể liên tục thay $A^2$ bằng $(\operatorname{tr} A)A - (\det A)I$.
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 1 (Khối Jordan).** Một *khối Jordan* cỡ $m \times m$ ứng với trị riêng $\lambda$ có dạng $J_m(\lambda) = \lambda I_m + N$, tức gồm $\lambda$ trên đường chéo chính, số $1$ trên đường chéo phụ ngay phía trên, và $0$ ở mọi vị trí khác.
 </div>
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 2 (Dạng Jordan, phát biểu không chứng minh).** Mọi ma trận vuông phức $A$ đồng dạng với một ma trận khối chéo $J = \operatorname{diag}(J_1, \dots, J_s)$, mỗi $J_i$ là một khối Jordan (trị riêng $\lambda_i$ trên đường chéo, số $1$ ngay trên). Dạng này duy nhất nếu không kể thứ tự các khối. $A$ chéo hoá được khi và chỉ khi mọi khối có cỡ $1 \times 1$.
+**Định lý 2 (Dạng Jordan, phát biểu không chứng minh).** Mọi ma trận vuông phức $A$ đồng dạng với một ma trận khối chéo $J = \operatorname{diag}(J_1, \dots, J_s)$, mỗi $J_i$ là một khối Jordan (trị riêng $\lambda_i$ trên đường chéo, số $1$ ngay trên). Dạng này duy nhất nếu không kể thứ tự các khối. $A$ chéo hóa được khi và chỉ khi mọi khối có cỡ $1 \times 1$.
 </div>
 
 <div class="content-box insight-box textbook-block" markdown="1">
@@ -86,20 +86,20 @@ Các thừa số $k$ và $t$ chính là dấu hiệu đặc trưng của ma tr�
 ## 4. Ví dụ minh họa và Tính toán
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 1 (Tính nghịch đảo và luỹ thừa bằng Cayley–Hamilton).** Với ma trận mở đầu $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$, ta có $\operatorname{tr} A = 7$, $\det A = 10$, nên $A^2 - 7A + 10I = 0$.
+**Ví dụ 1 (Tính nghịch đảo và lũy thừa bằng Cayley–Hamilton).** Với ma trận mở đầu $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$, ta có $\operatorname{tr} A = 7$, $\det A = 10$, nên $A^2 - 7A + 10I = 0$.
 - *Tính $A^{-1}$:* $A^{-1} = \tfrac{1}{10}(7I - A) = \tfrac{1}{10}\begin{bmatrix} 3 & -1 \\ -2 & 4 \end{bmatrix}$.
 - *Tính $A^3$:* $A^3 = A(7A - 10I) = 7A^2 - 10A = 7(7A - 10I) - 10A = 39A - 70I$.
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2 (Tìm dạng Jordan và ma trận chuyển cơ sở $P$).** $A = \begin{bmatrix} 3 & 1 \\ -1 & 1 \end{bmatrix}$ có $\operatorname{tr} A = 4$, $\det A = 4$, nên $p(\lambda) = (\lambda - 2)^2$. Ma trận $A - 2I = \begin{bmatrix} 1 & 1 \\ -1 & -1 \end{bmatrix}$ có hạng $1$, nên chỉ có một hướng riêng $v_1 = (1, -1)$: $A$ không chéo hoá được, và dạng Jordan là $\begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$.
+**Ví dụ 2 (Tìm dạng Jordan và ma trận chuyển cơ sở $P$).** $A = \begin{bmatrix} 3 & 1 \\ -1 & 1 \end{bmatrix}$ có $\operatorname{tr} A = 4$, $\det A = 4$, nên $p(\lambda) = (\lambda - 2)^2$. Ma trận $A - 2I = \begin{bmatrix} 1 & 1 \\ -1 & -1 \end{bmatrix}$ có hạng $1$, nên chỉ có một hướng riêng $v_1 = (1, -1)$: $A$ không chéo hóa được, và dạng Jordan là $\begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$.
 
 Để tìm $P$, giải $(A - 2I)v_2 = v_1$: $v_2 = (1, 0)$. Với $P = [v_1\ v_2] = \begin{bmatrix} 1 & 1 \\ -1 & 0 \end{bmatrix}$ ta có $AP = PJ$, kiểm tra: $Av_1 = 2v_1$, $Av_2 = (3, -1) = v_1 + 2v_2$.
 </div>
 
 ## 5. Ứng dụng
 
-**Tính nhanh luỹ thừa trong thuật toán.** Cayley–Hamilton biến một luỹ thừa cao thành đa thức bậc thấp: với $A$ cỡ $n \times n$, $A^k$ là tổ hợp của $I, A, \dots, A^{n-1}$. Các thuật toán tính số hạng thứ $k$ của dãy truy hồi tuyến tính (như Fibonacci, Bài 09-06) dùng ý này: rút gọn $\lambda^k$ theo modulo đa thức đặc trưng, chỉ cần khoảng $\log k$ phép nhân đa thức bậc nhỏ thay vì nhân ma trận.
+**Tính nhanh lũy thừa trong thuật toán.** Cayley–Hamilton biến một lũy thừa cao thành đa thức bậc thấp: với $A$ cỡ $n \times n$, $A^k$ là tổ hợp của $I, A, \dots, A^{n-1}$. Các thuật toán tính số hạng thứ $k$ của dãy truy hồi tuyến tính (như Fibonacci, Bài 09-06) dùng ý này: rút gọn $\lambda^k$ theo modulo đa thức đặc trưng, chỉ cần khoảng $\log k$ phép nhân đa thức bậc nhỏ thay vì nhân ma trận.
 
 ## 6. Bài tập và mở rộng
 
@@ -119,13 +119,13 @@ Các thừa số $k$ và $t$ chính là dấu hiệu đặc trưng của ma tr�
 
 ### Bậc 2: Hiểu khái niệm
 
-3. Nếu $A$ là ma trận $3 \times 3$ có ba khối Jordan đều là $1 \times 1$, điều đó có ý nghĩa gì đối với tính chéo hoá được của $A$? Nếu $A$ có một khối $2 \times 2$ và một khối $1 \times 1$, bội hình học của trị riêng tương ứng với khối $2 \times 2$ là bao nhiêu?
+3. Nếu $A$ là ma trận $3 \times 3$ có ba khối Jordan đều là $1 \times 1$, điều đó có ý nghĩa gì đối với tính chéo hóa được của $A$? Nếu $A$ có một khối $2 \times 2$ và một khối $1 \times 1$, bội hình học của trị riêng tương ứng với khối $2 \times 2$ là bao nhiêu?
 4. Tại sao Định lý Cayley–Hamilton không cho phép ta rút gọn $A^k$ xuống tổ hợp của chỉ $I$ và $A$ khi $A$ có cỡ $4 \times 4$ (trường hợp tổng quát)?
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 2)</summary>
 
-3. Khi mọi khối Jordan đều có cỡ $1 \times 1$, dạng Jordan chính là một ma trận chéo, nên $A$ chéo hoá được. Nếu có một khối $2 \times 2$ (và một khối $1 \times 1$ ứng với trị riêng khác), khối $2 \times 2$ đóng góp đúng $1$ vector riêng độc lập, nên bội hình học bằng $1$ (trong khi bội đại số bằng $2$).
+3. Khi mọi khối Jordan đều có cỡ $1 \times 1$, dạng Jordan chính là một ma trận chéo, nên $A$ chéo hóa được. Nếu có một khối $2 \times 2$ (và một khối $1 \times 1$ ứng với trị riêng khác), khối $2 \times 2$ đóng góp đúng $1$ vector riêng độc lập, nên bội hình học bằng $1$ (trong khi bội đại số bằng $2$).
 4. Vì với ma trận $4 \times 4$, đa thức đặc trưng $p(\lambda)$ có bậc $4$, nên Cayley–Hamilton chỉ cho phép biểu diễn $A^4$ qua $I, A, A^2, A^3$. Do đó mọi $A^k$ nói chung rút gọn được về tổ hợp tuyến tính của $I, A, A^2, A^3$ (bậc tối đa $n - 1 = 3$), chứ không thể xuống bậc $1$ trừ khi đa thức tối tiểu có bậc nhỏ hơn.
 
 </details>
@@ -153,7 +153,7 @@ Các thừa số $k$ và $t$ chính là dấu hiệu đặc trưng của ma tr�
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 4)</summary>
 
-Lập luận sai ở bước thay ma trận $A$ vào bên trong $\det(\lambda I - A)$! Đa thức $p(\lambda)$ là một hàm vô hướng; khi viết $p(A)$, ta phải khai triển $p(\lambda)$ thành các luỹ thừa của $\lambda$ trước rồi mới thay $\lambda \mapsto A$ (cho kết quả là **ma trận không** $0_{n\times n}$), chứ không phải thay $\lambda = A$ vào định thức (biểu thức $\det(AI - A)$ vô nghĩa về kiểu đối tượng hoặc chỉ cho **số** $0$, không chứng minh $A^2 - 5A - 2I = 0$).
+Lập luận sai ở bước thay ma trận $A$ vào bên trong $\det(\lambda I - A)$! Đa thức $p(\lambda)$ là một hàm vô hướng; khi viết $p(A)$, ta phải khai triển $p(\lambda)$ thành các lũy thừa của $\lambda$ trước rồi mới thay $\lambda \mapsto A$ (cho kết quả là **ma trận không** $0_{n\times n}$), chứ không phải thay $\lambda = A$ vào định thức (biểu thức $\det(AI - A)$ vô nghĩa về kiểu đối tượng hoặc chỉ cho **số** $0$, không chứng minh $A^2 - 5A - 2I = 0$).
 
 </details>
 
@@ -233,5 +233,5 @@ $N^2$ chỉ có số $1$ ở vị trí $(1, 3)$; $N^3 = 0$. Vậy $e^{tN} = I + 
 <div class="content-box summary-box textbook-block" markdown="1">
 - Cayley–Hamilton: $p(A) = 0$; với $2 \times 2$, $A^2 - (\operatorname{tr} A)A + (\det A)I = 0$ và $A^{-1} = \frac{(\operatorname{tr} A)I - A}{\det A}$.
 - Khối Jordan $J = \lambda I + N$, $N$ luỹ linh: $J^k$ và $e^{tJ}$ chứa các hệ số $k$, $t$.
-- Mọi ma trận phức đồng dạng với dạng Jordan; chéo hoá được $\iff$ mọi khối cỡ $1$.
+- Mọi ma trận phức đồng dạng với dạng Jordan; chéo hóa được $\iff$ mọi khối cỡ $1$.
 </div>

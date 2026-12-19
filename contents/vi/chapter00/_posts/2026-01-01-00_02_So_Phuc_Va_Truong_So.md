@@ -15,7 +15,7 @@ excerpt: "Số phức ở dạng đại số và dạng lượng giác; trườn
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
 - cộng, nhân, chia số phức ở dạng đại số $a + bi$ và tính số phức liên hợp, môđun;
-- chuyển số phức sang dạng lượng giác và dùng công thức de Moivre để tính luỹ thừa và căn;
+- chuyển số phức sang dạng lượng giác và dùng công thức de Moivre để tính lũy thừa và căn;
 - nêu định nghĩa trường và kiểm tra $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$, $\mathbb{F}_2$ là trường.
 
 </div>
@@ -44,7 +44,7 @@ Số phức $a + bi$ ứng với điểm $(a, b)$ trong *mặt phẳng phức* (
 
 ### Tương tác: Số phức trên mặt phẳng phức
 
-{% include interactive-frame.html path="interactives/chapter00/so_phuc.html" title="Minh hoạ: số phức trên mặt phẳng phức" description="Kéo z₁, z₂ để thấy phép cộng, nhân (nhân mô-đun, cộng góc), chia, liên hợp và luỹ thừa." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter00/so_phuc.html" title="Minh hoạ: số phức trên mặt phẳng phức" description="Kéo z₁, z₂ để thấy phép cộng, nhân (nhân mô-đun, cộng góc), chia, liên hợp và lũy thừa." height="640px" %}
 
 ### Video ngắn: Nhân số phức là quay và co giãn mặt phẳng
 
@@ -112,7 +112,7 @@ Khi giải hệ phương trình bằng khử Gauss (Chương 02), ta chỉ dùng
 3. có phần tử $1 \ne 0$ với $a \cdot 1 = a$, và mỗi $a \ne 0$ có nghịch đảo $a^{-1}$ với $a a^{-1} = 1$.
 </div>
 
-Trong khoá này, trừ khi nói khác, các số là số thực. Hầu hết định lý ở Chương 01 đến Chương 06 đúng nguyên văn trên mọi trường; ta sẽ chỉ rõ khi cần đến $\mathbb{C}$ (trị riêng phức, Chương 09) hoặc khi cần đến thứ tự và căn bậc hai của $\mathbb{R}$ (độ dài, góc, Chương 07).
+Trong khóa này, trừ khi nói khác, các số là số thực. Hầu hết định lý ở Chương 01 đến Chương 06 đúng nguyên văn trên mọi trường; ta sẽ chỉ rõ khi cần đến $\mathbb{C}$ (trị riêng phức, Chương 09) hoặc khi cần đến thứ tự và căn bậc hai của $\mathbb{R}$ (độ dài, góc, Chương 07).
 
 ## 4. Ví dụ minh họa và Tính toán
 
@@ -125,7 +125,7 @@ Trong khoá này, trừ khi nói khác, các số là số thực. Hầu hết �
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2 (luỹ thừa).** Tính $(1 + i)^{10}$. Ta có $1 + i = \sqrt{2}\, e^{i\pi/4}$, nên
+**Ví dụ 2 (lũy thừa).** Tính $(1 + i)^{10}$. Ta có $1 + i = \sqrt{2}\, e^{i\pi/4}$, nên
 
 $$
 (1 + i)^{10} = (\sqrt{2})^{10} e^{i \cdot 10\pi/4} = 32\, e^{i 5\pi/2} = 32\, e^{i\pi/2} = 32 i.
@@ -166,7 +166,7 @@ Trên $\mathbb{R}$, cộng ba phương trình được $2(x + y + z) = 3$, và h
 
 Dữ liệu số là dãy bit, tức là vector trên $\mathbb{F}_2$. Mã sửa lỗi Hamming $(7, 4)$ gửi 4 bit dữ liệu kèm 3 bit kiểm tra, sao cho mỗi từ mã $c$ thoả $Hc = 0$ với một ma trận $H$ cỡ $3 \times 7$ trên $\mathbb{F}_2$. Nếu đường truyền làm sai một bit, người nhận tính $Hc'$, và kết quả cho biết ngay vị trí bit bị sai để khôi phục dữ liệu. Toàn bộ phép tính là đại số tuyến tính trên trường hữu hạn $\mathbb{F}_2$.
 
-Trong xử lý tín hiệu và đồ hoạ 2D, số phức (và biểu diễn ma trận $M_z$ tương ứng) là công cụ gọn nhẹ để biểu diễn phép quay, phép co giãn và dao động điều hoà.
+Trong xử lý tín hiệu và đồ hoạ 2D, số phức (và biểu diễn ma trận $M_z$ tương ứng) là công cụ gọn nhẹ để biểu diễn phép quay, phép co giãn và dao động điều hòa.
 
 ## 6. Bài tập và mở rộng
 

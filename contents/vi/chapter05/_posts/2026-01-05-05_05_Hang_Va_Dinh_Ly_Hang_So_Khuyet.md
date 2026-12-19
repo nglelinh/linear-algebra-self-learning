@@ -56,7 +56,7 @@ Vì hai tập cột này phân hoạch toàn bộ $n$ cột của $A$, tổng s�
 **Định nghĩa 1 (Hạng và số khuyết).** *Hạng* của $A$ là $\operatorname{rank} A = \dim \operatorname{Col} A$. *Số khuyết* của $A$ là $\dim \operatorname{Nul} A$.
 </div>
 
-Theo Bài 5.4, hạng cũng bằng số cột chốt và bằng $\dim \operatorname{Row} A$, khớp với định nghĩa hạng ở Bài 2.4.
+Theo Bài 05-04, hạng cũng bằng số cột chốt và bằng $\dim \operatorname{Row} A$, khớp với định nghĩa hạng ở Bài 02-04.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 1 (Định lý hạng – số khuyết).** Với mọi ma trận $A$ cỡ $m \times n$,
@@ -67,7 +67,7 @@ $$
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Khử $A$ về dạng bậc thang. Mỗi trong $n$ cột của $A$ hoặc là cột chốt, hoặc ứng với một biến tự do. Số cột chốt là $\operatorname{rank} A$; số biến tự do là số nghiệm đặc biệt, bằng $\dim \operatorname{Nul} A$ theo Định lý 1 của Bài 5.4. Cộng hai số này lại đúng bằng $n$.
+**Chứng minh.** Khử $A$ về dạng bậc thang. Mỗi trong $n$ cột của $A$ hoặc là cột chốt, hoặc ứng với một biến tự do. Số cột chốt là $\operatorname{rank} A$; số biến tự do là số nghiệm đặc biệt, bằng $\dim \operatorname{Nul} A$ theo Định lý 1 của Bài 05-04. Cộng hai số này lại đúng bằng $n$.
 </div>
 
 <div class="textbook-theorem" markdown="1">
@@ -81,7 +81,7 @@ $$
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Hai đẳng thức đầu đã chứng minh ở Bài 5.4. Áp dụng Định lý 1 cho ma trận $A^T$ cỡ $n \times m$: $\operatorname{rank} A^T + \dim \operatorname{Nul} A^T = m$, và $\operatorname{rank} A^T = \dim \operatorname{Col} A^T = \dim \operatorname{Row} A = r$.
+**Chứng minh.** Hai đẳng thức đầu đã chứng minh ở Bài 05-04. Áp dụng Định lý 1 cho ma trận $A^T$ cỡ $n \times m$: $\operatorname{rank} A^T + \dim \operatorname{Nul} A^T = m$, và $\operatorname{rank} A^T = \dim \operatorname{Col} A^T = \dim \operatorname{Row} A = r$.
 </div>
 
 ## 4. Ví dụ minh họa và Tính toán
@@ -95,14 +95,14 @@ $$
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 3 (Ma trận vuông).** Với $A$ vuông cấp $n$: $Ax = b$ có nghiệm với mọi $b$ $\iff \operatorname{rank} A = n \iff \dim \operatorname{Nul} A = 0 \iff$ nghiệm duy nhất. Hai tính chất "toàn ánh" và "đơn ánh" (Chương 6) trùng nhau đối với ma trận vuông — đó chính là Định lý 3 Bài 3.3 nhìn theo cách nhìn số chiều.
+**Ví dụ 3 (Ma trận vuông).** Với $A$ vuông cấp $n$: $Ax = b$ có nghiệm với mọi $b$ $\iff \operatorname{rank} A = n \iff \dim \operatorname{Nul} A = 0 \iff$ nghiệm duy nhất. Hai tính chất "toàn ánh" và "đơn ánh" (Chương 6) trùng nhau đối với ma trận vuông — đó chính là Định lý 3 Bài 03-03 nhìn theo cách nhìn số chiều.
 </div>
 
 ## 5. Ứng dụng
 
 Xét một mạng điện (hoặc mạng ống dẫn) liên thông gồm $n$ nút và $m$ dây nối. Ma trận liên thuộc $A$ cỡ $m \times n$ (mỗi hàng có $-1$ ở nút đầu và $+1$ ở nút cuối) thoả $Av = 0$ khi và chỉ khi điện thế bằng nhau tại hai đầu mọi dây, tức $v$ là hằng số trên toàn mạng liên thông. Do đó $\dim \operatorname{Nul} A = 1$, suy ra $\operatorname{rank} A = n - 1$.
 
-Từ Hệ quả 1, số vòng độc lập trong mạng (Bài 5.4) chính là
+Từ Hệ quả 1, số vòng độc lập trong mạng (Bài 05-04) chính là
 
 $$
 \dim \operatorname{Nul} A^T = m - (n - 1) = m - n + 1 .
@@ -148,7 +148,7 @@ Có. Vì $Ax = b_0$ có nghiệm duy nhất, hệ thuần nhất $Ax = 0$ chỉ 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Theo Hệ quả 1, $\dim \operatorname{Nul} A^T = m - \operatorname{rank} A = m - m = 0$, nên $A^T y = 0$ chỉ có nghiệm duy nhất $y = 0$. Hơn nữa, $\operatorname{Col} A \subseteq \mathbb{R}^m$ có số chiều $\operatorname{rank} A = m = \dim \mathbb{R}^m$, nên theo Định lý 3(4) Bài 5.3 ta có $\operatorname{Col} A = \mathbb{R}^m$, tức $Ax = b$ có nghiệm với mọi $b \in \mathbb{R}^m$.
+Theo Hệ quả 1, $\dim \operatorname{Nul} A^T = m - \operatorname{rank} A = m - m = 0$, nên $A^T y = 0$ chỉ có nghiệm duy nhất $y = 0$. Hơn nữa, $\operatorname{Col} A \subseteq \mathbb{R}^m$ có số chiều $\operatorname{rank} A = m = \dim \mathbb{R}^m$, nên theo Định lý 3(4) Bài 05-03 ta có $\operatorname{Col} A = \mathbb{R}^m$, tức $Ax = b$ có nghiệm với mọi $b \in \mathbb{R}^m$.
 
 </details>
 

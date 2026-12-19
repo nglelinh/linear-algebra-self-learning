@@ -42,7 +42,7 @@ Khi chọn $\lambda$:
 - $\lambda \to 0$: $x_\lambda$ tiến về nghiệm bình phương tối thiểu, khớp dữ liệu tốt nhất nhưng nhạy với nhiễu;
 - $\lambda \to \infty$: $x_\lambda \to 0$, rất ổn định nhưng bỏ qua dữ liệu.
 
-Đây chính là sự đánh đổi *sai lệch – phương sai* (bias–variance trade-off). Trong thực hành, $\lambda$ được chọn bằng *kiểm định chéo* (cross-validation), và các cột của $A$ nên được chuẩn hoá trước để mức phạt $\lambda \lVert x \rVert^2$ công bằng giữa các biến có đơn vị khác nhau.
+Đây chính là sự đánh đổi *sai lệch – phương sai* (bias–variance trade-off). Trong thực hành, $\lambda$ được chọn bằng *kiểm định chéo* (cross-validation), và các cột của $A$ nên được chuẩn hóa trước để mức phạt $\lambda \lVert x \rVert^2$ công bằng giữa các biến có đơn vị khác nhau.
 
 {% include interactive-frame.html path="interactives/chapter08/binh_phuong_toi_thieu.html?mode=ridge" title="Minh hoạ: số điều kiện và hồi quy ridge" description="Tăng λ: đường cong mượt hơn, hệ số nhỏ lại và AᵀA + λI dễ giải hơn." height="680px" %}
 
@@ -55,7 +55,7 @@ Khi chọn $\lambda$:
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Hồi quy ridge).** Với tham số chính quy hoá $\lambda > 0$, *nghiệm ridge* của $Ax \approx b$ là vector $x_\lambda \in \mathbb{R}^n$ cực tiểu hoá
+**Định nghĩa 1 (Hồi quy ridge).** Với tham số chính quy hóa $\lambda > 0$, *nghiệm ridge* của $Ax \approx b$ là vector $x_\lambda \in \mathbb{R}^n$ cực tiểu hóa
 
 $$
 \lVert Ax - b \rVert^2 + \lambda \lVert x \rVert^2.
@@ -97,7 +97,7 @@ Tổng quát hơn (sẽ chứng minh qua SVD ở Chương 11), ridge nhân thàn
 ## 4. Ví dụ minh họa và Tính toán
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 1 (Ổn định hoá bài toán mở đầu).** Xét lại $A = \begin{bmatrix} 1 & 1 \\ 1 & 1{,}001 \\ 1 & 0{,}999 \end{bmatrix}$ với $\lambda = 0{,}01$:
+**Ví dụ 1 (Ổn định hóa bài toán mở đầu).** Xét lại $A = \begin{bmatrix} 1 & 1 \\ 1 & 1{,}001 \\ 1 & 0{,}999 \end{bmatrix}$ với $\lambda = 0{,}01$:
 - Với dữ liệu $b = (2;\ 2{,}001;\ 1{,}999)^T$, giải $(A^T A + 0{,}01 I) x_\lambda = A^T b$ cho $x_\lambda \approx (0{,}9983;\ 0{,}9983)^T$.
 - Với dữ liệu nhiễu $b' = (2{,}001;\ 2{,}001;\ 1{,}998)^T$, giải $(A^T A + 0{,}01 I) x_\lambda = A^T b'$ cho $x_\lambda \approx (0{,}9983;\ 0{,}9984)^T$.
 
@@ -116,8 +116,8 @@ thu được nghiệm duy nhất $x_\lambda = \left(\tfrac{6}{5}, \tfrac{6}{5}\r
 
 ## 5. Ứng dụng
 
-- **Học máy và mạng nơ-ron sâu:** Trong học máy, hồi quy ridge (còn gọi là *suy giảm trọng số* — weight decay, hay chính quy hoá $L^2$) là phương pháp phổ biến nhất để chống quá khớp khi số đặc trưng lớn hoặc có đa cộng tuyến, kể cả khi huấn luyện các mạng nơ-ron sâu.
-- **Khôi phục ảnh và bài toán ngược (Tikhonov):** Khôi phục một bức ảnh bị nhoè tương đương với giải $Ax = b$ trong đó $A$ là toán tử làm nhoè, một ma trận có rất nhiều giá trị kỳ dị gần $0$. Nghiệm bình phương tối thiểu thuần tuý khuếch đại nhiễu cảm biến thành các vệt sọc gắt trên ảnh, trong khi chính quy hoá Tikhonov (tên gọi khác của ridge) cho ra bức ảnh sắc nét và sạch nhiễu.
+- **Học máy và mạng nơ-ron sâu:** Trong học máy, hồi quy ridge (còn gọi là *suy giảm trọng số* — weight decay, hay chính quy hóa $L^2$) là phương pháp phổ biến nhất để chống quá khớp khi số đặc trưng lớn hoặc có đa cộng tuyến, kể cả khi huấn luyện các mạng nơ-ron sâu.
+- **Khôi phục ảnh và bài toán ngược (Tikhonov):** Khôi phục một bức ảnh bị nhoè tương đương với giải $Ax = b$ trong đó $A$ là toán tử làm nhoè, một ma trận có rất nhiều giá trị kỳ dị gần $0$. Nghiệm bình phương tối thiểu thuần tuý khuếch đại nhiễu cảm biến thành các vệt sọc gắt trên ảnh, trong khi chính quy hóa Tikhonov (tên gọi khác của ridge) cho ra bức ảnh sắc nét và sạch nhiễu.
 
 ## 6. Bài tập và mở rộng
 
@@ -153,13 +153,13 @@ Ta có $A^T A + \lambda I = \begin{bmatrix} 2 + \lambda & 2 \\ 2 & 2 + \lambda \
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Vì $x_\lambda$ cực tiểu hoá $J(x) = \lVert Ax - b \rVert^2 + \lambda \lVert x \rVert^2$, ta có $J(x_\lambda) \le J(\hat{x})$, tức là
+Vì $x_\lambda$ cực tiểu hóa $J(x) = \lVert Ax - b \rVert^2 + \lambda \lVert x \rVert^2$, ta có $J(x_\lambda) \le J(\hat{x})$, tức là
 
 $$
 \lVert A x_\lambda - b \rVert^2 + \lambda \lVert x_\lambda \rVert^2 \le \lVert A\hat{x} - b \rVert^2 + \lambda \lVert \hat{x} \rVert^2.
 $$
 
-Vì $\hat{x}$ cực tiểu hoá $\lVert Ax - b \rVert^2$, ta có $\lVert A x_\lambda - b \rVert^2 \ge \lVert A\hat{x} - b \rVert^2$. Trừ hai bất đẳng thức (và chia cho $\lambda > 0$) thu được $\lVert x_\lambda \rVert^2 \le \lVert \hat{x} \rVert^2$, tức $\lVert x_\lambda \rVert \le \lVert \hat{x} \rVert$.
+Vì $\hat{x}$ cực tiểu hóa $\lVert Ax - b \rVert^2$, ta có $\lVert A x_\lambda - b \rVert^2 \ge \lVert A\hat{x} - b \rVert^2$. Trừ hai bất đẳng thức (và chia cho $\lambda > 0$) thu được $\lVert x_\lambda \rVert^2 \le \lVert \hat{x} \rVert^2$, tức $\lVert x_\lambda \rVert \le \lVert \hat{x} \rVert$.
 
 </details>
 
@@ -249,5 +249,5 @@ Với $\lambda$ rất nhỏ, nghiệm của $b'$ ở gần $(0{,}5;\ 1{,}5)$. Ha
 - Cột gần phụ thuộc làm $A^TA$ gần suy biến; nghiệm bình phương tối thiểu khi đó nhạy với nhiễu theo hướng $z$ có $\lVert Az \rVert$ nhỏ.
 - Ridge: $\min \lVert Ax - b \rVert^2 + \lambda\lVert x \rVert^2$, nghiệm $x_\lambda = (A^TA + \lambda I)^{-1}A^Tb$, luôn duy nhất.
 - Ridge là bình phương tối thiểu cho hệ mở rộng $\begin{bmatrix} A \\ \sqrt{\lambda} I \end{bmatrix}$; nó co mạnh các hướng không đáng tin, giữ các hướng được dữ liệu xác định rõ.
-- Chọn $\lambda$ bằng kiểm định chéo; chuẩn hoá các cột trước khi dùng ridge.
+- Chọn $\lambda$ bằng kiểm định chéo; chuẩn hóa các cột trước khi dùng ridge.
 </div>

@@ -69,7 +69,7 @@ Khai triển, các số hạng $a^2b^2$ và $c^2d^2$ triệt tiêu, còn lại $
 
 ### Dấu của định thức và tính khả nghịch
 
-Đổi chỗ hai cột của $A$ làm đổi dấu định thức: $\begin{vmatrix} 1 & 3 \\ 2 & 1 \end{vmatrix} = -5$, phản ánh việc đảo ngược thứ tự hai cạnh sẽ lật định hướng của hình bình hành. Khi $\det A = 0$, hai cột cùng phương và $A$ ép cả mặt phẳng xuống một đường thẳng (hoặc điểm gốc). Đúng như Bài 3.3: $A$ khả nghịch khi và chỉ khi $\det A \ne 0$.
+Đổi chỗ hai cột của $A$ làm đổi dấu định thức: $\begin{vmatrix} 1 & 3 \\ 2 & 1 \end{vmatrix} = -5$, phản ánh việc đảo ngược thứ tự hai cạnh sẽ lật định hướng của hình bình hành. Khi $\det A = 0$, hai cột cùng phương và $A$ ép cả mặt phẳng xuống một đường thẳng (hoặc điểm gốc). Đúng như Bài 03-03: $A$ khả nghịch khi và chỉ khi $\det A \ne 0$.
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 2 (Định thức cấp 3).** Với $A = [a_{ij}]$ cấp 3,
@@ -79,7 +79,7 @@ $$
 $$
 </div>
 
-Khai triển ra được sáu số hạng: ba tích theo các "đường chéo xuống" mang dấu cộng, ba tích theo "đường chéo lên" mang dấu trừ (quy tắc Sarrus). Quy tắc Sarrus chỉ đúng cho cấp 3; Bài 4.3 cho cách tổng quát.
+Khai triển ra được sáu số hạng: ba tích theo các "đường chéo xuống" mang dấu cộng, ba tích theo "đường chéo lên" mang dấu trừ (quy tắc Sarrus). Quy tắc Sarrus chỉ đúng cho cấp 3; Bài 04-03 cho cách tổng quát.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 2 (Thể tích và tích hỗn tạp).** Gọi $u, v, w$ là ba cột của $A$. Khi đó
@@ -92,7 +92,7 @@ và $\lvert \det A \rvert$ là thể tích khối hộp (hình hộp xiên) dự
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Viết $v \times w$ theo Định nghĩa 4 của Bài 1.3 rồi nhân vô hướng với $u = (a_{11}, a_{21}, a_{31})$; so sánh với khai triển của $\det A$ (đã sắp lại theo cột đầu) thấy hai biểu thức trùng nhau. Về thể tích: đáy là hình bình hành dựng trên $v, w$, có diện tích $\lVert v \times w \rVert$ (công nhận, sẽ thấy lại ở Bài 4.5). Vector $v \times w$ vuông góc với đáy, nên chiều cao là độ dài hình chiếu của $u$ lên hướng đó, bằng $\lvert u \cdot (v \times w) \rvert / \lVert v \times w \rVert$. Nhân đáy với chiều cao được $\lvert u \cdot (v \times w) \rvert$.
+**Chứng minh.** Viết $v \times w$ theo Định nghĩa 4 của Bài 01-03 rồi nhân vô hướng với $u = (a_{11}, a_{21}, a_{31})$; so sánh với khai triển của $\det A$ (đã sắp lại theo cột đầu) thấy hai biểu thức trùng nhau. Về thể tích: đáy là hình bình hành dựng trên $v, w$, có diện tích $\lVert v \times w \rVert$ (công nhận, sẽ thấy lại ở Bài 04-05). Vector $v \times w$ vuông góc với đáy, nên chiều cao là độ dài hình chiếu của $u$ lên hướng đó, bằng $\lvert u \cdot (v \times w) \rvert / \lVert v \times w \rVert$. Nhân đáy với chiều cao được $\lvert u \cdot (v \times w) \rvert$.
 </div>
 
 ## 4. Ví dụ minh họa và Tính toán
@@ -108,7 +108,7 @@ Phép biến đổi $x \mapsto Bx$ biến khối lập phương đơn vị thàn
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2 (ba vector đồng phẳng).** Ba vector $(1, 2, 3)$, $(4, 5, 6)$, $(7, 8, 9)$ ở Bài 1.5 cho
+**Ví dụ 2 (ba vector đồng phẳng).** Ba vector $(1, 2, 3)$, $(4, 5, 6)$, $(7, 8, 9)$ ở Bài 01-05 cho
 
 $$
 \begin{vmatrix} 1 & 4 & 7 \\ 2 & 5 & 8 \\ 3 & 6 & 9 \end{vmatrix} = 1(45 - 48) - 4(18 - 24) + 7(12 - 15) = -3 + 24 - 21 = 0 .
@@ -129,7 +129,7 @@ $$
 
 ## 5. Ứng dụng
 
-- **Diện tích đa giác (công thức dây giày / shoelace):** Cắt một đa giác thành các tam giác chung đỉnh $P$ và cộng diện tích có dấu, ta được công thức dây giày tính diện tích của đa giác bất kỳ từ toạ độ các đỉnh. Phần mềm bản đồ và GIS dùng công thức này để tính diện tích thửa đất.
+- **Diện tích đa giác (công thức dây giày / shoelace):** Cắt một đa giác thành các tam giác chung đỉnh $P$ và cộng diện tích có dấu, ta được công thức dây giày tính diện tích của đa giác bất kỳ từ tọa độ các đỉnh. Phần mềm bản đồ và GIS dùng công thức này để tính diện tích thửa đất.
 - **Kiểm tra hướng trong hình học tính toán và đồ hoạ 3D:** Dấu của định thức $2 \times 2$ là phép kiểm tra cơ bản xem điểm $R$ nằm bên trái hay bên phải đường đi có hướng $P \to Q$. Các thuật toán tìm bao lồi (convex hull), kiểm tra hai đoạn thẳng cắt nhau, và loại bỏ các mặt quay lưng lại camera trong đồ hoạ 3D (back-face culling) đều dựa trực tiếp trên dấu của định thức.
 
 ## 6. Bài tập và mở rộng
@@ -178,7 +178,7 @@ Thể tích khối hộp bằng $9$.
 
 ### Tầng 3: Vận dụng & Mô hình hóa
 
-**Câu 5.** Một mảnh đất tứ giác có toạ độ các đỉnh theo thứ tự ngược chiều kim đồng hồ là $A(0,0)$, $B(6,1)$, $C(5,5)$, $D(1,4)$ (đơn vị mét). Dùng định thức tính diện tích mảnh đất.
+**Câu 5.** Một mảnh đất tứ giác có tọa độ các đỉnh theo thứ tự ngược chiều kim đồng hồ là $A(0,0)$, $B(6,1)$, $C(5,5)$, $D(1,4)$ (đơn vị mét). Dùng định thức tính diện tích mảnh đất.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -227,12 +227,12 @@ $\frac{1}{2} \lvert 5 \cdot 4 - 1 \cdot 2 \rvert = 9$.
 
 </details>
 
-**Bài tập 3 (vận dụng).** Tìm $t$ để $(1, 1, 0)$, $(1, 0, 1)$, $(0, 1, t)$ đồng phẳng. So với Ví dụ 3 của Bài 1.5.
+**Bài tập 3 (vận dụng).** Tìm $t$ để $(1, 1, 0)$, $(1, 0, 1)$, $(0, 1, t)$ đồng phẳng. So với Ví dụ 3 của Bài 01-05.
 
 <details>
 <summary>Đáp án</summary>
 
-Định thức bằng $-1 - t$, bằng 0 khi $t = -1$, khớp với Bài 1.5.
+Định thức bằng $-1 - t$, bằng 0 khi $t = -1$, khớp với Bài 01-05.
 
 </details>
 

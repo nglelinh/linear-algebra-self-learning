@@ -23,7 +23,7 @@ excerpt: "Tập nghiệm của hệ thuần nhất là span của một số vec
 
 ## 1. Bài toán mở đầu
 
-Ở Bài 2.4, hệ ba phương trình $x + 3y + z = 9$, $x + y - z = 1$, $3x + 11y + 5z = 35$ có nghiệm tổng quát:
+Ở Bài 02-04, hệ ba phương trình $x + 3y + z = 9$, $x + y - z = 1$, $3x + 11y + 5z = 35$ có nghiệm tổng quát:
 
 $$
 (x, y, z) = (-3, 4, 0) + t\,(2, -1, 1), \qquad t \in \mathbb{R}.
@@ -38,7 +38,7 @@ Hãy thử thay phần hướng $v = (2, -1, 1)$ vào vế trái của ba phươ
 Để nhìn thấy bức tranh hình học, hãy tưởng tượng hai đường thẳng hoặc hai mặt phẳng:
 
 1. **Hệ thuần nhất $[A \mid 0]$ luôn đi qua gốc $O$:** Khi vế phải bằng $0$, mọi phương trình đều thoả mãn tại $x = 0$ (*nghiệm tầm thường*). Về hình học, tập nghiệm $\operatorname{Nul} A$ là một điểm tại gốc, một đường thẳng qua gốc, hoặc một mặt phẳng qua gốc. Nếu $u$ và $v$ đều là nghiệm thì $u + v$ và $cu$ cũng là nghiệm.
-2. **Hệ không thuần nhất $[A \mid b]$ chỉ là bản tịnh tiến:** Khi đổi vế phải từ $0$ thành $b$, các mặt phẳng song song dời đi khỏi gốc toạ độ. Nếu hệ có ít nhất một nghiệm $x_p$ (*nghiệm riêng*), thì mọi nghiệm $x$ khác đều cách $x_p$ một hiệu $x_h = x - x_p$ làm triệt tiêu vế trái—tức $x_h \in \operatorname{Nul} A$. Ngược lại, cộng thêm bất kỳ $x_h \in \operatorname{Nul} A$ nào vào $x_p$ đều không làm thay đổi vế trái nên vẫn ra đúng $b$.
+2. **Hệ không thuần nhất $[A \mid b]$ chỉ là bản tịnh tiến:** Khi đổi vế phải từ $0$ thành $b$, các mặt phẳng song song dời đi khỏi gốc tọa độ. Nếu hệ có ít nhất một nghiệm $x_p$ (*nghiệm riêng*), thì mọi nghiệm $x$ khác đều cách $x_p$ một hiệu $x_h = x - x_p$ làm triệt tiêu vế trái—tức $x_h \in \operatorname{Nul} A$. Ngược lại, cộng thêm bất kỳ $x_h \in \operatorname{Nul} A$ nào vào $x_p$ đều không làm thay đổi vế trái nên vẫn ra đúng $b$.
 
 Nói ngắn gọn: đổi vế phải $b$ chỉ làm **dời chỗ** tập nghiệm bằng một phép tịnh tiến theo $x_p$, chứ hoàn toàn không làm đổi hình dạng hay phương của nó.
 
@@ -46,7 +46,7 @@ Nói ngắn gọn: đổi vế phải $b$ chỉ làm **dời chỗ** tập nghi�
 
 {% include reel.html src="la-0205-homogeneous-general.mp4" caption="Video dài 3 phút 02 giây: Hình học phép tịnh tiến không gian hạch Null(A) theo nghiệm riêng xₚ, ví dụ tách x = xₚ + xₕ, liên hệ tới phương trình vi phân tuyến tính và câu hỏi tự kiểm (có nhạc nền nhẹ)." %}
 
-{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=hom" title="Minh hoạ: hệ thuần nhất và nghiệm tổng quát" description="Hệ thuần nhất luôn có nghiệm 0; nghiệm tổng quát = nghiệm riêng + tổ hợp các vectơ của Nul A." height="680px" %}
+{% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=hom" title="Minh hoạ: hệ thuần nhất và nghiệm tổng quát" description="Hệ thuần nhất luôn có nghiệm 0; nghiệm tổng quát = nghiệm riêng + tổ hợp các vector của Nul A." height="680px" %}
 
 ## 3. Định nghĩa và Kết quả chính
 
@@ -62,7 +62,7 @@ L_i(u + v) = L_i(u) + L_i(v) \qquad \text{và} \qquad L_i(cu) = c\,L_i(u).
 $$
 
 <div class="content-box insight-box textbook-block" markdown="1">
-**Ghi chú.** Ở [Bài 3.1]({{ site.baseurl }}/contents/vi/chapter03/03_01_Cac_Phep_Toan_Tren_Ma_Tran/), sau khi có tích ma trận với vector, hệ thuần nhất được viết gọn là $Ax = 0$ và hệ $[A \mid b]$ là $Ax = b$. Ở đây ta chỉ cần các phương trình.
+**Ghi chú.** Ở [Bài 03-01]({{ site.baseurl }}/contents/vi/chapter03/03_01_Cac_Phep_Toan_Tren_Ma_Tran/), sau khi có tích ma trận với vector, hệ thuần nhất được viết gọn là $Ax = 0$ và hệ $[A \mid b]$ là $Ax = b$. Ở đây ta chỉ cần các phương trình.
 </div>
 
 <div class="textbook-theorem" markdown="1">
@@ -84,10 +84,10 @@ Như vậy $\operatorname{Nul} A$ chứa $0$ và đóng với cả hai phép to�
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Hệ thuần nhất luôn có nghiệm (ít nhất có $x = 0$). Theo Hệ quả 1 của Bài 2.4, vì $m < n$ nên $\operatorname{rank} A \le m < n$, suy ra có ít nhất $n - \operatorname{rank} A \ge 1$ biến tự do. Chọn một biến tự do bằng $1$ và tất cả các biến tự do còn lại bằng $0$, ta tính được các biến chốt và thu được một nghiệm khác $0$.
+**Chứng minh.** Hệ thuần nhất luôn có nghiệm (ít nhất có $x = 0$). Theo Hệ quả 1 của Bài 02-04, vì $m < n$ nên $\operatorname{rank} A \le m < n$, suy ra có ít nhất $n - \operatorname{rank} A \ge 1$ biến tự do. Chọn một biến tự do bằng $1$ và tất cả các biến tự do còn lại bằng $0$, ta tính được các biến chốt và thu được một nghiệm khác $0$.
 </div>
 
-Định lý 2 cũng hoàn thiện chứng minh của Định lý 3 ở Bài 1.5: $k > n$ vector trong $\mathbb{R}^n$ luôn phụ thuộc tuyến tính, bởi phương trình vector $c_1 v_1 + \cdots + c_k v_k = 0$ chính là một hệ thuần nhất $n$ phương trình với $k$ ẩn $(c_1, \dots, c_k)$.
+Định lý 2 cũng hoàn thiện chứng minh của Định lý 3 ở Bài 01-05: $k > n$ vector trong $\mathbb{R}^n$ luôn phụ thuộc tuyến tính, bởi phương trình vector $c_1 v_1 + \cdots + c_k v_k = 0$ chính là một hệ thuần nhất $n$ phương trình với $k$ ẩn $(c_1, \dots, c_k)$.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 3 (Cấu trúc tập nghiệm của hệ tổng quát).** Giả sử $x_p$ là một nghiệm bất kỳ của hệ $[A \mid b]$ (gọi là *nghiệm riêng*). Khi đó tập nghiệm của hệ $[A \mid b]$ chính là
@@ -121,7 +121,7 @@ x = s \begin{bmatrix} -2 \\ 1 \\ 0 \\ 0 \end{bmatrix} + t \begin{bmatrix} 1 \\ 0
 \qquad \operatorname{Nul} A = \operatorname{span}\{(-2, 1, 0, 0),\ (1, 0, -2, 1)\}.
 $$
 
-Hai vector sinh này độc lập tuyến tính: nhìn vào vị trí 2 và vị trí 4, chỉ vector đầu có số $1$ ở thành phần 2, và chỉ vector sau có số $1$ ở thành phần 4. Không gian nghiệm là một "mặt phẳng" đi qua gốc toạ độ trong $\mathbb{R}^4$.
+Hai vector sinh này độc lập tuyến tính: nhìn vào vị trí 2 và vị trí 4, chỉ vector đầu có số $1$ ở thành phần 2, và chỉ vector sau có số $1$ ở thành phần 4. Không gian nghiệm là một "mặt phẳng" đi qua gốc tọa độ trong $\mathbb{R}^4$.
 </div>
 
 <div class="textbook-example" markdown="1">
@@ -150,7 +150,7 @@ Cơ chế đằng sau giống hệt Định lý 3: toán tử vi phân $y \mapst
 
 ### Tầng 1: Cơ bản — Nhận biết & Tính toán trực tiếp
 
-**Bài 1.1.** Giải hệ thuần nhất $[A \mid 0]$ và viết $\operatorname{Nul} A$ dưới dạng $\operatorname{span}$ với:
+**Bài 01-01.** Giải hệ thuần nhất $[A \mid 0]$ và viết $\operatorname{Nul} A$ dưới dạng $\operatorname{span}$ với:
 $$
 A = \begin{bmatrix} 1 & -3 & 2 & 0 \\ 0 & 0 & 1 & 4 \end{bmatrix}.
 $$
@@ -164,7 +164,7 @@ Vậy $\operatorname{Nul} A = \operatorname{span}\{(3, 1, 0, 0),\ (8, 0, -4, 1)\
 
 </details>
 
-**Bài 1.2.** Cho biết $x_p = (2, -1, 0)$ là một nghiệm riêng của hệ $[A \mid b]$ và $\operatorname{Nul} A = \operatorname{span}\{(1, 2, -1)\}$. Viết nghiệm tổng quát và tìm hai nghiệm khác của $[A \mid b]$.
+**Bài 01-02.** Cho biết $x_p = (2, -1, 0)$ là một nghiệm riêng của hệ $[A \mid b]$ và $\operatorname{Nul} A = \operatorname{span}\{(1, 2, -1)\}$. Viết nghiệm tổng quát và tìm hai nghiệm khác của $[A \mid b]$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -176,7 +176,7 @@ Với $t = 1$: $(3, 1, -1)$; với $t = -1$: $(1, -3, 1)$.
 
 ### Tầng 2: Thông hiểu — Kết nối khái niệm
 
-**Bài 2.1.** Một hệ thuần nhất $[A \mid 0]$ gồm $4$ phương trình và $6$ ẩn có dạng bậc thang rút gọn với đúng $3$ hàng khác $0$. Hỏi $\operatorname{Nul} A$ được sinh bởi bao nhiêu vector độc lập tuyến tính?
+**Bài 02-01.** Một hệ thuần nhất $[A \mid 0]$ gồm $4$ phương trình và $6$ ẩn có dạng bậc thang rút gọn với đúng $3$ hàng khác $0$. Hỏi $\operatorname{Nul} A$ được sinh bởi bao nhiêu vector độc lập tuyến tính?
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -185,18 +185,18 @@ Số hàng khác $0$ là $\operatorname{rank} A = 3$. Số biến tự do là $n
 
 </details>
 
-**Bài 2.2.** Giả sử tập nghiệm của hệ $[A \mid b]$ là một mặt phẳng đi qua điểm $(1, 0, 2)$ và không đi qua gốc toạ độ $(0, 0, 0)$ trong $\mathbb{R}^3$. Hỏi tập nghiệm $\operatorname{Nul} A$ của hệ thuần nhất tương ứng $[A \mid 0]$ là hình gì?
+**Bài 02-02.** Giả sử tập nghiệm của hệ $[A \mid b]$ là một mặt phẳng đi qua điểm $(1, 0, 2)$ và không đi qua gốc tọa độ $(0, 0, 0)$ trong $\mathbb{R}^3$. Hỏi tập nghiệm $\operatorname{Nul} A$ của hệ thuần nhất tương ứng $[A \mid 0]$ là hình gì?
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-Theo Định lý 3, tập nghiệm của $[A \mid b]$ là bản tịnh tiến của $\operatorname{Nul} A$. Do đó $\operatorname{Nul} A$ là mặt phẳng **đi qua gốc toạ độ** $(0, 0, 0)$ và **song song** với mặt phẳng nghiệm của $[A \mid b]$.
+Theo Định lý 3, tập nghiệm của $[A \mid b]$ là bản tịnh tiến của $\operatorname{Nul} A$. Do đó $\operatorname{Nul} A$ là mặt phẳng **đi qua gốc tọa độ** $(0, 0, 0)$ và **song song** với mặt phẳng nghiệm của $[A \mid b]$.
 
 </details>
 
 ### Tầng 3: Vận dụng — Giải quyết vấn đề
 
-**Bài 3.1.** Giải hệ không thuần nhất sau và viết nghiệm tổng quát dưới dạng $x = x_p + x_h$:
+**Bài 03-01.** Giải hệ không thuần nhất sau và viết nghiệm tổng quát dưới dạng $x = x_p + x_h$:
 $$
 \begin{cases}
 x_1 + 2x_2 - x_3 + 3x_4 = 2, \\
@@ -218,7 +218,7 @@ Nghiệm tổng quát: $x = (3, 0, 1, 0) + s(-2, 1, 0, 0) + t(-4, 0, -1, 1)$.
 
 </details>
 
-**Bài 3.2.** Tìm điều kiện của $b = (b_1, b_2)$ để hệ $x_1 - 3x_2 + 2x_3 = b_1$, $-2x_1 + 6x_2 - 4x_3 = b_2$ có nghiệm, và kiểm tra bằng cách thay vào nghiệm tổng quát rằng hiệu hai nghiệm bất kỳ luôn nằm trong $\operatorname{Nul} A$.
+**Bài 03-02.** Tìm điều kiện của $b = (b_1, b_2)$ để hệ $x_1 - 3x_2 + 2x_3 = b_1$, $-2x_1 + 6x_2 - 4x_3 = b_2$ có nghiệm, và kiểm tra bằng cách thay vào nghiệm tổng quát rằng hiệu hai nghiệm bất kỳ luôn nằm trong $\operatorname{Nul} A$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -229,7 +229,7 @@ Thực hiện $R_2 \to R_2 + 2R_1$ cho phương trình thứ hai là $0 = b_2 + 
 
 ### Tầng 4: Phân tích & Chứng minh
 
-**Bài 4.1.** Chứng minh rằng nếu $u$ và $v$ là hai nghiệm khác nhau của hệ không thuần nhất $[A \mid b]$ (với $b \ne 0$), thì tổ hợp tuyến tính $\alpha u + \beta v$ là một nghiệm của $[A \mid b]$ khi và chỉ khi $\alpha + \beta = 1$ (hoặc chứng minh điều kiện đủ $\alpha + \beta = 1$, và điều kiện cần khi $b \ne 0$).
+**Bài 04-01.** Chứng minh rằng nếu $u$ và $v$ là hai nghiệm khác nhau của hệ không thuần nhất $[A \mid b]$ (với $b \ne 0$), thì tổ hợp tuyến tính $\alpha u + \beta v$ là một nghiệm của $[A \mid b]$ khi và chỉ khi $\alpha + \beta = 1$ (hoặc chứng minh điều kiện đủ $\alpha + \beta = 1$, và điều kiện cần khi $b \ne 0$).
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -243,7 +243,7 @@ $$L_i(\alpha u + \beta v) = \alpha L_i(u) + \beta L_i(v) = \alpha b_i + \beta b_
 
 ### Tầng 5: Mở rộng & Lập trình
 
-**Bài 5.1.** Dùng `sympy.Matrix(A).nullspace()` trong Python để tính cơ sở cho $\operatorname{Nul} A$ với một ma trận $A$ cỡ $3 \times 5$ tự chọn có hạng bằng $2$, rồi tìm một nghiệm riêng $x_p$ cho hệ $[A \mid b]$ tương thích bằng `sympy.linsolve((A, b))`. Kiểm tra bằng code rằng với mọi giá trị ngẫu nhiên $(s, t, r) \in \mathbb{R}^3$, vector $x_p + s v_1 + t v_2 + r v_3$ đều thoả mãn hệ ban đầu với sai số bằng $0$ (dùng `Fraction` hoặc kiểm tra sai số số thực $< 10^{-12}$).
+**Bài 05-01.** Dùng `sympy.Matrix(A).nullspace()` trong Python để tính cơ sở cho $\operatorname{Nul} A$ với một ma trận $A$ cỡ $3 \times 5$ tự chọn có hạng bằng $2$, rồi tìm một nghiệm riêng $x_p$ cho hệ $[A \mid b]$ tương thích bằng `sympy.linsolve((A, b))`. Kiểm tra bằng code rằng với mọi giá trị ngẫu nhiên $(s, t, r) \in \mathbb{R}^3$, vector $x_p + s v_1 + t v_2 + r v_3$ đều thoả mãn hệ ban đầu với sai số bằng $0$ (dùng `Fraction` hoặc kiểm tra sai số số thực $< 10^{-12}$).
 
 **Luyện tập thêm.**
 
@@ -367,5 +367,5 @@ Gọi $x_p$ là một nghiệm của $[A \mid b]$. Mọi nghiệm của $[A \mid
 - $\operatorname{Nul} A$ là tập nghiệm của hệ thuần nhất $[A \mid 0]$; nó luôn chứa $0$, đóng với phép cộng và nhân vô hướng, và là $\operatorname{span}$ của $n - \operatorname{rank} A$ vector đọc ra từ dạng bậc thang rút gọn.
 - Hệ thuần nhất có nhiều ẩn hơn phương trình ($m < n$) luôn có nghiệm khác không.
 - Nghiệm tổng quát của hệ tương thích $[A \mid b]$ là $x_p + x_h$ với $x_h \in \operatorname{Nul} A$: tập nghiệm là $\operatorname{Nul} A$ tịnh tiến đi bởi $x_p$.
-- Ở Bài 3.1, hai hệ này sẽ được viết gọn là $Ax = 0$ và $Ax = b$.
+- Ở Bài 03-01, hai hệ này sẽ được viết gọn là $Ax = 0$ và $Ax = b$.
 </div>

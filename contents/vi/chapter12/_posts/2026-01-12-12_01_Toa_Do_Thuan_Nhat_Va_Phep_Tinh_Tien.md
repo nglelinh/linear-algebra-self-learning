@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Toạ độ thuần nhất và phép tịnh tiến"
+title: "Tọa độ thuần nhất và phép tịnh tiến"
 chapter: '12'
 order: 1
 lang: vi
@@ -15,24 +15,24 @@ excerpt: "Thêm toạ độ thứ ba bằng 1 để phép tịnh tiến trở th
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
 - giải thích vì sao phép tịnh tiến không phải ánh xạ tuyến tính trên $\mathbb{R}^2$;
-- viết phép tịnh tiến, quay, co giãn bằng ma trận $3 \times 3$ trong toạ độ thuần nhất;
+- viết phép tịnh tiến, quay, co giãn bằng ma trận $3 \times 3$ trong tọa độ thuần nhất;
 - hợp các phép biến đổi, chẳng hạn quay quanh một điểm bất kỳ, và phân biệt điểm ($w = 1$) với vector hướng ($w = 0$).
 
 </div>
 
 ## 1. Bài toán mở đầu
 
-Trong một trò chơi 2D, nhân vật cần được **quay** $90^\circ$ quanh tâm của nó rồi **dời** sang phải $3$ đơn vị. Phép quay là phép nhân ma trận $2 \times 2$ (Bài 06-02). Nhưng phép dời $x \mapsto x + t$ thì không: nó đưa $0$ tới $t \neq 0$, trong khi mọi ánh xạ tuyến tính đều giữ nguyên gốc toạ độ. Nếu muốn mọi phép biến đổi đều viết được thành phép nhân ma trận — để ghép nối, lưu trữ và chạy đồng nhất trên GPU — ta cần một biểu diễn mới.
+Trong một trò chơi 2D, nhân vật cần được **quay** $90^\circ$ quanh tâm của nó rồi **dời** sang phải $3$ đơn vị. Phép quay là phép nhân ma trận $2 \times 2$ (Bài 06-02). Nhưng phép dời $x \mapsto x + t$ thì không: nó đưa $0$ tới $t \neq 0$, trong khi mọi ánh xạ tuyến tính đều giữ nguyên gốc tọa độ. Nếu muốn mọi phép biến đổi đều viết được thành phép nhân ma trận — để ghép nối, lưu trữ và chạy đồng nhất trên GPU — ta cần một biểu diễn mới.
 
 **Câu hỏi:** Làm thế nào biến phép tịnh tiến phi tuyến trong $\mathbb{R}^2$ thành một phép nhân ma trận, đồng thời vẫn phân biệt được vị trí của một điểm với hướng của một vector?
 
 ## 2. Trực giác và Khám phá
 
-Ý chính là nhúng mặt phẳng $\mathbb{R}^2$ vào không gian ba chiều $\mathbb{R}^3$ ở độ cao $W = 1$. Khi đó, mỗi điểm $(x, y) \in \mathbb{R}^2$ ứng với điểm $(x, y, 1)$ trên mặt phẳng $W = 1$. Một phép **trượt** (shear) tuyến tính trong $\mathbb{R}^3$ giữ nguyên toạ độ $W = 1$ nhưng cộng thêm $t_x \cdot W$ vào $x$ và $t_y \cdot W$ vào $y$ — trên mặt phẳng $W = 1$, hiệu ứng đúng bằng phép tịnh tiến $(x, y) \mapsto (x + t_x, y + t_y)$!
+Ý chính là nhúng mặt phẳng $\mathbb{R}^2$ vào không gian ba chiều $\mathbb{R}^3$ ở độ cao $W = 1$. Khi đó, mỗi điểm $(x, y) \in \mathbb{R}^2$ ứng với điểm $(x, y, 1)$ trên mặt phẳng $W = 1$. Một phép **trượt** (shear) tuyến tính trong $\mathbb{R}^3$ giữ nguyên tọa độ $W = 1$ nhưng cộng thêm $t_x \cdot W$ vào $x$ và $t_y \cdot W$ vào $y$ — trên mặt phẳng $W = 1$, hiệu ứng đúng bằng phép tịnh tiến $(x, y) \mapsto (x + t_x, y + t_y)$!
 
 Ngược lại, một **vector hướng** (hiệu của hai điểm) nằm song song với mặt phẳng $W = 0$, nên thành phần thứ ba bằng $0$. Vì $0 \cdot t_x = 0$, phép trượt $3 \times 3$ tự động bỏ qua vector hướng: dời một mũi tên không làm thay đổi hướng hay độ dài của nó.
 
-{% include interactive-frame.html path="interactives/chapter12/dong_nhat_2d.html?mode=one" title="Minh hoạ: tịnh tiến bằng ma trận 3 × 3" description="Kéo tịnh tiến, góc quay, tỉ lệ và xem ma trận thuần nhất M." height="640px" %}
+{% include interactive-frame.html path="interactives/chapter12/dong_nhat_2d.html?mode=one" title="Minh hoạ: tịnh tiến bằng ma trận 3 × 3" description="Kéo tịnh tiến, góc quay, tỷ lệ và xem ma trận thuần nhất M." height="640px" %}
 
 ### Video ngắn: Tịnh tiến trở thành tuyến tính khi thêm một chiều
 
@@ -41,7 +41,7 @@ Ngược lại, một **vector hướng** (hiệu của hai điểm) nằm song 
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Toạ độ thuần nhất).** Điểm $(x, y) \in \mathbb{R}^2$ có **toạ độ thuần nhất** chuẩn tắc là $(x, y, 1)$. Tổng quát hơn, bộ ba $(X, Y, W)$ với $W \neq 0$ biểu diễn điểm $(X/W, Y/W)$. Vector hướng (hiệu hai điểm) có toạ độ thuần nhất là $(x, y, 0)$.
+**Định nghĩa 1 (Tọa độ thuần nhất).** Điểm $(x, y) \in \mathbb{R}^2$ có **tọa độ thuần nhất** chuẩn tắc là $(x, y, 1)$. Tổng quát hơn, bộ ba $(X, Y, W)$ với $W \neq 0$ biểu diễn điểm $(X/W, Y/W)$. Vector hướng (hiệu hai điểm) có tọa độ thuần nhất là $(x, y, 0)$.
 </div>
 
 Với biểu diễn này, phép tịnh tiến theo vector $t = (t_x, t_y)$ trở thành phép nhân ma trận:
@@ -57,7 +57,7 @@ $$
 $$
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 2 (Phép biến đổi affine).** Phép biến đổi dạng $x \mapsto Mx + t$ trên $\mathbb{R}^2$ gọi là **phép biến đổi affine**. Trong toạ độ thuần nhất, nó được biểu diễn bởi ma trận $3 \times 3$:
+**Định nghĩa 2 (Phép biến đổi affine).** Phép biến đổi dạng $x \mapsto Mx + t$ trên $\mathbb{R}^2$ gọi là **phép biến đổi affine**. Trong tọa độ thuần nhất, nó được biểu diễn bởi ma trận $3 \times 3$:
 
 $$
 A = \begin{bmatrix} M & t \\ 0^T & 1 \end{bmatrix}.
@@ -105,12 +105,12 @@ $$
 M_{\text{ốc trong thế giới}} = M_{\text{thế giới}}\,M_{\text{xe}}\,M_{\text{bánh}}\,M_{\text{ốc}}.
 $$
 
-Khi chiếc xe di chuyển, lập trình viên chỉ cần cập nhật duy nhất một ma trận $M_{\text{xe}}$, toàn bộ bánh xe và các con ốc con tự động đi theo. Không có toạ độ thuần nhất, cách tổ chức phân cấp gọn gàng này không thể thực hiện chỉ bằng phép nhân ma trận.
+Khi chiếc xe di chuyển, lập trình viên chỉ cần cập nhật duy nhất một ma trận $M_{\text{xe}}$, toàn bộ bánh xe và các con ốc con tự động đi theo. Không có tọa độ thuần nhất, cách tổ chức phân cấp gọn gàng này không thể thực hiện chỉ bằng phép nhân ma trận.
 
 ## 6. Bài tập và mở rộng
 
 ### Bậc 1: Tính toán cơ bản
-**Bài 1.1.** Viết ma trận thuần nhất $3 \times 3$ biểu diễn phép tịnh tiến theo $t = (-4, 5)$, rồi tính ảnh của điểm $p = (2, 1)$ và vector hướng $v = (2, 1, 0)^T$.
+**Bài 01-01.** Viết ma trận thuần nhất $3 \times 3$ biểu diễn phép tịnh tiến theo $t = (-4, 5)$, rồi tính ảnh của điểm $p = (2, 1)$ và vector hướng $v = (2, 1, 0)^T$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -121,17 +121,17 @@ $$T(-4, 5) = \begin{bmatrix} 1 & 0 & -4 \\ 0 & 1 & 5 \\ 0 & 0 & 1 \end{bmatrix}.
 </details>
 
 ### Bậc 2: Hiểu khái niệm
-**Bài 2.1.** Một điểm trong toạ độ thuần nhất được cho bởi $(6, -9, 3)^T$. Điểm tương ứng trên mặt phẳng $\mathbb{R}^2$ là gì? Nếu nhân cả ba thành phần với $-2$ để được $(-12, 18, -6)^T$ thì điểm trên $\mathbb{R}^2$ có thay đổi không?
+**Bài 02-01.** Một điểm trong tọa độ thuần nhất được cho bởi $(6, -9, 3)^T$. Điểm tương ứng trên mặt phẳng $\mathbb{R}^2$ là gì? Nếu nhân cả ba thành phần với $-2$ để được $(-12, 18, -6)^T$ thì điểm trên $\mathbb{R}^2$ có thay đổi không?
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Chia cho thành phần thứ ba $W = 3$: $(6/3, -9/3) = (2, -3)$. Khi nhân với $-2$, điểm trở thành $(-12/(-6), 18/(-6)) = (2, -3)$ — hoàn toàn không thay đổi. Trong toạ độ thuần nhất, mọi bội khác $0$ của $(X, Y, W)$ đều biểu diễn cùng một điểm trong $\mathbb{R}^2$.
+Chia cho thành phần thứ ba $W = 3$: $(6/3, -9/3) = (2, -3)$. Khi nhân với $-2$, điểm trở thành $(-12/(-6), 18/(-6)) = (2, -3)$ — hoàn toàn không thay đổi. Trong tọa độ thuần nhất, mọi bội khác $0$ của $(X, Y, W)$ đều biểu diễn cùng một điểm trong $\mathbb{R}^2$.
 
 </details>
 
 ### Bậc 3: Phân tích và Chứng minh
-**Bài 3.1.** Chứng minh rằng mọi ma trận affine $A = \begin{bmatrix} M & t \\ 0^T & 1 \end{bmatrix}$ với $M$ khả nghịch đều khả nghịch, và công thức nghịch đảo là $\begin{bmatrix} M^{-1} & -M^{-1}t \\ 0^T & 1 \end{bmatrix}$.
+**Bài 03-01.** Chứng minh rằng mọi ma trận affine $A = \begin{bmatrix} M & t \\ 0^T & 1 \end{bmatrix}$ với $M$ khả nghịch đều khả nghịch, và công thức nghịch đảo là $\begin{bmatrix} M^{-1} & -M^{-1}t \\ 0^T & 1 \end{bmatrix}$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -143,17 +143,17 @@ Tương tự khi nhân theo thứ tự ngược lại, nên ma trận trên chí
 </details>
 
 ### Bậc 4: So sánh và Tư duy phản biện
-**Bài 4.1.** Một học viên muốn phóng to hình gấp $3$ lần quanh tâm $c = (1, 2)$ và viết $S(3, 3)T(-1, -2)$ (quên bước $T(1, 2)$ ở ngoài cùng bên trái). Hãy chỉ ra lỗi sai hình học của ma trận này đối với chính tâm $c$.
+**Bài 04-01.** Một học viên muốn phóng to hình gấp $3$ lần quanh tâm $c = (1, 2)$ và viết $S(3, 3)T(-1, -2)$ (quên bước $T(1, 2)$ ở ngoài cùng bên trái). Hãy chỉ ra lỗi sai hình học của ma trận này đối với chính tâm $c$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-Nếu quên $T(1, 2)$, tâm $c = (1, 2)$ bị đưa về gốc $(0, 0)$ bởi $T(-1, -2)$, rồi $S(3, 3)$ giữ nguyên $(0, 0)$ thay vì trả tâm về lại $(1, 2)$. Do đó tâm phóng to bị kéo lệch về gốc toạ độ thay vì đứng yên tại $c$.
+Nếu quên $T(1, 2)$, tâm $c = (1, 2)$ bị đưa về gốc $(0, 0)$ bởi $T(-1, -2)$, rồi $S(3, 3)$ giữ nguyên $(0, 0)$ thay vì trả tâm về lại $(1, 2)$. Do đó tâm phóng to bị kéo lệch về gốc tọa độ thay vì đứng yên tại $c$.
 
 </details>
 
 ### Bậc 5: Khám phá mở rộng
-**Bài 5.1.** Thử biểu diễn một phép **chiếu phối cảnh 1D** từ mặt phẳng $(x, z)$ lên đường thẳng $z = 1$ bằng ma trận $2 \times 2$ trên toạ độ thuần nhất $(x, z)^T$ rồi chia cho thành phần thứ hai. Điều gì xảy ra với các điểm có $z = 0$?
+**Bài 05-01.** Thử biểu diễn một phép **chiếu phối cảnh 1D** từ mặt phẳng $(x, z)$ lên đường thẳng $z = 1$ bằng ma trận $2 \times 2$ trên tọa độ thuần nhất $(x, z)^T$ rồi chia cho thành phần thứ hai. Điều gì xảy ra với các điểm có $z = 0$?
 
 ---
 
@@ -195,7 +195,7 @@ Nhân khối: $\begin{bmatrix} M_1M_2 & M_1t_2 + t_1 \\ 0^T & 1 \end{bmatrix}$. 
 
 </details>
 
-**Bài tập 5.** Viết ma trận thuần nhất $3 \times 3$ cho phép tịnh tiến theo $(3, -2)$ rồi quay $90^\circ$ ngược chiều kim đồng hồ quanh gốc toạ độ. Tính ảnh của điểm $(1, 4)$ dưới phép hợp này.
+**Bài tập 5.** Viết ma trận thuần nhất $3 \times 3$ cho phép tịnh tiến theo $(3, -2)$ rồi quay $90^\circ$ ngược chiều kim đồng hồ quanh gốc tọa độ. Tính ảnh của điểm $(1, 4)$ dưới phép hợp này.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -236,7 +236,7 @@ $S_k T(a, b) = \begin{bmatrix} 1 & k & a + kb \\ 0 & 1 & b \\ 0 & 0 & 1 \end{bma
 
 </details>
 
-**Bài tập 9.** Trong toạ độ thuần nhất, phân biệt tác động của ma trận afin $\begin{bmatrix} M & t \\ 0^T & 1 \end{bmatrix}$ lên một **điểm** $p = (x, y, 1)^T$ và một **vector hướng** $v = (dx, dy, 0)^T$. Chứng minh hiệu hai điểm $p_2 - p_1$ biến đổi như một vector hướng.
+**Bài tập 9.** Trong tọa độ thuần nhất, phân biệt tác động của ma trận afin $\begin{bmatrix} M & t \\ 0^T & 1 \end{bmatrix}$ lên một **điểm** $p = (x, y, 1)^T$ và một **vector hướng** $v = (dx, dy, 0)^T$. Chứng minh hiệu hai điểm $p_2 - p_1$ biến đổi như một vector hướng.
 
 <details markdown="1">
 <summary>Đáp án</summary>

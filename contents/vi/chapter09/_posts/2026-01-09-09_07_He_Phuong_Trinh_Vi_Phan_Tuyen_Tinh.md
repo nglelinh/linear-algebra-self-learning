@@ -14,7 +14,7 @@ excerpt: "Giải x′ = Ax bằng vector riêng: x(t) = Σ cᵢ e^{λᵢt} vᵢ;
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- giải hệ $x' = Ax$ với $A$ chéo hoá được bằng công thức $x(t) = \sum c_ie^{\lambda_it}v_i$;
+- giải hệ $x' = Ax$ với $A$ chéo hóa được bằng công thức $x(t) = \sum c_ie^{\lambda_it}v_i$;
 - tìm các hệ số $c_i$ từ điều kiện đầu và viết $e^{At} = Pe^{Dt}P^{-1}$;
 - phân loại điểm cân bằng $x = 0$ của hệ $2 \times 2$ (nút, yên ngựa, xoáy, tâm) và tính ổn định theo trị riêng.
 
@@ -30,13 +30,13 @@ $$
 
 **Câu hỏi:** Hai phương trình này ràng buộc lẫn nhau nên không thể giải rời từng ẩn $x_1, x_2$ ngay; làm thế nào tách rời chúng như một phương trình vô hướng $y' = \lambda y$ có nghiệm quen thuộc $y(t) = ce^{\lambda t}$?
 
-Nếu chuyển sang toạ độ riêng của $A$ (Bài 09-04), hệ ràng buộc tức thì tách thành hai phương trình vô hướng độc lập $y_1' = \lambda_1 y_1$ và $y_2' = \lambda_2 y_2$. Khi đổi ngược về biến ban đầu, nghiệm tổng quát chính là tổ hợp tuyến tính của các hàm mũ $e^{\lambda_i t} v_i$.
+Nếu chuyển sang tọa độ riêng của $A$ (Bài 09-04), hệ ràng buộc tức thì tách thành hai phương trình vô hướng độc lập $y_1' = \lambda_1 y_1$ và $y_2' = \lambda_2 y_2$. Khi đổi ngược về biến ban đầu, nghiệm tổng quát chính là tổ hợp tuyến tính của các hàm mũ $e^{\lambda_i t} v_i$.
 
 ## 2. Trực giác và Khám phá
 
 ### Bức tranh pha của hệ $2 \times 2$
 
-Điểm $x = 0$ luôn là điểm cân bằng của $x' = Ax$. Với $A$ cỡ $2 \times 2$, hình dáng các quỹ đạo quanh gốc toạ độ (bức tranh pha) được quyết định trọn vẹn bởi hai trị riêng:
+Điểm $x = 0$ luôn là điểm cân bằng của $x' = Ax$. Với $A$ cỡ $2 \times 2$, hình dáng các quỹ đạo quanh gốc tọa độ (bức tranh pha) được quyết định trọn vẹn bởi hai trị riêng:
 
 - **Hai trị riêng thực cùng dấu âm**: *nút ổn định*. Mọi quỹ đạo đi vào $0$, cuối cùng tiếp xúc với hướng của trị riêng có $\lvert\lambda\rvert$ nhỏ hơn (chậm tắt hơn).
 - **Hai trị riêng thực cùng dấu dương**: *nút không ổn định*, các quỹ đạo đi ra xa gốc.
@@ -58,7 +58,7 @@ Nếu chuyển sang toạ độ riêng của $A$ (Bài 09-04), hệ ràng buộc
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1 (Nghiệm bằng vector riêng).** Nếu $Av = \lambda v$ thì $x(t) = e^{\lambda t}v$ là nghiệm của $x' = Ax$. Nếu $A$ chéo hoá được với các cặp riêng $(\lambda_i, v_i)$, mọi nghiệm có dạng
+**Định lý 1 (Nghiệm bằng vector riêng).** Nếu $Av = \lambda v$ thì $x(t) = e^{\lambda t}v$ là nghiệm của $x' = Ax$. Nếu $A$ chéo hóa được với các cặp riêng $(\lambda_i, v_i)$, mọi nghiệm có dạng
 
 $$
 x(t) = c_1e^{\lambda_1t}v_1 + \dots + c_ne^{\lambda_nt}v_n,
@@ -90,7 +90,7 @@ $$
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh (trường hợp chéo hoá được).** Với $\lambda = a + bi$, $\lvert e^{\lambda t} \rvert = e^{at}$, tiến về $0$ khi và chỉ khi $a < 0$. Nếu mọi phần thực âm, mọi số hạng $c_ie^{\lambda_it}v_i$ tiến về $0$. Nếu một trị riêng có phần thực $\ge 0$, nghiệm $e^{\lambda t}v$ (hoặc phần thực của nó) không tiến về $0$.
+**Chứng minh (trường hợp chéo hóa được).** Với $\lambda = a + bi$, $\lvert e^{\lambda t} \rvert = e^{at}$, tiến về $0$ khi và chỉ khi $a < 0$. Nếu mọi phần thực âm, mọi số hạng $c_ie^{\lambda_it}v_i$ tiến về $0$. Nếu một trị riêng có phần thực $\ge 0$, nghiệm $e^{\lambda t}v$ (hoặc phần thực của nó) không tiến về $0$.
 </div>
 
 <div class="content-box insight-box textbook-block" markdown="1">
@@ -110,13 +110,13 @@ Hiệu nhiệt độ hai phòng $x_1 - x_2 = 2e^{-3t}$ tắt nhanh; nhiệt đ�
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2 (Tính $e^{At}$ qua chéo hoá).** Với $A = \begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}$, ta có $p_A(\lambda) = \lambda^2 + 3\lambda + 2 = (\lambda + 1)(\lambda + 2)$, cho $\lambda_1 = -1$ ($v_1 = (1, -1)$) và $\lambda_2 = -2$ ($v_2 = (1, -2)$). Đặt $P = \begin{bmatrix} 1 & 1 \\ -1 & -2 \end{bmatrix}$, $P^{-1} = \begin{bmatrix} 2 & 1 \\ -1 & -1 \end{bmatrix}$, ta thu được
+**Ví dụ 2 (Tính $e^{At}$ qua chéo hóa).** Với $A = \begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}$, ta có $p_A(\lambda) = \lambda^2 + 3\lambda + 2 = (\lambda + 1)(\lambda + 2)$, cho $\lambda_1 = -1$ ($v_1 = (1, -1)$) và $\lambda_2 = -2$ ($v_2 = (1, -2)$). Đặt $P = \begin{bmatrix} 1 & 1 \\ -1 & -2 \end{bmatrix}$, $P^{-1} = \begin{bmatrix} 2 & 1 \\ -1 & -1 \end{bmatrix}$, ta thu được
 
 $$
 e^{At} = P\begin{bmatrix} e^{-t} & 0 \\ 0 & e^{-2t} \end{bmatrix}P^{-1} = \begin{bmatrix} 2e^{-t} - e^{-2t} & e^{-t} - e^{-2t} \\ -2e^{-t} + 2e^{-2t} & -e^{-t} + 2e^{-2t} \end{bmatrix}.
 $$
 
-Thử lại tại $t = 0$: $e^{A\cdot 0} = I$, và cả hai trị riêng đều âm nên gốc toạ độ là một nút ổn định.
+Thử lại tại $t = 0$: $e^{A\cdot 0} = I$, và cả hai trị riêng đều âm nên gốc tọa độ là một nút ổn định.
 </div>
 
 ## 5. Ứng dụng
@@ -155,7 +155,7 @@ Thử lại tại $t = 0$: $e^{A\cdot 0} = I$, và cả hai trị riêng đều 
 
 ### Bậc 3: Phân tích và Chứng minh
 
-5. Chứng minh rằng với ma trận $A$ bất kỳ, $\det(e^{At}) = e^{(\operatorname{tr} A)t}$ (gợi ý: chứng minh trước cho trường hợp $A$ chéo hoá được).
+5. Chứng minh rằng với ma trận $A$ bất kỳ, $\det(e^{At}) = e^{(\operatorname{tr} A)t}$ (gợi ý: chứng minh trước cho trường hợp $A$ chéo hóa được).
 6. Cho $A$ là ma trận phản đối xứng $A^T = -A$. Chứng minh rằng với mọi nghiệm $x(t)$ của $x' = Ax$, độ dài $\lVert x(t) \rVert$ luôn không đổi theo thời gian $t$ (tức quỹ đạo nằm trên mặt cầu $\lVert x(t) \rVert = \lVert x(0) \rVert$).
 
 <details markdown="1">
@@ -175,13 +175,13 @@ Thử lại tại $t = 0$: $e^{A\cdot 0} = I$, và cả hai trị riêng đều 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 4)</summary>
 
-Nhận định của Lan **sai**. Tổng hai trị riêng âm ($\lambda_1 + \lambda_2 = -4 < 0$) chưa đủ bảo đảm cả hai cùng âm! Vì $\det A = \lambda_1 \lambda_2 = -5 < 0$, hai trị riêng phải thực và **trái dấu** (cụ thể là $1$ và $-5$). Do có trị riêng dương $\lambda_1 = 1$, gốc toạ độ là một **điểm yên ngựa** (không ổn định). Điều kiện cần và đủ cho hệ $2 \times 2$ ổn định là cả $\operatorname{tr} A < 0$ **và** $\det A > 0$.
+Nhận định của Lan **sai**. Tổng hai trị riêng âm ($\lambda_1 + \lambda_2 = -4 < 0$) chưa đủ bảo đảm cả hai cùng âm! Vì $\det A = \lambda_1 \lambda_2 = -5 < 0$, hai trị riêng phải thực và **trái dấu** (cụ thể là $1$ và $-5$). Do có trị riêng dương $\lambda_1 = 1$, gốc tọa độ là một **điểm yên ngựa** (không ổn định). Điều kiện cần và đủ cho hệ $2 \times 2$ ổn định là cả $\operatorname{tr} A < 0$ **và** $\det A > 0$.
 
 </details>
 
 ### Bậc 5: Khám phá mở rộng
 
-8. Xét bài toán con lắc đơn không ma sát tuyến tính hoá $y'' + \omega^2 y = 0$ và hệ có ma sát tuyến tính $y'' + 2\zeta \omega y' + \omega^2 y = 0$. Hãy thử biểu diễn quỹ đạo $(y(t), y'(t))$ trên mặt phẳng pha, và khám phá xem tại sao giá trị tới hạn $\zeta = 1$ (khi hai trị riêng chập lại thành nghiệm kép $-\omega$) lại đánh dấu ranh giới giữa chuyển động dao động (xoáy) và chuyển động không dao động (nút).
+8. Xét bài toán con lắc đơn không ma sát tuyến tính hóa $y'' + \omega^2 y = 0$ và hệ có ma sát tuyến tính $y'' + 2\zeta \omega y' + \omega^2 y = 0$. Hãy thử biểu diễn quỹ đạo $(y(t), y'(t))$ trên mặt phẳng pha, và khám phá xem tại sao giá trị tới hạn $\zeta = 1$ (khi hai trị riêng chập lại thành nghiệm kép $-\omega$) lại đánh dấu ranh giới giữa chuyển động dao động (xoáy) và chuyển động không dao động (nút).
 
 **Luyện tập thêm.**
 
@@ -221,12 +221,12 @@ Nếu hai trị riêng thực: cả hai âm $\iff$ tổng âm và tích dương.
 
 </details>
 
-**Bài tập 5 (nâng cao).** Với $\zeta = 1$ trong phần Ứng dụng, ma trận có trị riêng kép $-1$ và không chéo hoá được. Kiểm tra $y(t) = te^{-t}$ là nghiệm của $y'' + 2y' + y = 0$.
+**Bài tập 5 (nâng cao).** Với $\zeta = 1$ trong phần Ứng dụng, ma trận có trị riêng kép $-1$ và không chéo hóa được. Kiểm tra $y(t) = te^{-t}$ là nghiệm của $y'' + 2y' + y = 0$.
 
 <details>
 <summary>Đáp án</summary>
 
-$y' = (1 - t)e^{-t}$, $y'' = (t - 2)e^{-t}$. Tổng $y'' + 2y' + y = (t - 2 + 2 - 2t + t)e^{-t} = 0$. Số hạng $te^{-t}$ xuất hiện vì ma trận không chéo hoá được (khối Jordan, Bài 09-08).
+$y' = (1 - t)e^{-t}$, $y'' = (t - 2)e^{-t}$. Tổng $y'' + 2y' + y = (t - 2 + 2 - 2t + t)e^{-t} = 0$. Số hạng $te^{-t}$ xuất hiện vì ma trận không chéo hóa được (khối Jordan, Bài 09-08).
 
 </details>
 
@@ -241,7 +241,7 @@ Vì cả hai trị riêng đều thực và dương, $x = 0$ là nút không ổ
 
 </details>
 
-**Bài tập 7.** Phân loại điểm cân bằng tại gốc toạ độ của hệ $x' = Ax$ trong các trường hợp:
+**Bài tập 7.** Phân loại điểm cân bằng tại gốc tọa độ của hệ $x' = Ax$ trong các trường hợp:
 (a) $A = \begin{bmatrix} -3 & 1 \\ 0 & -2 \end{bmatrix}$; (b) $A = \begin{bmatrix} 2 & -1 \\ 1 & 2 \end{bmatrix}$; (c) $A = \begin{bmatrix} 1 & 4 \\ 2 & -1 \end{bmatrix}$.
 
 <details markdown="1">
@@ -273,7 +273,7 @@ Ta có $x' = \begin{bmatrix} 0 & 1 \\ -6 & 5 \end{bmatrix}x$. Đa thức đặc 
 
 </details>
 
-**Bài tập 10.** Tìm tất cả các giá trị thực của $k$ sao cho gốc toạ độ của hệ $x' = \begin{bmatrix} -2 & k \\ 1 & -3 \end{bmatrix}x$ ổn định tiệm cận (mọi nghiệm đều tiến về $0$ khi $t \to \infty$).
+**Bài tập 10.** Tìm tất cả các giá trị thực của $k$ sao cho gốc tọa độ của hệ $x' = \begin{bmatrix} -2 & k \\ 1 & -3 \end{bmatrix}x$ ổn định tiệm cận (mọi nghiệm đều tiến về $0$ khi $t \to \infty$).
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -282,7 +282,7 @@ Theo tiêu chuẩn ổn định cho ma trận $2 \times 2$, cần $\operatorname
 
 </details>
 
-**Bài tập 11 (nâng cao).** Với $A$ chéo hoá được, chứng minh $e^{A(t+s)} = e^{At}e^{As}$ với mọi $t, s \in \mathbb{R}$, và suy ra $e^{At}$ luôn khả nghịch với nghịch đảo là $e^{-At}$.
+**Bài tập 11 (nâng cao).** Với $A$ chéo hóa được, chứng minh $e^{A(t+s)} = e^{At}e^{As}$ với mọi $t, s \in \mathbb{R}$, và suy ra $e^{At}$ luôn khả nghịch với nghịch đảo là $e^{-At}$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -296,7 +296,7 @@ vì $e^{\lambda_i t}e^{\lambda_i s} = e^{\lambda_i(t+s)}$. Thay $s = -t$ đượ
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">
-- $Av = \lambda v$ cho nghiệm $e^{\lambda t}v$ của $x' = Ax$; với $A$ chéo hoá được, $x(t) = \sum c_ie^{\lambda_it}v_i$, các $c_i$ là toạ độ của $x(0)$ theo cơ sở vector riêng.
+- $Av = \lambda v$ cho nghiệm $e^{\lambda t}v$ của $x' = Ax$; với $A$ chéo hóa được, $x(t) = \sum c_ie^{\lambda_it}v_i$, các $c_i$ là tọa độ của $x(0)$ theo cơ sở vector riêng.
 - $x(t) = e^{At}x(0)$ với $e^{At} = Pe^{Dt}P^{-1}$.
 - Hệ $2 \times 2$: nút (thực cùng dấu), yên ngựa (thực trái dấu), xoáy (phức), tâm (thuần ảo).
 - Ổn định $\iff$ mọi $\operatorname{Re}\lambda_i < 0$; với $2 \times 2$: $\operatorname{tr} A < 0$ và $\det A > 0$.

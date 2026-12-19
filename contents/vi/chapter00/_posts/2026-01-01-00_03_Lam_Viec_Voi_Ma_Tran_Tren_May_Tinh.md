@@ -51,7 +51,7 @@ Có thể dùng Jupyter hoặc Google Colab (đã có sẵn cả hai thư viện
 
 ### So sánh trực quan: tính nhanh xấp xỉ vs tính chính xác ký hiệu
 
-- **SymPy** lưu số hữu tỉ dưới dạng phân số chính xác, thích hợp cho ma trận nhỏ có hệ số nguyên hoặc phân số khi cần kết quả tuyệt đối: kiểm tra bài tập, tìm cơ sở của hạt nhân, tính định thức có tham số.
+- **SymPy** lưu số hữu tỷ dưới dạng phân số chính xác, thích hợp cho ma trận nhỏ có hệ số nguyên hoặc phân số khi cần kết quả tuyệt đối: kiểm tra bài tập, tìm cơ sở của hạt nhân, tính định thức có tham số.
 - **NumPy** tính rất nhanh bằng số thực dấu phẩy động, thích hợp cho ma trận lớn hoặc dữ liệu đo đạc (vốn đã có sai số): bình phương tối thiểu (Chương 08), trị riêng của ma trận lớn (Chương 09), SVD và PCA (Chương 11).
 
 ### Video ngắn: NumPy vs SymPy — Tốc độ, sai số dấu phẩy động & ma trận Hilbert
@@ -87,7 +87,7 @@ import numpy as np
 A = np.array([[2, 1], [1, 3]])
 b = np.array([3, 5])
 
-A @ b               # tích ma trận với vectơ: array([11, 18])
+A @ b               # tích ma trận với vector: array([11, 18])
 A.T                 # ma trận chuyển vị
 np.linalg.det(A)    # định thức: 5.000000000000001
 np.linalg.inv(A)    # nghịch đảo (số thực)
@@ -105,12 +105,12 @@ A = Matrix([[2, 1], [1, 3]])
 A.det()         # 5
 A.inv()         # Matrix([[3/5, -1/5], [-1/5, 2/5]])
 A.rref()        # (Matrix([[1, 0], [0, 1]]), (0, 1))
-A.nullspace()   # [] (hạt nhân chỉ có vectơ 0)
+A.nullspace()   # [] (hạt nhân chỉ có vector 0)
 
 Rational(1, 10) + Rational(2, 10) == Rational(3, 10)   # True
 ```
 
-SymPy lưu số hữu tỉ dưới dạng phân số, nên khử Gauss cho kết quả đúng tuyệt đối. Nó còn tính với biến:
+SymPy lưu số hữu tỷ dưới dạng phân số, nên khử Gauss cho kết quả đúng tuyệt đối. Nó còn tính với biến:
 
 ```python
 t = symbols('t')
@@ -140,7 +140,7 @@ SymPy đánh số cột từ $0$, nên `(0, 2)` là cột 1 và cột 3. Hạng 
 
 ## 5. Ứng dụng
 
-Mỗi bài tập trong khoá đều có thể kiểm tra bằng vài dòng SymPy. Thói quen tốt: giải bằng tay trước, rồi dùng máy để kiểm tra; nếu khác nhau, tìm bước sai thay vì chép kết quả máy.
+Mỗi bài tập trong khóa đều có thể kiểm tra bằng vài dòng SymPy. Thói quen tốt: giải bằng tay trước, rồi dùng máy để kiểm tra; nếu khác nhau, tìm bước sai thay vì chép kết quả máy.
 
 Trong khoa học dữ liệu và tính toán khoa học, ta kết hợp cả hai thế giới: dùng SymPy để kiểm chứng các công thức giải tích nhỏ, và dùng NumPy (với `np.linalg.solve` và `np.allclose(A @ x, b)`) để xử lý các hệ lớn trên dữ liệu thực.
 

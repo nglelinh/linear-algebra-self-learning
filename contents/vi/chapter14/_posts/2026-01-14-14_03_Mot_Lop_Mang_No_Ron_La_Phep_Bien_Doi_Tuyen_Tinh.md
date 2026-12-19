@@ -31,11 +31,11 @@ Bài toán XOR: bốn điểm $(0, 0)$ và $(1, 1)$ có nhãn $0$, còn $(1, 0)$
 
 Về hình học, phần tuyến tính–afin $Wx + b$ biến lưới ô vuông thành lưới hình bình hành (Bài 06-06): nó chỉ có thể xoay, co giãn, trượt và dịch chuyển, chứ không bao giờ bẻ cong được một đường thẳng. Nếu ghép hai lớp afin liên tiếp mà không có hàm kích hoạt ở giữa, kết quả vẫn là một phép biến đổi afin duy nhất.
 
-Hàm kích hoạt $\operatorname{ReLU}(t) = \max(t, 0)$ đóng vai trò như một thao tác "gập giấy": nó giữ nguyên phần dương và ép mọi toạ độ âm về $0$. Khi xen kẽ các phép biến đổi afin với các bước gập ReLU, không gian bị gấp lại nhiều lần cho đến khi hai nhóm điểm đan xen (như XOR) trở nên tách được bằng một đường thẳng ở lớp cuối.
+Hàm kích hoạt $\operatorname{ReLU}(t) = \max(t, 0)$ đóng vai trò như một thao tác "gập giấy": nó giữ nguyên phần dương và ép mọi tọa độ âm về $0$. Khi xen kẽ các phép biến đổi afin với các bước gập ReLU, không gian bị gấp lại nhiều lần cho đến khi hai nhóm điểm đan xen (như XOR) trở nên tách được bằng một đường thẳng ở lớp cuối.
 
 {% include interactive-frame.html path="interactives/chapter14/lop_no_ron.html" title="Minh hoạ: một lớp mạng nơ-ron bẻ cong mặt phẳng" description="Kéo W, b và chọn hàm kích hoạt để xem lưới biến đổi ra sao." height="660px" %}
 
-### Video ngắn: Một lớp mạng nơ-ron bẻ cong lưới toạ độ
+### Video ngắn: Một lớp mạng nơ-ron bẻ cong lưới tọa độ
 
 {% include reel.html src="layer-warps-grid.mp4" caption="XOR: hai điểm nhãn 0 và hai điểm nhãn 1, không đường thẳng nào tách được. Bước 1, phần afin x ↦ Wx + b với W = [1 1; 1 1], b = (0; −1): lưới bị ép dẹp về một đường vì W có hạng 1. Bước 2, ReLU = max(t, 0): không gian bị gập lại. Trong không gian ẩn h, đường thẳng h₁ − 2h₂ = 1/2 tách được hai nhãn. Bỏ ReLU thì chỉ còn phép afin. Bản im lặng." %}
 
@@ -69,7 +69,7 @@ Hơn nữa, nếu $W_1 \in \mathbb{R}^{k \times n}$ thì $\operatorname{rank}(W_
 **Chứng minh.** Đẳng thức có được bằng cách khai triển trực tiếp. Ảnh của $W_2W_1$ nằm trong ảnh của $W_2$ áp lên $\operatorname{Col}(W_1) \subseteq \mathbb{R}^k$, một không gian có chiều $\le k$, nên $\operatorname{rank}(W_2W_1) \le k$ (Bài 05-05). $\blacksquare$
 </div>
 
-Vậy một mạng sâu mười lớp không có $\sigma$ vẫn chỉ biểu diễn được hàm afin, tức chỉ vẽ được biên quyết định thẳng; và một lớp ẩn hẹp $k$ nơ-ron còn ép hàm đó có hạng $\le k$ (ý tưởng của bộ tự mã hoá tuyến tính, tương đương PCA, Bài 11-05).
+Vậy một mạng sâu mười lớp không có $\sigma$ vẫn chỉ biểu diễn được hàm afin, tức chỉ vẽ được biên quyết định thẳng; và một lớp ẩn hẹp $k$ nơ-ron còn ép hàm đó có hạng $\le k$ (ý tưởng của bộ tự mã hóa tuyến tính, tương đương PCA, Bài 11-05).
 
 **Gradient theo ma trận trọng số.** Với $z = Wx + b$ và $\delta = \partial L/\partial z \in \mathbb{R}^m$ (truyền ngược từ các lớp sau), vì $z_i = \sum_j W_{ij}x_j + b_i$ nên:
 
@@ -100,12 +100,12 @@ Lớp ẩn đưa bốn điểm về ba điểm $(0, 0)$, $(1, 0)$, $(2, 1)$ tron
 
 ## 5. Ứng dụng
 
-**Lớp chiếu trong Transformer.** Trong một Transformer (khoá Học sâu, Chương 07), mỗi token là vector $x \in \mathbb{R}^d$ được nhân với ba ma trận học được $W_Q, W_K, W_V$ để tạo các vector truy vấn, khoá và giá trị. Điểm chú ý giữa hai token là tích vô hướng $q_i^Tk_j$ (Bài 14-01), và đầu ra là tổ hợp tuyến tính của các vector giá trị. Các mô hình ngôn ngữ lớn có hàng tỉ tham số nằm chủ yếu trong các ma trận $W$ như vậy; kỹ thuật tinh chỉnh LoRA chỉ học thêm một ma trận hạng thấp $\Delta W = BA$ (Bài 11-03) cho mỗi lớp.
+**Lớp chiếu trong Transformer.** Trong một Transformer (khóa Học sâu, Chương 07), mỗi token là vector $x \in \mathbb{R}^d$ được nhân với ba ma trận học được $W_Q, W_K, W_V$ để tạo các vector truy vấn, khóa và giá trị. Điểm chú ý giữa hai token là tích vô hướng $q_i^Tk_j$ (Bài 14-01), và đầu ra là tổ hợp tuyến tính của các vector giá trị. Các mô hình ngôn ngữ lớn có hàng tỉ tham số nằm chủ yếu trong các ma trận $W$ như vậy; kỹ thuật tinh chỉnh LoRA chỉ học thêm một ma trận hạng thấp $\Delta W = BA$ (Bài 11-03) cho mỗi lớp.
 
 ## 6. Bài tập và mở rộng
 
 ### Bậc 1: Tính toán cơ bản
-**Bài 1.1.** Cho lớp $y = \operatorname{ReLU}(Wx + b)$ với $W = \begin{bmatrix} 2 & -1 \\ 0 & 3 \end{bmatrix}$, $b = \begin{bmatrix} -1 \\ -4 \end{bmatrix}$, và $x = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$. Tính đầu ra $y$ và đếm số tham số của lớp này.
+**Bài 01-01.** Cho lớp $y = \operatorname{ReLU}(Wx + b)$ với $W = \begin{bmatrix} 2 & -1 \\ 0 & 3 \end{bmatrix}$, $b = \begin{bmatrix} -1 \\ -4 \end{bmatrix}$, và $x = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$. Tính đầu ra $y$ và đếm số tham số của lớp này.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -115,7 +115,7 @@ $Wx + b = \begin{bmatrix} 2(1) - 1(1) - 1 \\ 0(1) + 3(1) - 4 \end{bmatrix} = \be
 </details>
 
 ### Bậc 2: Hiểu khái niệm
-**Bài 2.1.** Một mạng có kiến trúc $100 \xrightarrow{\text{tuyến tính}} 5 \xrightarrow{\text{tuyến tính}} 100$ (không có hàm kích hoạt). Biến đổi tổng hợp của mạng là một ma trận $M \in \mathbb{R}^{100 \times 100}$. Hạng tối đa của $M$ là bao nhiêu, và điều này liên hệ thế nào với phép nén dữ liệu?
+**Bài 02-01.** Một mạng có kiến trúc $100 \xrightarrow{\text{tuyến tính}} 5 \xrightarrow{\text{tuyến tính}} 100$ (không có hàm kích hoạt). Biến đổi tổng hợp của mạng là một ma trận $M \in \mathbb{R}^{100 \times 100}$. Hạng tối đa của $M$ là bao nhiêu, và điều này liên hệ thế nào với phép nén dữ liệu?
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -125,7 +125,7 @@ Theo Định lý 1, vì lớp giữa chỉ có $5$ nơ-ron nên $\operatorname{r
 </details>
 
 ### Bậc 3: Phân tích và Chứng minh
-**Bài 3.1.** Chứng minh rằng với một lô gồm $N$ mẫu xếp thành $X \in \mathbb{R}^{N \times n}$ và $Z = XW^T + \mathbf{1}b^T \in \mathbb{R}^{N \times m}$, nếu $\Delta = \frac{\partial L}{\partial Z} \in \mathbb{R}^{N \times m}$ thì gradient theo $W$ là $\frac{\partial L}{\partial W} = \Delta^T X$.
+**Bài 03-01.** Chứng minh rằng với một lô gồm $N$ mẫu xếp thành $X \in \mathbb{R}^{N \times n}$ và $Z = XW^T + \mathbf{1}b^T \in \mathbb{R}^{N \times m}$, nếu $\Delta = \frac{\partial L}{\partial Z} \in \mathbb{R}^{N \times m}$ thì gradient theo $W$ là $\frac{\partial L}{\partial W} = \Delta^T X$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -136,7 +136,7 @@ $$\frac{\partial L}{\partial W_{ij}} = \sum_{k=1}^N \Delta_{ki} X_{kj} = (\Delta
 </details>
 
 ### Bậc 4: So sánh và Tư duy phản biện
-**Bài 4.1.** So sánh hàm kích hoạt $\operatorname{ReLU}(t) = \max(t, 0)$ với hàm tuyến tính $\sigma(t) = t$ và hàm $\tanh(t)$ về hai mặt: (a) tính phi tuyến để giải bài toán XOR, và (b) đạo hàm khi lan truyền ngược cho $t > 0$ và $t < 0$.
+**Bài 04-01.** So sánh hàm kích hoạt $\operatorname{ReLU}(t) = \max(t, 0)$ với hàm tuyến tính $\sigma(t) = t$ và hàm $\tanh(t)$ về hai mặt: (a) tính phi tuyến để giải bài toán XOR, và (b) đạo hàm khi lan truyền ngược cho $t > 0$ và $t < 0$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -147,7 +147,7 @@ $$\frac{\partial L}{\partial W_{ij}} = \sum_{k=1}^N \Delta_{ki} X_{kj} = (\Delta
 </details>
 
 ### Bậc 5: Khám phá mở rộng
-**Bài 5.1.** Trong kỹ thuật tinh chỉnh LoRA (Low-Rank Adaptation), thay vì cập nhật toàn bộ ma trận trọng số lớn $W_0 \in \mathbb{R}^{4096 \times 4096}$, người ta giữ nguyên $W_0$ và chỉ học $W = W_0 + BA$ với $B \in \mathbb{R}^{4096 \times 8}$, $A \in \mathbb{R}^{8 \times 4096}$. Hãy tính tỷ lệ giảm số tham số cần huấn luyện và giải thích ý nghĩa của hạng $r = 8$.
+**Bài 05-01.** Trong kỹ thuật tinh chỉnh LoRA (Low-Rank Adaptation), thay vì cập nhật toàn bộ ma trận trọng số lớn $W_0 \in \mathbb{R}^{4096 \times 4096}$, người ta giữ nguyên $W_0$ và chỉ học $W = W_0 + BA$ với $B \in \mathbb{R}^{4096 \times 8}$, $A \in \mathbb{R}^{8 \times 4096}$. Hãy tính tỷ lệ giảm số tham số cần huấn luyện và giải thích ý nghĩa của hạng $r = 8$.
 
 ---
 
@@ -247,7 +247,7 @@ Hai điểm gấp khúc là $x = 0$ và $x = 1$ (nơi đầu vào của từng n
 
 Viết SVD $W = U\Sigma V^T$, nên $W^T = V\Sigma^T U^T$. Với $\delta \in \operatorname{Col}(W) = \operatorname{span}\{u_1, \dots, u_d\}$, đặt $c = U^T \delta$ thì $\|c\|_2 = \|\delta\|_2$ và chỉ $d$ thành phần đầu của $c$ khác $0$, do đó
 $$\sigma_d^2 \|\delta\|_2^2 = \sigma_d^2 \sum_{i=1}^d c_i^2 \le \sum_{i=1}^d \sigma_i^2 c_i^2 = \|W^T \delta\|_2^2 \le \sigma_1^2 \sum_{i=1}^d c_i^2 = \sigma_1^2 \|\delta\|_2^2.$$
-Qua $L$ lớp, chuẩn gradient nhân theo luỹ thừa $\sigma^L$: nếu $\sigma_1 < 1$ thì $\sigma_1^L \to 0$ (triệt tiêu gradient), còn nếu $\sigma_1 > 1$ thì theo các hướng lớn $\sigma_1^L \to \infty$ (bùng nổ gradient).
+Qua $L$ lớp, chuẩn gradient nhân theo lũy thừa $\sigma^L$: nếu $\sigma_1 < 1$ thì $\sigma_1^L \to 0$ (triệt tiêu gradient), còn nếu $\sigma_1 > 1$ thì theo các hướng lớn $\sigma_1^L \to \infty$ (bùng nổ gradient).
 
 </details>
 

@@ -31,7 +31,7 @@ Tuy nhiên, nếu ta bất cẩn nhân một phương trình với 0, hay cộng
 
 ## 2. Trực giác và Khám phá
 
-Theo cách nhìn theo hàng ở Bài 2.1, mỗi hàng của ma trận mở rộng $[A \mid b]$ biểu diễn một đường thẳng (trong $\mathbb{R}^2$) hoặc một mặt phẳng (trong $\mathbb{R}^3$). Khi thực hiện một phép biến đổi trên hàng, ta đang thay thế các đường thẳng cũ bằng các đường thẳng mới, nhưng *vẫn đi qua đúng giao điểm cũ*:
+Theo cách nhìn theo hàng ở Bài 02-01, mỗi hàng của ma trận mở rộng $[A \mid b]$ biểu diễn một đường thẳng (trong $\mathbb{R}^2$) hoặc một mặt phẳng (trong $\mathbb{R}^3$). Khi thực hiện một phép biến đổi trên hàng, ta đang thay thế các đường thẳng cũ bằng các đường thẳng mới, nhưng *vẫn đi qua đúng giao điểm cũ*:
 
 - **Đổi chỗ hai hàng ($R_i \leftrightarrow R_j$):** Chỉ thay đổi thứ tự viết các phương trình, không làm đổi một đường thẳng nào.
 - **Nhân một hàng với số $c \ne 0$ ($R_i \to c R_i$):** Phương trình mới mô tả chính đường thẳng (hoặc mặt phẳng) cũ. Điều kiện $c \ne 0$ là bắt buộc: nhân với $0$ biến đường thẳng thành $0 = 0$ (cả mặt phẳng), làm tập nghiệm phình to ra.
@@ -103,7 +103,7 @@ $$
 \left[\begin{array}{rr|r} 1 & 0 & 2 \\ 0 & 1 & 3 \end{array}\right].
 $$
 
-Ma trận cuối đọc ngay ra nghiệm $x = 2$, $y = 3$. Theo cách nhìn hàng, mỗi bước thay hai đường thẳng bằng hai đường thẳng khác *cùng đi qua điểm $(2, 3)$*; bước cuối cùng cho hai đường $x = 2$ và $y = 3$, song song với hai trục toạ độ.
+Ma trận cuối đọc ngay ra nghiệm $x = 2$, $y = 3$. Theo cách nhìn hàng, mỗi bước thay hai đường thẳng bằng hai đường thẳng khác *cùng đi qua điểm $(2, 3)$*; bước cuối cùng cho hai đường $x = 2$ và $y = 3$, song song với hai trục tọa độ.
 </div>
 
 <div class="textbook-example" markdown="1">
@@ -128,13 +128,13 @@ cho nghiệm duy nhất $x = 1$, $y = 2$.
 
 ## 5. Ứng dụng
 
-**Phân tích mạch điện và phần mềm giải hệ phương trình.** Trong kỹ thuật điện, định luật Kirchhoff về dòng điện tại các nút và điện áp trên các vòng khép kín tạo thành một hệ phương trình tuyến tính. Một vi mạch thực tế có thể chứa hàng nghìn đến hàng triệu ẩn (điện thế tại các nút). Các phần mềm mô phỏng mạch (như SPICE) không tìm mẹo giải riêng cho từng mạch mà lặp lại đúng ba phép biến đổi sơ cấp trên hàng theo một trình tự cố định (thuật toán khử Gauss ở Bài 2.3). Định lý 1 bảo đảm rằng dù phải thực hiện hàng triệu bước biến đổi, kết quả cuối cùng vẫn giữ nguyên tập nghiệm của mạch ban đầu (bỏ qua sai số làm tròn, xem Bài 2.6).
+**Phân tích mạch điện và phần mềm giải hệ phương trình.** Trong kỹ thuật điện, định luật Kirchhoff về dòng điện tại các nút và điện áp trên các vòng khép kín tạo thành một hệ phương trình tuyến tính. Một vi mạch thực tế có thể chứa hàng nghìn đến hàng triệu ẩn (điện thế tại các nút). Các phần mềm mô phỏng mạch (như SPICE) không tìm mẹo giải riêng cho từng mạch mà lặp lại đúng ba phép biến đổi sơ cấp trên hàng theo một trình tự cố định (thuật toán khử Gauss ở Bài 02-03). Định lý 1 bảo đảm rằng dù phải thực hiện hàng triệu bước biến đổi, kết quả cuối cùng vẫn giữ nguyên tập nghiệm của mạch ban đầu (bỏ qua sai số làm tròn, xem Bài 02-06).
 
 ## 6. Bài tập và mở rộng
 
 ### Tầng 1: Cơ bản — Nhận biết & Tính toán trực tiếp
 
-**Bài 1.1.** Cho ma trận mở rộng $\left[\begin{array}{rr|r} 1 & -2 & 3 \\ 2 & 1 & 11 \end{array}\right]$. Thực hiện lần lượt $R_2 \to R_2 - 2R_1$, sau đó $R_2 \to \tfrac15 R_2$, rồi $R_1 \to R_1 + 2R_2$, và đọc nghiệm của hệ.
+**Bài 01-01.** Cho ma trận mở rộng $\left[\begin{array}{rr|r} 1 & -2 & 3 \\ 2 & 1 & 11 \end{array}\right]$. Thực hiện lần lượt $R_2 \to R_2 - 2R_1$, sau đó $R_2 \to \tfrac15 R_2$, rồi $R_1 \to R_1 + 2R_2$, và đọc nghiệm của hệ.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -146,7 +146,7 @@ Nghiệm là $(x_1, x_2) = (5, 1)$.
 
 </details>
 
-**Bài 1.2.** Viết phép biến đổi ngược của mỗi phép biến đổi sơ cấp sau: (a) $R_1 \leftrightarrow R_3$; (b) $R_2 \to -4 R_2$; (c) $R_3 \to R_3 + \tfrac32 R_1$.
+**Bài 01-02.** Viết phép biến đổi ngược của mỗi phép biến đổi sơ cấp sau: (a) $R_1 \leftrightarrow R_3$; (b) $R_2 \to -4 R_2$; (c) $R_3 \to R_3 + \tfrac32 R_1$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -157,7 +157,7 @@ Nghiệm là $(x_1, x_2) = (5, 1)$.
 
 ### Tầng 2: Thông hiểu — Kết nối khái niệm
 
-**Bài 2.1.** Một bạn học sinh thực hiện dãy phép biến đổi gồm: bước 1 là $R_2 \to R_2 - 2R_1$, bước 2 là $R_1 \to 3R_1$, bước 3 là $R_1 \leftrightarrow R_2$. Hãy viết dãy phép biến đổi ngược đưa ma trận kết quả quay lại ma trận ban đầu (chú ý thứ tự).
+**Bài 02-01.** Một bạn học sinh thực hiện dãy phép biến đổi gồm: bước 1 là $R_2 \to R_2 - 2R_1$, bước 2 là $R_1 \to 3R_1$, bước 3 là $R_1 \leftrightarrow R_2$. Hãy viết dãy phép biến đổi ngược đưa ma trận kết quả quay lại ma trận ban đầu (chú ý thứ tự).
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -169,7 +169,7 @@ Phải đảo ngược theo thứ tự từ cuối lên đầu:
 
 </details>
 
-**Bài 2.2.** Giải thích ngắn gọn: nếu ta đổi chỗ hai cột của phần hệ số $A$ trong ma trận mở rộng $[A \mid b]$, tập nghiệm của hệ có giữ nguyên không? Nếu không, tập nghiệm thay đổi như thế nào?
+**Bài 02-02.** Giải thích ngắn gọn: nếu ta đổi chỗ hai cột của phần hệ số $A$ trong ma trận mở rộng $[A \mid b]$, tập nghiệm của hệ có giữ nguyên không? Nếu không, tập nghiệm thay đổi như thế nào?
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -180,7 +180,7 @@ Tập nghiệm không giữ nguyên. Đổi chỗ cột $j$ và cột $k$ của 
 
 ### Tầng 3: Vận dụng — Giải quyết vấn đề
 
-**Bài 3.1.** Chỉ dùng các phép biến đổi sơ cấp trên hàng trên ma trận mở rộng, hãy giải hệ:
+**Bài 03-01.** Chỉ dùng các phép biến đổi sơ cấp trên hàng trên ma trận mở rộng, hãy giải hệ:
 $$
 \begin{cases}
 x + 2y - z = 3, \\
@@ -198,7 +198,7 @@ Ma trận mở rộng $\left[\begin{array}{rrr|r} 1 & 2 & -1 & 3 \\ 2 & 5 & 1 & 
 
 </details>
 
-**Bài 3.2.** Tìm điều kiện của $k$ để hai ma trận $\begin{bmatrix} 1 & 3 \\ 2 & k \end{bmatrix}$ và $\begin{bmatrix} 1 & 3 \\ 0 & 1 \end{bmatrix}$ tương đương hàng với nhau.
+**Bài 03-02.** Tìm điều kiện của $k$ để hai ma trận $\begin{bmatrix} 1 & 3 \\ 2 & k \end{bmatrix}$ và $\begin{bmatrix} 1 & 3 \\ 0 & 1 \end{bmatrix}$ tương đương hàng với nhau.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
@@ -212,18 +212,18 @@ Vậy điều kiện là $k \ne 6$.
 
 ### Tầng 4: Phân tích & Chứng minh
 
-**Bài 4.1.** Chứng minh rằng phép cộng một bội của hàng $j$ vào hàng $i$ ($R_i \to R_i + c R_j$ với $j \ne i$) bảo toàn tính chất: nếu hai ma trận $A$ và $B$ tương đương hàng và $A$ có một hàng toàn số $0$, liệu $B$ có nhất thiết phải có một hàng toàn số $0$ không? Giải thích hoặc chứng minh.
+**Bài 04-01.** Chứng minh rằng phép cộng một bội của hàng $j$ vào hàng $i$ ($R_i \to R_i + c R_j$ với $j \ne i$) bảo toàn tính chất: nếu hai ma trận $A$ và $B$ tương đương hàng và $A$ có một hàng toàn số $0$, liệu $B$ có nhất thiết phải có một hàng toàn số $0$ không? Giải thích hoặc chứng minh.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>
 
-**Không nhất thiết** theo nghĩa vị trí hàng cố định, nhưng **có** nếu xét theo tổng số hàng độc lập (hoặc thực chất $B$ không bắt buộc giữ nguyên hàng $0$ nếu ta cộng hàng khác $0$ vào hàng $0$: ví dụ $\begin{bmatrix} 1 & 2 \\ 0 & 0 \end{bmatrix} \xrightarrow{R_2 \to R_2 + R_1} \begin{bmatrix} 1 & 2 \\ 1 & 2 \end{bmatrix}$ không còn hàng nào toàn số $0$ nữa!). Tuy nhiên, ở Bài 2.4 ta sẽ thấy hai ma trận tương đương hàng luôn có cùng *hạng*, nên từ $B$ ta luôn biến đổi hàng được về một ma trận có hàng toàn số $0$.
+**Không nhất thiết** theo nghĩa vị trí hàng cố định, nhưng **có** nếu xét theo tổng số hàng độc lập (hoặc thực chất $B$ không bắt buộc giữ nguyên hàng $0$ nếu ta cộng hàng khác $0$ vào hàng $0$: ví dụ $\begin{bmatrix} 1 & 2 \\ 0 & 0 \end{bmatrix} \xrightarrow{R_2 \to R_2 + R_1} \begin{bmatrix} 1 & 2 \\ 1 & 2 \end{bmatrix}$ không còn hàng nào toàn số $0$ nữa!). Tuy nhiên, ở Bài 02-04 ta sẽ thấy hai ma trận tương đương hàng luôn có cùng *hạng*, nên từ $B$ ta luôn biến đổi hàng được về một ma trận có hàng toàn số $0$.
 
 </details>
 
 ### Tầng 5: Mở rộng & Lập trình
 
-**Bài 5.1.** Hãy viết ba hàm Python nhỏ `swap_rows(M, i, j)`, `scale_row(M, i, c)` (kiểm tra `c != 0`), và `add_row_multiple(M, i, j, c)` dùng `fractions.Fraction` (hoặc `numpy.ndarray` kiểu `float`) sao cho không làm thay đổi ma trận gốc (trả về bản sao hoặc kiểm soát rõ ràng). Thử nghiệm trên hệ của Bài 1.1 và viết hàm kiểm tra tính khả nghịch bằng cách áp dụng dãy phép biến đổi ngược để thu lại đúng ma trận ban đầu.
+**Bài 05-01.** Hãy viết ba hàm Python nhỏ `swap_rows(M, i, j)`, `scale_row(M, i, c)` (kiểm tra `c != 0`), và `add_row_multiple(M, i, j, c)` dùng `fractions.Fraction` (hoặc `numpy.ndarray` kiểu `float`) sao cho không làm thay đổi ma trận gốc (trả về bản sao hoặc kiểm soát rõ ràng). Thử nghiệm trên hệ của Bài 01-01 và viết hàm kiểm tra tính khả nghịch bằng cách áp dụng dãy phép biến đổi ngược để thu lại đúng ma trận ban đầu.
 
 **Luyện tập thêm.**
 

@@ -78,7 +78,7 @@ $$
 Ngược lại, nếu $v_j = \sum_{i \ne j} a_i v_i$ thì $\sum_{i \ne j} a_i v_i - v_j = 0$ là một hệ thức phụ thuộc, vì hệ số của $v_j$ là $-1 \ne 0$.
 </div>
 
-Kết hợp với Định lý 2 của Bài 1.4: trong một họ phụ thuộc, bỏ đi vector thừa $v_j$ thì span không đổi. Họ độc lập là họ không có vector nào thừa.
+Kết hợp với Định lý 2 của Bài 01-04: trong một họ phụ thuộc, bỏ đi vector thừa $v_j$ thì span không đổi. Họ độc lập là họ không có vector nào thừa.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 2 (Hệ số duy nhất).** Họ $v_1, \dots, v_k$ độc lập tuyến tính khi và chỉ khi mọi vector $b \in \operatorname{span}\{v_1, \dots, v_k\}$ được viết *duy nhất* dưới dạng $b = c_1 v_1 + \cdots + c_k v_k$.
@@ -90,14 +90,14 @@ Kết hợp với Định lý 2 của Bài 1.4: trong một họ phụ thuộc, 
 Ngược lại, giả sử mọi $b$ trong span có cách viết duy nhất. Lấy $b = 0$: tổ hợp tầm thường là một cách viết, nên đó là cách duy nhất. Đây chính là định nghĩa độc lập tuyến tính.
 </div>
 
-Định lý 2 là lý do ta cần họ độc lập: khi đó các hệ số $c_i$ là "toạ độ" của $b$, giống như toạ độ $(x, y)$ trên mặt phẳng. Chương 05 gọi một họ độc lập sinh ra cả không gian là *cơ sở*.
+Định lý 2 là lý do ta cần họ độc lập: khi đó các hệ số $c_i$ là "tọa độ" của $b$, giống như tọa độ $(x, y)$ trên mặt phẳng. Chương 05 gọi một họ độc lập sinh ra cả không gian là *cơ sở*.
 
 <div class="textbook-theorem" markdown="1">
 **Định lý 3 (Quá nhiều vector thì phụ thuộc).** Mọi họ gồm nhiều hơn $n$ vector trong $\mathbb{R}^n$ đều phụ thuộc tuyến tính.
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh (cho $n = 2$).** Cho $u, v, w \in \mathbb{R}^2$. Nếu $u, v$ cùng phương thì họ đã phụ thuộc. Nếu không, theo cách làm ở Ví dụ 2 của Bài 1.4, $u, v$ sinh ra $\mathbb{R}^2$, nên $w$ là tổ hợp của $u, v$, và theo Định lý 1 họ phụ thuộc. Với $n$ tổng quát, đẳng thức $\sum c_i v_i = 0$ là một hệ thuần nhất $n$ phương trình, $k > n$ ẩn; Bài 2.5 chứng minh hệ như vậy luôn có nghiệm khác không.
+**Chứng minh (cho $n = 2$).** Cho $u, v, w \in \mathbb{R}^2$. Nếu $u, v$ cùng phương thì họ đã phụ thuộc. Nếu không, theo cách làm ở Ví dụ 2 của Bài 01-04, $u, v$ sinh ra $\mathbb{R}^2$, nên $w$ là tổ hợp của $u, v$, và theo Định lý 1 họ phụ thuộc. Với $n$ tổng quát, đẳng thức $\sum c_i v_i = 0$ là một hệ thuần nhất $n$ phương trình, $k > n$ ẩn; Bài 02-05 chứng minh hệ như vậy luôn có nghiệm khác không.
 </div>
 
 ## 4. Ví dụ minh họa và Tính toán

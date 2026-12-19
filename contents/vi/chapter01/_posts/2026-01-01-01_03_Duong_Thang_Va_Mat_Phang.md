@@ -23,7 +23,7 @@ excerpt: "Phương trình tham số và phương trình tổng quát của đư�
 
 ## 1. Bài toán mở đầu
 
-Trong một trò chơi 3D, camera ở gốc toạ độ nhìn theo hướng $d = (1, 1, 1)$. Phía trước có một bức tường phẳng đi qua ba điểm $(1, 0, 0)$, $(0, 2, 0)$, $(0, 0, 3)$.
+Trong một trò chơi 3D, camera ở gốc tọa độ nhìn theo hướng $d = (1, 1, 1)$. Phía trước có một bức tường phẳng đi qua ba điểm $(1, 0, 0)$, $(0, 2, 0)$, $(0, 0, 3)$.
 
 **Câu hỏi:** Làm thế nào để mô tả tia nhìn và bức tường bằng vector để xác định chính xác điểm tia nhìn chạm vào tường, cũng như tính khoảng cách từ một điểm bất kỳ tới bức tường đó?
 
@@ -38,7 +38,7 @@ Trong một trò chơi 3D, camera ở gốc toạ độ nhìn theo hướng $d =
 
 ### Video ngắn: Đường thẳng tham số x(t) = p₀ + tv & Mặt phẳng pháp tuyến n·(x − p₀) = 0
 
-{% include reel.html src="la-0103-lines-and-planes.mp4" caption="Video dài 3 phút 04 giây: Trực quan hoá đường thẳng tham số, kiểm chứng tích vô hướng pháp tuyến n·(x − p₀) = 0, tính tay khoảng cách điểm đến mặt phẳng và cầu nối sang hệ Ax = b (có nhạc nền nhẹ)." %}
+{% include reel.html src="la-0103-lines-and-planes.mp4" caption="Video dài 3 phút 04 giây: Trực quan hóa đường thẳng tham số, kiểm chứng tích vô hướng pháp tuyến n·(x − p₀) = 0, tính tay khoảng cách điểm đến mặt phẳng và cầu nối sang hệ Ax = b (có nhạc nền nhẹ)." %}
 
 ### Tương tác: Đường thẳng và mặt phẳng trong ℝ³
 
@@ -180,7 +180,7 @@ Nếu $n \cdot d = 0$, tia song song với mặt phẳng và không chạm. Nế
 **Bậc 2: Hiểu khái niệm.**
 
 3. Hai phương trình tham số $x = (1, 2, 3) + t(2, -4, 6)$ và $x = (3, -2, 9) + s(-1, 2, -3)$ có biểu diễn cùng một đường thẳng trong $\mathbb{R}^3$ không? Giải thích.
-4. Một mặt phẳng đi qua gốc toạ độ $(0, 0, 0)$ có phương trình tổng quát đặc biệt ở điểm nào? Khi đó hệ số $d$ bằng bao nhiêu?
+4. Một mặt phẳng đi qua gốc tọa độ $(0, 0, 0)$ có phương trình tổng quát đặc biệt ở điểm nào? Khi đó hệ số $d$ bằng bao nhiêu?
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 2)</summary>
@@ -307,7 +307,7 @@ $$3(x - 1) + 1(y - 0) - 2(z + 2) = 0 \iff 3x + y - 2z = 7.$$
 
 </details>
 
-**Bài tập 10 (vận dụng).** Trong dò tia (ray tracing), một tia xuất phát từ $O = (0, 0, 5)$ theo hướng $d = (1, 2, -2)$ hướng tới mặt phẳng $z = 1$. Tia có cắt mặt phẳng không? Nếu có, tìm toạ độ điểm va chạm và giá trị $t$.
+**Bài tập 10 (vận dụng).** Trong dò tia (ray tracing), một tia xuất phát từ $O = (0, 0, 5)$ theo hướng $d = (1, 2, -2)$ hướng tới mặt phẳng $z = 1$. Tia có cắt mặt phẳng không? Nếu có, tìm tọa độ điểm va chạm và giá trị $t$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý</summary>

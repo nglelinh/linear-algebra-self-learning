@@ -14,7 +14,7 @@ excerpt: "Biến một cơ sở bất kỳ thành cơ sở trực chuẩn bằng
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- áp dụng quá trình Gram–Schmidt để trực chuẩn hoá một cơ sở của $\mathbb{R}^n$ hoặc của một không gian hàm;
+- áp dụng quá trình Gram–Schmidt để trực chuẩn hóa một cơ sở của $\mathbb{R}^n$ hoặc của một không gian hàm;
 - giải thích vì sao các vector thu được căng cùng các không gian con $\operatorname{span}\{a_1, \dots, a_j\}$;
 - phân biệt Gram–Schmidt cổ điển và cải tiến, và nhận biết hiện tượng mất trực giao do sai số dấu phẩy động trên máy tính.
 
@@ -22,7 +22,7 @@ excerpt: "Biến một cơ sở bất kỳ thành cơ sở trực chuẩn bằng
 
 ## 1. Bài toán mở đầu
 
-Bài 07-03 và 07-04 cho thấy cơ sở trực chuẩn làm mọi thứ trở nên đơn giản: toạ độ chỉ là tích vô hướng, còn hình chiếu là tổng các hình chiếu lên từng vector. Nhưng trong thực tế, các không gian con thường được cho bằng một cơ sở *không* trực giao, chẳng hạn mặt phẳng căng bởi $a_1 = (1, 1, 0)$ và $a_2 = (1, 0, 1)$.
+Bài 07-03 và 07-04 cho thấy cơ sở trực chuẩn làm mọi thứ trở nên đơn giản: tọa độ chỉ là tích vô hướng, còn hình chiếu là tổng các hình chiếu lên từng vector. Nhưng trong thực tế, các không gian con thường được cho bằng một cơ sở *không* trực giao, chẳng hạn mặt phẳng căng bởi $a_1 = (1, 1, 0)$ và $a_2 = (1, 0, 1)$.
 
 **Câu hỏi:** Làm sao "nắn" một cơ sở bất kỳ $\{a_1, \dots, a_k\}$ thành một cơ sở trực chuẩn $\{q_1, \dots, q_k\}$ mà vẫn giữ nguyên từng không gian con sinh bởi $j$ vector đầu tiên, và thuật toán này hành xử ra sao khi chạy trên máy tính?
 
@@ -34,7 +34,7 @@ Trên máy tính dùng số thực dấu phẩy động, nếu ta tính tất c�
 
 ### Minh hoạ tương tác
 
-{% include interactive-frame.html path="interactives/chapter07/gram_schmidt.html" title="Minh hoạ: Gram–Schmidt từng bước" description="Bấm ▶ để trừ hình chiếu và chuẩn hoá từng vectơ; bảng eᵢ·eⱼ kiểm tra tính trực chuẩn." height="760px" %}
+{% include interactive-frame.html path="interactives/chapter07/gram_schmidt.html" title="Minh hoạ: Gram–Schmidt từng bước" description="Bấm ▶ để trừ hình chiếu và chuẩn hóa từng vector; bảng eᵢ·eⱼ kiểm tra tính trực chuẩn." height="760px" %}
 
 ### Video ngắn: Gram–Schmidt từng bước
 
@@ -87,7 +87,7 @@ Trên ma trận Hilbert $10 \times 10$, sai lệch $\max \lvert Q^TQ - I \rvert$
 ## 4. Ví dụ minh họa và Tính toán
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 1 (trực chuẩn hoá trong $\mathbb{R}^3$).** Trực chuẩn hoá $a_1 = (1, 1, 0)$, $a_2 = (1, 0, 1)$, $a_3 = (0, 1, 1)$.
+**Ví dụ 1 (trực chuẩn hóa trong $\mathbb{R}^3$).** Trực chuẩn hóa $a_1 = (1, 1, 0)$, $a_2 = (1, 0, 1)$, $a_3 = (0, 1, 1)$.
 
 *Bước 1.* $v_1 = (1, 1, 0)$, $q_1 = \tfrac{1}{\sqrt{2}}(1, 1, 0)$.
 
@@ -125,7 +125,7 @@ Trong $C[-\pi, \pi]$, các hàm $1, \cos x, \sin x, \cos 2x, \sin 2x, \dots$ đ�
 <details markdown="1">
 <summary>Đáp án</summary>
 
-$q_1 = (1, 0, 0)$. Với $a_2 = (3, 4, 0)$: $v_2 = (3, 4, 0) - 3(1, 0, 0) = (0, 4, 0)$, chuẩn hoá được $q_2 = (0, 1, 0)$.
+$q_1 = (1, 0, 0)$. Với $a_2 = (3, 4, 0)$: $v_2 = (3, 4, 0) - 3(1, 0, 0) = (0, 4, 0)$, chuẩn hóa được $q_2 = (0, 1, 0)$.
 
 </details>
 
@@ -136,7 +136,7 @@ $q_1 = (1, 0, 0)$. Với $a_2 = (3, 4, 0)$: $v_2 = (3, 4, 0) - 3(1, 0, 0) = (0, 
 
 $v_1 = (1, 1, -1)$, $\lVert v_1 \rVert = \sqrt{3}$, nên $q_1 = \frac{1}{\sqrt{3}}(1, 1, -1)$.
 $a_2 \cdot v_1 = 1 - 1 - 1 = -1$, nên $v_2 = (1, -1, 1) - \frac{-1}{3}(1, 1, -1) = \left(\frac{4}{3}, -\frac{2}{3}, \frac{2}{3}\right)$. Lấy bội $3v_2 = (4, -2, 2)$ hoặc $w_2 = (2, -1, 1)$, có $\lVert w_2 \rVert = \sqrt{6}$, nên $q_2 = \frac{1}{\sqrt{6}}(2, -1, 1)$.
-Cuối cùng $a_3 \cdot q_1 = -\frac{1}{\sqrt{3}}$ và $a_3 \cdot q_2 = -\frac{2}{\sqrt{6}}$, nên $v_3 = (-1, 1, 1) + \frac{1}{3}(1, 1, -1) + \frac{1}{3}(2, -1, 1) = (0, 1, 1)$, chuẩn hoá được $q_3 = \frac{1}{\sqrt{2}}(0, 1, 1)$.
+Cuối cùng $a_3 \cdot q_1 = -\frac{1}{\sqrt{3}}$ và $a_3 \cdot q_2 = -\frac{2}{\sqrt{6}}$, nên $v_3 = (-1, 1, 1) + \frac{1}{3}(1, 1, -1) + \frac{1}{3}(2, -1, 1) = (0, 1, 1)$, chuẩn hóa được $q_3 = \frac{1}{\sqrt{2}}(0, 1, 1)$.
 
 </details>
 
@@ -162,7 +162,7 @@ Nếu tất cả $v_1, \dots, v_{j-1}$ đều khác $0$ (nếu có vector $0$ tr
 
 **Luyện tập thêm.**
 
-**Bài tập 1.** Trực chuẩn hoá $(1, 1, 1)$, $(0, 1, 1)$, $(0, 0, 1)$.
+**Bài tập 1.** Trực chuẩn hóa $(1, 1, 1)$, $(0, 1, 1)$, $(0, 0, 1)$.
 
 <details>
 <summary>Đáp án</summary>
@@ -189,12 +189,12 @@ $v_2 = (2, 4) - \tfrac{10}{5}(1, 2) = 0$, nên không chia được cho chuẩn.
 
 </details>
 
-**Bài tập 4.** Trong $C[0, 1]$ với tích vô hướng tích phân, trực giao hoá $1, x$.
+**Bài tập 4.** Trong $C[0, 1]$ với tích vô hướng tích phân, trực giao hóa $1, x$.
 
 <details>
 <summary>Đáp án</summary>
 
-$v_1 = 1$, $v_2 = x - \frac{\langle x, 1 \rangle}{\langle 1, 1 \rangle} = x - \tfrac{1}{2}$. Chuẩn hoá: $\lVert x - \tfrac{1}{2} \rVert^2 = \int_0^1 (x - \tfrac12)^2 dx = \tfrac{1}{12}$, nên $q_2 = \sqrt{12}\,(x - \tfrac{1}{2})$.
+$v_1 = 1$, $v_2 = x - \frac{\langle x, 1 \rangle}{\langle 1, 1 \rangle} = x - \tfrac{1}{2}$. Chuẩn hóa: $\lVert x - \tfrac{1}{2} \rVert^2 = \int_0^1 (x - \tfrac12)^2 dx = \tfrac{1}{12}$, nên $q_2 = \sqrt{12}\,(x - \tfrac{1}{2})$.
 
 </details>
 

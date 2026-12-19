@@ -44,7 +44,7 @@ Khi trị riêng $\lambda$ lặp lại $m$ lần trong $p_A(\lambda)$, ta kỳ v
 
 ### Tương tác: Không gian riêng và bội của trị riêng
 
-{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=shear" title="Minh hoạ: không gian riêng và bội của trị riêng" description="So sánh 2I (mọi vectơ đều riêng) với phép trượt (λ kép nhưng chỉ một hướng riêng)." height="660px" %}
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=eig&preset=shear" title="Minh hoạ: không gian riêng và bội của trị riêng" description="So sánh 2I (mọi vector đều riêng) với phép trượt (λ kép nhưng chỉ một hướng riêng)." height="660px" %}
 
 ### Video ngắn: Không gian riêng và bội đại số — bội hình học
 
@@ -104,7 +104,7 @@ Hai ví dụ trên dẫn thẳng tới tiêu chí ở Bài 09-04: ma trận có 
 
 ## 5. Ứng dụng
 
-**Trạng thái suy biến trong cơ học lượng tử.** Trong cơ học lượng tử, các mức năng lượng của một hệ là trị riêng của một toán tử (ma trận) đối xứng, gọi là Hamiltonian, và các trạng thái là vector riêng. Một mức năng lượng có bội hình học lớn hơn $1$ gọi là *suy biến*: nhiều trạng thái độc lập có cùng năng lượng, thường do đối xứng của hệ (như $A$ ở Ví dụ 1 có đối xứng hoán vị ba toạ độ). Khi đặt hệ vào từ trường, đối xứng bị phá vỡ và mức suy biến tách thành nhiều mức gần nhau (hiệu ứng Zeeman), quan sát được bằng phổ kế.
+**Trạng thái suy biến trong cơ học lượng tử.** Trong cơ học lượng tử, các mức năng lượng của một hệ là trị riêng của một toán tử (ma trận) đối xứng, gọi là Hamiltonian, và các trạng thái là vector riêng. Một mức năng lượng có bội hình học lớn hơn $1$ gọi là *suy biến*: nhiều trạng thái độc lập có cùng năng lượng, thường do đối xứng của hệ (như $A$ ở Ví dụ 1 có đối xứng hoán vị ba tọa độ). Khi đặt hệ vào từ trường, đối xứng bị phá vỡ và mức suy biến tách thành nhiều mức gần nhau (hiệu ứng Zeeman), quan sát được bằng phổ kế.
 
 ## 6. Bài tập và mở rộng
 
@@ -198,7 +198,7 @@ $E_1 = W$ (bội $2$) và $E_0 = W^\perp$ (bội $1$). Bội đại số bằng 
 <details>
 <summary>Đáp án</summary>
 
-$A(Bv) = B(Av) = B(\lambda v) = \lambda (Bv)$. Kết quả này là bước quan trọng để chéo hoá đồng thời các ma trận giao hoán.
+$A(Bv) = B(Av) = B(\lambda v) = \lambda (Bv)$. Kết quả này là bước quan trọng để chéo hóa đồng thời các ma trận giao hoán.
 
 </details>
 

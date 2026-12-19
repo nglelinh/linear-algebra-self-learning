@@ -17,7 +17,7 @@ excerpt: "Hợp hai ánh xạ ứng với tích ma trận, ánh xạ khả ngh�
 - tính ma trận của hợp hai ánh xạ tuyến tính bằng tích ma trận;
 - kiểm tra một ánh xạ tuyến tính có khả nghịch và tìm ánh xạ ngược;
 - định nghĩa đẳng cấu và chứng minh hai không gian hữu hạn chiều đẳng cấu khi và chỉ khi cùng số chiều;
-- dùng đẳng cấu toạ độ để chuyển bài toán về $\mathbb{R}^n$.
+- dùng đẳng cấu tọa độ để chuyển bài toán về $\mathbb{R}^n$.
 
 </div>
 
@@ -29,13 +29,13 @@ $$
 R_\beta R_\alpha = \begin{bmatrix} \cos\beta & -\sin\beta \\ \sin\beta & \cos\beta \end{bmatrix} \begin{bmatrix} \cos\alpha & -\sin\alpha \\ \sin\alpha & \cos\alpha \end{bmatrix} = \begin{bmatrix} \cos(\alpha + \beta) & -\sin(\alpha + \beta) \\ \sin(\alpha + \beta) & \cos(\alpha + \beta) \end{bmatrix} .
 $$
 
-So sánh phần tử góc trên trái: $\cos(\alpha + \beta) = \cos\beta\cos\alpha - \sin\beta\sin\alpha$. Công thức cộng lượng giác hoá ra chỉ là phép nhân hai ma trận quay. Và quay góc $-\alpha$ thì hoàn tác phép quay góc $\alpha$: $R_{-\alpha} = R_\alpha^{-1}$.
+So sánh phần tử góc trên trái: $\cos(\alpha + \beta) = \cos\beta\cos\alpha - \sin\beta\sin\alpha$. Công thức cộng lượng giác hóa ra chỉ là phép nhân hai ma trận quay. Và quay góc $-\alpha$ thì hoàn tác phép quay góc $\alpha$: $R_{-\alpha} = R_\alpha^{-1}$.
 
 **Câu hỏi:** Phép hợp và phép nghịch đảo các ánh xạ tuyến tính liên hệ như thế nào với tích và nghịch đảo ma trận, và khi nào hai không gian vector tuy khác hình thức ($P_3$, $M_{2 \times 2}$, $\mathbb{R}^4$) nhưng thực chất "giống hệt nhau" về mặt cấu trúc đại số?
 
 ## 2. Trực giác và Khám phá
 
-Khi ghép hai ánh xạ tuyến tính $T : U \to V$ rồi $S : V \to W$, ta đi qua hai bước liên tiếp: $u \mapsto T(u) \mapsto S(T(u))$. Ở mức độ toạ độ, mỗi bước là một phép nhân ma trận, nên thực hiện liên tiếp hai bước chính là nhân hai ma trận với nhau (phép làm trước đặt bên phải). Vì vậy phép nhân ma trận có tính kết hợp tự nhiên: ghép ba ánh xạ không phụ thuộc vào việc nhóm hai bước đầu hay hai bước cuối.
+Khi ghép hai ánh xạ tuyến tính $T : U \to V$ rồi $S : V \to W$, ta đi qua hai bước liên tiếp: $u \mapsto T(u) \mapsto S(T(u))$. Ở mức độ tọa độ, mỗi bước là một phép nhân ma trận, nên thực hiện liên tiếp hai bước chính là nhân hai ma trận với nhau (phép làm trước đặt bên phải). Vì vậy phép nhân ma trận có tính kết hợp tự nhiên: ghép ba ánh xạ không phụ thuộc vào việc nhóm hai bước đầu hay hai bước cuối.
 
 Nếu một phép biến đổi $T$ có thể "hoàn tác" hoàn toàn mà không mất thông tin (như phép quay, phép lật), thì quá trình đi ngược lại $T^{-1}$ cũng là một ánh xạ tuyến tính và tương ứng với ma trận nghịch đảo $A^{-1}$. Ngược lại, nếu $\det A = 0$, một phần không gian bị ép về $0$ nên không thể khôi phục được. Hãy kéo thanh trượt $t$ trong minh hoạ dưới đây để quan sát ma trận nghịch đảo đưa lưới biến dạng trở về ban đầu:
 
@@ -56,10 +56,10 @@ $$
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** $S(T(au + bv)) = S(aT(u) + bT(v)) = aS(T(u)) + bS(T(v))$. Với mọi $u$, theo Định lý 2 Bài 6.2: $[S(T(u))]_D = [S]_{D \leftarrow C} [T(u)]_C = [S]_{D \leftarrow C} [T]_{C \leftarrow B} [u]_B$. Ma trận của $S \circ T$ được xác định duy nhất bởi đẳng thức này với mọi $[u]_B$.
+**Chứng minh.** $S(T(au + bv)) = S(aT(u) + bT(v)) = aS(T(u)) + bS(T(v))$. Với mọi $u$, theo Định lý 2 Bài 06-02: $[S(T(u))]_D = [S]_{D \leftarrow C} [T(u)]_C = [S]_{D \leftarrow C} [T]_{C \leftarrow B} [u]_B$. Ma trận của $S \circ T$ được xác định duy nhất bởi đẳng thức này với mọi $[u]_B$.
 </div>
 
-Đây là lý do phép nhân ma trận được định nghĩa như ở Bài 3.1: nó mã hoá phép hợp ánh xạ. Tính kết hợp $(AB)C = A(BC)$ cũng là hiển nhiên khi nhìn bằng hợp ánh xạ.
+Đây là lý do phép nhân ma trận được định nghĩa như ở Bài 03-01: nó mã hóa phép hợp ánh xạ. Tính kết hợp $(AB)C = A(BC)$ cũng là hiển nhiên khi nhìn bằng hợp ánh xạ.
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa 1 (Ánh xạ khả nghịch và đẳng cấu).** Ánh xạ tuyến tính $T : V \to W$ là *khả nghịch* nếu có ánh xạ $T^{-1} : W \to V$ với $T^{-1} \circ T = \operatorname{id}_V$ và $T \circ T^{-1} = \operatorname{id}_W$. Một ánh xạ tuyến tính khả nghịch gọi là một *đẳng cấu*. Nếu có đẳng cấu từ $V$ sang $W$, ta nói $V$ và $W$ *đẳng cấu*, viết $V \cong W$.
@@ -73,18 +73,18 @@ $$
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** (1) Song ánh thì có ánh xạ ngược (theo nghĩa tập hợp). Nó tuyến tính: với $w_1 = T(v_1)$, $w_2 = T(v_2)$, ta có $T(av_1 + bv_2) = aw_1 + bw_2$, nên $T^{-1}(aw_1 + bw_2) = av_1 + bv_2 = aT^{-1}(w_1) + bT^{-1}(w_2)$. (2) Nếu $T$ khả nghịch, theo Định lý 1, $[T^{-1}][T] = [\operatorname{id}_V]_{B \leftarrow B} = I$ và tương tự theo thứ tự kia. Ngược lại, nếu $A = [T]$ khả nghịch thì $\operatorname{Nul} A = \{0\}$, nên $\ker T = \{0\}$, $T$ đơn ánh, và theo Hệ quả 1 Bài 6.3 cũng toàn ánh.
+**Chứng minh.** (1) Song ánh thì có ánh xạ ngược (theo nghĩa tập hợp). Nó tuyến tính: với $w_1 = T(v_1)$, $w_2 = T(v_2)$, ta có $T(av_1 + bv_2) = aw_1 + bw_2$, nên $T^{-1}(aw_1 + bw_2) = av_1 + bv_2 = aT^{-1}(w_1) + bT^{-1}(w_2)$. (2) Nếu $T$ khả nghịch, theo Định lý 1, $[T^{-1}][T] = [\operatorname{id}_V]_{B \leftarrow B} = I$ và tương tự theo thứ tự kia. Ngược lại, nếu $A = [T]$ khả nghịch thì $\operatorname{Nul} A = \{0\}$, nên $\ker T = \{0\}$, $T$ đơn ánh, và theo Hệ quả 1 Bài 06-03 cũng toàn ánh.
 </div>
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 3.** Hai không gian vector hữu hạn chiều đẳng cấu khi và chỉ khi chúng có cùng số chiều. Đặc biệt, mọi không gian $n$ chiều đẳng cấu với $\mathbb{R}^n$ qua ánh xạ toạ độ $v \mapsto [v]_B$.
+**Định lý 3.** Hai không gian vector hữu hạn chiều đẳng cấu khi và chỉ khi chúng có cùng số chiều. Đặc biệt, mọi không gian $n$ chiều đẳng cấu với $\mathbb{R}^n$ qua ánh xạ tọa độ $v \mapsto [v]_B$.
 </div>
 
 <div class="textbook-proof" markdown="1">
-**Chứng minh.** Nếu $T : V \to W$ là đẳng cấu thì $\ker T = \{0\}$ và $\operatorname{im} T = W$, nên theo Định lý 2 Bài 6.3, $\dim V = 0 + \dim W$. Ngược lại, nếu $\dim V = \dim W = n$ với cơ sở $b_1, \dots, b_n$ và $c_1, \dots, c_n$, ánh xạ tuyến tính $T(b_i) = c_i$ (Định lý 2 Bài 6.1) có ma trận $I$ trong hai cơ sở này, nên khả nghịch.
+**Chứng minh.** Nếu $T : V \to W$ là đẳng cấu thì $\ker T = \{0\}$ và $\operatorname{im} T = W$, nên theo Định lý 2 Bài 06-03, $\dim V = 0 + \dim W$. Ngược lại, nếu $\dim V = \dim W = n$ với cơ sở $b_1, \dots, b_n$ và $c_1, \dots, c_n$, ánh xạ tuyến tính $T(b_i) = c_i$ (Định lý 2 Bài 06-01) có ma trận $I$ trong hai cơ sở này, nên khả nghịch.
 </div>
 
-Ý nghĩa: về mặt đại số tuyến tính, $P_3$, $M_{2 \times 2}$ và $\mathbb{R}^4$ là "cùng một không gian" với ba cách đặt tên khác nhau. Mọi câu hỏi về độc lập, span, cơ sở trên $P_3$ có thể giải bằng ma trận trong $\mathbb{R}^4$, như ta đã làm ở Bài 5.6 và 5.7.
+Ý nghĩa: về mặt đại số tuyến tính, $P_3$, $M_{2 \times 2}$ và $\mathbb{R}^4$ là "cùng một không gian" với ba cách đặt tên khác nhau. Mọi câu hỏi về độc lập, span, cơ sở trên $P_3$ có thể giải bằng ma trận trong $\mathbb{R}^4$, như ta đã làm ở Bài 05-06 và 5.7.
 
 ## 4. Ví dụ minh họa và Tính toán
 
@@ -93,7 +93,7 @@ $$
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2.** $T : P_2 \to \mathbb{R}^3$, $T(p) = (p(0), p(1), p(2))$ là đẳng cấu (Bài tập 5, Bài 6.3). Ánh xạ ngược cho đa thức nội suy: $T^{-1}(a, b, c) = aL_0 + bL_1 + cL_2$.
+**Ví dụ 2.** $T : P_2 \to \mathbb{R}^3$, $T(p) = (p(0), p(1), p(2))$ là đẳng cấu (Bài tập 5, Bài 06-03). Ánh xạ ngược cho đa thức nội suy: $T^{-1}(a, b, c) = aL_0 + bL_1 + cL_2$.
 </div>
 
 <div class="textbook-example" markdown="1">
@@ -102,7 +102,7 @@ $$
 
 ## 5. Ứng dụng
 
-Trong phần mềm chỉnh ảnh, các phép quay, lật, co giãn đều là đẳng cấu, nên có thể hoàn tác chính xác bằng ma trận nghịch đảo. Phép "làm phẳng" ảnh về một đường (phép chiếu) thì không: thông tin đã mất ở hạt nhân. Trong mật mã Hill (Bài 3.3, 4.3), khoá $K$ phải là một đẳng cấu trên $(\mathbb{Z}_{26})^n$ để người nhận giải mã được; khoá có $\det K$ không khả nghịch modulo 26 sẽ biến hai bản rõ khác nhau thành cùng một bản mã.
+Trong phần mềm chỉnh ảnh, các phép quay, lật, co giãn đều là đẳng cấu, nên có thể hoàn tác chính xác bằng ma trận nghịch đảo. Phép "làm phẳng" ảnh về một đường (phép chiếu) thì không: thông tin đã mất ở hạt nhân. Trong mật mã Hill (Bài 03-03, 4.3), khóa $K$ phải là một đẳng cấu trên $(\mathbb{Z}_{26})^n$ để người nhận giải mã được; khóa có $\det K$ không khả nghịch modulo 26 sẽ biến hai bản rõ khác nhau thành cùng một bản mã.
 
 ## 6. Bài tập và mở rộng
 
@@ -260,7 +260,7 @@ Nếu $\sum c_i T(v_i) = \mathbf{0}$ thì $T(\sum c_i v_i) = \mathbf{0}$; vì $T
 ## Tóm tắt
 
 <div class="content-box summary-box textbook-block" markdown="1">
-- Ma trận của $S \circ T$ là $[S][T]$; phép nhân ma trận mã hoá phép hợp ánh xạ.
+- Ma trận của $S \circ T$ là $[S][T]$; phép nhân ma trận mã hóa phép hợp ánh xạ.
 - $T$ khả nghịch $\iff$ song ánh $\iff$ (khi cùng số chiều) ma trận khả nghịch; $[T^{-1}] = [T]^{-1}$.
-- $V \cong W \iff \dim V = \dim W$; mọi không gian $n$ chiều đẳng cấu với $\mathbb{R}^n$ qua toạ độ.
+- $V \cong W \iff \dim V = \dim W$; mọi không gian $n$ chiều đẳng cấu với $\mathbb{R}^n$ qua tọa độ.
 </div>

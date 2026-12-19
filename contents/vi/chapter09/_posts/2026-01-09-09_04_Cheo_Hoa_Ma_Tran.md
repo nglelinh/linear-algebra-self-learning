@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Chéo hoá ma trận"
+title: "Chéo hóa ma trận"
 chapter: '09'
 order: 4
 lang: vi
@@ -14,9 +14,9 @@ excerpt: "A = PDP⁻¹ khi A có n vector riêng độc lập; trong cơ sở ve
 
 **Mục tiêu học tập.** Sau bài này, người học có thể:
 
-- quyết định một ma trận có chéo hoá được không bằng các bội của trị riêng;
+- quyết định một ma trận có chéo hóa được không bằng các bội của trị riêng;
 - viết $A = PDP^{-1}$ với $P$ là ma trận các vector riêng và $D$ là ma trận chéo các trị riêng;
-- giải thích chéo hoá là đổi sang cơ sở vector riêng (Bài 06-05).
+- giải thích chéo hóa là đổi sang cơ sở vector riêng (Bài 06-05).
 
 </div>
 
@@ -24,34 +24,34 @@ excerpt: "A = PDP⁻¹ khi A có n vector riêng độc lập; trong cơ sở ve
 
 Ma trận chéo là loại ma trận dễ tính toán nhất: $D = \begin{bmatrix} 5 & 0 \\ 0 & 2 \end{bmatrix}$ chỉ kéo giãn trục $x$ gấp $5$ và trục $y$ gấp $2$; muốn tính $D^{100}$ ta chỉ việc lấy $\operatorname{diag}(5^{100}, 2^{100})$. Trong khi đó, ma trận $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$ không hề chéo, nhưng lại có vector riêng $(1, 1)$ ứng với $\lambda = 5$ và $(1, -2)$ ứng với $\lambda = 2$ (Bài 09-02).
 
-**Câu hỏi:** Nếu ta chọn hai vector riêng đó làm hệ trục toạ độ mới, ma trận $A$ có biến thành ma trận chéo $D$ không, và điều kiện nào bảo đảm mọi ma trận $n \times n$ làm được điều đó?
+**Câu hỏi:** Nếu ta chọn hai vector riêng đó làm hệ trục tọa độ mới, ma trận $A$ có biến thành ma trận chéo $D$ không, và điều kiện nào bảo đảm mọi ma trận $n \times n$ làm được điều đó?
 
-Nếu dùng $(1, 1)$ và $(1, -2)$ làm hệ trục toạ độ, $A$ cũng chỉ kéo giãn trục thứ nhất gấp $5$ và trục thứ hai gấp $2$: *trong hệ toạ độ đúng*, $A$ chính là $D$. Điều kiện để làm được phép đổi trục này là $A$ có đủ $n$ vector riêng độc lập tuyến tính lập thành một cơ sở của $\mathbb{R}^n$.
+Nếu dùng $(1, 1)$ và $(1, -2)$ làm hệ trục tọa độ, $A$ cũng chỉ kéo giãn trục thứ nhất gấp $5$ và trục thứ hai gấp $2$: *trong hệ tọa độ đúng*, $A$ chính là $D$. Điều kiện để làm được phép đổi trục này là $A$ có đủ $n$ vector riêng độc lập tuyến tính lập thành một cơ sở của $\mathbb{R}^n$.
 
 ## 2. Trực giác và Khám phá
 
-### Chéo hoá là đổi sang cơ sở vector riêng
+### Chéo hóa là đổi sang cơ sở vector riêng
 
-Theo Bài 06-05, $P^{-1}AP$ là ma trận của ánh xạ $x \mapsto Ax$ trong cơ sở gồm các cột của $P$. Chéo hoá nghĩa là tìm một cơ sở mà trong đó ánh xạ *tách rời* thành $n$ phép co giãn độc lập. Đọc $A = PDP^{-1}$ từ phải sang trái khi tác động lên $x$:
+Theo Bài 06-05, $P^{-1}AP$ là ma trận của ánh xạ $x \mapsto Ax$ trong cơ sở gồm các cột của $P$. Chéo hóa nghĩa là tìm một cơ sở mà trong đó ánh xạ *tách rời* thành $n$ phép co giãn độc lập. Đọc $A = PDP^{-1}$ từ phải sang trái khi tác động lên $x$:
 
-1. $P^{-1}x$: tính toạ độ của $x$ theo cơ sở vector riêng;
-2. $D$: nhân toạ độ thứ $i$ với $\lambda_i$;
-3. $P$: đổi về toạ độ chuẩn.
+1. $P^{-1}x$: tính tọa độ của $x$ theo cơ sở vector riêng;
+2. $D$: nhân tọa độ thứ $i$ với $\lambda_i$;
+3. $P$: đổi về tọa độ chuẩn.
 
-Đây là cách tư duy mạnh nhất của chương: mọi câu hỏi về $A$ (luỹ thừa, hàm mũ, hành vi dài hạn) trở thành câu hỏi về $n$ số $\lambda_i$.
+Đây là cách tư duy mạnh nhất của chương: mọi câu hỏi về $A$ (lũy thừa, hàm mũ, hành vi dài hạn) trở thành câu hỏi về $n$ số $\lambda_i$.
 
-### Tương tác: Chéo hoá A = PDP⁻¹ từng bước
+### Tương tác: Chéo hóa A = PDP⁻¹ từng bước
 
-{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=diag&preset=gen" title="Minh hoạ: chéo hoá A = PDP⁻¹ từng bước" description="Kéo thanh bước: P⁻¹ đổi sang toạ độ riêng, D kéo dãn, P đưa về." height="660px" %}
+{% include interactive-frame.html path="interactives/chapter09/tri_rieng.html?mode=diag&preset=gen" title="Minh hoạ: chéo hóa A = PDP⁻¹ từng bước" description="Kéo thanh bước: P⁻¹ đổi sang tọa độ riêng, D kéo dãn, P đưa về." height="660px" %}
 
-### Video ngắn: Chéo hoá: chọn trục để A chỉ còn kéo giãn
+### Video ngắn: Chéo hóa: chọn trục để A chỉ còn kéo giãn
 
-{% include reel.html src="diagonalization-eigenbasis.mp4" caption="A = P·D·P⁻¹ với A = [4 1; 2 3]: lưới dựng trên vectơ riêng, luỹ thừa A^k, tách biến, đếm hướng riêng và hệ x' = Ax." %}
+{% include reel.html src="diagonalization-eigenbasis.mp4" caption="A = P·D·P⁻¹ với A = [4 1; 2 3]: lưới dựng trên vector riêng, lũy thừa A^k, tách biến, đếm hướng riêng và hệ x' = Ax." %}
 
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
-**Định nghĩa 1 (Chéo hoá được).** Ma trận vuông $A$ là *chéo hoá được* nếu tồn tại ma trận khả nghịch $P$ và ma trận chéo $D$ sao cho
+**Định nghĩa 1 (Chéo hóa được).** Ma trận vuông $A$ là *chéo hóa được* nếu tồn tại ma trận khả nghịch $P$ và ma trận chéo $D$ sao cho
 
 $$
 A = PDP^{-1}, \quad\text{tương đương}\quad P^{-1}AP = D.
@@ -59,7 +59,7 @@ $$
 </div>
 
 <div class="textbook-theorem" markdown="1">
-**Định lý 1.** Ma trận $A$ cỡ $n \times n$ chéo hoá được khi và chỉ khi $A$ có $n$ vector riêng độc lập tuyến tính. Khi đó, nếu $v_1, \dots, v_n$ là các vector riêng độc lập với trị riêng $\lambda_1, \dots, \lambda_n$, thì
+**Định lý 1.** Ma trận $A$ cỡ $n \times n$ chéo hóa được khi và chỉ khi $A$ có $n$ vector riêng độc lập tuyến tính. Khi đó, nếu $v_1, \dots, v_n$ là các vector riêng độc lập với trị riêng $\lambda_1, \dots, \lambda_n$, thì
 
 $$
 P = \begin{bmatrix} v_1 & \cdots & v_n \end{bmatrix}, \qquad D = \operatorname{diag}(\lambda_1, \dots, \lambda_n).
@@ -73,8 +73,8 @@ $$
 <div class="textbook-theorem" markdown="1">
 **Hệ quả 1.**
 
-1. Nếu $A$ có $n$ trị riêng phân biệt thì $A$ chéo hoá được.
-2. Tổng quát, $A$ chéo hoá được (trên $\mathbb{R}$) khi và chỉ khi đa thức đặc trưng phân tích thành các nhân tử bậc nhất thực và với mọi trị riêng, bội hình học bằng bội đại số.
+1. Nếu $A$ có $n$ trị riêng phân biệt thì $A$ chéo hóa được.
+2. Tổng quát, $A$ chéo hóa được (trên $\mathbb{R}$) khi và chỉ khi đa thức đặc trưng phân tích thành các nhân tử bậc nhất thực và với mọi trị riêng, bội hình học bằng bội đại số.
 </div>
 
 <div class="textbook-proof" markdown="1">
@@ -98,24 +98,24 @@ Kiểm tra $AP = PD$: $AP = \begin{bmatrix} 5 & 2 \\ 5 & -4 \end{bmatrix}$ và $
 </div>
 
 <div class="textbook-example" markdown="1">
-**Ví dụ 2 (Ma trận $3 \times 3$ chéo hoá được và không chéo hoá được).** Với $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$ (Bài 09-03), trị riêng $1$ có bội đại số và hình học cùng bằng $2$, trị riêng $4$ có cả hai bội bằng $1$. Vậy $A$ chéo hoá được:
+**Ví dụ 2 (Ma trận $3 \times 3$ chéo hóa được và không chéo hóa được).** Với $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$ (Bài 09-03), trị riêng $1$ có bội đại số và hình học cùng bằng $2$, trị riêng $4$ có cả hai bội bằng $1$. Vậy $A$ chéo hóa được:
 
 $$
 P = \begin{bmatrix} 1 & 1 & 1 \\ 1 & -1 & 0 \\ 1 & 0 & -1 \end{bmatrix}, \qquad D = \operatorname{diag}(4, 1, 1).
 $$
 
-Ngược lại, phép trượt $\begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$ và ma trận $C$ ở Ví dụ 2 Bài 09-03 không chéo hoá được: bội hình học nhỏ hơn bội đại số.
+Ngược lại, phép trượt $\begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$ và ma trận $C$ ở Ví dụ 2 Bài 09-03 không chéo hóa được: bội hình học nhỏ hơn bội đại số.
 </div>
 
 ## 5. Ứng dụng
 
-**Tách rời các biến trong mô hình động lực.** Hai loài cùng sống trong một hệ sinh thái có số lượng $x_k$, $y_k$ mỗi năm thay đổi theo $\begin{bmatrix} x_{k+1} \\ y_{k+1} \end{bmatrix} = A\begin{bmatrix} x_k \\ y_k \end{bmatrix}$, hai biến ràng buộc lẫn nhau. Đổi biến $\begin{bmatrix} u \\ w \end{bmatrix} = P^{-1}\begin{bmatrix} x \\ y \end{bmatrix}$ cho $u_{k+1} = \lambda_1 u_k$, $w_{k+1} = \lambda_2 w_k$: hai phương trình độc lập, giải ngay. Kỹ thuật "chuyển sang toạ độ riêng" này là cách giải tiêu chuẩn cho hệ dao động, mạch điện, và mô hình kinh tế tuyến tính (Bài 09-06, 09-07).
+**Tách rời các biến trong mô hình động lực.** Hai loài cùng sống trong một hệ sinh thái có số lượng $x_k$, $y_k$ mỗi năm thay đổi theo $\begin{bmatrix} x_{k+1} \\ y_{k+1} \end{bmatrix} = A\begin{bmatrix} x_k \\ y_k \end{bmatrix}$, hai biến ràng buộc lẫn nhau. Đổi biến $\begin{bmatrix} u \\ w \end{bmatrix} = P^{-1}\begin{bmatrix} x \\ y \end{bmatrix}$ cho $u_{k+1} = \lambda_1 u_k$, $w_{k+1} = \lambda_2 w_k$: hai phương trình độc lập, giải ngay. Kỹ thuật "chuyển sang tọa độ riêng" này là cách giải tiêu chuẩn cho hệ dao động, mạch điện, và mô hình kinh tế tuyến tính (Bài 09-06, 09-07).
 
 ## 6. Bài tập và mở rộng
 
 ### Bậc 1: Tính toán cơ bản
 
-1. Chéo hoá ma trận $A = \begin{bmatrix} 3 & 1 \\ 0 & 2 \end{bmatrix}$ (tìm $P, D, P^{-1}$).
+1. Chéo hóa ma trận $A = \begin{bmatrix} 3 & 1 \\ 0 & 2 \end{bmatrix}$ (tìm $P, D, P^{-1}$).
 2. Cho $A = PDP^{-1}$ với $P = \begin{bmatrix} 1 & 2 \\ 1 & 1 \end{bmatrix}$ và $D = \begin{bmatrix} 2 & 0 \\ 0 & -1 \end{bmatrix}$. Tính $A$ và $A^4$.
 
 <details markdown="1">
@@ -128,48 +128,48 @@ Ngược lại, phép trượt $\begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$ v�
 
 ### Bậc 2: Hiểu khái niệm
 
-3. Nếu $A$ chéo hoá được thì ma trận chéo $D$ có duy nhất không? Ma trận $P$ có duy nhất không?
-4. Có thể nào một ma trận $A$ vừa khả nghịch vừa *không* chéo hoá được không? Cho một ví dụ $2 \times 2$.
+3. Nếu $A$ chéo hóa được thì ma trận chéo $D$ có duy nhất không? Ma trận $P$ có duy nhất không?
+4. Có thể nào một ma trận $A$ vừa khả nghịch vừa *không* chéo hóa được không? Cho một ví dụ $2 \times 2$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 2)</summary>
 
 3. $D$ chỉ duy nhất **sai khác thứ tự** các trị riêng trên đường chéo. Còn $P$ **không duy nhất**: ta có thể đổi thứ tự các cột, nhân mỗi cột với một hằng số khác $0$, hoặc chọn cơ sở khác trong không gian riêng có số chiều $\ge 2$.
-4. Có thể! Hai tính chất này độc lập: khả nghịch nghĩa là $\lambda \ne 0$, còn chéo hoá được nghĩa là đủ $n$ vector riêng độc lập. Ví dụ $A = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$ có $\det A = 4 \ne 0$ (khả nghịch) nhưng không chéo hoá được ($\lambda = 2$ có bội đại số $2$, bội hình học $1$).
+4. Có thể! Hai tính chất này độc lập: khả nghịch nghĩa là $\lambda \ne 0$, còn chéo hóa được nghĩa là đủ $n$ vector riêng độc lập. Ví dụ $A = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$ có $\det A = 4 \ne 0$ (khả nghịch) nhưng không chéo hóa được ($\lambda = 2$ có bội đại số $2$, bội hình học $1$).
 
 </details>
 
 ### Bậc 3: Phân tích và Chứng minh
 
-5. Chứng minh rằng nếu $A$ chéo hoá được và khả nghịch thì $A^{-1}$ cũng chéo hoá được (với cùng ma trận $P$).
-6. Chứng minh rằng hai ma trận đồng dạng $A$ và $B = Q^{-1}AQ$ cùng chéo hoá được hoặc cùng không chéo hoá được.
+5. Chứng minh rằng nếu $A$ chéo hóa được và khả nghịch thì $A^{-1}$ cũng chéo hóa được (với cùng ma trận $P$).
+6. Chứng minh rằng hai ma trận đồng dạng $A$ và $B = Q^{-1}AQ$ cùng chéo hóa được hoặc cùng không chéo hóa được.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 3)</summary>
 
 5. Vì $A = PDP^{-1}$ khả nghịch nên mọi trị riêng $\lambda_i \ne 0$, do đó $D$ khả nghịch với $D^{-1} = \operatorname{diag}(\lambda_1^{-1}, \dots, \lambda_n^{-1})$. Lấy nghịch đảo hai vế: $A^{-1} = (PDP^{-1})^{-1} = PD^{-1}P^{-1}$.
-6. Nếu $A = PDP^{-1}$, thì $B = Q^{-1}(PDP^{-1})Q = (Q^{-1}P)D(Q^{-1}P)^{-1}$, nên $B$ chéo hoá được. Tương tự theo chiều ngược lại vì $A = QBQ^{-1}$.
+6. Nếu $A = PDP^{-1}$, thì $B = Q^{-1}(PDP^{-1})Q = (Q^{-1}P)D(Q^{-1}P)^{-1}$, nên $B$ chéo hóa được. Tương tự theo chiều ngược lại vì $A = QBQ^{-1}$.
 
 </details>
 
 ### Bậc 4: So sánh và Tư duy phản biện
 
-7. Một sinh viên kiểm tra tính chéo hoá được của $A = \begin{bmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{bmatrix}$ và nói: *"Vì $A$ là ma trận tam giác trên, ta đọc ngay trị riêng là $2, 2, 3$, nên $A$ có 3 trị riêng và chéo hoá được."* Chỉ ra lỗ hổng trong lập luận này và kết luận đúng về $A$.
+7. Một sinh viên kiểm tra tính chéo hóa được của $A = \begin{bmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{bmatrix}$ và nói: *"Vì $A$ là ma trận tam giác trên, ta đọc ngay trị riêng là $2, 2, 3$, nên $A$ có 3 trị riêng và chéo hóa được."* Chỉ ra lỗ hổng trong lập luận này và kết luận đúng về $A$.
 
 <details markdown="1">
 <summary>Đáp án & Gợi ý (Bậc 4)</summary>
 
-Lỗ hổng nằm ở chỗ $2, 2, 3$ chỉ có **hai** trị riêng phân biệt, không phải ba! Hệ quả 1(1) chỉ áp dụng khi tất cả $n$ trị riêng *đều phân biệt*. Với $\lambda = 2$ lặp hai lần, ta phải kiểm tra bội hình học: $A - 2I = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}$ có hạng $2$, nên $\dim E_2 = 3 - 2 = 1 < 2$. Vậy $A$ **không** chéo hoá được.
+Lỗ hổng nằm ở chỗ $2, 2, 3$ chỉ có **hai** trị riêng phân biệt, không phải ba! Hệ quả 1(1) chỉ áp dụng khi tất cả $n$ trị riêng *đều phân biệt*. Với $\lambda = 2$ lặp hai lần, ta phải kiểm tra bội hình học: $A - 2I = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}$ có hạng $2$, nên $\dim E_2 = 3 - 2 = 1 < 2$. Vậy $A$ **không** chéo hóa được.
 
 </details>
 
 ### Bậc 5: Khám phá mở rộng
 
-8. Trong Bài tập 4 của Bài 09-03, ta biết nếu $AB = BA$ thì không gian riêng của $A$ bất biến dưới $B$. Hãy thử tự kiểm tra trên một cặp ma trận $2 \times 2$ giao hoán (ví dụ $A = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ và $B = \begin{bmatrix} 2 & 3 \\ 3 & 2 \end{bmatrix}$): liệu ta có thể tìm được **một** ma trận $P$ chung để chéo hoá đồng thời cả $A$ và $B$ ($P^{-1}AP$ và $P^{-1}BP$ đều chéo) hay không?
+8. Trong Bài tập 4 của Bài 09-03, ta biết nếu $AB = BA$ thì không gian riêng của $A$ bất biến dưới $B$. Hãy thử tự kiểm tra trên một cặp ma trận $2 \times 2$ giao hoán (ví dụ $A = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ và $B = \begin{bmatrix} 2 & 3 \\ 3 & 2 \end{bmatrix}$): liệu ta có thể tìm được **một** ma trận $P$ chung để chéo hóa đồng thời cả $A$ và $B$ ($P^{-1}AP$ và $P^{-1}BP$ đều chéo) hay không?
 
 **Luyện tập thêm.**
 
-**Bài tập 1.** Chéo hoá $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$.
+**Bài tập 1.** Chéo hóa $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$.
 
 <details>
 <summary>Đáp án</summary>
@@ -178,7 +178,7 @@ Trị riêng $3$, $-1$ với vector riêng $(1, 1)$, $(1, -1)$ (Bài tập 1, B�
 
 </details>
 
-**Bài tập 2.** Chéo hoá $\begin{bmatrix} 1 & 1 \\ 0 & 2 \end{bmatrix}$.
+**Bài tập 2.** Chéo hóa $\begin{bmatrix} 1 & 1 \\ 0 & 2 \end{bmatrix}$.
 
 <details>
 <summary>Đáp án</summary>
@@ -187,7 +187,7 @@ Tam giác, trị riêng $1$ và $2$ phân biệt. $\lambda = 1$: $(1, 0)$; $\lam
 
 </details>
 
-**Bài tập 3.** Ma trận nào chéo hoá được? (a) $\begin{bmatrix} 3 & 0 \\ 0 & 3 \end{bmatrix}$; (b) $\begin{bmatrix} 3 & 1 \\ 0 & 3 \end{bmatrix}$; (c) $\begin{bmatrix} 1 & 2 & 3 \\ 0 & 4 & 5 \\ 0 & 0 & 6 \end{bmatrix}$.
+**Bài tập 3.** Ma trận nào chéo hóa được? (a) $\begin{bmatrix} 3 & 0 \\ 0 & 3 \end{bmatrix}$; (b) $\begin{bmatrix} 3 & 1 \\ 0 & 3 \end{bmatrix}$; (c) $\begin{bmatrix} 1 & 2 & 3 \\ 0 & 4 & 5 \\ 0 & 0 & 6 \end{bmatrix}$.
 
 <details>
 <summary>Đáp án</summary>
@@ -205,12 +205,12 @@ $A = PDP^{-1}$ với $P = \begin{bmatrix} 1 & 1 \\ 1 & 2 \end{bmatrix}$, $D = \o
 
 </details>
 
-**Bài tập 5 (nâng cao).** Chứng minh: nếu $A$ chéo hoá được và mọi trị riêng bằng $\lambda$ thì $A = \lambda I$.
+**Bài tập 5 (nâng cao).** Chứng minh: nếu $A$ chéo hóa được và mọi trị riêng bằng $\lambda$ thì $A = \lambda I$.
 
 <details>
 <summary>Đáp án</summary>
 
-$D = \lambda I$, nên $A = P(\lambda I)P^{-1} = \lambda PP^{-1} = \lambda I$. Hệ quả: một ma trận có trị riêng duy nhất mà khác $\lambda I$ (như phép trượt) thì không chéo hoá được.
+$D = \lambda I$, nên $A = P(\lambda I)P^{-1} = \lambda PP^{-1} = \lambda I$. Hệ quả: một ma trận có trị riêng duy nhất mà khác $\lambda I$ (như phép trượt) thì không chéo hóa được.
 
 </details>
 
@@ -247,7 +247,7 @@ $D = \lambda I$, nên $A = P(\lambda I)P^{-1} = \lambda PP^{-1} = \lambda I$. H�
 
 <div class="content-box summary-box textbook-block" markdown="1">
 - $A = PDP^{-1}$: cột của $P$ là vector riêng, đường chéo của $D$ là trị riêng theo cùng thứ tự; kiểm tra bằng $AP = PD$.
-- Chéo hoá được $\iff$ có $n$ vector riêng độc lập $\iff$ mọi bội hình học bằng bội đại số (và $p_A$ phân tích hoàn toàn).
-- $n$ trị riêng phân biệt thì chắc chắn chéo hoá được.
-- Chéo hoá là đổi sang cơ sở vector riêng, nơi $A$ tách thành $n$ phép co giãn độc lập.
+- Chéo hóa được $\iff$ có $n$ vector riêng độc lập $\iff$ mọi bội hình học bằng bội đại số (và $p_A$ phân tích hoàn toàn).
+- $n$ trị riêng phân biệt thì chắc chắn chéo hóa được.
+- Chéo hóa là đổi sang cơ sở vector riêng, nơi $A$ tách thành $n$ phép co giãn độc lập.
 </div>

@@ -21,7 +21,7 @@ excerpt: "Ứng dụng đổi cơ sở vào nén ảnh JPEG: chuyển hệ màu 
 
 </div>
 
-Đây là bài **tùy chọn**, minh họa cách toàn bộ lý thuyết **tọa độ và đổi cơ sở** (Bài 5.6) vận hành trực tiếp trong chuẩn nén ảnh JPEG phổ biến hằng ngày.
+Đây là bài **tùy chọn**, minh họa cách toàn bộ lý thuyết **tọa độ và đổi cơ sở** (Bài 05-06) vận hành trực tiếp trong chuẩn nén ảnh JPEG phổ biến hằng ngày.
 
 ## 1. Bài toán mở đầu
 
@@ -62,7 +62,7 @@ $$
 Tọa độ của màu trong cơ sở $\mathcal{B}$ được ký hiệu là $\begin{bmatrix} R \\ G \\ B \end{bmatrix}_{\mathcal{B}} = \begin{bmatrix} Y \\ C_b \\ C_r \end{bmatrix}$, trong đó $Y \in [0, 255]$ là **độ sáng** (luminance), còn $C_b, C_r \in [-127{,}5,\, 127{,}5]$ lần lượt là **sắc độ lam** (blue chrominance) và **sắc độ đỏ** (red chrominance).
 </div>
 
-Theo công thức đổi tọa độ (Bài 5.6), ma trận chuyển từ tọa độ $YC_bC_r$ sang $RGB$ là $P_{\mathcal{B}} = [v_1 \;\; v_2 \;\; v_3]$, và ma trận chuyển từ $RGB$ sang $YC_bC_r$ là nghịch đảo $P_{\mathcal{B}}^{-1}$:
+Theo công thức đổi tọa độ (Bài 05-06), ma trận chuyển từ tọa độ $YC_bC_r$ sang $RGB$ là $P_{\mathcal{B}} = [v_1 \;\; v_2 \;\; v_3]$, và ma trận chuyển từ $RGB$ sang $YC_bC_r$ là nghịch đảo $P_{\mathcal{B}}^{-1}$:
 
 $$
 P_{\mathcal{B}} = \begin{bmatrix} 1 & 0 & 1{,}40200 \\ 1 & -0{,}34413 & -0{,}71414 \\ 1 & 1{,}77200 & 0 \end{bmatrix}, \qquad
@@ -86,6 +86,8 @@ Cho vector $x \in \mathbb{R}^8$, vector tọa độ $f = [x]_{\mathcal{C}} = (F_
 Một tính chất đại số then chốt giúp tính $P^{-1}$ cực nhanh mà không cần khử Gauss:
 
 <div class="textbook-theorem" markdown="1">
+> *Nhắc nhanh (đọc trước khi học kỹ hơn ở Chương 07):* Hai vector được gọi là **trực giao** khi tích vô hướng của chúng bằng $0$ (tức vuông góc với nhau, như ở Bài 01-02); khi mỗi vector đều có độ dài $1$, ta gọi đó là **cơ sở trực chuẩn**. Chứng minh tổng quát và quy trình xây dựng cơ sở trực chuẩn sẽ được học đầy đủ ở Chương 07.
+
 **Định lý 1 (Tính trực giao của cơ sở DCT).** Các vector cơ sở $w_0, w_1, \dots, w_7$ đôi một trực giao trong $\mathbb{R}^8$, và
 
 $$
