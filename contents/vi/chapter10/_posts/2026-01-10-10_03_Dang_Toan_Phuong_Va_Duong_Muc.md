@@ -44,6 +44,8 @@ Bức tranh 3D cũng rất trực quan: mặt $z = q(x)$ là một cái **bát**
 
 {% include interactive-frame.html path="interactives/chapter10/dang_toan_phuong.html?mode=level" title="Minh hoạ: Dạng toàn phương và đường mức" description="Kéo a, b, c để xem đường mức và trục chính" height="640px" %}
 
+{% include living-textbook.html src="living_textbook_quadratic_form.mp4" caption="Video Living Textbook: Dạng toàn phương q(x) = x^T A x và họ đường mức elip theo hệ trục chính." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">

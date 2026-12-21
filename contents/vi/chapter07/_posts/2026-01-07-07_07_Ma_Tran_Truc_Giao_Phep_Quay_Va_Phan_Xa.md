@@ -42,6 +42,8 @@ Về mặt hình học, điều kiện $1 = \det(Q^T Q) = (\det Q)^2$ ép $\det 
 
 {% include reel.html src="la-0707-orthogonal-matrices-rotations-reflections.mp4" caption="Phép đẳng cự bảo toàn độ dài và góc, phân biệt phép quay (det = +1) với phép phản xạ (det = −1), gương Householder H = I − 2uuᵀ và tính ổn định số." %}
 
+{% include living-textbook.html src="living_textbook_orthogonal.mp4" caption="Video Living Textbook: Ma trận trực giao Q^T Q = I — phép biến đổi cứng bảo toàn độ dài và góc." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">

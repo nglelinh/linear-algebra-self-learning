@@ -54,6 +54,8 @@ Span luôn chứa gốc $0$ (lấy mọi hệ số bằng 0). Vì vậy đườn
 
 {% include reel.html src="linear-combination-span.mp4" caption="Co giãn a, nối thêm d · b, lưới do a và b dựng nên phủ kín mặt phẳng; kéo b về cùng phương với a thì lưới sụp thành một đường thẳng. Bản im lặng." %}
 
+{% include living-textbook.html src="living_textbook_span.mp4" caption="Video Living Textbook: Tổ hợp tuyến tính và không gian sinh — trực giác hình học quy tắc hình bình hành." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">

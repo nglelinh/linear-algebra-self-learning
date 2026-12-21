@@ -53,6 +53,8 @@ Về mặt hình học, mỗi ma trận $A$ cỡ $m \times n$ định nghĩa m�
 
 {% include reel.html src="composition-grid.mp4" caption="Trượt bằng A rồi quay bằng B cho đúng kết quả của một ma trận BA; đổi thứ tự thì lá cờ nằm chỗ khác, nên AB ≠ BA. Cột của BA là B nhân cột của A. Bản im lặng." %}
 
+{% include living-textbook.html src="living_textbook_matmul.mp4" caption="Video Living Textbook: Nhân ma trận như phép hợp ánh xạ (AB)x = A(Bx) theo thứ tự phải sang trái." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 **Cách 1 (theo phần tử).** Đây là định nghĩa ở Bài 03-01: $(AB)_{ij}$ là tích vô hướng của hàng $i$ của $A$ với cột $j$ của $B$. Dùng khi chỉ cần một vài phần tử, hoặc khi tính tay ma trận nhỏ.
