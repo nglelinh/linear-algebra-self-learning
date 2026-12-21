@@ -52,6 +52,8 @@ Nói cách khác, $A$ có thể "nhảy" từ vế trái sang vế phải của 
    src="la-1001-spectral-theorem-symmetric.mp4"
    caption="Trực giác hình học không xoay, không trượt của ma trận đối xứng Aᵀ = A, chứng minh trực giao qua (Ax)·y = x·(Ay), trường hợp trị riêng lặp trong ℝ³ và ứng dụng trục chính PCA." %}
 
+{% include living-textbook.html src="living_textbook_spectral.mp4" caption="Video Living Textbook: Định lý Phổ cho ma trận đối xứng thực (A = Q Λ Q^T) — co giãn thuần túy dọc hai trục chính vuông góc." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
