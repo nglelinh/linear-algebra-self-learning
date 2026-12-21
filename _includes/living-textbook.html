@@ -1,0 +1,13 @@
+{% comment %}
+  Widescreen 16:9 "Living Math Textbook" micro-explainer rendered from manim.
+  Usage: {% include living-textbook.html src="living_textbook_determinant_2x2.mp4" caption="Mô tả ngắn." %}
+  src is a file name in public/videos/living-textbook/ (or a full URL). caption is optional.
+{% endcomment %}
+{% assign lt_src = include.src %}
+{% unless lt_src contains "://" %}
+  {% assign lt_src = "/public/videos/living-textbook/" | append: include.src | relative_url %}
+{% endunless %}
+<div class="living-textbook-video">
+  <video controls playsinline preload="metadata" src="{{ lt_src }}"{% if include.poster %} poster="{{ include.poster | relative_url }}"{% endif %}></video>
+  {% if include.caption %}<p class="living-textbook-caption">{{ include.caption }}</p>{% endif %}
+</div>

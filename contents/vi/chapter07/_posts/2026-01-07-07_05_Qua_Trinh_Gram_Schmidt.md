@@ -40,6 +40,8 @@ Trên máy tính dùng số thực dấu phẩy động, nếu ta tính tất c�
 
 {% include reel.html src="gram-schmidt-steps.mp4" caption="a₁ = (1; 1; 0), a₂ = (1; 0; 1), a₃ = (0; 1; 1). Co a₁ được q₁; bỏ khỏi a₂ bóng của nó trên q₁ rồi co, được q₂; bỏ khỏi a₃ bóng trên q₁ và q₂ rồi co, được q₃. Các hệ số vừa trừ và độ dài phần dư xếp thành R tam giác trên: A = QR. Bản im lặng." %}
 
+{% include living-textbook.html src="living_textbook_gram_schmidt.mp4" caption="Video Living Textbook (16:9, có thuyết minh tiếng Việt): Quá trình Gram–Schmidt đặt u₁ = v₁ rồi trừ phần hình chiếu của v₂ lên u₁ để thu được cơ sở trực giao u₁ ⊥ u₂." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">

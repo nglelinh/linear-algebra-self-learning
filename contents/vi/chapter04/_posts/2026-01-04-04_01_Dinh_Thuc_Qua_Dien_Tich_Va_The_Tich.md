@@ -43,6 +43,8 @@ Hãy kéo các vector cột trong khung tương tác và xem video ngắn dướ
 
 {% include reel.html src="determinant-area.mp4" caption="Ô vuông đơn vị biến thành hình bình hành dựng từ hai cột; diện tích có dấu chính là det. Hai cột thẳng hàng thì det = 0, đổi chỗ hai cột thì hình lật và det đổi dấu. Bản im lặng." %}
 
+{% include living-textbook.html src="living_textbook_determinant_2x2.mp4" caption="Video Living Textbook (16:9, có thuyết minh tiếng Việt): Định thức cấp 2 là hệ số phóng đại diện tích khi biến đổi tuyến tính kéo giãn hình vuông đơn vị thành hình bình hành tạo bởi hai vectơ cột." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">

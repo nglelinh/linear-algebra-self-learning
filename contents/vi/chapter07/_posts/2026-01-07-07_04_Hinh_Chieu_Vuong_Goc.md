@@ -40,6 +40,8 @@ Tổng quát lên không gian con $W$ bất kỳ, ta tách $x$ thành hai thành
 
 {% include reel.html src="projection-3d.mp4" caption="Mặt phẳng C(A) với a₁ = (1; 0; 1), a₂ = (0; 1; 0) và điểm b = (0; 1; 2) ở ngoài. Cho p chạy trên mặt phẳng: |b − p| nhỏ nhất bằng √2 ≈ 1,41 tại p = (1; 1; 1), đúng lúc b − p vuông góc với cả hai cột, nên AᵀA x̂ = Aᵀb. Bản im lặng." %}
 
+{% include living-textbook.html src="living_textbook_projection.mp4" caption="Video Living Textbook (16:9, có thuyết minh tiếng Việt): Phép chiếu trực giao hạ đường vuông góc từ đầu mút v xuống đường thẳng chứa u để tìm hình bóng gần nhất proj_u(v)." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">

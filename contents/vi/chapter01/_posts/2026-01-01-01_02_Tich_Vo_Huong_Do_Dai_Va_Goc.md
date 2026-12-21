@@ -51,6 +51,8 @@ Dấu của tích vô hướng cho biết ngay loại góc: dương thì góc nh
 
 {% include reel.html src="dot-product-shadow.mp4" caption="Đèn chiếu vuông góc với a, b in bóng lên a: a · b = |a| × bóng. Quay b qua 90° thì bóng đổi chiều và a · b đổi dấu. Bản im lặng." %}
 
+{% include living-textbook.html src="living_textbook_dot_product.mp4" caption="Video Living Textbook (16:9, có thuyết minh tiếng Việt): Tích vô hướng u · v = ‖u‖‖v‖ cos θ đổi dấu khi góc θ quét từ góc nhọn (> 0) qua vuông góc (= 0) đến góc tù (< 0)." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">

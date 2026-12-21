@@ -41,6 +41,8 @@ Ngược lại, nếu $T$ làm dịch chuyển gốc tọa độ ($T(0) \ne 0$) 
 
 {% include reel.html src="la-0601-linear-maps-intro.mp4" caption="Phép quay 90° bảo toàn lưới và hình bình hành, phép tịnh tiến và bẻ cong phi tuyến (x², y), xác định toàn bộ ánh xạ từ ảnh của cơ sở, nguyên lý chồng chất sóng và kiểm chứng phép gập T(x, y) = (x, |y|) (3 phút 04 giây, có thuyết minh và phụ đề tiếng Việt)." %}
 
+{% include living-textbook.html src="living_textbook_linear_transform.mp4" caption="Video Living Textbook (16:9, có thuyết minh tiếng Việt): Ánh xạ tuyến tính được xác định trọn vẹn từ ảnh của hai vectơ cơ sở chuẩn T(e₁), T(e₂) và biến lưới song song thành lưới song song cách đều." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
