@@ -563,6 +563,17 @@ html[lang="en"] .textbook-figure-caption::before { content: "Figure "; }
 }
 .reel-video .reel-caption { margin: 0.5rem auto 0; max-width: 36rem; font-size: 0.92rem; color: #4b5563; }
 
+/* ── Living Math Textbook (widescreen 16:9 voiced micro-explainer) ── */
+.living-textbook-video { text-align: center; margin: 1.5rem 0; }
+.living-textbook-video video {
+  width: 100%; max-width: 720px; height: auto; aspect-ratio: 16 / 9;
+  border-radius: 10px; background: #ebeae6; border: 1px solid #d6d3cb;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+.living-textbook-video .living-textbook-caption {
+  margin: 0.55rem auto 0; max-width: 44rem; font-size: 0.92rem; color: #4b5563;
+}
+
 /* ── Minh hoạ (interactive frame) ── */
 .interactive-frame {
   margin: 1.5rem 0; border: 1px solid #d8dee9; border-radius: 12px; overflow: hidden;

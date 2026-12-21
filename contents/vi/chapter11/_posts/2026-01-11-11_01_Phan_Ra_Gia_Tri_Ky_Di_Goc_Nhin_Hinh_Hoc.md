@@ -52,6 +52,8 @@ So sánh với chéo hóa: $A = PDP^{-1}$ dùng **một** cơ sở (thường kh
 
 {% include reel.html src="svd-three-steps.mp4" caption="A = [3 0; 4 5] = U Σ Vᵀ. Bước 1: Vᵀ quay −45°, đưa v₁, v₂ về hai trục tọa độ. Bước 2: Σ co giãn dọc hai trục với hệ số 3√5 và √5. Bước 3: U quay khoảng 71,6°, đưa hai trục elip về hướng u₁, u₂. Nửa trục của elip là các giá trị kỳ dị. Bản im lặng." %}
 
+{% include living-textbook.html src="living_textbook_svd.mp4" caption="Video Living Textbook (16:9, có thuyết minh tiếng Việt): Phân rã SVD A = UΣVᵀ biến đường tròn đơn vị thành hình elip qua 3 bước liên tiếp: xoay Vᵀ, co giãn theo các giá trị kỳ dị Σ, rồi xoay lần cuối bằng U." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">

@@ -44,6 +44,8 @@ Hệ ban đầu $Ax = b$ có $m$ phương trình ($m > n$) và vô nghiệm; h�
 
 {% include reel.html src="la-0802-normal-equations.mp4" caption="Hình học sai số trực giao r ⊥ Col(A), đáy paraboloid lồi, khớp đường thẳng hồi quy qua trọng tâm cho 5 điểm dữ liệu và trường hợp cột phụ thuộc tuyến tính." %}
 
+{% include living-textbook.html src="living_textbook_least_squares.mp4" caption="Video Living Textbook (16:9, có thuyết minh tiếng Việt): Nghiệm bình phương tối thiểu từ hệ phương trình chuẩn AᵀA x̂ = Aᵀb cho đường hồi quy tối ưu cực tiểu hóa tổng bình phương sai số thẳng đứng." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">

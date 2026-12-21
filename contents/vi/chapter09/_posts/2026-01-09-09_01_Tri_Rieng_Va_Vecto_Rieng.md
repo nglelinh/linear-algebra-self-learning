@@ -51,6 +51,8 @@ Khi một ma trận $A$ biến đổi không gian, thông thường một vector
 
 {% include reel.html src="eigen-directions.mp4" caption="24 vector đơn vị dưới tác động của A = [2 1; 1 2]: hầu hết bị xoay, chỉ hai hướng (1; 1) và (1; −1) giữ nguyên hướng, giãn 3 lần và 1 lần. Tìm trị riêng bằng det(A − λ I) = λ² − 4λ + 3 = 0. Phép trượt chỉ có một hướng riêng; phép quay 60° không có hướng riêng thực. Bản im lặng." %}
 
+{% include living-textbook.html src="living_textbook_eigenvalues.mp4" caption="Video Living Textbook (16:9, có thuyết minh tiếng Việt): Dưới phép biến đổi A, vectơ thường bị xoay lệch khỏi phương ban đầu, còn vectơ riêng giữ nguyên đường thẳng riêng và chỉ co giãn đúng theo hệ số λ." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
