@@ -50,6 +50,8 @@ $$
 
 {% include interactive-frame.html path="interactives/chapter02/khu_gauss.html?preset=u" title="Minh hoạ: khử Gauss và Gauss–Jordan" description="Khử xuôi tới dạng bậc thang, rồi tiếp tục tới dạng bậc thang rút gọn." height="680px" %}
 
+{% include living-textbook.html src="living_textbook_gauss.mp4" caption="Video Living Textbook: Khử Gauss — phép biến đổi hàng xoay đường thẳng quanh đúng giao điểm nghiệm." %}
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-definition" markdown="1">
