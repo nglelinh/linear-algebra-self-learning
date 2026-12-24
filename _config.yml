@@ -5,7 +5,6 @@ url:                 https://nglelinh.github.io
 baseurl:             '/linear-algebra-self-learning'
 imgurl:              https://nglelinh.github.io/linear-algebra-self-learning/img
 repository:          nglelinh/linear-algebra-self-learning
-paginate:            5
 permalink:           pretty
 
 # Multi-language support
@@ -55,7 +54,6 @@ t:
 
 # Gems
 plugins:
-  - jekyll-paginate
   - jekyll-feed
 
 plugins_dir: _plugins
