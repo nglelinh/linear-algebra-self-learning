@@ -2,7 +2,8 @@
   "version": 1,
   "include": [
     "/auth/*",
-    "/public/videos/*"
+    "/public/videos/*",
+    "/contents/chapter*"
   ],
   "exclude": []
 }
