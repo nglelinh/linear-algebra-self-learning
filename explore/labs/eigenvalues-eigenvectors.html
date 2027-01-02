@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giá trị riêng & Vector riêng · Khám phá Đại số Tuyến tính</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="la-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Giá trị riêng & Vector riêng</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Điều chỉnh tham số và quan sát kết quả trực tiếp trên không gian đồ họa.</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Điều chỉnh tham số và quan sát kết quả trực tiếp trên không gian đồ họa.">
+<div class="lab-card"><div class="section" id="interactive">
+<div class="interactive-container">
+<div class="canvas-container">
+<canvas height="600" id="canvas" width="700"></canvas>
+<div class="wk-drag-hint">✋ Kéo vector thử v (cam) xoay quanh gốc toạ độ để săn phương mà ảnh Av (xanh ngọc) trùng phương với v!</div>
+<div id="wk-eig-presets"></div>
+<div id="wk-eig-challenge"></div>
+</div>
+<div class="controls">
+<div class="control-section">
+<h3>Matrix Elements</h3>
+<div class="slider-group">
+<label>a (top-left):</label>
+<input id="a" max="3" min="-3" step="0.1" type="range" value="2"/>
+<div class="slider-value" id="aValue">2.0</div>
+</div>
+<div class="slider-group">
+<label>b (top-right):</label>
+<input id="b" max="3" min="-3" step="0.1" type="range" value="1"/>
+<div class="slider-value" id="bValue">1.0</div>
+</div>
+<div class="slider-group">
+<label>c (bottom-left):</label>
+<input id="c" max="3" min="-3" step="0.1" type="range" value="1"/>
+<div class="slider-value" id="cValue">1.0</div>
+</div>
+<div class="slider-group">
+<label>d (bottom-right):</label>
+<input id="d" max="3" min="-3" step="0.1" type="range" value="2"/>
+<div class="slider-value" id="dValue">2.0</div>
+</div>
+</div>
+<div class="control-section">
+<h3>Current Matrix</h3>
+<div class="matrix-display">
+                        A = [<span id="matrix11">2.0</span> <span id="matrix12">1.0</span>]<br/>
+                            [<span id="matrix21">1.0</span> <span id="matrix22">2.0</span>]
+                    </div>
+</div>
+<div class="control-section">
+<h3>Eigenvalues</h3>
+<div class="matrix-display">
+                        λ₁ = <span id="eigenvalue1">3.0</span><br/>
+                        λ₂ = <span id="eigenvalue2">1.0</span>
+</div>
+</div>
+<div class="control-section">
+<h3>Eigenvectors</h3>
+<div class="matrix-display">
+                        v₁ = [<span id="eigenvector1x">0.71</span>, <span id="eigenvector1y">0.71</span>]<br/>
+                        v₂ = [<span id="eigenvector2x">-0.71</span>, <span id="eigenvector2y">0.71</span>]
+                    </div>
+</div>
+<div class="control-section">
+<h3>Examples</h3>
+<button onclick="loadExample('identity')">Identity Matrix</button>
+<button onclick="loadExample('diagonal')">Diagonal Matrix</button>
+<button onclick="loadExample('rotation')">Rotation Matrix</button>
+<button onclick="loadExample('shear')">Shear Matrix</button>
+<button onclick="loadExample('symmetric')">Symmetric Matrix</button>
+</div>
+<div class="control-section">
+<h3>Visualization Options</h3>
+<button onclick="toggleMode('vectors')">Show Eigenvectors</button>
+<button onclick="toggleMode('grid')">Transform Grid</button>
+<button onclick="toggleMode('circle')">Transform Circle</button>
+</div>
+</div>
+</div>
+<!-- Enhanced Interactive UI -->
+<div class="footer-legend">
+<div class="footer-legend-item">
+<span style="color: #4fc3f7;">●</span> Eigenvector 1
+            </div>
+<div class="footer-legend-item">
+<span style="color: #81c784;">●</span> Eigenvector 2
+            </div>
+<div class="footer-legend-item">
+<span style="color: rgba(255, 100, 100, 0.8);">●</span> Transformed by λ₁
+            </div>
+<div class="footer-legend-item">
+<span style="color: rgba(255, 200, 100, 0.8);">●</span> Transformed by λ₂
+            </div>
+<div class="footer-legend-item">
+<span style="color: rgba(255, 255, 100, 0.6);">—</span> Transformed circle
+            </div>
+</div>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Lý thuyết & Minh họa</span>
+        <h1 class="info-title">Giá trị riêng & Vector riêng</h1>
+        <p class="info-lead">Tìm các phương bất biến không đổi hướng dưới tác động của phép biến đổi tuyến tính.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Google PageRank và các trục bất biến của dữ liệu</h2>
+<p>Khi một ma trận tác động lên hàng triệu vector, hầu hết đều bị xoay lệch hướng — nhưng luôn tồn tại những trục đặc biệt chỉ bị kéo giãn hoặc co lại. Chính những trục bất biến này giúp Google xếp hạng trang web và PCA nén dữ liệu nhiều chiều.</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay khớp với mặc định: $A = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}$</h2>
+<p>1. Phương trình đặc trưng: $\det(A - \lambda I) = (2-\lambda)^2 - 1 = \lambda^2 - 4\lambda + 3 = 0 \implies \lambda_1 = 3,\; \lambda_2 = 1$.<br/>2. Với $\lambda_1 = 3$: $(A - 3I)v_1 = 0 \implies v_1 = \frac{1}{\sqrt{2}}(1, 1)$ (giãn gấp 3 lần).<br/>3. Với $\lambda_2 = 1$: $v_2 = \frac{1}{\sqrt{2}}(-1, 1)$ (giữ nguyên độ dài, vuông góc với $v_1$).</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="matrix_transformations.html">Biến đổi Tuyến tính</a> → <strong>Trọng tâm: Giá trị riêng λ &amp; Vector riêng v (Av = λv)</strong> → Mở rộng: <a href="svd_visualization.html">Phân tích SVD</a>
+</div><div class="info-sec"><div class="section active" id="theory">
+<div class="theory-content">
+<div class="theory-header">
+<h1>Eigenvalues &amp; Eigenvectors</h1>
+
+<p>Understanding the fundamental concepts that power PCA, spectral analysis, and machine learning</p>
+</div>
+<!-- Historical Section -->
+<div class="theory-section">
+<h2 style="color: #FFD700; text-align: center; margin-bottom: 25px;">📚 Historical Development</h2>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+<div style="background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;">
+<h4 style="color: #00d4ff; margin-bottom: 15px;">🧮 Leonhard Euler (1707-1783)</h4>
+<p>Euler studied the rotation of rigid bodies and discovered what we now recognize as eigenvalue problems in his work on principal axes of rotation.</p>
+</div>
+<div style="background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;">
+<h4 style="color: #ff6b6b; margin-bottom: 15px;">🔬 Joseph-Louis Lagrange (1736-1813)</h4>
+<p>Developed the theory of quadratic forms and showed how to diagonalize symmetric matrices, laying groundwork for eigenvalue theory.</p>
+</div>
+</div>
+<div style="background: rgba(255, 215, 0, 0.1); padding: 20px; border-radius: 10px; margin: 20px 0;">
+<h4 style="color: #FFD700; margin-bottom: 15px;">⚡ Modern Foundations</h4>
+<ul>
+<li><strong>Augustin-Louis Cauchy (1789-1857):</strong> First to use the term "characteristic equation" and develop systematic methods</li>
+<li><strong>Charles Hermite (1822-1901):</strong> Studied Hermitian matrices and proved key spectral theorems</li>
+<li><strong>David Hilbert (1862-1943):</strong> Extended eigenvalue theory to infinite-dimensional spaces</li>
+<li><strong>20th Century:</strong> Became fundamental to quantum mechanics, with Schrödinger equation as eigenvalue problem</li>
+</ul>
+</div>
+<div style="background: rgba(76, 175, 80, 0.15); padding: 20px; border-radius: 10px;">
+<h4 style="color: #4caf50; margin-bottom: 15px;">🌟 Modern Applications</h4>
+<p>From solving mechanical vibration problems in the 18th century to powering Google's PageRank algorithm and machine learning dimensionality reduction in the 21st century.</p>
+</div>
+</div>
+<div class="theory-section">
+<h2>1. Fundamental Definitions</h2>
+<div class="definition">
+<h4>Definition: Eigenvalue and Eigenvector</h4>
+<p>For a square matrix $A$, a non-zero vector $\vec{v}$ is an <strong>eigenvector</strong> with corresponding <strong>eigenvalue</strong> $\lambda$ if:</p>
+<div style="text-align: center; margin: 15px 0;">
+                        $$A\vec{v} = \lambda\vec{v}$$
+                    </div>
+<p><strong>Geometric Interpretation:</strong> Eigenvectors are special directions that remain unchanged (only scaled) when the linear transformation $A$ is applied.</p>
+</div>
+<div class="example">
+<h4>Physical Intuition</h4>
+<p>Imagine stretching a rubber sheet:</p>
+<ul>
+<li><strong>Eigenvectors:</strong> Directions that only stretch/compress, don't rotate</li>
+<li><strong>Eigenvalues:</strong> How much stretching/compression occurs</li>
+<li><strong>$\lambda &gt; 1$:</strong> Stretching in that direction</li>
+<li><strong>$0 &lt; \lambda &lt; 1$:</strong> Compression in that direction</li>
+<li><strong>$\lambda &lt; 0$:</strong> Reflection + scaling</li>
+</ul>
+</div>
+<h3>The Characteristic Equation</h3>
+<div class="theorem">
+<h4>Finding Eigenvalues</h4>
+<p>Eigenvalues are found by solving the <strong>characteristic equation</strong>:</p>
+<div style="text-align: center; margin: 15px 0;">
+                        $$\det(A - \lambda I) = 0$$
+                    </div>
+<p>For a 2×2 matrix $A = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}$:</p>
+<div style="text-align: center; margin: 15px 0;">
+                        $$\lambda^2 - (a+d)\lambda + (ad-bc) = 0$$
+                    </div>
+<p><strong>Trace:</strong> $\text{tr}(A) = a + d = \lambda_1 + \lambda_2$</p>
+<p><strong>Determinant:</strong> $\det(A) = ad - bc = \lambda_1 \lambda_2$</p>
+</div>
+</div>
+<div class="theory-section">
+<h2>2. Computing Eigenvalues and Eigenvectors</h2>
+<h3>Step-by-Step Process</h3>
+<div class="example">
+<h4>Example: Find eigenvalues of $A = \begin{pmatrix} 3 &amp; 1 \\ 0 &amp; 2 \end{pmatrix}$</h4>
+<p><strong>Step 1:</strong> Set up characteristic equation</p>
+<div style="text-align: center; margin: 10px 0;">
+                        $$\det\begin{pmatrix} 3-\lambda &amp; 1 \\ 0 &amp; 2-\lambda \end{pmatrix} = (3-\lambda)(2-\lambda) = 0$$
+                    </div>
+<p><strong>Step 2:</strong> Solve for eigenvalues</p>
+<div style="text-align: center; margin: 10px 0;">
+                        $$\lambda_1 = 3, \quad \lambda_2 = 2$$
+                    </div>
+<p><strong>Step 3:</strong> Find eigenvectors by solving $(A - \lambda I)\vec{v} = 0$</p>
+<p>For $\lambda_1 = 3$:</p>
+<div style="text-align: center; margin: 10px 0;">
+                        $$\begin{pmatrix} 0 &amp; 1 \\ 0 &amp; -1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \Rightarrow \vec{v_1} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$$
+                    </div>
+<p>For $\lambda_2 = 2$:</p>
+<div style="text-align: center; margin: 10px 0;">
+                        $$\begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \Rightarrow \vec{v_2} = \begin{pmatrix} -1 \\ 1 \end{pmatrix}$$
+                    </div>
+</div>
+<h3>Types of Eigenvalues</h3>
+<div class="applications-grid">
+<div class="application-card">
+<h4>Real Distinct Eigenvalues</h4>
+<p>Matrix has two different real eigenvalues with corresponding real eigenvectors.</p>
+<p><strong>Behavior:</strong> Scaling along two independent directions</p>
+</div>
+<div class="application-card">
+<h4>Complex Eigenvalues</h4>
+<p>Come in conjugate pairs: $\lambda = a \pm bi$</p>
+<p><strong>Behavior:</strong> Rotation + scaling, spiral patterns</p>
+</div>
+<div class="application-card">
+<h4>Repeated Eigenvalues</h4>
+<p>Same eigenvalue with multiplicity &gt; 1</p>
+<p><strong>Behavior:</strong> May or may not have full set of eigenvectors</p>
+</div>
+</div>
+</div>
+<div class="theory-section">
+<h2>3. Geometric Interpretation</h2>
+<div class="definition">
+<h4>Eigenspaces</h4>
+<p>The <strong>eigenspace</strong> $E_\lambda$ for eigenvalue $\lambda$ is the set of all eigenvectors with eigenvalue $\lambda$, plus the zero vector:</p>
+<div style="text-align: center; margin: 15px 0;">
+                        $$E_\lambda = \{\vec{v} : A\vec{v} = \lambda\vec{v}\} = \text{null}(A - \lambda I)$$
+                    </div>
+<p>Eigenspaces are <strong>invariant subspaces</strong> under the transformation $A$.</p>
+</div>
+<h3>Matrix Powers and Eigenvalues</h3>
+<div class="theorem">
+<h4>Powers of Matrices</h4>
+<p>If $\vec{v}$ is an eigenvector of $A$ with eigenvalue $\lambda$, then:</p>
+<div style="text-align: center; margin: 15px 0;">
+                        $$A^k\vec{v} = \lambda^k\vec{v}$$
+                    </div>
+<p>This makes eigenvalues crucial for understanding long-term behavior of dynamical systems!</p>
+</div>
+<div class="example">
+<h4>Stability Analysis</h4>
+<ul>
+<li><strong>$|\lambda| &lt; 1$:</strong> Stable direction (decays to zero)</li>
+<li><strong>$|\lambda| = 1$:</strong> Neutral stability</li>
+<li><strong>$|\lambda| &gt; 1$:</strong> Unstable direction (grows exponentially)</li>
+</ul>
+<p>This is fundamental in control theory, population dynamics, and neural network training!</p>
+</div>
+</div>
+<div class="theory-section">
+<h2>4. Diagonalization</h2>
+<div class="theorem">
+<h4>Diagonalization Theorem</h4>
+<p>A matrix $A$ is <strong>diagonalizable</strong> if there exists an invertible matrix $P$ such that:</p>
+<div style="text-align: center; margin: 15px 0;">
+                        $$P^{-1}AP = D$$
+                    </div>
+<p>where $D$ is diagonal. The columns of $P$ are eigenvectors of $A$, and the diagonal entries of $D$ are the corresponding eigenvalues.</p>
+</div>
+<div class="definition">
+<h4>Spectral Decomposition</h4>
+<p>For a diagonalizable matrix:</p>
+<div style="text-align: center; margin: 15px 0;">
+                        $$A = PDP^{-1} = \lambda_1\vec{v_1}\vec{v_1}^T + \lambda_2\vec{v_2}\vec{v_2}^T + \cdots$$
+                    </div>
+<p>This expresses $A$ as a sum of rank-1 matrices weighted by eigenvalues!</p>
+</div>
+<h3>Benefits of Diagonalization</h3>
+<div class="applications-grid">
+<div class="application-card">
+<h4>Computing Powers</h4>
+<p>$A^k = PD^kP^{-1}$</p>
+<p>Computing $D^k$ is trivial since $D$ is diagonal!</p>
+</div>
+<div class="application-card">
+<h4>Solving Differential Equations</h4>
+<p>$\frac{d\vec{x}}{dt} = A\vec{x}$ has solution $\vec{x}(t) = e^{At}\vec{x}(0)$</p>
+<p>Diagonalization makes computing $e^{At}$ easy!</p>
+</div>
+</div>
+</div>
+<div class="theory-section">
+<h2>5. Applications in Machine Learning and Data Science</h2>
+<div class="applications-grid">
+<div class="application-card">
+<h4>Principal Component Analysis (PCA)</h4>
+<p><strong>Core Idea:</strong> Find principal components as eigenvectors of covariance matrix</p>
+<p><strong>Process:</strong></p>
+<ol style="font-size: 14px;">
+<li>Compute covariance matrix $C$ of data</li>
+<li>Find eigenvectors of $C$ (principal components)</li>
+<li>Project data onto top eigenvectors</li>
+<li>Eigenvalues = variance explained by each component</li>
+</ol>
+</div>
+<div class="application-card">
+<h4>Spectral Clustering</h4>
+<p><strong>Idea:</strong> Use eigenvectors of graph Laplacian for clustering</p>
+<p><strong>Applications:</strong> Image segmentation, community detection, dimensionality reduction</p>
+</div>
+<div class="application-card">
+<h4>Google PageRank</h4>
+<p><strong>Core:</strong> Find dominant eigenvector of web link matrix</p>
+<p><strong>Eigenvalue = 1:</strong> Steady-state probability distribution</p>
+<p><strong>Eigenvector:</strong> Page importance scores</p>
+</div>
+<div class="application-card">
+<h4>Markov Chains</h4>
+<p><strong>Steady State:</strong> Eigenvector with eigenvalue 1</p>
+<p><strong>Convergence:</strong> Determined by second-largest eigenvalue</p>
+<p><strong>Applications:</strong> Random walks, recommendation systems</p>
+</div>
+<div class="application-card">
+<h4>Vibration Analysis</h4>
+<p><strong>Natural Frequencies:</strong> Square roots of eigenvalues</p>
+<p><strong>Mode Shapes:</strong> Eigenvectors</p>
+<p><strong>Applications:</strong> Structural engineering, mechanical systems</p>
+</div>
+<div class="application-card">
+<h4>Quantum Mechanics</h4>
+<p><strong>Energy Levels:</strong> Eigenvalues of Hamiltonian</p>
+<p><strong>Quantum States:</strong> Eigenvectors</p>
+<p><strong>Measurement:</strong> Collapses to eigenstate</p>
+</div>
+</div>
+<div class="example">
+<h4>PCA Example: Dimensionality Reduction</h4>
+<p>Consider data points in 2D that lie approximately on a line:</p>
+<ol>
+<li><strong>Center the data:</strong> Subtract mean from each point</li>
+<li><strong>Compute covariance matrix:</strong> $C = \frac{1}{n-1}X^TX$</li>
+<li><strong>Find eigenvectors:</strong> These are the principal components</li>
+<li><strong>First PC:</strong> Direction of maximum variance (largest eigenvalue)</li>
+<li><strong>Second PC:</strong> Orthogonal direction (smaller eigenvalue)</li>
+<li><strong>Projection:</strong> Transform data to PC coordinates</li>
+</ol>
+<p><strong>Result:</strong> Most information captured in first component, second can be discarded!</p>
+</div>
+</div>
+</div>
+</div></div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=PFDu9oVAE-g" target="_blank" rel="noopener noreferrer">↗ Eigenvectors and eigenvalues | Chapter 14, Essence of linear algebra</a></li><li><a href="https://www.youtube.com/watch?v=e50Bj7jn9IQ" target="_blank" rel="noopener noreferrer">↗ A quick trick for computing eigenvalues | Chapter 15, Essence of linear algebra</a></li><li><a href="https://www.youtube.com/watch?v=cdZnhQjJu4I" target="_blank" rel="noopener noreferrer">↗ 21. Eigenvalues and Eigenvectors</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    
+</script>
+<script>
+
+        let eigMode = 'vectors';
+        let eigAnimating = false;
+        let eigAnimT = 1.0;
+        let eigRaf = null;
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            const sec = document.getElementById(sectionId);
+            if (sec) sec.classList.add('active');
+            document.querySelectorAll('.nav-tab').forEach(t => {
+                if ((t.getAttribute('onclick') || '').includes("'" + sectionId + "'")) t.classList.add('active');
+            });
+            if (sectionId === 'interactive') drawEigen();
+        }
+
+        function loadExample(type) {
+            const presets = {
+                identity: [1, 0, 0, 1],
+                diagonal: [2, 0, 0, -1],
+                rotation: [0, -1, 1, 0],
+                shear: [1, 1.5, 0, 1],
+                symmetric: [2, 1, 1, 2]
+            };
+            const [a, b, c, d] = presets[type] || [2, 1, 1, 2];
+            [['a', a], ['b', b], ['c', c], ['d', d]].forEach(([id, v]) => {
+                const el = document.getElementById(id);
+                if (el) el.value = v;
+            });
+            eigAnimT = 1.0;
+            drawEigen();
+        }
+
+        function toggleMode(mode) {
+            eigMode = mode;
+            drawEigen();
+        }
+
+        function toggleAnimation() {
+            eigAnimating = !eigAnimating;
+            if (eigAnimating) {
+                eigAnimT = 0;
+                const step = () => {
+                    if (!eigAnimating) return;
+                    eigAnimT += 0.015;
+                    if (eigAnimT > 1.0) eigAnimT = 0;
+                    drawEigen();
+                    eigRaf = requestAnimationFrame(step);
+                };
+                eigRaf = requestAnimationFrame(step);
+            } else if (eigRaf) {
+                cancelAnimationFrame(eigRaf);
+            }
+        }
+
+        function resetVisualization() {
+            eigAnimating = false;
+            if (eigRaf) cancelAnimationFrame(eigRaf);
+            eigAnimT = 1.0;
+            loadExample('symmetric');
+        }
+
+        function computeEigen(a, b, c, d) {
+            const tr = a + d, det = a * d - b * c;
+            const disc = tr * tr - 4 * det;
+            if (disc < -1e-9) {
+                const re = tr / 2, im = Math.sqrt(-disc) / 2;
+                return { real: false, l1: `${re.toFixed(2)} + ${im.toFixed(2)}i`, l2: `${re.toFixed(2)} - ${im.toFixed(2)}i`, v1: null, v2: null };
+            }
+            const s = Math.sqrt(Math.max(0, disc));
+            const l1 = (tr + s) / 2, l2 = (tr - s) / 2;
+            const eigVec = (lam) => {
+                let vx, vy;
+                if (Math.abs(b) > 1e-6) { vx = b; vy = lam - a; }
+                else if (Math.abs(c) > 1e-6) { vx = lam - d; vy = c; }
+                else { vx = Math.abs(a - lam) < 1e-6 ? 1 : 0; vy = vx === 1 ? 0 : 1; }
+                const n = Math.hypot(vx, vy) || 1;
+                return [vx / n, vy / n];
+            };
+            return { real: true, l1, l2, v1: eigVec(l1), v2: eigVec(l2) };
+        }
+
+        function drawEigen() {
+            const canvas = document.getElementById('canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const a = parseFloat(document.getElementById('a')?.value || 2);
+            const b = parseFloat(document.getElementById('b')?.value || 1);
+            const c = parseFloat(document.getElementById('c')?.value || 1);
+            const d = parseFloat(document.getElementById('d')?.value || 2);
+
+            [['aValue', a], ['bValue', b], ['cValue', c], ['dValue', d],
+             ['matrix11', a], ['matrix12', b], ['matrix21', c], ['matrix22', d]].forEach(([id, v]) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = v.toFixed(1);
+            });
+
+            const eig = computeEigen(a, b, c, d);
+            const e1 = document.getElementById('eigenvalue1'), e2 = document.getElementById('eigenvalue2');
+            if (eig.real) {
+                if (e1) e1.textContent = eig.l1.toFixed(2);
+                if (e2) e2.textContent = eig.l2.toFixed(2);
+                [['eigenvector1x', eig.v1[0]], ['eigenvector1y', eig.v1[1]],
+                 ['eigenvector2x', eig.v2[0]], ['eigenvector2y', eig.v2[1]]].forEach(([id, v]) => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = v.toFixed(2);
+                });
+            } else {
+                if (e1) e1.textContent = eig.l1;
+                if (e2) e2.textContent = eig.l2;
+                ['eigenvector1x','eigenvector1y','eigenvector2x','eigenvector2y'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = 'phức';
+                });
+            }
+
+            const W = canvas.width, H = canvas.height, cx = W / 2, cy = H / 2, sc = 70;
+            const t = eigAnimT;
+            const ma = 1 + (a - 1) * t, mb = b * t, mc = c * t, md = 1 + (d - 1) * t;
+            const xf = (x, y) => [cx + (ma * x + mb * y) * sc, cy - (mc * x + md * y) * sc];
+
+            ctx.fillStyle = '#141824';
+            ctx.fillRect(0, 0, W, H);
+
+            // Base grid
+            ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+            ctx.lineWidth = 1;
+            for (let i = -5; i <= 5; i++) {
+                ctx.beginPath(); ctx.moveTo(cx + i * sc, 0); ctx.lineTo(cx + i * sc, H); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(0, cy + i * sc); ctx.lineTo(W, cy + i * sc); ctx.stroke();
+            }
+
+            // Transformed grid
+            if (eigMode === 'grid') {
+                ctx.strokeStyle = 'rgba(26,163,161,0.45)';
+                ctx.lineWidth = 1.5;
+                for (let i = -4; i <= 4; i++) {
+                    const [x1, y1] = xf(i, -4), [x2, y2] = xf(i, 4);
+                    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+                    const [x3, y3] = xf(-4, i), [x4, y4] = xf(4, i);
+                    ctx.beginPath(); ctx.moveTo(x3, y3); ctx.lineTo(x4, y4); ctx.stroke();
+                }
+            }
+
+            // Transformed unit circle
+            if (eigMode === 'circle') {
+                ctx.strokeStyle = '#f5c542';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                for (let k = 0; k <= 80; k++) {
+                    const ang = (k / 80) * Math.PI * 2;
+                    const [px, py] = xf(Math.cos(ang), Math.sin(ang));
+                    if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+            }
+
+            // Axes
+            ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.stroke();
+
+            const arrow = (x1, y1, x2, y2, color, lbl) => {
+                ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+                const ang = Math.atan2(y2 - y1, x2 - x1);
+                ctx.beginPath();
+                ctx.moveTo(x2, y2);
+                ctx.lineTo(x2 - 10 * Math.cos(ang - 0.45), y2 - 10 * Math.sin(ang - 0.45));
+                ctx.lineTo(x2 - 10 * Math.cos(ang + 0.45), y2 - 10 * Math.sin(ang + 0.45));
+                ctx.closePath(); ctx.fill();
+                if (lbl) { ctx.font = '13px JetBrains Mono, monospace'; ctx.fillText(lbl, x2 + 6, y2 - 6); }
+            };
+
+            // Basis vectors e1, e2 transformed
+            const [e1x, e1y] = xf(1, 0), [e2x, e2y] = xf(0, 1);
+            arrow(cx, cy, e1x, e1y, '#6cb6ff', 'Ae₁');
+            arrow(cx, cy, e2x, e2y, '#a78bfa', 'Ae₂');
+
+            // Real eigenvectors
+            if (eig.real) {
+                [[eig.v1, eig.l1, '#1aa3a1', 'v₁'], [eig.v2, eig.l2, '#f5c542', 'v₂']].forEach(([v, lam, col, name]) => {
+                    const [tx, ty] = xf(v[0], v[1]);
+                    arrow(cx, cy, tx, ty, col, `${name} (λ=${lam.toFixed(1)})`);
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            ['a', 'b', 'c', 'd'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('input', drawEigen);
+            });
+            drawEigen();
+        });
+    
+</script>
+<script>
+
+(function(){ function boot3d(){ if(window.Wired3D) Wired3D.mountLesson3D({"kind": "surface", "preset": "saddle", "title": "Dạng toàn phương vᵀAv trong 3D theo hai phương riêng"}); } if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(boot3d, 220); }); else setTimeout(boot3d, 220); })();
+
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>

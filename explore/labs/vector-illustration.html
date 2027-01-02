@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trực quan Vector & Phép toán · Khám phá Đại số Tuyến tính</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="la-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Trực quan Vector & Phép toán</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Điều chỉnh tham số và quan sát kết quả trực tiếp trên không gian đồ họa.</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Điều chỉnh tham số và quan sát kết quả trực tiếp trên không gian đồ họa.">
+<div class="lab-card"><div class="section" id="interactive">
+<div class="interactive-container">
+<div class="canvas-container">
+<canvas height="600" id="canvas" width="600"></canvas>
+<div class="vector-info" id="vector-info">
+                    Click and drag to move vectors, or use controls →
+                </div>
+</div>
+<div class="controls">
+<div class="control-group">
+<h3>Vector A</h3>
+<label>X: <span id="vectorA-x">3</span></label>
+<input id="vectorA-x-slider" max="10" min="-10" step="0.1" type="range" value="3"/>
+<label>Y: <span id="vectorA-y">4</span></label>
+<input id="vectorA-y-slider" max="10" min="-10" step="0.1" type="range" value="4"/>
+</div>
+<div class="control-group">
+<h3>Vector B</h3>
+<label>X: <span id="vectorB-x">1</span></label>
+<input id="vectorB-x-slider" max="10" min="-10" step="0.1" type="range" value="1"/>
+<label>Y: <span id="vectorB-y">2</span></label>
+<input id="vectorB-y-slider" max="10" min="-10" step="0.1" type="range" value="2"/>
+</div>
+<div class="control-group">
+<h3>Operations</h3>
+<button onclick="setOperation('add')">A + B</button>
+<button onclick="setOperation('subtract')">A - B</button>
+<button onclick="setOperation('dot')">A · B</button>
+<button onclick="setOperation('cosine')">Cosine Similarity</button>
+<button onclick="setOperation('scale')">Scale A</button>
+</div>
+<div class="control-group">
+<h3>Scale Factor</h3>
+<label>Factor: <span id="scale-factor">2</span></label>
+<input id="scale-factor-slider" max="5" min="-5" step="0.1" type="range" value="2"/>
+</div>
+<div class="control-group">
+<h3>Examples</h3>
+<button onclick="loadMathExample('unit')">Unit Vectors</button>
+<button onclick="loadMathExample('orthogonal')">Orthogonal</button>
+<button onclick="loadMathExample('parallel')">Parallel</button>
+</div>
+<div class="control-group">
+<h3>Results Display</h3>
+<div class="vector-info" id="results-display">
+                        Vector A: [3.0, 4.0] | Magnitude: 5.0<br/>
+                        Vector B: [1.0, 2.0] | Magnitude: 2.2<br/>
+                        Operation: A + B = [4.0, 6.0] | Magnitude: 7.2
+                    </div>
+</div>
+</div>
+</div>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Lý thuyết & Minh họa</span>
+        <h1 class="info-title">Trực quan Vector & Phép toán</h1>
+        <p class="info-lead">Khám phá trực quan phép cộng, nhân vô hướng, tích vô hướng và hình chiếu vector trong không gian.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Tại sao mô hình ngôn ngữ coi mỗi từ là một mũi tên?</h2>
+<p>Khi bạn tìm kiếm từ khóa gần nghĩa, máy tính không so sánh từng chữ cái mà biểu diễn mỗi khái niệm như một vector trong không gian nhiều chiều. Góc giữa hai vector (Cosine Similarity) cho biết hai ý tưởng gần nhau đến mức nào, bất kể độ dài văn bản.</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay khớp với mặc định: A = (3, 4), B = (1, 2)</h2>
+<p>1. Độ dài: $\|A\| = \sqrt{3^2 + 4^2} = 5$, $\|B\| = \sqrt{1^2 + 2^2} \approx 2{,}24$.<br/>2. Tổng vector: $A + B = (3+1,\; 4+2) = (4, 6)$.<br/>3. Tích vô hướng &amp; góc: $A \cdot B = 3(1) + 4(2) = 11 \implies \cos\theta = \frac{11}{5\sqrt{5}} \approx 0{,}984$ ($\theta \approx 10{,}3^\circ$).<br/><em>Dự đoán → Thử nghiệm:</em> Kéo đầu mũi tên B tới $(4, -3)$ trên canvas để kiểm chứng $A \cdot B = 0$ ($\theta = 90^\circ$).</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> <strong>Trọng tâm: Vector, phép cộng, tích vô hướng &amp; độ tương đồng Cosine</strong> → Mở rộng: <a href="matrix_illustration.html">Phép toán Ma trận</a>
+</div><div class="info-sec"><div class="section active" id="theory">
+<div class="theory-content">
+<div class="theory-header">
+<h1>Vector Spaces</h1>
+
+<p>Mathematical foundations of vectors and linear algebra</p>
+</div>
+<div class="theory-section">
+<h2>1. Introduction to Vectors</h2>
+<div class="definition">
+<h4>Definition: Vector</h4>
+<p>A <strong>vector</strong> is a mathematical object that has both magnitude (length) and direction. In 2D space, a vector $\vec{v}$ can be represented as:</p>
+<div style="text-align: center; margin: 15px 0;">
+                        $$\vec{v} = \begin{pmatrix} x \\ y \end{pmatrix} = x\hat{i} + y\hat{j}$$
+                    </div>
+<p>where $x$ and $y$ are the components, and $\hat{i}$, $\hat{j}$ are unit vectors along the x and y axes.</p>
+</div>
+<div class="example">
+<h4>Geometric Interpretation</h4>
+<ul>
+<li><strong>Position Vector:</strong> Represents a point's location from the origin</li>
+<li><strong>Displacement Vector:</strong> Represents movement from one point to another</li>
+<li><strong>Physical Quantities:</strong> Force, velocity, acceleration are all vectors</li>
+</ul>
+</div>
+<h3>Vector Properties</h3>
+<div class="properties-grid">
+<div class="property-card">
+<h4>Magnitude (Length)</h4>
+<div style="text-align: center; margin: 10px 0;">
+                            $$|\vec{v}| = \sqrt{x^2 + y^2}$$
+                        </div>
+<p>The Euclidean norm gives the distance from origin to the point (x,y).</p>
+</div>
+<div class="property-card">
+<h4>Direction (Angle)</h4>
+<div style="text-align: center; margin: 10px 0;">
+                            $$\theta = \arctan\left(\frac{y}{x}\right)$$
+                        </div>
+<p>The angle measured counterclockwise from the positive x-axis.</p>
+</div>
+<div class="property-card">
+<h4>Unit Vector</h4>
+<div style="text-align: center; margin: 10px 0;">
+                            $$\hat{v} = \frac{\vec{v}}{|\vec{v}|} = \frac{1}{\sqrt{x^2 + y^2}}\begin{pmatrix} x \\ y \end{pmatrix}$$
+                        </div>
+<p>A vector with magnitude 1 that points in the same direction as $\vec{v}$.</p>
+</div>
+</div>
+</div>
+<div class="theory-section">
+<h2>2. Vector Operations</h2>
+<h3>Vector Addition</h3>
+<div class="definition">
+<h4>Component-wise Addition</h4>
+<div style="text-align: center; margin: 15px 0;">
+                        $$\vec{a} + \vec{b} = \begin{pmatrix} a_x \\ a_y \end{pmatrix} + \begin{pmatrix} b_x \\ b_y \end{pmatrix} = \begin{pmatrix} a_x + b_x \\ a_y + b_y \end{pmatrix}$$
+                    </div>
+<p><strong>Geometric interpretation:</strong> Place vectors tip-to-tail; the sum goes from the first tail to the final tip.</p>
+</div>
+<h3>Scalar Multiplication</h3>
+<div style="text-align: center; margin: 15px 0;">
+                    $$c\vec{v} = c\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} cx \\ cy \end{pmatrix}$$
+                </div>
+<p>Scales the vector by factor $c$. If $c &gt; 0$: same direction; if $c &lt; 0$: opposite direction; $|c| &gt; 1$: lengthens; $|c| &lt; 1$: shortens.</p>
+<h3>Dot Product (Inner Product)</h3>
+<div class="definition">
+<h4>Definition and Properties</h4>
+<div style="text-align: center; margin: 15px 0;">
+                        $$\vec{a} \cdot \vec{b} = a_x b_x + a_y b_y = |\vec{a}||\vec{b}|\cos\theta$$
+                    </div>
+<p>where $\theta$ is the angle between the vectors.</p>
+<div class="example">
+<h4>Geometric Meaning</h4>
+<ul>
+<li><strong>$\vec{a} \cdot \vec{b} &gt; 0$:</strong> Acute angle ($\theta &lt; 90°$)</li>
+<li><strong>$\vec{a} \cdot \vec{b} = 0$:</strong> Perpendicular ($\theta = 90°$)</li>
+<li><strong>$\vec{a} \cdot \vec{b} &lt; 0$:</strong> Obtuse angle ($\theta &gt; 90°$)</li>
+</ul>
+</div>
+</div>
+<h3>Applications of Dot Product</h3>
+<div class="properties-grid">
+<div class="property-card">
+<h4>Projection</h4>
+<div style="text-align: center; margin: 10px 0;">
+                            $$\text{proj}_{\vec{b}}\vec{a} = \frac{\vec{a} \cdot \vec{b}}{|\vec{b}|^2}\vec{b}$$
+                        </div>
+<p>Projects vector $\vec{a}$ onto vector $\vec{b}$.</p>
+</div>
+<div class="property-card">
+<h4>Cosine Similarity</h4>
+<div style="text-align: center; margin: 10px 0;">
+                            $$\cos\theta = \frac{\vec{a} \cdot \vec{b}}{|\vec{a}||\vec{b}|}$$
+                        </div>
+<p>Measures similarity between vectors (used in ML, NLP).</p>
+</div>
+<div class="property-card">
+<h4>Work in Physics</h4>
+<div style="text-align: center; margin: 10px 0;">
+                            $$W = \vec{F} \cdot \vec{d}$$
+                        </div>
+<p>Work done by force $\vec{F}$ over displacement $\vec{d}$.</p>
+</div>
+</div>
+</div>
+<div class="theory-section">
+<h2>3. Vector Space Axioms</h2>
+<div class="theorem">
+<h4>Vector Space Definition</h4>
+<p>A <strong>vector space</strong> $V$ over a field $F$ (usually $\mathbb{R}$) is a set with two operations:</p>
+<ul>
+<li><strong>Vector addition:</strong> $\vec{u} + \vec{v} \in V$ for all $\vec{u}, \vec{v} \in V$</li>
+<li><strong>Scalar multiplication:</strong> $c\vec{v} \in V$ for all $c \in F, \vec{v} \in V$</li>
+</ul>
+<p>These operations must satisfy the following axioms:</p>
+</div>
+<div class="properties-grid">
+<div class="property-card">
+<h4>Addition Axioms</h4>
+<ul style="font-size: 14px;">
+<li><strong>Closure:</strong> $\vec{u} + \vec{v} \in V$</li>
+<li><strong>Associativity:</strong> $(\vec{u} + \vec{v}) + \vec{w} = \vec{u} + (\vec{v} + \vec{w})$</li>
+<li><strong>Commutativity:</strong> $\vec{u} + \vec{v} = \vec{v} + \vec{u}$</li>
+<li><strong>Zero vector:</strong> $\exists \vec{0}: \vec{v} + \vec{0} = \vec{v}$</li>
+<li><strong>Additive inverse:</strong> $\exists (-\vec{v}): \vec{v} + (-\vec{v}) = \vec{0}$</li>
+</ul>
+</div>
+<div class="property-card">
+<h4>Scalar Multiplication Axioms</h4>
+<ul style="font-size: 14px;">
+<li><strong>Closure:</strong> $c\vec{v} \in V$</li>
+<li><strong>Associativity:</strong> $c(d\vec{v}) = (cd)\vec{v}$</li>
+<li><strong>Identity:</strong> $1\vec{v} = \vec{v}$</li>
+<li><strong>Distributivity:</strong> $c(\vec{u} + \vec{v}) = c\vec{u} + c\vec{v}$</li>
+<li><strong>Distributivity:</strong> $(c + d)\vec{v} = c\vec{v} + d\vec{v}$</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="theory-section">
+<h2>4. Linear Independence and Basis</h2>
+<div class="definition">
+<h4>Linear Combination</h4>
+<p>A <strong>linear combination</strong> of vectors $\vec{v_1}, \vec{v_2}, \ldots, \vec{v_n}$ is:</p>
+<div style="text-align: center; margin: 15px 0;">
+                        $$c_1\vec{v_1} + c_2\vec{v_2} + \cdots + c_n\vec{v_n}$$
+                    </div>
+<p>where $c_1, c_2, \ldots, c_n$ are scalars.</p>
+</div>
+<div class="definition">
+<h4>Linear Independence</h4>
+<p>Vectors $\vec{v_1}, \vec{v_2}, \ldots, \vec{v_n}$ are <strong>linearly independent</strong> if:</p>
+<div style="text-align: center; margin: 15px 0;">
+                        $$c_1\vec{v_1} + c_2\vec{v_2} + \cdots + c_n\vec{v_n} = \vec{0}$$
+                    </div>
+<p>implies $c_1 = c_2 = \cdots = c_n = 0$.</p>
+<p>Otherwise, they are <strong>linearly dependent</strong>.</p>
+</div>
+<div class="theorem">
+<h4>Basis and Dimension</h4>
+<p>A <strong>basis</strong> for vector space $V$ is a set of vectors that are:</p>
+<ul>
+<li><strong>Linearly independent</strong></li>
+<li><strong>Span the entire space</strong> (every vector in $V$ can be written as their linear combination)</li>
+</ul>
+<p>The <strong>dimension</strong> of $V$ is the number of vectors in any basis.</p>
+<div class="example">
+<h4>Standard Basis for $\mathbb{R}^2$</h4>
+<div style="text-align: center; margin: 10px 0;">
+                            $$\left\{\begin{pmatrix} 1 \\ 0 \end{pmatrix}, \begin{pmatrix} 0 \\ 1 \end{pmatrix}\right\} = \{\hat{i}, \hat{j}\}$$
+                        </div>
+</div>
+</div>
+</div>
+<div class="theory-section">
+<h2>5. Applications in Machine Learning</h2>
+<div class="example">
+<h4>Real-World Applications</h4>
+<div class="properties-grid">
+<div class="property-card">
+<h4>Data Representation</h4>
+<p>Each data point is a vector in high-dimensional space. Features become vector components.</p>
+</div>
+<div class="property-card">
+<h4>Similarity Measures</h4>
+<p>Cosine similarity for document similarity, recommendation systems, and neural network attention mechanisms.</p>
+</div>
+<div class="property-card">
+<h4>Principal Component Analysis</h4>
+<p>Finding the best basis vectors (principal components) to represent data with reduced dimensions.</p>
+</div>
+<div class="property-card">
+<h4>Neural Networks</h4>
+<p>Weight matrices perform linear transformations on input vectors. Activation functions add non-linearity.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=fNk_zzaMoSs" target="_blank" rel="noopener noreferrer">↗ Vectors | Chapter 1, Essence of linear algebra</a></li><li><a href="https://www.youtube.com/watch?v=k7RM-ot2NWY" target="_blank" rel="noopener noreferrer">↗ Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra</a></li><li><a href="https://www.youtube.com/watch?v=TgKwz5Ikpc8" target="_blank" rel="noopener noreferrer">↗ Abstract vector spaces | Chapter 16, Essence of linear algebra</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    
+</script>
+<script>
+
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            // Initialize canvas if switching to interactive
+            if (sectionId === 'interactive') {
+                setTimeout(() => {
+                    initializeCanvas();
+                    drawVectors();
+                    updateInfo();
+                }, 100);
+            }
+        }
+
+        // Canvas and vector functionality
+        let canvas, ctx;
+        let vectorA = { x: 3, y: 4 };
+        let vectorB = { x: 1, y: 2 };
+        let currentOperation = 'add';
+        let scaleFactor = 2;
+        let listenersInitialized = false;
+        let draggingVector = null;
+        let hoveredVector = null;
+        
+        function initializeCanvas() {
+            canvas = document.getElementById('canvas');
+            if (!canvas) return;
+            ctx = canvas.getContext('2d');
+            if (!listenersInitialized) {
+                setupEventListeners();
+                listenersInitialized = true;
+            }
+        }
+        
+        function getCanvasCoords(e) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            return {
+                px: (e.clientX - rect.left) * scaleX,
+                py: (e.clientY - rect.top) * scaleY
+            };
+        }
+        
+        function hitTestVector(px, py) {
+            const scale = 20;
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+            const ax = cx + vectorA.x * scale, ay = cy - vectorA.y * scale;
+            const bx = cx + vectorB.x * scale, by = cy - vectorB.y * scale;
+            const distA = Math.hypot(px - ax, py - ay);
+            const distB = Math.hypot(px - bx, py - by);
+            const hitRadius = 22;
+            if (distA <= hitRadius && distA <= distB) return 'A';
+            if (distB <= hitRadius) return 'B';
+            return null;
+        }
+        
+        function syncSlidersFromVectors() {
+            const pairs = [
+                ['vectorA-x-slider', 'vectorA-x', vectorA.x],
+                ['vectorA-y-slider', 'vectorA-y', vectorA.y],
+                ['vectorB-x-slider', 'vectorB-x', vectorB.x],
+                ['vectorB-y-slider', 'vectorB-y', vectorB.y]
+            ];
+            pairs.forEach(([sId, spId, val]) => {
+                const s = document.getElementById(sId);
+                const sp = document.getElementById(spId);
+                if (s) s.value = val;
+                if (sp) sp.textContent = val.toFixed(1);
+            });
+        }
+        
+        function setupEventListeners() {
+            // Slider event listeners
+            const sliders = [
+                'vectorA-x-slider', 'vectorA-y-slider',
+                'vectorB-x-slider', 'vectorB-y-slider',
+                'scale-factor-slider'
+            ];
+            
+            sliders.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.addEventListener('input', () => {
+                        updateVectors();
+                        drawVectors();
+                        updateInfo();
+                    });
+                }
+            });
+            
+            // Pointer drag listeners on canvas (mouse + touch)
+            if (canvas) {
+                canvas.style.touchAction = 'none';
+                canvas.style.cursor = 'grab';
+                
+                canvas.addEventListener('pointerdown', (e) => {
+                    const { px, py } = getCanvasCoords(e);
+                    const hit = hitTestVector(px, py);
+                    if (hit) {
+                        draggingVector = hit;
+                        canvas.style.cursor = 'grabbing';
+                        if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+                        e.preventDefault();
+                    }
+                });
+                
+                canvas.addEventListener('pointermove', (e) => {
+                    const { px, py } = getCanvasCoords(e);
+                    if (draggingVector) {
+                        const scale = 20;
+                        const cx = canvas.width / 2;
+                        const cy = canvas.height / 2;
+                        const rawX = (px - cx) / scale;
+                        const rawY = (cy - py) / scale;
+                        const clampedX = Math.round(Math.max(-10, Math.min(10, rawX)) * 10) / 10;
+                        const clampedY = Math.round(Math.max(-10, Math.min(10, rawY)) * 10) / 10;
+                        if (draggingVector === 'A') {
+                            vectorA.x = clampedX;
+                            vectorA.y = clampedY;
+                        } else if (draggingVector === 'B') {
+                            vectorB.x = clampedX;
+                            vectorB.y = clampedY;
+                        }
+                        syncSlidersFromVectors();
+                        drawVectors();
+                        updateInfo();
+                        e.preventDefault();
+                    } else {
+                        const hit = hitTestVector(px, py);
+                        if (hit !== hoveredVector) {
+                            hoveredVector = hit;
+                            canvas.style.cursor = hit ? 'grab' : 'default';
+                            drawVectors();
+                        }
+                    }
+                });
+                
+                const endDrag = (e) => {
+                    if (draggingVector) {
+                        draggingVector = null;
+                        canvas.style.cursor = hoveredVector ? 'grab' : 'default';
+                        if (canvas.releasePointerCapture && e.pointerId !== undefined) {
+                            try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+                        }
+                        drawVectors();
+                    }
+                };
+                canvas.addEventListener('pointerup', endDrag);
+                canvas.addEventListener('pointercancel', endDrag);
+            }
+        }
+        
+        function updateVectors() {
+            const vectorAXSlider = document.getElementById('vectorA-x-slider');
+            const vectorAYSlider = document.getElementById('vectorA-y-slider');
+            const vectorBXSlider = document.getElementById('vectorB-x-slider');
+            const vectorBYSlider = document.getElementById('vectorB-y-slider');
+            const scaleSlider = document.getElementById('scale-factor-slider');
+            
+            if (vectorAXSlider && vectorAYSlider) {
+                vectorA.x = parseFloat(vectorAXSlider.value);
+                vectorA.y = parseFloat(vectorAYSlider.value);
+                
+                const xSpan = document.getElementById('vectorA-x');
+                const ySpan = document.getElementById('vectorA-y');
+                if (xSpan) xSpan.textContent = vectorA.x.toFixed(1);
+                if (ySpan) ySpan.textContent = vectorA.y.toFixed(1);
+            }
+            
+            if (vectorBXSlider && vectorBYSlider) {
+                vectorB.x = parseFloat(vectorBXSlider.value);
+                vectorB.y = parseFloat(vectorBYSlider.value);
+                
+                const xSpan = document.getElementById('vectorB-x');
+                const ySpan = document.getElementById('vectorB-y');
+                if (xSpan) xSpan.textContent = vectorB.x.toFixed(1);
+                if (ySpan) ySpan.textContent = vectorB.y.toFixed(1);
+            }
+            
+            if (scaleSlider) {
+                scaleFactor = parseFloat(scaleSlider.value);
+                const scaleSpan = document.getElementById('scale-factor');
+                if (scaleSpan) scaleSpan.textContent = scaleFactor.toFixed(1);
+            }
+        }
+        
+        function setOperation(operation) {
+            currentOperation = operation;
+            if (canvas) {
+                drawVectors();
+                updateInfo();
+            }
+        }
+        
+        function magnitude(vector) {
+            return Math.sqrt(vector.x * vector.x + vector.y * vector.y);
+        }
+        
+        function dotProduct(v1, v2) {
+            return v1.x * v2.x + v1.y * v2.y;
+        }
+        
+        function cosineSimilarity(v1, v2) {
+            const dot = dotProduct(v1, v2);
+            const mag1 = magnitude(v1);
+            const mag2 = magnitude(v2);
+            if (mag1 === 0 || mag2 === 0) return 0;
+            return dot / (mag1 * mag2);
+        }
+        
+        function getResultVector() {
+            switch(currentOperation) {
+                case 'add':
+                    return { x: vectorA.x + vectorB.x, y: vectorA.y + vectorB.y };
+                case 'subtract':
+                    return { x: vectorA.x - vectorB.x, y: vectorA.y - vectorB.y };
+                case 'scale':
+                    return { x: vectorA.x * scaleFactor, y: vectorA.y * scaleFactor };
+                default:
+                    return { x: vectorA.x + vectorB.x, y: vectorA.y + vectorB.y };
+            }
+        }
+        
+        function drawVector(start, end, color, label) {
+            if (!ctx) return;
+            
+            const scale = 20;
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            
+            const startX = centerX + start.x * scale;
+            const startY = centerY - start.y * scale;
+            const endX = centerX + end.x * scale;
+            const endY = centerY - end.y * scale;
+            
+            // Draw vector line
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(startX, startY);
+            ctx.lineTo(endX, endY);
+            ctx.stroke();
+            
+            // Draw arrow head
+            const angle = Math.atan2(endY - startY, endX - startX);
+            const arrowLength = 10;
+            
+            ctx.beginPath();
+            ctx.moveTo(endX, endY);
+            ctx.lineTo(endX - arrowLength * Math.cos(angle - Math.PI/6), 
+                      endY - arrowLength * Math.sin(angle - Math.PI/6));
+            ctx.moveTo(endX, endY);
+            ctx.lineTo(endX - arrowLength * Math.cos(angle + Math.PI/6), 
+                      endY - arrowLength * Math.sin(angle + Math.PI/6));
+            ctx.stroke();
+            
+            // Draw label
+            ctx.fillStyle = color;
+            ctx.font = '14px Arial';
+            ctx.fillText(label, endX + 5, endY - 5);
+        }
+        
+        function drawVectors() {
+            if (!canvas || !ctx) return;
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const scale = 20;
+            
+            // Draw grid
+            ctx.strokeStyle = '#ddd';
+            ctx.lineWidth = 0.5;
+            for (let i = 0; i <= canvas.width; i += scale) {
+                ctx.beginPath();
+                ctx.moveTo(i, 0);
+                ctx.lineTo(i, canvas.height);
+                ctx.stroke();
+            }
+            for (let i = 0; i <= canvas.height; i += scale) {
+                ctx.beginPath();
+                ctx.moveTo(0, i);
+                ctx.lineTo(canvas.width, i);
+                ctx.stroke();
+            }
+            
+            // Draw axes
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(canvas.width, centerY);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(centerX, 0);
+            ctx.lineTo(centerX, canvas.height);
+            ctx.stroke();
+            
+            // Draw axes labels
+            ctx.fillStyle = '#333';
+            ctx.font = '12px Arial';
+            ctx.fillText('X', canvas.width - 20, centerY - 10);
+            ctx.fillText('Y', centerX + 10, 15);
+            ctx.fillText('(0,0)', centerX + 5, centerY + 15);
+            
+            // Draw original vectors with draggable tip handles
+            drawVector({x: 0, y: 0}, vectorA, '#667eea', 'A');
+            drawVector({x: 0, y: 0}, vectorB, '#764ba2', 'B');
+            [['A', vectorA, '#667eea'], ['B', vectorB, '#764ba2']].forEach(([name, vec, col]) => {
+                const tx = centerX + vec.x * scale;
+                const ty = centerY - vec.y * scale;
+                const active = draggingVector === name || hoveredVector === name;
+                ctx.beginPath();
+                ctx.arc(tx, ty, active ? 9 : 6, 0, Math.PI * 2);
+                ctx.fillStyle = active ? '#1aa3a1' : '#ffffff';
+                ctx.fill();
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = col;
+                ctx.stroke();
+            });
+            
+            // Draw result based on operation
+            if (currentOperation === 'add' || currentOperation === 'subtract' || currentOperation === 'scale') {
+                const result = getResultVector();
+                drawVector({x: 0, y: 0}, result, '#e74c3c', 'Result');
+            }
+            
+            // Draw vector addition visualization
+            if (currentOperation === 'add') {
+                drawVector(vectorA, {x: vectorA.x + vectorB.x, y: vectorA.y + vectorB.y}, '#764ba2', '');
+            }
+        }
+        
+        function updateInfo() {
+            const magA = magnitude(vectorA);
+            const magB = magnitude(vectorB);
+            const dot = dotProduct(vectorA, vectorB);
+            const cosine = cosineSimilarity(vectorA, vectorB);
+            
+            let resultText = '';
+            switch(currentOperation) {
+                case 'add':
+                    const sum = getResultVector();
+                    const magSum = magnitude(sum);
+                    resultText = `A + B = [${sum.x.toFixed(1)}, ${sum.y.toFixed(1)}] | Magnitude: ${magSum.toFixed(2)}`;
+                    break;
+                case 'subtract':
+                    const diff = getResultVector();
+                    const magDiff = magnitude(diff);
+                    resultText = `A - B = [${diff.x.toFixed(1)}, ${diff.y.toFixed(1)}] | Magnitude: ${magDiff.toFixed(2)}`;
+                    break;
+                case 'dot':
+                    resultText = `A · B = ${dot.toFixed(2)} (scalar)`;
+                    break;
+                case 'cosine':
+                    resultText = `cos(θ) = ${cosine.toFixed(3)} | θ = ${(Math.acos(Math.max(-1, Math.min(1, cosine))) * 180 / Math.PI).toFixed(1)}°`;
+                    break;
+                case 'scale':
+                    const scaled = getResultVector();
+                    const magScaled = magnitude(scaled);
+                    resultText = `${scaleFactor}A = [${scaled.x.toFixed(1)}, ${scaled.y.toFixed(1)}] | Magnitude: ${magScaled.toFixed(2)}`;
+                    break;
+            }
+            
+            const infoText = `Vector A: [${vectorA.x.toFixed(1)}, ${vectorA.y.toFixed(1)}] | Magnitude: ${magA.toFixed(2)}<br>` +
+                            `Vector B: [${vectorB.x.toFixed(1)}, ${vectorB.y.toFixed(1)}] | Magnitude: ${magB.toFixed(2)}<br>` +
+                            `Operation: ${resultText}`;
+            
+            const resultsDisplay = document.getElementById('results-display');
+            if (resultsDisplay) {
+                resultsDisplay.innerHTML = infoText;
+            }
+        }
+        
+        function loadMathExample(type) {
+            switch(type) {
+                case 'unit':
+                    vectorA = { x: 1, y: 0 };
+                    vectorB = { x: 0, y: 1 };
+                    break;
+                case 'orthogonal':
+                    vectorA = { x: 3, y: 4 };
+                    vectorB = { x: 4, y: -3 };
+                    break;
+                case 'parallel':
+                    vectorA = { x: 2, y: 3 };
+                    vectorB = { x: 4, y: 6 };
+                    break;
+                case 'basis':
+                    vectorA = { x: 1, y: 0 };
+                    vectorB = { x: 0, y: 1 };
+                    break;
+            }
+            
+            // Update sliders and displays
+            const sliders = [
+                ['vectorA-x-slider', 'vectorA-x', vectorA.x],
+                ['vectorA-y-slider', 'vectorA-y', vectorA.y],
+                ['vectorB-x-slider', 'vectorB-x', vectorB.x],
+                ['vectorB-y-slider', 'vectorB-y', vectorB.y]
+            ];
+            
+            sliders.forEach(([sliderId, spanId, value]) => {
+                const slider = document.getElementById(sliderId);
+                const span = document.getElementById(spanId);
+                if (slider) slider.value = value;
+                if (span) span.textContent = value.toFixed(1);
+            });
+            
+            if (canvas) {
+                drawVectors();
+                updateInfo();
+            }
+        }
+        
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize if starting in interactive section
+            const interactiveSection = document.getElementById('interactive');
+            if (interactiveSection && interactiveSection.classList.contains('active')) {
+                setTimeout(() => {
+                    initializeCanvas();
+                    drawVectors();
+                    updateInfo();
+                }, 100);
+            }
+        });
+    
+</script>
+<script>
+
+(function(){ function boot3d(){ if(window.Wired3D) Wired3D.mountLesson3D({"kind": "vectors", "mode": "transform", "title": "Không gian vector 3D & phép biến đổi hệ cơ sở"}); } if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(boot3d, 220); }); else setTimeout(boot3d, 220); })();
+
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thuật toán nhân ma trận Strassen · Khám phá Đại số Tuyến tính</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="la-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Thuật toán nhân ma trận Strassen</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Thay đổi tham số và quan sát kết quả trực quan cho Thuật toán nhân ma trận Strassen.</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thay đổi tham số và quan sát kết quả trực quan cho Thuật toán nhân ma trận Strassen.">
+<div class="lab-card"><div class="controls">
+<div class="control-group">
+<label for="matrix-size">Kích thước ma trận:</label>
+<select id="matrix-size">
+<option value="2">2×2</option>
+<option value="4">4×4</option>
+<option value="8">8×8</option>
+<option value="16">16×16</option>
+</select>
+</div>
+<div class="control-group">
+<label for="algorithm-type">Thuật toán:</label>
+<select id="algorithm-type">
+<option value="strassen">Strassen's Algorithm</option>
+<option value="standard">Standard Algorithm</option>
+<option value="both">So sánh cả hai</option>
+</select>
+</div>
+<div class="control-group">
+<label for="animation-speed">Tốc độ animation:</label>
+<input id="animation-speed" max="3" min="0.5" step="0.1" type="range" value="1"/>
+<span id="speed-value">1.0x</span>
+</div>
+<div class="control-group">
+<button onclick="startAlgorithm()">🚀 Bắt đầu thuật toán</button>
+<button onclick="resetAlgorithm()">🔄 Reset</button>
+<button onclick="stepByStep()">⏭️ Từng bước</button>
+</div>
+</div></div><div class="lab-card"><div class="matrix-container">
+<div class="matrix-panel">
+<h3>Matrix A</h3>
+<div class="matrix-grid" id="matrix-a">
+<!-- Matrix A will be generated here -->
+</div>
+</div>
+<div class="matrix-panel">
+<h3>Matrix B</h3>
+<div class="matrix-grid" id="matrix-b">
+<!-- Matrix B will be generated here -->
+</div>
+</div>
+<div class="matrix-panel">
+<h3>Result Matrix C</h3>
+<div class="matrix-grid" id="result-matrix">
+<!-- Result matrix will be generated here -->
+</div>
+</div>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Thực hành & Lý thuyết</span>
+        <h1 class="info-title">Thuật toán nhân ma trận Strassen</h1>
+        <p class="info-lead">Giảm số phép nhân ma trận từ 8 xuống 7 để hạ độ phức tạp xuống $O(n^{2.807})$.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Phá vỡ rào cản O(n³) tồn tại suốt hàng trăm năm</h2>
+<p>Nhân hai ma trận $2\times 2$ thông thường cần 8 phép nhân. Năm 1969, Volker Strassen chứng minh chỉ cần <strong>7 phép nhân</strong> (đổi lấy vài phép cộng phụ) — và khi áp dụng đệ quy cho ma trận lớn, độ phức tạp giảm từ $O(n^3)$ xuống $O(n^{2{,}807})$!</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: Tiết kiệm số phép nhân khi $n = 1024$</h2>
+<p>1. Nhân cổ điển: $1024^3 \approx 1{,}07 \times 10^9$ phép nhân.<br/>2. Strassen ($7^{10}$): $7^{10} \approx 2{,}82 \times 10^8$ phép nhân — giảm gần <strong>3,8 lần</strong> số phép nhân cơ bản!</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="cannon_algorithm_illustration.html">Thuật toán Cannon</a> → <strong>Trọng tâm: Nhân ma trận nhanh Strassen — Chia để trị O(n^2.807)</strong> → Mở rộng: <a href="tensors_comprehensive.html">Tensor</a>
+</div><div class="info-sec"><div class="info-panel">
+<h3>📚 Giới thiệu về Strassen's Algorithm</h3>
+<p>
+<strong>Strassen's Algorithm</strong> là một thuật toán đệ quy để nhân hai ma trận n×n với độ phức tạp 
+                O(n^log₂7) ≈ O(n^2.807), thấp hơn so với thuật toán thông thường O(n³).
+            </p>
+<p>
+<strong>Ý tưởng chính:</strong> Chia ma trận thành các submatrices và sử dụng 7 phép nhân thay vì 8 
+                như trong thuật toán thông thường, giảm độ phức tạp từ O(n³) xuống O(n^2.807).
+            </p>
+</div></div><div class="info-sec"><div class="algorithm-comparison">
+<div class="algorithm-panel">
+<h3>🧮 Strassen's Algorithm</h3>
+<div class="performance-comparison">
+<div class="metric-item">
+<strong>Time Complexity:</strong><br/>
+<span id="strassen-complexity">O(n^2.807)</span>
+</div>
+<div class="metric-item">
+<strong>Multiplications:</strong><br/>
+<span id="strassen-mults">7</span>
+</div>
+<div class="metric-item">
+<strong>Additions:</strong><br/>
+<span id="strassen-adds">18</span>
+</div>
+</div>
+</div>
+<div class="algorithm-panel">
+<h3>📊 Standard Algorithm</h3>
+<div class="performance-comparison">
+<div class="metric-item">
+<strong>Time Complexity:</strong><br/>
+<span id="standard-complexity">O(n³)</span>
+</div>
+<div class="metric-item">
+<strong>Multiplications:</strong><br/>
+<span id="standard-mults">8</span>
+</div>
+<div class="metric-item">
+<strong>Additions:</strong><br/>
+<span id="standard-adds">4</span>
+</div>
+</div>
+</div>
+</div></div><div class="info-sec"><div class="strassen-steps">
+<h3>🔧 Các bước của Strassen's Algorithm</h3>
+<div class="step-item" id="step-1">
+<strong>Bước 1: Decompose Matrices</strong><br/>
+                Chia ma trận A và B thành 4 submatrices mỗi ma trận
+            </div>
+<div class="step-item" id="step-2">
+<strong>Bước 2: Compute M1-M7</strong><br/>
+                Tính toán 7 phép nhân Strassen: M1 = (A11+A22)(B11+B22), M2 = (A21+A22)B11, ...
+            </div>
+<div class="step-item" id="step-3">
+<strong>Bước 3: Compute C Submatrices</strong><br/>
+                Tính toán C11, C12, C21, C22 từ M1-M7
+            </div>
+<div class="step-item" id="step-4">
+<strong>Bước 4: Combine Results</strong><br/>
+                Kết hợp các submatrices để tạo ma trận kết quả
+            </div>
+</div></div><div class="info-sec"><div class="info-panel">
+<h3>🔧 Strassen's 7 Multiplications</h3>
+<div>
+<strong>M1 = (A11 + A22)(B11 + B22)</strong><br/>
+<strong>M2 = (A21 + A22)B11</strong><br/>
+<strong>M3 = A11(B12 - B22)</strong><br/>
+<strong>M4 = A22(B21 - B11)</strong><br/>
+<strong>M5 = (A11 + A12)B22</strong><br/>
+<strong>M6 = (A21 - A11)(B11 + B12)</strong><br/>
+<strong>M7 = (A12 - A22)(B21 + B22)</strong><br/><br/>
+<strong>C11 = M1 + M4 - M5 + M7</strong><br/>
+<strong>C12 = M3 + M5</strong><br/>
+<strong>C21 = M2 + M4</strong><br/>
+<strong>C22 = M1 - M2 + M3 + M6</strong>
+</div>
+</div></div><div class="info-sec"><div class="recursion-tree">
+<h3>🌳 Recursion Tree</h3>
+<div id="tree-container">
+<!-- Recursion tree will be generated here -->
+</div>
+</div></div><div class="info-sec"><div class="comparison-chart">
+<h3>📈 Performance Comparison</h3>
+<div id="performance-chart"></div>
+</div></div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=2IgZuVGwEb0" target="_blank" rel="noopener noreferrer">↗ Strassen Algorithm Visually Explained</a></li><li><a href="https://www.youtube.com/watch?v=E-QtwPi620I" target="_blank" rel="noopener noreferrer">↗ Strassen’s Matrix Multiplication | Divide and Conquer | GeeksforGeeks</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>
+
+        // Global variables
+        let matrixSize = 2;
+        let algorithmType = 'strassen';
+        let animationSpeed = 1.0;
+        let currentStep = 0;
+        let isRunning = false;
+        let matrices = {
+            A: [],
+            B: [],
+            C: []
+        };
+        let strassenResults = {
+            M1: 0, M2: 0, M3: 0, M4: 0, M5: 0, M6: 0, M7: 0
+        };
+
+        // Initialize matrices
+        function initializeMatrices() {
+            matrices.A = [];
+            matrices.B = [];
+            matrices.C = [];
+            
+            for (let i = 0; i < matrixSize; i++) {
+                matrices.A[i] = [];
+                matrices.B[i] = [];
+                matrices.C[i] = [];
+                for (let j = 0; j < matrixSize; j++) {
+                    matrices.A[i][j] = Math.floor(Math.random() * 10);
+                    matrices.B[i][j] = Math.floor(Math.random() * 10);
+                    matrices.C[i][j] = 0;
+                }
+            }
+            
+            displayMatrices();
+            updatePerformanceMetrics();
+        }
+
+        // Display matrices
+        function displayMatrices() {
+            displayMatrix('matrix-a', matrices.A, 'A');
+            displayMatrix('matrix-b', matrices.B, 'B');
+            displayMatrix('result-matrix', matrices.C, 'C');
+        }
+
+        function displayMatrix(containerId, matrix, name) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            container.style.gridTemplateColumns = `repeat(${matrixSize}, 1fr)`;
+            
+            for (let i = 0; i < matrixSize; i++) {
+                for (let j = 0; j < matrixSize; j++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'matrix-cell';
+                    cell.textContent = matrix[i][j];
+                    cell.id = `${name}-${i}-${j}`;
+                    container.appendChild(cell);
+                }
+            }
+        }
+
+        // Strassen's Algorithm implementation
+        async function startAlgorithm() {
+            if (isRunning) return;
+            isRunning = true;
+            currentStep = 0;
+            
+            if (algorithmType === 'strassen' || algorithmType === 'both') {
+                await performStrassenAlgorithm();
+            }
+            
+            if (algorithmType === 'standard' || algorithmType === 'both') {
+                await performStandardAlgorithm();
+            }
+            
+            isRunning = false;
+        }
+
+        async function performStrassenAlgorithm() {
+            // Step 1: Decompose matrices
+            await performStep(1, 'Decompose Matrices');
+            await decomposeMatrices();
+            
+            // Step 2: Compute M1-M7
+            await performStep(2, 'Compute M1-M7');
+            await computeStrassenMultiplications();
+            
+            // Step 3: Compute C submatrices
+            await performStep(3, 'Compute C Submatrices');
+            await computeCSubmatrices();
+            
+            // Step 4: Combine results
+            await performStep(4, 'Combine Results');
+            await combineResults();
+        }
+
+        async function decomposeMatrices() {
+            // Highlight submatrices
+            const cells = document.querySelectorAll('.matrix-cell');
+            cells.forEach((cell, index) => {
+                setTimeout(() => {
+                    cell.classList.add('submatrix');
+                }, index * 100 * animationSpeed);
+            });
+            
+            await new Promise(resolve => setTimeout(resolve, 2000 * animationSpeed));
+        }
+
+        async function computeStrassenMultiplications() {
+            // Simulate computing M1-M7
+            const mValues = ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7'];
+            
+            for (let i = 0; i < 7; i++) {
+                const m = mValues[i];
+                strassenResults[m] = Math.floor(Math.random() * 100);
+                
+                // Highlight computation
+                const cells = document.querySelectorAll('.matrix-cell');
+                cells.forEach((cell, index) => {
+                    setTimeout(() => {
+                        cell.classList.add('computing');
+                        setTimeout(() => {
+                            cell.classList.remove('computing');
+                        }, 500);
+                    }, index * 50 * animationSpeed);
+                });
+                
+                await new Promise(resolve => setTimeout(resolve, 1000 * animationSpeed));
+            }
+        }
+
+        async function computeCSubmatrices() {
+            // Compute C11, C12, C21, C22 from M1-M7
+            const c11 = strassenResults.M1 + strassenResults.M4 - strassenResults.M5 + strassenResults.M7;
+            const c12 = strassenResults.M3 + strassenResults.M5;
+            const c21 = strassenResults.M2 + strassenResults.M4;
+            const c22 = strassenResults.M1 - strassenResults.M2 + strassenResults.M3 + strassenResults.M6;
+            
+            // Update result matrix
+            if (matrixSize === 2) {
+                matrices.C[0][0] = c11;
+                matrices.C[0][1] = c12;
+                matrices.C[1][0] = c21;
+                matrices.C[1][1] = c22;
+            }
+            
+            displayMatrices();
+            
+            // Highlight result cells
+            const resultCells = document.querySelectorAll('#result-matrix .matrix-cell');
+            resultCells.forEach((cell, index) => {
+                setTimeout(() => {
+                    cell.classList.add('active');
+                }, index * 200 * animationSpeed);
+            });
+            
+            await new Promise(resolve => setTimeout(resolve, 2000 * animationSpeed));
+        }
+
+        async function combineResults() {
+            // Final result highlighting
+            const resultCells = document.querySelectorAll('#result-matrix .matrix-cell');
+            resultCells.forEach((cell, index) => {
+                setTimeout(() => {
+                    cell.classList.add('active');
+                }, index * 100 * animationSpeed);
+            });
+            
+            await new Promise(resolve => setTimeout(resolve, 1500 * animationSpeed));
+        }
+
+        async function performStandardAlgorithm() {
+            // Standard O(n³) algorithm
+            const resultCells = document.querySelectorAll('#result-matrix .matrix-cell');
+            
+            for (let i = 0; i < matrixSize; i++) {
+                for (let j = 0; j < matrixSize; j++) {
+                    let sum = 0;
+                    for (let k = 0; k < matrixSize; k++) {
+                        sum += matrices.A[i][k] * matrices.B[k][j];
+                    }
+                    matrices.C[i][j] = sum;
+                    
+                    const cellIndex = i * matrixSize + j;
+                    setTimeout(() => {
+                        resultCells[cellIndex].classList.add('computing');
+                        resultCells[cellIndex].textContent = sum;
+                        setTimeout(() => {
+                            resultCells[cellIndex].classList.remove('computing');
+                            resultCells[cellIndex].classList.add('active');
+                        }, 500);
+                    }, cellIndex * 300 * animationSpeed);
+                }
+            }
+            
+            await new Promise(resolve => setTimeout(resolve, matrixSize * matrixSize * 300 * animationSpeed));
+        }
+
+        async function performStep(stepNum, description) {
+            currentStep = stepNum;
+            updateStepDisplay(stepNum);
+            updateMetrics(description);
+            
+            await new Promise(resolve => setTimeout(resolve, 1000 * animationSpeed));
+        }
+
+        function updateStepDisplay(stepNum) {
+            // Reset all steps
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`step-${i}`).classList.remove('active');
+            }
+            // Activate current step
+            document.getElementById(`step-${stepNum}`).classList.add('active');
+        }
+
+        function updateMetrics(description) {
+            // Update complexity metrics based on matrix size
+            const n = matrixSize;
+            
+            // Strassen complexity: O(n^2.807)
+            const strassenComplexity = Math.pow(n, 2.807);
+            document.getElementById('strassen-complexity').textContent = `O(n^2.807) ≈ ${Math.round(strassenComplexity)}`;
+            
+            // Standard complexity: O(n³)
+            const standardComplexity = n * n * n;
+            document.getElementById('standard-complexity').textContent = `O(n³) = ${standardComplexity}`;
+            
+            // Update operation counts
+            document.getElementById('strassen-mults').textContent = Math.pow(7, Math.log2(n));
+            document.getElementById('standard-mults').textContent = n * n * n;
+            document.getElementById('strassen-adds').textContent = Math.pow(18, Math.log2(n));
+            document.getElementById('standard-adds').textContent = n * n * (n - 1);
+        }
+
+        function stepByStep() {
+            if (isRunning) return;
+            
+            if (currentStep === 0) {
+                startAlgorithm();
+            } else {
+                // Continue from current step
+                performStep(currentStep + 1, `Step ${currentStep + 1}`);
+            }
+        }
+
+        function resetAlgorithm() {
+            isRunning = false;
+            currentStep = 0;
+            
+            // Reset all cells
+            document.querySelectorAll('.matrix-cell').forEach(cell => {
+                cell.classList.remove('active', 'computing', 'submatrix');
+            });
+            
+            // Reset steps
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`step-${i}`).classList.remove('active');
+            }
+            
+            // Reset result matrix
+            for (let i = 0; i < matrixSize; i++) {
+                for (let j = 0; j < matrixSize; j++) {
+                    matrices.C[i][j] = 0;
+                }
+            }
+            
+            displayMatrices();
+            updateMetrics('Initial');
+        }
+
+        function updatePerformanceChart() {
+            // Check if Plotly is loaded
+            if (typeof Plotly === 'undefined') {
+                console.error('Plotly is not loaded yet. Retrying in 100ms...');
+                setTimeout(updatePerformanceChart, 100);
+                return;
+            }
+
+            const sizes = [2, 4, 8, 16, 32];
+            const strassenData = sizes.map(n => Math.pow(n, 2.807));
+            const standardData = sizes.map(n => n * n * n);
+            
+            const chartData = [{
+                x: sizes,
+                y: strassenData,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Strassen O(n^2.807)',
+                line: { color: '#4CAF50' }
+            }, {
+                x: sizes,
+                y: standardData,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Standard O(n³)',
+                line: { color: '#FF9800' }
+            }];
+
+            const layout = {
+                title: 'Performance Comparison',
+                xaxis: { title: 'Matrix Size (n)' },
+                yaxis: { title: 'Operations (log scale)', type: 'log' },
+                width: 800,
+                height: 400,
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                font: { color: 'white' }
+            };
+
+            Plotly.newPlot('performance-chart', chartData, layout);
+        }
+
+        // Event listeners
+        document.getElementById('matrix-size').addEventListener('change', function() {
+            matrixSize = parseInt(this.value);
+            initializeMatrices();
+            resetAlgorithm();
+        });
+
+        document.getElementById('algorithm-type').addEventListener('change', function() {
+            algorithmType = this.value;
+            resetAlgorithm();
+        });
+
+        document.getElementById('animation-speed').addEventListener('input', function() {
+            animationSpeed = parseFloat(this.value);
+            document.getElementById('speed-value').textContent = this.value + 'x';
+        });
+
+        // Initialize when DOM and Plotly are ready
+        function initialize() {
+            initializeMatrices();
+            if (typeof Plotly !== 'undefined') {
+                updatePerformanceChart();
+            } else {
+                console.log('Plotly not loaded, skipping performance chart');
+                setTimeout(() => {
+                    if (typeof Plotly !== 'undefined') {
+                        updatePerformanceChart();
+                    }
+                }, 500);
+            }
+        }
+
+        // Start initialization when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initialize);
+        } else {
+            initialize();
+        }
+    
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>

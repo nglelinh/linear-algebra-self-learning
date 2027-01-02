@@ -2,6 +2,55 @@
   "use strict";
   const STORAGE_KEY = "la-explore-lang";
   const GROUPS = [
+{
+  "title": {
+    "vi": "Phòng thí nghiệm tích hợp (8)",
+    "en": "Built-in Interactive Labs (8)"
+  },
+  "items": [
+    {
+      "vi": "Trực quan Vector & Phép toán",
+      "en": "Vector & Operations",
+      "url": "./labs/vector-illustration.html"
+    },
+    {
+      "vi": "Ma trận & Phép nhân ma trận",
+      "en": "Matrix & Multiplication",
+      "url": "./labs/matrix-illustration.html"
+    },
+    {
+      "vi": "Biến đổi tuyến tính 2D",
+      "en": "2D Linear Transformations",
+      "url": "./labs/matrix-transformations.html"
+    },
+    {
+      "vi": "Giá trị riêng & Vector riêng",
+      "en": "Eigenvalues & Eigenvectors",
+      "url": "./labs/eigenvalues-eigenvectors.html"
+    },
+    {
+      "vi": "Phân tích giá trị kỳ dị (SVD)",
+      "en": "SVD Visualization",
+      "url": "./labs/svd-visualization.html"
+    },
+    {
+      "vi": "Biến đổi phi tuyến & Jacobian",
+      "en": "Nonlinear Transformations",
+      "url": "./labs/nonlinear-transformations.html"
+    },
+    {
+      "vi": "Thuật toán nhân ma trận Strassen",
+      "en": "Strassen Algorithm",
+      "url": "./labs/strassen-algorithm.html"
+    },
+    {
+      "vi": "Tensor & Quy ước tổng Einstein",
+      "en": "Tensors & Einstein Notation",
+      "url": "./labs/tensors-comprehensive.html"
+    }
+  ]
+},
+
   {
     "title": {
       "vi": "CS Visual Lab",
