@@ -17,7 +17,7 @@ window.EXPLORE_SCENES = {};
     K.block(svg, "vector-space", 66, 212, 104, 92, { label: "Vector Space", targetId: "spaces-matrices", go: go });
     K.block(svg, "matrix-grid", 188, 212, 104, 92, { label: "Matrix A", targetId: "spaces-matrices", go: go });
     K.block(svg, "eigen-transform", 94, 344, 170, 108, { label: "Linear Map", targetId: "spaces-matrices", go: go });
-    K.mathPill(svg, 179, 498, 224, "Rank-Nullity Theorem", { accent: "#10b981" });
+    K.mathPill(svg, 67, 498, 224, "Rank-Nullity Theorem", { accent: "#10b981" });
     const c2 = K.card(svg, 343, 102, 274, 466, {
       accent: "#2563eb",
       badge: L === "en" ? "PILLAR 2 \u00b7 EIGEN" : "TR\u1ee4 C\u1ed8T 2 \u00b7 TR\u1eca RI\u00caNG",
@@ -29,7 +29,7 @@ window.EXPLORE_SCENES = {};
     K.block(svg, "eigen-transform", 367, 212, 104, 92, { label: "Eigenvectors", targetId: "eigen-ortho", go: go });
     K.block(svg, "vector-space", 489, 212, 104, 92, { label: "Orthogonal", targetId: "eigen-ortho", go: go });
     K.block(svg, "optimization-valley", 395, 344, 170, 108, { label: "Least Squares", targetId: "eigen-ortho", go: go });
-    K.mathPill(svg, 480, 498, 224, "Symmetric: A = Q\u039bQ\u1d40", { accent: "#2563eb" });
+    K.mathPill(svg, 368, 498, 224, "Symmetric: A = Q\u039bQ\u1d40", { accent: "#2563eb" });
     const c3 = K.card(svg, 644, 102, 274, 466, {
       accent: "#7c3aed",
       badge: L === "en" ? "PILLAR 3 \u00b7 SVD & AI" : "TR\u1ee4 C\u1ed8T 3 \u00b7 SVD & AI",
@@ -41,7 +41,7 @@ window.EXPLORE_SCENES = {};
     K.block(svg, "svd-decompose", 668, 212, 104, 92, { label: "U \u03a3 V\u1d40", targetId: "svd-pca", go: go });
     K.block(svg, "tensor-core", 790, 212, 104, 92, { label: "Tensor GEMM", targetId: "svd-pca", go: go });
     K.block(svg, "neural-net", 696, 344, 170, 108, { label: "ML / PCA", targetId: "svd-pca", go: go });
-    K.mathPill(svg, 781, 498, 224, "Eckart\u2013Young optimal rank-k", { accent: "#7c3aed" });
+    K.mathPill(svg, 669, 498, 224, "Eckart\u2013Young optimal rank-k", { accent: "#7c3aed" });
     K.connector(svg, [[316, 330], [343, 330]], { arrow: true, flow: true, color: "#10b981" });
     K.connector(svg, [[617, 330], [644, 330]], { arrow: true, flow: true, color: "#2563eb" });
     const steps = [
@@ -95,7 +95,7 @@ window.EXPLORE_SCENES = {};
       formula: "\u2211 c_i v_i = b"
     });
     K.block(svg, "vector-space", 102, 256, 140, 118, { label: "Basis" });
-    K.mathPill(svg, 172, 428, 208, "Coordinate frame", { accent: "#10b981" });
+    K.mathPill(svg, 68, 420, 208, "Coordinate frame", { accent: "#10b981" });
     const s2 = K.card(svg, 356, 134, 248, 360, {
       accent: "#2563eb",
       badge: "STEP 02",
@@ -104,7 +104,7 @@ window.EXPLORE_SCENES = {};
       formula: "PA = LU"
     });
     K.block(svg, "matrix-grid", 410, 256, 140, 118, { label: "Elimination" });
-    K.mathPill(svg, 480, 428, 208, "Pivot & rank", { accent: "#2563eb" });
+    K.mathPill(svg, 376, 420, 208, "Pivot & rank", { accent: "#2563eb" });
     const s3 = K.card(svg, 664, 134, 248, 360, {
       accent: "#7c3aed",
       badge: "STEP 03",
@@ -113,10 +113,10 @@ window.EXPLORE_SCENES = {};
       formula: "det(AB)=det(A)det(B)"
     });
     K.block(svg, "eigen-transform", 718, 256, 140, 118, { label: "Volume Scale" });
-    K.mathPill(svg, 788, 428, 208, "Area / Vol factor", { accent: "#7c3aed" });
+    K.mathPill(svg, 684, 420, 208, "Area / Vol factor", { accent: "#7c3aed" });
     K.connector(svg, [[296, 314], [356, 314]], { arrow: true, flow: true, color: "#10b981" });
     K.connector(svg, [[604, 314], [664, 314]], { arrow: true, flow: true, color: "#2563eb" });
-    K.mathPill(svg, 480, 540, 560, "det(A) = signed volume scaling factor", { accent: "#10b981" });
+    K.mathPill(svg, 200, 540, 560, "det(A) = signed volume scaling factor", { accent: "#10b981" });
     const steps = [
       {
             "ch": "01",
@@ -168,7 +168,7 @@ window.EXPLORE_SCENES = {};
       formula: "A = QR"
     });
     K.block(svg, "vector-space", 102, 256, 140, 118, { label: "Orthonormal" });
-    K.mathPill(svg, 172, 428, 208, "Q\u1d40Q = I", { accent: "#10b981" });
+    K.mathPill(svg, 68, 420, 208, "Q\u1d40Q = I", { accent: "#10b981" });
     const s2 = K.card(svg, 356, 134, 248, 360, {
       accent: "#2563eb",
       badge: "STEP 02",
@@ -177,7 +177,7 @@ window.EXPLORE_SCENES = {};
       formula: "Av = \u03bbv"
     });
     K.block(svg, "eigen-transform", 410, 256, 140, 118, { label: "Spectral" });
-    K.mathPill(svg, 480, 428, 208, "Invariant axes", { accent: "#2563eb" });
+    K.mathPill(svg, 376, 420, 208, "Invariant axes", { accent: "#2563eb" });
     const s3 = K.card(svg, 664, 134, 248, 360, {
       accent: "#7c3aed",
       badge: "STEP 03",
@@ -186,10 +186,10 @@ window.EXPLORE_SCENES = {};
       formula: "min \u2016Ax - b\u2016\u2082"
     });
     K.block(svg, "optimization-valley", 718, 256, 140, 118, { label: "Projection" });
-    K.mathPill(svg, 788, 428, 208, "e \u22a5 C(A)", { accent: "#7c3aed" });
+    K.mathPill(svg, 684, 420, 208, "e \u22a5 C(A)", { accent: "#7c3aed" });
     K.connector(svg, [[296, 314], [356, 314]], { arrow: true, flow: true, color: "#10b981" });
     K.connector(svg, [[604, 314], [664, 314]], { arrow: true, flow: true, color: "#2563eb" });
-    K.mathPill(svg, 480, 540, 560, "Normal Eq: A\u1d40Ax\u0302 = A\u1d40b  (QR stable)", { accent: "#2563eb" });
+    K.mathPill(svg, 200, 540, 560, "Normal Eq: A\u1d40Ax\u0302 = A\u1d40b  (QR stable)", { accent: "#2563eb" });
     const steps = [
       {
             "ch": "02",
@@ -241,7 +241,7 @@ window.EXPLORE_SCENES = {};
       formula: "V\u1d40V = I"
     });
     K.block(svg, "vector-space", 102, 256, 140, 118, { label: "Input Axes" });
-    K.mathPill(svg, 172, 428, 208, "Right singular vecs", { accent: "#10b981" });
+    K.mathPill(svg, 68, 420, 208, "Right singular vecs", { accent: "#10b981" });
     const s2 = K.card(svg, 356, 134, 248, 360, {
       accent: "#2563eb",
       badge: "STEP 02",
@@ -250,7 +250,7 @@ window.EXPLORE_SCENES = {};
       formula: "Truncate top-k"
     });
     K.block(svg, "matrix-grid", 410, 256, 140, 118, { label: "Singular \u03c3\u1d62" });
-    K.mathPill(svg, 480, 428, 208, "Keep energy", { accent: "#2563eb" });
+    K.mathPill(svg, 376, 420, 208, "Keep energy", { accent: "#2563eb" });
     const s3 = K.card(svg, 664, 134, 248, 360, {
       accent: "#7c3aed",
       badge: "STEP 03",
@@ -259,10 +259,10 @@ window.EXPLORE_SCENES = {};
       formula: "Z = X V_k"
     });
     K.block(svg, "tensor-core", 718, 256, 140, 118, { label: "Rank-k / PCA" });
-    K.mathPill(svg, 788, 428, 208, "Optimal L2 error", { accent: "#7c3aed" });
+    K.mathPill(svg, 684, 420, 208, "Optimal L2 error", { accent: "#7c3aed" });
     K.connector(svg, [[296, 314], [356, 314]], { arrow: true, flow: true, color: "#10b981" });
     K.connector(svg, [[604, 314], [664, 314]], { arrow: true, flow: true, color: "#2563eb" });
-    K.mathPill(svg, 480, 540, 560, "PCA = top-k right singular vectors of centered X", { accent: "#7c3aed" });
+    K.mathPill(svg, 200, 540, 560, "PCA = top-k right singular vectors of centered X", { accent: "#7c3aed" });
     const steps = [
       {
             "ch": "03",
