@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biến đổi tuyến tính 2D · Khám phá Đại số Tuyến tính</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="la-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Biến đổi tuyến tính 2D</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Điều chỉnh tham số và quan sát kết quả trực tiếp trên không gian đồ họa.</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Điều chỉnh tham số và quan sát kết quả trực tiếp trên không gian đồ họa.">
+<div class="lab-card"><div class="section" id="interactive">
+<div class="interactive-container">
+<div class="canvas-container">
+<canvas height="600" id="canvas" width="800"></canvas>
+<div class="info-panel">
+<strong>🔄 Matrix Transformations</strong><br/>
+                    Select a transformation type and adjust parameters to see how matrices affect geometric shapes.
+                    <div class="legend">
+<div class="legend-item" style="color: #0ff;">🔵 Original Shape</div>
+<div class="legend-item" style="color: #f39c12;">🟠 Transformed Shape</div>
+<div class="legend-item" style="color: #e74c3c;">🔴 Transformation Vector</div>
+<div class="legend-item" style="color: #555;">📐 Grid Lines</div>
+</div>
+</div>
+</div>
+<div class="controls">
+<div class="control-section">
+<h3>Transformation Type</h3>
+<div class="transformation-buttons">
+<button class="active" id="identity">Identity</button>
+<button id="scale">Scale</button>
+<button id="rotation">Rotation</button>
+<button id="shear">Shear</button>
+<button id="reflection">Reflection</button>
+<button id="custom">Custom</button>
+</div>
+</div>
+<div class="control-section">
+<h3>Parameters</h3>
+<div class="parameter-controls" id="scaleControls">
+<div class="slider-group">
+<label>Scale X:</label>
+<input id="scaleX" max="3" min="0.1" step="0.1" type="range" value="1"/>
+<div class="slider-value" id="scaleXValue">1.0</div>
+</div>
+<div class="slider-group">
+<label>Scale Y:</label>
+<input id="scaleY" max="3" min="0.1" step="0.1" type="range" value="1"/>
+<div class="slider-value" id="scaleYValue">1.0</div>
+</div>
+</div>
+<div class="parameter-controls" id="rotationControls" style="display: none;">
+<div class="slider-group">
+<label>Angle (degrees):</label>
+<input id="rotationAngle" max="360" min="0" step="5" type="range" value="0"/>
+<div class="slider-value" id="rotationAngleValue">0°</div>
+</div>
+</div>
+<div class="parameter-controls" id="shearControls" style="display: none;">
+<div class="slider-group">
+<label>Shear X:</label>
+<input id="shearX" max="2" min="-2" step="0.1" type="range" value="0"/>
+<div class="slider-value" id="shearXValue">0.0</div>
+</div>
+<div class="slider-group">
+<label>Shear Y:</label>
+<input id="shearY" max="2" min="-2" step="0.1" type="range" value="0"/>
+<div class="slider-value" id="shearYValue">0.0</div>
+</div>
+</div>
+<div class="parameter-controls" id="reflectionControls" style="display: none;">
+<div class="slider-group">
+<label>Reflection Axis:</label>
+<select id="reflectionAxis" style="width: 100%; padding: 5px; background: #333; color: white; border: 1px solid #555;">
+<option value="x">X-axis</option>
+<option value="y">Y-axis</option>
+<option value="origin">Through Origin</option>
+<option value="line">Custom Line y=mx</option>
+</select>
+</div>
+<div class="slider-group" id="reflectionSlope" style="display: none;">
+<label>Line Slope (m):</label>
+<input id="reflectionM" max="3" min="-3" step="0.1" type="range" value="1"/>
+<div class="slider-value" id="reflectionMValue">1.0</div>
+</div>
+</div>
+<div class="parameter-controls" id="customControls" style="display: none;">
+<div class="slider-group">
+<label>Matrix Elements:</label>
+<div class="vector-inputs">
+<input id="m11" placeholder="a" step="0.1" type="number" value="1"/>
+<input id="m12" placeholder="b" step="0.1" type="number" value="0"/>
+<input id="m21" placeholder="c" step="0.1" type="number" value="0"/>
+<input id="m22" placeholder="d" step="0.1" type="number" value="1"/>
+</div>
+</div>
+</div>
+</div>
+<div class="control-section">
+<h3>Current Transformation Matrix</h3>
+<div class="matrix-display">
+<div class="matrix">
+                            [<span id="matrix11">1.0</span> <span id="matrix12">0.0</span>]<br/>
+                            [<span id="matrix21">0.0</span> <span id="matrix22">1.0</span>]
+                        </div>
+<div style="margin-top: 10px; font-size: 12px;">
+                            det = <span id="determinant">1.0</span><br/>
+<span id="matrixProperties">Identity Matrix</span>
+</div>
+</div>
+</div>
+<div class="control-section">
+<h3>Test Vector</h3>
+<div class="vector-inputs">
+<input id="vectorX" placeholder="x" step="0.5" type="number" value="2"/>
+<input id="vectorY" placeholder="y" step="0.5" type="number" value="1"/>
+</div>
+<div style="margin-top: 10px; font-size: 12px;">
+                        Original: (<span id="origVector">2, 1</span>)<br/>
+                        Transformed: (<span id="transVector">2, 1</span>)
+                    </div>
+<button class="reset-button" onclick="resetTransformation()">Reset All</button>
+</div>
+</div>
+</div>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Lý thuyết & Minh họa</span>
+        <h1 class="info-title">Biến đổi tuyến tính 2D</h1>
+        <p class="info-lead">Trực quan hóa phép quay, co giãn, trượt (shear), phản xạ và định thức diện tích.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Camera 3D trong game quay thế giới bằng cách nào?</h2>
+<p>Mọi phép xoay, co giãn, phản xạ hay kéo trượt (shear) trong đồ họa 3D đều có thể gói gọn thành một ma trận duy nhất, và ghép nhiều động tác liên tiếp chỉ đơn giản là nhân các ma trận theo đúng thứ tự.</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: Phép xoay $90^\circ$ ngược chiều kim đồng hồ</h2>
+<p>1. Ma trận xoay: $R(90^\circ) = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}$.<br/>2. Tác động lên điểm $(2, 1)$: $R(90^\circ)\begin{bmatrix}2\\1\end{bmatrix} = \begin{bmatrix}-1\\2\end{bmatrix}$.<br/>3. Định thức $\det(R) = 0 - (-1) = 1$: phép xoay bảo toàn hoàn toàn diện tích và độ dài.</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="matrix_illustration.html">Phép toán Ma trận</a> → <strong>Trọng tâm: Biến đổi tuyến tính 2D/3D (Xoay, Co giãn, Shear)</strong> → Mở rộng: <a href="eigenvalues_eigenvectors.html">Trị riêng &amp; Vector riêng</a>
+</div><div class="info-sec"><div class="section active" id="theory">
+<div class="theory-content">
+<div class="theory-header">
+<h1>Matrix Transformations</h1>
+
+<p>Mathematical foundations of linear transformations in 2D space</p>
+</div>
+<div class="theory-section">
+<h2>1. Introduction to Linear Transformations</h2>
+<div class="definition">
+<h4>Definition: Linear Transformation</h4>
+<p>A <strong>linear transformation</strong> $T: \mathbb{R}^2 \to \mathbb{R}^2$ is a function that satisfies:</p>
+<ul>
+<li><strong>Additivity:</strong> $T(\vec{u} + \vec{v}) = T(\vec{u}) + T(\vec{v})$</li>
+<li><strong>Scalar multiplication:</strong> $T(c\vec{u}) = cT(\vec{u})$</li>
+</ul>
+<p>These properties ensure that lines remain lines and the origin maps to itself.</p>
+</div>
+<div class="theorem">
+<h4>Fundamental Theorem</h4>
+<p>Every linear transformation $T: \mathbb{R}^2 \to \mathbb{R}^2$ can be represented as matrix multiplication:</p>
+<div class="matrix-display">
+                        $$T\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} ax + by \\ cx + dy \end{pmatrix}$$
+                    </div>
+<p>The matrix columns are the images of the standard basis vectors: $T(\vec{e_1}) = \begin{pmatrix} a \\ c \end{pmatrix}$ and $T(\vec{e_2}) = \begin{pmatrix} b \\ d \end{pmatrix}$</p>
+</div>
+<h3>Matrix Representation</h3>
+<p>The transformation matrix $A = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}$ completely determines the linear transformation. The action on any vector $\vec{v} = \begin{pmatrix} x \\ y \end{pmatrix}$ is given by:</p>
+<div class="matrix-display">
+                    $$A\vec{v} = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} ax + by \\ cx + dy \end{pmatrix}$$
+                </div>
+</div>
+<div class="theory-section">
+<h2>2. Fundamental Transformation Types</h2>
+<div class="transformation-grid">
+<div class="transformation-card">
+<h4>Identity Transformation</h4>
+<div class="matrix-display">
+                            $$I = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}$$
+                        </div>
+<p><strong>Effect:</strong> No change to any vector</p>
+<p><strong>Properties:</strong> $I\vec{v} = \vec{v}$ for all $\vec{v}$</p>
+</div>
+<div class="transformation-card">
+<h4>Scaling Transformation</h4>
+<div class="matrix-display">
+                            $$S = \begin{pmatrix} s_x &amp; 0 \\ 0 &amp; s_y \end{pmatrix}$$
+                        </div>
+<p><strong>Effect:</strong> Stretches/shrinks along axes</p>
+<p><strong>Properties:</strong> $s_x, s_y &gt; 0$ (no reflection)</p>
+<p><strong>Special cases:</strong> Uniform scaling when $s_x = s_y$</p>
+</div>
+<div class="transformation-card">
+<h4>Rotation Transformation</h4>
+<div class="matrix-display">
+                            $$R_\theta = \begin{pmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{pmatrix}$$
+                        </div>
+<p><strong>Effect:</strong> Rotates by angle $\theta$ counterclockwise</p>
+<p><strong>Properties:</strong> Preserves distances and angles</p>
+<p><strong>Determinant:</strong> $\det(R_\theta) = 1$ (area-preserving)</p>
+</div>
+<div class="transformation-card">
+<h4>Shear Transformation</h4>
+<div class="matrix-display">
+                            $$\text{Shear}_x = \begin{pmatrix} 1 &amp; k \\ 0 &amp; 1 \end{pmatrix}, \quad \text{Shear}_y = \begin{pmatrix} 1 &amp; 0 \\ k &amp; 1 \end{pmatrix}$$
+                        </div>
+<p><strong>Effect:</strong> Skews along one axis</p>
+<p><strong>Properties:</strong> Preserves area ($\det = 1$)</p>
+<p><strong>Parameter:</strong> $k$ controls shear amount</p>
+</div>
+<div class="transformation-card">
+<h4>Reflection Transformation</h4>
+<div class="matrix-display">
+                            $$\text{Ref}_x = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}, \quad \text{Ref}_y = \begin{pmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}$$
+                        </div>
+<p><strong>Effect:</strong> Mirrors across axis</p>
+<p><strong>Properties:</strong> $\det = -1$ (orientation-reversing)</p>
+<p><strong>General line:</strong> More complex formula for arbitrary lines</p>
+</div>
+<div class="transformation-card">
+<h4>Projection Transformation</h4>
+<div class="matrix-display">
+                            $$\text{Proj}_x = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{pmatrix}, \quad \text{Proj}_y = \begin{pmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}$$
+                        </div>
+<p><strong>Effect:</strong> Projects onto axis</p>
+<p><strong>Properties:</strong> $\det = 0$ (reduces dimension)</p>
+<p><strong>Note:</strong> Not invertible (singular)</p>
+</div>
+</div>
+</div>
+<div class="theory-section">
+<h2>3. Matrix Properties and Geometric Interpretation</h2>
+<h3>Determinant</h3>
+<p>For matrix $A = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}$, the determinant is:</p>
+<div class="matrix-display">
+                    $$\det(A) = ad - bc$$
+                </div>
+<div class="example">
+<h4>Geometric Meaning of Determinant</h4>
+<ul>
+<li><strong>$|\det(A)|$:</strong> Factor by which areas are scaled</li>
+<li><strong>$\det(A) &gt; 0$:</strong> Orientation is preserved</li>
+<li><strong>$\det(A) &lt; 0$:</strong> Orientation is reversed</li>
+<li><strong>$\det(A) = 0$:</strong> Transformation is singular (not invertible)</li>
+<li><strong>$|\det(A)| = 1$:</strong> Area-preserving transformation</li>
+</ul>
+</div>
+<h3>Eigenvalues and Eigenvectors</h3>
+<p>For a transformation matrix $A$, an <strong>eigenvector</strong> $\vec{v}$ satisfies:</p>
+<div class="matrix-display">
+                    $$A\vec{v} = \lambda\vec{v}$$
+                </div>
+<p>where $\lambda$ is the corresponding <strong>eigenvalue</strong>. Eigenvectors point in directions that are only scaled, not rotated.</p>
+<div class="theorem">
+<h4>Characteristic Polynomial</h4>
+<p>Eigenvalues are found by solving:</p>
+<div class="matrix-display">
+                        $$\det(A - \lambda I) = 0$$
+                    </div>
+<p>For 2×2 matrices: $\lambda^2 - (a+d)\lambda + (ad-bc) = 0$</p>
+</div>
+</div>
+<div class="theory-section">
+<h2>4. Composition of Transformations</h2>
+<p>When applying multiple transformations in sequence, we multiply their matrices. If transformation $T_1$ is applied first, then $T_2$, the composite transformation is:</p>
+<div class="matrix-display">
+                    $$(T_2 \circ T_1)(\vec{v}) = T_2(T_1(\vec{v})) = A_2(A_1\vec{v}) = (A_2A_1)\vec{v}$$
+                </div>
+<div class="example">
+<h4>Example: Rotation followed by Scaling</h4>
+<p>Rotate by 45° then scale by factor 2:</p>
+<div class="matrix-display">
+                        $$A_{composite} = \begin{pmatrix} 2 &amp; 0 \\ 0 &amp; 2 \end{pmatrix} \begin{pmatrix} \frac{\sqrt{2}}{2} &amp; -\frac{\sqrt{2}}{2} \\ \frac{\sqrt{2}}{2} &amp; \frac{\sqrt{2}}{2} \end{pmatrix} = \begin{pmatrix} \sqrt{2} &amp; -\sqrt{2} \\ \sqrt{2} &amp; \sqrt{2} \end{pmatrix}$$
+                    </div>
+<p><strong>Note:</strong> Matrix multiplication is not commutative: $A_2A_1 \neq A_1A_2$ in general</p>
+</div>
+<h3>Inverse Transformations</h3>
+<p>If $\det(A) \neq 0$, the transformation is invertible with inverse:</p>
+<div class="matrix-display">
+                    $$A^{-1} = \frac{1}{\det(A)} \begin{pmatrix} d &amp; -b \\ -c &amp; a \end{pmatrix}$$
+                </div>
+<p>The inverse transformation "undoes" the original: $A^{-1}A = AA^{-1} = I$</p>
+</div>
+<div class="theory-section">
+<h2>5. Advanced Topics</h2>
+<h3>Singular Value Decomposition (SVD)</h3>
+<p>Any 2×2 matrix can be decomposed as:</p>
+<div class="matrix-display">
+                    $$A = U\Sigma V^T$$
+                </div>
+<p>where $U$ and $V$ are rotation matrices and $\Sigma$ is a scaling matrix. This reveals the geometric interpretation: every linear transformation is a composition of rotation, scaling, and rotation.</p>
+<h3>Matrix Norms</h3>
+<div class="definition">
+<h4>Important Matrix Norms</h4>
+<ul>
+<li><strong>Frobenius norm:</strong> $\|A\|_F = \sqrt{a^2 + b^2 + c^2 + d^2}$</li>
+<li><strong>Operator norm:</strong> $\|A\|_2 = \sigma_{max}$ (largest singular value)</li>
+<li><strong>Condition number:</strong> $\kappa(A) = \frac{\sigma_{max}}{\sigma_{min}}$ (measures numerical stability)</li>
+</ul>
+</div>
+<h3>Applications</h3>
+<div class="example">
+<h4>Real-World Applications</h4>
+<ul>
+<li><strong>Computer Graphics:</strong> 3D rotations, scaling, transformations</li>
+<li><strong>Image Processing:</strong> Geometric corrections, filtering</li>
+<li><strong>Robotics:</strong> Coordinate frame transformations</li>
+<li><strong>Physics:</strong> Stress/strain tensors, electromagnetic fields</li>
+<li><strong>Data Science:</strong> Principal Component Analysis (PCA)</li>
+<li><strong>Economics:</strong> Input-output models, Markov chains</li>
+</ul>
+</div>
+</div>
+</div>
+</div></div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=kYB8IZa5AuE" target="_blank" rel="noopener noreferrer">↗ Linear transformations and matrices | Chapter 3, Essence of linear algebra</a></li><li><a href="https://www.youtube.com/watch?v=XkY2DOUCWMU" target="_blank" rel="noopener noreferrer">↗ Matrix multiplication as composition | Chapter 4, Essence of linear algebra</a></li><li><a href="https://www.youtube.com/watch?v=Ip3X9LOh2dk" target="_blank" rel="noopener noreferrer">↗ The determinant | Chapter 6, Essence of linear algebra</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    
+</script>
+<script>
+
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            // Reinitialize canvas if switching to interactive
+            if (sectionId === 'interactive') {
+                setTimeout(() => {
+                    initializeCanvas();
+                    draw();
+                }, 100);
+            }
+        }
+
+        // Canvas and interactive functionality
+        let canvas, ctx;
+        const width = 800;
+        const height = 600;
+        let centerX, centerY;
+        const scale = 50; // pixels per unit
+        
+        // Current transformation matrix
+        let transformMatrix = {
+            a: 1, b: 0,
+            c: 0, d: 1
+        };
+        
+        let currentTransformation = 'identity';
+        
+        // Original shape (unit square and some other shapes)
+        const originalShapes = {
+            square: [
+                {x: -1, y: -1}, {x: 1, y: -1}, {x: 1, y: 1}, {x: -1, y: 1}
+            ],
+            triangle: [
+                {x: 0, y: 1}, {x: -0.866, y: -0.5}, {x: 0.866, y: -0.5}
+            ],
+            house: [
+                {x: -1, y: -1}, {x: 1, y: -1}, {x: 1, y: 0}, 
+                {x: 0, y: 1}, {x: -1, y: 0}
+            ]
+        };
+        
+        function initializeCanvas() {
+            canvas = document.getElementById('canvas');
+            if (!canvas) return;
+            
+            ctx = canvas.getContext('2d');
+            centerX = width / 2;
+            centerY = height / 2;
+        }
+        
+        function toCanvasX(x) {
+            return centerX + x * scale;
+        }
+        
+        function toCanvasY(y) {
+            return centerY - y * scale;
+        }
+        
+        function fromCanvasX(canvasX) {
+            return (canvasX - centerX) / scale;
+        }
+        
+        function fromCanvasY(canvasY) {
+            return (centerY - canvasY) / scale;
+        }
+        
+        function applyTransformation(point) {
+            return {
+                x: transformMatrix.a * point.x + transformMatrix.b * point.y,
+                y: transformMatrix.c * point.x + transformMatrix.d * point.y
+            };
+        }
+        
+        function drawGrid() {
+            if (!ctx) return;
+            
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 1;
+            
+            // Vertical lines
+            for (let x = -10; x <= 10; x++) {
+                const canvasX = toCanvasX(x);
+                ctx.beginPath();
+                ctx.moveTo(canvasX, 0);
+                ctx.lineTo(canvasX, height);
+                ctx.stroke();
+            }
+            
+            // Horizontal lines
+            for (let y = -10; y <= 10; y++) {
+                const canvasY = toCanvasY(y);
+                ctx.beginPath();
+                ctx.moveTo(0, canvasY);
+                ctx.lineTo(width, canvasY);
+                ctx.stroke();
+            }
+            
+            // Axes
+            ctx.strokeStyle = '#666';
+            ctx.lineWidth = 2;
+            
+            // X-axis
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(width, centerY);
+            ctx.stroke();
+            
+            // Y-axis
+            ctx.beginPath();
+            ctx.moveTo(centerX, 0);
+            ctx.lineTo(centerX, height);
+            ctx.stroke();
+        }
+        
+        function drawShape(points, color, lineWidth = 2) {
+            if (points.length === 0 || !ctx) return;
+            
+            ctx.strokeStyle = color;
+            ctx.lineWidth = lineWidth;
+            ctx.beginPath();
+            
+            const firstPoint = points[0];
+            ctx.moveTo(toCanvasX(firstPoint.x), toCanvasY(firstPoint.y));
+            
+            for (let i = 1; i < points.length; i++) {
+                ctx.lineTo(toCanvasX(points[i].x), toCanvasY(points[i].y));
+            }
+            
+            ctx.closePath();
+            ctx.stroke();
+        }
+        
+        function drawVector(from, to, color) {
+            if (!ctx) return;
+            
+            const canvasFromX = toCanvasX(from.x);
+            const canvasFromY = toCanvasY(from.y);
+            const canvasToX = toCanvasX(to.x);
+            const canvasToY = toCanvasY(to.y);
+            
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(canvasFromX, canvasFromY);
+            ctx.lineTo(canvasToX, canvasToY);
+            ctx.stroke();
+            
+            // Arrow head
+            const angle = Math.atan2(canvasToY - canvasFromY, canvasToX - canvasFromX);
+            const arrowLength = 10;
+            
+            ctx.beginPath();
+            ctx.moveTo(canvasToX, canvasToY);
+            ctx.lineTo(
+                canvasToX - arrowLength * Math.cos(angle - Math.PI / 6),
+                canvasToY - arrowLength * Math.sin(angle - Math.PI / 6)
+            );
+            ctx.moveTo(canvasToX, canvasToY);
+            ctx.lineTo(
+                canvasToX - arrowLength * Math.cos(angle + Math.PI / 6),
+                canvasToY - arrowLength * Math.sin(angle + Math.PI / 6)
+            );
+            ctx.stroke();
+        }
+        
+        function draw() {
+            if (!canvas || !ctx) return;
+            
+            ctx.clearRect(0, 0, width, height);
+            
+            drawGrid();
+            
+            // Draw original shapes
+            drawShape(originalShapes.square, '#0ff', 2);
+            drawShape(originalShapes.triangle, '#0ff', 1);
+            
+            // Draw transformed shapes
+            const transformedSquare = originalShapes.square.map(applyTransformation);
+            const transformedTriangle = originalShapes.triangle.map(applyTransformation);
+            
+            drawShape(transformedSquare, '#f39c12', 2);
+            drawShape(transformedTriangle, '#f39c12', 1);
+            
+            // Draw test vector and its transformation
+            const vectorXEl = document.getElementById('vectorX');
+            const vectorYEl = document.getElementById('vectorY');
+            if (!vectorXEl || !vectorYEl) return;
+            
+            const vectorX = parseFloat(vectorXEl.value) || 0;
+            const vectorY = parseFloat(vectorYEl.value) || 0;
+            const originalVector = {x: vectorX, y: vectorY};
+            const transformedVector = applyTransformation(originalVector);
+            
+            drawVector({x: 0, y: 0}, originalVector, '#0ff');
+            drawVector({x: 0, y: 0}, transformedVector, '#e74c3c');
+            
+            // Update vector display
+            const origVectorEl = document.getElementById('origVector');
+            const transVectorEl = document.getElementById('transVector');
+            if (origVectorEl && transVectorEl) {
+                origVectorEl.textContent = `${originalVector.x.toFixed(1)}, ${originalVector.y.toFixed(1)}`;
+                transVectorEl.textContent = `${transformedVector.x.toFixed(1)}, ${transformedVector.y.toFixed(1)}`;
+            }
+        }
+        
+        function updateMatrix() {
+            // Update matrix display
+            const elements = ['matrix11', 'matrix12', 'matrix21', 'matrix22'];
+            const values = [transformMatrix.a, transformMatrix.b, transformMatrix.c, transformMatrix.d];
+            
+            elements.forEach((id, index) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = values[index].toFixed(2);
+            });
+            
+            // Calculate determinant
+            const det = transformMatrix.a * transformMatrix.d - transformMatrix.b * transformMatrix.c;
+            const detEl = document.getElementById('determinant');
+            if (detEl) detEl.textContent = det.toFixed(2);
+            
+            // Determine matrix properties
+            let properties = [];
+            if (Math.abs(det) < 0.001) {
+                properties.push('Singular (non-invertible)');
+            }
+            if (Math.abs(det - 1) < 0.001) {
+                properties.push('Area-preserving');
+            }
+            if (det < 0) {
+                properties.push('Orientation-reversing');
+            }
+            if (transformMatrix.a === 1 && transformMatrix.b === 0 && 
+                transformMatrix.c === 0 && transformMatrix.d === 1) {
+                properties.push('Identity Matrix');
+            }
+            
+            const propsEl = document.getElementById('matrixProperties');
+            if (propsEl) {
+                propsEl.textContent = properties.length > 0 ? properties.join(', ') : 'General transformation';
+            }
+            
+            draw();
+        }
+        
+        function setTransformation(type) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.transformation-buttons button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Add active class to clicked button
+            const btn = document.getElementById(type);
+            if (btn) btn.classList.add('active');
+            
+            // Hide all parameter controls
+            document.querySelectorAll('.parameter-controls').forEach(control => {
+                control.style.display = 'none';
+            });
+            
+            currentTransformation = type;
+            
+            switch(type) {
+                case 'identity':
+                    transformMatrix = {a: 1, b: 0, c: 0, d: 1};
+                    break;
+                case 'scale':
+                    const scaleEl = document.getElementById('scaleControls');
+                    if (scaleEl) scaleEl.style.display = 'block';
+                    updateScaleTransformation();
+                    break;
+                case 'rotation':
+                    const rotEl = document.getElementById('rotationControls');
+                    if (rotEl) rotEl.style.display = 'block';
+                    updateRotationTransformation();
+                    break;
+                case 'shear':
+                    const shearEl = document.getElementById('shearControls');
+                    if (shearEl) shearEl.style.display = 'block';
+                    updateShearTransformation();
+                    break;
+                case 'reflection':
+                    const reflEl = document.getElementById('reflectionControls');
+                    if (reflEl) reflEl.style.display = 'block';
+                    updateReflectionTransformation();
+                    break;
+                case 'custom':
+                    const customEl = document.getElementById('customControls');
+                    if (customEl) customEl.style.display = 'block';
+                    updateCustomTransformation();
+                    break;
+            }
+            
+            updateMatrix();
+        }
+        
+        function updateScaleTransformation() {
+            const scaleXEl = document.getElementById('scaleX');
+            const scaleYEl = document.getElementById('scaleY');
+            if (!scaleXEl || !scaleYEl) return;
+            
+            const scaleX = parseFloat(scaleXEl.value);
+            const scaleY = parseFloat(scaleYEl.value);
+            
+            transformMatrix = {
+                a: scaleX, b: 0,
+                c: 0, d: scaleY
+            };
+            
+            const scaleXValueEl = document.getElementById('scaleXValue');
+            const scaleYValueEl = document.getElementById('scaleYValue');
+            if (scaleXValueEl) scaleXValueEl.textContent = scaleX.toFixed(1);
+            if (scaleYValueEl) scaleYValueEl.textContent = scaleY.toFixed(1);
+            
+            updateMatrix();
+        }
+        
+        function updateRotationTransformation() {
+            const angleEl = document.getElementById('rotationAngle');
+            if (!angleEl) return;
+            
+            const angleDeg = parseFloat(angleEl.value);
+            const angleRad = angleDeg * Math.PI / 180;
+            
+            const cos = Math.cos(angleRad);
+            const sin = Math.sin(angleRad);
+            
+            transformMatrix = {
+                a: cos, b: -sin,
+                c: sin, d: cos
+            };
+            
+            const angleValueEl = document.getElementById('rotationAngleValue');
+            if (angleValueEl) angleValueEl.textContent = angleDeg.toFixed(0) + '°';
+            
+            updateMatrix();
+        }
+        
+        function updateShearTransformation() {
+            const shearXEl = document.getElementById('shearX');
+            const shearYEl = document.getElementById('shearY');
+            if (!shearXEl || !shearYEl) return;
+            
+            const shearX = parseFloat(shearXEl.value);
+            const shearY = parseFloat(shearYEl.value);
+            
+            transformMatrix = {
+                a: 1, b: shearX,
+                c: shearY, d: 1
+            };
+            
+            const shearXValueEl = document.getElementById('shearXValue');
+            const shearYValueEl = document.getElementById('shearYValue');
+            if (shearXValueEl) shearXValueEl.textContent = shearX.toFixed(1);
+            if (shearYValueEl) shearYValueEl.textContent = shearY.toFixed(1);
+            
+            updateMatrix();
+        }
+        
+        function updateReflectionTransformation() {
+            const axisEl = document.getElementById('reflectionAxis');
+            if (!axisEl) return;
+            
+            const axis = axisEl.value;
+            
+            switch(axis) {
+                case 'x':
+                    transformMatrix = {a: 1, b: 0, c: 0, d: -1};
+                    const slopeEl1 = document.getElementById('reflectionSlope');
+                    if (slopeEl1) slopeEl1.style.display = 'none';
+                    break;
+                case 'y':
+                    transformMatrix = {a: -1, b: 0, c: 0, d: 1};
+                    const slopeEl2 = document.getElementById('reflectionSlope');
+                    if (slopeEl2) slopeEl2.style.display = 'none';
+                    break;
+                case 'origin':
+                    transformMatrix = {a: -1, b: 0, c: 0, d: -1};
+                    const slopeEl3 = document.getElementById('reflectionSlope');
+                    if (slopeEl3) slopeEl3.style.display = 'none';
+                    break;
+                case 'line':
+                    const slopeEl4 = document.getElementById('reflectionSlope');
+                    if (slopeEl4) slopeEl4.style.display = 'block';
+                    const mEl = document.getElementById('reflectionM');
+                    if (mEl) {
+                        const m = parseFloat(mEl.value);
+                        const denom = 1 + m * m;
+                        transformMatrix = {
+                            a: (1 - m*m) / denom, 
+                            b: 2*m / denom,
+                            c: 2*m / denom, 
+                            d: (m*m - 1) / denom
+                        };
+                        const mValueEl = document.getElementById('reflectionMValue');
+                        if (mValueEl) mValueEl.textContent = m.toFixed(1);
+                    }
+                    break;
+            }
+            
+            updateMatrix();
+        }
+        
+        function updateCustomTransformation() {
+            const m11El = document.getElementById('m11');
+            const m12El = document.getElementById('m12');
+            const m21El = document.getElementById('m21');
+            const m22El = document.getElementById('m22');
+            
+            if (!m11El || !m12El || !m21El || !m22El) return;
+            
+            transformMatrix = {
+                a: parseFloat(m11El.value) || 0,
+                b: parseFloat(m12El.value) || 0,
+                c: parseFloat(m21El.value) || 0,
+                d: parseFloat(m22El.value) || 0
+            };
+            
+            updateMatrix();
+        }
+        
+        function resetTransformation() {
+            // Reset all sliders and inputs
+            const elements = [
+                'scaleX', 'scaleY', 'rotationAngle', 'shearX', 'shearY',
+                'reflectionAxis', 'reflectionM', 'm11', 'm12', 'm21', 'm22',
+                'vectorX', 'vectorY'
+            ];
+            
+            const values = [1, 1, 0, 0, 0, 'x', 1, 1, 0, 0, 1, 2, 1];
+            
+            elements.forEach((id, index) => {
+                const el = document.getElementById(id);
+                if (el) el.value = values[index];
+            });
+            
+            setTransformation('identity');
+        }
+        
+        // Event listeners setup
+        function setupEventListeners() {
+            const buttonIds = ['identity', 'scale', 'rotation', 'shear', 'reflection', 'custom'];
+            buttonIds.forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.addEventListener('click', () => setTransformation(id));
+            });
+            
+            const sliderIds = [
+                'scaleX', 'scaleY', 'rotationAngle', 'shearX', 'shearY', 'reflectionM',
+                'm11', 'm12', 'm21', 'm22', 'vectorX', 'vectorY'
+            ];
+            
+            const updateFunctions = [
+                updateScaleTransformation, updateScaleTransformation, updateRotationTransformation,
+                updateShearTransformation, updateShearTransformation, updateReflectionTransformation,
+                updateCustomTransformation, updateCustomTransformation, updateCustomTransformation,
+                updateCustomTransformation, draw, draw
+            ];
+            
+            sliderIds.forEach((id, index) => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('input', updateFunctions[index]);
+            });
+            
+            const reflAxis = document.getElementById('reflectionAxis');
+            if (reflAxis) reflAxis.addEventListener('change', updateReflectionTransformation);
+        }
+        
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            
+            // Initialize canvas if in interactive section
+            const interactiveSection = document.getElementById('interactive');
+            if (interactiveSection && interactiveSection.classList.contains('active')) {
+                setTimeout(() => {
+                    initializeCanvas();
+                    setTransformation('identity');
+                }, 100);
+            }
+        });
+    
+</script>
+<script>
+
+(function(){ function boot3d(){ if(window.Wired3D) Wired3D.mountLesson3D({"kind": "vectors", "mode": "transform", "title": "Phép quay, kéo trượt & co giãn không gian 3D"}); } if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(boot3d, 220); }); else setTimeout(boot3d, 220); })();
+
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>

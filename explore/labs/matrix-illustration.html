@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ma trận & Phép nhân ma trận · Khám phá Đại số Tuyến tính</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="la-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Ma trận & Phép nhân ma trận</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Trực quan nhanh</button>
+    <button type="button" class="chip" role="tab" data-step-target="2"><span class="chip-dot blue"></span> 2. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/2</span>
+        <span id="lab-step-summary">Thử nghiệm tương tác trực quan cốt lõi của Ma trận & Phép nhân ma trận.</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thử nghiệm tương tác trực quan cốt lõi của Ma trận & Phép nhân ma trận.">
+<div class="lab-card"><section class="active-explorable" style="max-width:960px;margin:28px auto;padding:22px;background:#161b2e;border:1px solid #2d3748;border-radius:12px;color:#e2e8f0;">
+<h2 style="color:#6cb6ff;margin-top:0;">🎯 Dự đoán → Thử nghiệm: Ma trận 2×2 biến hình vuông đơn vị</h2>
+<p style="margin-bottom:12px;"><strong>Dự đoán:</strong> Định thức \(\det(A) = ad - bc\) chính là hệ số phóng đại diện tích (và đảo chiều nếu âm). Khi nào hình bình hành biến thành đoạn thẳng có diện tích bằng 0?</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;font-family:monospace;">
+<label>a: <input id="m-a" max="2" min="-2" step="0.2" type="range" value="1.4"/> <span id="v-a">1.4</span></label>
+<label>b: <input id="m-b" max="2" min="-2" step="0.2" type="range" value="0.6"/> <span id="v-b">0.6</span></label>
+<label>c: <input id="m-c" max="2" min="-2" step="0.2" type="range" value="0.2"/> <span id="v-c">0.2</span></label>
+<label>d: <input id="m-d" max="2" min="-2" step="0.2" type="range" value="1.2"/> <span id="v-d">1.2</span></label>
+</div>
+<svg id="mat-svg-viz" style="max-height:280px;background:#0b1120;border-radius:8px;" viewbox="-160 -130 320 260" width="100%"></svg>
+<p id="mat-svg-det" style="margin:10px 0 0;font-family:monospace;color:#f5c542;"></p>
+
+</section></div>
+        </div>
+        <div class="lab-step-panel" data-lab-step="2" data-step-summary="Điều chỉnh tham số và quan sát kết quả trực tiếp trên không gian đồ họa.">
+<div class="lab-card"><div class="section" id="interactive">
+<div class="interactive-container">
+<h1>Interactive Matrix Operations</h1>
+<div class="controls">
+<div class="control-group">
+<h3>Matrix A (3×3)</h3>
+<div class="matrix-input" id="matrixA">
+<input id="a11" step="0.1" type="number" value="1"/>
+<input id="a12" step="0.1" type="number" value="2"/>
+<input id="a13" step="0.1" type="number" value="3"/>
+<input id="a21" step="0.1" type="number" value="4"/>
+<input id="a22" step="0.1" type="number" value="5"/>
+<input id="a23" step="0.1" type="number" value="6"/>
+<input id="a31" step="0.1" type="number" value="7"/>
+<input id="a32" step="0.1" type="number" value="8"/>
+<input id="a33" step="0.1" type="number" value="9"/>
+</div>
+<div class="matrix-display" id="displayA">
+                        A = [1  2  3]<br/>
+                            [4  5  6]<br/>
+                            [7  8  9]
+                    </div>
+</div>
+<div class="control-group">
+<h3>Matrix B (3×3)</h3>
+<div class="matrix-input" id="matrixB">
+<input id="b11" step="0.1" type="number" value="1"/>
+<input id="b12" step="0.1" type="number" value="0"/>
+<input id="b13" step="0.1" type="number" value="0"/>
+<input id="b21" step="0.1" type="number" value="0"/>
+<input id="b22" step="0.1" type="number" value="1"/>
+<input id="b23" step="0.1" type="number" value="0"/>
+<input id="b31" step="0.1" type="number" value="0"/>
+<input id="b32" step="0.1" type="number" value="0"/>
+<input id="b33" step="0.1" type="number" value="1"/>
+</div>
+<div class="matrix-display" id="displayB">
+                        B = [1  0  0]<br/>
+                            [0  1  0]<br/>
+                            [0  0  1]
+                    </div>
+</div>
+<div class="control-group">
+<h3>Operations</h3>
+<div class="operation-buttons">
+<button onclick="performOperation('add')">A + B</button>
+<button onclick="performOperation('subtract')">A - B</button>
+<button onclick="performOperation('multiply')">A × B</button>
+<button onclick="performOperation('transpose')">A^T</button>
+<button onclick="performOperation('scalar')">2A</button>
+<button onclick="performOperation('determinant')">det(A)</button>
+</div>
+</div>
+<div class="control-group">
+<h3>Presets</h3>
+<div class="operation-buttons">
+<button onclick="loadPreset('identity')">Identity</button>
+<button onclick="loadPreset('zero')">Zero Matrix</button>
+<button onclick="loadPreset('diagonal')">Diagonal</button>
+<button onclick="loadPreset('upper')">Upper Triangular</button>
+<button onclick="loadPreset('symmetric')">Symmetric</button>
+<button onclick="loadPreset('random')">Random</button>
+</div>
+</div>
+</div>
+<div class="control-group" style="grid-column: 1 / -1;">
+<h3>Result</h3>
+<div class="matrix-display" id="result">
+                    Select an operation to see the result
+                </div>
+<div class="result-info" id="resultInfo">
+                    Operation details will appear here
+                </div>
+</div>
+<div class="examples-grid">
+<div class="example-card">
+<h4>Addition Example</h4>
+<p>Matrices must have same dimensions</p>
+<div style="font-family: monospace; font-size: 14px;">
+                        [1 2] + [5 6] = [6 8]<br/>
+                        [3 4]   [7 8]   [10 12]
+                    </div>
+</div>
+<div class="example-card">
+<h4>Multiplication Example</h4>
+<p>Columns of A = Rows of B</p>
+<div style="font-family: monospace; font-size: 14px;">
+                        [1 2] × [5 6] = [19 22]<br/>
+                        [3 4]   [7 8]   [43 50]
+                    </div>
+</div>
+<div class="example-card">
+<h4>Transpose Example</h4>
+<p>Rows become columns</p>
+<div style="font-family: monospace; font-size: 14px;">
+                        [1 2 3]^T = [1 4]<br/>
+                        [4 5 6]          [2 5]<br/>
+                                             [3 6]
+                    </div>
+</div>
+<div class="example-card">
+<h4>Determinant (2×2)</h4>
+<p>det(A) = ad - bc</p>
+<div style="font-family: monospace; font-size: 14px;">
+                        det([a b]) = ad - bc<br/>
+                            ([c d])
+                    </div>
+</div>
+</div>
+</div>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 2 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 2 · Trực quan</span>
+        <h1 class="info-title">Ma trận & Phép nhân ma trận</h1>
+        <p class="info-lead">Quan sát cách ma trận hoạt động như một ánh xạ tuyến tính biến đổi không gian.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Một bảng số nhỏ điều khiển toàn bộ mạng nơ-ron</h2>
+<p>Mỗi tầng của mạng nơ-ron thực chất chỉ là một phép nhân ma trận $y = Wx + b$. Hiểu ma trận không chỉ là cộng nhân từng ô số mà là hiểu cách một ma trận bóp méo, xoay và phóng đại toàn bộ không gian dữ liệu.</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: Ma trận $A = \begin{bmatrix} 1{,}4 &amp; 0{,}6 \\ 0{,}2 &amp; 1{,}2 \end{bmatrix}$</h2>
+<p>1. Cột 1 là ảnh của $e_1$: $Ae_1 = (1{,}4,\; 0{,}2)$; cột 2 là ảnh của $e_2$: $Ae_2 = (0{,}6,\; 1{,}2)$.<br/>2. Định thức: $\det(A) = 1{,}4 \times 1{,}2 - 0{,}6 \times 0{,}2 = 1{,}68 - 0{,}12 = 1{,}56$ (hình vuông đơn vị giãn diện tích 1,56 lần và giữ nguyên hướng).<br/><em>Dự đoán → Thử nghiệm:</em> Kéo thanh trượt sao cho $ad = bc$ để thấy hình bình hành suy biến thành một đoạn thẳng có diện tích bằng 0.</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="vector_illustration.html">Không gian Vector</a> → <strong>Trọng tâm: Phép toán ma trận &amp; ý nghĩa hình học của định thức det(A)</strong> → Mở rộng: <a href="matrix_transformations.html">Biến đổi Tuyến tính</a>
+</div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=kYB8IZa5AuE" target="_blank" rel="noopener noreferrer">↗ Linear transformations and matrices | Chapter 3, Essence of linear algebra</a></li><li><a href="https://www.youtube.com/watch?v=XkY2DOUCWMU" target="_blank" rel="noopener noreferrer">↗ Matrix multiplication as composition | Chapter 4, Essence of linear algebra</a></li><li><a href="https://www.youtube.com/watch?v=ZK3O402wf1c" target="_blank" rel="noopener noreferrer">↗ Lec 1 | MIT 18.06 Linear Algebra, Spring 2005</a></li></ul></div>
+      </div>
+      <div class="lab-info-panel" data-lab-info="2">
+        <span class="level-tag">Bước 2 / 2 · Lý thuyết & Minh họa</span>
+        <h1 class="info-title">Ma trận & Phép nhân ma trận</h1>
+        <p class="info-lead">Quan sát cách ma trận hoạt động như một ánh xạ tuyến tính biến đổi không gian.</p>
+<div class="info-sec"><div class="section active" id="theory">
+<div class="theory-content">
+<div class="theory-header">
+<h1>Matrix Operations</h1>
+
+<p>Fundamental operations that power linear algebra and machine learning algorithms</p>
+</div>
+<div class="theory-section">
+<h2>1. Matrix Basics</h2>
+<div class="definition">
+<h4>Definition: Matrix</h4>
+<p>A matrix is a rectangular array of numbers arranged in rows and columns:</p>
+<div style="text-align: center; margin: 15px 0;">
+                        $$A = \begin{pmatrix} a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n} \\ a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n} \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn} \end{pmatrix}$$
+                    </div>
+<p>This is an $m \times n$ matrix with $m$ rows and $n$ columns.</p>
+</div>
+<h3>Special Types of Matrices</h3>
+<div class="operations-grid">
+<div class="operation-card">
+<h4>Square Matrix</h4>
+<p>$m = n$ (same number of rows and columns)</p>
+<p><strong>Example:</strong> $3 \times 3$ transformation matrices</p>
+</div>
+<div class="operation-card">
+<h4>Identity Matrix</h4>
+<p>Square matrix with 1s on diagonal, 0s elsewhere</p>
+<div style="text-align: center; margin: 10px 0; font-family: monospace;">
+                            $I = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}$
+                        </div>
+</div>
+<div class="operation-card">
+<h4>Zero Matrix</h4>
+<p>All elements are zero</p>
+<p><strong>Property:</strong> $A + 0 = A$ for any matrix $A$</p>
+</div>
+<div class="operation-card">
+<h4>Transpose Matrix</h4>
+<p>Rows become columns: $(A^T)_{ij} = A_{ji}$</p>
+<p><strong>Property:</strong> $(AB)^T = B^T A^T$</p>
+</div>
+</div>
+</div>
+<div class="theory-section">
+<h2>2. Matrix Addition and Subtraction</h2>
+<div class="theorem">
+<h4>Element-wise Operations</h4>
+<p>Matrices of the same size can be added or subtracted element by element:</p>
+<div style="text-align: center; margin: 15px 0;">
+                        $$(A \pm B)_{ij} = A_{ij} \pm B_{ij}$$
+                    </div>
+<p><strong>Requirements:</strong> Both matrices must have identical dimensions!</p>
+</div>
+<div class="example">
+<h4>Example: 2×2 Addition</h4>
+<div style="text-align: center; margin: 15px 0;">
+                        $$\begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix} + \begin{pmatrix} 5 &amp; 6 \\ 7 &amp; 8 \end{pmatrix} = \begin{pmatrix} 6 &amp; 8 \\ 10 &amp; 12 \end{pmatrix}$$
+                    </div>
+</div>
+<h3>Properties of Matrix Addition</h3>
+<div class="theorem">
+<h4>Algebraic Properties</h4>
+<ul style="margin: 10px 0 0 20px;">
+<li><strong>Commutative:</strong> $A + B = B + A$</li>
+<li><strong>Associative:</strong> $(A + B) + C = A + (B + C)$</li>
+<li><strong>Identity:</strong> $A + 0 = A$</li>
+<li><strong>Inverse:</strong> $A + (-A) = 0$</li>
+</ul>
+</div>
+</div>
+<div class="theory-section">
+<h2>3. Scalar Multiplication</h2>
+<div class="definition">
+<h4>Scalar-Matrix Multiplication</h4>
+<p>Multiply every element by a scalar $c$:</p>
+<div style="text-align: center; margin: 15px 0;">
+                        $$(cA)_{ij} = c \cdot A_{ij}$$
+                    </div>
+</div>
+<div class="example">
+<h4>Example: Scaling a Matrix</h4>
+<div style="text-align: center; margin: 15px 0;">
+                        $$3 \begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix} = \begin{pmatrix} 3 &amp; 6 \\ 9 &amp; 12 \end{pmatrix}$$
+                    </div>
+<p><strong>Geometric Interpretation:</strong> Scales all vectors by factor of 3!</p>
+</div>
+<h3>Properties of Scalar Multiplication</h3>
+<div class="theorem">
+<h4>Distributive and Associative Laws</h4>
+<ul style="margin: 10px 0 0 20px;">
+<li><strong>Distributive (scalar):</strong> $c(A + B) = cA + cB$</li>
+<li><strong>Distributive (matrix):</strong> $(c + d)A = cA + dA$</li>
+<li><strong>Associative:</strong> $c(dA) = (cd)A$</li>
+<li><strong>Identity:</strong> $1 \cdot A = A$</li>
+</ul>
+</div>
+</div>
+<div class="theory-section">
+<h2>4. Matrix Multiplication</h2>
+<div class="theorem">
+<h4>Definition: Matrix-Matrix Multiplication</h4>
+<p>For matrices $A_{m \times p}$ and $B_{p \times n}$, the product $C = AB$ has elements:</p>
+<div style="text-align: center; margin: 15px 0;">
+                        $$C_{ij} = \sum_{k=1}^p A_{ik} B_{kj}$$
+                    </div>
+<p><strong>Key Requirement:</strong> Number of columns in $A$ = Number of rows in $B$</p>
+<p><strong>Result Size:</strong> $C$ is $m \times n$</p>
+</div>
+<div class="example">
+<h4>Step-by-Step Example: 2×2 Multiplication</h4>
+<div style="text-align: center; margin: 15px 0;">
+                        $$\begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix} \begin{pmatrix} 5 &amp; 6 \\ 7 &amp; 8 \end{pmatrix} = \begin{pmatrix} ? &amp; ? \\ ? &amp; ? \end{pmatrix}$$
+                    </div>
+<p><strong>Computing each element:</strong></p>
+<ul style="margin: 10px 0 0 20px; text-align: left;">
+<li>$C_{11} = 1 \cdot 5 + 2 \cdot 7 = 5 + 14 = 19$</li>
+<li>$C_{12} = 1 \cdot 6 + 2 \cdot 8 = 6 + 16 = 22$</li>
+<li>$C_{21} = 3 \cdot 5 + 4 \cdot 7 = 15 + 28 = 43$</li>
+<li>$C_{22} = 3 \cdot 6 + 4 \cdot 8 = 18 + 32 = 50$</li>
+</ul>
+<div style="text-align: center; margin: 15px 0;">
+                        $$\text{Result: } \begin{pmatrix} 19 &amp; 22 \\ 43 &amp; 50 \end{pmatrix}$$
+                    </div>
+</div>
+<h3>Properties of Matrix Multiplication</h3>
+<div class="theorem">
+<h4>Important Properties</h4>
+<ul style="margin: 10px 0 0 20px;">
+<li><strong>Associative:</strong> $(AB)C = A(BC)$</li>
+<li><strong>Distributive:</strong> $A(B + C) = AB + AC$</li>
+<li><strong>NOT Commutative:</strong> Generally $AB \neq BA$</li>
+<li><strong>Identity:</strong> $AI = IA = A$ (when dimensions allow)</li>
+</ul>
+</div>
+<div class="example">
+<h4>Geometric Interpretation</h4>
+<p>Matrix multiplication represents <strong>composition of linear transformations</strong>:</p>
+<ul style="margin: 10px 0 0 20px;">
+<li>$A\vec{x}$: Apply transformation $A$ to vector $\vec{x}$</li>
+<li>$B(A\vec{x})$: Then apply transformation $B$</li>
+<li>$(BA)\vec{x}$: Equivalent to single transformation $BA$</li>
+</ul>
+<p><strong>Order matters!</strong> First apply $A$, then $B$ → result is $BA$, not $AB$!</p>
+</div>
+</div>
+<div class="theory-section">
+<h2>5. Special Operations</h2>
+<h3>Matrix Transpose</h3>
+<div class="definition">
+<h4>Transpose Operation</h4>
+<p>The transpose $A^T$ flips a matrix over its diagonal:</p>
+<div style="text-align: center; margin: 15px 0;">
+                        $$\text{If } A = \begin{pmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{pmatrix} \text{ then } A^T = \begin{pmatrix} 1 &amp; 4 \\ 2 &amp; 5 \\ 3 &amp; 6 \end{pmatrix}$$
+                    </div>
+</div>
+<h3>Matrix Determinant (2×2)</h3>
+<div class="theorem">
+<h4>Determinant Formula</h4>
+<p>For a 2×2 matrix:</p>
+<div style="text-align: center; margin: 15px 0;">
+                        $$\det\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} = ad - bc$$
+                    </div>
+<p><strong>Geometric Meaning:</strong> Area scaling factor of the linear transformation!</p>
+<p><strong>Invertibility:</strong> Matrix is invertible ⟺ determinant ≠ 0</p>
+</div>
+<h3>Matrix Inverse (2×2)</h3>
+<div class="theorem">
+<h4>Inverse Formula</h4>
+<p>For an invertible 2×2 matrix:</p>
+<div style="text-align: center; margin: 15px 0;">
+                        $$A^{-1} = \frac{1}{\det(A)}\begin{pmatrix} d &amp; -b \\ -c &amp; a \end{pmatrix}$$
+                    </div>
+<p><strong>Property:</strong> $AA^{-1} = A^{-1}A = I$</p>
+</div>
+<div class="example">
+<h4>Computing Inverse Example</h4>
+<p>Find inverse of $A = \begin{pmatrix} 2 &amp; 1 \\ 3 &amp; 2 \end{pmatrix}$:</p>
+<p><strong>Step 1:</strong> $\det(A) = 2 \cdot 2 - 1 \cdot 3 = 4 - 3 = 1$</p>
+<p><strong>Step 2:</strong> Apply formula:</p>
+<div style="text-align: center; margin: 10px 0;">
+                        $$A^{-1} = \frac{1}{1}\begin{pmatrix} 2 &amp; -1 \\ -3 &amp; 2 \end{pmatrix} = \begin{pmatrix} 2 &amp; -1 \\ -3 &amp; 2 \end{pmatrix}$$
+                    </div>
+<p><strong>Verification:</strong> Check that $AA^{-1} = I$!</p>
+</div>
+</div>
+<div class="theory-section">
+<h2>6. Applications in Computer Science</h2>
+<div class="operations-grid">
+<div class="operation-card">
+<h4>Computer Graphics</h4>
+<p><strong>Transformations:</strong> Rotation, scaling, translation matrices</p>
+<p><strong>3D Rendering:</strong> Model-view-projection matrices</p>
+<p><strong>Animation:</strong> Keyframe interpolation using matrix operations</p>
+</div>
+<div class="operation-card">
+<h4>Machine Learning</h4>
+<p><strong>Neural Networks:</strong> Weight matrices and bias vectors</p>
+<p><strong>Data Processing:</strong> Feature transformation and normalization</p>
+<p><strong>Optimization:</strong> Gradient computations using matrix calculus</p>
+</div>
+<div class="operation-card">
+<h4>Image Processing</h4>
+<p><strong>Filters:</strong> Convolution using matrix operations</p>
+<p><strong>Compression:</strong> SVD for lossy image compression</p>
+<p><strong>Transformations:</strong> Rotation, scaling, perspective corrections</p>
+</div>
+<div class="operation-card">
+<h4>Scientific Computing</h4>
+<p><strong>Solving Systems:</strong> $A\vec{x} = \vec{b}$ using matrix methods</p>
+<p><strong>Simulations:</strong> Discrete systems using matrix powers</p>
+<p><strong>Optimization:</strong> Quadratic forms and Hessian matrices</p>
+</div>
+<div class="operation-card">
+<h4>Data Science</h4>
+<p><strong>Dimensionality Reduction:</strong> PCA using covariance matrices</p>
+<p><strong>Clustering:</strong> Distance matrices and similarity measures</p>
+<p><strong>Regression:</strong> Normal equations $(X^TX)^{-1}X^T\vec{y}$</p>
+</div>
+<div class="operation-card">
+<h4>Cryptography</h4>
+<p><strong>Hill Cipher:</strong> Encryption using matrix multiplication</p>
+<p><strong>Error Correction:</strong> Generator and parity check matrices</p>
+<p><strong>Key Exchange:</strong> Matrix-based cryptographic protocols</p>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    
+</script>
+<script>
+
+        // MathJax configuration
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+
+        // Navigation functions
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Matrix operations
+        let matrixA = [[1, 2, 3], [4, 5, 6], [7, 8, 9]];
+        let matrixB = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+
+        // Update matrix displays
+        function updateDisplays() {
+            updateMatrixDisplay('A', matrixA);
+            updateMatrixDisplay('B', matrixB);
+        }
+
+        function updateMatrixDisplay(name, matrix) {
+            const display = document.getElementById('display' + name);
+            let html = name + ' = ';
+            for (let i = 0; i < matrix.length; i++) {
+                if (i > 0) html += '&nbsp;&nbsp;&nbsp;&nbsp;';
+                html += '[' + matrix[i].map(x => x.toFixed(1).padStart(4)).join(' ') + ']';
+                if (i < matrix.length - 1) html += '<br>';
+            }
+            display.innerHTML = html;
+        }
+
+        // Read matrix from inputs
+        function readMatrix(prefix) {
+            const matrix = [];
+            for (let i = 1; i <= 3; i++) {
+                const row = [];
+                for (let j = 1; j <= 3; j++) {
+                    const value = parseFloat(document.getElementById(prefix + i + j).value) || 0;
+                    row.push(value);
+                }
+                matrix.push(row);
+            }
+            return matrix;
+        }
+
+        // Update matrices from inputs
+        function updateMatrices() {
+            matrixA = readMatrix('a');
+            matrixB = readMatrix('b');
+            updateDisplays();
+        }
+
+        // Set up event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add event listeners to all inputs
+            for (let prefix of ['a', 'b']) {
+                for (let i = 1; i <= 3; i++) {
+                    for (let j = 1; j <= 3; j++) {
+                        const input = document.getElementById(prefix + i + j);
+                        input.addEventListener('input', updateMatrices);
+                    }
+                }
+            }
+            updateMatrices();
+        });
+
+        // Matrix operations
+        function matrixAdd(A, B) {
+            const result = [];
+            for (let i = 0; i < A.length; i++) {
+                const row = [];
+                for (let j = 0; j < A[i].length; j++) {
+                    row.push(A[i][j] + B[i][j]);
+                }
+                result.push(row);
+            }
+            return result;
+        }
+
+        function matrixSubtract(A, B) {
+            const result = [];
+            for (let i = 0; i < A.length; i++) {
+                const row = [];
+                for (let j = 0; j < A[i].length; j++) {
+                    row.push(A[i][j] - B[i][j]);
+                }
+                result.push(row);
+            }
+            return result;
+        }
+
+        function matrixMultiply(A, B) {
+            const result = [];
+            for (let i = 0; i < A.length; i++) {
+                const row = [];
+                for (let j = 0; j < B[0].length; j++) {
+                    let sum = 0;
+                    for (let k = 0; k < A[i].length; k++) {
+                        sum += A[i][k] * B[k][j];
+                    }
+                    row.push(sum);
+                }
+                result.push(row);
+            }
+            return result;
+        }
+
+        function matrixTranspose(A) {
+            const result = [];
+            for (let j = 0; j < A[0].length; j++) {
+                const row = [];
+                for (let i = 0; i < A.length; i++) {
+                    row.push(A[i][j]);
+                }
+                result.push(row);
+            }
+            return result;
+        }
+
+        function matrixScalar(A, scalar) {
+            const result = [];
+            for (let i = 0; i < A.length; i++) {
+                const row = [];
+                for (let j = 0; j < A[i].length; j++) {
+                    row.push(A[i][j] * scalar);
+                }
+                result.push(row);
+            }
+            return result;
+        }
+
+        function matrixDeterminant(A) {
+            if (A.length === 2 && A[0].length === 2) {
+                return A[0][0] * A[1][1] - A[0][1] * A[1][0];
+            } else if (A.length === 3 && A[0].length === 3) {
+                return A[0][0] * (A[1][1] * A[2][2] - A[1][2] * A[2][1]) -
+                       A[0][1] * (A[1][0] * A[2][2] - A[1][2] * A[2][0]) +
+                       A[0][2] * (A[1][0] * A[2][1] - A[1][1] * A[2][0]);
+            }
+            return "Not supported for this size";
+        }
+
+        function displayMatrix(matrix) {
+            if (typeof matrix === 'number' || typeof matrix === 'string') {
+                return matrix.toString();
+            }
+            
+            let html = '';
+            for (let i = 0; i < matrix.length; i++) {
+                if (i > 0) html += '<br>';
+                html += '[' + matrix[i].map(x => x.toFixed(2).padStart(6)).join(' ') + ']';
+            }
+            return html;
+        }
+
+        function performOperation(operation) {
+            updateMatrices();
+            let result, info;
+
+            switch (operation) {
+                case 'add':
+                    result = matrixAdd(matrixA, matrixB);
+                    info = "Matrix Addition: Each element is the sum of corresponding elements from A and B";
+                    break;
+                case 'subtract':
+                    result = matrixSubtract(matrixA, matrixB);
+                    info = "Matrix Subtraction: Each element is the difference of corresponding elements";
+                    break;
+                case 'multiply':
+                    result = matrixMultiply(matrixA, matrixB);
+                    info = "Matrix Multiplication: Row i × Column j = sum of products A[i][k] * B[k][j]";
+                    break;
+                case 'transpose':
+                    result = matrixTranspose(matrixA);
+                    info = "Matrix Transpose: Rows become columns and columns become rows";
+                    break;
+                case 'scalar':
+                    result = matrixScalar(matrixA, 2);
+                    info = "Scalar Multiplication: Every element is multiplied by 2";
+                    break;
+                case 'determinant':
+                    result = matrixDeterminant(matrixA);
+                    info = "Determinant: Scalar value that represents the scaling factor of the transformation";
+                    break;
+            }
+
+            document.getElementById('result').innerHTML = displayMatrix(result);
+            document.getElementById('resultInfo').innerHTML = info;
+        }
+
+        function loadPreset(type) {
+            let A, B;
+            
+            switch (type) {
+                case 'identity':
+                    A = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+                    B = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+                    break;
+                case 'zero':
+                    A = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+                    B = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+                    break;
+                case 'diagonal':
+                    A = [[2, 0, 0], [0, 3, 0], [0, 0, 4]];
+                    B = [[1, 0, 0], [0, 2, 0], [0, 0, 3]];
+                    break;
+                case 'upper':
+                    A = [[1, 2, 3], [0, 4, 5], [0, 0, 6]];
+                    B = [[2, 1, 0], [0, 3, 2], [0, 0, 1]];
+                    break;
+                case 'symmetric':
+                    A = [[1, 2, 3], [2, 4, 5], [3, 5, 6]];
+                    B = [[2, 1, 0], [1, 3, 2], [0, 2, 4]];
+                    break;
+                case 'random':
+                    A = Array(3).fill().map(() => Array(3).fill().map(() => Math.round((Math.random() - 0.5) * 10)));
+                    B = Array(3).fill().map(() => Array(3).fill().map(() => Math.round((Math.random() - 0.5) * 10)));
+                    break;
+            }
+
+            // Update input fields
+            for (let i = 0; i < 3; i++) {
+                for (let j = 0; j < 3; j++) {
+                    document.getElementById('a' + (i+1) + (j+1)).value = A[i][j];
+                    document.getElementById('b' + (i+1) + (j+1)).value = B[i][j];
+                }
+            }
+            
+            updateMatrices();
+        }
+    
+</script>
+<script>
+
+  (function(){
+    var s=45;
+    function draw(){
+      var a=+document.getElementById("m-a").value, b=+document.getElementById("m-b").value,
+          c=+document.getElementById("m-c").value, d=+document.getElementById("m-d").value;
+      document.getElementById("v-a").textContent=a; document.getElementById("v-b").textContent=b;
+      document.getElementById("v-c").textContent=c; document.getElementById("v-d").textContent=d;
+      var det = a*d - b*c;
+      var p1=(a*s)+","+(-c*s), p2=((a+b)*s)+","+(-(c+d)*s), p3=(b*s)+","+(-d*s);
+      var fill = det >= 0 ? "rgba(15,118,110,0.42)" : "rgba(180,83,9,0.42)";
+      var stroke = det >= 0 ? "#6bd68a" : "#ff6b6b";
+      document.getElementById("mat-svg-viz").innerHTML =
+        '<line x1="-150" y1="0" x2="150" y2="0" stroke="#334155"/><line x1="0" y1="-120" x2="0" y2="120" stroke="#334155"/>' +
+        '<rect x="0" y="'+(-s)+'" width="'+s+'" height="'+s+'" fill="none" stroke="#64748b" stroke-dasharray="4 3"/>' +
+        '<polygon points="0,0 '+p1+' '+p2+' '+p3+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>' +
+        '<line x1="0" y1="0" x2="'+(a*s)+'" y2="'+(-c*s)+'" stroke="#6cb6ff" stroke-width="2.5"/>' +
+        '<line x1="0" y1="0" x2="'+(b*s)+'" y2="'+(-d*s)+'" stroke="#f5c542" stroke-width="2.5"/>';
+      document.getElementById("mat-svg-det").textContent = "det(A) = " + det.toFixed(2) + (Math.abs(det)<0.05 ? " (Suy biến thành đoạn thẳng!)" : det<0 ? " (Đảo hướng!)" : " (Giữ hướng)");
+    }
+    ["m-a","m-b","m-c","m-d"].forEach(function(id){ document.getElementById(id).addEventListener("input", draw); });
+    draw();
+  })();
+  
+</script>
+<script>
+
+(function(){ function boot3d(){ if(window.Wired3D) Wired3D.mountLesson3D({"kind": "vectors", "mode": "transform", "title": "Khối lập phương đơn vị 3D biến hình dưới ma trận A"}); } if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(boot3d, 220); }); else setTimeout(boot3d, 220); })();
+
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>
