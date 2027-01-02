@@ -50,7 +50,6 @@
     }
   ]
 },
-
   {
     "title": {
       "vi": "CS Visual Lab",
@@ -76,19 +75,6 @@
         "vi": "GPU vs CPU",
         "en": "GPU vs CPU",
         "url": "https://cs-visual-lab.vercel.app/modules/10-1-gpu-vs-cpu"
-      }
-    ]
-  },
-  {
-    "title": {
-      "vi": "Interactive Math & Khác",
-      "en": "Interactive Math & More"
-    },
-    "items": [
-      {
-        "vi": "Interactive Math — Linear Algebra",
-        "en": "Interactive Math — Linear Algebra",
-        "url": "https://github.com/nglelinh/interactive_math/tree/main/linear-algebra"
       }
     ]
   }
