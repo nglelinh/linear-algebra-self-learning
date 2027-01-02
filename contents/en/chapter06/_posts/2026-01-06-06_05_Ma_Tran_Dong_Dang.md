@@ -125,6 +125,89 @@ $\det A = -1$ (orientation flipped), $\operatorname{tr} A = 0$, as for $\operato
 
 An engineer analysing stress in a steel plate does not use fixed $x, y$ axes, but looks for the *principal axes*, where the stress matrix is diagonal: along those directions the material is only stretched or compressed, not sheared. In statistics, PCA (Chapter 11) chooses axes along the directions in which the data vary most. Both are the problem of finding a basis $B$ in which $P^{-1}AP$ is diagonal, as in the motivating example. The vectors $(1, 1)$ and $(1, -1)$ there are *eigenvectors* and the numbers 3 and 1 are *eigenvalues*; Chapter 9 shows how to find them systematically.
 
+### Matrices vs tensors
+
+In the standard basis, consider
+
+$$
+F=\begin{bmatrix}2&1\\ \frac12&\frac32\end{bmatrix},\qquad v=\begin{bmatrix}0\\2\end{bmatrix},\qquad Fv=\begin{bmatrix}2\\3\end{bmatrix}.
+$$
+
+If we rotate the axes while keeping the arrows fixed, how must the numbers used to record $$v$$, $$Fv$$ and $$F$$ change? This transformation rule distinguishes an arbitrary array from the components of a tensor.
+
+The number of indices needed to specify an entry of an array is its **order**. Each index runs from 1 to $$n$$ when the data are expressed on $$\mathbb{R}^n$$.
+
+| Order | Notation | Representation |
+|:---|:---|:---|
+| 0 | $$S$$ | A single number |
+| 1 | $$v_i$$ | A list of numbers |
+| 2 | $$F_{ij}$$ | A two-dimensional table |
+| 3 | $$T_{ijk}$$ | A three-dimensional array |
+| 4 | $$C_{ijkl}$$ | Written with indices |
+
+In machine learning, a tensor usually means a data array ([Lesson 14.5]({% multilang_post_url contents/chapter14/14_05_Tensor_Va_Hinh_Dang_Du_Lieu %})). In geometry and physics, a coordinate transformation rule is also required. We first consider Cartesian coordinate systems on $$\mathbb{R}^n$$.
+
+Take a new orthonormal basis consisting of the columns of an orthogonal matrix $$P$$. The new coordinates are $$v'=Rv$$, where $$R=P^{-1}=P^T$$. Rotating the axes in the plane counterclockwise by an angle $$\theta$$ gives
+
+$$
+R=\begin{bmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{bmatrix}.
+$$
+
+<div class="textbook-definition" markdown="1">
+**Definition 2 (Cartesian tensors of order 1 and 2).** On $\mathbb{R}^n$, a **tensor of order 1** assigns to each orthonormal basis a tuple $(v_i)$, and a **tensor of order 2** assigns an array $(F_{ij})$, such that a change to another orthonormal basis by $R$ gives
+
+$$
+v'_i=\sum_{a=1}^n R_{ia}v_a,\qquad
+F'_{ij}=\sum_{a=1}^n\sum_{b=1}^n R_{ia}R_{jb}F_{ab},
+$$
+
+that is, $v'=Rv$ and $F'=RFR^T$. A tensor of order 0 is a number that remains unchanged. For higher-order tensors of the same type, each index contributes another factor of $R$.
+</div>
+
+The rule for order 2 follows from Theorem 1: if $$w=Fv$$, then $$w'=Rw=RFv=RFR^T v'=F'v'$$. Since $$R=P^{-1}$$, we have $$F'=P^{-1}FP$$. For a general change of basis, the operator $F$ transforms to $P^{-1}FP$, where $P$ is an invertible change-of-basis matrix. Non-orthonormal bases therefore require distinguishing contravariant indices, as for vector coordinates, from covariant indices, as for the components of a linear form.
+
+Rotating the axes by $$45^\circ$$ gives
+
+$$
+R=\frac{1}{\sqrt2}\begin{bmatrix}1&1\\-1&1\end{bmatrix},\qquad
+v'=\begin{bmatrix}\sqrt2\\\sqrt2\end{bmatrix},\qquad
+F'=\begin{bmatrix}\frac52&0\\-\frac12&1\end{bmatrix}.
+$$
+
+The arrow $$v$$ and its image remain fixed in the plane. Checking in the new system, we obtain $$F'v'=\left(\frac{5}{\sqrt2},\frac{1}{\sqrt2}\right)=R(2,3)^T$$.
+
+![The map F takes the unit circle to an ellipse]({{ site.baseurl }}/img/chapter06/06_05_tensor_ellipse_en.svg)
+*The map $$x\mapsto Fx$$ takes the unit circle (left) to an ellipse (right). The unit vector $$\frac12 v=(0,1)$$ goes to $$\frac12Fv=(1,\frac32)$$. Both panels use the same scale; the dashed axes are rotated by $$45^\circ$$.*
+
+Because $$\det F=\frac52\ne0$$, the image of the unit circle is an ellipse. The word "tensor" comes from the Latin *tendere*, meaning to stretch. The ellipse stays fixed when only the axes are rotated.
+
+Not every two-dimensional array is a tensor; we must check how its entries change with the basis. If we keep the array $$F$$ above unchanged in every system, then in the system rotated by $$45^\circ$$ this operator becomes $$R^TFR$$ when rewritten in the original coordinates:
+
+$$
+R^TFR=\begin{bmatrix}1&\frac12\\0&\frac52\end{bmatrix}\ne F.
+$$
+
+Similarly, assigning the same pair $$(0,2)$$ to both systems gives the arrow $$R^T(0,2)^T=(-\sqrt2,\sqrt2)^T$$ in the new system, which has rotated with the axes. Some tensors do have unchanged components, such as the identity $$I$$, since $$RIR^T=I$$. The test is therefore whether the components obey the transformation law.
+
+**Deformation of a continuous medium.** Let $$\varphi$$ be a differentiable map taking each point $$X$$ of a body in its initial state to the position $$\varphi(X)$$. The displacement field $$u(X)=\varphi(X)-X$$ does not by itself describe deformation: the translation $$\varphi(X)=X+c$$ produces displacement $$c$$ without deforming the body. The Jacobian matrix $$F(X)=D\varphi(X)$$, with $$F_{ij}(X)=\frac{\partial\varphi_i}{\partial X_j}$$, is called the **deformation gradient**. We have
+
+$$
+\varphi(X+h)=\varphi(X)+F(X)h+o(\lVert h\rVert)\qquad(h\to0).
+$$
+
+If $$F(X)$$ is invertible, the deformation gradient takes small circles around $$X$$ to small ellipses around $$\varphi(X)$$, with an error negligible compared with the radius as the radius tends to zero. For a translation, $$D\varphi=I$$. If the body deforms according to $$\varphi(X)=FX$$, with $$F$$ as at the beginning of this section, every small circle becomes an ellipse of the shape shown in the figure. Rotating the axes before and after the deformation by the same angle changes $$F(X)$$ into $$RF(X)R^T$$.
+
+**Try it.** Check that $$F$$ and $$F'$$ above have the same trace and the same determinant. Explain why this holds for every square matrix $$F$$ and every orthogonal matrix $$R$$.
+
+<details markdown="1">
+<summary>Answer</summary>
+
+$$\operatorname{tr}F=2+\frac32=\frac72=\frac52+1=\operatorname{tr}F'$$ and $$\det F=2\cdot\frac32-1\cdot\frac12=\frac52=\det F'$$. In general, $$\operatorname{tr}(RFR^T)=\operatorname{tr}(FR^TR)=\operatorname{tr}F$$, while $$\det(RFR^T)=\det R\,\det F\,\det R^T=\det F$$, because $$R^TR=I$$. This is a special case of Theorem 2.
+
+</details>
+
+**Reference.** The examples on rotating axes and deformation are based on the video [Matrices vs Tensors](https://www.facebook.com/share/v/1Koo6eKJhR/) by the page Mathematics.
+
 ## 6. Exercises and Extensions
 
 **Tier 1 — Recognition & Direct Computation**

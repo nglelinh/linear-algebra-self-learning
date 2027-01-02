@@ -125,6 +125,89 @@ $\det A = -1$ (lật định hướng), $\operatorname{tr} A = 0$, đúng với 
 
 Kỹ sư phân tích ứng suất trong một tấm thép không dùng trục $x, y$ cố định, mà tìm các *trục chính*, nơi ma trận ứng suất có dạng đường chéo: theo các hướng đó vật liệu chỉ bị kéo hoặc nén, không bị cắt. Trong thống kê, PCA (Chương 11) chọn hệ trục theo các hướng dữ liệu biến thiên nhiều nhất. Cả hai đều là bài toán tìm cơ sở $B$ sao cho $P^{-1}AP$ là ma trận đường chéo, như ví dụ mở đầu. Các vector $(1, 1)$ và $(1, -1)$ ở đó gọi là *vector riêng*, các số 3 và 1 là *trị riêng*; Chương 9 dạy cách tìm chúng một cách hệ thống.
 
+### Ma trận và tensor
+
+Trong cơ sở chuẩn, xét
+
+$$
+F=\begin{bmatrix}2&1\\ \frac12&\frac32\end{bmatrix},\qquad v=\begin{bmatrix}0\\2\end{bmatrix},\qquad Fv=\begin{bmatrix}2\\3\end{bmatrix}.
+$$
+
+Nếu quay hệ trục và giữ nguyên các mũi tên, các số dùng để ghi $$v$$, $$Fv$$ và $$F$$ phải thay đổi thế nào? Quy tắc biến đổi này phân biệt một mảng số bất kỳ với các thành phần của một tensor (còn viết là tenxơ).
+
+Số chỉ số cần để xác định một phần tử của mảng gọi là **cấp** (order). Mỗi chỉ số nhận giá trị từ 1 đến $$n$$ nếu dữ liệu được ghi trên $$\mathbb{R}^n$$.
+
+| Cấp | Ký hiệu | Dạng biểu diễn |
+|:---|:---|:---|
+| 0 | $$S$$ | Một số |
+| 1 | $$v_i$$ | Danh sách số |
+| 2 | $$F_{ij}$$ | Bảng hai chiều |
+| 3 | $$T_{ijk}$$ | Mảng ba chiều |
+| 4 | $$C_{ijkl}$$ | Ghi bằng chỉ số |
+
+Trong học máy, tensor thường chỉ mảng dữ liệu ([Bài 14-05]({% multilang_post_url contents/chapter14/14_05_Tensor_Va_Hinh_Dang_Du_Lieu %})). Trong hình học và vật lý, cần thêm quy tắc đổi tọa độ. Ta xét trước các hệ tọa độ Descartes của $$\mathbb{R}^n$$.
+
+Lấy một cơ sở trực chuẩn mới gồm các cột của ma trận trực giao $$P$$. Tọa độ mới là $$v'=Rv$$ với $$R=P^{-1}=P^T$$. Khi quay hệ trục trên mặt phẳng một góc $$\theta$$ ngược chiều kim đồng hồ,
+
+$$
+R=\begin{bmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{bmatrix}.
+$$
+
+<div class="textbook-definition" markdown="1">
+**Định nghĩa 2 (Tensor Descartes cấp 1 và cấp 2).** Trên $\mathbb{R}^n$, một **tensor cấp 1** gán cho mỗi cơ sở trực chuẩn một bộ số $(v_i)$, còn một **tensor cấp 2** gán một mảng $(F_{ij})$, sao cho khi chuyển sang cơ sở trực chuẩn khác bằng $R$ thì
+
+$$
+v'_i=\sum_{a=1}^n R_{ia}v_a,\qquad
+F'_{ij}=\sum_{a=1}^n\sum_{b=1}^n R_{ia}R_{jb}F_{ab},
+$$
+
+tức là $v'=Rv$ và $F'=RFR^T$. Tensor cấp 0 là một số không đổi. Với tensor cùng loại ở cấp cao hơn, mỗi chỉ số đóng góp thêm một thừa số của $R$.
+</div>
+
+Quy luật cho cấp 2 suy ra từ Định lý 1: nếu $$w=Fv$$ thì $$w'=Rw=RFv=RFR^T v'=F'v'$$. Vì $$R=P^{-1}$$, ta có $$F'=P^{-1}FP$$. Nếu chuyển sang một cơ sở bất kỳ gồm các cột của ma trận khả nghịch $$P$$, toán tử $$F$$ biến đổi thành $$P^{-1}FP$$. Nếu cơ sở không trực chuẩn, cần phân biệt chỉ số phản biến (contravariant) của tọa độ vector với chỉ số hiệp biến (covariant) của thành phần dạng tuyến tính.
+
+Quay trục $$45^\circ$$ thì
+
+$$
+R=\frac{1}{\sqrt2}\begin{bmatrix}1&1\\-1&1\end{bmatrix},\qquad
+v'=\begin{bmatrix}\sqrt2\\\sqrt2\end{bmatrix},\qquad
+F'=\begin{bmatrix}\frac52&0\\-\frac12&1\end{bmatrix}.
+$$
+
+Mũi tên $$v$$ và ảnh của nó vẫn đứng yên trong mặt phẳng. Kiểm tra trong hệ mới: $$F'v'=\left(\frac{5}{\sqrt2},\frac{1}{\sqrt2}\right)=R(2,3)^T$$.
+
+![Ánh xạ F biến đường tròn đơn vị thành ellipse]({{ site.baseurl }}/img/chapter06/06_05_tensor_ellipse.svg)
+*Ánh xạ $$x\mapsto Fx$$ biến đường tròn đơn vị (trái) thành ellipse (phải). Vector đơn vị $$\frac12 v=(0,1)$$ được đưa tới $$\frac12Fv=(1,\frac32)$$. Hai hình dùng cùng tỷ lệ; hệ trục nét đứt là hệ đã quay $$45^\circ$$.*
+
+Vì $\det F=\frac52\ne0$, ảnh của đường tròn đơn vị là một ellipse, như trong hình. Từ "tensor" bắt nguồn từ tiếng Latin *tendere*, nghĩa là kéo căng. Ellipse nằm cố định khi ta chỉ quay hệ trục.
+
+Không phải mọi mảng hai chiều đều là tensor; cần xét cách các phần tử của mảng thay đổi khi đổi cơ sở. Chẳng hạn, nếu giữ nguyên mảng $$F$$ ở trên trong mọi hệ trục, thì ở hệ đã quay $$45^\circ$$ toán tử có ma trận $F$ trong hệ mới được viết trong hệ cũ là $R^TFR$. Tính trực tiếp cho
+
+$$
+R^TFR=\begin{bmatrix}1&\frac12\\0&\frac52\end{bmatrix}\ne F.
+$$
+
+Tương tự, nếu gán cùng cặp số $$(0,2)$$ cho cả hai hệ trục, mũi tên dựng từ cặp số ở hệ mới là $$R^T(0,2)^T=(-\sqrt2,\sqrt2)^T$$, đã quay theo hệ trục. Một số tensor vẫn có các thành phần không đổi, như toán tử đồng nhất $$I$$, vì $$RIR^T=I$$. Do đó, điều cần kiểm tra là các thành phần có tuân theo quy luật biến đổi hay không.
+
+**Biến dạng của môi trường liên tục.** Cho $$\varphi$$ là ánh xạ khả vi đưa mỗi điểm $$X$$ của vật ở trạng thái ban đầu tới vị trí $$\varphi(X)$$. Trường chuyển vị $$u(X)=\varphi(X)-X$$ chưa đủ để mô tả biến dạng: phép tịnh tiến $$\varphi(X)=X+c$$ cho chuyển vị $$c$$ nhưng không làm vật biến dạng. Ma trận Jacobi $$F(X)=D\varphi(X)$$, với $$F_{ij}(X)=\frac{\partial\varphi_i}{\partial X_j}$$, gọi là **gradient biến dạng** (deformation gradient). Ta có
+
+$$
+\varphi(X+h)=\varphi(X)+F(X)h+o(\lVert h\rVert)\qquad(h\to0).
+$$
+
+Nếu $$F(X)$$ khả nghịch, gradient biến dạng đưa các đường tròn nhỏ quanh $$X$$ thành các ellipse nhỏ quanh $$\varphi(X)$$, với sai số tiến về 0 nhanh hơn bán kính khi bán kính tiến về 0. Với phép tịnh tiến, $$D\varphi=I$$. Nếu vật biến dạng theo $$\varphi(X)=FX$$ với $$F$$ ở đầu mục này, mọi đường tròn nhỏ đều biến thành ellipse như trong hình. Khi quay cùng một góc cả hệ trục trước và sau biến dạng, $$F(X)$$ đổi thành $$RF(X)R^T$$.
+
+**Thử làm.** Kiểm tra rằng $$F$$ và $$F'$$ ở trên có cùng vết và cùng định thức. Giải thích vì sao điều này đúng với mọi ma trận vuông $$F$$ và mọi ma trận trực giao $$R$$.
+
+<details markdown="1">
+<summary>Đáp án</summary>
+
+$$\operatorname{tr}F=2+\frac32=\frac72=\frac52+1=\operatorname{tr}F'$$ và $$\det F=2\cdot\frac32-1\cdot\frac12=\frac52=\det F'$$. Nói chung, $$\operatorname{tr}(RFR^T)=\operatorname{tr}(FR^TR)=\operatorname{tr}F$$, còn $$\det(RFR^T)=\det R\,\det F\,\det R^T=\det F$$, vì $$R^TR=I$$. Đây là trường hợp riêng của Định lý 2.
+
+</details>
+
+**Nguồn tham khảo.** Các ví dụ về đổi hệ trục và biến dạng dựa trên video [Matrices vs Tensors](https://www.facebook.com/share/v/1Koo6eKJhR/) của trang Mathematics.
+
 ## 6. Bài tập và mở rộng
 
 **Bậc 1 — Nhận biết & Tính toán trực tiếp**
